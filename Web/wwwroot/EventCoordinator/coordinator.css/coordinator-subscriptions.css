@@ -1,0 +1,30 @@
+.coordinator-subscription-status{display:flex;align-items:center;justify-content:space-between;gap:20px;border-left:4px solid var(--rose);background:linear-gradient(120deg,#fff 40%,#f5f8f8)}
+.coordinator-subscription-status h2{margin:6px 0;font:26px "Playfair Display",Georgia,serif;color:var(--ink)}
+.coordinator-subscription-status p{margin:0}
+.subscription-kicker{font-size:11px;font-weight:800;letter-spacing:1.2px;color:var(--rose-dark)}
+.subscription-status-side{display:grid;justify-items:end;gap:8px}
+.subscription-status-side small,.subscription-duration{color:var(--muted);font-size:12px}
+.coordinator-plan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:18px}
+.coordinator-plan-card{display:flex;flex-direction:column;align-items:flex-start;padding:22px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:var(--shadow);transition:border-color .18s,transform .18s}
+.coordinator-plan-card.selected{border:2px solid var(--rose);transform:translateY(-2px)}
+.subscription-plan-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:var(--rose-soft);color:var(--rose-dark)}
+.coordinator-plan-card h3{margin:15px 0 7px;color:var(--ink);font:22px "Playfair Display",Georgia,serif}
+.subscription-price{color:var(--ink);font-size:27px;font-weight:800}
+.subscription-price small{font-size:13px;font-weight:600}
+.subscription-duration{margin:4px 0 12px}
+.coordinator-plan-card ul{display:grid;gap:9px;flex:1;width:100%;padding:14px 0 18px;margin:0;list-style:none;border-top:1px solid var(--line)}
+.coordinator-plan-card li{display:flex;gap:8px;color:var(--muted);font-size:13px}
+.coordinator-plan-card li i{color:var(--green)}
+.coordinator-plan-card .btn{width:100%;justify-content:center}
+.subscription-empty{padding:30px 12px;text-align:center;color:var(--muted)}
+.subscription-empty>i{font-size:28px;color:var(--rose);margin-bottom:8px}
+.subscription-empty h3{margin:5px;color:var(--ink)}
+.coordinator-payment-panel[hidden]{display:none}
+.coordinator-payment-form{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:end}
+.coordinator-payment-form label{display:grid;gap:7px;color:var(--ink);font-size:13px;font-weight:700}
+.coordinator-payment-form select{height:44px;padding:0 12px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);font:inherit}
+.coordinator-payment-form p{grid-column:1/-1;margin:0;color:var(--muted)}
+.coordinator-payment-form button{justify-self:start}
+.subscription-note{display:flex;align-items:flex-start;gap:9px;margin:16px 0 0;padding:12px 14px;border-radius:10px;background:#eef5f6;color:var(--ink);font-size:12px;line-height:1.5}
+.subscription-note i{margin-top:2px;color:var(--rose-dark)}
+@media(max-width:620px){.coordinator-subscription-status{align-items:flex-start;flex-direction:column}.subscription-status-side{justify-items:start}.coordinator-payment-form{grid-template-columns:1fr}.coordinator-payment-form p{grid-column:auto}}

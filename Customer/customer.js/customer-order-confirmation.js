@@ -1,0 +1,158 @@
+const orderNumber =
+    document.getElementById("orderNumber");
+
+const customerName =
+    document.getElementById("customerName");
+
+const paymentMethod =
+    document.getElementById("paymentMethod");
+
+const deliveryCity =
+    document.getElementById("deliveryCity");
+
+const orderStatus =
+    document.getElementById("orderStatus");
+
+const confirmationItems =
+    document.getElementById("confirmationItems");
+
+const confirmationSubtotal =
+    document.getElementById("confirmationSubtotal");
+
+const confirmationDelivery =
+    document.getElementById("confirmationDelivery");
+
+const confirmationTotal =
+    document.getElementById("confirmationTotal");
+
+const deliveryAddress =
+    document.getElementById("deliveryAddress");
+
+const trackOrderBtn =
+    document.getElementById("trackOrderBtn");
+
+
+// Get Last Order
+const requestedId = new URLSearchParams(location.search).get('id');
+const ownedOrders = window.EventBoxCustomerRecords.orders();
+let lastOrderId = null;
+try { lastOrderId = JSON.parse(localStorage.getItem('lastOrder'))?.id; } catch (_) {}
+const order = ownedOrders.find(item => String(item.id) === String(requestedId || lastOrderId));
+const savedOrder = order ? JSON.stringify(order) : null;
+if (order) {
+    trackOrderBtn.href =
+        "customer-order-tracking.html?id=" +
+        encodeURIComponent(order.id);
+    trackOrderBtn.hidden = false;
+
+    // Basic Information
+    orderNumber.textContent =
+        order.orderNumber;
+
+    customerName.textContent =
+        order.delivery?.fullName ||
+        order.customer?.fullName ||
+        order.customerName ||
+        [order.customer?.firstName, order.customer?.lastName].filter(Boolean).join(" ") ||
+        "Name not provided";
+
+    paymentMethod.textContent =
+        order.paymentMethod;
+
+    deliveryCity.textContent =
+        order.delivery.city;
+
+    orderStatus.textContent =
+        order.status;
+
+
+    // Prices
+    confirmationSubtotal.textContent =
+        order.subtotal + " JD";
+
+    confirmationDelivery.textContent =
+        order.deliveryPrice + " JD";
+
+    confirmationTotal.textContent =
+        order.total + " JD";
+
+
+    // Address
+    deliveryAddress.textContent =
+        order.delivery.city +
+        ", " +
+        order.delivery.area +
+        ", " +
+        order.delivery.address;
+
+
+    // Products
+    confirmationItems.innerHTML = "";
+
+
+    order.items.forEach(function (item) {
+
+        const product =
+            document.createElement("div");
+
+        product.classList.add(
+            "confirmation-item"
+        );
+
+
+        const thumbnail = document.createElement('div');
+        thumbnail.className = 'confirmation-item-image';
+        const rawImage = typeof item.image === 'string' ? item.image.trim() : '';
+        // Older item snapshots may contain an img tag; current snapshots contain a URL.
+        const legacyImage = rawImage.match(/<img\b[^>]*\bsrc\s*=\s*["']([^"']+)["']/i);
+        const imagePath = legacyImage ? legacyImage[1] : rawImage;
+        if (imagePath) {
+            try {
+                const resolved = new URL(imagePath, window.location.href);
+                if (['http:', 'https:', 'blob:'].includes(resolved.protocol) || /^data:image\//i.test(imagePath)) {
+                    const image = document.createElement('img');
+                    image.src = imagePath;
+                    image.alt = String(item.name || item.productName || 'Product');
+                    image.style.cssText = 'width:100%;height:100%;object-fit:cover;border-radius:inherit';
+                    image.addEventListener('error', () => { image.hidden = true; }, { once:true });
+                    thumbnail.appendChild(image);
+                }
+            } catch (_) { /* Keep the existing empty thumbnail for an invalid image URL. */ }
+        }
+        const info = document.createElement('div');
+        info.className = 'confirmation-item-info';
+        const title = document.createElement('h3');
+        title.textContent = item.name || item.productName || 'Product';
+        const quantity = document.createElement('span');
+        quantity.textContent = 'Quantity: ' + item.quantity;
+        info.append(title);
+        if (item.options?.packageId) {
+            const label = document.createElement('small');
+            label.className = 'confirmation-package-label';
+            label.textContent = `${item.options.packageName || 'Ready Package'} · ${item.options.packagePart || 'Item'}${item.options.variantName ? ' · ' + item.options.variantName : ''}${item.options.preferredColor ? ' · Preferred color: ' + item.options.preferredColor + ' (request)' : ''}`;
+            info.append(label);
+        }
+        info.append(quantity);
+        const price = document.createElement('strong');
+        price.className = 'confirmation-item-price';
+        price.textContent = (item.price * item.quantity) + ' JD';
+        product.append(thumbnail, info, price);
+
+        confirmationItems.appendChild(
+            product
+        );
+
+    });
+
+} else {
+
+    // If page opened without an order
+    document.querySelector(
+        ".confirmation-message"
+    ).textContent =
+        "No recent order was found.";
+
+    orderNumber.textContent =
+        "-";
+
+}

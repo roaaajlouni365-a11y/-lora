@@ -1,0 +1,33 @@
+/* Shop Owner studio: a restrained extension of the existing rose/taupe identity. */
+body{background:#faf7f3;color:#584d45;font-family: "DM Sans", Arial, sans-serif}
+.sidebar{background:#FAF0EB!important;border-right:0;box-shadow:none}
+.sidebar .sidebar-nav a,.sidebar .sidebar-menu a{min-height:42px;transition:background .18s,color .18s,transform .18s}
+.sidebar .sidebar-nav a:hover,.sidebar .sidebar-menu a:hover{transform:translateX(3px)}
+.sidebar .sidebar-nav a.active,.sidebar .sidebar-menu a.active{background:#efd3cb;color:#4e3e35;box-shadow:0 4px 15px #00000009}
+.dashboard-layout>main,.main-content{background:radial-gradient(ellipse at top right,#f2dfd54d,transparent 45%),#faf7f3}
+.form-card,.stat-card,.service-card,.products-section{border:1px solid #e9dfd6;border-radius:18px;box-shadow:0 8px 24px #674d3805;background:#fffdfa}
+.form-card{padding:28px}.form-card h2{font-size:18px;letter-spacing:-.4px;color:#594b41}
+.page-header h1,.top-header h1,.products-header h1{letter-spacing:-1.4px;color:#5e4d43}
+.section-label{color:#a06c61;letter-spacing:2.3px;font-size:10px}
+.form-group label{font-size:12px;font-weight:600;color:#65574d;margin-bottom:9px}
+.form-group input:not([type=checkbox]):not([type=radio]),.form-group select,.form-group textarea{border:1px solid #e3d9ce;border-radius:9px;background:#fff;color:#54473e;min-height:45px;padding:12px 14px;font:inherit;font-size:14px;transition:border-color .18s,box-shadow .18s;max-width:100%}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:0;border-color:#b9897c;box-shadow:0 0 0 3px #bd94851c}
+.save-btn,.submit-btn,.add-product-btn{background:#655044;color:#fff;border:1px solid #655044;border-radius:9px;box-shadow:0 5px 14px #65504414;transition:transform .18s,background .18s}
+.save-btn:hover,.submit-btn:hover,.add-product-btn:hover{background:#7b5c4c;transform:translateY(-2px)}
+button:disabled{cursor:wait;opacity:.55}a:focus-visible,button:focus-visible{outline:3px solid #b9897c;outline-offset:3px}
+.add-product-main .product-form{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,1fr);gap:24px;align-items:start}
+.add-product-main .product-form>.form-card{margin:0;min-width:0}
+.add-product-main .product-form>.form-card:nth-of-type(2){position:sticky;top:24px}
+.add-product-main .product-preview{display:flex;flex-direction:column;gap:20px;background:transparent;border:0;padding:0}
+.add-product-main .image-preview{width:100%;height:270px;border-radius:12px;background:linear-gradient(135deg,#f5e7df,#ebd1c6);display:grid;place-items:center;overflow:hidden;color:#b48675;font-size:60px}
+.add-product-main .image-preview img{width:100%;height:100%;object-fit:cover}
+.add-product-main .preview-info{width:100%;overflow-wrap:anywhere}.add-product-main .preview-info h3{font:27px "Playfair Display", Georgia, serif;margin:12px 0}.add-product-main .preview-info strong{font-size:24px;color:#815c4d}.add-product-main .preview-info p{line-height:1.8}
+.add-product-main .form-actions{grid-column:1/-1;margin-top:0;padding:18px 0;border-top:1px solid #e6dcd2}
+.eb-form-status{grid-column:1/-1;color:#9b483e;padding:12px 16px;background:#fff0ec;border-radius:8px;font-size:13px;line-height:1.6}.eb-form-status[hidden]{display:none}
+.upload-box{border-radius:14px;border-color:#ccb3a6;background:#fcf5ef;transition:background .2s}.upload-box:hover{background:#f6e9df}
+@media(min-width:701px) and (max-width:850px){.sidebar{width:210px!important;min-width:210px!important}}
+@media(max-width:1050px){.add-product-main .product-form{grid-template-columns:1fr}.add-product-main .product-form>.form-card:nth-of-type(2){position:static}.add-product-main .product-preview{display:grid;grid-template-columns:180px 1fr}.add-product-main .image-preview{height:180px}}
+@media(max-width:700px){.sidebar .eb-brand{margin-bottom:16px!important}.sidebar .eb-brand img{height:45px!important}.dashboard-layout>main{padding:24px 16px!important}.form-card{padding:20px}.page-header h1,.top-header h1{font-size:29px}.form-grid{grid-template-columns:1fr}.full-width{grid-column:1/-1}.add-product-main .product-preview{display:flex}.add-product-main .image-preview{height:240px}.form-actions{flex-wrap:wrap}.form-actions>*{flex:1}.sidebar a[aria-current=page]{background:#efd3cb;color:#4e3e35}}
+@media(prefers-reduced-motion:reduce){.sidebar a,.save-btn,.submit-btn,.add-product-btn{transition:none!important;transform:none!important}}
+.card-actions{flex-wrap:wrap}.card-actions a{text-decoration:none}
+@media(max-width:700px){.sidebar .logout-btn{font-size:0!important}.sidebar .logout-btn::after{content:'↪';font-size:22px}.sidebar nav a{position:relative}}

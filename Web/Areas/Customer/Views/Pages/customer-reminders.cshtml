@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<script src="../../js/eventbox-server-bridge.js?v=ns-1-b2"></script>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Event Box | Reminders</title>
+
+    <link
+        rel="stylesheet"
+        href="../customer.css/customer-reminders.css?v=annual-gift-mode-20261119-b2"
+    >
+
+
+<link rel="stylesheet" href="../customer.css/customer-navbar-clean.css?v=elora-6">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=navcompact-20261202">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../customer.css/customer-navbar-unified.css?v=unified-20261202"></head>
+
+<body>
+
+@await Html.PartialAsync("~/Areas/Customer/Views/Shared/_CustomerNavbar.cshtml")
+
+    
+
+
+    <main>
+
+        <!-- HERO -->
+
+        <section class="reminders-hero">
+
+            <div>
+
+                <span class="section-label">
+                    SPECIAL DATES
+                </span>
+
+                <h1>
+                    My Reminders
+                </h1>
+
+                <p>
+                    Save important occasions and let Event Box
+                    remind you before the special day arrives.
+                </p>
+
+            </div>
+
+            <button
+                type="button"
+                class="primary-btn"
+                id="addReminderBtn"
+            >
+                Add Reminder
+            </button>
+
+        </section>
+
+
+        <!-- STATS -->
+
+        <section class="stats-grid">
+
+            <article>
+
+                <span>
+                    Total Reminders
+                </span>
+
+                <strong id="totalReminders">
+                    0
+                </strong>
+
+            </article>
+
+
+            <article>
+
+                <span>
+                    Active
+                </span>
+
+                <strong id="activeReminders">
+                    0
+                </strong>
+
+            </article>
+
+
+            <article>
+
+                <span>
+                    Upcoming
+                </span>
+
+                <strong id="upcomingReminders">
+                    0
+                </strong>
+
+            </article>
+
+
+            <article>
+
+                <span>
+                    This Month
+                </span>
+
+                <strong id="monthReminders">
+                    0
+                </strong>
+
+            </article>
+
+        </section>
+
+
+        <!-- MAIN -->
+
+        <section class="reminders-section">
+
+            <div class="toolbar">
+
+                <div>
+
+                    <h2>
+                        Saved Occasions
+                    </h2>
+
+                    <p id="reminderSummary">
+                        0 reminders
+                    </p>
+
+                </div>
+
+
+                <div class="filters">
+
+                    <input
+                        type="search"
+                        id="reminderSearch"
+                        placeholder="Search recipient or occasion..."
+                    >
+
+                    <select id="reminderFilter">
+
+                        <option value="all">
+                            All
+                        </option>
+
+                        <option value="active">
+                            Active
+                        </option>
+
+                        <option value="paused">
+                            Paused
+                        </option>
+
+                        <option value="upcoming">
+                            Upcoming
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <div
+                class="reminders-grid"
+                id="remindersGrid"
+            >
+            </div>
+
+
+            <div
+                class="empty-state"
+                id="emptyState"
+            >
+
+                <h2>
+                    No Reminders Yet
+                </h2>
+
+                <p>
+                    Add birthdays, anniversaries and other
+                    important occasions so you never miss them.
+                </p>
+
+                <button
+                    type="button"
+                    class="primary-btn"
+                    id="emptyAddBtn"
+                >
+                    Create First Reminder
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ADD / EDIT MODAL -->
+
+    <div
+        class="modal-overlay"
+        id="reminderModal"
+    >
+
+        <div class="modal-card large-modal">
+
+            <div class="modal-heading">
+
+                <div>
+
+                    <span class="section-label">
+                        OCCASION REMINDER
+                    </span>
+
+                    <h2 id="modalTitle">
+                        Add Reminder
+                    </h2>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="close-btn"
+                    id="closeReminderModal"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <form id="reminderForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label for="recipientSelect">
+                            Recipient
+                        </label>
+
+                        <select id="recipientSelect">
+
+                            <option value="">
+                                Select recipient
+                            </option>
+
+                        </select>
+
+                        <small
+                            class="error-message"
+                            id="recipientError"
+                        ></small>
+
+                        <a
+                            href="customer-recipients.html"
+                            class="small-link"
+                        >
+                            Manage Recipients
+                        </a>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="occasionType">
+                            Occasion
+                        </label>
+
+                        <select id="occasionType">
+
+                            <option value="">
+                                Select occasion
+                            </option>
+
+                            <option value="Birthday">
+                                Birthday
+                            </option>
+
+                            <option value="Anniversary">
+                                Anniversary
+                            </option>
+
+                            <option value="Graduation">
+                                Graduation
+                            </option>
+
+                            <option value="Wedding">
+                                Wedding
+                            </option>
+
+                            <option value="Mother's Day">
+                                Mother's Day
+                            </option>
+
+                            <option value="Father's Day">
+                                Father's Day
+                            </option>
+
+                            <option value="Other">
+                                Other
+                            </option>
+
+                        </select>
+
+                        <small
+                            class="error-message"
+                            id="occasionError"
+                        ></small>
+
+                    </div>
+
+
+                    <div
+                        class="form-group full"
+                        id="customOccasionGroup"
+                    >
+
+                        <label for="customOccasion">
+                            Occasion Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="customOccasion"
+                            placeholder="Enter occasion name"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="occasionDate">
+                            Occasion Date
+                        </label>
+
+                        <input
+                            type="date"
+                            id="occasionDate"
+                        >
+
+                        <small
+                            class="error-message"
+                            id="dateError"
+                        ></small>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="reminderBudget">
+                            Gift Budget
+                        </label>
+
+                        <input
+                            type="number"
+                            id="reminderBudget"
+                            min="0"
+                            step="0.01"
+                            placeholder="Optional"
+                        >
+                        <small class="error-message" id="budgetError"></small>
+
+                    </div>
+
+                </div>
+
+                <div class="form-group full">
+                    <label class="gift-plan-toggle" for="giftPlanEnabled">
+                        <input type="checkbox" id="giftPlanEnabled">
+                        <span>Save a gift for this occasion every year</span>
+                    </label>
+                    <small class="form-help">Choose a product and decide whether you want a reminder or an annual automatic-send plan.</small>
+                </div>
+
+                <div class="form-grid" id="giftPlanFields" hidden>
+                    <div class="form-group">
+                        <label for="giftProductSelect">Annual gift</label>
+                        <select id="giftProductSelect"><option value="">Choose an available product</option></select>
+                        <small class="error-message" id="giftProductError"></small>
+                    </div>
+                    <div class="form-group" id="giftVariantGroup" hidden>
+                        <label for="giftVariantSelect">Product option</label>
+                        <select id="giftVariantSelect"><option value="">Choose an option</option></select>
+                        <small class="error-message" id="giftVariantError"></small>
+                    </div>
+                    <div class="form-group full gift-mode-group">
+                        <label for="giftDeliveryMode">How should we handle this gift each year?</label>
+                        <select id="giftDeliveryMode">
+                            <option value="Reminder">Remind me to review and order</option>
+                            <option value="Automatic">Set up annual automatic sending</option>
+                        </select>
+                        <small class="form-help">Automatic sending is a front-end preview. Scheduling, payment and delivery will be connected in the backend.</small>
+                    </div>
+                    <div class="form-grid full automatic-gift-fields" id="automaticGiftFields" hidden>
+                        <div class="form-group full">
+                            <label for="giftDeliveryAddress">Delivery address</label>
+                            <textarea id="giftDeliveryAddress" maxlength="400" placeholder="City, area, street and building details"></textarea>
+                            <small class="error-message" id="giftDeliveryAddressError"></small>
+                        </div>
+                        <div class="form-group">
+                            <label for="giftDeliveryTiming">When should it arrive?</label>
+                            <select id="giftDeliveryTiming">
+                                <option value="occasion">On the occasion date</option>
+                                <option value="1-day-before">One day before</option>
+                                <option value="2-days-before">Two days before</option>
+                                <option value="3-days-before">Three days before</option>
+                            </select>
+                            <small class="error-message" id="giftDeliveryTimingError"></small>
+                        </div>
+                        <div class="form-group">
+                            <label for="giftPaymentMethod">Saved payment method</label>
+                            <select id="giftPaymentMethod">
+                                <option value="">Choose a saved payment method</option>
+                            </select>
+                            <a href="customer-payment-methods.html" class="small-link">Manage payment methods</a>
+                            <small class="error-message" id="giftPaymentMethodError"></small>
+                        </div>
+                        <label class="automatic-gift-consent form-group full" for="automaticGiftConsent">
+                            <input type="checkbox" id="automaticGiftConsent">
+                            <span>I agree to set up this gift for annual automatic sending. I can edit or pause the plan before the occasion.</span>
+                        </label>
+                        <small class="error-message full" id="automaticGiftConsentError"></small>
+                        <small class="form-help full">This preview saves your preferences only. It will not charge a card or place an order.</small>
+                    </div>
+                </div>
+
+
+                <!-- REPEAT -->
+
+                <div class="setting-box">
+
+                    <div>
+
+                        <h3>
+                            Repeat Every Year
+                        </h3>
+
+                        <p>
+                            Automatically move this reminder
+                            to the same date each year.
+                        </p>
+
+                    </div>
+
+                    <label class="switch">
+
+                        <input
+                            type="checkbox"
+                            id="repeatYearly"
+                            checked
+                        >
+
+                        <span class="slider"></span>
+
+                    </label>
+
+                </div>
+
+
+                <!-- REMINDER DAYS -->
+
+                <div class="reminder-days">
+
+                    <h3>
+                        When should Event Box remind you?
+                    </h3>
+
+                    <p>
+                        Select one or more reminder times.
+                    </p>
+
+
+                    <div class="day-options">
+
+                        <label>
+
+                            <input
+                                type="checkbox"
+                                name="reminderDay"
+                                value="30"
+                                checked
+                            >
+
+                            <span>
+                                30 Days Before
+                            </span>
+
+                        </label>
+
+
+                        <label>
+
+                            <input
+                                type="checkbox"
+                                name="reminderDay"
+                                value="14"
+                                checked
+                            >
+
+                            <span>
+                                14 Days Before
+                            </span>
+
+                        </label>
+
+
+                        <label>
+
+                            <input
+                                type="checkbox"
+                                name="reminderDay"
+                                value="7"
+                                checked
+                            >
+
+                            <span>
+                                7 Days Before
+                            </span>
+
+                        </label>
+
+
+                        <label>
+
+                            <input
+                                type="checkbox"
+                                name="reminderDay"
+                                value="1"
+                                checked
+                            >
+
+                            <span>
+                                1 Day Before
+                            </span>
+
+                        </label>
+
+                    </div>
+
+                    <small
+                        class="error-message"
+                        id="reminderDaysError"
+                    ></small>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="reminderNotes">
+                        Notes
+                    </label>
+
+                    <textarea
+                        id="reminderNotes"
+                        maxlength="500"
+                        placeholder="Gift ideas, preferences or anything you want to remember..."
+                    ></textarea>
+
+                </div>
+
+
+                <div class="modal-actions">
+
+                    <button
+                        type="button"
+                        class="secondary-btn"
+                        id="cancelReminderBtn"
+                    >
+                        Cancel
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="primary-btn"
+                    >
+                        Save Reminder
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- DELETE MODAL -->
+
+    <div
+        class="modal-overlay"
+        id="deleteModal"
+    >
+
+        <div class="modal-card">
+
+            <h2>
+                Delete Reminder?
+            </h2>
+
+            <p>
+                This reminder will be permanently removed.
+            </p>
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="secondary-btn"
+                    id="cancelDeleteBtn"
+                >
+                    Keep Reminder
+                </button>
+
+                <button
+                    type="button"
+                    class="danger-btn"
+                    id="confirmDeleteBtn"
+                >
+                    Delete
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div
+        class="toast"
+        id="toast"
+    >
+    </div>
+
+
+    
+
+
+
+
+<script src="../../js/eventbox-core.js?v=billing-1"></script>
+<script src="../../js/eventbox-marketplace.js?v=1-b2"></script>
+<script src="../../js/eventbox-transactions.js?v=booking-2-b2"></script>
+<script src="../customer.js/customer-reminders.js?v=annual-gift-mode-20261119-b2"></script>
+<script src="../../js/eventbox-brand.js?v=navcompact-20261202"></script>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Event Box | Notifications</title>
+
+    <link
+        rel="stylesheet"
+        href="../shopowner.css/shopowner-notifications.css"
+    >
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../shopowner.css/shopowner-sidebar-unified.css?v=active-blush-20261120">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=9">
+<link rel="stylesheet" href="../shopowner.css/shopowner-studio.css?v=1">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=sidebar-797f82">
+</head>
+
+<body class="shopowner-shell">
+
+    <div class="dashboard-layout">
+
+        <aside class="sidebar">
+  <div class="logo"><h2>Event Box</h2><span>Shop Owner</span></div>
+  <nav class="sidebar-menu sidebar-nav">
+    <a class="nav-item" href="shopowner-dashboard.html"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+    <a class="nav-item" href="shopowner-products.html"><i class="fa-solid fa-box"></i><span>Products</span></a>
+    <a class="nav-item" href="shopowner-inventory.html"><i class="fa-solid fa-warehouse"></i><span>Inventory</span></a>
+    <a class="nav-item" href="shopowner-categories.html"><i class="fa-solid fa-layer-group"></i><span>Categories</span></a>
+    <a class="nav-item" href="shopowner-orders.html"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span></a>
+    <a class="nav-item" href="shopowner-reviews.html"><i class="fa-solid fa-star"></i><span>Reviews</span></a>
+    <a class="nav-item active" href="shopowner-notifications.html" aria-current="page"><i class="fa-solid fa-bell"></i><span>Notifications</span></a>
+    <a class="nav-item" href="shopowner-subscription.html"><i class="fa-solid fa-repeat"></i><span>Subscription</span></a>
+    <a class="nav-item" href="shopowner-profile.html"><i class="fa-solid fa-user"></i><span>Profile</span></a>
+  </nav>
+  <button type="button" id="logoutBtn" class="logout-btn">Logout</button>
+</aside>
+
+
+        <main class="main-content">
+
+            <header class="page-header">
+
+                <div>
+
+                    <span class="section-label">
+                        ACTIVITY CENTER
+                    </span>
+
+                    <h1>
+                        Notifications
+                    </h1>
+
+                    <p>
+                        Stay updated about new orders,
+                        bookings, reviews and account activity.
+                    </p>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="secondary-btn"
+                    id="markAllReadBtn"
+                >
+                    Mark All as Read
+                </button>
+
+            </header>
+
+
+            <!-- STATS -->
+
+            <section class="stats-grid">
+
+                <article>
+
+                    <span>
+                        Total
+                    </span>
+
+                    <strong id="totalNotifications">
+                        0
+                    </strong>
+
+                </article>
+
+
+                <article>
+
+                    <span>
+                        Unread
+                    </span>
+
+                    <strong id="unreadNotifications">
+                        0
+                    </strong>
+
+                </article>
+
+
+                <article>
+
+                    <span>
+                        Orders
+                    </span>
+
+                    <strong id="orderNotifications">
+                        0
+                    </strong>
+
+                </article>
+
+
+                <article>
+
+                    <span>
+                        Bookings
+                    </span>
+
+                    <strong id="bookingNotifications">
+                        0
+                    </strong>
+
+                </article>
+
+            </section>
+
+
+            <!-- FILTERS -->
+
+            <section class="notifications-card">
+
+                <div class="toolbar">
+
+                    <input
+                        type="search"
+                        id="notificationSearch"
+                        placeholder="Search notifications..."
+                    >
+
+
+                    <select id="typeFilter">
+
+                        <option value="all">
+                            All Types
+                        </option>
+
+                        <option value="Order">
+                            Orders
+                        </option>
+
+                        <option value="Booking">
+                            Bookings
+                        </option>
+
+                        <option value="Review">
+                            Reviews
+                        </option>
+
+                        <option value="Subscription">
+                            Subscription
+                        </option>
+
+                        <option value="Account">
+                            Account
+                        </option>
+
+                    </select>
+
+
+                    <select id="statusFilter">
+
+                        <option value="all">
+                            All Notifications
+                        </option>
+
+                        <option value="unread">
+                            Unread
+                        </option>
+
+                        <option value="read">
+                            Read
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div
+                    class="notifications-list"
+                    id="notificationsList"
+                >
+                </div>
+
+
+                <div
+                    class="empty-state"
+                    id="emptyState"
+                >
+
+                    <h2>
+                        No Notifications
+                    </h2>
+
+                    <p>
+                        New Event Box activity will appear here.
+                    </p>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <div
+        class="toast"
+        id="toast"
+    ></div>
+
+
+    
+
+
+
+
+
+<script src="../../js/eventbox-core.js?v=popup-20261103"></script>
+<script src="../../js/eventbox-marketplace.js?v=1"></script>
+<script src="../../js/eventbox-transactions.js?v=1"></script>
+<script src="../shopowner.js/shopowner-notifications.js"></script>
+<script src="../shopowner.js/shopowner-shell.js?v=shopowner-nav-unified-20261105"></script>
+<script src="../../js/eventbox-brand.js?v=5"></script>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="../../js/eventbox-server-bridge.js?v=ns-1-b2"></script>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Contact Messages | Event Box Admin</title>
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../admin.css/admin-contact-messages.css?v=b2"
+    >
+<link rel="stylesheet" href="../admin.css/admin-shell.css?v=sb-2-b2">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=elora-1">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
+    <link rel="stylesheet" href="../../Share/eventbox-dashboard-theme.css?v=3-b2">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+  <div class="logo sidebar-logo"><h2>Event Box</h2><span>Admin Panel</span></div>
+  <nav class="sidebar-menu sidebar-nav">
+    <a class="nav-item" href="admin-dashboard.html"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+    <a class="nav-item" href="admin-customers.html"><i class="fa-solid fa-users"></i><span>Customers</span></a>
+    <a class="nav-item" href="admin-providers.html?view=shop-owners"><i class="fa-solid fa-shop"></i><span>Shop Owners</span></a>
+    <a class="nav-item" href="admin-products.html"><i class="fa-solid fa-box"></i><span>Products</span></a>
+    <a class="nav-item" href="admin-services.html"><i class="fa-solid fa-bell-concierge"></i><span>Services</span></a>
+    <a class="nav-item" href="admin-orders.html"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span></a>
+    <a class="nav-item" href="admin-bookings.html"><i class="fa-solid fa-calendar-check"></i><span>Bookings</span></a>
+    <a class="nav-item" href="admin-payments.html"><i class="fa-solid fa-credit-card"></i><span>Payments</span></a>
+    <a class="nav-item" href="admin-analytics.html"><i class="fa-solid fa-chart-line"></i><span>Analytics</span></a>
+    <a class="nav-item" href="admin-subscriptions.html"><i class="fa-solid fa-repeat"></i><span>Subscriptions</span></a>
+    <a class="nav-item" href="admin-profile.html"><i class="fa-solid fa-user-shield"></i><span>Profile</span></a>
+    <a class="nav-item" href="admin-settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+  </nav>
+  <button type="button" class="logout-btn" id="logoutBtn"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</button>
+</aside>
+
+
+    <main class="main-content">
+
+        <header class="top-header">
+
+            <div>
+
+                <h1>Contact Messages</h1>
+
+                <p>
+                    Review and respond to messages submitted through the Event Box contact form.
+                </p>
+
+            </div>
+
+
+            <div class="header-admin">
+
+                <a
+                    href="admin-notifications.html"
+                    class="notification"
+                >
+                    <i class="fa-regular fa-bell"></i>
+
+                    <span id="headerUnreadCount">
+                        0
+                    </span>
+                </a>
+
+                <div class="admin-avatar-small">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+
+                <div>
+
+                    <h4 id="headerAdminName">
+                        Administrator
+                    </h4>
+
+                    <p>Super Admin</p>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-envelope"></i>
+                </div>
+
+                <div>
+                    <p>Total Messages</p>
+                    <h3 id="totalMessages">0</h3>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-envelope-open-text"></i>
+                </div>
+
+                <div>
+                    <p>Unread</p>
+                    <h3 id="unreadMessages">0</h3>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-reply"></i>
+                </div>
+
+                <div>
+                    <p>Replied</p>
+                    <h3 id="repliedMessages">0</h3>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+
+                <div>
+                    <p>Resolved</p>
+                    <h3 id="resolvedMessages">0</h3>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="messages-section">
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>Contact Inbox</h2>
+
+                    <p>
+                        Search, review and manage incoming contact requests.
+                    </p>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="mark-all-btn"
+                    id="markAllReadBtn"
+                >
+                    <i class="fa-solid fa-check-double"></i>
+                    Mark All as Read
+                </button>
+
+            </div>
+
+
+            <div class="toolbar">
+
+                <div class="search-box">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="text"
+                        id="messageSearch"
+                        placeholder="Search sender, email, subject or message..."
+                    >
+
+                </div>
+
+
+                <select id="categoryFilter">
+
+                    <option value="All">
+                        All Categories
+                    </option>
+
+                    <option value="General">
+                        General
+                    </option>
+
+                    <option value="Support">
+                        Support
+                    </option>
+
+                    <option value="Business">
+                        Business
+                    </option>
+
+                    <option value="Technical">
+                        Technical
+                    </option>
+
+                    <option value="Other">
+                        Other
+                    </option>
+
+                </select>
+
+
+                <select id="statusFilter">
+
+                    <option value="All">
+                        All Status
+                    </option>
+
+                    <option value="Unread">
+                        Unread
+                    </option>
+
+                    <option value="Read">
+                        Read
+                    </option>
+
+                    <option value="Replied">
+                        Replied
+                    </option>
+
+                    <option value="Resolved">
+                        Resolved
+                    </option>
+
+                </select>
+
+
+                <select id="sortFilter">
+
+                    <option value="Newest">
+                        Newest
+                    </option>
+
+                    <option value="Oldest">
+                        Oldest
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Sender</th>
+                            <th>Subject</th>
+                            <th>Category</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="messagesTableBody">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <div
+                class="empty-state"
+                id="emptyState"
+            >
+
+                <i class="fa-regular fa-envelope"></i>
+
+                <h3>No Contact Messages</h3>
+
+                <p>
+                    No messages match the selected search or filters.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <div
+        class="modal-overlay"
+        id="messageModal"
+    >
+
+        <div class="modal">
+
+            <div class="modal-header">
+
+                <div>
+
+                    <h2>Contact Message</h2>
+
+                    <p id="modalMessageId">
+                        Message #-
+                    </p>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="close-btn"
+                    id="closeMessageModal"
+                >
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+            </div>
+
+
+            <div class="sender-card">
+
+                <div class="sender-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <div>
+                    <h3 id="modalSender">-</h3>
+                    <p id="modalEmail">-</p>
+                    <span id="modalPhone">-</span>
+                </div>
+
+            </div>
+
+
+            <div class="detail-grid">
+
+                <div>
+                    <span>Category</span>
+                    <strong id="modalCategory">-</strong>
+                </div>
+
+                <div>
+                    <span>Status</span>
+                    <strong id="modalStatus">-</strong>
+                </div>
+
+                <div>
+                    <span>Date</span>
+                    <strong id="modalDate">-</strong>
+                </div>
+
+                <div>
+                    <span>Customer</span>
+                    <strong id="modalCustomerReference">-</strong>
+                </div>
+
+            </div>
+
+
+            <div class="message-box">
+
+                <span>Subject</span>
+
+                <h3 id="modalSubject">
+                    -
+                </h3>
+
+            </div>
+
+
+            <div class="message-box">
+
+                <span>Message</span>
+
+                <p id="modalMessageText">
+                    -
+                </p>
+
+            </div>
+
+
+            <div
+                class="previous-reply"
+                id="previousReplyBox"
+            >
+
+                <span>Previous Admin Reply</span>
+
+                <p id="previousReplyText">
+                    -
+                </p>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="messageStatus">
+                    Status
+                </label>
+
+                <select id="messageStatus">
+
+                    <option value="Unread">
+                        Unread
+                    </option>
+
+                    <option value="Read">
+                        Read
+                    </option>
+
+                    <option value="Replied">
+                        Replied
+                    </option>
+
+                    <option value="Resolved">
+                        Resolved
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="adminReply">
+                    Admin Reply
+                </label>
+
+                <textarea
+                    id="adminReply"
+                    rows="5"
+                    maxlength="600"
+                    placeholder="Write a reply..."
+                ></textarea>
+
+            </div>
+
+
+            <div class="modal-actions">
+
+                <a
+                    href="#"
+                    class="customer-btn"
+                    id="viewCustomerBtn"
+                >
+                    <i class="fa-solid fa-user"></i>
+                    View Customer
+                </a>
+
+
+                <button
+                    type="button"
+                    class="save-btn"
+                    id="saveMessageBtn"
+                >
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    Save
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div
+        class="modal-overlay"
+        id="deleteModal"
+    >
+
+        <div class="modal small-modal">
+
+            <div class="delete-icon">
+                <i class="fa-solid fa-trash"></i>
+            </div>
+
+            <h2>Delete Message?</h2>
+
+            <p>
+                This contact message will be permanently removed.
+            </p>
+
+
+            <div class="delete-actions">
+
+                <button
+                    type="button"
+                    class="cancel-delete-btn"
+                    id="cancelDeleteBtn"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="button"
+                    class="confirm-delete-btn"
+                    id="confirmDeleteBtn"
+                >
+                    Delete
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div
+        class="toast"
+        id="toast"
+    >
+
+        <i class="fa-solid fa-circle-check"></i>
+
+        <span id="toastMessage">
+            Message updated successfully.
+        </span>
+
+    </div>
+
+
+    
+
+
+
+
+<script src="../../js/eventbox-core.js?v=billing-1"></script>
+<script src="../../js/eventbox-marketplace.js?v=1-b2"></script>
+<script src="../../js/eventbox-transactions.js?v=booking-2-b2"></script>
+<script src="../admin.js/admin-contact-messages.js?v=b2"></script>
+<script src="../admin.js/admin-shell.js?v=popup-mode-1-b2"></script>
+<script src="../../js/eventbox-brand.js?v=chat-1"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,665 @@
+:root {
+    --bg: #F6E9E5;
+    --powder: #F2DFDB;
+    --rose: #DEBAB6;
+    --text: #700B12;
+    --muted: #6B6260;
+    --accent: #A65B60;
+    --accent-dark: #700B12;
+    --border: #E5D5CE;
+    --white: #FFFFFF;
+
+    --success: #527A45;
+    --warning: #A65B60;
+    --danger: #A62C35;
+    --info: #8C2633;
+}
+
+
+* {
+    box-sizing: border-box;
+}
+
+
+body {
+    margin: 0;
+
+    background: var(--bg);
+
+    color: var(--text);
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+}
+
+
+input,
+select {
+    font: inherit;
+}
+
+
+.navbar {
+    min-height: 88px;
+
+    padding: 0 5%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 25px;
+
+    background: var(--white);
+
+    border-bottom:
+        1px solid
+        var(--border);
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 100;
+}
+
+
+.logo {
+    color: var(--text);
+
+    text-decoration: none;
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size: 27px;
+
+    font-weight: 700;
+}
+
+
+.nav-links,
+.nav-actions {
+    display: flex;
+    align-items: center;
+
+    gap: 24px;
+}
+
+
+.nav-links a,
+.nav-actions a {
+    color: var(--text);
+
+    text-decoration: none;
+
+    font-size: 14px;
+}
+
+
+.nav-links a:hover,
+.nav-actions a:hover {
+    color: var(--accent-dark);
+}
+
+
+.bookings-hero {
+    padding:
+        80px
+        6%;
+
+    text-align: center;
+
+    background:
+        linear-gradient(
+            135deg,
+            #F6E9E5,
+            #F2DFDB
+        );
+}
+
+
+.section-label {
+    display: block;
+
+    margin-bottom: 12px;
+
+    color: var(--accent-dark);
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 3px;
+}
+
+
+.bookings-hero h1 {
+    margin:
+        0
+        0
+        15px;
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size:
+        clamp(
+            45px,
+            6vw,
+            66px
+        );
+
+    font-weight: 500;
+}
+
+
+.bookings-hero p {
+    max-width: 650px;
+
+    margin: 0 auto;
+
+    color: var(--muted);
+
+    line-height: 1.7;
+}
+
+
+.bookings-section {
+    width: min(
+        1180px,
+        90%
+    );
+
+    margin:
+        70px
+        auto
+        100px;
+}
+
+
+.bookings-toolbar {
+    margin-bottom: 30px;
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+
+    gap: 25px;
+}
+
+
+.bookings-toolbar h2 {
+    margin:
+        0
+        0
+        7px;
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size: 36px;
+
+    font-weight: 500;
+}
+
+
+.bookings-toolbar p {
+    margin: 0;
+
+    color: var(--muted);
+}
+
+
+.filters {
+    display: flex;
+
+    gap: 10px;
+}
+
+
+.filters input,
+.filters select {
+    padding:
+        11px
+        13px;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius: 11px;
+
+    background: var(--white);
+
+    color: var(--text);
+
+    outline: none;
+}
+
+
+.filters input {
+    min-width: 250px;
+}
+
+
+.filters input:focus,
+.filters select:focus {
+    border-color: var(--accent);
+}
+
+
+.bookings-list {
+    display: grid;
+
+    gap: 18px;
+}
+
+
+.booking-card {
+    padding: 25px;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius: 20px;
+
+    background: var(--white);
+}
+
+
+.booking-top {
+    padding-bottom: 18px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+
+    gap: 20px;
+
+    border-bottom:
+        1px solid
+        var(--border);
+}
+
+
+.booking-title {
+    margin:
+        0
+        0
+        7px;
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size: 24px;
+}
+
+
+.booking-provider {
+    color: var(--muted);
+
+    font-size: 13px;
+}
+
+
+.status-badge {
+    padding:
+        7px
+        12px;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    text-transform: capitalize;
+}
+
+
+.status-pending {
+    background:
+        rgba(166,91,96,
+            0.12
+        );
+
+    color: var(--warning);
+}
+
+
+.status-confirmed {
+    background:
+        rgba(148,133,128,
+            0.12
+        );
+
+    color: var(--info);
+}
+
+
+.status-completed {
+    background:
+        rgba(104, 132, 111,
+            0.12
+        );
+
+    color: var(--success);
+}
+
+
+.status-cancelled {
+    background:
+        rgba(166,44,53,
+            0.1
+        );
+
+    color: var(--danger);
+}
+
+
+.status-reschedule-requested {
+    background: var(--powder);
+
+    color: var(--accent-dark);
+}
+
+
+.booking-body {
+    padding:
+        20px
+        0;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            4,
+            minmax(0, 1fr)
+        );
+
+    gap: 20px;
+}
+
+
+.booking-info span {
+    display: block;
+
+    margin-bottom: 6px;
+
+    color: var(--muted);
+
+    font-size: 12px;
+}
+
+
+.booking-info strong {
+    font-size: 14px;
+}
+
+
+.booking-actions {
+    padding-top: 20px;
+
+    display: flex;
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    border-top:
+        1px solid
+        var(--border);
+}
+
+
+.primary-btn,
+.secondary-btn {
+    display: inline-block;
+
+    padding:
+        11px
+        18px;
+
+    border-radius: 10px;
+
+    text-decoration: none;
+
+    font-size: 13px;
+
+    font-weight: 700;
+}
+
+
+.primary-btn {
+    background: var(--accent);
+
+    color: var(--white);
+}
+
+
+.primary-btn:hover {
+    background: var(--accent-dark);
+}
+
+
+.secondary-btn {
+    border:
+        1px solid
+        var(--border);
+
+    background: var(--white);
+
+    color: var(--text);
+}
+
+
+.secondary-btn:hover {
+    background: var(--powder);
+}
+
+
+.empty-state {
+    display: none;
+
+    padding:
+        80px
+        20px;
+
+    text-align: center;
+}
+
+
+.empty-state h2 {
+    margin:
+        0
+        0
+        12px;
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size: 35px;
+
+    font-weight: 500;
+}
+
+
+.empty-state p {
+    margin:
+        0
+        0
+        25px;
+
+    color: var(--muted);
+}
+
+
+@media (max-width: 950px) {
+
+    .nav-links {
+        display: none;
+    }
+
+
+    .bookings-toolbar {
+        align-items: stretch;
+
+        flex-direction: column;
+    }
+
+
+    .booking-body {
+        grid-template-columns:
+            repeat(
+                2,
+                minmax(0, 1fr)
+            );
+    }
+
+}
+
+
+@media (max-width: 650px) {
+
+    .nav-actions a:not(:last-child) {
+        display: none;
+    }
+
+
+    .filters {
+        flex-direction: column;
+    }
+
+
+    .filters input {
+        min-width: 0;
+
+        width: 100%;
+    }
+
+
+    .booking-top {
+        flex-direction: column;
+    }
+
+
+    .booking-body {
+        grid-template-columns: 1fr;
+    }
+
+
+    .booking-actions {
+        flex-direction: column;
+    }
+
+
+    .booking-actions a {
+        text-align: center;
+    }
+
+}
+
+/* ===== My Account layout (reference design) ===== */
+body:has(.account-page){background:linear-gradient(180deg,#F2DFDB,#EEF2F5) fixed!important}
+.account-page{max-width:1440px;margin:0 auto;padding:36px max(3vw,20px) 64px}
+.account-page .profile-layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:32px;align-items:start;margin:0;padding:0;max-width:none}
+.account-page .account-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:4px;padding:28px 18px;background:#FFFFFF!important;border:1px solid #E5D5CE!important;border-radius:22px!important;box-shadow:0 10px 30px rgba(75,0,0,.06)!important}
+.account-page .account-side-title{font:600 26px "Playfair Display",Georgia,serif;color:#4B0000;margin:0 0 14px 16px}
+.account-page .account-side a{display:flex!important;align-items:center;gap:16px;padding:13px 18px!important;border-radius:12px!important;color:#4B0000!important;font:500 17px "DM Sans",Arial,sans-serif!important;text-decoration:none;background:transparent!important;border:0!important;transition:background .18s}
+.account-page .account-side a i{width:22px;text-align:center;font-size:18px;color:#700B12}
+.account-page .account-side a:hover{background:#F2DFDB!important}
+.account-page .account-side a.active{background:#DEBAB6!important;font-weight:600!important}
+@media(max-width:960px){.account-page .profile-layout{grid-template-columns:1fr}.account-page .account-side{position:static;flex-direction:row;overflow-x:auto;padding:14px;gap:6px}.account-page .account-side-title{display:none}.account-page .account-side a{white-space:nowrap;font-size:15px!important;padding:10px 14px!important}}
+
+/* ===== My Bookings (account design) ===== */
+.account-page .bookings-card{--primary:#700B12;--text-primary:#30203F;--text-secondary:#786D80;--border-color:#E5DCE5;background:#FAF0EB;border:1px solid #E5D5CE;border-radius:22px;box-shadow:0 10px 30px rgba(75,0,0,.06);padding:32px 36px 36px;min-width:0}
+.account-page .bookings-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:22px}
+.account-page .bookings-head h1{font:600 clamp(28px,3vw,36px) "Playfair Display",Georgia,serif;color:#4B0000;margin:0 0 6px}
+.account-page .bookings-head p{color:#6B6260;font:400 17px "DM Sans",Arial,sans-serif;margin:0}
+.account-page .explore-btn{display:inline-flex;align-items:center;gap:10px;background:#A65B60;color:#FFFFFF!important;border-radius:12px;padding:13px 22px;font:600 16px "DM Sans",Arial,sans-serif;text-decoration:none;white-space:nowrap;box-shadow:0 8px 18px rgba(112,11,18,.2);transition:background .18s}
+.account-page .explore-btn:hover{background:#700B12}
+.account-page .bookings-tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.account-page .bookings-tab{border:0;border-radius:999px;background:#F6E9E5;color:#4B0000;font:500 15px "DM Sans",Arial,sans-serif;padding:9px 18px;cursor:pointer;transition:background .18s}
+.account-page .bookings-tab:hover{background:#E3E9EE}
+.account-page .bookings-tab.active{background:#A65B60;color:#FFFFFF}
+.account-page .bookings-toolbar{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.account-page .booking-search-field{position:relative;flex:1;margin:0}
+.account-page .booking-search-field i{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:#4B0000}
+.account-page .booking-search-field input{width:100%;height:48px;border:1px solid #DDE3E9;border-radius:12px;background:#FFFFFF;color:#4B0000;font:400 15px "DM Sans",Arial,sans-serif;padding:0 16px 0 44px}
+.account-page .bookings-summary{margin:0;color:#6B6260;font:500 14px "DM Sans",Arial,sans-serif;white-space:nowrap}
+.account-page .bookings-state{display:flex;align-items:center;gap:12px;padding:28px;border:1px dashed #E5D5CE;border-radius:16px;color:#6B6260;font:500 15px "DM Sans",Arial,sans-serif}
+.account-page .bookings-state.error{border-style:solid;border-color:#F0D2D2;background:#FBF0F0;color:#7E1F27}
+.account-page .spinner{width:20px;height:20px;border:3px solid #DEBAB6;border-top-color:#A65B60;border-radius:50%;animation:eb-spin .8s linear infinite}
+@keyframes eb-spin{to{transform:rotate(360deg)}}
+.account-page .bookings-list{display:grid;gap:16px}
+.account-page .booking-card{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:22px;align-items:stretch;background:#FFFFFF;border:1px solid #E5D5CE;border-radius:18px;box-shadow:0 4px 14px rgba(75,0,0,.05);padding:16px}
+.account-page .booking-media{border-radius:12px;overflow:hidden;background:#F2DFDB;display:grid;place-items:center;color:#A65B60;font-size:34px;min-height:130px}
+.account-page .booking-media img{width:100%;height:100%;object-fit:cover;display:block}
+.account-page .booking-info{min-width:0;display:flex;flex-direction:column;gap:4px;padding:4px 0}
+.account-page .booking-category{align-self:flex-start;background:#F2DFDB;color:#700B12;border-radius:999px;padding:3px 12px;font:600 12px "DM Sans",Arial,sans-serif;letter-spacing:.3px}
+.account-page .booking-info h3{font:700 20px "DM Sans",Arial,sans-serif;color:#4B0000;margin:4px 0 0}
+.account-page .booking-ref{margin:0;color:#6B6260;font:500 13px "DM Sans",Arial,sans-serif}
+.account-page .booking-meta{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px}
+.account-page .booking-meta li{display:flex;align-items:center;gap:9px;color:#700B12;font:400 14px "DM Sans",Arial,sans-serif;min-width:0;overflow-wrap:anywhere}
+.account-page .booking-meta i{width:16px;color:#A65B60;text-align:center;flex:none}
+.account-page .booking-meta .muted{color:#6B6260}
+.account-page .booking-side{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:10px;min-width:220px;text-align:right}
+.account-page .booking-status{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:10px;font:600 14px "DM Sans",Arial,sans-serif}
+.account-page .status-pending{background:#FBF1DE;color:#8A6420}
+.account-page .status-confirmed{background:#E4F1EA;color:#3E5E34}
+.account-page .status-in-progress{background:#F2DFDB;color:#700B12}
+.account-page .status-completed{background:#F2DFDB;color:#700B12}
+.account-page .status-rejected,.account-page .status-cancelled{background:#F6E4E4;color:#7E1F27}
+.account-page .booking-price{font:700 18px "DM Sans",Arial,sans-serif;color:#4B0000}
+.account-page .booking-price.tba{font:500 13px "DM Sans",Arial,sans-serif;color:#6B6260;max-width:200px}
+.account-page .booking-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+.account-page .booking-actions a,.account-page .booking-actions button{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 14px;border-radius:10px;font:500 14px "DM Sans",Arial,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+.account-page .action-primary{background:#700B12;border:1px solid #700B12;color:#FFFFFF!important}
+.account-page .action-primary:hover{background:#700B12}
+.account-page .action-secondary,.account-page .secondary-action{background:#FFFFFF;border:1px solid #DEBAB6;color:#4B0000!important}
+.account-page .action-secondary:hover,.account-page .secondary-action:hover{background:#F2F5F7}
+.account-page .action-danger{background:#FFFFFF;border:1px solid #E8C6C6;color:#7E1F27}
+.account-page .action-danger:hover{background:#FBF0F0}
+.account-page .action-danger:disabled{opacity:.55;cursor:not-allowed}
+.account-page .bookings-empty{text-align:center;padding:48px 20px;border:1px dashed #E5D5CE;border-radius:18px;background:#FFFFFF}
+.account-page .bookings-empty .empty-icon{width:72px;height:72px;margin:0 auto 14px;border-radius:20px;display:grid;place-items:center;background:#F2DFDB;color:#700B12;font-size:30px}
+.account-page .bookings-empty h2{font:600 24px "Playfair Display",Georgia,serif;color:#4B0000;margin:0 0 8px}
+.account-page .bookings-empty p{color:#6B6260;font:400 15px "DM Sans",Arial,sans-serif;margin:0 auto 18px;max-width:420px}
+.account-page .secondary-action{height:42px;padding:0 18px;border-radius:10px;font:500 15px "DM Sans",Arial,sans-serif;cursor:pointer}
+.account-page [hidden]{display:none!important}
+@media(max-width:1180px){.account-page .booking-card{grid-template-columns:120px minmax(0,1fr)}.account-page .booking-side{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center;min-width:0;text-align:left;border-top:1px solid #E5D5CE;padding-top:12px}.account-page .booking-actions{margin-left:auto}}
+@media(max-width:760px){.account-page .bookings-card{padding:22px 16px}.account-page .bookings-head{flex-direction:column}.account-page .bookings-toolbar{flex-direction:column;align-items:stretch}.account-page .booking-card{grid-template-columns:1fr}.account-page .booking-media{min-height:150px}.account-page .booking-meta{grid-template-columns:1fr}.account-page .booking-actions{margin-left:0;justify-content:flex-start}.account-page .booking-actions a,.account-page .booking-actions button{flex:1 1 auto}.account-page .bookings-tab{font-size:13px;padding:7px 12px}}
+.account-page .profile-layout{max-width:none!important;width:100%!important;margin:0!important}
+/* Actions sit in their own row under the booking details. */
+.account-page .booking-card{grid-template-columns:150px minmax(0,1fr) auto;grid-template-areas:"media info side" "media actions actions"}
+.account-page .booking-media{grid-area:media}.account-page .booking-info{grid-area:info}.account-page .booking-side{grid-area:side;justify-content:flex-start;min-width:180px}
+.account-page .booking-actions{grid-area:actions;justify-content:flex-end;border-top:1px solid #E5D5CE;padding-top:12px}
+.account-page .booking-meta{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+@media(max-width:1180px){.account-page .booking-card{grid-template-columns:120px minmax(0,1fr);grid-template-areas:"media info" "side side" "actions actions"}.account-page .booking-side{flex-direction:row;align-items:center;justify-content:space-between;border-top:0;padding-top:0}}
+@media(max-width:760px){.account-page .booking-card{grid-template-columns:1fr;grid-template-areas:"media" "info" "side" "actions"}.account-page .booking-actions{justify-content:flex-start}}
+/* Booking details page */
+.account-page .details-back{display:inline-flex;align-items:center;gap:8px;color:#700B12!important;font:600 14px "DM Sans",Arial,sans-serif;text-decoration:none;margin-bottom:18px}
+.account-page .details-top{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:20px;align-items:center;padding-bottom:22px;border-bottom:1px solid #E5D5CE}
+.account-page .details-media{width:120px;height:110px;border-radius:14px;overflow:hidden;background:#F2DFDB;display:grid;place-items:center;color:#A65B60;font-size:34px}
+.account-page .details-media img{width:100%;height:100%;object-fit:cover}
+.account-page .details-title h1{font:600 clamp(24px,2.6vw,32px) "Playfair Display",Georgia,serif;color:#4B0000;margin:6px 0 4px}
+.account-page .details-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}
+.account-page .detail-row{display:flex;align-items:center;gap:18px;padding:18px 0;border-bottom:1px solid #E5D5CE}
+.account-page .detail-icon{flex:0 0 46px;height:46px;border-radius:12px;display:grid;place-items:center;background:#F2DFDB;color:#700B12;font-size:18px}
+.account-page .detail-label{display:block;color:#6B6260;font:500 14px "DM Sans",Arial,sans-serif;margin-bottom:4px}
+.account-page .detail-row strong{color:#4B0000;font:600 16px "DM Sans",Arial,sans-serif}
+.account-page .details-notes,.account-page .details-history{margin-top:22px}
+.account-page .details-notes p{margin:0;color:#700B12;font:400 15px/1.6 "DM Sans",Arial,sans-serif;white-space:pre-line}
+.account-page .details-history ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.account-page .details-history li{display:flex;flex-wrap:wrap;gap:4px 14px;padding:10px 14px;border-radius:10px;background:#F6E9E5;font:400 14px "DM Sans",Arial,sans-serif;color:#700B12}
+.account-page .details-history li strong{color:#4B0000}.account-page .details-history li em{flex-basis:100%;color:#6B6260}
+.account-page .details-actions{border-top:0;padding-top:0;margin-top:24px;justify-content:flex-start}
+@media(max-width:760px){.account-page .details-top{grid-template-columns:1fr}.account-page .details-media{width:100%;height:160px}.account-page .details-grid{grid-template-columns:1fr}}

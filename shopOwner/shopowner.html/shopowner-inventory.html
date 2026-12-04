@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Event Box | Inventory</title>
+
+        <link rel="stylesheet" href="../shopowner.css/shopowner-inventory.css?v=inventory-reference-20261121">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../shopowner.css/shopowner-sidebar-unified.css?v=active-blush-20261120">
+<link rel="stylesheet" href="../shopowner.css/shopowner-inventory-layout.css?v=remove-global-search-20261121">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=9">
+<link rel="stylesheet" href="../shopowner.css/shopowner-studio.css?v=1">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=sidebar-797f82">
+</head>
+
+<body class="shopowner-inventory-page shopowner-shell">
+    <div class="dashboard-layout">
+
+        <aside class="sidebar">
+  <div class="logo"><h2>Event Box</h2><span>Shop Owner</span></div>
+  <nav class="sidebar-menu sidebar-nav">
+    <a class="nav-item" href="shopowner-dashboard.html"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+    <a class="nav-item" href="shopowner-products.html"><i class="fa-solid fa-box"></i><span>Products</span></a>
+    <a class="nav-item active" href="shopowner-inventory.html" aria-current="page"><i class="fa-solid fa-warehouse"></i><span>Inventory</span></a>
+    <a class="nav-item" href="shopowner-categories.html"><i class="fa-solid fa-layer-group"></i><span>Categories</span></a>
+    <a class="nav-item" href="shopowner-orders.html"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span></a>
+    <a class="nav-item" href="shopowner-reviews.html"><i class="fa-solid fa-star"></i><span>Reviews</span></a>
+    <a class="nav-item" href="shopowner-notifications.html"><i class="fa-solid fa-bell"></i><span>Notifications</span></a>
+    <a class="nav-item" href="shopowner-subscription.html"><i class="fa-solid fa-repeat"></i><span>Subscription</span></a>
+    <a class="nav-item" href="shopowner-profile.html"><i class="fa-solid fa-user"></i><span>Profile</span></a>
+  </nav>
+  <button type="button" id="logoutBtn" class="logout-btn">Logout</button>
+</aside>
+
+        <main class="main-content">
+
+            <header class="inventory-topbar">
+                <div class="inventory-owner-profile">
+                    <a href="shopowner-notifications.html" class="inventory-notification" aria-label="Notifications"><i class="fa-regular fa-bell" aria-hidden="true"></i></a>
+                    <span class="inventory-avatar" id="ownerAvatar" aria-hidden="true">S</span>
+                    <span class="inventory-owner-copy"><strong id="ownerName">Shop Owner</strong><small id="ownerBusiness">Store information</small></span>
+                    <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                </div>
+            </header>
+
+            <header class="page-header">
+                <div>
+                    <span class="section-label">STOCK MANAGEMENT</span>
+                    <h1>Inventory</h1>
+
+                </div>
+
+                <a href="shopowner-add-product.html" class="primary-btn">
+                    Add Product
+                </a>
+            </header>
+
+            <section class="stats-grid" aria-label="Inventory overview">
+                <article class="stat-card">
+                    <span>Total Products</span>
+                    <strong id="totalProducts">0</strong>
+                </article>
+
+                <article class="stat-card">
+                    <span>Available Units</span>
+                    <strong id="totalUnits">0</strong>
+                </article>
+
+                <article class="stat-card warning">
+                    <span>Low Stock</span>
+                    <strong id="lowStockCount">0</strong>
+                </article>
+
+                <article class="stat-card danger">
+                    <span>Out of Stock</span>
+                    <strong id="outOfStockCount">0</strong>
+                </article>
+            </section>
+
+            <section class="inventory-workspace">
+                <div class="inventory-toolbar">
+                    <label class="inventory-search">
+                        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                        <input type="search" id="inventorySearch" placeholder="Search products..." aria-label="Search products">
+                    </label>
+                    <select id="categoryFilter" aria-label="Filter by category"><option value="">All Categories</option></select>
+                    <select id="stockFilter" aria-label="Filter by stock status">
+                        <option value="all">All Status</option><option value="available">In Stock</option><option value="low">Low Stock</option><option value="out">Out of Stock</option><option value="invalid">Needs Correction</option>
+                    </select>
+                    <select id="inventorySort" aria-label="Sort products"><option value="newest">Newest</option><option value="oldest">Oldest</option><option value="name">Name A–Z</option><option value="stock-low">Stock: Low to High</option><option value="stock-high">Stock: High to Low</option></select>
+                    <div class="inventory-view-switch" role="group" aria-label="Inventory view">
+                        <button type="button" class="inventory-view-toggle active" data-view="grid" aria-pressed="true"><i class="fa-solid fa-grip" aria-hidden="true"></i> Grid</button>
+                        <button type="button" class="inventory-view-toggle" data-view="list" aria-pressed="false"><i class="fa-solid fa-list" aria-hidden="true"></i> List</button>
+                    </div>
+                </div>
+
+                <p
+                    id="inventoryMessage"
+                    class="message"
+                    role="status"
+                    aria-live="polite"
+                    hidden
+                ></p>
+
+                <p id="resultsCount" class="results-count"></p>
+
+                <div id="inventoryGrid" class="inventory-grid" aria-live="polite"></div>
+
+                <div id="inventoryTableView" class="table-wrapper" hidden>
+                    <table>
+                        <caption class="sr-only">
+                            Product inventory and stock quantities
+                        </caption>
+
+                        <thead>
+                            <tr>
+                                <th scope="col">Product</th>
+                                <th scope="col">Category</th>
+                                <th scope="col">Price</th>
+                                <th scope="col">Current Stock</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Update Stock</th>
+                                <th scope="col">Details</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="inventoryTable"></tbody>
+                    </table>
+                </div>
+
+            </section>
+
+        </main>
+    </div>
+
+    
+
+
+
+
+
+<script src="../../js/eventbox-core.js?v=popup-20261103"></script>
+<script src="../../js/eventbox-marketplace.js?v=1"></script>
+<script src="../../js/eventbox-transactions.js?v=1"></script>
+<script src="../shopowner.js/shopowner-product-repository.js?v=2"></script>
+<script src="../shopowner.js/shopowner-inventory.js?v=remove-global-search-20261121"></script>
+<script src="../shopowner.js/shopowner-shell.js?v=shopowner-nav-unified-20261105"></script>
+<script src="../../js/eventbox-brand.js?v=5"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

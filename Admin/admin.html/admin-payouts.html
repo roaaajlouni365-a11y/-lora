@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Shop Owner Payouts | Event Box Admin</title>
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../admin.css/admin-payouts.css"
+    >
+<link rel="stylesheet" href="../admin.css/admin-shell.css?v=1">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=9">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=sidebar-797f82">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+  <div class="logo sidebar-logo"><h2>Event Box</h2><span>Admin Panel</span></div>
+  <nav class="sidebar-menu sidebar-nav">
+    <a class="nav-item" href="admin-dashboard.html"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+    <a class="nav-item" href="admin-customers.html"><i class="fa-solid fa-users"></i><span>Customers</span></a>
+    <a class="nav-item" href="admin-providers.html?view=shop-owners"><i class="fa-solid fa-shop"></i><span>Shop Owners</span></a>
+    <a class="nav-item" href="admin-products.html"><i class="fa-solid fa-box"></i><span>Products</span></a>
+    <a class="nav-item" href="admin-services.html"><i class="fa-solid fa-bell-concierge"></i><span>Services</span></a>
+    <a class="nav-item" href="admin-orders.html"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span></a>
+    <a class="nav-item" href="admin-bookings.html"><i class="fa-solid fa-calendar-check"></i><span>Bookings</span></a>
+    <a class="nav-item" href="admin-payments.html"><i class="fa-solid fa-credit-card"></i><span>Payments</span></a>
+    <a class="nav-item" href="admin-analytics.html"><i class="fa-solid fa-chart-line"></i><span>Analytics</span></a>
+    <a class="nav-item" href="admin-subscriptions.html"><i class="fa-solid fa-repeat"></i><span>Subscriptions</span></a>
+    <a class="nav-item" href="admin-profile.html"><i class="fa-solid fa-user-shield"></i><span>Profile</span></a>
+    <a class="nav-item" href="admin-settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+  </nav>
+  <button type="button" class="logout-btn" id="logoutBtn"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</button>
+</aside>
+
+
+    <main class="main-content">
+
+        <header class="top-header">
+
+            <div class="header-left">
+
+                <a
+                    href="admin-payments.html"
+                    class="back-btn"
+                >
+                    <i class="fa-solid fa-arrow-left"></i>
+                </a>
+
+                <div>
+
+                    <h1>Shop Owner Payouts</h1>
+
+                    <p>
+                        Manage shop owner earnings and payout transactions.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="header-actions">
+
+                <button
+                    type="button"
+                    class="create-btn"
+                    id="createPayoutBtn"
+                >
+                    <i class="fa-solid fa-plus"></i>
+                    Create Payout
+                </button>
+
+
+                <div class="header-admin">
+
+                    <a
+                        href="admin-notifications.html"
+                        class="notification"
+                    >
+                        <i class="fa-regular fa-bell"></i>
+                        <span>3</span>
+                    </a>
+
+                    <div class="admin-avatar-small">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+
+                    <div>
+
+                        <h4 id="headerAdminName">
+                            Administrator
+                        </h4>
+
+                        <p>Super Admin</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-money-bill-transfer"></i>
+                </div>
+
+                <div>
+                    <p>Total Payouts</p>
+                    <h3 id="totalPayouts">0</h3>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-clock"></i>
+                </div>
+
+                <div>
+                    <p>Pending Amount</p>
+                    <h3 id="pendingAmount">JD 0.00</h3>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+
+                <div>
+                    <p>Paid Amount</p>
+                    <h3 id="paidAmount">JD 0.00</h3>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-store"></i>
+                </div>
+
+                <div>
+                    <p>Shop Owners Paid</p>
+                    <h3 id="providersPaid">0</h3>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="payouts-section">
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>Payout Transactions</h2>
+
+                    <p>
+                        Review pending, completed and failed shop owner payouts.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="toolbar">
+
+                <div class="search-box">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="text"
+                        id="payoutSearch"
+                        placeholder="Search payout, shop owner or reference..."
+                    >
+
+                </div>
+
+
+                <select id="statusFilter">
+
+                    <option value="All">
+                        All Status
+                    </option>
+
+                    <option value="Pending">
+                        Pending
+                    </option>
+
+                    <option value="Processing">
+                        Processing
+                    </option>
+
+                    <option value="Paid">
+                        Paid
+                    </option>
+
+                    <option value="Failed">
+                        Failed
+                    </option>
+
+                </select>
+
+
+                <select id="methodFilter">
+
+                    <option value="All">
+                        All Methods
+                    </option>
+
+                    <option value="Bank Transfer">
+                        Bank Transfer
+                    </option>
+
+                    <option value="Wallet">
+                        Wallet
+                    </option>
+
+                    <option value="Cash">
+                        Cash
+                    </option>
+
+                </select>
+
+
+                <select id="sortFilter">
+
+                    <option value="Newest">
+                        Newest
+                    </option>
+
+                    <option value="Oldest">
+                        Oldest
+                    </option>
+
+                    <option value="Highest">
+                        Highest Amount
+                    </option>
+
+                    <option value="Lowest">
+                        Lowest Amount
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Payout</th>
+                            <th>Shop Owner</th>
+                            <th>Gross</th>
+                            <th>Commission</th>
+                            <th>Net Amount</th>
+                            <th>Method</th>
+                            <th>Status</th>
+                            <th>Reference</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="payoutsTableBody">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <div
+                class="empty-state"
+                id="emptyState"
+            >
+
+                <i class="fa-solid fa-money-bill-transfer"></i>
+
+                <h3>No Payouts Found</h3>
+
+                <p>
+                    No payout transactions match the selected filters.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <div
+        class="modal-overlay"
+        id="payoutModal"
+    >
+
+        <div class="modal">
+
+            <div class="modal-header">
+
+                <div>
+
+                    <h2>Create Shop Owner Payout</h2>
+
+                    <p>
+                        Calculate and record a shop owner payout.
+                    </p>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="close-btn"
+                    id="closePayoutModal"
+                >
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="providerSelect">
+                    Shop Owner
+                </label>
+
+                <select id="providerSelect">
+
+                    <option value="">
+                        Select shop owner
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="provider-summary">
+
+                <div>
+                    <span>Gross Earnings</span>
+                    <strong id="grossEarnings">JD 0.00</strong>
+                </div>
+
+                <div>
+                    <span>Commission</span>
+                    <strong id="commissionValue">JD 0.00</strong>
+                </div>
+
+                <div>
+                    <span>Net Payout</span>
+                    <strong id="netPayout">JD 0.00</strong>
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="payoutMethod">
+                    Payout Method
+                </label>
+
+                <select id="payoutMethod">
+
+                    <option value="Bank Transfer">
+                        Bank Transfer
+                    </option>
+
+                    <option value="Wallet">
+                        Wallet
+                    </option>
+
+                    <option value="Cash">
+                        Cash
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="payoutStatus">
+                    Status
+                </label>
+
+                <select id="payoutStatus">
+
+                    <option value="Pending">
+                        Pending
+                    </option>
+
+                    <option value="Processing">
+                        Processing
+                    </option>
+
+                    <option value="Paid">
+                        Paid
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="payoutReference">
+                    Reference
+                </label>
+
+                <input
+                    type="text"
+                    id="payoutReference"
+                    placeholder="Example: TXN-2026-001"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="payoutNote">
+                    Admin Note
+                </label>
+
+                <textarea
+                    id="payoutNote"
+                    rows="4"
+                    maxlength="300"
+                    placeholder="Optional payout note..."
+                ></textarea>
+
+            </div>
+
+
+            <div
+                class="form-error"
+                id="formError"
+            ></div>
+
+
+            <button
+                type="button"
+                class="save-btn"
+                id="savePayoutBtn"
+            >
+                <i class="fa-solid fa-floppy-disk"></i>
+                Save Payout
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div
+        class="modal-overlay"
+        id="detailsModal"
+    >
+
+        <div class="modal">
+
+            <div class="modal-header">
+
+                <div>
+
+                    <h2>Payout Details</h2>
+
+                    <p id="detailPayoutId">
+                        Payout #-
+                    </p>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="close-btn"
+                    id="closeDetailsModal"
+                >
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+            </div>
+
+
+            <div class="details-grid">
+
+                <div>
+                    <span>Shop Owner</span>
+                    <strong id="detailProvider">-</strong>
+                </div>
+
+                <div>
+                    <span>Gross Amount</span>
+                    <strong id="detailGross">-</strong>
+                </div>
+
+                <div>
+                    <span>Commission</span>
+                    <strong id="detailCommission">-</strong>
+                </div>
+
+                <div>
+                    <span>Net Amount</span>
+                    <strong id="detailNet">-</strong>
+                </div>
+
+                <div>
+                    <span>Method</span>
+                    <strong id="detailMethod">-</strong>
+                </div>
+
+                <div>
+                    <span>Status</span>
+                    <strong id="detailStatus">-</strong>
+                </div>
+
+                <div>
+                    <span>Reference</span>
+                    <strong id="detailReference">-</strong>
+                </div>
+
+                <div>
+                    <span>Date</span>
+                    <strong id="detailDate">-</strong>
+                </div>
+
+            </div>
+
+
+            <div class="detail-note">
+
+                <span>Admin Note</span>
+
+                <p id="detailNote">
+                    No note.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div
+        class="toast"
+        id="toast"
+    >
+        <i class="fa-solid fa-circle-check"></i>
+
+        <span id="toastMessage">
+            Payout saved successfully.
+        </span>
+    </div>
+
+
+    
+
+
+
+
+<script src="../../js/eventbox-core.js?v=popup-20261103"></script>
+<script src="../../js/eventbox-marketplace.js?v=1"></script>
+<script src="../../js/eventbox-transactions.js?v=1"></script>
+<script src="../admin.js/admin-payouts.js"></script>
+<script src="../admin.js/admin-shell.js?v=admin-notification-badge-20261105"></script>
+<script src="../../js/eventbox-brand.js?v=5"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

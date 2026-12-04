@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Analytics | Event Box Admin</title>
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../admin.css/admin-analytics.css"
+    >
+<link rel="stylesheet" href="../admin.css/admin-shell.css?v=1">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=9">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=sidebar-797f82">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+  <div class="logo sidebar-logo"><h2>Event Box</h2><span>Admin Panel</span></div>
+  <nav class="sidebar-menu sidebar-nav">
+    <a class="nav-item" href="admin-dashboard.html"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+    <a class="nav-item" href="admin-customers.html"><i class="fa-solid fa-users"></i><span>Customers</span></a>
+    <a class="nav-item" href="admin-providers.html?view=shop-owners"><i class="fa-solid fa-shop"></i><span>Shop Owners</span></a>
+    <a class="nav-item" href="admin-products.html"><i class="fa-solid fa-box"></i><span>Products</span></a>
+    <a class="nav-item" href="admin-services.html"><i class="fa-solid fa-bell-concierge"></i><span>Services</span></a>
+    <a class="nav-item" href="admin-orders.html"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span></a>
+    <a class="nav-item" href="admin-bookings.html"><i class="fa-solid fa-calendar-check"></i><span>Bookings</span></a>
+    <a class="nav-item" href="admin-payments.html"><i class="fa-solid fa-credit-card"></i><span>Payments</span></a>
+    <a class="nav-item" href="admin-analytics.html"><i class="fa-solid fa-chart-line"></i><span>Analytics</span></a>
+    <a class="nav-item" href="admin-subscriptions.html"><i class="fa-solid fa-repeat"></i><span>Subscriptions</span></a>
+    <a class="nav-item" href="admin-profile.html"><i class="fa-solid fa-user-shield"></i><span>Profile</span></a>
+    <a class="nav-item" href="admin-settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+  </nav>
+  <button type="button" class="logout-btn" id="logoutBtn"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</button>
+</aside>
+
+
+    <main class="main-content">
+
+        <header class="top-header">
+
+            <div>
+
+                <h1>Analytics</h1>
+
+                <p>
+                    Track Event Box performance, revenue and platform activity.
+                </p>
+
+            </div>
+
+
+            <div class="header-actions">
+
+                <select id="periodFilter">
+
+                    <option value="7">
+                        Last 7 Days
+                    </option>
+
+                    <option value="30" selected>
+                        Last 30 Days
+                    </option>
+
+                    <option value="90">
+                        Last 90 Days
+                    </option>
+
+                    <option value="365">
+                        Last Year
+                    </option>
+
+                    <option value="all">
+                        All Time
+                    </option>
+
+                </select>
+
+
+                <div class="header-admin">
+
+                    <a
+                        href="admin-notifications.html"
+                        class="notification"
+                    >
+                        <i class="fa-regular fa-bell"></i>
+
+                        <span id="headerUnreadCount">
+                            0
+                        </span>
+                    </a>
+
+                    <div class="admin-avatar-small">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+
+                    <div>
+
+                        <h4 id="headerAdminName">
+                            Administrator
+                        </h4>
+
+                        <p>Super Admin</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-coins"></i>
+                </div>
+
+                <div>
+                    <p>Total Revenue</p>
+                    <h3 id="totalRevenue">JD 0.00</h3>
+                    <span id="revenueCaption">Selected period</span>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                </div>
+
+                <div>
+                    <p>Orders</p>
+                    <h3 id="totalOrders">0</h3>
+                    <span id="ordersCaption">Selected period</span>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-calendar-check"></i>
+                </div>
+
+                <div>
+                    <p>Bookings</p>
+                    <h3 id="totalBookings">0</h3>
+                    <span id="bookingsCaption">Selected period</span>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+
+                <div>
+                    <p>Customers</p>
+                    <h3 id="totalCustomers">0</h3>
+                    <span>Registered users</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="analytics-grid">
+
+            <div class="analytics-card wide-card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h2>Revenue Overview</h2>
+
+                        <p>
+                            Revenue generated during the selected period.
+                        </p>
+
+                    </div>
+
+                    <div class="legend">
+                        <span></span>
+                        Revenue
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="revenue-chart"
+                    id="revenueChart"
+                >
+                </div>
+
+            </div>
+
+
+            <div class="analytics-card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h2>Order Status</h2>
+
+                        <p>
+                            Current order distribution.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="status-list"
+                    id="orderStatusList"
+                >
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="analytics-grid">
+
+            <div class="analytics-card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h2>Booking Status</h2>
+
+                        <p>
+                            Service booking distribution.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="status-list"
+                    id="bookingStatusList"
+                >
+                </div>
+
+            </div>
+
+
+            <div class="analytics-card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h2>Payment Methods</h2>
+
+                        <p>
+                            Customer payment preferences.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="payment-methods"
+                    id="paymentMethods"
+                >
+                </div>
+
+            </div>
+
+
+            <div class="analytics-card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h2>Platform Overview</h2>
+
+                        <p>
+                            Current marketplace totals.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="overview-grid">
+
+                    <div>
+                        <i class="fa-solid fa-store"></i>
+
+                        <span>Shop Owners</span>
+
+                        <strong id="overviewProviders">
+                            0
+                        </strong>
+                    </div>
+
+
+                    <div>
+                        <i class="fa-solid fa-box"></i>
+
+                        <span>Products</span>
+
+                        <strong id="overviewProducts">
+                            0
+                        </strong>
+                    </div>
+
+
+                    <div>
+                        <i class="fa-solid fa-bell-concierge"></i>
+
+                        <span>Services</span>
+
+                        <strong id="overviewServices">
+                            0
+                        </strong>
+                    </div>
+
+
+                    <div>
+                        <i class="fa-solid fa-crown"></i>
+
+                        <span>Subscriptions</span>
+
+                        <strong id="overviewSubscriptions">
+                            0
+                        </strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="tables-grid">
+
+            <div class="analytics-card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h2>Top Shop Owners</h2>
+
+                        <p>
+                            Shop Owners ranked by generated revenue.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Shop Owner</th>
+                                <th>Transactions</th>
+                                <th>Revenue</th>
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="topProvidersBody">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <div
+                    class="mini-empty"
+                    id="providersEmpty"
+                >
+                    No shop owner data available.
+                </div>
+
+            </div>
+
+
+            <div class="analytics-card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h2>Top Services</h2>
+
+                        <p>
+                            Most booked services.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Service</th>
+                                <th>Bookings</th>
+                                <th>Revenue</th>
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="topServicesBody">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <div
+                    class="mini-empty"
+                    id="servicesEmpty"
+                >
+                    No service data available.
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="analytics-card">
+
+            <div class="card-header">
+
+                <div>
+
+                    <h2>Performance Summary</h2>
+
+                    <p>
+                        Key performance indicators for the selected period.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="performance-grid">
+
+                <div class="performance-item">
+
+                    <span>Average Order Value</span>
+
+                    <strong id="averageOrderValue">
+                        JD 0.00
+                    </strong>
+
+                </div>
+
+
+                <div class="performance-item">
+
+                    <span>Average Booking Value</span>
+
+                    <strong id="averageBookingValue">
+                        JD 0.00
+                    </strong>
+
+                </div>
+
+
+                <div class="performance-item">
+
+                    <span>Order Completion Rate</span>
+
+                    <strong id="orderCompletionRate">
+                        0%
+                    </strong>
+
+                </div>
+
+
+                <div class="performance-item">
+
+                    <span>Booking Completion Rate</span>
+
+                    <strong id="bookingCompletionRate">
+                        0%
+                    </strong>
+
+                </div>
+
+
+                <div class="performance-item">
+
+                    <span>Active Subscriptions</span>
+
+                    <strong id="activeSubscriptions">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="performance-item">
+
+                    <span>Average Review Rating</span>
+
+                    <strong id="averageReviewRating">
+                        0.0 / 5
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    
+
+
+
+
+<script src="../../js/eventbox-core.js?v=popup-20261103"></script>
+<script src="../../js/eventbox-marketplace.js?v=1"></script>
+<script src="../../js/eventbox-transactions.js?v=1"></script>
+<script src="../admin.js/admin-analytics.js"></script>
+<script src="../admin.js/admin-shell.js?v=admin-notification-badge-20261105"></script>
+<script src="../../js/eventbox-brand.js?v=5"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

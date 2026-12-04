@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="../../js/eventbox-server-bridge.js?v=ns-1-b2"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Orders | Event Box</title>
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../shopowner.css/shopowner-orders.css?v=b2"
+    >
+<link rel="stylesheet" href="../shopowner.css/shopowner-sidebar-unified.css?v=hdr-3-b2">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=elora-1">
+<link rel="stylesheet" href="../shopowner.css/shopowner-studio.css?v=1-b2">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
+    <link rel="stylesheet" href="../../Share/eventbox-dashboard-theme.css?v=dusty-1-b2">
+</head>
+
+<body class="shopowner-shell">
+
+    <aside class="sidebar">
+  <div class="logo"><h2>Event Box</h2><span>Shop Owner</span></div>
+  <nav class="sidebar-menu sidebar-nav">
+    <a class="nav-item" href="shopowner-dashboard.html"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+    <a class="nav-item" href="shopowner-products.html"><i class="fa-solid fa-box"></i><span>Products</span></a>
+    <a class="nav-item" href="shopowner-inventory.html"><i class="fa-solid fa-warehouse"></i><span>Inventory</span></a>
+    <a class="nav-item" href="shopowner-categories.html"><i class="fa-solid fa-layer-group"></i><span>Categories</span></a>
+    <a class="nav-item active" href="shopowner-orders.html" aria-current="page"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span></a>
+    <a class="nav-item" href="shopowner-reviews.html"><i class="fa-solid fa-star"></i><span>Reviews</span></a>
+    <a class="nav-item" href="shopowner-notifications.html"><i class="fa-solid fa-bell"></i><span>Notifications</span></a>
+    <a class="nav-item" href="shopowner-subscription.html"><i class="fa-solid fa-repeat"></i><span>Subscription</span></a>
+    <a class="nav-item" href="shopowner-profile.html"><i class="fa-solid fa-user"></i><span>Profile</span></a>
+  </nav>
+  <button type="button" id="logoutBtn" class="logout-btn">Logout</button>
+</aside>
+
+
+    <main class="main-content">
+
+        <header class="top-header">
+
+            <div>
+                <h1>Orders</h1>
+                <p>Manage and track customer orders.</p>
+            </div>
+
+            <div class="owner-info">
+
+                <div class="notification">
+                    <i class="fa-regular fa-bell"></i>
+                    <span>2</span>
+                </div>
+
+                <div class="owner-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <div>
+                    <h4 id="ownerName">Shop Owner</h4>
+                    <p>Vendor</p>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                </div>
+
+                <div>
+                    <p>Total Orders</p>
+                    <h3 id="totalOrders">0</h3>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-regular fa-clock"></i>
+                </div>
+
+                <div>
+                    <p>Pending</p>
+                    <h3 id="pendingOrders">0</h3>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-truck"></i>
+                </div>
+
+                <div>
+                    <p>Processing</p>
+                    <h3 id="processingOrders">0</h3>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+
+                <div>
+                    <p>Completed</p>
+                    <h3 id="completedOrders">0</h3>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="orders-section">
+
+            <div class="section-header">
+
+                <div>
+                    <h2>Customer Orders</h2>
+                    <p>View and update all customer orders.</p>
+                </div>
+
+            </div>
+
+
+            <div class="orders-toolbar">
+
+                <div class="search-box">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="text"
+                        id="orderSearch"
+                        placeholder="Search by order ID or customer..."
+                    >
+
+                </div>
+
+
+                <select id="statusFilter">
+
+                    <option value="All">
+                        All Status
+                    </option>
+
+                    <option value="Pending">
+                        Pending
+                    </option>
+
+                    <option value="Confirmed">
+                        Confirmed
+                    </option>
+
+                    <option value="Processing">
+                        Processing
+                    </option>
+
+                    <option value="Ready">
+                        Ready
+                    </option>
+
+                    <option value="Completed">
+                        Completed
+                    </option>
+
+                    <option value="Cancelled">
+                        Cancelled
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Order</th>
+                            <th>Customer</th>
+                            <th>Date</th>
+                            <th>Items</th>
+                            <th>Total</th>
+                            <th>Payment</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="ordersTableBody">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <div
+                class="empty-state"
+                id="emptyState"
+            >
+
+                <i class="fa-solid fa-cart-shopping"></i>
+
+                <h3>No Orders Found</h3>
+
+                <p>
+                    Customer orders will appear here.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <div
+        class="modal-overlay"
+        id="orderModal"
+    >
+
+        <div class="modal">
+
+            <div class="modal-header">
+
+                <div>
+                    <h2>Order Details</h2>
+                    <p id="modalOrderId">Order #</p>
+                </div>
+
+                <button
+                    class="close-btn"
+                    id="closeOrderModal"
+                >
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+            </div>
+
+
+            <div class="order-details">
+
+                <div class="detail-row">
+                    <span>Customer</span>
+                    <strong id="modalCustomer"></strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Phone</span>
+                    <strong id="modalPhone"></strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Address</span>
+                    <strong id="modalAddress"></strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Date</span>
+                    <strong id="modalDate"></strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Payment</span>
+                    <strong id="modalPayment"></strong>
+                </div>
+
+            </div>
+
+
+            <div class="modal-products">
+
+                <h3>Order Items</h3>
+
+                <div id="modalItems"></div>
+
+            </div>
+
+
+            <div class="modal-total">
+
+                <span>Total</span>
+
+                <strong id="modalTotal">
+                    JD 0.00
+                </strong>
+
+            </div>
+
+
+            <div class="status-update">
+
+                <label for="modalStatus">
+                    Update Status
+                </label>
+
+                <select id="modalStatus">
+
+                    <option value="Pending">
+                        Pending
+                    </option>
+
+                    <option value="Confirmed">
+                        Confirmed
+                    </option>
+
+                    <option value="Processing">
+                        Processing
+                    </option>
+
+                    <option value="Ready">
+                        Ready
+                    </option>
+
+                    <option value="Completed">
+                        Completed
+                    </option>
+
+                    <option value="Cancelled">
+                        Cancelled
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <button
+                class="save-status-btn"
+                id="saveStatusBtn"
+            >
+                Save Changes
+            </button>
+
+        </div>
+
+    </div>
+
+
+    
+
+
+
+
+
+
+
+
+<script src="../../js/eventbox-core.js?v=billing-1"></script>
+<script src="../../js/eventbox-marketplace.js?v=1-b2"></script>
+<script src="../../js/eventbox-transactions.js?v=booking-2-b2"></script>
+<script src="../shopowner.js/shopowner-product-repository.js?v=2-b2"></script>
+<script src="../shopowner.js/shopowner-order-repository.js?v=1-b2"></script>
+<script src="../shopowner.js/shopowner-orders.js?v=4-b2"></script>
+<script src="../shopowner.js/shopowner-profile-header.js?v=hdr-4-b2"></script>
+<script src="../shopowner.js/shopowner-shell.js?v=mauve-1-b2"></script>
+<script src="../../js/eventbox-brand.js?v=chat-1"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

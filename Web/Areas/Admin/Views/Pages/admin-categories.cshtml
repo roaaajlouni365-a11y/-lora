@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="../../js/eventbox-server-bridge.js?v=ns-1-b2"></script>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Categories | Event Box Admin</title>
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../admin.css/admin-categories.css?v=b2"
+    >
+<link rel="stylesheet" href="../admin.css/admin-shell.css?v=sb-2-b2">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=elora-1">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
+    <link rel="stylesheet" href="../../Share/eventbox-dashboard-theme.css?v=3-b2">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+  <div class="logo sidebar-logo"><h2>Event Box</h2><span>Admin Panel</span></div>
+  <nav class="sidebar-menu sidebar-nav">
+    <a class="nav-item" href="admin-dashboard.html"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+    <a class="nav-item" href="admin-customers.html"><i class="fa-solid fa-users"></i><span>Customers</span></a>
+    <a class="nav-item" href="admin-providers.html?view=shop-owners"><i class="fa-solid fa-shop"></i><span>Shop Owners</span></a>
+    <a class="nav-item" href="admin-products.html"><i class="fa-solid fa-box"></i><span>Products</span></a>
+    <a class="nav-item" href="admin-services.html"><i class="fa-solid fa-bell-concierge"></i><span>Services</span></a>
+    <a class="nav-item" href="admin-orders.html"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span></a>
+    <a class="nav-item" href="admin-bookings.html"><i class="fa-solid fa-calendar-check"></i><span>Bookings</span></a>
+    <a class="nav-item" href="admin-payments.html"><i class="fa-solid fa-credit-card"></i><span>Payments</span></a>
+    <a class="nav-item" href="admin-analytics.html"><i class="fa-solid fa-chart-line"></i><span>Analytics</span></a>
+    <a class="nav-item" href="admin-subscriptions.html"><i class="fa-solid fa-repeat"></i><span>Subscriptions</span></a>
+    <a class="nav-item" href="admin-profile.html"><i class="fa-solid fa-user-shield"></i><span>Profile</span></a>
+    <a class="nav-item" href="admin-settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+  </nav>
+  <button type="button" class="logout-btn" id="logoutBtn"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</button>
+</aside>
+
+
+    <main class="main-content">
+
+        <header class="top-header">
+
+            <div>
+
+                <h1>Categories</h1>
+
+                <p>
+                    Manage product categories used across Event Box.
+                </p>
+
+            </div>
+
+
+            <div class="header-admin">
+
+                <a
+                    href="admin-notifications.html"
+                    class="notification"
+                >
+                    <i class="fa-regular fa-bell"></i>
+                    <span>3</span>
+                </a>
+
+                <div class="admin-avatar-small">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+
+                <div>
+                    <h4 id="headerAdminName">
+                        Administrator
+                    </h4>
+
+                    <p>Super Admin</p>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-layer-group"></i>
+                </div>
+
+                <div>
+                    <p>Total Categories</p>
+                    <h3 id="totalCategories">0</h3>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+
+                <div>
+                    <p>Active Categories</p>
+                    <h3 id="activeCategories">0</h3>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-box"></i>
+                </div>
+
+                <div>
+                    <p>Linked Products</p>
+                    <h3 id="linkedProducts">0</h3>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-eye-slash"></i>
+                </div>
+
+                <div>
+                    <p>Inactive</p>
+                    <h3 id="inactiveCategories">0</h3>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="categories-section">
+
+            <div class="section-header">
+
+                <div>
+                    <h2>Product Categories</h2>
+
+                    <p>
+                        Add, edit or disable categories available for products.
+                    </p>
+                </div>
+
+
+                <button
+                    type="button"
+                    class="add-category-btn"
+                    id="addCategoryBtn"
+                >
+                    <i class="fa-solid fa-plus"></i>
+                    Add Category
+                </button>
+
+            </div>
+
+
+            <div class="toolbar">
+
+                <div class="search-box">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="text"
+                        id="categorySearch"
+                        placeholder="Search categories..."
+                    >
+
+                </div>
+
+
+                <select id="statusFilter">
+
+                    <option value="All">
+                        All Status
+                    </option>
+
+                    <option value="Active">
+                        Active
+                    </option>
+
+                    <option value="Inactive">
+                        Inactive
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div
+                class="category-grid"
+                id="categoryGrid"
+            >
+            </div>
+
+
+            <div
+                class="empty-state"
+                id="emptyState"
+            >
+
+                <i class="fa-solid fa-layer-group"></i>
+
+                <h3>No Categories Found</h3>
+
+                <p>
+                    No categories match the selected search or filter.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <div
+        class="modal-overlay"
+        id="categoryModal"
+    >
+
+        <div class="modal">
+
+            <div class="modal-header">
+
+                <div>
+                    <h2 id="categoryModalTitle">
+                        Add Category
+                    </h2>
+
+                    <p>
+                        Configure category information.
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    class="close-btn"
+                    id="closeCategoryModal"
+                >
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+            </div>
+
+
+            <form id="categoryForm">
+
+                <div class="form-group">
+
+                    <label for="categoryName">
+                        Category Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="categoryName"
+                        maxlength="80"
+                        placeholder="Enter category name"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="categoryDescription">
+                        Description
+                    </label>
+
+                    <textarea
+                        id="categoryDescription"
+                        rows="4"
+                        maxlength="300"
+                        placeholder="Short category description..."
+                    ></textarea>
+
+                    <small id="descriptionCount">
+                        0 / 300
+                    </small>
+
+                </div>
+
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label for="categoryIcon">
+                            Icon
+                        </label>
+
+                        <select id="categoryIcon">
+
+                            <option value="fa-gift">
+                                Gift
+                            </option>
+
+                            <option value="fa-box">
+                                Box
+                            </option>
+
+                            <option value="fa-cake-candles">
+                                Cake
+                            </option>
+
+                            <option value="fa-seedling">
+                                Flowers
+                            </option>
+
+                            <option value="fa-cookie-bite">
+                                Chocolate
+                            </option>
+
+                            <option value="fa-palette">
+                                Handcraft
+                            </option>
+
+                            <option value="fa-star">
+                                Special
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="categoryStatus">
+                            Status
+                        </label>
+
+                        <select id="categoryStatus">
+
+                            <option value="Active">
+                                Active
+                            </option>
+
+                            <option value="Inactive">
+                                Inactive
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="form-error"
+                    id="formError"
+                ></div>
+
+
+                <button
+                    type="submit"
+                    class="save-btn"
+                >
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    Save Category
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <div
+        class="modal-overlay"
+        id="deleteModal"
+    >
+
+        <div class="modal small-modal">
+
+            <div class="delete-icon">
+                <i class="fa-solid fa-trash"></i>
+            </div>
+
+            <h2>Delete Category?</h2>
+
+            <p id="deleteMessage">
+                This category will be permanently removed.
+            </p>
+
+
+            <div class="delete-actions">
+
+                <button
+                    type="button"
+                    class="cancel-delete-btn"
+                    id="cancelDeleteBtn"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="button"
+                    class="confirm-delete-btn"
+                    id="confirmDeleteBtn"
+                >
+                    Delete
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div
+        class="toast"
+        id="toast"
+    >
+
+        <i class="fa-solid fa-circle-check"></i>
+
+        <span id="toastMessage">
+            Category saved successfully.
+        </span>
+
+    </div>
+
+
+    
+
+
+
+
+<script src="../../js/eventbox-core.js?v=billing-1"></script>
+<script src="../../js/eventbox-marketplace.js?v=1-b2"></script>
+<script src="../../js/eventbox-transactions.js?v=booking-2-b2"></script>
+<script src="../admin.js/admin-categories.js?v=b2"></script>
+<script src="../admin.js/admin-shell.js?v=popup-mode-1-b2"></script>
+<script src="../../js/eventbox-brand.js?v=chat-1"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

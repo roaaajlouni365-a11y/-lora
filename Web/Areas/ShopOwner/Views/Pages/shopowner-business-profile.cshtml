@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="../../js/eventbox-server-bridge.js?v=ns-1-b2"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Event Box | Business Profile</title>
+
+    <link
+        rel="stylesheet"
+        href="../shopowner.css/shopowner-business-profile.css?v=b2"
+    >
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../shopowner.css/shopowner-sidebar-unified.css?v=hdr-3-b2">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=elora-1">
+<link rel="stylesheet" href="../shopowner.css/shopowner-studio.css?v=1-b2">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
+    <link rel="stylesheet" href="../../Share/eventbox-dashboard-theme.css?v=dusty-1-b2">
+</head>
+
+<body class="shopowner-shell">
+    <div class="dashboard-layout">
+
+        <aside class="sidebar">
+  <div class="logo"><h2>Event Box</h2><span>Shop Owner</span></div>
+  <nav class="sidebar-menu sidebar-nav">
+    <a class="nav-item active" href="shopowner-dashboard.html" aria-current="page"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+    <a class="nav-item" href="shopowner-products.html"><i class="fa-solid fa-box"></i><span>Products</span></a>
+    <a class="nav-item" href="shopowner-inventory.html"><i class="fa-solid fa-warehouse"></i><span>Inventory</span></a>
+    <a class="nav-item" href="shopowner-categories.html"><i class="fa-solid fa-layer-group"></i><span>Categories</span></a>
+    <a class="nav-item" href="shopowner-orders.html"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span></a>
+    <a class="nav-item" href="shopowner-reviews.html"><i class="fa-solid fa-star"></i><span>Reviews</span></a>
+    <a class="nav-item" href="shopowner-notifications.html"><i class="fa-solid fa-bell"></i><span>Notifications</span></a>
+    <a class="nav-item" href="shopowner-subscription.html"><i class="fa-solid fa-repeat"></i><span>Subscription</span></a>
+    <a class="nav-item" href="shopowner-profile.html"><i class="fa-solid fa-user"></i><span>Profile</span></a>
+  </nav>
+  <button type="button" id="logoutBtn" class="logout-btn">Logout</button>
+</aside>
+
+        <main class="main-content">
+
+            <header class="page-header">
+                <span class="section-label">YOUR BUSINESS</span>
+                <h1>Business Profile</h1>
+
+                <p>
+                    Keep your shop information up to date
+                    and help customers get to know your business.
+                </p>
+            </header>
+
+            <div class="profile-layout">
+
+                <!-- Live Preview -->
+                <aside class="preview-card">
+                    <span class="section-label">PROFILE PREVIEW</span>
+
+                    <div class="business-avatar" id="previewAvatar">
+                        EB
+                    </div>
+
+                    <h2 id="previewName">Your Business</h2>
+
+                    <p class="preview-category" id="previewCategory">
+                        Business category
+                    </p>
+
+                    <span class="status-badge" id="previewStatus">
+                        Draft
+                    </span>
+
+                    <p class="preview-description" id="previewDescription">
+                        Your business description will appear here.
+                    </p>
+
+                    <dl class="preview-details">
+                        <dt>City</dt>
+                        <dd id="previewCity">—</dd>
+
+                        <dt>Email</dt>
+                        <dd id="previewEmail">—</dd>
+
+                        <dt>Phone</dt>
+                        <dd id="previewPhone">—</dd>
+                    </dl>
+
+                    <p class="preview-note">
+                        Preview updates as you type.
+                        Save changes to keep your edits.
+                    </p>
+                </aside>
+
+                <!-- Business Form -->
+                <section class="form-card">
+                    <form id="businessProfileForm">
+
+                        <div class="card-heading">
+                            <h2>Business Information</h2>
+                            <p>Tell customers what makes your business special.</p>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="businessName">Business Name</label>
+
+                                <input
+                                    type="text"
+                                    id="businessName"
+                                    name="businessName"
+                                    autocomplete="organization"
+                                    maxlength="120"
+                                    placeholder="Your business name"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="businessCategory">Category</label>
+
+                                <select
+                                    id="businessCategory"
+                                    name="businessCategory"
+                                    required
+                                >
+                                    <option value="">Select category</option>
+                                    <option value="Gifts">Gifts</option>
+                                    <option value="Cakes">Cakes</option>
+                                    <option value="Flowers">Flowers</option>
+                                    <option value="Venues">Venues</option>
+                                    <option value="Photography">Photography</option>
+                                    <option value="Event Coordination">
+                                        Event Coordination
+                                    </option>
+                                    <option value="Handcraft">Handcraft</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="description">About Your Business</label>
+
+                            <textarea
+                                id="description"
+                                name="description"
+                                rows="5"
+                                maxlength="1000"
+                                placeholder="Describe your products, services and specialties."
+                                required
+                            ></textarea>
+
+                            <small id="descriptionCount">0 / 1000</small>
+                        </div>
+
+                        <div class="card-heading divider">
+                            <h2>Contact &amp; Location</h2>
+                            <p>These details help customers contact your business.</p>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="businessEmail">Business Email</label>
+
+                                <input
+                                    type="email"
+                                    id="businessEmail"
+                                    name="businessEmail"
+                                    maxlength="254"
+                                    placeholder="business@@example.com"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="businessPhone">Business Phone</label>
+
+                                <input
+                                    type="tel"
+                                    id="businessPhone"
+                                    name="businessPhone"
+                                    maxlength="25"
+                                    placeholder="+962 7X XXX XXXX"
+                                    required
+                                >
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="city">City</label>
+
+                                <input
+                                    type="text"
+                                    id="city"
+                                    name="city"
+                                    autocomplete="address-level2"
+                                    maxlength="100"
+                                    placeholder="Amman"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="address">Business Address</label>
+
+                                <input
+                                    type="text"
+                                    id="address"
+                                    name="address"
+                                    autocomplete="street-address"
+                                    maxlength="250"
+                                    placeholder="Street, building or area"
+                                >
+                            </div>
+                        </div>
+
+                        <div class="card-heading divider">
+                            <h2>Online Presence</h2>
+                            <p>Add your website and Instagram page, if available.</p>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="website">Website</label>
+
+                                <input
+                                    type="url"
+                                    id="website"
+                                    name="website"
+                                    maxlength="500"
+                                    placeholder="https://example.com"
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="instagram">Instagram URL</label>
+
+                                <input
+                                    type="url"
+                                    id="instagram"
+                                    name="instagram"
+                                    maxlength="500"
+                                    placeholder="https://instagram.com/yourshop"
+                                >
+                            </div>
+                        </div>
+
+                        <p
+                            id="formMessage"
+                            class="form-message"
+                            role="status"
+                            aria-live="polite"
+                            hidden
+                        ></p>
+
+                        <div class="form-actions">
+                            <button
+                                type="button"
+                                id="resetBtn"
+                                class="secondary-btn"
+                            >
+                                Reset Changes
+                            </button>
+
+                            <button type="submit" class="primary-btn">
+                                Save Changes
+                            </button>
+                        </div>
+
+                    </form>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    
+
+
+
+
+<script src="../../js/eventbox-core.js?v=billing-1"></script>
+<script src="../../js/eventbox-marketplace.js?v=1-b2"></script>
+<script src="../../js/eventbox-transactions.js?v=booking-2-b2"></script>
+<script src="../shopowner.js/shopowner-business-profile.js?v=ids-1"></script>
+<script src="../shopowner.js/shopowner-shell.js?v=mauve-1-b2"></script>
+<script src="../../js/eventbox-brand.js?v=chat-1"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Event Box | Settings</title>
+
+    <link
+        rel="stylesheet"
+        href="../shopowner.css/hopowner-settings.css"
+    >
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../shopowner.css/shopowner-sidebar-unified.css?v=active-blush-20261120">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=9">
+<link rel="stylesheet" href="../shopowner.css/shopowner-studio.css?v=1">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=sidebar-797f82">
+</head>
+
+<body class="shopowner-shell">
+
+    <div class="dashboard-layout">
+
+        <aside class="sidebar">
+  <div class="logo"><h2>Event Box</h2><span>Shop Owner</span></div>
+  <nav class="sidebar-menu sidebar-nav">
+    <a class="nav-item active" href="shopowner-dashboard.html" aria-current="page"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+    <a class="nav-item" href="shopowner-products.html"><i class="fa-solid fa-box"></i><span>Products</span></a>
+    <a class="nav-item" href="shopowner-inventory.html"><i class="fa-solid fa-warehouse"></i><span>Inventory</span></a>
+    <a class="nav-item" href="shopowner-categories.html"><i class="fa-solid fa-layer-group"></i><span>Categories</span></a>
+    <a class="nav-item" href="shopowner-orders.html"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span></a>
+    <a class="nav-item" href="shopowner-reviews.html"><i class="fa-solid fa-star"></i><span>Reviews</span></a>
+    <a class="nav-item" href="shopowner-notifications.html"><i class="fa-solid fa-bell"></i><span>Notifications</span></a>
+    <a class="nav-item" href="shopowner-subscription.html"><i class="fa-solid fa-repeat"></i><span>Subscription</span></a>
+    <a class="nav-item" href="shopowner-profile.html"><i class="fa-solid fa-user"></i><span>Profile</span></a>
+  </nav>
+  <button type="button" id="logoutBtn" class="logout-btn">Logout</button>
+</aside>
+
+
+        <main class="main-content">
+
+            <header class="page-header">
+
+                <span class="section-label">
+                    ACCOUNT PREFERENCES
+                </span>
+
+                <h1>
+                    Settings
+                </h1>
+
+                <p>
+                    Control your provider preferences,
+                    notifications and account options.
+                </p>
+
+            </header>
+
+
+            <form id="settingsForm">
+
+                <!-- NOTIFICATIONS -->
+
+                <section class="settings-card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <span class="section-label">
+                                NOTIFICATIONS
+                            </span>
+
+                            <h2>
+                                Notification Preferences
+                            </h2>
+
+                            <p>
+                                Choose which Event Box activities
+                                you want to be notified about.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="setting-row">
+
+                        <div>
+
+                            <strong>
+                                New Orders
+                            </strong>
+
+                            <p>
+                                Receive a notification whenever
+                                a customer places a new order.
+                            </p>
+
+                        </div>
+
+
+                        <label class="switch">
+
+                            <input
+                                type="checkbox"
+                                id="newOrderNotifications"
+                                checked
+                            >
+
+                            <span class="slider"></span>
+
+                        </label>
+
+                    </div>
+
+
+                    <div class="setting-row">
+
+                        <div>
+
+                            <strong>
+                                New Bookings
+                            </strong>
+
+                            <p>
+                                Receive alerts for new
+                                service booking requests.
+                            </p>
+
+                        </div>
+
+
+                        <label class="switch">
+
+                            <input
+                                type="checkbox"
+                                id="newBookingNotifications"
+                                checked
+                            >
+
+                            <span class="slider"></span>
+
+                        </label>
+
+                    </div>
+
+
+                    <div class="setting-row">
+
+                        <div>
+
+                            <strong>
+                                Reviews
+                            </strong>
+
+                            <p>
+                                Notify me when a customer
+                                leaves a new review.
+                            </p>
+
+                        </div>
+
+
+                        <label class="switch">
+
+                            <input
+                                type="checkbox"
+                                id="reviewNotifications"
+                                checked
+                            >
+
+                            <span class="slider"></span>
+
+                        </label>
+
+                    </div>
+
+
+                    <div class="setting-row">
+
+                        <div>
+
+                            <strong>
+                                Subscription Updates
+                            </strong>
+
+                            <p>
+                                Receive subscription and
+                                payment-related notifications.
+                            </p>
+
+                        </div>
+
+
+                        <label class="switch">
+
+                            <input
+                                type="checkbox"
+                                id="subscriptionNotifications"
+                                checked
+                            >
+
+                            <span class="slider"></span>
+
+                        </label>
+
+                    </div>
+
+                </section>
+
+
+                <!-- EMAIL -->
+
+                <section class="settings-card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <span class="section-label">
+                                COMMUNICATION
+                            </span>
+
+                            <h2>
+                                Email Preferences
+                            </h2>
+
+                            <p>
+                                Control which updates may also
+                                be sent to your business email.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="setting-row">
+
+                        <div>
+
+                            <strong>
+                                Order & Booking Emails
+                            </strong>
+
+                            <p>
+                                Email important order
+                                and booking updates.
+                            </p>
+
+                        </div>
+
+
+                        <label class="switch">
+
+                            <input
+                                type="checkbox"
+                                id="transactionEmails"
+                                checked
+                            >
+
+                            <span class="slider"></span>
+
+                        </label>
+
+                    </div>
+
+
+                    <div class="setting-row">
+
+                        <div>
+
+                            <strong>
+                                Platform Announcements
+                            </strong>
+
+                            <p>
+                                Receive important Event Box
+                                platform announcements.
+                            </p>
+
+                        </div>
+
+
+                        <label class="switch">
+
+                            <input
+                                type="checkbox"
+                                id="announcementEmails"
+                                checked
+                            >
+
+                            <span class="slider"></span>
+
+                        </label>
+
+                    </div>
+
+
+                    <div class="setting-row">
+
+                        <div>
+
+                            <strong>
+                                Tips & Recommendations
+                            </strong>
+
+                            <p>
+                                Receive optional tips for
+                                improving your store.
+                            </p>
+
+                        </div>
+
+
+                        <label class="switch">
+
+                            <input
+                                type="checkbox"
+                                id="marketingEmails"
+                            >
+
+                            <span class="slider"></span>
+
+                        </label>
+
+                    </div>
+
+                </section>
+
+
+                <!-- STORE -->
+
+                <section class="settings-card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <span class="section-label">
+                                STORE
+                            </span>
+
+                            <h2>
+                                Store Preferences
+                            </h2>
+
+                            <p>
+                                Configure basic behaviour
+                                for your provider account.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="field-grid">
+
+                        <div class="form-group">
+
+                            <label for="defaultCurrency">
+                                Currency
+                            </label>
+
+                            <select id="defaultCurrency">
+
+                                <option value="JOD">
+                                    Jordanian Dinar (JOD)
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="defaultOrderStatus">
+                                Default Order View
+                            </label>
+
+                            <select id="defaultOrderStatus">
+
+                                <option value="all">
+                                    All Orders
+                                </option>
+
+                                <option value="Pending">
+                                    Pending
+                                </option>
+
+                                <option value="Preparing">
+                                    Preparing
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- PASSWORD -->
+
+                <section class="settings-card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <span class="section-label">
+                                SECURITY
+                            </span>
+
+                            <h2>
+                                Change Password
+                            </h2>
+
+                            <p>
+                                Update the password used
+                                to access your provider account.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="field-grid">
+
+                        <div class="form-group">
+
+                            <label for="currentPassword">
+                                Current Password
+                            </label>
+
+                            <input
+                                type="password"
+                                id="currentPassword"
+                                autocomplete="current-password"
+                            >
+
+                            <small
+                                id="currentPasswordError"
+                                class="error"
+                            ></small>
+
+                        </div>
+
+
+                        <div></div>
+
+
+                        <div class="form-group">
+
+                            <label for="newPassword">
+                                New Password
+                            </label>
+
+                            <input
+                                type="password"
+                                id="newPassword"
+                                autocomplete="new-password"
+                            >
+
+                            <small
+                                id="newPasswordError"
+                                class="error"
+                            ></small>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="confirmPassword">
+                                Confirm New Password
+                            </label>
+
+                            <input
+                                type="password"
+                                id="confirmPassword"
+                                autocomplete="new-password"
+                            >
+
+                            <small
+                                id="confirmPasswordError"
+                                class="error"
+                            ></small>
+
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        class="secondary-btn"
+                        id="changePasswordBtn"
+                    >
+                        Change Password
+                    </button>
+
+                </section>
+
+
+                <!-- SAVE -->
+
+                <div class="save-bar">
+
+                    <div>
+
+                        <strong>
+                            Settings
+                        </strong>
+
+                        <span>
+                            Save your preferences when finished.
+                        </span>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="primary-btn"
+                    >
+                        Save Settings
+                    </button>
+
+                </div>
+
+            </form>
+
+        </main>
+
+    </div>
+
+
+    <div
+        class="toast"
+        id="toast"
+    ></div>
+
+
+    
+
+
+
+
+
+<script src="../../js/eventbox-core.js?v=popup-20261103"></script>
+<script src="../../js/eventbox-marketplace.js?v=1"></script>
+<script src="../../js/eventbox-transactions.js?v=1"></script>
+<script src="../shopowner.js/shopowner-settings.js"></script>
+<script src="../shopowner.js/shopowner-shell.js?v=shopowner-nav-unified-20261105"></script>
+<script src="../../js/eventbox-brand.js?v=5"></script>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

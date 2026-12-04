@@ -1,0 +1,129 @@
+/* Shared Admin shell, based on admin-products.css. Page content remains local. */
+:root{--bg:#F6E9E5;--powder:#F2DFDB;--rose:#DEBAB6;--text:#700B12;--muted:#6B6260;--accent:#A65B60;--accent-dark:#700B12;--border:#E5D5CE;--white:#fff;--success:#527A45;--warning:#B68A52;--danger:#A62C35;--info:#8C2633;--admin-sidebar-width:250px}
+body{background:var(--bg);color:var(--text)}
+.sidebar{position:fixed!important;inset:0 auto 0 0!important;width:var(--admin-sidebar-width)!important;min-width:var(--admin-sidebar-width)!important;height:100vh!important;height:100dvh!important;min-height:0!important;box-sizing:border-box!important;display:flex!important;flex-direction:column!important;padding:25px 18px!important;background:#700B12!important;overflow-y:auto!important;overflow-x:hidden!important;direction:rtl;scrollbar-width:thin;scrollbar-color:var(--accent) transparent;z-index:1000}
+.sidebar::-webkit-scrollbar{width:3px}.sidebar::-webkit-scrollbar-thumb{background:var(--accent);border-radius:4px}.sidebar::-webkit-scrollbar-track{background:transparent}
+.sidebar>*{direction:ltr;flex-shrink:0}.sidebar .logo{display:block!important;padding:0 12px!important;margin:0 0 35px!important;border:0!important}.sidebar .logo h2{font-family: "DM Sans", Arial, sans-serif;font-size:26px!important;color:#6B6260!important;margin:0!important}.sidebar .logo span{display:block;margin-top:5px;color:var(--rose);font-size:13px}
+.sidebar nav{display:flex!important;flex-direction:column!important;gap:7px!important;flex:1 0 auto!important;overflow:visible!important;max-height:none!important;margin:0!important}
+.sidebar nav a{display:flex!important;align-items:center!important;gap:13px!important;width:auto!important;min-height:44px;box-sizing:border-box;padding:13px 15px!important;border-radius:10px!important;color:#6B6260!important;text-decoration:none!important;font:14px "DM Sans", Arial, sans-serif!important;white-space:normal}
+.sidebar nav a i{width:20px!important;flex:0 0 20px;text-align:center}.sidebar nav a span{width:auto!important;flex:1;text-align:left!important}.sidebar nav a.active,.sidebar nav a:hover{background:var(--rose)!important;color:#700B12!important}
+.sidebar .logout-btn{margin-top:18px!important;width:100%;padding:13px!important;border:0!important;border-radius:10px!important;color:#6B6260!important;background:transparent!important;font:14px "DM Sans", Arial, sans-serif!important;text-align:left!important;cursor:pointer}.sidebar .logout-btn:hover{background:rgba(255,255,255,.1)!important}
+main.main-content,main.dashboard-main{margin-left:var(--admin-sidebar-width)!important;width:calc(100% - var(--admin-sidebar-width))!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important;padding:30px!important;flex:1}
+main>.top-header,main>.topbar{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin:0 0 30px;padding:0;min-height:70px}
+.header-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.header-admin{display:flex;align-items:center;gap:12px}.header-admin h4{font-size:14px;margin:0;color:var(--text)}.header-admin p{font-size:12px;color:var(--muted);margin:3px 0 0}.admin-avatar-small{width:42px;height:42px;border-radius:50%;background:var(--powder);color:var(--text);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.header-admin .notification{position:relative;display:flex;align-items:center;justify-content:center;width:42px;height:42px;background:#fff;border:1px solid var(--border);border-radius:12px;color:var(--text);text-decoration:none}.header-admin .notification span{position:absolute;top:-6px;right:-6px;background:var(--accent-dark);color:#fff;border-radius:12px;padding:2px 5px;font-size:11px}.header-admin .notification span[hidden]{display:none}
+main .stats-grid{min-width:0}.stat-card[role=link]{cursor:pointer}.stat-card[role=link]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.table-wrapper{max-width:100%;overflow-x:auto}input,select,textarea{max-width:100%}
+.admin-menu-toggle{display:none}.admin-image-editor{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}.admin-image-editor figure{margin:0;max-width:120px}.admin-image-editor img{width:100px;height:100px;object-fit:cover;border-radius:10px;border:1px solid var(--border)}.admin-image-editor button{display:block;cursor:pointer}
+@media(max-width:900px){.sidebar{transform:translateX(-100%);transition:transform .2s}.admin-nav-open .sidebar{transform:translateX(0)}main.main-content,main.dashboard-main{margin-left:0!important;width:100%!important;padding:24px!important}.admin-menu-toggle{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--border);border-radius:10px;background:#fff;color:var(--text);cursor:pointer}.header-actions{gap:12px}}
+@media(max-width:560px){main.main-content,main.dashboard-main{padding:18px!important}.header-admin{gap:8px}.stats-grid{grid-template-columns:1fr!important}.header-actions{width:100%}.sidebar{max-width:85vw}.top-header h1,.topbar h1{overflow-wrap:anywhere}}
+
+/* Shared EventBox admin surfaces and controls. */
+body{font-family: "DM Sans", Arial, sans-serif;color:var(--text)}
+main h1,main h2,main h3{color:var(--text)}
+main h1{font-family: "Playfair Display", Georgia, serif;font-weight:500;letter-spacing:-.025em}
+main>.topbar,main>.top-header{margin-bottom:28px}
+main>.topbar h1,main>.top-header h1{font-size:clamp(28px,3vw,38px);line-height:1.15}
+main>.topbar p,main>.top-header p{max-width:760px;color:var(--muted);line-height:1.65}
+main .stat-card,main .dashboard-card,main .panel,main .content-card,main .chart-card,main .analytics-card,main .table-card{border:1px solid var(--border);border-radius:18px;background:#fff;box-shadow:0 8px 28px rgba(112,11,18,.045)}
+main .stat-card{padding:22px;transition:transform .18s ease,box-shadow .18s ease}
+main .stat-card:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(112,11,18,.09)}
+main .stat-card strong{color:var(--text)}
+main .dashboard-card,main .panel,main .content-card,main .chart-card,main .analytics-card,main .table-card{padding:22px}
+main .card-header,main .panel-header,main .panel-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+main .card-header h2,main .panel-header h2{font:24px "Playfair Display", Georgia, serif;color:var(--text)}
+main .card-label,main .section-label{color:var(--accent-dark);font-size:11px;font-weight:700;letter-spacing:1.6px}
+main .table-wrapper,main .table-container{width:100%;max-width:100%;overflow:auto}
+main table{width:100%;border-collapse:collapse}
+main table th{padding:13px 14px;border-bottom:1px solid var(--border);background:#F6E9E5;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.08em;text-align:left;text-transform:uppercase;white-space:nowrap}
+main table td{padding:14px;border-bottom:1px solid #f1e9e8;color:var(--text);vertical-align:middle}
+main table tbody tr:last-child td{border-bottom:0}
+main input:not([type=checkbox]):not([type=radio]),main select,main textarea{border-color:var(--border);border-radius:11px;color:var(--text)}
+main input:focus-visible,main select:focus-visible,main textarea:focus-visible,main button:focus-visible,main a:focus-visible{outline:3px solid rgba(166,91,96,.28);outline-offset:2px}
+main button,main .btn,main [role=button]{border-radius:10px;transition:background-color .15s ease,border-color .15s ease,box-shadow .15s ease}
+main a{overflow-wrap:anywhere}
+.platform-stats{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:-8px}
+.recent-admin-activity{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.recent-admin-activity li{border-bottom:1px solid var(--border)}
+.recent-admin-activity li:last-child{border-bottom:0}
+.recent-admin-activity li>a{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:12px 2px;color:var(--text);text-decoration:none}
+.recent-admin-activity li>a:hover strong{color:var(--accent-dark)}
+.recent-admin-activity strong,.recent-admin-activity small{display:block}
+.recent-admin-activity strong{font-size:13px}
+.recent-admin-activity small,.recent-admin-activity time{margin-top:4px;color:var(--muted);font-size:11px}
+.recent-admin-activity time{flex:none}
+@media(max-width:1100px){.platform-stats{grid-template-columns:repeat(2,minmax(0,1fr))}main .dashboard-content{grid-template-columns:1fr}}
+@media(max-width:900px){body.admin-nav-open::after{position:fixed;inset:0;z-index:999;background:rgba(48,39,36,.38);content:""}}
+@media(max-width:560px){.platform-stats{grid-template-columns:1fr}main .dashboard-card,main .panel,main .content-card,main .chart-card,main .analytics-card,main .table-card{padding:16px}main .stat-card{padding:17px}.recent-admin-activity li>a{flex-direction:column;gap:3px}}
+
+/* Same sidebar and page-header style as the Shop Owner pages (visual only) */
+html body .sidebar{background:#FAF0EB!important;color:#4B0000!important}
+html body .sidebar .logo h2{font:600 24px "Playfair Display",Georgia,serif!important;color:#700B12!important}
+html body .sidebar .logo span{color:#6B6260!important}
+html body .sidebar nav a{color:#6B6260!important;border-radius:12px!important}
+html body .sidebar nav a i{color:#700B12!important}
+html body .sidebar nav a:hover{background:#F2DFDB!important;color:#4B0000!important}
+html body .sidebar nav a.active{background:#DEBAB6!important;color:#4B0000!important;font-weight:600}
+html body .sidebar nav a.active i,html body .sidebar nav a:hover i{color:#4B0000!important}
+html body .sidebar .logout-btn{background:#F2DFDB!important;border:1px solid #E5D5CE!important;color:#700B12!important;text-align:center!important}
+html body .sidebar .logout-btn i{color:#700B12!important}
+@media(min-width:901px){
+html body .sidebar{top:14px!important;bottom:14px!important;left:14px!important;height:auto!important;border:1px solid #E5D5CE!important;border-radius:22px!important;box-shadow:0 10px 30px rgba(75,0,0,.07)!important;scrollbar-width:none}
+html body .sidebar::-webkit-scrollbar{display:none}
+html body main.main-content,html body main.dashboard-main{margin-left:calc(var(--admin-sidebar-width) + 28px)!important;width:calc(100% - var(--admin-sidebar-width) - 28px)!important}
+}
+html body :is(header.top-header, header.topbar, header.providers-header) .section-label:has(+ h1),
+html body :is(header.top-header, header.topbar, header.providers-header) h1 + p{display:none!important}
+
+/* Admin page opened inside a popup: no sidebar, no admin bar, full width */
+html.eb-in-popup body .sidebar{display:none!important}
+html.eb-in-popup body main.main-content,html.eb-in-popup body main.dashboard-main{margin-left:0!important;width:100%!important;padding:26px 30px!important;background:#fff!important}
+html.eb-in-popup body,html.eb-in-popup{background:#fff!important}
+html.eb-in-popup header .header-admin,html.eb-in-popup header .admin-profile{display:none!important}
+html.eb-in-popup body :is(header.top-header,header.topbar) h1+p{display:block!important}
+
+/* Orders inside a popup: title with icon, filters, empty state */
+html.eb-in-popup main:has(#ordersTableBody)>.stats-grid,html.eb-in-popup main:has(#ordersTableBody) .orders-section>.section-header{display:none!important}
+html.eb-in-popup main:has(#ordersTableBody)>header.top-header{margin:0 0 26px!important;min-height:0!important}
+html.eb-in-popup main:has(#ordersTableBody)>header.top-header>div{position:relative;min-height:96px;padding-left:122px;display:flex;flex-direction:column;justify-content:center}
+html.eb-in-popup main:has(#ordersTableBody)>header.top-header>div::before{content:"\f07a";position:absolute;left:0;top:0;width:96px;height:96px;display:grid;place-items:center;border-radius:50%;background:#F2DFDB;color:#700B12;font:900 32px "Font Awesome 6 Free"}
+html.eb-in-popup main:has(#ordersTableBody)>header.top-header h1{margin:0!important;font:700 44px "Playfair Display",Georgia,serif!important;color:#4B0000!important}
+html.eb-in-popup main:has(#ordersTableBody)>header.top-header h1+p{margin:4px 0 0!important;font-size:18px;color:#6B6260}
+html.eb-in-popup main:has(#ordersTableBody) .orders-section{padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+html.eb-in-popup main:has(#ordersTableBody) .toolbar{display:grid!important;grid-template-columns:minmax(0,2.4fr) repeat(3,minmax(0,1fr));gap:14px;margin-bottom:24px}
+html.eb-in-popup main:has(#ordersTableBody) .toolbar .search-box,html.eb-in-popup main:has(#ordersTableBody) .toolbar select{height:58px;border:1px solid #E5D5CE!important;border-radius:14px!important;background:#fff!important;font-size:17px;padding:0 18px!important;box-sizing:border-box}
+html.eb-in-popup main:has(#ordersTableBody) .toolbar .search-box{display:flex;align-items:center;gap:14px}
+html.eb-in-popup main:has(#ordersTableBody) .toolbar .search-box input{flex:1;height:100%;border:0!important;outline:0;box-shadow:none!important;background:transparent!important;font-size:17px;padding:0!important}
+html.eb-in-popup main:has(#ordersTableBody) .toolbar .search-box i{font-size:20px;color:#6B6260}
+html.eb-in-popup main:has(#ordersTableBody) .empty-state{padding:60px 0 30px!important;text-align:center;background:transparent!important;border:0!important}
+html.eb-in-popup main:has(#ordersTableBody) .empty-state i{display:grid!important;place-items:center;width:190px;height:190px;margin:0 auto 22px;border-radius:50%;background:#F2DFDB;color:#A65B60;font-size:84px}
+html.eb-in-popup main:has(#ordersTableBody) .empty-state h3{margin:0 0 10px!important;font:500 34px "Playfair Display",Georgia,serif!important;color:#4B0000!important}
+html.eb-in-popup main:has(#ordersTableBody) .empty-state p{margin:0;font-size:18px;color:#6B6260}
+@media(max-width:800px){html.eb-in-popup main:has(#ordersTableBody) .toolbar{grid-template-columns:1fr 1fr}html.eb-in-popup main:has(#ordersTableBody) .toolbar .search-box{grid-column:1/-1}}
+html.eb-in-popup main:has(#ordersTableBody) .toolbar .search-box i{position:static!important;transform:none!important}html.eb-in-popup main:has(#ordersTableBody) .toolbar .search-box input{padding-left:0!important}
+
+/* Header action buttons (Add Product, Shop Owner Payouts, Send Notification...): white label/icon on teal; the global link colour was painting them teal-on-teal */
+html body main header.top-header :is(a.add-btn,a.payout-btn,a.send-btn){display:inline-flex!important;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 18px!important;border:1px solid #700B12!important;border-radius:12px!important;background:#700B12!important;color:#FFFFFF!important;font:600 14px "DM Sans",Arial,sans-serif!important;text-decoration:none!important;white-space:nowrap;cursor:pointer;transition:background .15s,box-shadow .15s}
+html body main header.top-header :is(a.add-btn,a.payout-btn,a.send-btn) i{color:#FFFFFF!important;font-size:13px}
+html body main header.top-header :is(a.add-btn,a.payout-btn,a.send-btn):hover{background:#700B12!important;border-color:#700B12!important;box-shadow:0 6px 14px rgba(112,11,18,.22)}
+html body main header.top-header :is(a.add-btn,a.payout-btn,a.send-btn):focus-visible{outline:2px solid #A65B60;outline-offset:2px}
+html body main header.top-header :is(a.add-btn,a.payout-btn,a.send-btn):is([aria-disabled="true"],.disabled){opacity:.55;pointer-events:none;box-shadow:none}
+@media(max-width:600px){html body main header.top-header :is(a.add-btn,a.payout-btn,a.send-btn){min-height:40px;padding:0 14px!important;font-size:13px!important}}
+
+/* Sidebar: Shop Owner sidebar is the master spec (same values as shopowner-sidebar-unified.css) */
+:root{--eb-sb-w:220px;--eb-sb-gap:14px;--eb-sb-radius:22px;--eb-sb-pad:25px 18px;--eb-sb-bg:#FAF0EB;--eb-sb-border:#E5D5CE;--eb-sb-shadow:0 10px 30px rgba(75,0,0,.07);--eb-sb-item-h:44px;--eb-sb-item-pad:13px 15px;--eb-sb-item-gap:13px;--eb-sb-item-radius:12px;--eb-sb-text:#6B6260;--eb-sb-icon:#700B12;--eb-sb-ink:#4B0000;--eb-sb-hover:#F2DFDB;--eb-sb-active:#DEBAB6;--admin-sidebar-width:220px}
+@media(min-width:901px){
+html:not(.eb-in-popup) body aside.sidebar{width:var(--eb-sb-w)!important;top:var(--eb-sb-gap)!important;left:var(--eb-sb-gap)!important;bottom:var(--eb-sb-gap)!important;height:auto!important;padding:var(--eb-sb-pad)!important;border:.8px solid var(--eb-sb-border)!important;border-radius:var(--eb-sb-radius)!important;background:var(--eb-sb-bg)!important;box-shadow:var(--eb-sb-shadow)!important;overflow-y:auto!important;box-sizing:border-box!important}
+html body aside.sidebar .logo{margin:0 0 35px!important;padding:0 12px!important}
+html body aside.sidebar .logo img.eb-brand-image{width:158px!important;max-width:100%!important;height:64px!important;object-fit:contain;object-position:left center}
+html body aside.sidebar .logo span{display:block!important;margin-top:5px!important;color:var(--eb-sb-text)!important;font:400 13px "Playfair Display",Georgia,serif!important;letter-spacing:normal!important;text-transform:none!important}
+}
+html body aside.sidebar nav{gap:7px!important}
+html body aside.sidebar nav a.nav-item{min-height:var(--eb-sb-item-h)!important;height:var(--eb-sb-item-h)!important;box-sizing:border-box!important;padding:var(--eb-sb-item-pad)!important;gap:var(--eb-sb-item-gap)!important;border-radius:var(--eb-sb-item-radius)!important;color:var(--eb-sb-text)!important;font:400 14px "DM Sans",Arial,sans-serif!important;transition:background-color .18s,color .18s!important}
+html body aside.sidebar nav a.nav-item i{width:20px!important;font-size:14px!important;text-align:center;color:var(--eb-sb-icon)!important}
+html body aside.sidebar nav a.nav-item:hover{background:var(--eb-sb-hover)!important;color:var(--eb-sb-ink)!important}
+html body aside.sidebar nav a.nav-item:hover i{color:var(--eb-sb-ink)!important}
+html body aside.sidebar nav a.nav-item.active{background:var(--eb-sb-active)!important;color:var(--eb-sb-ink)!important;font-weight:400!important;box-shadow:0 4px 15px rgba(0,0,0,.035)!important}
+html body aside.sidebar nav a.nav-item.active i{color:var(--eb-sb-ink)!important}
+html body aside.sidebar .logout-btn{height:45px!important;padding:13px!important;border:.8px solid var(--eb-sb-border)!important;border-radius:10px!important;background:var(--eb-sb-hover)!important;color:var(--eb-sb-icon)!important;font:400 14px "DM Sans",Arial,sans-serif!important}
+@media(min-width:901px){html body aside.sidebar .logo span{line-height:1!important}}
+.sidebar .support-unread{min-width:20px;padding:3px 6px;border-radius:20px;text-align:center;font-size:11px;background:var(--eb-soft-blush);color:var(--eb-text-primary)}.sidebar .support-unread[hidden]{display:none!important}

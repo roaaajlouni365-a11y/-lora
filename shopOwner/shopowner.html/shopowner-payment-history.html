@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Event Box | Payment History</title>
+
+    <link
+        rel="stylesheet"
+        href="../shopowner.css/shopowner-payment-history.css"
+    >
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../shopowner.css/shopowner-sidebar-unified.css?v=active-blush-20261120">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=9">
+<link rel="stylesheet" href="../shopowner.css/shopowner-studio.css?v=1">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=sidebar-797f82">
+</head>
+
+<body class="shopowner-shell">
+
+    <div class="dashboard-layout">
+
+        <aside class="sidebar">
+  <div class="logo"><h2>Event Box</h2><span>Shop Owner</span></div>
+  <nav class="sidebar-menu sidebar-nav">
+    <a class="nav-item active" href="shopowner-dashboard.html" aria-current="page"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+    <a class="nav-item" href="shopowner-products.html"><i class="fa-solid fa-box"></i><span>Products</span></a>
+    <a class="nav-item" href="shopowner-inventory.html"><i class="fa-solid fa-warehouse"></i><span>Inventory</span></a>
+    <a class="nav-item" href="shopowner-categories.html"><i class="fa-solid fa-layer-group"></i><span>Categories</span></a>
+    <a class="nav-item" href="shopowner-orders.html"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span></a>
+    <a class="nav-item" href="shopowner-reviews.html"><i class="fa-solid fa-star"></i><span>Reviews</span></a>
+    <a class="nav-item" href="shopowner-notifications.html"><i class="fa-solid fa-bell"></i><span>Notifications</span></a>
+    <a class="nav-item" href="shopowner-subscription.html"><i class="fa-solid fa-repeat"></i><span>Subscription</span></a>
+    <a class="nav-item" href="shopowner-profile.html"><i class="fa-solid fa-user"></i><span>Profile</span></a>
+  </nav>
+  <button type="button" id="logoutBtn" class="logout-btn">Logout</button>
+</aside>
+
+
+        <main class="main-content">
+
+            <header class="page-header">
+
+                <div>
+
+                    <span class="section-label">
+                        BILLING
+                    </span>
+
+                    <h1>
+                        Payment History
+                    </h1>
+
+                    <p>
+                        Review your provider subscription
+                        payment records and billing information.
+                    </p>
+
+                </div>
+
+
+                <a
+                    href="shopowner-subscription.html"
+                    class="primary-link"
+                >
+                    Manage Subscription
+                </a>
+
+            </header>
+
+
+            <!-- STATS -->
+
+            <section class="stats-grid">
+
+                <article>
+
+                    <span>
+                        Payments
+                    </span>
+
+                    <strong id="paymentCount">
+                        0
+                    </strong>
+
+                </article>
+
+
+                <article>
+
+                    <span>
+                        Successful
+                    </span>
+
+                    <strong id="successfulCount">
+                        0
+                    </strong>
+
+                </article>
+
+
+                <article>
+
+                    <span>
+                        Current Plan
+                    </span>
+
+                    <strong
+                        class="plan-stat"
+                        id="currentPlan"
+                    >
+                        —
+                    </strong>
+
+                </article>
+
+            </section>
+
+
+            <!-- FILTERS -->
+
+            <section class="payments-card">
+
+                <div class="toolbar">
+
+                    <input
+                        type="search"
+                        id="paymentSearch"
+                        placeholder="Search payment reference..."
+                    >
+
+
+                    <select id="statusFilter">
+
+                        <option value="all">
+                            All Statuses
+                        </option>
+
+                        <option value="Paid">
+                            Paid
+                        </option>
+
+                        <option value="Pending">
+                            Pending
+                        </option>
+
+                        <option value="Failed">
+                            Failed
+                        </option>
+
+                        <option value="Refunded">
+                            Refunded
+                        </option>
+
+                    </select>
+
+
+                    <select id="cycleFilter">
+
+                        <option value="all">
+                            All Billing Cycles
+                        </option>
+
+                        <option value="Monthly">
+                            Monthly
+                        </option>
+
+                        <option value="Yearly">
+                            Yearly
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- TABLE -->
+
+                <div
+                    class="table-wrapper"
+                    id="tableWrapper"
+                >
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Payment ID
+                                </th>
+
+                                <th>
+                                    Date
+                                </th>
+
+                                <th>
+                                    Plan
+                                </th>
+
+                                <th>
+                                    Billing
+                                </th>
+
+                                <th>
+                                    Payment Method
+                                </th>
+
+                                <th>
+                                    Amount
+                                </th>
+
+                                <th>
+                                    Status
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="paymentTable">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <!-- EMPTY -->
+
+                <div
+                    class="empty-state"
+                    id="emptyState"
+                >
+
+                    <h2>
+                        No Payments Yet
+                    </h2>
+
+                    <p>
+                        Your Event Box provider subscription
+                        payments will appear here.
+                    </p>
+
+                    <a
+                        href="shopowner-subscription.html"
+                        class="primary-link"
+                    >
+                        View Subscription
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- SECURITY -->
+
+            <section class="security-card">
+
+                <div>
+
+                    <span class="section-label">
+                        PAYMENT SECURITY
+                    </span>
+
+                    <h2>
+                        Safe Billing Information
+                    </h2>
+
+                    <p>
+                        Event Box displays only limited payment
+                        information such as card type and the
+                        last four digits. Full card numbers and
+                        CVV values are not stored here.
+                    </p>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    
+
+
+
+
+
+<script src="../../js/eventbox-core.js?v=popup-20261103"></script>
+<script src="../../js/eventbox-marketplace.js?v=1"></script>
+<script src="../../js/eventbox-transactions.js?v=1"></script>
+<script src="../shopowner.js/shopowner-payment-history.js"></script>
+<script src="../shopowner.js/shopowner-shell.js?v=shopowner-nav-unified-20261105"></script>
+<script src="../../js/eventbox-brand.js?v=5"></script>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

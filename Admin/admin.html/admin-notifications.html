@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Notifications | Event Box Admin</title>
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../admin.css/admin-notifications.css"
+    >
+<link rel="stylesheet" href="../admin.css/admin-shell.css?v=1">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=9">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=sidebar-797f82">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+  <div class="logo sidebar-logo"><h2>Event Box</h2><span>Admin Panel</span></div>
+  <nav class="sidebar-menu sidebar-nav">
+    <a class="nav-item" href="admin-dashboard.html"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+    <a class="nav-item" href="admin-customers.html"><i class="fa-solid fa-users"></i><span>Customers</span></a>
+    <a class="nav-item" href="admin-providers.html?view=shop-owners"><i class="fa-solid fa-shop"></i><span>Shop Owners</span></a>
+    <a class="nav-item" href="admin-products.html"><i class="fa-solid fa-box"></i><span>Products</span></a>
+    <a class="nav-item" href="admin-services.html"><i class="fa-solid fa-bell-concierge"></i><span>Services</span></a>
+    <a class="nav-item" href="admin-orders.html"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span></a>
+    <a class="nav-item" href="admin-bookings.html"><i class="fa-solid fa-calendar-check"></i><span>Bookings</span></a>
+    <a class="nav-item" href="admin-payments.html"><i class="fa-solid fa-credit-card"></i><span>Payments</span></a>
+    <a class="nav-item" href="admin-analytics.html"><i class="fa-solid fa-chart-line"></i><span>Analytics</span></a>
+    <a class="nav-item" href="admin-subscriptions.html"><i class="fa-solid fa-repeat"></i><span>Subscriptions</span></a>
+    <a class="nav-item" href="admin-profile.html"><i class="fa-solid fa-user-shield"></i><span>Profile</span></a>
+    <a class="nav-item" href="admin-settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+  </nav>
+  <button type="button" class="logout-btn" id="logoutBtn"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</button>
+</aside>
+
+
+    <main class="main-content">
+
+        <header class="top-header">
+
+            <div>
+
+                <h1>Notifications</h1>
+
+                <p>
+                    Review system alerts, activities and platform notifications.
+                </p>
+
+            </div>
+
+
+            <div class="header-actions">
+
+                <a
+                    href="admin-send-notification.html"
+                    class="send-btn"
+                >
+                    <i class="fa-solid fa-paper-plane"></i>
+                    Send Notification
+                </a>
+
+
+                <div class="header-admin">
+
+                    <div class="notification current">
+                        <i class="fa-regular fa-bell"></i>
+                        <span id="headerUnreadCount">0</span>
+                    </div>
+
+                    <div class="admin-avatar-small">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+
+                    <div>
+
+                        <h4 id="headerAdminName">
+                            Administrator
+                        </h4>
+
+                        <p>Super Admin</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-bell"></i>
+                </div>
+
+                <div>
+                    <p>Total Notifications</p>
+                    <h3 id="totalNotifications">0</h3>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-envelope"></i>
+                </div>
+
+                <div>
+                    <p>Unread</p>
+                    <h3 id="unreadNotifications">0</h3>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                </div>
+
+                <div>
+                    <p>Important</p>
+                    <h3 id="importantNotifications">0</h3>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-calendar-day"></i>
+                </div>
+
+                <div>
+                    <p>Today</p>
+                    <h3 id="todayNotifications">0</h3>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="notifications-section">
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>Notification Center</h2>
+
+                    <p>
+                        Manage alerts generated by Event Box activity.
+                    </p>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="mark-all-btn"
+                    id="markAllReadBtn"
+                >
+                    <i class="fa-solid fa-check-double"></i>
+                    Mark All as Read
+                </button>
+
+            </div>
+
+
+            <div class="toolbar">
+
+                <div class="search-box">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="text"
+                        id="notificationSearch"
+                        placeholder="Search notification title or message..."
+                    >
+
+                </div>
+
+
+                <select id="typeFilter">
+
+                    <option value="All">
+                        All Types
+                    </option>
+
+                    <option value="Order">
+                        Orders
+                    </option>
+
+                    <option value="Booking">
+                        Bookings
+                    </option>
+
+                    <option value="Payment">
+                        Payments
+                    </option>
+
+                    <option value="Provider">
+                        Shop Owners
+                    </option>
+
+                    <option value="Complaint">
+                        Complaints
+                    </option>
+
+                    <option value="System">
+                        System
+                    </option>
+
+                </select>
+
+
+                <select id="readFilter">
+
+                    <option value="All">
+                        All Notifications
+                    </option>
+
+                    <option value="Unread">
+                        Unread
+                    </option>
+
+                    <option value="Read">
+                        Read
+                    </option>
+
+                </select>
+
+
+                <select id="sortFilter">
+
+                    <option value="Newest">
+                        Newest
+                    </option>
+
+                    <option value="Oldest">
+                        Oldest
+                    </option>
+
+                    <option value="Important">
+                        Important First
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div
+                class="notifications-list"
+                id="notificationsList"
+            >
+            </div>
+
+
+            <div
+                class="empty-state"
+                id="emptyState"
+            >
+
+                <i class="fa-regular fa-bell-slash"></i>
+
+                <h3>No Notifications Found</h3>
+
+                <p>
+                    No notifications match the selected search or filters.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <div
+        class="modal-overlay"
+        id="notificationModal"
+    >
+
+        <div class="modal">
+
+            <div class="modal-header">
+
+                <div>
+
+                    <h2>Notification Details</h2>
+
+                    <p id="modalNotificationId">
+                        Notification #-
+                    </p>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="close-btn"
+                    id="closeNotificationModal"
+                >
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+            </div>
+
+
+            <div class="notification-detail-icon" id="modalIcon">
+                <i class="fa-solid fa-bell"></i>
+            </div>
+
+
+            <h3
+                class="modal-title"
+                id="modalTitle"
+            >
+                -
+            </h3>
+
+
+            <p
+                class="modal-message"
+                id="modalMessage"
+            >
+                -
+            </p>
+
+
+            <div class="details-grid">
+
+                <div>
+                    <span>Type</span>
+                    <strong id="modalType">-</strong>
+                </div>
+
+                <div>
+                    <span>Priority</span>
+                    <strong id="modalPriority">-</strong>
+                </div>
+
+                <div>
+                    <span>Status</span>
+                    <strong id="modalReadStatus">-</strong>
+                </div>
+
+                <div>
+                    <span>Date</span>
+                    <strong id="modalDate">-</strong>
+                </div>
+
+            </div>
+
+
+            <div class="modal-actions">
+
+                <a
+                    href="#"
+                    class="reference-btn"
+                    id="modalReferenceBtn"
+                >
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    View Related Item
+                </a>
+
+
+                <button
+                    type="button"
+                    class="read-btn"
+                    id="toggleReadBtn"
+                >
+                    <i class="fa-solid fa-check"></i>
+                    Mark as Read
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div
+        class="modal-overlay"
+        id="deleteModal"
+    >
+
+        <div class="modal small-modal">
+
+            <div class="delete-icon">
+                <i class="fa-solid fa-trash"></i>
+            </div>
+
+            <h2>Delete Notification?</h2>
+
+            <p>
+                This notification will be permanently removed.
+            </p>
+
+
+            <div class="delete-actions">
+
+                <button
+                    type="button"
+                    class="cancel-delete-btn"
+                    id="cancelDeleteBtn"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="button"
+                    class="confirm-delete-btn"
+                    id="confirmDeleteBtn"
+                >
+                    Delete
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div
+        class="toast"
+        id="toast"
+    >
+
+        <i class="fa-solid fa-circle-check"></i>
+
+        <span id="toastMessage">
+            Notification updated.
+        </span>
+
+    </div>
+
+
+    
+
+
+
+
+<script src="../../js/eventbox-core.js?v=popup-20261103"></script>
+<script src="../../js/eventbox-marketplace.js?v=1"></script>
+<script src="../../js/eventbox-transactions.js?v=1"></script>
+<script src="../admin.js/admin-notifications.js"></script>
+<script src="../admin.js/admin-shell.js?v=admin-notification-badge-20261105"></script>
+<script src="../../js/eventbox-brand.js?v=5"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

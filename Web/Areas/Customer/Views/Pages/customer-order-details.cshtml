@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="../../js/eventbox-server-bridge.js?v=ns-1-b2"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Box | Order Details</title>
+    <link rel="stylesheet" href="../customer.css/customer-order-details.css?v=b2">
+    <link rel="stylesheet" href="../customer.css/customer-navbar-clean.css?v=elora-6">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../../Share/eventbox-brand.css?v=navcompact-20261202">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../customer.css/customer-navbar-unified.css?v=unified-20261202"></head>
+<body>
+    @await Html.PartialAsync("~/Areas/Customer/Views/Shared/_CustomerNavbar.cshtml")
+
+    <main id="orderContent">
+        <section class="details-header">
+            <div>
+                <a class="back-link" href="customer-account.html#orders">← Back to My Orders</a>
+                <span class="section-label">ORDER INFORMATION</span>
+                <h1 id="orderTitle">Order Details</h1>
+                <p id="orderDate">Loading order…</p>
+            </div>
+            <span id="orderStatus" class="status-badge status-pending">Pending</span>
+        </section>
+
+        <div class="order-layout">
+            <div class="left-column">
+                <section class="card">
+                    <div class="card-heading"><h2>Order Items</h2><span id="itemsCount">0 items</span></div>
+                    <div id="itemsList" class="items-list"></div>
+                </section>
+                <section class="card">
+                    <h2>Delivery Information</h2>
+                    <div class="info-grid">
+                        <div class="info-item"><span>Customer</span><strong id="orderCustomerName">—</strong></div>
+                        <div class="info-item"><span>Phone</span><strong id="customerPhone">—</strong></div>
+                        <div class="info-item"><span>Email</span><strong id="customerEmail">—</strong></div>
+                        <div class="info-item"><span>City</span><strong id="customerCity">—</strong></div>
+                        <div class="info-item full"><span>Delivery Address</span><strong id="deliveryAddress">—</strong></div>
+                        <div class="info-item full"><span>Notes</span><strong id="orderNotes">No notes</strong></div>
+                    </div>
+                </section>
+                <section class="card">
+                    <h2>Payment Information</h2>
+                    <div class="info-grid">
+                        <div class="info-item"><span>Payment Method</span><strong id="paymentMethod">—</strong></div>
+                        <div class="info-item"><span>Payment Status</span><strong id="paymentStatus">—</strong></div>
+                    </div>
+                </section>
+            </div>
+
+            <aside class="right-column">
+                <section class="summary-card">
+                    <span class="section-label">ORDER SUMMARY</span>
+                    <h2>Payment Summary</h2>
+                    <div class="summary-row"><span>Subtotal</span><strong id="subtotal">0.00 JD</strong></div>
+                    <div class="summary-row discount-row" id="discountRow" style="display:none"><span>Discount</span><strong id="discount">0.00 JD</strong></div>
+                    <div class="summary-row"><span>Delivery fee</span><strong id="deliveryFee">0.00 JD</strong></div>
+                    <div class="summary-total"><span>Total</span><strong id="total">0.00 JD</strong></div>
+                    <a id="trackOrderBtn" class="primary-btn" href="customer-order-tracking.html">Track Order</a>
+                </section>
+                <section class="support-card">
+                    <span class="section-label">NEED HELP?</span>
+                    <h3>Have a Question?</h3>
+                    <p>Contact Event Box if you need help with this order.</p>
+                    <a href="customer-contact.html">Contact Support</a>
+                </section>
+            </aside>
+        </div>
+    </main>
+
+    <section id="notFound" class="not-found" style="display:none">
+        <h2>Order not found</h2>
+        <p>We could not find the order you requested.</p>
+        <a class="primary-btn" href="customer-account.html#orders">Back to My Orders</a>
+    </section>
+
+    <script src="../../js/eventbox-core.js?v=billing-1"></script>
+    <script src="../../js/eventbox-marketplace.js?v=1-b2"></script>
+    <script src="../../js/eventbox-transactions.js?v=booking-2-b2"></script>
+    <script src="../customer.js/customer-order-details.js?v=nav-unified-20261202"></script>
+    <script src="../../js/eventbox-brand.js?v=navcompact-20261202"></script>
+</body>
+</html>

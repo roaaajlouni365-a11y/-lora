@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Event Box | My Account</title>
+
+    <link
+        rel="stylesheet"
+        href="../customer.css/customer-account.css"
+    >
+
+<link rel="stylesheet" href="../customer.css/customer-navbar-clean.css?v=3">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../customer.css/customer-account-dashboard.css?v=2">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=navcompact-20261202">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=sidebar-797f82">
+</head>
+
+<body>
+
+<header class="navbar">
+
+     <a href="customer-home.html" class="logo">
+
+    <span class="logo-mark">
+
+        <i class="fa-solid fa-gift"></i>
+
+    </span>
+
+    <span class="logo-text">
+
+        Event <strong>Box</strong>
+
+    </span>
+
+</a>
+
+        <nav class="nav-links">
+
+            <a href="customer-home.html"
+
+               class="active">
+
+                Home
+
+            </a>
+
+            <a href="customer-categories.html">
+
+                Categories
+
+            </a>
+
+            <a href="customer-how-it-works.html">
+
+                How It Works
+
+            </a>
+
+            <a href="customer-about.html">
+
+                About Us
+
+            </a>
+
+            <a href="customer-contact.html">
+
+                Contact
+
+            </a>
+
+        </nav>
+
+        <div class="nav-actions">
+<button
+
+                type="button"
+
+                class="icon-btn"
+
+                id="navSearchBtn"
+
+                title="Search"
+
+            >
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+            </button>
+
+            <!-- Search -->
+
+            <button
+
+                type="button"
+
+                class="icon-btn"
+
+                id="cartBtn"
+
+                title="Cart"
+
+            >
+
+                <i class="fa-solid fa-cart-shopping"></i>
+
+            </button>
+
+            <!-- Wishlist: Logged in only -->
+
+            <button
+
+                type="button"
+
+                class="icon-btn logged-only"
+
+                id="wishlistBtn"
+
+                title="Wishlist"
+
+            >
+
+                <i class="fa-regular fa-heart"></i>
+
+            </button>
+
+            <!-- Cart stays visible -->
+
+            <a href="customer-notifications.html" class="icon-btn" id="customerNotificationsLink" aria-label="Notifications" title="Notifications"><i class="fa-regular fa-bell" aria-hidden="true"></i><span id="customerNotificationBadge" hidden></span></a>
+
+            <!-- Guest -->
+
+            <a
+
+                href="customer-login.html"
+
+                id="loginBtn"
+
+                class="login-btn"
+
+            >
+
+                Login
+
+            </a>
+
+            <!-- Logged customer -->
+
+<!-- Logged Customer Account Menu -->
+
+<div class="customer-area" id="customerArea">
+
+    <div class="account-menu">
+
+        <button
+
+            type="button"
+
+            class="account-trigger"
+
+            id="accountMenuBtn"
+
+            aria-expanded="false"
+
+            aria-controls="accountDropdown"
+
+        >
+
+            <i class="fa-regular fa-circle-user"></i>
+
+            <span id="customerName">Customer</span>
+
+            <i class="fa-solid fa-chevron-down"></i>
+
+        </button>
+
+        <div
+
+            class="account-dropdown"
+
+            id="accountDropdown"
+
+            hidden
+
+        >
+
+            <a href="customer-account.html">
+
+                <i class="fa-regular fa-user"></i>
+
+                My Account
+
+            </a>
+
+            <a href="customer-orders.html">
+
+                <i class="fa-solid fa-box"></i>
+
+                My Orders
+
+            </a>
+
+            <a href="customer-bookings.html">
+
+                <i class="fa-regular fa-calendar-check"></i>
+
+                My Bookings
+
+            </a>
+
+            <div class="dropdown-divider"></div>
+
+            <button
+
+                type="button"
+
+                id="logoutBtn"
+
+                class="dropdown-logout"
+
+            >
+
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+
+                Logout
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+        </div>
+
+    </header>
+
+    
+
+
+    <main class="customer-account-dashboard"><aside class="account-navigation"><h1>My Account</h1><nav aria-label="Account sections"><a href="customer-profile.html" data-account-section="profile"><i class="fa-solid fa-user" aria-hidden="true"></i><span>My Profile</span></a><a href="customer-orders.html" data-account-section="orders"><i class="fa-solid fa-box" aria-hidden="true"></i><span>My Orders</span></a><a href="customer-bookings.html" data-account-section="bookings"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i><span>My Bookings</span></a><a href="customer-coordinator-messages.html" data-account-section="messages"><i class="fa-solid fa-comments" aria-hidden="true"></i><span>Messages</span></a><a href="customer-reminders.html" data-account-section="reminders"><i class="fa-solid fa-clock" aria-hidden="true"></i><span>Reminders</span></a><a href="customer-recipients.html" data-account-section="recipients"><i class="fa-solid fa-users" aria-hidden="true"></i><span>Recipients</span></a><a href="customer-subscription.html" data-account-section="subscription"><i class="fa-solid fa-repeat" aria-hidden="true"></i><span>Subscription</span></a><a href="customer-payment-methods.html" data-account-section="payment-methods"><i class="fa-solid fa-credit-card" aria-hidden="true"></i><span>Payment Methods</span></a><a href="customer-settings.html" data-account-section="settings"><i class="fa-solid fa-gear" aria-hidden="true"></i><span>Settings</span></a></nav></aside><section class="account-main" id="accountMain" aria-label="Account content"><section id="accountProfile"><h2>My Profile</h2><p class="account-intro">Your personal account information.</p><dl id="accountProfileDetails"></dl><a class="account-edit" href="customer-profile.html" id="accountEditProfile">Edit Profile</a></section><iframe id="accountSectionFrame" title="Account section" hidden></iframe><p id="accountSectionError" hidden>This section could not load. <a id="accountSectionFallback">Open the page directly</a></p></section></main>
+
+
+    <!-- LOGOUT CONFIRMATION -->
+
+    <div
+        class="modal-overlay"
+        id="logoutModal"
+    >
+
+        <div class="modal">
+
+            <h2>
+                Sign Out?
+            </h2>
+
+            <p>
+                Are you sure you want to sign out
+                of your Event Box account?
+            </p>
+
+            <div class="modal-actions">
+
+                <button
+                    id="cancelLogoutBtn"
+                    class="secondary-btn"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    id="confirmLogoutBtn"
+                    class="logout-confirm"
+                >
+                    Sign Out
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    
+
+
+
+
+<script src="../../js/eventbox-core.js?v=annual-reminders-20261104"></script>
+<script src="../../js/eventbox-marketplace.js?v=1"></script>
+<script src="../../js/eventbox-transactions.js?v=1"></script>
+<script src="../customer.js/customer-account.js?v=5"></script>
+<script src="../../js/eventbox-brand.js?v=navcompact-20261202"></script>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

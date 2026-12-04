@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="../../js/eventbox-server-bridge.js?v=ns-1-b2"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Box | Add Product</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../shopowner.css/shopowner-sidebar-unified.css?v=hdr-3-b2">
+  <link rel="stylesheet" href="../../Share/eventbox-brand.css?v=elora-1">
+  <link rel="stylesheet" href="../shopowner.css/shopowner-studio.css?v=1-b2">
+  <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="../../Share/eventbox-dashboard-theme.css?v=dusty-1-b2">
+  <link rel="stylesheet" href="../shopowner.css/shopowner-add-product.css?v=ap-4-b2">
+</head>
+<body class="shopowner-shell">
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <div class="logo"><h2>Event Box</h2><span>Shop Owner</span></div>
+      <nav class="sidebar-menu sidebar-nav" aria-label="Shop owner navigation">
+        <a class="nav-item" href="shopowner-dashboard.html"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+        <a class="nav-item active" href="shopowner-products.html" aria-current="page"><i class="fa-solid fa-box"></i><span>Products</span></a>
+        <a class="nav-item" href="shopowner-inventory.html"><i class="fa-solid fa-warehouse"></i><span>Inventory</span></a>
+        <a class="nav-item" href="shopowner-categories.html"><i class="fa-solid fa-layer-group"></i><span>Categories</span></a>
+        <a class="nav-item" href="shopowner-services.html"><i class="fa-solid fa-bell-concierge"></i><span>Services</span></a>
+        <a class="nav-item" href="shopowner-orders.html"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span></a>
+        <a class="nav-item" href="shopowner-bookings.html"><i class="fa-solid fa-calendar-check"></i><span>Bookings</span></a>
+        <a class="nav-item" href="shopowner-reviews.html"><i class="fa-solid fa-star"></i><span>Reviews</span></a>
+        <a class="nav-item" href="shopowner-notifications.html"><i class="fa-solid fa-bell"></i><span>Notifications</span></a>
+        <a class="nav-item" href="shopowner-subscription.html"><i class="fa-solid fa-repeat"></i><span>Subscription</span></a>
+        <a class="nav-item" href="shopowner-profile.html"><i class="fa-solid fa-user"></i><span>Profile</span></a>
+        <a class="nav-item" href="shopowner-settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+      </nav>
+      <button type="button" id="logoutBtn" class="logout-btn">Logout</button>
+    </aside>
+
+    <main class="add-product-main">
+      <header class="page-header">
+        <div>
+          <span class="section-label">PRODUCT MANAGEMENT</span>
+          <h1 id="pageTitle">Add New Product</h1>
+          <p>Add the product details below. It will be available in your shop after you save it.</p>
+        </div>
+        <a class="back-btn" href="shopowner-products.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to Products</a>
+      </header>
+
+      <form id="productForm" class="product-form ap-form" novalidate>
+        <div class="ap-layout">
+          <section class="ap-card ap-info">
+            <h2><i class="fa-solid fa-cube" aria-hidden="true"></i> Product Information</h2>
+            <div class="ap-grid">
+              <div class="form-group">
+                <label for="productName">Product Name <span class="required-mark">*</span></label>
+                <input id="productName" name="productName" type="text" maxlength="100" placeholder="e.g. Birthday Cake" required>
+              </div>
+              <div class="form-group">
+                <label for="productCategory">Category <span class="required-mark">*</span></label>
+                <select id="productCategory" name="productCategory" required>
+                  <option value="">Choose a category</option>
+                  <option value="Gifts">Gifts</option>
+                  <option value="Flowers">Flowers</option>
+                  <option value="Cakes">Cakes</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="productPrice">Price (JD) <span class="required-mark">*</span></label>
+                <input id="productPrice" name="productPrice" type="number" min="0" step="0.01" placeholder="0.00" required>
+              </div>
+              <div class="form-group">
+                <label for="productStock">Available Quantity <span class="required-mark">*</span></label>
+                <input id="productStock" name="productStock" type="number" min="0" max="1000000" step="1" placeholder="0" required>
+              </div>
+              <div class="form-group full-width">
+                <span class="ap-label">Product Image (optional, up to 2 MB)</span>
+                <label for="productImage" class="ap-dropzone" id="imageDropzone">
+                  <i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i>
+                  <strong>Upload Product Image</strong>
+                  <span>Drag and drop an image here, or click to browse</span>
+                  <small>JPG, PNG (Max 2 MB)</small>
+                </label>
+                <input id="productImage" name="productImage" type="file" accept="image/*" class="ap-file">
+              </div>
+              <div class="form-group full-width">
+                <label for="productDescription">Description <span class="required-mark">*</span></label>
+                <textarea id="productDescription" name="productDescription" maxlength="1000" placeholder="Describe the product for your customers..." required></textarea>
+              </div>
+            </div>
+          </section>
+          <aside class="ap-card ap-preview">
+            <h2><i class="fa-regular fa-eye" aria-hidden="true"></i> Customer Preview</h2>
+            <article class="ap-preview-card">
+              <div id="previewImageLarge" class="ap-preview-image" aria-label="Customer-facing product image"></div>
+              <div id="imagePreview" hidden></div>
+              <span id="previewCategory" class="ap-preview-category">Category</span>
+              <h3 id="previewName">Product Name</h3>
+              <p id="previewDescription">Product description will appear here...</p>
+              <strong id="previewPrice">0.00 JD</strong>
+            </article>
+          </aside>
+        </div>
+        <div class="form-actions">
+          <a class="cancel-btn" href="shopowner-products.html">Cancel</a>
+          <button id="saveProductBtn" class="save-btn" type="submit"><i class="fa-regular fa-floppy-disk" aria-hidden="true"></i> <span>Save Product</span></button>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <script src="../../js/eventbox-core.js?v=billing-1"></script>
+  <script src="../../js/eventbox-marketplace.js?v=1-b2"></script>
+  <script src="../../js/eventbox-transactions.js?v=booking-2-b2"></script>
+  <script src="../../Share/eventbox-categories.js?v=1-b2"></script>
+  <script src="../shopowner.js/shopowner-product-repository.js?v=2-b2"></script>
+  <script src="../shopowner.js/shopowner-add-product.js?v=ap-1-b2"></script>
+  <script src="../shopowner.js/shopowner-shell.js?v=mauve-1-b2"></script>
+  <script src="../../js/eventbox-brand.js?v=chat-1"></script>
+</body>
+</html>

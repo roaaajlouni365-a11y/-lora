@@ -1,0 +1,7 @@
+bin/
+obj/
+.vs/
+*.user
+# Local-only settings (connection strings, bootstrap passwords). Prefer User Secrets.
+appsettings.Local.json
+appsettings.*.Local.json

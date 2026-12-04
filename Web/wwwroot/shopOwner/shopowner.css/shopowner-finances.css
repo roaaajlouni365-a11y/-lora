@@ -1,0 +1,720 @@
+:root {
+    --bg: #F6E9E5;
+    --powder: #F2DFDB;
+    --rose: #DEBAB6;
+    --text: #700B12;
+    --muted: #6B6260;
+    --accent: #700B12;
+    --accent-dark: #700B12;
+    --border: #E5D5CE;
+    --white: #FFFFFF;
+    --success: #527A45;
+    --warning: #B68A45;
+    --danger: #A62C35;
+}
+
+
+* {
+    box-sizing: border-box;
+}
+
+
+body {
+    margin: 0;
+
+    background: var(--bg);
+
+    color: var(--text);
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+}
+
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+
+/* =========================
+   LAYOUT
+========================= */
+
+.dashboard-layout {
+    min-height: 100vh;
+
+    display: grid;
+
+    grid-template-columns:
+        240px
+        minmax(0, 1fr);
+}
+
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar {
+    padding:
+        28px
+        18px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    background: var(--white);
+
+    border-right:
+        1px solid
+        var(--border);
+}
+
+
+.brand {
+    margin-bottom: 35px;
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size: 27px;
+
+    font-weight: 700;
+}
+
+
+.sidebar nav {
+    display: grid;
+
+    gap: 7px;
+}
+
+
+.sidebar nav a {
+    padding:
+        13px
+        15px;
+
+    border-radius: 10px;
+
+    color: var(--muted);
+
+    text-decoration: none;
+
+    font-size: 14px;
+}
+
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background: var(--powder);
+
+    color: var(--accent-dark);
+
+    font-weight: 700;
+}
+
+
+.logout-btn {
+    margin-top: auto;
+
+    padding: 12px;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius: 10px;
+
+    background: var(--white);
+
+    color: var(--text);
+
+    cursor: pointer;
+}
+
+
+/* =========================
+   MAIN
+========================= */
+
+.main-content {
+    padding:
+        50px
+        5%;
+}
+
+
+.page-header {
+    margin-bottom: 38px;
+}
+
+
+.section-label {
+    display: block;
+
+    margin-bottom: 9px;
+
+    color: var(--accent-dark);
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    letter-spacing: 3px;
+}
+
+
+.page-header h1 {
+    margin:
+        0
+        0
+        10px;
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size: 48px;
+
+    font-weight: 500;
+}
+
+
+.page-header p {
+    margin: 0;
+
+    color: var(--muted);
+
+    line-height: 1.7;
+}
+
+
+/* =========================
+   STATS
+========================= */
+
+.stats-grid {
+    margin-bottom: 28px;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            4,
+            minmax(0, 1fr)
+        );
+
+    gap: 16px;
+}
+
+
+.stats-grid article {
+    padding: 22px;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius: 17px;
+
+    background: var(--white);
+}
+
+
+.stats-grid span {
+    color: var(--muted);
+
+    font-size: 12px;
+}
+
+
+.stats-grid strong {
+    display: block;
+
+    margin-top: 8px;
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size: 27px;
+}
+
+
+/* =========================
+   REVENUE BREAKDOWN
+========================= */
+
+.revenue-breakdown {
+    margin-bottom: 28px;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            2,
+            minmax(0, 1fr)
+        );
+
+    gap: 16px;
+}
+
+
+.revenue-breakdown article {
+    padding: 27px;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius: 18px;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--white),
+            var(--powder)
+        );
+}
+
+
+.revenue-breakdown h2 {
+    margin:
+        0
+        0
+        7px;
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size: 31px;
+
+    font-weight: 500;
+}
+
+
+.revenue-breakdown p {
+    margin:
+        0
+        0
+        18px;
+
+    color: var(--muted);
+
+    font-size: 12px;
+}
+
+
+.revenue-breakdown a {
+    color: var(--accent-dark);
+
+    text-decoration: none;
+
+    font-size: 12px;
+
+    font-weight: 700;
+}
+
+
+/* =========================
+   TRANSACTIONS
+========================= */
+
+.transactions-card {
+    padding: 26px;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius: 19px;
+
+    background: var(--white);
+}
+
+
+.section-header h2 {
+    margin:
+        0
+        0
+        22px;
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size: 29px;
+
+    font-weight: 500;
+}
+
+
+/* =========================
+   TOOLBAR
+========================= */
+
+.toolbar {
+    margin-bottom: 22px;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        170px
+        170px;
+
+    gap: 10px;
+}
+
+
+.toolbar input,
+.toolbar select {
+    padding:
+        12px
+        14px;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius: 10px;
+
+    background: var(--bg);
+
+    color: var(--text);
+
+    outline: none;
+}
+
+
+.toolbar input:focus,
+.toolbar select:focus {
+    border-color: var(--accent);
+
+    background: var(--white);
+}
+
+
+/* =========================
+   TABLE
+========================= */
+
+.table-wrapper {
+    overflow-x: auto;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius: 14px;
+}
+
+
+table {
+    width: 100%;
+
+    min-width: 950px;
+
+    border-collapse: collapse;
+}
+
+
+thead {
+    background: var(--powder);
+}
+
+
+th,
+td {
+    padding:
+        15px
+        14px;
+
+    text-align: left;
+
+    border-bottom:
+        1px solid
+        var(--border);
+}
+
+
+th {
+    color: var(--muted);
+
+    font-size: 10px;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.5px;
+}
+
+
+td {
+    font-size: 12px;
+}
+
+
+tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+
+.reference {
+    color: var(--accent-dark);
+
+    font-weight: 700;
+}
+
+
+.amount {
+    font-weight: 700;
+}
+
+
+/* =========================
+   TYPE
+========================= */
+
+.type-badge {
+    display: inline-block;
+
+    padding:
+        6px
+        9px;
+
+    border-radius: 15px;
+
+    background: var(--bg);
+
+    color: var(--text);
+
+    font-size: 10px;
+
+    font-weight: 700;
+}
+
+
+/* =========================
+   STATUS
+========================= */
+
+.status-badge {
+    display: inline-block;
+
+    padding:
+        6px
+        9px;
+
+    border-radius: 15px;
+
+    font-size: 10px;
+
+    font-weight: 700;
+}
+
+
+.status-completed {
+    background:
+        rgba(
+            104,
+            132,
+            111,
+            0.12
+        );
+
+    color: var(--success);
+}
+
+
+.status-pending {
+    background:
+        rgba(
+            181,
+            138,
+            82,
+            0.13
+        );
+
+    color: var(--warning);
+}
+
+
+.status-cancelled {
+    background:
+        rgba(
+            184,
+            83,
+            99,
+            0.10
+        );
+
+    color: var(--danger);
+}
+
+
+/* =========================
+   ACTION
+========================= */
+
+.view-btn {
+    display: inline-block;
+
+    padding:
+        8px
+        11px;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius: 8px;
+
+    background: var(--white);
+
+    color: var(--text);
+
+    text-decoration: none;
+
+    font-size: 10px;
+
+    font-weight: 700;
+}
+
+
+.view-btn:hover {
+    background: var(--powder);
+}
+
+
+/* =========================
+   EMPTY
+========================= */
+
+.empty-state {
+    display: none;
+
+    padding:
+        75px
+        20px;
+
+    text-align: center;
+}
+
+
+.empty-state h2 {
+    margin:
+        0
+        0
+        10px;
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size: 31px;
+}
+
+
+.empty-state p {
+    margin: 0;
+
+    color: var(--muted);
+}
+
+
+/* =========================
+   NOTE
+========================= */
+
+.finance-note {
+    margin-top: 20px;
+
+    padding: 25px;
+
+    border:
+        1px solid
+        var(--rose);
+
+    border-radius: 17px;
+
+    background: var(--powder);
+}
+
+
+.finance-note h2 {
+    margin:
+        0
+        0
+        8px;
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size: 24px;
+
+    font-weight: 500;
+}
+
+
+.finance-note p {
+    max-width: 780px;
+
+    margin: 0;
+
+    color: var(--muted);
+
+    line-height: 1.7;
+
+    font-size: 12px;
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 1000px) {
+
+    .stats-grid {
+        grid-template-columns:
+            repeat(
+                2,
+                1fr
+            );
+    }
+
+
+    .toolbar {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+@media (max-width: 750px) {
+
+    .dashboard-layout {
+        grid-template-columns: 1fr;
+    }
+
+
+    .sidebar {
+        display: none;
+    }
+
+
+    .stats-grid,
+    .revenue-breakdown {
+        grid-template-columns: 1fr;
+    }
+
+}

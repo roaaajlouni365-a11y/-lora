@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Event Box | Finances</title>
+
+    <link
+        rel="stylesheet"
+        href="../shopowner.css/shopowner-finances.css"
+    >
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../shopowner.css/shopowner-sidebar-unified.css?v=active-blush-20261120">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=9">
+<link rel="stylesheet" href="../shopowner.css/shopowner-studio.css?v=1">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=sidebar-797f82">
+</head>
+
+<body class="shopowner-shell">
+
+    <div class="dashboard-layout">
+
+        <aside class="sidebar">
+  <div class="logo"><h2>Event Box</h2><span>Shop Owner</span></div>
+  <nav class="sidebar-menu sidebar-nav">
+    <a class="nav-item active" href="shopowner-dashboard.html" aria-current="page"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+    <a class="nav-item" href="shopowner-products.html"><i class="fa-solid fa-box"></i><span>Products</span></a>
+    <a class="nav-item" href="shopowner-inventory.html"><i class="fa-solid fa-warehouse"></i><span>Inventory</span></a>
+    <a class="nav-item" href="shopowner-categories.html"><i class="fa-solid fa-layer-group"></i><span>Categories</span></a>
+    <a class="nav-item" href="shopowner-orders.html"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span></a>
+    <a class="nav-item" href="shopowner-reviews.html"><i class="fa-solid fa-star"></i><span>Reviews</span></a>
+    <a class="nav-item" href="shopowner-notifications.html"><i class="fa-solid fa-bell"></i><span>Notifications</span></a>
+    <a class="nav-item" href="shopowner-subscription.html"><i class="fa-solid fa-repeat"></i><span>Subscription</span></a>
+    <a class="nav-item" href="shopowner-profile.html"><i class="fa-solid fa-user"></i><span>Profile</span></a>
+  </nav>
+  <button type="button" id="logoutBtn" class="logout-btn">Logout</button>
+</aside>
+
+
+        <main class="main-content">
+
+            <!-- HEADER -->
+
+            <header class="page-header">
+
+                <div>
+
+                    <span class="section-label">
+                        FINANCIAL OVERVIEW
+                    </span>
+
+                    <h1>
+                        Finances
+                    </h1>
+
+                    <p>
+                        Track revenue generated from
+                        your Event Box orders and bookings.
+                    </p>
+
+                </div>
+
+            </header>
+
+
+            <!-- STATS -->
+
+            <section class="stats-grid">
+
+                <article>
+
+                    <span>
+                        Total Revenue
+                    </span>
+
+                    <strong id="totalRevenue">
+                        0.00 JD
+                    </strong>
+
+                </article>
+
+
+                <article>
+
+                    <span>
+                        Completed Revenue
+                    </span>
+
+                    <strong id="completedRevenue">
+                        0.00 JD
+                    </strong>
+
+                </article>
+
+
+                <article>
+
+                    <span>
+                        Pending Revenue
+                    </span>
+
+                    <strong id="pendingRevenue">
+                        0.00 JD
+                    </strong>
+
+                </article>
+
+
+                <article>
+
+                    <span>
+                        Transactions
+                    </span>
+
+                    <strong id="transactionCount">
+                        0
+                    </strong>
+
+                </article>
+
+            </section>
+
+
+            <!-- BREAKDOWN -->
+
+            <section class="revenue-breakdown">
+
+                <article>
+
+                    <span class="section-label">
+                        PRODUCT SALES
+                    </span>
+
+                    <h2 id="orderRevenue">
+                        0.00 JD
+                    </h2>
+
+                    <p id="orderCount">
+                        0 orders
+                    </p>
+
+                    <a href="shopowner-orders.html">
+                        View Orders
+                    </a>
+
+                </article>
+
+
+                <article>
+
+                    <span class="section-label">
+                        SERVICE BOOKINGS
+                    </span>
+
+                    <h2 id="bookingRevenue">
+                        0.00 JD
+                    </h2>
+
+                    <p id="bookingCount">
+                        0 bookings
+                    </p>
+
+                    <a href="shopowner-bookings.html">
+                        View Bookings
+                    </a>
+
+                </article>
+
+            </section>
+
+
+            <!-- TRANSACTIONS -->
+
+            <section class="transactions-card">
+
+                <div class="section-header">
+
+                    <div>
+
+                        <span class="section-label">
+                            REVENUE ACTIVITY
+                        </span>
+
+                        <h2>
+                            Transactions
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FILTERS -->
+
+                <div class="toolbar">
+
+                    <input
+                        type="search"
+                        id="transactionSearch"
+                        placeholder="Search reference or customer..."
+                    >
+
+
+                    <select id="typeFilter">
+
+                        <option value="all">
+                            All Types
+                        </option>
+
+                        <option value="Order">
+                            Orders
+                        </option>
+
+                        <option value="Booking">
+                            Bookings
+                        </option>
+
+                    </select>
+
+
+                    <select id="statusFilter">
+
+                        <option value="all">
+                            All Statuses
+                        </option>
+
+                        <option value="Completed">
+                            Completed
+                        </option>
+
+                        <option value="Pending">
+                            Pending
+                        </option>
+
+                        <option value="Cancelled">
+                            Cancelled
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- TABLE -->
+
+                <div
+                    class="table-wrapper"
+                    id="tableWrapper"
+                >
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Reference
+                                </th>
+
+                                <th>
+                                    Type
+                                </th>
+
+                                <th>
+                                    Customer
+                                </th>
+
+                                <th>
+                                    Date
+                                </th>
+
+                                <th>
+                                    Status
+                                </th>
+
+                                <th>
+                                    Amount
+                                </th>
+
+                                <th>
+                                    Action
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="transactionsTable">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <!-- EMPTY -->
+
+                <div
+                    class="empty-state"
+                    id="emptyState"
+                >
+
+                    <h2>
+                        No Financial Activity
+                    </h2>
+
+                    <p>
+                        Revenue from your orders and
+                        service bookings will appear here.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- INFO -->
+
+            <section class="finance-note">
+
+                <span class="section-label">
+                    PROTOTYPE CALCULATION
+                </span>
+
+                <h2>
+                    Revenue Information
+                </h2>
+
+                <p>
+                    Event Box currently calculates this page
+                    from your product orders and service bookings.
+                    No platform commission or payout fee is assumed
+                    unless a specific amount is stored with the transaction.
+                </p>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    
+
+
+
+
+
+<script src="../../js/eventbox-core.js?v=popup-20261103"></script>
+<script src="../../js/eventbox-marketplace.js?v=1"></script>
+<script src="../../js/eventbox-transactions.js?v=1"></script>
+<script src="../shopowner.js/shopowner-finances.js"></script>
+<script src="../shopowner.js/shopowner-shell.js?v=shopowner-nav-unified-20261105"></script>
+<script src="../../js/eventbox-brand.js?v=5"></script>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

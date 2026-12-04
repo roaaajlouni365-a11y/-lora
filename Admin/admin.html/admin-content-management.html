@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Content Management | Event Box Admin</title>
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../admin.css/admin-content-management.css"
+    >
+<link rel="stylesheet" href="../admin.css/admin-shell.css?v=1">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=9">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=sidebar-797f82">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+  <div class="logo sidebar-logo"><h2>Event Box</h2><span>Admin Panel</span></div>
+  <nav class="sidebar-menu sidebar-nav">
+    <a class="nav-item" href="admin-dashboard.html"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+    <a class="nav-item" href="admin-customers.html"><i class="fa-solid fa-users"></i><span>Customers</span></a>
+    <a class="nav-item" href="admin-providers.html?view=shop-owners"><i class="fa-solid fa-shop"></i><span>Shop Owners</span></a>
+    <a class="nav-item" href="admin-products.html"><i class="fa-solid fa-box"></i><span>Products</span></a>
+    <a class="nav-item" href="admin-services.html"><i class="fa-solid fa-bell-concierge"></i><span>Services</span></a>
+    <a class="nav-item" href="admin-orders.html"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span></a>
+    <a class="nav-item" href="admin-bookings.html"><i class="fa-solid fa-calendar-check"></i><span>Bookings</span></a>
+    <a class="nav-item" href="admin-payments.html"><i class="fa-solid fa-credit-card"></i><span>Payments</span></a>
+    <a class="nav-item" href="admin-analytics.html"><i class="fa-solid fa-chart-line"></i><span>Analytics</span></a>
+    <a class="nav-item" href="admin-subscriptions.html"><i class="fa-solid fa-repeat"></i><span>Subscriptions</span></a>
+    <a class="nav-item" href="admin-profile.html"><i class="fa-solid fa-user-shield"></i><span>Profile</span></a>
+    <a class="nav-item" href="admin-settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+  </nav>
+  <button type="button" class="logout-btn" id="logoutBtn"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</button>
+</aside>
+
+
+    <main class="main-content">
+
+        <header class="top-header">
+
+            <div>
+
+                <h1>Content Management</h1>
+
+                <p>
+                    Manage the public content displayed across the Event Box platform.
+                </p>
+
+            </div>
+
+
+            <div class="header-admin">
+
+                <a
+                    href="admin-notifications.html"
+                    class="notification"
+                >
+                    <i class="fa-regular fa-bell"></i>
+
+                    <span id="headerUnreadCount">
+                        0
+                    </span>
+                </a>
+
+                <div class="admin-avatar-small">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+
+                <div>
+
+                    <h4 id="headerAdminName">
+                        Administrator
+                    </h4>
+
+                    <p>Super Admin</p>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-layer-group"></i>
+                </div>
+
+                <div>
+                    <p>Total Sections</p>
+                    <h3 id="totalSections">0</h3>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-eye"></i>
+                </div>
+
+                <div>
+                    <p>Published</p>
+                    <h3 id="publishedSections">0</h3>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-eye-slash"></i>
+                </div>
+
+                <div>
+                    <p>Hidden</p>
+                    <h3 id="hiddenSections">0</h3>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-circle-question"></i>
+                </div>
+
+                <div>
+                    <p>FAQ Items</p>
+                    <h3 id="faqCount">0</h3>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="content-card">
+
+            <div class="content-tabs">
+
+                <button
+                    type="button"
+                    class="tab-btn active"
+                    data-tab="homepage"
+                >
+                    <i class="fa-solid fa-house"></i>
+                    Homepage
+                </button>
+
+                <button
+                    type="button"
+                    class="tab-btn"
+                    data-tab="about"
+                >
+                    <i class="fa-solid fa-circle-info"></i>
+                    About
+                </button>
+
+                <button
+                    type="button"
+                    class="tab-btn"
+                    data-tab="faq"
+                >
+                    <i class="fa-solid fa-circle-question"></i>
+                    FAQ
+                </button>
+
+                <button
+                    type="button"
+                    class="tab-btn"
+                    data-tab="policies"
+                >
+                    <i class="fa-solid fa-file-lines"></i>
+                    Policies
+                </button>
+
+            </div>
+
+
+            <!-- HOMEPAGE -->
+
+            <div
+                class="tab-content active"
+                id="homepageTab"
+            >
+
+                <div class="section-title">
+
+                    <div>
+
+                        <h2>Homepage Content</h2>
+
+                        <p>
+                            Manage the main hero and promotional homepage sections.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="editor-grid">
+
+                    <div class="editor-card">
+
+                        <div class="editor-header">
+
+                            <div>
+                                <h3>Hero Section</h3>
+                                <p>Main homepage banner content.</p>
+                            </div>
+
+                            <label class="switch">
+                                <input
+                                    type="checkbox"
+                                    id="heroVisible"
+                                >
+                                <span class="slider"></span>
+                            </label>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="heroTitle">
+                                Hero Title
+                            </label>
+
+                            <input
+                                type="text"
+                                id="heroTitle"
+                                maxlength="120"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="heroSubtitle">
+                                Hero Subtitle
+                            </label>
+
+                            <textarea
+                                id="heroSubtitle"
+                                rows="4"
+                                maxlength="350"
+                            ></textarea>
+
+                        </div>
+
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+
+                                <label for="heroButtonText">
+                                    Button Text
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="heroButtonText"
+                                    maxlength="40"
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="heroButtonLink">
+                                    Button Link
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="heroButtonLink"
+                                    maxlength="150"
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <button
+                            type="button"
+                            class="save-btn"
+                            id="saveHeroBtn"
+                        >
+                            <i class="fa-solid fa-floppy-disk"></i>
+                            Save Hero
+                        </button>
+
+                    </div>
+
+
+                    <div class="preview-card">
+
+                        <span class="preview-label">
+                            Preview
+                        </span>
+
+                        <div class="hero-preview">
+
+                            <span class="brand-tag">
+                                Event Box
+                            </span>
+
+                            <h2 id="heroPreviewTitle">
+                                -
+                            </h2>
+
+                            <p id="heroPreviewSubtitle">
+                                -
+                            </p>
+
+                            <span
+                                class="preview-button"
+                                id="heroPreviewButton"
+                            >
+                                Explore
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="editor-card section-manager">
+
+                    <div class="section-title">
+
+                        <div>
+
+                            <h3>Homepage Sections</h3>
+
+                            <p>
+                                Control additional homepage blocks and their visibility.
+                            </p>
+
+                        </div>
+
+
+                        <button
+                            type="button"
+                            class="secondary-btn"
+                            id="addSectionBtn"
+                        >
+                            <i class="fa-solid fa-plus"></i>
+                            Add Section
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        class="section-list"
+                        id="homepageSectionsList"
+                    >
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ABOUT -->
+
+            <div
+                class="tab-content"
+                id="aboutTab"
+            >
+
+                <div class="section-title">
+
+                    <div>
+
+                        <h2>About Page</h2>
+
+                        <p>
+                            Update the public About Event Box content.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="editor-card">
+
+                    <div class="form-group">
+
+                        <label for="aboutTitle">
+                            Page Title
+                        </label>
+
+                        <input
+                            type="text"
+                            id="aboutTitle"
+                            maxlength="120"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="aboutIntro">
+                            Introduction
+                        </label>
+
+                        <textarea
+                            id="aboutIntro"
+                            rows="5"
+                            maxlength="600"
+                        ></textarea>
+
+                    </div>
+
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+
+                            <label for="missionTitle">
+                                Mission Title
+                            </label>
+
+                            <input
+                                type="text"
+                                id="missionTitle"
+                                maxlength="100"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="visionTitle">
+                                Vision Title
+                            </label>
+
+                            <input
+                                type="text"
+                                id="visionTitle"
+                                maxlength="100"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+
+                            <label for="missionText">
+                                Mission
+                            </label>
+
+                            <textarea
+                                id="missionText"
+                                rows="5"
+                                maxlength="500"
+                            ></textarea>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="visionText">
+                                Vision
+                            </label>
+
+                            <textarea
+                                id="visionText"
+                                rows="5"
+                                maxlength="500"
+                            ></textarea>
+
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        class="save-btn"
+                        id="saveAboutBtn"
+                    >
+                        <i class="fa-solid fa-floppy-disk"></i>
+                        Save About Content
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- FAQ -->
+
+            <div
+                class="tab-content"
+                id="faqTab"
+            >
+
+                <div class="section-title">
+
+                    <div>
+
+                        <h2>Frequently Asked Questions</h2>
+
+                        <p>
+                            Add and manage FAQ items shown to customers.
+                        </p>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        class="secondary-btn"
+                        id="addFaqBtn"
+                    >
+                        <i class="fa-solid fa-plus"></i>
+                        Add FAQ
+                    </button>
+
+                </div>
+
+
+                <div
+                    class="faq-list"
+                    id="faqList"
+                >
+                </div>
+
+            </div>
+
+
+            <!-- POLICIES -->
+
+            <div
+                class="tab-content"
+                id="policiesTab"
+            >
+
+                <div class="section-title">
+
+                    <div>
+
+                        <h2>Policies</h2>
+
+                        <p>
+                            Manage customer-facing terms, privacy and refund policies.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="policy-grid">
+
+                    <div class="editor-card">
+
+                        <div class="form-group">
+
+                            <label for="termsContent">
+                                Terms & Conditions
+                            </label>
+
+                            <textarea
+                                id="termsContent"
+                                rows="12"
+                            ></textarea>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="editor-card">
+
+                        <div class="form-group">
+
+                            <label for="privacyContent">
+                                Privacy Policy
+                            </label>
+
+                            <textarea
+                                id="privacyContent"
+                                rows="12"
+                            ></textarea>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="editor-card">
+
+                        <div class="form-group">
+
+                            <label for="refundContent">
+                                Refund Policy
+                            </label>
+
+                            <textarea
+                                id="refundContent"
+                                rows="12"
+                            ></textarea>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="save-btn policy-save-btn"
+                    id="savePoliciesBtn"
+                >
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    Save Policies
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- HOMEPAGE SECTION MODAL -->
+
+    <div
+        class="modal-overlay"
+        id="sectionModal"
+    >
+
+        <div class="modal">
+
+            <div class="modal-header">
+
+                <div>
+
+                    <h2 id="sectionModalTitle">
+                        Add Homepage Section
+                    </h2>
+
+                    <p>
+                        Configure content displayed on the public homepage.
+                    </p>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="close-btn"
+                    id="closeSectionModal"
+                >
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="sectionName">
+                    Section Name
+                </label>
+
+                <input
+                    type="text"
+                    id="sectionName"
+                    maxlength="80"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="sectionHeading">
+                    Heading
+                </label>
+
+                <input
+                    type="text"
+                    id="sectionHeading"
+                    maxlength="120"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="sectionDescription">
+                    Description
+                </label>
+
+                <textarea
+                    id="sectionDescription"
+                    rows="5"
+                    maxlength="500"
+                ></textarea>
+
+            </div>
+
+
+            <div class="form-group checkbox-row">
+
+                <label>
+                    <input
+                        type="checkbox"
+                        id="sectionVisible"
+                        checked
+                    >
+
+                    Visible on homepage
+                </label>
+
+            </div>
+
+
+            <div
+                class="form-error"
+                id="sectionFormError"
+            >
+            </div>
+
+
+            <button
+                type="button"
+                class="save-btn"
+                id="saveSectionBtn"
+            >
+                Save Section
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- FAQ MODAL -->
+
+    <div
+        class="modal-overlay"
+        id="faqModal"
+    >
+
+        <div class="modal">
+
+            <div class="modal-header">
+
+                <div>
+
+                    <h2 id="faqModalTitle">
+                        Add FAQ
+                    </h2>
+
+                    <p>
+                        Add a public frequently asked question.
+                    </p>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="close-btn"
+                    id="closeFaqModal"
+                >
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="faqQuestion">
+                    Question
+                </label>
+
+                <input
+                    type="text"
+                    id="faqQuestion"
+                    maxlength="200"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="faqAnswer">
+                    Answer
+                </label>
+
+                <textarea
+                    id="faqAnswer"
+                    rows="6"
+                    maxlength="800"
+                ></textarea>
+
+            </div>
+
+
+            <div class="form-group checkbox-row">
+
+                <label>
+
+                    <input
+                        type="checkbox"
+                        id="faqPublished"
+                        checked
+                    >
+
+                    Published
+                </label>
+
+            </div>
+
+
+            <div
+                class="form-error"
+                id="faqFormError"
+            >
+            </div>
+
+
+            <button
+                type="button"
+                class="save-btn"
+                id="saveFaqBtn"
+            >
+                Save FAQ
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div
+        class="toast"
+        id="toast"
+    >
+
+        <i class="fa-solid fa-circle-check"></i>
+
+        <span id="toastMessage">
+            Content saved successfully.
+        </span>
+
+    </div>
+
+
+    
+
+
+
+
+<script src="../../js/eventbox-core.js?v=popup-20261103"></script>
+<script src="../../js/eventbox-marketplace.js?v=1"></script>
+<script src="../../js/eventbox-transactions.js?v=1"></script>
+<script src="../admin.js/admin-content-management.js"></script>
+<script src="../admin.js/admin-shell.js?v=admin-notification-badge-20261105"></script>
+<script src="../../js/eventbox-brand.js?v=5"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

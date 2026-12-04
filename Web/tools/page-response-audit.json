@@ -1,0 +1,627 @@
+[
+  {
+    "url": "http://localhost:5050/Customer/customer.html/customer-account.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Customer/customer.html/customer-bookings.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Customer/customer.html/customer-about.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Customer/customer.html/customer-ai-suggestions.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Customer/customer.html/customer-ai-recommendation.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Customer/customer.html/customer-cart.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Customer/customer.html/customer-checkout.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Customer/customer.html/customer-category-products.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Customer/customer.html/customer-categories.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Customer/customer.html/customer-budget-preferences.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Customer/customer.html/customer-coordinator-messages.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Customer/customer.html/customer-coordinator-details.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Customer/customer.html/customer-contact.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Customer/customer.html/customer-feedback.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Customer/customer.html/customer-forgot-password.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Customer/customer.html/customer-coordinators.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Customer/customer.html/customer-home.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Customer/customer.html/customer-login.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Customer/customer.html/customer-order-confirmation.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Customer/customer.html/customer-help.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Customer/customer.html/customer-order-tracking.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Customer/customer.html/customer-order-details.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Customer/customer.html/customer-orders.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Customer/customer.html/customer-notifications.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Customer/customer.html/customer-how-it-works.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Customer/customer.html/customer-payment-methods.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Customer/customer.html/customer-profile.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Customer/customer.html/customer-ready-packages.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Customer/customer.html/customer-recipient-details.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Customer/customer.html/customer-recipients.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Customer/customer.html/customer-register.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Customer/customer.html/customer-refund-cancellation-policy.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Customer/customer.html/customer-reminders.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Customer/customer.html/customer-reviews.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Customer/customer.html/customer-search-results.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Customer/customer.html/customer-settings.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Customer/customer.html/customer-subscription.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Customer/customer.html/customer-wishlist.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/shopOwner/shopowner.html/shopowner-add-product.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/shopOwner/shopowner.html/shopowner-analytics.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/shopOwner/shopowner.html/shopowner-availability.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/shopOwner/shopowner.html/shopowner-bookings.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/shopOwner/shopowner.html/shopowner-categories.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/shopOwner/shopowner.html/shopowner-calendar.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/shopOwner/shopowner.html/shopowner-business-profile.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/shopOwner/shopowner.html/shopowner-dashboard.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/shopOwner/shopowner.html/shopowner-customers.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/shopOwner/shopowner.html/shopowner-contact.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/shopOwner/shopowner.html/shopowner-coupons.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/shopOwner/shopowner.html/shopowner-earnings.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/shopOwner/shopowner.html/shopowner-feedback.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/shopOwner/shopowner.html/shopowner-forgot-password.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/shopOwner/shopowner.html/shopowner-help.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/shopOwner/shopowner.html/shopowner-finances.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/shopOwner/shopowner.html/shopowner-login.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/shopOwner/shopowner.html/shopowner-notifications.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/shopOwner/shopowner.html/shopowner-inventory.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/shopOwner/shopowner.html/shopowner-orders.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/shopOwner/shopowner.html/shopowner-order-tracking.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/shopOwner/shopowner.html/shopowner-onboarding.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/shopOwner/shopowner.html/shopowner-messages.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/shopOwner/shopowner.html/shopowner-payouts.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/shopOwner/shopowner.html/shopowner-payment.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/shopOwner/shopowner.html/shopowner-payment-history.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/shopOwner/shopowner.html/shopowner-pending-approval.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/shopOwner/shopowner.html/shopowner-promotions.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/shopOwner/shopowner.html/shopowner-products.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/shopOwner/shopowner.html/shopowner-register.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/shopOwner/shopowner.html/shopowner-profile.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/shopOwner/shopowner.html/shopowner-returns-refunds.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/shopOwner/shopowner.html/shopowner-reports.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/shopOwner/shopowner.html/shopowner-reviews.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/shopOwner/shopowner.html/shopowner-service-packages.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/shopOwner/shopowner.html/shopowner-services.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/shopOwner/shopowner.html/shopowner-subscription.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/shopOwner/shopowner.html/shopowner-settings.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/EventCoordinator/coordinator.html/coordinator-bookings.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/shopOwner/shopowner.html/shopowner-support.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/EventCoordinator/coordinator.html/coordinator-calendar.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/EventCoordinator/coordinator.html/coordinator-dashboard.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/EventCoordinator/coordinator.html/coordinator-login.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/EventCoordinator/coordinator.html/coordinator-messages.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/EventCoordinator/coordinator.html/coordinator-notifications.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/EventCoordinator/coordinator.html/coordinator-profile.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/EventCoordinator/coordinator.html/coordinator-reviews.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/EventCoordinator/coordinator.html/coordinator-services.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/shopOwner/shopowner.html/shopowner-verification.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/EventCoordinator/coordinator.html/coordinator-subscription.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/EventCoordinator/coordinator.html/coordinator-pending-approval.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/EventCoordinator/coordinator.html/coordinator-register.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Admin/admin.html/admin-analytics.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Admin/admin.html/admin-categories.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Admin/admin.html/admin-calendar.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Admin/admin.html/admin-bookings.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Admin/admin.html/admin-complaints.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Admin/admin.html/admin-coordinators.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Admin/admin.html/admin-content-management.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Admin/admin.html/admin-contact-messages.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Admin/admin.html/admin-coupons.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Admin/admin.html/admin-customers.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Admin/admin.html/admin-create-booking.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Admin/admin.html/admin-dashboard.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Admin/admin.html/admin-feedback.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Admin/admin.html/admin-forgot-password.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Admin/admin.html/admin-help.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Admin/admin.html/admin-login.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Admin/admin.html/admin-messages.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Admin/admin.html/admin-notifications.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Admin/admin.html/admin-order-tracking.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Admin/admin.html/admin-orders.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Admin/admin.html/admin-payments.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Admin/admin.html/admin-payouts.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Admin/admin.html/admin-product-details.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Admin/admin.html/admin-products.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Admin/admin.html/admin-profile.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Admin/admin.html/admin-provider-verification.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Admin/admin.html/admin-promotions.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Admin/admin.html/admin-providers.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Admin/admin.html/admin-reviews.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Admin/admin.html/admin-returns-refunds.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Admin/admin.html/admin-reminders.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Admin/admin.html/admin-roles-permissions.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Admin/admin.html/admin-subscriptions.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Admin/admin.html/admin-settings.html",
+    "status": 200,
+    "location": null
+  },
+  {
+    "url": "http://localhost:5050/Admin/admin.html/admin-services.html",
+    "status": 200,
+    "location": null
+  }
+]

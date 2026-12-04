@@ -1,0 +1,161 @@
+@{
+    // All four page photographs are configured here. Replace these local paths to update them.
+    var hiwHeroImage = "../../Share/how-it-works/hero-gifting.png";
+    var hiwAiImage = "../../Share/how-it-works/ai-discovery.png";
+    var hiwBookingImage = "../../Share/how-it-works/booking-planner.png";
+    var hiwCelebrationImage = "../../Share/how-it-works/celebration.png";
+}
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<script src="../../js/eventbox-server-bridge.js?v=ns-1-b2"></script>
+<meta charset="utf-8"/>
+<script>try{document.documentElement.dir=localStorage.getItem('eb-lang')==='ar'?'rtl':'ltr';}catch(_){}</script>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Élora | How It Works</title>
+<link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+>
+
+<link rel="stylesheet" href="../customer.css/customer-navbar-clean.css?v=elora-6">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=navcompact-20261202">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../customer.css/customer-navbar-unified.css?v=unified-20261202"><link rel="stylesheet" href="../customer.css/customer-how-it-works.css?v=editorial-20261202"></head>
+<body class="el-howworks">
+
+@await Html.PartialAsync("~/Areas/Customer/Views/Shared/_CustomerNavbar.cshtml")
+
+<main class="hiw-page">
+<section class="hiw-hero" aria-labelledby="hiwTitle"><div class="hiw-hero-copy"><span class="hiw-eyebrow">HOW IT WORKS</span><h1 id="hiwTitle">From Your Idea to a <em>Memorable Event</em></h1><p>Plan, shop, and celebrate — all in one place.</p><div class="hiw-actions"><a class="hiw-button hiw-primary" href="customer-categories.html">Get Started</a><a class="hiw-button hiw-secondary" href="#simpleJourney"><i class="fa-regular fa-circle-play" aria-hidden="true"></i> View Guide</a></div></div><div class="hiw-hero-image"><!-- Image slot 1: How It Works Hero Image --><img src="@hiwHeroImage" alt="A thoughtfully wrapped gift being shared with a loved one" fetchpriority="high" width="1080" height="1350"></div></section>
+<section class="hiw-journey" id="simpleJourney" aria-labelledby="journeyTitle"><div class="hiw-section-heading"><span class="hiw-eyebrow">A LITTLE PLANNING. A LOT OF JOY.</span><h2 id="journeyTitle">The Simple Journey</h2><p>Create your perfect celebration in 4 easy steps.</p></div><ol class="hiw-steps"><li class="hiw-step"><span class="hiw-step-number">01</span><span class="hiw-step-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="14" r="9"/><path d="m21 21 7 7"/></svg></span><h3>Explore</h3><p>Discover gifts, products, and event services.</p></li><li class="hiw-step"><span class="hiw-step-number">02</span><span class="hiw-step-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="7" width="22" height="22" rx="3"/><path d="M10 3v8m12-8v8M5 15h22m-16 6 3 3 7-7"/></svg></span><h3>Plan</h3><p>Choose your items or book a service.</p></li><li class="hiw-step"><span class="hiw-step-number">03</span><span class="hiw-step-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11h18l2 18H5ZM11 11V8a5 5 0 0 1 10 0v3m-10 8 3 3 7-7"/></svg></span><h3>Order / Book</h3><p>Complete your order or booking securely.</p></li><li class="hiw-step"><span class="hiw-step-number">04</span><span class="hiw-step-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 3 3 9 9 4-9 3-3 10-3-10-10-3 10-4ZM26 2v6m-3-3h6M5 24v6m-3-3h6"/></svg></span><h3>Celebrate</h3><p>Enjoy a seamless and memorable experience.</p></li></ol></section>
+<section class="hiw-feature-section" aria-label="Plan your way"><div class="hiw-feature"><div class="hiw-feature-photo"><!-- Image slot 2: AI Gift Recommendations Image --><img src="@hiwAiImage" alt="Browsing flower and gift ideas on a laptop" loading="lazy" width="1254" height="1254"></div><div class="hiw-feature-copy"><span class="hiw-eyebrow">A LITTLE INSPIRATION</span><h2>AI Gift Recommendations</h2><p>Get personalized gift ideas based on the occasion, budget, relationship, and interests.</p><a class="hiw-button hiw-secondary" href="customer-ai-recommendation.html">Try the AI Planner</a></div></div><div class="hiw-feature"><div class="hiw-feature-photo"><!-- Image slot 3: Book Services Image --><img src="@hiwBookingImage" alt="An event planner and calendar surrounded by fresh flowers" loading="lazy" width="1213" height="832"></div><div class="hiw-feature-copy"><span class="hiw-eyebrow">MAKE ROOM FOR THE MOMENT</span><h2>Book Services</h2><p>Reserve venues, photographers, activities, or full events based on real availability.</p><a class="hiw-button hiw-secondary" href="customer-coordinators.html">Book a Service</a></div></div></section>
+<section class="hiw-more" aria-labelledby="moreTitle"><div class="hiw-section-heading"><h2 id="moreTitle">More Than Shopping</h2></div><div class="hiw-benefits"><a href="customer-reminders.html" class="hiw-benefit"><span><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 22h16l-2-5v-6a6 6 0 0 0-12 0v6Zm5 5a3 3 0 0 0 6 0M16 3v2"/></svg></span><h3>Smart Reminders</h3><p>Never miss a special occasion.</p></a><a href="customer-recipients.html" class="hiw-benefit"><span><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="10" r="5"/><path d="M3 28v-3a9 9 0 0 1 18 0v3m1-23a5 5 0 0 1 0 10m2 4a8 8 0 0 1 5 8"/></svg></span><h3>Manage Recipients</h3><p>Save your loved ones’ details for easier gifting.</p></a><a href="customer-account.html#orders" class="hiw-benefit"><span><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h17v15H3Zm17 7h5l5 5v3H20M7 4h10"/><circle cx="9" cy="25" r="3"/><circle cx="25" cy="25" r="3"/></svg></span><h3>Order Tracking</h3><p>Follow your order or booking status.</p></a><a href="customer-categories.html" class="hiw-benefit"><span><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="24" height="6" rx="1"/><path d="M6 17v12h20V17M16 11v18m0-18C4 12 7 1 12 4c3 1 4 7 4 7Zm0 0c12 1 9-10 4-7-3 1-4 7-4 7Z"/></svg></span><h3>Curated Experience</h3><p>A complete solution for gifts and event planning.</p></a></div></section>
+
+</main>
+<footer class="footer">
+<div class="footer-container">
+<!-- Brand -->
+<div class="footer-brand">
+<h2>
+<i class="fa-solid fa-gift"></i>
+
+                Event Box
+
+            </h2>
+<p>
+
+                Your one-stop destination for gifts,
+
+                celebrations, and unforgettable moments.
+
+            </p>
+</div>
+<!-- Quick Links -->
+<div class="footer-column">
+<h3>Quick Links</h3>
+<a href="customer-home.html">Home</a>
+<a href="customer-categories.html">Categories</a>
+<a href="customer-how-it-works.html">How It Works</a>
+<a href="customer-about.html">About Us</a>
+</div>
+<!-- Customer Support -->
+<div class="footer-column">
+<h3>Customer Support</h3>
+<a href="customer-contact.html">Contact Us</a>
+<a href="customer-help.html">Help Center</a>
+<a href="customer-refund-cancellation-policy.html">
+
+                Refund &amp; Cancellation
+
+            </a>
+</div>
+<!-- Explore -->
+<div class="footer-column">
+<h3>Explore</h3>
+<a href="customer-ai-recommendation.html">
+
+                AI Gift Suggestions
+
+            </a>
+<a href="customer-reminders.html">
+
+                Occasion Reminders
+
+            </a>
+<a href="customer-subscription.html">
+
+                Subscriptions
+
+            </a>
+</div>
+</div>
+<div class="footer-bottom">
+<p>
+
+            © 2026 Event Box. All rights reserved.
+
+        </p>
+</div>
+</footer>
+
+
+
+
+<script src="../../js/eventbox-core.js?v=billing-1"></script>
+<script src="../../js/eventbox-marketplace.js?v=1-b2"></script>
+<script src="../../js/eventbox-transactions.js?v=booking-2-b2"></script>
+<script src="../customer.js/customer-how-it-works.js?v=b2"></script>
+<script src="../../js/eventbox-brand.js?v=navcompact-20261202"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

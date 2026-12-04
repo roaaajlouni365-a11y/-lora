@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Help Center | Event Box</title>
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../shopowner.css/shopowner-help.css"
+    >
+<link rel="stylesheet" href="../shopowner.css/shopowner-sidebar-unified.css?v=active-blush-20261120">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=9">
+<link rel="stylesheet" href="../shopowner.css/shopowner-studio.css?v=1">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=sidebar-797f82">
+</head>
+
+<body class="shopowner-shell">
+
+    <aside class="sidebar">
+  <div class="logo"><h2>Event Box</h2><span>Shop Owner</span></div>
+  <nav class="sidebar-menu sidebar-nav">
+    <a class="nav-item active" href="shopowner-dashboard.html" aria-current="page"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+    <a class="nav-item" href="shopowner-products.html"><i class="fa-solid fa-box"></i><span>Products</span></a>
+    <a class="nav-item" href="shopowner-inventory.html"><i class="fa-solid fa-warehouse"></i><span>Inventory</span></a>
+    <a class="nav-item" href="shopowner-categories.html"><i class="fa-solid fa-layer-group"></i><span>Categories</span></a>
+    <a class="nav-item" href="shopowner-orders.html"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span></a>
+    <a class="nav-item" href="shopowner-reviews.html"><i class="fa-solid fa-star"></i><span>Reviews</span></a>
+    <a class="nav-item" href="shopowner-notifications.html"><i class="fa-solid fa-bell"></i><span>Notifications</span></a>
+    <a class="nav-item" href="shopowner-subscription.html"><i class="fa-solid fa-repeat"></i><span>Subscription</span></a>
+    <a class="nav-item" href="shopowner-profile.html"><i class="fa-solid fa-user"></i><span>Profile</span></a>
+  </nav>
+  <button type="button" id="logoutBtn" class="logout-btn">Logout</button>
+</aside>
+
+
+    <main class="main-content">
+
+        <header class="top-header">
+
+            <div>
+                <h1>Help Center</h1>
+
+                <p>
+                    Find answers and learn how to manage your Event Box shop.
+                </p>
+            </div>
+
+
+            <div class="owner-info">
+
+                <a
+                    href="shopowner-notifications.html"
+                    class="notification"
+                >
+                    <i class="fa-regular fa-bell"></i>
+                    <span>2</span>
+                </a>
+
+                <div class="owner-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <div>
+                    <h4 id="ownerName">
+                        Shop Owner
+                    </h4>
+
+                    <p>Vendor</p>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <section class="help-hero">
+
+            <div class="hero-icon">
+                <i class="fa-regular fa-circle-question"></i>
+            </div>
+
+            <h2>How can we help you?</h2>
+
+            <p>
+                Search for a topic or browse the help categories below.
+            </p>
+
+
+            <div class="help-search">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="text"
+                    id="helpSearch"
+                    placeholder="Search help topics..."
+                >
+
+                <button
+                    type="button"
+                    id="clearSearchBtn"
+                    title="Clear"
+                >
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <section class="categories-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Browse by Category</h2>
+
+                    <p>
+                        Quick guides for the most common shop management tasks.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="category-grid">
+
+                <a
+                    href="shopowner-products.html"
+                    class="category-card"
+                    data-search="products inventory add edit product stock catalog"
+                >
+
+                    <div class="category-icon">
+                        <i class="fa-solid fa-box"></i>
+                    </div>
+
+                    <h3>Products & Inventory</h3>
+
+                    <p>
+                        Add products, manage stock, categories and availability.
+                    </p>
+
+                    <span>
+                        Open Products
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="shopowner-orders.html"
+                    class="category-card"
+                    data-search="orders tracking returns refunds customer order delivery"
+                >
+
+                    <div class="category-icon">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                    </div>
+
+                    <h3>Orders & Returns</h3>
+
+                    <p>
+                        Manage orders, tracking, returns and refund requests.
+                    </p>
+
+                    <span>
+                        Open Orders
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="shopowner-bookings.html"
+                    class="category-card"
+                    data-search="bookings calendar availability services schedule time"
+                >
+
+                    <div class="category-icon">
+                        <i class="fa-solid fa-calendar-check"></i>
+                    </div>
+
+                    <h3>Bookings</h3>
+
+                    <p>
+                        Manage service bookings, availability and calendar schedules.
+                    </p>
+
+                    <span>
+                        Open Bookings
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="shopowner-earnings.html"
+                    class="category-card"
+                    data-search="earnings payouts money revenue finance payments"
+                >
+
+                    <div class="category-icon">
+                        <i class="fa-solid fa-wallet"></i>
+                    </div>
+
+                    <h3>Earnings & Payouts</h3>
+
+                    <p>
+                        Review revenue, earnings and payout information.
+                    </p>
+
+                    <span>
+                        Open Earnings
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="shopowner-promotions.html"
+                    class="category-card"
+                    data-search="promotions coupons discount offers marketing codes"
+                >
+
+                    <div class="category-icon">
+                        <i class="fa-solid fa-tags"></i>
+                    </div>
+
+                    <h3>Promotions & Coupons</h3>
+
+                    <p>
+                        Create offers, discounts and coupon codes for customers.
+                    </p>
+
+                    <span>
+                        Open Promotions
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="shopowner-settings.html"
+                    class="category-card"
+                    data-search="settings account profile business security notifications"
+                >
+
+                    <div class="category-icon">
+                        <i class="fa-solid fa-gear"></i>
+                    </div>
+
+                    <h3>Account & Settings</h3>
+
+                    <p>
+                        Manage your shop profile, account settings and preferences.
+                    </p>
+
+                    <span>
+                        Open Settings
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <section class="faq-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Frequently Asked Questions</h2>
+
+                    <p>
+                        Answers to common shop owner questions.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div
+                class="faq-list"
+                id="faqList"
+            >
+
+                <div
+                    class="faq-item"
+                    data-search="add create new product products"
+                >
+
+                    <button class="faq-question">
+
+                        <span>
+                            How do I add a new product?
+                        </span>
+
+                        <i class="fa-solid fa-chevron-down"></i>
+
+                    </button>
+
+                    <div class="faq-answer">
+
+                        <p>
+                            Go to the Products page and select
+                            <strong>Add Product</strong>.
+                            Enter the product information, price, stock,
+                            category and description, then save the product.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="faq-item"
+                    data-search="edit update product details"
+                >
+
+                    <button class="faq-question">
+
+                        <span>
+                            How can I edit a product?
+                        </span>
+
+                        <i class="fa-solid fa-chevron-down"></i>
+
+                    </button>
+
+                    <div class="faq-answer">
+
+                        <p>
+                            Open the Products page, select the product you want,
+                            then use the Edit button from the product details page.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="faq-item"
+                    data-search="order status processing completed tracking"
+                >
+
+                    <button class="faq-question">
+
+                        <span>
+                            How do I update an order status?
+                        </span>
+
+                        <i class="fa-solid fa-chevron-down"></i>
+
+                    </button>
+
+                    <div class="faq-answer">
+
+                        <p>
+                            Open Orders, choose the required order,
+                            then update its status from the order details page.
+                            You can also review tracking information from the tracking page.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="faq-item"
+                    data-search="booking availability calendar schedule"
+                >
+
+                    <button class="faq-question">
+
+                        <span>
+                            How do I manage booking availability?
+                        </span>
+
+                        <i class="fa-solid fa-chevron-down"></i>
+
+                    </button>
+
+                    <div class="faq-answer">
+
+                        <p>
+                            Open the Availability page to set your working days,
+                            opening hours, booking duration, buffer time and blocked dates.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="faq-item"
+                    data-search="refund return request customer"
+                >
+
+                    <button class="faq-question">
+
+                        <span>
+                            Where can I manage returns and refunds?
+                        </span>
+
+                        <i class="fa-solid fa-chevron-down"></i>
+
+                    </button>
+
+                    <div class="faq-answer">
+
+                        <p>
+                            Use the Returns & Refunds page to review customer requests,
+                            approve or reject them, and mark approved refunds as completed.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="faq-item"
+                    data-search="coupon promotion discount code offer"
+                >
+
+                    <button class="faq-question">
+
+                        <span>
+                            How do I create a coupon code?
+                        </span>
+
+                        <i class="fa-solid fa-chevron-down"></i>
+
+                    </button>
+
+                    <div class="faq-answer">
+
+                        <p>
+                            Open Coupons and select Create Coupon.
+                            Set the code, discount type, value, minimum order,
+                            usage limit and expiration date.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="faq-item"
+                    data-search="analytics report sales revenue performance"
+                >
+
+                    <button class="faq-question">
+
+                        <span>
+                            Where can I see shop performance?
+                        </span>
+
+                        <i class="fa-solid fa-chevron-down"></i>
+
+                    </button>
+
+                    <div class="faq-answer">
+
+                        <p>
+                            Use Analytics for performance charts and key statistics.
+                            Use Reports when you need detailed tables,
+                            date filters, printing or CSV export.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="faq-item"
+                    data-search="subscription plan membership payment"
+                >
+
+                    <button class="faq-question">
+
+                        <span>
+                            Where can I manage my subscription?
+                        </span>
+
+                        <i class="fa-solid fa-chevron-down"></i>
+
+                    </button>
+
+                    <div class="faq-answer">
+
+                        <p>
+                            Open the Subscription page to review your current plan,
+                            billing information and available subscription options.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div
+                class="no-results"
+                id="noResults"
+            >
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <h3>No help topics found</h3>
+
+                <p>
+                    Try another search term or contact Event Box support.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <section class="contact-card">
+
+            <div class="contact-icon">
+                <i class="fa-solid fa-headset"></i>
+            </div>
+
+
+            <div class="contact-content">
+
+                <h2>Still need help?</h2>
+
+                <p>
+                    Send a message to the Event Box support team and we will help you with your issue.
+                </p>
+
+            </div>
+
+
+            <a
+                href="shopowner-contact.html"
+                class="contact-btn"
+            >
+                Contact Support
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        </section>
+
+    </main>
+
+
+    
+
+
+
+
+
+
+<script src="../../js/eventbox-core.js?v=popup-20261103"></script>
+<script src="../../js/eventbox-marketplace.js?v=1"></script>
+<script src="../../js/eventbox-transactions.js?v=1"></script>
+<script src="../shopowner.js/shopowner-help.js"></script>
+<script src="../shopowner.js/shopowner-profile-header.js?v=1"></script>
+<script src="../shopowner.js/shopowner-shell.js?v=shopowner-nav-unified-20261105"></script>
+<script src="../../js/eventbox-brand.js?v=5"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

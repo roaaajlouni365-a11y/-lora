@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<script src="../../js/eventbox-server-bridge.js?v=ns-1-b2"></script>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Event Box | Services</title>
+
+    <link
+        rel="stylesheet"
+        href="../shopowner.css/shopowner-services.css?v=b2"
+    >
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../shopowner.css/shopowner-sidebar-unified.css?v=hdr-3-b2">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=elora-1">
+<link rel="stylesheet" href="../shopowner.css/shopowner-studio.css?v=1-b2">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
+    <link rel="stylesheet" href="../../Share/eventbox-dashboard-theme.css?v=dusty-1-b2">
+</head>
+
+<body class="shopowner-shell">
+
+    <div class="dashboard-layout">
+
+        <aside class="sidebar">
+  <div class="logo"><h2>Event Box</h2><span>Shop Owner</span></div>
+  <nav class="sidebar-menu sidebar-nav">
+    <a class="nav-item active" href="shopowner-dashboard.html" aria-current="page"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+    <a class="nav-item" href="shopowner-products.html"><i class="fa-solid fa-box"></i><span>Products</span></a>
+    <a class="nav-item" href="shopowner-inventory.html"><i class="fa-solid fa-warehouse"></i><span>Inventory</span></a>
+    <a class="nav-item" href="shopowner-categories.html"><i class="fa-solid fa-layer-group"></i><span>Categories</span></a>
+    <a class="nav-item" href="shopowner-orders.html"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span></a>
+    <a class="nav-item" href="shopowner-reviews.html"><i class="fa-solid fa-star"></i><span>Reviews</span></a>
+    <a class="nav-item" href="shopowner-notifications.html"><i class="fa-solid fa-bell"></i><span>Notifications</span></a>
+    <a class="nav-item" href="shopowner-subscription.html"><i class="fa-solid fa-repeat"></i><span>Subscription</span></a>
+    <a class="nav-item" href="shopowner-profile.html"><i class="fa-solid fa-user"></i><span>Profile</span></a>
+  </nav>
+  <button type="button" id="logoutBtn" class="logout-btn">Logout</button>
+</aside>
+
+
+        <main class="main-content">
+
+            <header class="page-header">
+
+                <div>
+
+                    <span class="section-label">
+                        SERVICE MANAGEMENT
+                    </span>
+
+                    <h1>
+                        Services
+                    </h1>
+
+                    <p>
+                        Manage the services customers
+                        can book from your Event Box store.
+                    </p>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="primary-btn"
+                    id="addServiceBtn"
+                >
+                    Add Service
+                </button>
+
+            </header>
+
+
+            <section class="stats-grid">
+
+                <article>
+
+                    <span>
+                        Total Services
+                    </span>
+
+                    <strong id="totalServices">
+                        0
+                    </strong>
+
+                </article>
+
+                <article>
+
+                    <span>
+                        Active
+                    </span>
+
+                    <strong id="activeServices">
+                        0
+                    </strong>
+
+                </article>
+
+                <article>
+
+                    <span>
+                        Inactive
+                    </span>
+
+                    <strong id="inactiveServices">
+                        0
+                    </strong>
+
+                </article>
+
+            </section>
+
+
+            <section class="services-section">
+
+                <div class="toolbar">
+
+                    <input
+                        type="search"
+                        id="serviceSearch"
+                        placeholder="Search services..."
+                    >
+
+                    <select id="statusFilter">
+
+                        <option value="all">
+                            All Statuses
+                        </option>
+
+                        <option value="Active">
+                            Active
+                        </option>
+
+                        <option value="Inactive">
+                            Inactive
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div
+                    class="services-grid"
+                    id="servicesGrid"
+                >
+                </div>
+
+
+                <div
+                    class="empty-state"
+                    id="emptyState"
+                >
+
+                    <h2>
+                        No Services Yet
+                    </h2>
+
+                    <p>
+                        Add your first service so customers
+                        can discover and book it.
+                    </p>
+
+                    <button
+                        type="button"
+                        class="primary-btn"
+                        id="emptyAddServiceBtn"
+                    >
+                        Add Service
+                    </button>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- ADD / EDIT MODAL -->
+
+    <div
+        class="modal-overlay"
+        id="serviceModal"
+    >
+
+        <div class="modal-card">
+
+            <div class="modal-header">
+
+                <div>
+
+                    <span class="section-label">
+                        SERVICE
+                    </span>
+
+                    <h2 id="modalTitle">
+                        Add Service
+                    </h2>
+
+                </div>
+
+                <button
+                    type="button"
+                    id="closeModalBtn"
+                    class="close-btn"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <form id="serviceForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group full">
+
+                        <label for="serviceName">
+                            Service Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="serviceName"
+                            maxlength="100"
+                            placeholder="Wedding Photography"
+                        >
+
+                        <small
+                            class="error"
+                            id="nameError"
+                        ></small>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="serviceCategory">
+                            Category
+                        </label>
+
+                        <select id="serviceCategory">
+
+                            <option value="">
+                                Select category
+                            </option>
+
+                            <option value="Photography">
+                                Photography
+                            </option>
+
+                            <option value="Events">
+                                Event Planning
+                            </option>
+
+                            <option value="Venues">
+                                Venue
+                            </option>
+
+                            <option value="Cakes">
+                                Cakes
+                            </option>
+
+                            <option value="Flowers">
+                                Flowers
+                            </option>
+
+                            <option value="Handcraft">
+                                Handcraft
+                            </option>
+
+                            <option value="Other">
+                                Other
+                            </option>
+
+                        </select>
+
+                        <small
+                            class="error"
+                            id="categoryError"
+                        ></small>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="servicePrice">
+                            Starting Price (JD)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="servicePrice"
+                            min="0"
+                            step="0.01"
+                            placeholder="0.00"
+                        >
+
+                        <small
+                            class="error"
+                            id="priceError"
+                        ></small>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="serviceDuration">
+                            Duration
+                        </label>
+
+                        <input
+                            type="text"
+                            id="serviceDuration"
+                            maxlength="50"
+                            placeholder="2 hours"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="serviceStatus">
+                            Status
+                        </label>
+
+                        <select id="serviceStatus">
+
+                            <option value="Active">
+                                Active
+                            </option>
+
+                            <option value="Inactive">
+                                Inactive
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group full">
+
+                        <label for="serviceDescription">
+                            Description
+                        </label>
+
+                        <textarea
+                            id="serviceDescription"
+                            maxlength="800"
+                            placeholder="Describe what is included in this service..."
+                        ></textarea>
+
+                        <small
+                            class="error"
+                            id="descriptionError"
+                        ></small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="modal-actions">
+
+                    <button
+                        type="button"
+                        class="secondary-btn"
+                        id="cancelServiceBtn"
+                    >
+                        Cancel
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="primary-btn"
+                    >
+                        Save Service
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- DELETE MODAL -->
+
+    <div
+        class="modal-overlay"
+        id="deleteModal"
+    >
+
+        <div class="modal-card small-modal">
+
+            <h2>
+                Archive Service?
+            </h2>
+
+            <p>
+                This service will no longer be
+                available to customers.
+            </p>
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="secondary-btn"
+                    id="cancelDeleteBtn"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="button"
+                    class="danger-btn"
+                    id="confirmDeleteBtn"
+                >Archive</button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div
+        class="toast"
+        id="toast"
+    ></div>
+
+
+    
+
+
+
+
+
+<script src="../../js/eventbox-core.js?v=billing-1"></script>
+<script src="../../js/eventbox-marketplace.js?v=1-b2"></script>
+<script src="../../js/eventbox-transactions.js?v=booking-2-b2"></script>
+<script src="../shopowner.js/shopowner-service-repository.js?v=1-b2"></script>
+<script src="../shopowner.js/shopowner-services.js?v=b2"></script>
+<script src="../shopowner.js/shopowner-shell.js?v=mauve-1-b2"></script>
+<script src="../../js/eventbox-brand.js?v=chat-1"></script>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

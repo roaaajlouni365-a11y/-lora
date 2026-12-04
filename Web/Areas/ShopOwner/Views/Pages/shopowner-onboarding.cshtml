@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<script src="../../js/eventbox-server-bridge.js?v=ns-1-b2"></script>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Event Box | Provider Onboarding</title>
+
+    <link
+        rel="stylesheet"
+        href="../shopowner.css/shopowner-onboarding.css?v=b2"
+    >
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../shopowner.css/shopowner-sidebar-unified.css?v=hdr-3-b2">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=elora-1">
+<link rel="stylesheet" href="../shopowner.css/shopowner-studio.css?v=1-b2">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
+    <link rel="stylesheet" href="../../Share/eventbox-dashboard-theme.css?v=dusty-1-b2">
+</head>
+
+<body>
+
+    <div class="onboarding-page">
+
+        <!-- HEADER -->
+
+        <header class="top-header">
+
+            <div class="brand">
+                Event Box
+            </div>
+
+            <button
+                type="button"
+                id="logoutBtn"
+                class="logout-btn"
+            >
+                Log Out
+            </button>
+
+        </header>
+
+
+        <main class="onboarding-container">
+
+            <!-- INTRO -->
+
+            <section class="intro">
+
+                <span class="section-label">
+                    PROVIDER SETUP
+                </span>
+
+                <h1>
+                    Set Up Your Business
+                </h1>
+
+                <p>
+                    Complete your provider information before
+                    submitting your Event Box account for approval.
+                </p>
+
+            </section>
+
+
+            <!-- PROGRESS -->
+
+            <div class="progress-wrapper">
+
+                <div class="progress-line">
+
+                    <div
+                        class="progress-fill"
+                        id="progressFill"
+                    ></div>
+
+                </div>
+
+
+                <div class="steps">
+
+                    <div
+                        class="step active"
+                        data-step-indicator="1"
+                    >
+
+                        <span>
+                            1
+                        </span>
+
+                        <strong>
+                            Business
+                        </strong>
+
+                    </div>
+
+
+                    <div
+                        class="step"
+                        data-step-indicator="2"
+                    >
+
+                        <span>
+                            2
+                        </span>
+
+                        <strong>
+                            Operations
+                        </strong>
+
+                    </div>
+
+
+                    <div
+                        class="step"
+                        data-step-indicator="3"
+                    >
+
+                        <span>
+                            3
+                        </span>
+
+                        <strong>
+                            Review
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <form id="onboardingForm">
+
+                <!-- ======================
+                     STEP 1
+                ======================= -->
+
+                <section
+                    class="form-step active"
+                    data-step="1"
+                >
+
+                    <div class="form-card">
+
+                        <span class="section-label">
+                            STEP 1
+                        </span>
+
+                        <h2>
+                            Business Information
+                        </h2>
+
+                        <p class="card-description">
+                            Tell Event Box and your future customers
+                            about your business.
+                        </p>
+
+
+                        <div class="form-grid">
+
+                            <div class="form-group full">
+
+                                <label for="businessName">
+                                    Business Name
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="businessName"
+                                    maxlength="100"
+                                    placeholder="Your business name"
+                                >
+
+                                <small
+                                    class="error"
+                                    id="businessNameError"
+                                ></small>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="businessCategory">
+                                    Primary Category
+                                </label>
+
+                                <select id="businessCategory">
+
+                                    <option value="">
+                                        Select category
+                                    </option>
+
+                                    <option value="Gifts">
+                                        Gifts
+                                    </option>
+
+                                    <option value="Cakes">
+                                        Cakes
+                                    </option>
+
+                                    <option value="Flowers">
+                                        Flowers
+                                    </option>
+
+                                    <option value="Venues">
+                                        Venues
+                                    </option>
+
+                                    <option value="Photography">
+                                        Photography
+                                    </option>
+
+                                    <option value="Events">
+                                        Event Planning
+                                    </option>
+
+                                    <option value="Handcraft">
+                                        Handcraft
+                                    </option>
+
+                                    <option value="Other">
+                                        Other
+                                    </option>
+
+                                </select>
+
+                                <small
+                                    class="error"
+                                    id="categoryError"
+                                ></small>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="city">
+                                    City
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="city"
+                                    maxlength="80"
+                                    placeholder="Amman"
+                                >
+
+                                <small
+                                    class="error"
+                                    id="cityError"
+                                ></small>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="businessPhone">
+                                    Business Phone
+                                </label>
+
+                                <input
+                                    type="tel"
+                                    id="businessPhone"
+                                    maxlength="30"
+                                    placeholder="+962..."
+                                >
+
+                                <small
+                                    class="error"
+                                    id="phoneError"
+                                ></small>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="businessEmail">
+                                    Business Email
+                                </label>
+
+                                <input
+                                    type="email"
+                                    id="businessEmail"
+                                    maxlength="120"
+                                    placeholder="business@@example.com"
+                                >
+
+                                <small
+                                    class="error"
+                                    id="emailError"
+                                ></small>
+
+                            </div>
+
+
+                            <div class="form-group full">
+
+                                <label for="businessDescription">
+                                    Business Description
+                                </label>
+
+                                <textarea
+                                    id="businessDescription"
+                                    maxlength="1000"
+                                    placeholder="Tell us about your business, products or services..."
+                                ></textarea>
+
+                                <small
+                                    class="error"
+                                    id="descriptionError"
+                                ></small>
+
+                                <div class="character-count">
+
+                                    <span id="descriptionCount">
+                                        0
+                                    </span>
+
+                                    / 1000
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="step-actions">
+
+                        <span></span>
+
+                        <button
+                            type="button"
+                            class="primary-btn"
+                            data-next="2"
+                        >
+                            Continue
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ======================
+                     STEP 2
+                ======================= -->
+
+                <section
+                    class="form-step"
+                    data-step="2"
+                >
+
+                    <div class="form-card">
+
+                        <span class="section-label">
+                            STEP 2
+                        </span>
+
+                        <h2>
+                            Business Operations
+                        </h2>
+
+                        <p class="card-description">
+                            Add information that helps Event Box
+                            understand how your business operates.
+                        </p>
+
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+
+                                <label for="registrationNumber">
+                                    Registration / License Number
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="registrationNumber"
+                                    maxlength="100"
+                                    placeholder="Registration number"
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="yearsInBusiness">
+                                    Years in Business
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="yearsInBusiness"
+                                    min="0"
+                                    max="100"
+                                    placeholder="0"
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="website">
+                                    Website
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="website"
+                                    maxlength="200"
+                                    placeholder="www.example.com"
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="instagram">
+                                    Instagram
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="instagram"
+                                    maxlength="150"
+                                    placeholder="@@yourbusiness"
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="services-section">
+
+                            <label class="group-label">
+                                What do you offer?
+                            </label>
+
+                            <p>
+                                Select all options that apply.
+                            </p>
+
+
+                            <div class="checkbox-grid">
+
+                                <label class="checkbox-card">
+
+                                    <input
+                                        type="checkbox"
+                                        name="offering"
+                                        value="Products"
+                                    >
+
+                                    <span>
+                                        Products
+                                    </span>
+
+                                </label>
+
+
+                                <label class="checkbox-card">
+
+                                    <input
+                                        type="checkbox"
+                                        name="offering"
+                                        value="Services"
+                                    >
+
+                                    <span>
+                                        Services
+                                    </span>
+
+                                </label>
+
+
+                                <label class="checkbox-card">
+
+                                    <input
+                                        type="checkbox"
+                                        name="offering"
+                                        value="Bookings"
+                                    >
+
+                                    <span>
+                                        Booking-Based Services
+                                    </span>
+
+                                </label>
+
+                            </div>
+
+                            <small
+                                class="error"
+                                id="offeringError"
+                            ></small>
+
+                        </div>
+
+
+                        <div class="document-note">
+
+                            <strong>
+                                Business Documents
+                            </strong>
+
+                            <p>
+                                Document upload will be connected to
+                                secure backend storage later. Do not store
+                                business documents in localStorage.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="step-actions">
+
+                        <button
+                            type="button"
+                            class="secondary-btn"
+                            data-back="1"
+                        >
+                            Back
+                        </button>
+
+                        <button
+                            type="button"
+                            class="primary-btn"
+                            data-next="3"
+                        >
+                            Continue
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ======================
+                     STEP 3
+                ======================= -->
+
+                <section
+                    class="form-step"
+                    data-step="3"
+                >
+
+                    <div class="form-card">
+
+                        <span class="section-label">
+                            STEP 3
+                        </span>
+
+                        <h2>
+                            Review & Submit
+                        </h2>
+
+                        <p class="card-description">
+                            Review your information before sending
+                            your provider account to Event Box.
+                        </p>
+
+
+                        <div class="review-grid">
+
+                            <div>
+
+                                <span>
+                                    Business
+                                </span>
+
+                                <strong id="reviewBusiness">
+                                    —
+                                </strong>
+
+                            </div>
+
+
+                            <div>
+
+                                <span>
+                                    Category
+                                </span>
+
+                                <strong id="reviewCategory">
+                                    —
+                                </strong>
+
+                            </div>
+
+
+                            <div>
+
+                                <span>
+                                    City
+                                </span>
+
+                                <strong id="reviewCity">
+                                    —
+                                </strong>
+
+                            </div>
+
+
+                            <div>
+
+                                <span>
+                                    Phone
+                                </span>
+
+                                <strong id="reviewPhone">
+                                    —
+                                </strong>
+
+                            </div>
+
+
+                            <div>
+
+                                <span>
+                                    Email
+                                </span>
+
+                                <strong id="reviewEmail">
+                                    —
+                                </strong>
+
+                            </div>
+
+
+                            <div>
+
+                                <span>
+                                    Offers
+                                </span>
+
+                                <strong id="reviewOffers">
+                                    —
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="review-description">
+
+                            <span>
+                                Description
+                            </span>
+
+                            <p id="reviewDescription">
+                                —
+                            </p>
+
+                        </div>
+
+
+                        <label class="terms-check">
+
+                            <input
+                                type="checkbox"
+                                id="confirmInformation"
+                            >
+
+                            <span>
+                                I confirm that the information provided
+                                is accurate and can be reviewed by the
+                                Event Box administration team.
+                            </span>
+
+                        </label>
+
+                        <small
+                            class="error"
+                            id="confirmError"
+                        ></small>
+
+
+                        <div class="approval-note">
+
+                            <strong>
+                                What happens next?
+                            </strong>
+
+                            <p>
+                                After submission, your account will be
+                                marked as Pending Approval. Event Box
+                                administrators can review your provider
+                                information before activation.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="step-actions">
+
+                        <button
+                            type="button"
+                            class="secondary-btn"
+                            data-back="2"
+                        >
+                            Back
+                        </button>
+
+                        <button
+                            type="submit"
+                            class="primary-btn"
+                        >
+                            Submit for Approval
+                        </button>
+
+                    </div>
+
+                </section>
+
+            </form>
+
+        </main>
+
+    </div>
+
+
+    <!-- SUCCESS -->
+
+    <div
+        class="modal-overlay"
+        id="successModal"
+    >
+
+        <div class="success-card">
+
+            <div class="success-mark">
+                ✓
+            </div>
+
+            <span class="section-label">
+                APPLICATION SUBMITTED
+            </span>
+
+            <h2>
+                Pending Approval
+            </h2>
+
+            <p>
+                Your business information has been submitted
+                to Event Box for provider approval.
+            </p>
+
+            <button
+                type="button"
+                class="primary-btn"
+                id="continueBtn"
+            >
+                Continue
+            </button>
+
+        </div>
+
+    </div>
+
+
+    
+
+
+
+
+<script src="../../js/eventbox-core.js?v=billing-1"></script>
+<script src="../../js/eventbox-marketplace.js?v=1-b2"></script>
+<script src="../../js/eventbox-transactions.js?v=booking-2-b2"></script>
+<script src="../shopowner.js/shopowner-onboarding.js?v=phase-a-20261017-b2"></script>
+<script src="../../js/eventbox-brand.js?v=chat-1"></script>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Subscriptions | Event Box Admin</title>
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../admin.css/admin-subscriptions.css"
+    >
+<link rel="stylesheet" href="../admin.css/admin-shell.css?v=1">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=9">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=sidebar-797f82">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+  <div class="logo sidebar-logo"><h2>Event Box</h2><span>Admin Panel</span></div>
+  <nav class="sidebar-menu sidebar-nav">
+    <a class="nav-item" href="admin-dashboard.html"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+    <a class="nav-item" href="admin-customers.html"><i class="fa-solid fa-users"></i><span>Customers</span></a>
+    <a class="nav-item" href="admin-providers.html?view=shop-owners"><i class="fa-solid fa-shop"></i><span>Shop Owners</span></a>
+    <a class="nav-item" href="admin-products.html"><i class="fa-solid fa-box"></i><span>Products</span></a>
+    <a class="nav-item" href="admin-services.html"><i class="fa-solid fa-bell-concierge"></i><span>Services</span></a>
+    <a class="nav-item" href="admin-orders.html"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span></a>
+    <a class="nav-item" href="admin-bookings.html"><i class="fa-solid fa-calendar-check"></i><span>Bookings</span></a>
+    <a class="nav-item" href="admin-payments.html"><i class="fa-solid fa-credit-card"></i><span>Payments</span></a>
+    <a class="nav-item" href="admin-analytics.html"><i class="fa-solid fa-chart-line"></i><span>Analytics</span></a>
+    <a class="nav-item" href="admin-subscriptions.html"><i class="fa-solid fa-repeat"></i><span>Subscriptions</span></a>
+    <a class="nav-item" href="admin-profile.html"><i class="fa-solid fa-user-shield"></i><span>Profile</span></a>
+    <a class="nav-item" href="admin-settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+  </nav>
+  <button type="button" class="logout-btn" id="logoutBtn"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</button>
+</aside>
+
+
+    <main class="main-content">
+
+        <header class="top-header">
+
+            <div>
+
+                <h1>Subscriptions</h1>
+
+                <p>
+                    Manage customer subscription plans, renewals and billing status.
+                </p>
+
+            </div>
+
+
+            <div class="header-admin">
+
+                <a
+                    href="admin-notifications.html"
+                    class="notification"
+                >
+                    <i class="fa-regular fa-bell"></i>
+                    <span>3</span>
+                </a>
+
+                <div class="admin-avatar-small">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+
+                <div>
+
+                    <h4 id="headerAdminName">
+                        Administrator
+                    </h4>
+
+                    <p>Super Admin</p>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-crown"></i>
+                </div>
+
+                <div>
+                    <p>Total Subscriptions</p>
+                    <h3 id="totalSubscriptions">0</h3>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+
+                <div>
+                    <p>Active</p>
+                    <h3 id="activeSubscriptions">0</h3>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-clock"></i>
+                </div>
+
+                <div>
+                    <p>Expiring Soon</p>
+                    <h3 id="expiringSoon">0</h3>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-coins"></i>
+                </div>
+
+                <div>
+                    <p>Subscription Revenue</p>
+                    <h3 id="subscriptionRevenue">JD 0.00</h3>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="subscriptions-section">
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>Customer Subscriptions</h2>
+
+                    <p>
+                        Search, review and manage subscription memberships.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="toolbar">
+
+                <div class="search-box">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="text"
+                        id="subscriptionSearch"
+                        placeholder="Search subscription, customer or plan..."
+                    >
+
+                </div>
+
+
+                <select id="planFilter">
+
+                    <option value="All">
+                        All Plans
+                    </option>
+
+                    <option value="Monthly">
+                        Monthly
+                    </option>
+
+                    <option value="Quarterly">
+                        Quarterly
+                    </option>
+
+                    <option value="Annual">
+                        Annual
+                    </option>
+
+                </select>
+
+
+                <select id="statusFilter">
+
+                    <option value="All">
+                        All Status
+                    </option>
+
+                    <option value="Active">
+                        Active
+                    </option>
+
+                    <option value="Pending">
+                        Pending
+                    </option>
+
+                    <option value="Expired">
+                        Expired
+                    </option>
+
+                    <option value="Cancelled">
+                        Cancelled
+                    </option>
+
+                </select>
+
+
+                <select id="sortFilter">
+
+                    <option value="Newest">
+                        Newest
+                    </option>
+
+                    <option value="Oldest">
+                        Oldest
+                    </option>
+
+                    <option value="Expiring">
+                        Expiring Soon
+                    </option>
+
+                    <option value="Highest">
+                        Highest Amount
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Subscription</th>
+                            <th>Customer</th>
+                            <th>Plan</th>
+                            <th>Amount</th>
+                            <th>Start Date</th>
+                            <th>Renewal Date</th>
+                            <th>Auto Renew</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="subscriptionsTableBody">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <div
+                class="empty-state"
+                id="emptyState"
+            >
+
+                <i class="fa-solid fa-crown"></i>
+
+                <h3>No Subscriptions Found</h3>
+
+                <p>
+                    No subscriptions match the selected search or filters.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <div
+        class="modal-overlay"
+        id="statusModal"
+    >
+
+        <div class="modal">
+
+            <div class="modal-header">
+
+                <div>
+
+                    <h2>Update Subscription</h2>
+
+                    <p id="modalSubscriptionId">
+                        Subscription #-
+                    </p>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="close-btn"
+                    id="closeStatusModal"
+                >
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+            </div>
+
+
+            <div class="subscription-summary">
+
+                <div>
+                    <span>Customer</span>
+                    <strong id="modalCustomer">-</strong>
+                </div>
+
+                <div>
+                    <span>Plan</span>
+                    <strong id="modalPlan">-</strong>
+                </div>
+
+                <div>
+                    <span>Amount</span>
+                    <strong id="modalAmount">-</strong>
+                </div>
+
+                <div>
+                    <span>Renewal Date</span>
+                    <strong id="modalRenewal">-</strong>
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="newStatus">
+                    Subscription Status
+                </label>
+
+                <select id="newStatus">
+
+                    <option value="Active">
+                        Active
+                    </option>
+
+                    <option value="Pending">
+                        Pending
+                    </option>
+
+                    <option value="Expired">
+                        Expired
+                    </option>
+
+                    <option value="Cancelled">
+                        Cancelled
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="renewalDate">
+                    Renewal Date
+                </label>
+
+                <input
+                    type="date"
+                    id="renewalDate"
+                >
+
+            </div>
+
+
+            <div class="form-group checkbox-group">
+
+                <label>
+
+                    <input
+                        type="checkbox"
+                        id="autoRenew"
+                    >
+
+                    <span>
+                        Enable automatic renewal
+                    </span>
+
+                </label>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="adminNote">
+                    Admin Note
+                </label>
+
+                <textarea
+                    id="adminNote"
+                    rows="4"
+                    maxlength="300"
+                    placeholder="Optional administrative note..."
+                ></textarea>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="save-btn"
+                id="saveSubscriptionBtn"
+            >
+                <i class="fa-solid fa-floppy-disk"></i>
+                Save Changes
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div
+        class="toast"
+        id="toast"
+    >
+
+        <i class="fa-solid fa-circle-check"></i>
+
+        <span id="toastMessage">
+            Subscription updated successfully.
+        </span>
+
+    </div>
+
+
+    
+
+
+
+
+<script src="../../js/eventbox-core.js?v=popup-20261103"></script>
+<script src="../../js/eventbox-marketplace.js?v=1"></script>
+<script src="../../js/eventbox-transactions.js?v=1"></script>
+<script src="../admin.js/admin-subscriptions.js"></script>
+<script src="../admin.js/admin-shell.js?v=admin-notification-badge-20261105"></script>
+<script src="../../js/eventbox-brand.js?v=5"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

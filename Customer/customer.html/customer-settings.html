@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Event Box | Settings</title>
+
+    <link
+        rel="stylesheet"
+        href="../customer.css/customer-settings.css"
+    >
+
+
+<link rel="stylesheet" href="../customer.css/customer-navbar-clean.css?v=3">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=navcompact-20261202">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=sidebar-797f82">
+</head>
+
+<body>
+
+<header class="navbar">
+
+     <a href="customer-home.html" class="logo">
+
+    <span class="logo-mark">
+
+        <i class="fa-solid fa-gift"></i>
+
+    </span>
+
+    <span class="logo-text">
+
+        Event <strong>Box</strong>
+
+    </span>
+
+</a>
+
+        <nav class="nav-links">
+
+            <a href="customer-home.html"
+
+               class="active">
+
+                Home
+
+            </a>
+
+            <a href="customer-categories.html">
+
+                Categories
+
+            </a>
+
+            <a href="customer-how-it-works.html">
+
+                How It Works
+
+            </a>
+
+            <a href="customer-about.html">
+
+                About Us
+
+            </a>
+
+            <a href="customer-contact.html">
+
+                Contact
+
+            </a>
+
+        </nav>
+
+        <div class="nav-actions">
+<button
+
+                type="button"
+
+                class="icon-btn"
+
+                id="navSearchBtn"
+
+                title="Search"
+
+            >
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+            </button>
+
+            <!-- Search -->
+
+            <button
+
+                type="button"
+
+                class="icon-btn"
+
+                id="cartBtn"
+
+                title="Cart"
+
+            >
+
+                <i class="fa-solid fa-cart-shopping"></i>
+
+            </button>
+
+            <!-- Wishlist: Logged in only -->
+
+            <button
+
+                type="button"
+
+                class="icon-btn logged-only"
+
+                id="wishlistBtn"
+
+                title="Wishlist"
+
+            >
+
+                <i class="fa-regular fa-heart"></i>
+
+            </button>
+
+            <!-- Cart stays visible -->
+
+            <a href="customer-notifications.html" class="icon-btn" id="customerNotificationsLink" aria-label="Notifications" title="Notifications"><i class="fa-regular fa-bell" aria-hidden="true"></i><span id="customerNotificationBadge" hidden></span></a>
+
+            <!-- Guest -->
+
+            <a
+
+                href="customer-login.html"
+
+                id="loginBtn"
+
+                class="login-btn"
+
+            >
+
+                Login
+
+            </a>
+
+            <!-- Logged customer -->
+
+<!-- Logged Customer Account Menu -->
+
+<div class="customer-area" id="customerArea">
+
+    <div class="account-menu">
+
+        <button
+
+            type="button"
+
+            class="account-trigger"
+
+            id="accountMenuBtn"
+
+            aria-expanded="false"
+
+            aria-controls="accountDropdown"
+
+        >
+
+            <i class="fa-regular fa-circle-user"></i>
+
+            <span id="customerName">Customer</span>
+
+            <i class="fa-solid fa-chevron-down"></i>
+
+        </button>
+
+        <div
+
+            class="account-dropdown"
+
+            id="accountDropdown"
+
+            hidden
+
+        >
+
+            <a href="customer-account.html">
+
+                <i class="fa-regular fa-user"></i>
+
+                My Account
+
+            </a>
+
+            <a href="customer-orders.html">
+
+                <i class="fa-solid fa-box"></i>
+
+                My Orders
+
+            </a>
+
+            <a href="customer-bookings.html">
+
+                <i class="fa-regular fa-calendar-check"></i>
+
+                My Bookings
+
+            </a>
+
+            <div class="dropdown-divider"></div>
+
+            <button
+
+                type="button"
+
+                id="logoutBtn"
+
+                class="dropdown-logout"
+
+            >
+
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+
+                Logout
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+        </div>
+
+    </header>
+
+    
+
+
+    <main>
+
+        <!-- HERO -->
+
+        <section class="settings-hero">
+
+            <span class="section-label">
+                ACCOUNT SETTINGS
+            </span>
+
+            <h1>
+                Settings
+            </h1>
+
+            <p>
+                Manage your Event Box preferences
+                and notification settings.
+            </p>
+
+        </section>
+
+
+        <!-- SETTINGS -->
+
+        <section class="settings-layout">
+
+            <!-- SIDEBAR -->
+
+            <aside class="settings-menu">
+
+                <a
+                    href="customer-profile.html"
+                >
+                    Profile
+                </a>
+
+                <a
+                    href="customer-notifications.html"
+                >
+                    Notifications
+                </a>
+
+                <a
+                    href="customer-payment-methods.html"
+                >
+                    Payment Methods
+                </a>
+
+                <a
+                    href="customer-subscription.html"
+                >
+                    Subscription
+                </a>
+
+                <a
+                    href="customer-settings.html"
+                    class="active"
+                >
+                    Settings
+                </a>
+
+            </aside>
+
+
+            <!-- FORM -->
+
+            <section class="settings-card">
+
+                <form id="settingsForm">
+
+                    <!-- GENERAL -->
+
+                    <div class="settings-section">
+
+                        <div class="section-header">
+
+                            <span class="section-label">
+                                GENERAL
+                            </span>
+
+                            <h2>
+                                General Preferences
+                            </h2>
+
+                            <p>
+                                Customize how Event Box
+                                works for you.
+                            </p>
+
+                        </div>
+
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+
+                                <label for="languageSelect">
+                                    Language
+                                </label>
+
+                                <select id="languageSelect">
+
+                                    <option value="English">
+                                        English
+                                    </option>
+
+                                    <option value="Arabic">
+                                        Arabic
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="themeSelect">
+                                    Appearance
+                                </label>
+
+                                <select id="themeSelect">
+
+                                    <option value="Light">
+                                        Light
+                                    </option>
+
+                                    <option value="System">
+                                        System Default
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- NOTIFICATIONS -->
+
+                    <div class="settings-section">
+
+                        <div class="section-header">
+
+                            <span class="section-label">
+                                NOTIFICATIONS
+                            </span>
+
+                            <h2>
+                                Notification Preferences
+                            </h2>
+
+                            <p>
+                                Choose which updates
+                                you want to receive.
+                            </p>
+
+                        </div>
+
+
+                        <div class="setting-row">
+
+                            <div>
+
+                                <h3>
+                                    Email Notifications
+                                </h3>
+
+                                <p>
+                                    Receive Event Box updates
+                                    through your email address.
+                                </p>
+
+                            </div>
+
+                            <label class="switch">
+
+                                <input
+                                    type="checkbox"
+                                    id="emailNotifications"
+                                >
+
+                                <span class="slider"></span>
+
+                            </label>
+
+                        </div>
+
+
+                        <div class="setting-row">
+
+                            <div>
+
+                                <h3>
+                                    Order Updates
+                                </h3>
+
+                                <p>
+                                    Receive updates when your
+                                    order status changes.
+                                </p>
+
+                            </div>
+
+                            <label class="switch">
+
+                                <input
+                                    type="checkbox"
+                                    id="orderUpdates"
+                                >
+
+                                <span class="slider"></span>
+
+                            </label>
+
+                        </div>
+
+
+                        <div class="setting-row">
+
+                            <div>
+
+                                <h3>
+                                    Booking Updates
+                                </h3>
+
+                                <p>
+                                    Receive confirmations,
+                                    cancellations and booking changes.
+                                </p>
+
+                            </div>
+
+                            <label class="switch">
+
+                                <input
+                                    type="checkbox"
+                                    id="bookingUpdates"
+                                >
+
+                                <span class="slider"></span>
+
+                            </label>
+
+                        </div>
+
+
+                        <div class="setting-row">
+
+                            <div>
+
+                                <h3>
+                                    Occasion Reminders
+                                </h3>
+
+                                <p>
+                                    Receive reminders before
+                                    important saved occasions.
+                                </p>
+
+                            </div>
+
+                            <label class="switch">
+
+                                <input
+                                    type="checkbox"
+                                    id="reminderUpdates"
+                                >
+
+                                <span class="slider"></span>
+
+                            </label>
+
+                        </div>
+
+
+                        <div class="setting-row">
+
+                            <div>
+
+                                <h3>
+                                    Subscription Updates
+                                </h3>
+
+                                <p>
+                                    Receive information about
+                                    your Event Box subscription.
+                                </p>
+
+                            </div>
+
+                            <label class="switch">
+
+                                <input
+                                    type="checkbox"
+                                    id="subscriptionUpdates"
+                                >
+
+                                <span class="slider"></span>
+
+                            </label>
+
+                        </div>
+
+
+                        <div class="setting-row">
+
+                            <div>
+
+                                <h3>
+                                    Marketing Messages
+                                </h3>
+
+                                <p>
+                                    Receive promotions,
+                                    offers and Event Box news.
+                                </p>
+
+                            </div>
+
+                            <label class="switch">
+
+                                <input
+                                    type="checkbox"
+                                    id="marketingMessages"
+                                >
+
+                                <span class="slider"></span>
+
+                            </label>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PRIVACY -->
+
+                    <div class="settings-section">
+
+                        <div class="section-header">
+
+                            <span class="section-label">
+                                PRIVACY
+                            </span>
+
+                            <h2>
+                                Recommendation Preferences
+                            </h2>
+
+                            <p>
+                                Control how saved Event Box
+                                information is used for recommendations.
+                            </p>
+
+                        </div>
+
+
+                        <div class="setting-row">
+
+                            <div>
+
+                                <h3>
+                                    Personalized Recommendations
+                                </h3>
+
+                                <p>
+                                    Use your saved recipients,
+                                    occasions and preferences
+                                    to improve AI suggestions.
+                                </p>
+
+                            </div>
+
+                            <label class="switch">
+
+                                <input
+                                    type="checkbox"
+                                    id="personalizedRecommendations"
+                                >
+
+                                <span class="slider"></span>
+
+                            </label>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ACTIONS -->
+
+                    <div class="settings-actions">
+
+                        <button
+                            type="button"
+                            class="secondary-btn"
+                            id="resetSettingsBtn"
+                        >
+                            Reset to Default
+                        </button>
+
+                        <button
+                            type="submit"
+                            class="primary-btn"
+                        >
+                            Save Changes
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+        </section>
+
+    </main>
+
+
+    <!-- RESET MODAL -->
+
+    <div
+        class="modal-overlay"
+        id="resetModal"
+    >
+
+        <div class="modal-card">
+
+            <h2>
+                Reset Settings?
+            </h2>
+
+            <p>
+                Your Event Box preferences will
+                return to the default settings.
+            </p>
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="secondary-btn"
+                    id="cancelResetBtn"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="button"
+                    class="primary-btn"
+                    id="confirmResetBtn"
+                >
+                    Reset Settings
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div
+        class="toast"
+        id="toast"
+    >
+    </div>
+
+
+    
+
+
+
+
+<script src="../../js/eventbox-core.js?v=annual-reminders-20261104"></script>
+<script src="../../js/eventbox-marketplace.js?v=1"></script>
+<script src="../../js/eventbox-transactions.js?v=1"></script>
+<script src="../customer.js/customer-settings.js"></script>
+<script src="../../js/eventbox-brand.js?v=navcompact-20261202"></script>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

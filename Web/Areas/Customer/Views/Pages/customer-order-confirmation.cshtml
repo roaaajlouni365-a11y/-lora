@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<script src="../../js/eventbox-server-bridge.js?v=ns-1-b2"></script>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Event Box | Order Confirmation
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="../customer.css/customer-order-confirmation.css?v=btn-2-b2"
+    >
+
+
+<link rel="stylesheet" href="../customer.css/customer-navbar-clean.css?v=elora-6">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=navcompact-20261202">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../customer.css/customer-navbar-unified.css?v=unified-20261202"></head>
+
+<body>
+
+@await Html.PartialAsync("~/Areas/Customer/Views/Shared/_CustomerNavbar.cshtml")
+
+    <!-- Navbar -->
+    
+
+
+    <main class="confirmation-page">
+
+        <section class="confirmation-card">
+
+            <!-- Success Icon -->
+            <div class="success-icon">
+                ✓
+            </div>
+
+
+            <span class="section-label">
+                ORDER CONFIRMED
+            </span>
+
+
+            <h1>
+                Thank You for Your Order!
+            </h1>
+
+
+            <p class="confirmation-message">
+                Your order has been received successfully.
+                We'll start preparing it for delivery.
+            </p>
+
+
+            <!-- Order Number -->
+            <div class="order-number-box">
+
+                <span>
+                    Order Number
+                </span>
+
+                <strong id="orderNumber">
+                    EV-000000
+                </strong>
+
+            </div>
+
+
+            <!-- Order Information -->
+            <div class="order-info-grid">
+
+                <div class="order-info-item">
+
+                    <span>
+                        Customer
+                    </span>
+
+                    <strong id="pageCustomerName">
+                        -
+                    </strong>
+
+                </div>
+
+
+                <div class="order-info-item">
+
+                    <span>
+                        Payment Method
+                    </span>
+
+                    <strong id="paymentMethod">
+                        -
+                    </strong>
+
+                </div>
+
+
+                <div class="order-info-item">
+
+                    <span>
+                        Delivery City
+                    </span>
+
+                    <strong id="deliveryCity">
+                        -
+                    </strong>
+
+                </div>
+
+
+                <div class="order-info-item">
+
+                    <span>
+                        Order Status
+                    </span>
+
+                    <strong
+                        id="orderStatus"
+                        class="status"
+                    >
+                        Pending
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- Ordered Products -->
+            <div class="ordered-products">
+
+                <h2>
+                    Your Order
+                </h2>
+
+                <div id="confirmationItems">
+
+                    <!-- Products added by JavaScript -->
+
+                </div>
+
+            </div>
+
+
+            <!-- Price Summary -->
+            <div class="confirmation-summary">
+
+                <div class="summary-row">
+
+                    <span>
+                        Subtotal
+                    </span>
+
+                    <strong id="confirmationSubtotal">
+                        0 JD
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-row">
+
+                    <span>
+                        Delivery
+                    </span>
+
+                    <strong id="confirmationDelivery">
+                        0 JD
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-divider"></div>
+
+
+                <div class="summary-row total-row">
+
+                    <span>
+                        Total
+                    </span>
+
+                    <strong id="confirmationTotal">
+                        0 JD
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- Delivery Information -->
+            <div class="delivery-info">
+
+                <h2>
+                    Delivery Information
+                </h2>
+
+                <p id="deliveryAddress">
+                    -
+                </p>
+
+            </div>
+
+
+            <!-- Buttons -->
+            <div class="confirmation-actions">
+
+                <a
+                    href="customer-order-tracking.html"
+                    class="track-order-btn"
+                    id="trackOrderBtn"
+                    hidden
+                >
+                    Track This Order
+                </a>
+
+                <a
+                    href="customer-home.html"
+                    class="home-btn"
+                >
+                    Back to Home
+                </a>
+
+                <a
+                    href="customer-categories.html"
+                    class="shopping-btn"
+                >
+                    Continue Shopping
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    
+
+
+
+
+<script src="../../js/eventbox-core.js?v=billing-1"></script>
+<script src="../../js/eventbox-marketplace.js?v=1-b2"></script>
+<script src="../../js/eventbox-transactions.js?v=booking-2-b2"></script>
+<script src="../customer.js/customer-order-confirmation.js?v=nav-unified-20261202"></script>
+<script src="../../js/eventbox-brand.js?v=navcompact-20261202"></script>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="../../js/eventbox-server-bridge.js?v=ns-1-b2"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Box | Category Products</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../customer.css/customer-category-products.css?v=b2">
+
+<link rel="stylesheet" href="../customer.css/customer-navbar-clean.css?v=elora-6">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=navcompact-20261202">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../customer.css/customer-flower-catalogue.css?v=all-categories-20261202"><link rel="stylesheet" href="../customer.css/customer-catalogue-compact.css?v=compact-1"><link rel="stylesheet" href="../customer.css/customer-navbar-unified.css?v=unified-20261202"></head>
+<body>
+
+@await Html.PartialAsync("~/Areas/Customer/Views/Shared/_CustomerNavbar.cshtml")
+
+
+
+<main>
+
+    <section class="category-header">
+        <div class="container">
+            <div class="breadcrumbs">
+                <a href="customer-home.html">Home</a>
+                <i class="fa-solid fa-chevron-right"></i>
+                <a href="customer-categories.html">Categories</a>
+                <i class="fa-solid fa-chevron-right"></i>
+                <span id="breadcrumbCategory">Category</span>
+            </div>
+
+            <div class="category-heading-row">
+                <div class="category-heading-copy">
+                    <span class="eyebrow">SHOP BY CATEGORY</span>
+                    <h1 id="categoryTitle">Category</h1>
+                    <p id="categoryDescription">Discover products selected for your celebration.</p>
+
+                    <div class="category-meta">
+                        <span class="meta-pill">
+                            <i class="fa-solid fa-box-open"></i>
+                            <strong id="productCount">0</strong>
+                            products available
+                        </span>
+                    </div>
+                </div>
+
+                <div class="category-icon-card" aria-hidden="true">
+                    <div class="category-icon" id="categoryIcon">🎁</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="products-section">
+        <div class="container">
+            <div class="products-toolbar">
+                <div>
+                    <span class="eyebrow">DISCOVER</span>
+                    <h2 id="productsTitle">Products</h2>
+                </div>
+
+                <div class="toolbar-controls">
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="productSearch" placeholder="Search products...">
+                    </div>
+
+                    <select id="sortSelect" aria-label="Sort products">
+                        <option value="featured">Featured</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="name">Name: A to Z</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="results-row">
+                <p id="resultsText">Showing 0 products</p>
+                <a href="customer-categories.html" class="change-category-link">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Change category
+                </a>
+            </div>
+
+            <div class="products-grid" id="productsGrid"></div>
+
+            <div class="empty-state" id="emptyState" hidden>
+                <div class="empty-icon">
+                    <i class="fa-solid fa-box-open"></i>
+                </div>
+                <h3>No products found</h3>
+                <p>Try another search term or choose a different category.</p>
+                <a href="customer-categories.html">Browse Categories</a>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+
+
+
+
+<script src="../../js/eventbox-core.js?v=billing-1"></script>
+<script src="../../js/eventbox-marketplace.js?v=1-b2"></script>
+<script src="../../js/eventbox-transactions.js?v=booking-2-b2"></script>
+<script src="../../Share/eventbox-categories.js?v=1-b2"></script>
+<script src="../customer.js/customer-flower-catalogue.js?v=available-first-20261202"></script>
+<script src="../customer.js/customer-category-products.js?v=all-categories-20261202"></script>
+<script src="../../js/eventbox-brand.js?v=navcompact-20261202"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

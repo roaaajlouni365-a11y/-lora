@@ -1,0 +1,247 @@
+/* Shared EventBox palette. Color-only layer loaded last on every role page. */
+:root {
+  --eb-sidebar-bg: #797F82;
+  --eb-sidebar-surface-bg: #929596;
+  --eb-main-bg: #FAF5F4;
+  --eb-card-bg: #FFFFFF;
+  --eb-soft-blush: #F6DFE1;
+  --eb-primary-pink: #D99AA3;
+  --eb-soft-gray: #E8E8E7;
+  --eb-text-primary: #292D30;
+  --eb-text-secondary: #6F7477;
+  --eb-pink-hover: #C8828D;
+  --bg: var(--eb-main-bg);
+  --main-bg: var(--eb-main-bg);
+  --cream: var(--eb-main-bg);
+  --paper: var(--eb-main-bg);
+  --white: var(--eb-card-bg);
+  --card: var(--eb-card-bg);
+  --card-bg: var(--eb-card-bg);
+  --pink-light: var(--eb-soft-blush);
+  --pink-soft: var(--eb-soft-blush);
+  --rose-soft: var(--eb-soft-blush);
+  --powder: var(--eb-soft-blush);
+  --pink-main: var(--eb-primary-pink);
+  --rose: var(--eb-primary-pink);
+  --accent: var(--eb-primary-pink);
+  --accent-pink: var(--eb-primary-pink);
+  --pink-dark: var(--eb-pink-hover);
+  --rose-dark: var(--eb-pink-hover);
+  --accent-dark: var(--eb-pink-hover);
+  --border: var(--eb-soft-gray);
+  --line: var(--eb-soft-gray);
+  --soft-gray: var(--eb-soft-gray);
+  --text: var(--eb-text-primary);
+  --ink: var(--eb-text-primary);
+  --text-primary: var(--eb-text-primary);
+  --muted: var(--eb-text-secondary);
+  --text-secondary: var(--eb-text-secondary);
+  --sidebar: var(--eb-sidebar-bg);
+  --sidebar-bg: var(--eb-sidebar-bg);
+  --shadow: 0 8px 24px rgba(41, 45, 48, .07);
+  --eb-ink: var(--eb-text-primary);
+  --eb-rose: var(--eb-primary-pink);
+  --eb-blush: var(--eb-soft-blush);
+  --eb-paper: var(--eb-main-bg);
+  --owner-sidebar-width: 220px;
+}
+
+html, body { background-color: var(--eb-main-bg) !important; color: var(--eb-text-primary); }
+body { --bg: var(--eb-main-bg); --cream: var(--eb-main-bg); --ink: var(--eb-text-primary); --text: var(--eb-text-primary); --muted: var(--eb-text-secondary); --border: var(--eb-soft-gray); --line: var(--eb-soft-gray); }
+
+/* Role navigation */
+body .sidebar,
+body .side,
+body.shopowner-shell .sidebar,
+body .admin-sidebar,
+body .coordinator-sidebar {
+  background: var(--eb-sidebar-bg) !important;
+  color: #FFFFFF !important;
+  border-color: var(--eb-soft-gray) !important;
+}
+body .sidebar .logo h2,
+body .sidebar .logo,
+body .side .brand,
+body .sidebar .logo span,
+body .side-label { color: #FFFFFF !important; }
+body .sidebar nav a,
+body .side nav a,
+body .sidebar .nav-item { color: #FFFFFF !important; }
+body .sidebar nav a:hover,
+body .sidebar nav a.active,
+body .side nav a:hover,
+body .side nav a.active,
+body .sidebar .nav-item:hover,
+body .sidebar .nav-item.active {
+  background: var(--eb-soft-blush) !important;
+  color: var(--eb-text-primary) !important;
+}
+body .sidebar nav a.active i,
+body .side nav a.active i { color: var(--eb-text-primary) !important; }
+body .side .brand strong,
+body .sidebar .logo span { color: var(--eb-soft-blush) !important; }
+body .sidebar .logout-btn,
+body .side .logout { color: #FFFFFF !important; border-color: rgba(255,255,255,.65) !important; }
+body .sidebar .logout-btn:hover,
+body .side .logout:hover { background: var(--eb-soft-blush) !important; color: var(--eb-text-primary) !important; }
+
+/* Main surfaces, cards and typography */
+body .main,
+body main.main-content,
+body main.dashboard-main,
+body .dashboard-main,
+body .main-content,
+body .main-container { background-color: var(--eb-main-bg) !important; color: var(--eb-text-primary) !important; }
+body.shopowner-shell .dashboard-layout > main,
+body.shopowner-shell > main,
+body.admin-shell main,
+body .main { background-color: var(--eb-main-bg) !important; }
+body h1, body h2, body h3, body h4,
+body .topbar h1, body .top-header h1,
+body .page-header h1, body .dashboard-heading h1 { color: var(--eb-text-primary); }
+body p, body small, body .muted, body .stat-label,
+body .field label, body .helper-text { color: var(--eb-text-secondary); }
+body .panel, body .stat, body .stat-card, body .dashboard-card,
+body .content-card, body .chart-card, body .analytics-card,
+body .table-card, body .action-card, body .service-card,
+body .form-card, body .recent-orders, body .review-card,
+body .public-service, body .auth-card, body .application-card,
+body .booking-card, body .order-card {
+  background-color: var(--eb-card-bg) !important;
+  border-color: var(--eb-soft-gray) !important;
+  color: var(--eb-text-primary) !important;
+  box-shadow: var(--shadow);
+}
+body.shopowner-shell .stat-card,
+body.shopowner-shell .service-card,
+body.shopowner-shell .products-section,
+body.shopowner-shell .form-card {
+  background-color: var(--eb-card-bg) !important;
+  border-color: var(--eb-soft-gray) !important;
+}
+body .stat-icon, body .action-icon, body .overview-icon,
+body .dashboard-stat-icon, body .dashboard-row-icon,
+body .owner-avatar, body .avatar, body .icon-bubble {
+  background-color: var(--eb-soft-blush) !important;
+  color: var(--eb-pink-hover) !important;
+}
+body .topbar, body .top-header, body .section-header,
+body .panel-head, body .panel-header { border-color: var(--eb-soft-gray); }
+body hr, body table th, body table td { border-color: var(--eb-soft-gray) !important; }
+body table th { background: #FBF9F8 !important; color: var(--eb-text-secondary) !important; }
+body table td { color: var(--eb-text-primary); }
+
+/* Pink controls and selected accents */
+body .btn:not(.secondary):not(.danger),
+body .primary-btn, body .cta-btn,
+body .save-btn, body .submit-btn, body .add-product-btn,
+body .add-provider-btn, body .add-service-btn,
+body .view-all-btn, body .action-button {
+  background-color: var(--eb-primary-pink) !important;
+  border-color: var(--eb-primary-pink) !important;
+  color: #FFFFFF !important;
+}
+body .btn:not(.secondary):not(.danger):hover,
+body .primary-btn:hover, body .cta-btn:hover,
+body .save-btn:hover, body .submit-btn:hover,
+body .add-product-btn:hover, body .add-provider-btn:hover,
+body .add-service-btn:hover, body .view-all-btn:hover,
+body .action-button:hover {
+  background-color: var(--eb-pink-hover) !important;
+  border-color: var(--eb-pink-hover) !important;
+}
+body .btn.secondary, body .secondary-btn {
+  background-color: #FFFFFF !important;
+  border-color: var(--eb-soft-gray) !important;
+  color: var(--eb-text-primary) !important;
+}
+body a:not(.btn):not(.nav-item):not(.brand),
+body .section-label, body .eyebrow,
+body .rating, body .view-all-link, body .text-link,
+body .collection-view-all { color: var(--eb-pink-hover); }
+body .icon-link, body .icon-btn, body .notification,
+body .dashboard-icon-link, body .chat-attach,
+body .chat-zoom-trigger {
+  border-color: var(--eb-soft-gray) !important;
+}
+body .icon-link:hover, body .icon-btn:hover,
+body .dashboard-icon-link:hover, body .chat-attach:hover,
+body .chat-zoom-trigger:hover { background: var(--eb-soft-blush) !important; }
+body .nav-count, body .notification-dot, body .notification-badge,
+body .cart-count, body .message-count, body .badge-count {
+  background: var(--eb-primary-pink) !important;
+  color: #FFFFFF !important;
+}
+
+/* Forms and data tables */
+body input:not([type="checkbox"]):not([type="radio"]),
+body select, body textarea {
+  border-color: var(--eb-soft-gray) !important;
+  color: var(--eb-text-primary) !important;
+}
+body input:focus-visible, body select:focus-visible,
+body textarea:focus-visible, body button:focus-visible,
+body a:focus-visible { outline-color: rgba(217,154,163,.55) !important; }
+body .badge, body .status-badge { border-color: var(--eb-soft-gray); }
+body .badge.confirmed, body .badge.approved, body .badge.completed,
+body .badge.active, body .status-badge.confirmed,
+body .status-badge.approved, body .status-badge.completed,
+body .status-badge.active { background: var(--eb-soft-blush) !important; color: var(--eb-text-primary) !important; }
+body .badge.pending, body .status-badge.pending { background: var(--eb-soft-gray) !important; color: var(--eb-text-secondary) !important; }
+body .badge.rejected, body .badge.cancelled,
+body .status-badge.rejected, body .status-badge.cancelled { background: var(--eb-sidebar-surface-bg) !important; color: #FFFFFF !important; }
+
+/* Customer navigation uses white cards within the same shared palette. */
+body .navbar, body .public-head {
+  background: #FFFFFF !important;
+  border-color: var(--eb-soft-gray) !important;
+}
+body .navbar .nav-links a.active,
+body .navbar .nav-links a:hover { color: var(--eb-pink-hover) !important; }
+body .navbar .nav-links a.active:after { background: var(--eb-primary-pink) !important; }
+body .navbar .login-btn { background: var(--eb-primary-pink) !important; border-color: var(--eb-primary-pink) !important; color: #FFFFFF !important; }
+body .auth-aside { background: var(--eb-sidebar-surface-bg) !important; color: #FFFFFF !important; }
+body .auth-aside h1, body .auth-aside p, body .auth-aside .brand { color: #FFFFFF !important; }
+body .auth-aside .brand strong { color: var(--eb-soft-blush) !important; }
+body .auth-aside .eb-brand-image,
+body .side .eb-brand-image,
+body .sidebar .eb-brand-image { filter: brightness(0) invert(1) !important; }
+
+/* Homepage and public-facing sections keep the same light surfaces and pink accents. */
+body .hero { background-color: var(--eb-main-bg) !important; }
+body .hero .hero-label, body .hero h1,
+body .hero-content > p, body .hero .hero-note { color: #FFFFFF !important; }
+body .hero h1 span, body .hero-note::before { color: var(--eb-soft-blush) !important; }
+body .hero-video-wrapper { outline-color: var(--eb-soft-gray) !important; }
+body .hero-video-wrapper .video-overlay { background: linear-gradient(90deg, rgba(41,45,48,.82), rgba(41,45,48,.48) 55%, rgba(41,45,48,.22)) !important; }
+body .categories-section, body .how-preview,
+body .customer-dashboard-section, body .home-showcase,
+body .why-section, body .cta-section {
+  background-color: var(--eb-main-bg) !important;
+  color: var(--eb-text-primary) !important;
+}
+body .cta-section h2, body .cta-section p,
+body .cta-section .section-label { color: var(--eb-text-primary) !important; }
+body footer { background-color: var(--eb-text-primary) !important; color: #FFFFFF !important; }
+body footer p, body footer span { color: #E8E8E7 !important; }
+body footer a, body footer h2, body footer h3 { color: var(--eb-soft-blush) !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  body *, body *::before, body *::after { scroll-behavior: auto !important; }
+}
+
+:root {
+--bg-outer:#F0E8F0;--bg-main:#F7F2EF;--sidebar-bg:#F0E8F0;--card-bg:#FAF6F3;
+--primary:#9073AA;--primary-dark:#30203F;--primary-light:#C4B1CE;--active-menu:#A18BA9;--icon-bg:#E5D9E9;
+--text-primary:#30203F;--text-secondary:#786D80;--border-color:#E5DCE5;--white:#FFFFFF;--hover-bg:#EDE3F0;--button-primary:#654B7A;
+--primary-gradient:linear-gradient(115deg,#F7F2EF,#E5D9E9,#C4B1CE);
+--success-bg:#DFE9D9;--success-text:#416B40;--pending-bg:#F8E8D2;--pending-text:#94652F;--processing-bg:#E5D9E9;--processing-text:#654B7A;--danger-bg:#F5DFE3;--danger-text:#A33F50;
+--card-shadow:0 5px 15px rgba(48,32,63,.07);--hover-shadow:0 8px 24px rgba(48,32,63,.12);
+--eb-sidebar-bg:var(--sidebar-bg);--eb-sidebar-surface-bg:var(--active-menu);--eb-main-bg:var(--bg-main);--eb-card-bg:var(--card-bg);--eb-soft-blush:var(--icon-bg);--eb-primary-pink:var(--button-primary);--eb-soft-gray:var(--border-color);--eb-text-primary:var(--text-primary);--eb-text-secondary:var(--text-secondary);--eb-pink-hover:var(--primary-dark);
+}
+body{font-family:'DM Sans',sans-serif;}h1,h2,h3{font-family:'Playfair Display',Georgia,serif;}
+body .sidebar,body .side,body.shopowner-shell .sidebar,body .admin-sidebar,body .coordinator-sidebar{background:var(--sidebar-bg)!important;color:var(--text-primary)!important;}
+body .sidebar a,body .sidebar i,body .sidebar .logo,body .sidebar .logo h2,body .side a,body .side .brand,body .admin-sidebar a,body .coordinator-sidebar a{color:var(--text-primary)!important;}
+body .sidebar a:hover,body .side a:hover{background:var(--hover-bg)!important;}
+body .sidebar a.active,body .side a.active,body .sidebar .active>a{background:var(--active-menu)!important;color:var(--primary-dark)!important;}
+input,select,textarea{accent-color:var(--button-primary);}input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--primary);outline-offset:3px;}

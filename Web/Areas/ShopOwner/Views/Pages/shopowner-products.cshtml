@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<script src="../../js/eventbox-server-bridge.js?v=ns-1-b2"></script>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Event Box | Products
+    </title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../shopowner.css/shopowner-sidebar-unified.css?v=hdr-3-b2">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=elora-1">
+<link rel="stylesheet" href="../shopowner.css/shopowner-studio.css?v=1-b2">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
+    <link rel="stylesheet" href="../../Share/eventbox-dashboard-theme.css?v=dusty-1-b2">
+    <link rel="stylesheet" href="../shopowner.css/shopowner-products.css?v=cards-7-b2">
+</head>
+
+<body class="shopowner-shell">
+
+    <div class="dashboard-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+  <div class="logo"><h2>Event Box</h2><span>Shop Owner</span></div>
+  <nav class="sidebar-menu sidebar-nav">
+    <a class="nav-item" href="shopowner-dashboard.html"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+    <a class="nav-item active" href="shopowner-products.html" aria-current="page"><i class="fa-solid fa-box"></i><span>Products</span></a>
+    <a class="nav-item" href="shopowner-inventory.html"><i class="fa-solid fa-warehouse"></i><span>Inventory</span></a>
+    <a class="nav-item" href="shopowner-categories.html"><i class="fa-solid fa-layer-group"></i><span>Categories</span></a>
+    <a class="nav-item" href="shopowner-orders.html"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span></a>
+    <a class="nav-item" href="shopowner-reviews.html"><i class="fa-solid fa-star"></i><span>Reviews</span></a>
+    <a class="nav-item" href="shopowner-notifications.html"><i class="fa-solid fa-bell"></i><span>Notifications</span></a>
+    <a class="nav-item" href="shopowner-subscription.html"><i class="fa-solid fa-repeat"></i><span>Subscription</span></a>
+    <a class="nav-item" href="shopowner-profile.html"><i class="fa-solid fa-user"></i><span>Profile</span></a>
+  </nav>
+  <button type="button" id="logoutBtn" class="logout-btn">Logout</button>
+</aside>
+
+
+        <!-- Main -->
+        <main class="products-main">
+
+            <header class="products-topbar">
+                <div class="owner-profile">
+                    <a href="shopowner-notifications.html" class="notification" aria-label="Notifications" title="Notifications"><i class="fa-regular fa-bell" aria-hidden="true"></i><span hidden></span></a>
+                    <div class="owner-avatar" aria-hidden="true">S</div>
+                    <div class="owner-copy"><strong id="ownerName">Shop Owner</strong><span>Store information unavailable</span></div>
+                    <i class="fa-solid fa-chevron-down profile-chevron" aria-hidden="true"></i>
+                </div>
+            </header>
+
+            <a id="categoryBackLink" class="category-return-link" href="shopowner-categories.html" hidden>
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to Categories
+            </a>
+
+            <!-- Header -->
+            <header class="products-header">
+
+                <div>
+
+                    <h1>
+                        Products
+                    </h1>
+                    <p class="products-subtitle">Manage your shop products, prices, and stock.</p>
+
+                </div>
+
+
+                <a
+                    href="shopowner-add-product.html"
+                    class="add-product-btn"
+                >
+                    + Add New Product
+                </a>
+
+            </header>
+
+
+            <!-- Product Summary -->
+            <section class="product-stats" hidden>
+
+                <div class="stat-card">
+
+                    <span>
+                        Total Products
+                    </span>
+
+                    <strong id="productCount">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span>
+                        In Stock
+                    </span>
+
+                    <strong id="inStockCount">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span>
+                        Out of Stock
+                    </span>
+
+                    <strong id="outOfStockCount">
+                        0
+                    </strong>
+
+                </div>
+
+            </section>
+
+
+            <!-- Products Section -->
+            <section class="products-section">
+
+                <!-- Controls -->
+                <div class="product-controls">
+
+                    <div class="product-search-switcher">
+                    <label class="search-box" for="productSearch">
+                        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                        <input
+                            type="text"
+                            id="productSearch"
+                            placeholder="Search products..."
+                            aria-label="Search products by name, ID, category, or description"
+                        >
+                    </label>
+                    <div class="view-switcher" role="group" aria-label="Product display mode">
+                        <button type="button" class="view-toggle" data-view="grid" aria-pressed="true" aria-label="Show products as grid"><i class="fa-solid fa-grip" aria-hidden="true"></i><span>Grid</span></button>
+                        <button type="button" class="view-toggle" data-view="table" aria-pressed="false" aria-label="Show products as list"><i class="fa-solid fa-list" aria-hidden="true"></i><span>List</span></button>
+                    </div>
+                    </div>
+                    <select id="categoryFilter" aria-label="Filter by category"><option value="All">All Categories</option></select>
+                    <select id="stockFilter" aria-label="Filter by product status"><option value="active">All Status</option><option value="in">In Stock</option><option value="out">Out of Stock</option><option value="archived">Archived</option><option value="all">All Products</option></select>
+                    <select id="productSort" aria-label="Sort products"><option value="newest">Newest</option><option value="oldest">Oldest</option><option value="price-asc">Price: Low to High</option><option value="price-desc">Price: High to Low</option><option value="name-asc">Name: A–Z</option><option value="name-desc">Name: Z–A</option></select>
+
+                </div>
+
+
+                <p id="productsLoading" class="products-message" role="status" hidden>Loading products…</p>
+                <p id="productsEmpty" class="products-message" role="status" hidden></p>
+                <div id="productsGrid" class="products-grid" aria-label="Products grid"></div>
+                <div class="products-table-wrapper" id="productsTableView" hidden>
+
+                    <table class="products-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Product
+                                </th>
+                                <th>Product ID</th>
+
+                                <th>
+                                    Category
+                                </th>
+
+                                <th>
+                                    Price
+                                </th>
+
+                                <th>
+                                    Stock
+                                </th>
+
+                                <th>
+                                    Status
+                                </th>
+
+                                <th>
+                                    Actions
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="productsTable">
+
+                            <tr class="empty-row">
+
+                                <td colspan="7">
+                                    No products available.
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    
+
+
+
+
+
+
+<script src="../../js/eventbox-core.js?v=billing-1"></script>
+<script src="../../js/eventbox-marketplace.js?v=1-b2"></script>
+<script src="../../js/eventbox-transactions.js?v=booking-2-b2"></script>
+<script src="../shopowner.js/shopowner-product-repository.js?v=2-b2"></script>
+<script src="../shopowner.js/shopowner-profile-header.js?v=hdr-4-b2"></script>
+<script src="../shopowner.js/shopowner-products.js?v=cards-1-b2"></script>
+<script src="../shopowner.js/shopowner-shell.js?v=mauve-1-b2"></script>
+<script src="../../js/eventbox-brand.js?v=chat-1"></script>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="../../js/eventbox-server-bridge.js?v=ns-1-b2"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Coupons | Event Box</title>
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../shopowner.css/shopowner-coupons.css?v=b2"
+    >
+<link rel="stylesheet" href="../shopowner.css/shopowner-sidebar-unified.css?v=hdr-3-b2">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=elora-1">
+<link rel="stylesheet" href="../shopowner.css/shopowner-studio.css?v=1-b2">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
+    <link rel="stylesheet" href="../../Share/eventbox-dashboard-theme.css?v=dusty-1-b2">
+</head>
+
+<body class="shopowner-shell">
+
+    <aside class="sidebar">
+  <div class="logo"><h2>Event Box</h2><span>Shop Owner</span></div>
+  <nav class="sidebar-menu sidebar-nav">
+    <a class="nav-item active" href="shopowner-dashboard.html" aria-current="page"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+    <a class="nav-item" href="shopowner-products.html"><i class="fa-solid fa-box"></i><span>Products</span></a>
+    <a class="nav-item" href="shopowner-inventory.html"><i class="fa-solid fa-warehouse"></i><span>Inventory</span></a>
+    <a class="nav-item" href="shopowner-categories.html"><i class="fa-solid fa-layer-group"></i><span>Categories</span></a>
+    <a class="nav-item" href="shopowner-orders.html"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span></a>
+    <a class="nav-item" href="shopowner-reviews.html"><i class="fa-solid fa-star"></i><span>Reviews</span></a>
+    <a class="nav-item" href="shopowner-notifications.html"><i class="fa-solid fa-bell"></i><span>Notifications</span></a>
+    <a class="nav-item" href="shopowner-subscription.html"><i class="fa-solid fa-repeat"></i><span>Subscription</span></a>
+    <a class="nav-item" href="shopowner-profile.html"><i class="fa-solid fa-user"></i><span>Profile</span></a>
+  </nav>
+  <button type="button" id="logoutBtn" class="logout-btn">Logout</button>
+</aside>
+
+
+    <main class="main-content">
+
+        <header class="top-header">
+
+            <div>
+
+                <h1>Coupons</h1>
+
+                <p>
+                    Create and manage discount codes for your customers.
+                </p>
+
+            </div>
+
+
+            <div class="header-actions">
+
+                <button
+                    type="button"
+                    class="create-btn"
+                    id="createCouponBtn"
+                >
+                    <i class="fa-solid fa-plus"></i>
+                    Create Coupon
+                </button>
+
+
+                <div class="owner-info">
+
+                    <a
+                        href="shopowner-notifications.html"
+                        class="notification"
+                    >
+                        <i class="fa-regular fa-bell"></i>
+                        <span>2</span>
+                    </a>
+
+                    <div class="owner-avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+
+                    <div>
+                        <h4 id="ownerName">
+                            Shop Owner
+                        </h4>
+
+                        <p>Vendor</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-ticket"></i>
+                </div>
+
+                <div>
+                    <p>Total Coupons</p>
+                    <h3 id="totalCoupons">0</h3>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+
+                <div>
+                    <p>Active</p>
+                    <h3 id="activeCoupons">0</h3>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-chart-simple"></i>
+                </div>
+
+                <div>
+                    <p>Total Uses</p>
+                    <h3 id="totalUses">0</h3>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-hourglass-end"></i>
+                </div>
+
+                <div>
+                    <p>Expired</p>
+                    <h3 id="expiredCoupons">0</h3>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="coupons-section">
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>Coupon Codes</h2>
+
+                    <p>
+                        Track coupon usage and manage available discount codes.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="toolbar">
+
+                <div class="search-box">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="text"
+                        id="couponSearch"
+                        placeholder="Search code or coupon name..."
+                    >
+
+                </div>
+
+
+                <select id="statusFilter">
+
+                    <option value="All">
+                        All Status
+                    </option>
+
+                    <option value="Active">
+                        Active
+                    </option>
+
+                    <option value="Inactive">
+                        Inactive
+                    </option>
+
+                    <option value="Expired">
+                        Expired
+                    </option>
+
+                </select>
+
+
+                <select id="typeFilter">
+
+                    <option value="All">
+                        All Types
+                    </option>
+
+                    <option value="Percentage">
+                        Percentage
+                    </option>
+
+                    <option value="Fixed">
+                        Fixed Amount
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Coupon</th>
+                            <th>Discount</th>
+                            <th>Minimum Order</th>
+                            <th>Usage</th>
+                            <th>Valid Until</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="couponsTableBody">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <div
+                class="empty-state"
+                id="emptyState"
+            >
+
+                <i class="fa-solid fa-ticket"></i>
+
+                <h3>No Coupons Found</h3>
+
+                <p>
+                    Create your first coupon code for your customers.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <div
+        class="modal-overlay"
+        id="couponModal"
+    >
+
+        <div class="modal">
+
+            <div class="modal-header">
+
+                <div>
+
+                    <h2 id="couponModalTitle">
+                        Create Coupon
+                    </h2>
+
+                    <p>
+                        Add a discount code customers can use at checkout.
+                    </p>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="close-btn"
+                    id="closeCouponModal"
+                >
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+            </div>
+
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label for="couponName">
+                        Coupon Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="couponName"
+                        maxlength="80"
+                        placeholder="Example: Welcome Offer"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="couponCode">
+                        Coupon Code
+                    </label>
+
+                    <div class="code-input">
+
+                        <input
+                            type="text"
+                            id="couponCode"
+                            maxlength="20"
+                            placeholder="WELCOME10"
+                        >
+
+                        <button
+                            type="button"
+                            id="generateCodeBtn"
+                        >
+                            Generate
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="couponType">
+                        Discount Type
+                    </label>
+
+                    <select id="couponType">
+
+                        <option value="Percentage">
+                            Percentage
+                        </option>
+
+                        <option value="Fixed">
+                            Fixed Amount
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="couponValue">
+                        Discount Value
+                    </label>
+
+                    <input
+                        type="number"
+                        id="couponValue"
+                        min="0"
+                        step="0.01"
+                        placeholder="10"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="minimumOrder">
+                        Minimum Order
+                    </label>
+
+                    <input
+                        type="number"
+                        id="minimumOrder"
+                        min="0"
+                        step="0.01"
+                        placeholder="0"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="usageLimit">
+                        Usage Limit
+                    </label>
+
+                    <input
+                        type="number"
+                        id="usageLimit"
+                        min="1"
+                        placeholder="100"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="startDate">
+                        Start Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="startDate"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="endDate">
+                        End Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="endDate"
+                    >
+
+                </div>
+
+
+                <div class="form-group full-width">
+
+                    <label for="couponStatus">
+                        Status
+                    </label>
+
+                    <select id="couponStatus">
+
+                        <option value="Active">
+                            Active
+                        </option>
+
+                        <option value="Inactive">
+                            Inactive
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="save-btn"
+                id="saveCouponBtn"
+            >
+                <i class="fa-solid fa-floppy-disk"></i>
+                Save Coupon
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div
+        class="modal-overlay"
+        id="deleteModal"
+    >
+
+        <div class="modal small-modal">
+
+            <div class="delete-icon">
+                <i class="fa-solid fa-trash"></i>
+            </div>
+
+            <h2>Delete Coupon?</h2>
+
+            <p>
+                This coupon code will be permanently removed.
+            </p>
+
+            <div class="delete-actions">
+
+                <button
+                    type="button"
+                    class="cancel-btn"
+                    id="cancelDeleteBtn"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="button"
+                    class="delete-btn"
+                    id="confirmDeleteBtn"
+                >
+                    Delete
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div
+        class="toast"
+        id="toast"
+    >
+
+        <i class="fa-solid fa-circle-check"></i>
+
+        <span id="toastMessage">
+            Coupon saved successfully.
+        </span>
+
+    </div>
+
+
+    
+
+
+
+
+
+
+<script src="../../js/eventbox-core.js?v=billing-1"></script>
+<script src="../../js/eventbox-marketplace.js?v=1-b2"></script>
+<script src="../../js/eventbox-transactions.js?v=booking-2-b2"></script>
+<script src="../shopowner.js/shopowner-coupons.js?v=b2"></script>
+<script src="../shopowner.js/shopowner-profile-header.js?v=1-b2"></script>
+<script src="../shopowner.js/shopowner-shell.js?v=mauve-1-b2"></script>
+<script src="../../js/eventbox-brand.js?v=chat-1"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

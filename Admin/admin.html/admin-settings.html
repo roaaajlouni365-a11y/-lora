@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Settings | Event Box Admin</title>
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../admin.css/admin-settings.css"
+    >
+<link rel="stylesheet" href="../admin.css/admin-shell.css?v=1">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=9">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=sidebar-797f82">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+  <div class="logo sidebar-logo"><h2>Event Box</h2><span>Admin Panel</span></div>
+  <nav class="sidebar-menu sidebar-nav">
+    <a class="nav-item" href="admin-dashboard.html"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+    <a class="nav-item" href="admin-customers.html"><i class="fa-solid fa-users"></i><span>Customers</span></a>
+    <a class="nav-item" href="admin-providers.html?view=shop-owners"><i class="fa-solid fa-shop"></i><span>Shop Owners</span></a>
+    <a class="nav-item" href="admin-products.html"><i class="fa-solid fa-box"></i><span>Products</span></a>
+    <a class="nav-item" href="admin-services.html"><i class="fa-solid fa-bell-concierge"></i><span>Services</span></a>
+    <a class="nav-item" href="admin-orders.html"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span></a>
+    <a class="nav-item" href="admin-bookings.html"><i class="fa-solid fa-calendar-check"></i><span>Bookings</span></a>
+    <a class="nav-item" href="admin-payments.html"><i class="fa-solid fa-credit-card"></i><span>Payments</span></a>
+    <a class="nav-item" href="admin-analytics.html"><i class="fa-solid fa-chart-line"></i><span>Analytics</span></a>
+    <a class="nav-item" href="admin-subscriptions.html"><i class="fa-solid fa-repeat"></i><span>Subscriptions</span></a>
+    <a class="nav-item" href="admin-profile.html"><i class="fa-solid fa-user-shield"></i><span>Profile</span></a>
+    <a class="nav-item" href="admin-settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+  </nav>
+  <button type="button" class="logout-btn" id="logoutBtn"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</button>
+</aside>
+
+
+    <main class="main-content">
+
+        <header class="top-header">
+
+            <div>
+
+                <h1>Settings</h1>
+
+                <p>
+                    Configure Event Box platform preferences and operational settings.
+                </p>
+
+            </div>
+
+
+            <div class="header-admin">
+
+                <a
+                    href="admin-notifications.html"
+                    class="notification"
+                >
+                    <i class="fa-regular fa-bell"></i>
+
+                    <span id="headerUnreadCount">
+                        0
+                    </span>
+                </a>
+
+                <div class="admin-avatar-small">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+
+                <div>
+
+                    <h4 id="headerAdminName">
+                        Administrator
+                    </h4>
+
+                    <p>Super Admin</p>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <section class="settings-layout">
+
+            <aside class="settings-nav">
+
+                <button
+                    type="button"
+                    class="settings-tab active"
+                    data-tab="general"
+                >
+                    <i class="fa-solid fa-sliders"></i>
+                    General
+                </button>
+
+
+                <button
+                    type="button"
+                    class="settings-tab"
+                    data-tab="business"
+                >
+                    <i class="fa-solid fa-briefcase"></i>
+                    Business
+                </button>
+
+
+                <button
+                    type="button"
+                    class="settings-tab"
+                    data-tab="notifications"
+                >
+                    <i class="fa-solid fa-bell"></i>
+                    Notifications
+                </button>
+
+
+                <button
+                    type="button"
+                    class="settings-tab"
+                    data-tab="system"
+                >
+                    <i class="fa-solid fa-server"></i>
+                    System
+                </button>
+
+            </aside>
+
+
+            <section class="settings-content">
+
+                <!-- GENERAL -->
+
+                <div
+                    class="tab-content active"
+                    id="generalTab"
+                >
+
+                    <div class="content-header">
+
+                        <div>
+
+                            <h2>General Settings</h2>
+
+                            <p>
+                                Basic platform information and contact details.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="settings-card">
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+
+                                <label for="platformName">
+                                    Platform Name
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="platformName"
+                                    maxlength="80"
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="supportEmail">
+                                    Support Email
+                                </label>
+
+                                <input
+                                    type="email"
+                                    id="supportEmail"
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="supportPhone">
+                                    Support Phone
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="supportPhone"
+                                    maxlength="30"
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="currency">
+                                    Currency
+                                </label>
+
+                                <select id="currency">
+
+                                    <option value="JOD">
+                                        JOD - Jordanian Dinar
+                                    </option>
+
+                                    <option value="USD">
+                                        USD - US Dollar
+                                    </option>
+
+                                    <option value="SAR">
+                                        SAR - Saudi Riyal
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="timezone">
+                                    Timezone
+                                </label>
+
+                                <select id="timezone">
+
+                                    <option value="Asia/Amman">
+                                        Asia/Amman
+                                    </option>
+
+                                    <option value="Asia/Riyadh">
+                                        Asia/Riyadh
+                                    </option>
+
+                                    <option value="UTC">
+                                        UTC
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="defaultLanguage">
+                                    Default Language
+                                </label>
+
+                                <select id="defaultLanguage">
+
+                                    <option value="English">
+                                        English
+                                    </option>
+
+                                    <option value="Arabic">
+                                        Arabic
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="form-group full-width">
+
+                                <label for="platformDescription">
+                                    Platform Description
+                                </label>
+
+                                <textarea
+                                    id="platformDescription"
+                                    rows="5"
+                                    maxlength="500"
+                                ></textarea>
+
+                            </div>
+
+                        </div>
+
+
+                        <button
+                            type="button"
+                            class="save-btn"
+                            id="saveGeneralBtn"
+                        >
+                            <i class="fa-solid fa-floppy-disk"></i>
+                            Save General Settings
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- BUSINESS -->
+
+                <div
+                    class="tab-content"
+                    id="businessTab"
+                >
+
+                    <div class="content-header">
+
+                        <div>
+
+                            <h2>Business Settings</h2>
+
+                            <p>
+                                Configure platform fees and marketplace rules.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="settings-card">
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+
+                                <label for="defaultCommission">
+                                    Default Shop Owner Commission (%)
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="defaultCommission"
+                                    min="0"
+                                    max="100"
+                                    step="0.1"
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="deliveryFee">
+                                    Default Delivery Fee (JD)
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="deliveryFee"
+                                    min="0"
+                                    step="0.01"
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="minimumOrder">
+                                    Minimum Order Value (JD)
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="minimumOrder"
+                                    min="0"
+                                    step="0.01"
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="refundDays">
+                                    Refund Window (Days)
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="refundDays"
+                                    min="0"
+                                    max="365"
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="providerApproval">
+                                    Shop Owner Approval
+                                </label>
+
+                                <select id="providerApproval">
+
+                                    <option value="Manual">
+                                        Manual Approval
+                                    </option>
+
+                                    <option value="Automatic">
+                                        Automatic Approval
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="productApproval">
+                                    Product Approval
+                                </label>
+
+                                <select id="productApproval">
+
+                                    <option value="Manual">
+                                        Manual Approval
+                                    </option>
+
+                                    <option value="Automatic">
+                                        Automatic Approval
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="switch-list">
+
+                            <label class="switch-row">
+
+                                <div>
+
+                                    <strong>
+                                        Allow Guest Browsing
+                                    </strong>
+
+                                    <span>
+                                        Visitors can browse products and services without logging in.
+                                    </span>
+
+                                </div>
+
+                                <input
+                                    type="checkbox"
+                                    id="guestBrowsing"
+                                >
+
+                            </label>
+
+
+                            <label class="switch-row">
+
+                                <div>
+
+                                    <strong>
+                                        Enable Coupons
+                                    </strong>
+
+                                    <span>
+                                        Allow active coupons to be used during checkout.
+                                    </span>
+
+                                </div>
+
+                                <input
+                                    type="checkbox"
+                                    id="couponsEnabled"
+                                >
+
+                            </label>
+
+
+                            <label class="switch-row">
+
+                                <div>
+
+                                    <strong>
+                                        Enable Subscriptions
+                                    </strong>
+
+                                    <span>
+                                        Allow customers to use Event Box subscription plans.
+                                    </span>
+
+                                </div>
+
+                                <input
+                                    type="checkbox"
+                                    id="subscriptionsEnabled"
+                                >
+
+                            </label>
+
+                        </div>
+
+
+                        <button
+                            type="button"
+                            class="save-btn"
+                            id="saveBusinessBtn"
+                        >
+                            <i class="fa-solid fa-floppy-disk"></i>
+                            Save Business Settings
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- NOTIFICATIONS -->
+
+                <div
+                    class="tab-content"
+                    id="notificationsTab"
+                >
+
+                    <div class="content-header">
+
+                        <div>
+
+                            <h2>Notification Settings</h2>
+
+                            <p>
+                                Control automatic platform alerts.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="settings-card">
+
+                        <div class="switch-list">
+
+                            <label class="switch-row">
+
+                                <div>
+
+                                    <strong>
+                                        New Order Alerts
+                                    </strong>
+
+                                    <span>
+                                        Notify admins when customers create new orders.
+                                    </span>
+
+                                </div>
+
+                                <input
+                                    type="checkbox"
+                                    id="notifyNewOrders"
+                                >
+
+                            </label>
+
+
+                            <label class="switch-row">
+
+                                <div>
+
+                                    <strong>
+                                        New Booking Alerts
+                                    </strong>
+
+                                    <span>
+                                        Notify admins when new service bookings are created.
+                                    </span>
+
+                                </div>
+
+                                <input
+                                    type="checkbox"
+                                    id="notifyNewBookings"
+                                >
+
+                            </label>
+
+
+                            <label class="switch-row">
+
+                                <div>
+
+                                    <strong>
+                                        Complaint Alerts
+                                    </strong>
+
+                                    <span>
+                                        Notify admins when a new customer complaint is submitted.
+                                    </span>
+
+                                </div>
+
+                                <input
+                                    type="checkbox"
+                                    id="notifyComplaints"
+                                >
+
+                            </label>
+
+
+                            <label class="switch-row">
+
+                                <div>
+
+                                    <strong>
+                                        Shop Owner Verification Alerts
+                                    </strong>
+
+                                    <span>
+                                        Notify admins when verification documents are submitted.
+                                    </span>
+
+                                </div>
+
+                                <input
+                                    type="checkbox"
+                                    id="notifyVerification"
+                                >
+
+                            </label>
+
+
+                            <label class="switch-row">
+
+                                <div>
+
+                                    <strong>
+                                        Payment Alerts
+                                    </strong>
+
+                                    <span>
+                                        Notify admins about payment and refund activity.
+                                    </span>
+
+                                </div>
+
+                                <input
+                                    type="checkbox"
+                                    id="notifyPayments"
+                                >
+
+                            </label>
+
+
+                            <label class="switch-row">
+
+                                <div>
+
+                                    <strong>
+                                        Email Notifications
+                                    </strong>
+
+                                    <span>
+                                        Send important admin alerts to the support email.
+                                    </span>
+
+                                </div>
+
+                                <input
+                                    type="checkbox"
+                                    id="emailNotifications"
+                                >
+
+                            </label>
+
+                        </div>
+
+
+                        <button
+                            type="button"
+                            class="save-btn"
+                            id="saveNotificationsBtn"
+                        >
+                            <i class="fa-solid fa-floppy-disk"></i>
+                            Save Notification Settings
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SYSTEM -->
+
+                <div
+                    class="tab-content"
+                    id="systemTab"
+                >
+
+                    <div class="content-header">
+
+                        <div>
+
+                            <h2>System Settings</h2>
+
+                            <p>
+                                Configure maintenance mode and platform behavior.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="settings-card">
+
+                        <div class="system-warning">
+
+                            <div>
+                                <i class="fa-solid fa-screwdriver-wrench"></i>
+                            </div>
+
+                            <div>
+
+                                <h3>Maintenance Mode</h3>
+
+                                <p>
+                                    When enabled, customers and shop owners will see a maintenance notice.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <label class="switch-row important-switch">
+
+                            <div>
+
+                                <strong>
+                                    Enable Maintenance Mode
+                                </strong>
+
+                                <span>
+                                    Temporarily disable normal public platform access.
+                                </span>
+
+                            </div>
+
+                            <input
+                                type="checkbox"
+                                id="maintenanceMode"
+                            >
+
+                        </label>
+
+
+                        <div class="form-group">
+
+                            <label for="maintenanceMessage">
+                                Maintenance Message
+                            </label>
+
+                            <textarea
+                                id="maintenanceMessage"
+                                rows="5"
+                                maxlength="500"
+                            ></textarea>
+
+                        </div>
+
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+
+                                <label for="sessionTimeout">
+                                    Admin Session Timeout (Minutes)
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="sessionTimeout"
+                                    min="5"
+                                    max="1440"
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="recordsPerPage">
+                                    Records Per Page
+                                </label>
+
+                                <select id="recordsPerPage">
+
+                                    <option value="10">
+                                        10
+                                    </option>
+
+                                    <option value="20">
+                                        20
+                                    </option>
+
+                                    <option value="50">
+                                        50
+                                    </option>
+
+                                    <option value="100">
+                                        100
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+
+                        <button
+                            type="button"
+                            class="save-btn"
+                            id="saveSystemBtn"
+                        >
+                            <i class="fa-solid fa-floppy-disk"></i>
+                            Save System Settings
+                        </button>
+
+                    </div>
+
+
+                    <div class="danger-card">
+
+                        <div>
+
+                            <h3>
+                                Reset Demo Settings
+                            </h3>
+
+                            <p>
+                                Restore only the platform settings on this page to their default values.
+                            </p>
+
+                        </div>
+
+
+                        <button
+                            type="button"
+                            class="danger-btn"
+                            id="resetSettingsBtn"
+                        >
+                            <i class="fa-solid fa-rotate-left"></i>
+                            Reset Settings
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+
+    <div
+        class="modal-overlay"
+        id="resetModal"
+    >
+
+        <div class="modal">
+
+            <div class="warning-icon">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+
+            <h2>
+                Reset Settings?
+            </h2>
+
+            <p>
+                This will restore all platform settings to their default values.
+            </p>
+
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="cancel-btn"
+                    id="cancelResetBtn"
+                >
+                    Cancel
+                </button>
+
+
+                <button
+                    type="button"
+                    class="confirm-btn"
+                    id="confirmResetBtn"
+                >
+                    Reset
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div
+        class="toast"
+        id="toast"
+    >
+
+        <i class="fa-solid fa-circle-check"></i>
+
+        <span id="toastMessage">
+            Settings saved successfully.
+        </span>
+
+    </div>
+
+
+    
+
+
+
+
+<script src="../../js/eventbox-core.js?v=popup-20261103"></script>
+<script src="../../js/eventbox-marketplace.js?v=1"></script>
+<script src="../../js/eventbox-transactions.js?v=1"></script>
+<script src="../admin.js/admin-settings.js"></script>
+<script src="../admin.js/admin-shell.js?v=admin-notification-badge-20261105"></script>
+<script src="../../js/eventbox-brand.js?v=5"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

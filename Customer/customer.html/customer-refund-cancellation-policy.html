@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Event Box | Refund & Cancellation Policy</title>
+
+    <link
+        rel="stylesheet"
+        href="../customer.css/customer-refund-cancellation-policy.css"
+    >
+
+
+<link rel="stylesheet" href="../customer.css/customer-navbar-clean.css?v=3">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=navcompact-20261202">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=sidebar-797f82">
+</head>
+
+<body>
+
+<header class="navbar">
+
+     <a href="customer-home.html" class="logo">
+
+    <span class="logo-mark">
+
+        <i class="fa-solid fa-gift"></i>
+
+    </span>
+
+    <span class="logo-text">
+
+        Event <strong>Box</strong>
+
+    </span>
+
+</a>
+
+        <nav class="nav-links">
+
+            <a href="customer-home.html"
+
+               class="active">
+
+                Home
+
+            </a>
+
+            <a href="customer-categories.html">
+
+                Categories
+
+            </a>
+
+            <a href="customer-how-it-works.html">
+
+                How It Works
+
+            </a>
+
+            <a href="customer-about.html">
+
+                About Us
+
+            </a>
+
+            <a href="customer-contact.html">
+
+                Contact
+
+            </a>
+
+        </nav>
+
+        <div class="nav-actions">
+<button
+
+                type="button"
+
+                class="icon-btn"
+
+                id="navSearchBtn"
+
+                title="Search"
+
+            >
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+            </button>
+
+            <!-- Search -->
+
+            <button
+
+                type="button"
+
+                class="icon-btn"
+
+                id="cartBtn"
+
+                title="Cart"
+
+            >
+
+                <i class="fa-solid fa-cart-shopping"></i>
+
+            </button>
+
+            <!-- Wishlist: Logged in only -->
+
+            <button
+
+                type="button"
+
+                class="icon-btn logged-only"
+
+                id="wishlistBtn"
+
+                title="Wishlist"
+
+            >
+
+                <i class="fa-regular fa-heart"></i>
+
+            </button>
+
+            <!-- Cart stays visible -->
+
+            <a href="customer-notifications.html" class="icon-btn" id="customerNotificationsLink" aria-label="Notifications" title="Notifications"><i class="fa-regular fa-bell" aria-hidden="true"></i><span id="customerNotificationBadge" hidden></span></a>
+
+            <!-- Guest -->
+
+            <a
+
+                href="customer-login.html"
+
+                id="loginBtn"
+
+                class="login-btn"
+
+            >
+
+                Login
+
+            </a>
+
+            <!-- Logged customer -->
+
+<!-- Logged Customer Account Menu -->
+
+<div class="customer-area" id="customerArea">
+
+    <div class="account-menu">
+
+        <button
+
+            type="button"
+
+            class="account-trigger"
+
+            id="accountMenuBtn"
+
+            aria-expanded="false"
+
+            aria-controls="accountDropdown"
+
+        >
+
+            <i class="fa-regular fa-circle-user"></i>
+
+            <span id="customerName">Customer</span>
+
+            <i class="fa-solid fa-chevron-down"></i>
+
+        </button>
+
+        <div
+
+            class="account-dropdown"
+
+            id="accountDropdown"
+
+            hidden
+
+        >
+
+            <a href="customer-account.html">
+
+                <i class="fa-regular fa-user"></i>
+
+                My Account
+
+            </a>
+
+            <a href="customer-orders.html">
+
+                <i class="fa-solid fa-box"></i>
+
+                My Orders
+
+            </a>
+
+            <a href="customer-bookings.html">
+
+                <i class="fa-regular fa-calendar-check"></i>
+
+                My Bookings
+
+            </a>
+
+            <div class="dropdown-divider"></div>
+
+            <button
+
+                type="button"
+
+                id="logoutBtn"
+
+                class="dropdown-logout"
+
+            >
+
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+
+                Logout
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+        </div>
+
+    </header>
+
+    
+
+
+    <main>
+
+        <!-- HERO -->
+
+        <section class="policy-hero">
+
+            <span class="section-label">
+                EVENT BOX POLICY
+            </span>
+
+            <h1>
+                Refund & Cancellation Policy
+            </h1>
+
+            <p>
+                Understand how cancellations, refunds,
+                orders and bookings are handled on Event Box.
+            </p>
+
+        </section>
+
+
+        <!-- NOTICE -->
+
+        <section class="policy-notice">
+
+            <div>
+
+                <span class="section-label">
+                    IMPORTANT
+                </span>
+
+                <h2>
+                    Before You Request a Cancellation
+                </h2>
+
+                <p>
+                    Products and services on Event Box may be
+                    provided by different providers. Eligibility
+                    for cancellation or refund can therefore
+                    depend on the order, booking, provider,
+                    preparation status and service conditions.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- POLICY -->
+
+        <section class="policy-layout">
+
+            <!-- SIDE NAV -->
+
+            <aside class="policy-menu">
+
+                <button
+                    type="button"
+                    class="policy-link active"
+                    data-target="overview"
+                >
+                    Overview
+                </button>
+
+                <button
+                    type="button"
+                    class="policy-link"
+                    data-target="orders"
+                >
+                    Product Orders
+                </button>
+
+                <button
+                    type="button"
+                    class="policy-link"
+                    data-target="bookings"
+                >
+                    Service Bookings
+                </button>
+
+                <button
+                    type="button"
+                    class="policy-link"
+                    data-target="refunds"
+                >
+                    Refunds
+                </button>
+
+                <button
+                    type="button"
+                    class="policy-link"
+                    data-target="nonrefundable"
+                >
+                    Non-Refundable Cases
+                </button>
+
+                <button
+                    type="button"
+                    class="policy-link"
+                    data-target="support"
+                >
+                    Support
+                </button>
+
+            </aside>
+
+
+            <!-- CONTENT -->
+
+            <div class="policy-content">
+
+                <!-- OVERVIEW -->
+
+                <section
+                    class="policy-section"
+                    id="overview"
+                >
+
+                    <span class="section-label">
+                        OVERVIEW
+                    </span>
+
+                    <h2>
+                        How Cancellations Work
+                    </h2>
+
+                    <p>
+                        Event Box connects customers with products
+                        and event service providers. Cancellation
+                        requests should be made as early as possible
+                        through the relevant order or booking.
+                    </p>
+
+                    <p>
+                        A cancellation request does not automatically
+                        guarantee a refund. The final result can depend
+                        on whether preparation, customization,
+                        delivery or service work has already started.
+                    </p>
+
+                    <div class="info-box">
+
+                        <strong>
+                            Keep your reference number
+                        </strong>
+
+                        <p>
+                            When contacting support, include your
+                            order number or booking number so the
+                            request can be reviewed correctly.
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ORDERS -->
+
+                <section
+                    class="policy-section"
+                    id="orders"
+                >
+
+                    <span class="section-label">
+                        PRODUCT ORDERS
+                    </span>
+
+                    <h2>
+                        Cancelling an Order
+                    </h2>
+
+                    <p>
+                        If an order has not yet entered preparation,
+                        customization or shipment, a cancellation
+                        request may be submitted.
+                    </p>
+
+                    <p>
+                        Once a provider has started preparing,
+                        customizing or dispatching an item,
+                        cancellation may no longer be available.
+                    </p>
+
+
+                    <div class="policy-steps">
+
+                        <div class="step-card">
+
+                            <span>
+                                01
+                            </span>
+
+                            <h3>
+                                Open My Orders
+                            </h3>
+
+                            <p>
+                                Find the order you want
+                                to review.
+                            </p>
+
+                        </div>
+
+
+                        <div class="step-card">
+
+                            <span>
+                                02
+                            </span>
+
+                            <h3>
+                                Check Order Status
+                            </h3>
+
+                            <p>
+                                Review whether the order
+                                is pending, preparing,
+                                shipped or delivered.
+                            </p>
+
+                        </div>
+
+
+                        <div class="step-card">
+
+                            <span>
+                                03
+                            </span>
+
+                            <h3>
+                                Contact Support
+                            </h3>
+
+                            <p>
+                                If cancellation is not available
+                                directly, contact Event Box support.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <a
+                        href="customer-orders.html"
+                        class="text-link"
+                    >
+                        View My Orders
+                    </a>
+
+                </section>
+
+
+                <!-- BOOKINGS -->
+
+                <section
+                    class="policy-section"
+                    id="bookings"
+                >
+
+                    <span class="section-label">
+                        SERVICE BOOKINGS
+                    </span>
+
+                    <h2>
+                        Cancelling or Rescheduling a Booking
+                    </h2>
+
+                    <p>
+                        Booking cancellation and rescheduling
+                        depend on the provider, booking status,
+                        event date and whether work has already begun.
+                    </p>
+
+                    <p>
+                        From Booking Details, you can submit a
+                        cancellation or reschedule request when
+                        that action is available for the booking.
+                    </p>
+
+                    <div class="info-box">
+
+                        <strong>
+                            Provider confirmation may be required
+                        </strong>
+
+                        <p>
+                            Some service changes require the provider
+                            to review the request before the booking
+                            status is updated.
+                        </p>
+
+                    </div>
+
+
+                    <a
+                        href="customer-bookings.html"
+                        class="text-link"
+                    >
+                        View My Bookings
+                    </a>
+
+                </section>
+
+
+                <!-- REFUNDS -->
+
+                <section
+                    class="policy-section"
+                    id="refunds"
+                >
+
+                    <span class="section-label">
+                        REFUNDS
+                    </span>
+
+                    <h2>
+                        Refund Requests
+                    </h2>
+
+                    <p>
+                        When a cancellation is accepted and a refund
+                        applies, Event Box will record the request
+                        and the refund will be handled using the
+                        applicable payment process.
+                    </p>
+
+                    <p>
+                        Refund timing may vary depending on the
+                        payment method and payment provider used.
+                    </p>
+
+                    <div class="refund-grid">
+
+                        <article>
+
+                            <h3>
+                                Cancelled Before Processing
+                            </h3>
+
+                            <p>
+                                A refund may be available if the
+                                provider has not started preparing
+                                the order or service.
+                            </p>
+
+                        </article>
+
+
+                        <article>
+
+                            <h3>
+                                Provider Cancellation
+                            </h3>
+
+                            <p>
+                                If a provider cannot fulfil an
+                                accepted order or booking, the case
+                                can be reviewed for refund.
+                            </p>
+
+                        </article>
+
+
+                        <article>
+
+                            <h3>
+                                Incorrect or Unfulfilled Service
+                            </h3>
+
+                            <p>
+                                Contact Event Box support with
+                                details and evidence so the issue
+                                can be reviewed.
+                            </p>
+
+                        </article>
+
+                    </div>
+
+                </section>
+
+
+                <!-- NON REFUNDABLE -->
+
+                <section
+                    class="policy-section"
+                    id="nonrefundable"
+                >
+
+                    <span class="section-label">
+                        EXCEPTIONS
+                    </span>
+
+                    <h2>
+                        Cases That May Not Be Refundable
+                    </h2>
+
+                    <p>
+                        Refund eligibility can be limited when the
+                        requested product or service has already
+                        been substantially prepared or completed.
+                    </p>
+
+                    <div class="exception-list">
+
+                        <div>
+                            Customized or personalized products
+                            after customization has started.
+                        </div>
+
+                        <div>
+                            Orders that have already been delivered
+                            and accepted, unless there is a valid issue.
+                        </div>
+
+                        <div>
+                            Services that have already been completed.
+                        </div>
+
+                        <div>
+                            Costs already incurred specifically
+                            for a confirmed event or booking.
+                        </div>
+
+                        <div>
+                            Requests that fall outside the
+                            applicable provider cancellation terms.
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- SUPPORT -->
+
+                <section
+                    class="policy-section support-policy"
+                    id="support"
+                >
+
+                    <span class="section-label">
+                        SUPPORT
+                    </span>
+
+                    <h2>
+                        Need Help With a Refund or Cancellation?
+                    </h2>
+
+                    <p>
+                        Contact Event Box support and include your
+                        order or booking number, the reason for the
+                        request and any relevant details.
+                    </p>
+
+
+                    <div class="support-actions">
+
+                        <a
+                            href="customer-contact.html?type=refund-cancellation"
+                            class="primary-btn"
+                        >
+                            Contact Support
+                        </a>
+
+                        <a
+                            href="customer-help.html"
+                            class="secondary-btn"
+                        >
+                            Visit Help Center
+                        </a>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    
+
+
+
+
+<script src="../../js/eventbox-core.js?v=annual-reminders-20261104"></script>
+<script src="../../js/eventbox-marketplace.js?v=1"></script>
+<script src="../../js/eventbox-transactions.js?v=1"></script>
+<script src="../customer.js/customer-refund-cancellation-policy.js"></script>
+<script src="../../js/eventbox-brand.js?v=navcompact-20261202"></script>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

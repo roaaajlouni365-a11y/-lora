@@ -1,0 +1,2 @@
+/* Overview is rendered by the shared customer account shell. Legacy hashes remain valid. */
+document.addEventListener('DOMContentLoaded',()=>{const routes={profile:'profile',orders:'orders',bookings:'bookings',messages:'coordinator-messages',reminders:'reminders',recipients:'recipients',subscription:'subscription','payment-methods':'payment-methods',settings:'settings'};const key=location.hash.slice(1).split('/')[0];if(routes[key])location.replace('customer-'+routes[key]+'.html');});

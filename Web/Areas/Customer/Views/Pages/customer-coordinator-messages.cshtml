@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="../../js/eventbox-server-bridge.js?v=ns-1-b2"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Box | Coordinator Conversations</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../../EventCoordinator/coordinator.css/coordinator.css?v=2-b2">
+  <link rel="stylesheet" href="../../Share/eventbox-brand.css?v=navcompact-20261202">
+  <link rel="stylesheet" href="../customer.css/customer-navbar-clean.css?v=elora-6">
+  <link rel="stylesheet" href="../customer.css/customer-coordinator-messages.css?v=zoom-visible-20261120-b2">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../customer.css/customer-navbar-unified.css?v=unified-20261202"></head>
+<body data-page="customer-coordinator-messages">
+  @await Html.PartialAsync("~/Areas/Customer/Views/Shared/_CustomerNavbar.cshtml")
+  <main class="public-page coordinator-messages-page">
+    <section class="panel">
+      <div class="panel-head">
+        <div><span class="eyebrow">YOUR EVENT PLANNING</span><h1>Conversations</h1><p>Plan your event with your coordinator.</p></div>
+        <a class="btn secondary" href="customer-coordinators.html"><i class="fa-solid fa-arrow-left"></i> Browse coordinators</a>
+      </div>
+      <div id="customerConversations"></div>
+    </section>
+  </main>
+  <script src="../../js/eventbox-core.js?v=billing-1"></script>
+  <script src="../../js/eventbox-marketplace.js?v=3-b2"></script>
+  <script src="../customer.js/customer-coordinator-messages.js?v=msg-1-b2"></script>
+  <script src="../../js/eventbox-brand.js?v=navcompact-20261202"></script>
+</body>
+</html>

@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Event Box | Order Confirmation
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="../customer.css/customer-order-confirmation.css"
+    >
+
+
+<link rel="stylesheet" href="../customer.css/customer-navbar-clean.css?v=3">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=navcompact-20261202">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=sidebar-797f82">
+</head>
+
+<body>
+
+<header class="navbar">
+
+     <a href="customer-home.html" class="logo">
+
+    <span class="logo-mark">
+
+        <i class="fa-solid fa-gift"></i>
+
+    </span>
+
+    <span class="logo-text">
+
+        Event <strong>Box</strong>
+
+    </span>
+
+</a>
+
+        <nav class="nav-links">
+
+            <a href="customer-home.html"
+
+               class="active">
+
+                Home
+
+            </a>
+
+            <a href="customer-categories.html">
+
+                Categories
+
+            </a>
+
+            <a href="customer-how-it-works.html">
+
+                How It Works
+
+            </a>
+
+            <a href="customer-about.html">
+
+                About Us
+
+            </a>
+
+            <a href="customer-contact.html">
+
+                Contact
+
+            </a>
+
+        </nav>
+
+        <div class="nav-actions">
+<button
+
+                type="button"
+
+                class="icon-btn"
+
+                id="navSearchBtn"
+
+                title="Search"
+
+            >
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+            </button>
+
+            <!-- Search -->
+
+            <button
+
+                type="button"
+
+                class="icon-btn"
+
+                id="cartBtn"
+
+                title="Cart"
+
+            >
+
+                <i class="fa-solid fa-cart-shopping"></i>
+
+            </button>
+
+            <!-- Wishlist: Logged in only -->
+
+            <button
+
+                type="button"
+
+                class="icon-btn logged-only"
+
+                id="wishlistBtn"
+
+                title="Wishlist"
+
+            >
+
+                <i class="fa-regular fa-heart"></i>
+
+            </button>
+
+            <!-- Cart stays visible -->
+
+            <a href="customer-notifications.html" class="icon-btn" id="customerNotificationsLink" aria-label="Notifications" title="Notifications"><i class="fa-regular fa-bell" aria-hidden="true"></i><span id="customerNotificationBadge" hidden></span></a>
+
+            <!-- Guest -->
+
+            <a
+
+                href="customer-login.html"
+
+                id="loginBtn"
+
+                class="login-btn"
+
+            >
+
+                Login
+
+            </a>
+
+            <!-- Logged customer -->
+
+<!-- Logged Customer Account Menu -->
+
+<div class="customer-area" id="customerArea">
+
+    <div class="account-menu">
+
+        <button
+
+            type="button"
+
+            class="account-trigger"
+
+            id="accountMenuBtn"
+
+            aria-expanded="false"
+
+            aria-controls="accountDropdown"
+
+        >
+
+            <i class="fa-regular fa-circle-user"></i>
+
+            <span id="customerName">Customer</span>
+
+            <i class="fa-solid fa-chevron-down"></i>
+
+        </button>
+
+        <div
+
+            class="account-dropdown"
+
+            id="accountDropdown"
+
+            hidden
+
+        >
+
+            <a href="customer-account.html">
+
+                <i class="fa-regular fa-user"></i>
+
+                My Account
+
+            </a>
+
+            <a href="customer-orders.html">
+
+                <i class="fa-solid fa-box"></i>
+
+                My Orders
+
+            </a>
+
+            <a href="customer-bookings.html">
+
+                <i class="fa-regular fa-calendar-check"></i>
+
+                My Bookings
+
+            </a>
+
+            <div class="dropdown-divider"></div>
+
+            <button
+
+                type="button"
+
+                id="logoutBtn"
+
+                class="dropdown-logout"
+
+            >
+
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+
+                Logout
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+        </div>
+
+    </header>
+
+    <!-- Navbar -->
+    
+
+
+    <main class="confirmation-page">
+
+        <section class="confirmation-card">
+
+            <!-- Success Icon -->
+            <div class="success-icon">
+                ✓
+            </div>
+
+
+            <span class="section-label">
+                ORDER CONFIRMED
+            </span>
+
+
+            <h1>
+                Thank You for Your Order!
+            </h1>
+
+
+            <p class="confirmation-message">
+                Your order has been received successfully.
+                We'll start preparing it for delivery.
+            </p>
+
+
+            <!-- Order Number -->
+            <div class="order-number-box">
+
+                <span>
+                    Order Number
+                </span>
+
+                <strong id="orderNumber">
+                    EV-000000
+                </strong>
+
+            </div>
+
+
+            <!-- Order Information -->
+            <div class="order-info-grid">
+
+                <div class="order-info-item">
+
+                    <span>
+                        Customer
+                    </span>
+
+                    <strong id="customerName">
+                        -
+                    </strong>
+
+                </div>
+
+
+                <div class="order-info-item">
+
+                    <span>
+                        Payment Method
+                    </span>
+
+                    <strong id="paymentMethod">
+                        -
+                    </strong>
+
+                </div>
+
+
+                <div class="order-info-item">
+
+                    <span>
+                        Delivery City
+                    </span>
+
+                    <strong id="deliveryCity">
+                        -
+                    </strong>
+
+                </div>
+
+
+                <div class="order-info-item">
+
+                    <span>
+                        Order Status
+                    </span>
+
+                    <strong
+                        id="orderStatus"
+                        class="status"
+                    >
+                        Pending
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- Ordered Products -->
+            <div class="ordered-products">
+
+                <h2>
+                    Your Order
+                </h2>
+
+                <div id="confirmationItems">
+
+                    <!-- Products added by JavaScript -->
+
+                </div>
+
+            </div>
+
+
+            <!-- Price Summary -->
+            <div class="confirmation-summary">
+
+                <div class="summary-row">
+
+                    <span>
+                        Subtotal
+                    </span>
+
+                    <strong id="confirmationSubtotal">
+                        0 JD
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-row">
+
+                    <span>
+                        Delivery
+                    </span>
+
+                    <strong id="confirmationDelivery">
+                        0 JD
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-divider"></div>
+
+
+                <div class="summary-row total-row">
+
+                    <span>
+                        Total
+                    </span>
+
+                    <strong id="confirmationTotal">
+                        0 JD
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- Delivery Information -->
+            <div class="delivery-info">
+
+                <h2>
+                    Delivery Information
+                </h2>
+
+                <p id="deliveryAddress">
+                    -
+                </p>
+
+            </div>
+
+
+            <!-- Buttons -->
+            <div class="confirmation-actions">
+
+                <a
+                    href="customer-order-tracking.html"
+                    class="track-order-btn"
+                    id="trackOrderBtn"
+                    hidden
+                >
+                    Track This Order
+                </a>
+
+                <a
+                    href="customer-home.html"
+                    class="home-btn"
+                >
+                    Back to Home
+                </a>
+
+                <a
+                    href="customer-categories.html"
+                    class="shopping-btn"
+                >
+                    Continue Shopping
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    
+
+
+
+
+<script src="../../js/eventbox-core.js?v=annual-reminders-20261104"></script>
+<script src="../../js/eventbox-marketplace.js?v=1"></script>
+<script src="../../js/eventbox-transactions.js?v=1"></script>
+<script src="../customer.js/customer-order-confirmation.js?v=6"></script>
+<script src="../../js/eventbox-brand.js?v=navcompact-20261202"></script>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

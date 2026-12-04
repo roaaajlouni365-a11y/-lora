@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Reports | Event Box</title>
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../shopowner.css/shopowner-reports.css"
+    >
+<link rel="stylesheet" href="../shopowner.css/shopowner-sidebar-unified.css?v=active-blush-20261120">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=9">
+<link rel="stylesheet" href="../shopowner.css/shopowner-studio.css?v=1">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=sidebar-797f82">
+</head>
+
+<body class="shopowner-shell">
+
+    <aside class="sidebar">
+  <div class="logo"><h2>Event Box</h2><span>Shop Owner</span></div>
+  <nav class="sidebar-menu sidebar-nav">
+    <a class="nav-item active" href="shopowner-dashboard.html" aria-current="page"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+    <a class="nav-item" href="shopowner-products.html"><i class="fa-solid fa-box"></i><span>Products</span></a>
+    <a class="nav-item" href="shopowner-inventory.html"><i class="fa-solid fa-warehouse"></i><span>Inventory</span></a>
+    <a class="nav-item" href="shopowner-categories.html"><i class="fa-solid fa-layer-group"></i><span>Categories</span></a>
+    <a class="nav-item" href="shopowner-orders.html"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span></a>
+    <a class="nav-item" href="shopowner-reviews.html"><i class="fa-solid fa-star"></i><span>Reviews</span></a>
+    <a class="nav-item" href="shopowner-notifications.html"><i class="fa-solid fa-bell"></i><span>Notifications</span></a>
+    <a class="nav-item" href="shopowner-subscription.html"><i class="fa-solid fa-repeat"></i><span>Subscription</span></a>
+    <a class="nav-item" href="shopowner-profile.html"><i class="fa-solid fa-user"></i><span>Profile</span></a>
+  </nav>
+  <button type="button" id="logoutBtn" class="logout-btn">Logout</button>
+</aside>
+
+
+    <main class="main-content">
+
+        <header class="top-header">
+
+            <div>
+                <h1>Reports</h1>
+
+                <p>
+                    Generate and review business performance reports.
+                </p>
+            </div>
+
+
+            <div class="owner-info">
+
+                <a
+                    href="shopowner-notifications.html"
+                    class="notification"
+                >
+                    <i class="fa-regular fa-bell"></i>
+                    <span>2</span>
+                </a>
+
+                <div class="owner-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <div>
+                    <h4 id="ownerName">
+                        Shop Owner
+                    </h4>
+
+                    <p>Vendor</p>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <section class="report-builder">
+
+            <div class="builder-header">
+
+                <div>
+                    <h2>Generate Report</h2>
+
+                    <p>
+                        Choose the report type and period you want to review.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="report-controls">
+
+                <div class="control-group">
+
+                    <label for="reportType">
+                        Report Type
+                    </label>
+
+                    <select id="reportType">
+
+                        <option value="sales">
+                            Sales Report
+                        </option>
+
+                        <option value="orders">
+                            Orders Report
+                        </option>
+
+                        <option value="bookings">
+                            Bookings Report
+                        </option>
+
+                        <option value="customers">
+                            Customers Report
+                        </option>
+
+                        <option value="products">
+                            Products Report
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="control-group">
+
+                    <label for="reportPeriod">
+                        Period
+                    </label>
+
+                    <select id="reportPeriod">
+
+                        <option value="7">
+                            Last 7 Days
+                        </option>
+
+                        <option value="30" selected>
+                            Last 30 Days
+                        </option>
+
+                        <option value="90">
+                            Last 3 Months
+                        </option>
+
+                        <option value="365">
+                            This Year
+                        </option>
+
+                        <option value="custom">
+                            Custom Range
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div
+                    class="control-group custom-date"
+                    id="startDateGroup"
+                >
+
+                    <label for="startDate">
+                        Start Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="startDate"
+                    >
+
+                </div>
+
+
+                <div
+                    class="control-group custom-date"
+                    id="endDateGroup"
+                >
+
+                    <label for="endDate">
+                        End Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="endDate"
+                    >
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="generate-btn"
+                    id="generateReportBtn"
+                >
+                    <i class="fa-solid fa-chart-column"></i>
+                    Generate
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-coins"></i>
+                </div>
+
+                <div>
+                    <p>Total Revenue</p>
+                    <h3 id="totalRevenue">JD 0.00</h3>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                </div>
+
+                <div>
+                    <p>Total Orders</p>
+                    <h3 id="totalOrders">0</h3>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-calendar-check"></i>
+                </div>
+
+                <div>
+                    <p>Total Bookings</p>
+                    <h3 id="totalBookings">0</h3>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+
+                <div>
+                    <p>Customers</p>
+                    <h3 id="totalCustomers">0</h3>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="report-result">
+
+            <div class="report-result-header">
+
+                <div>
+
+                    <h2 id="reportTitle">
+                        Sales Report
+                    </h2>
+
+                    <p id="reportSubtitle">
+                        Last 30 Days
+                    </p>
+
+                </div>
+
+
+                <div class="report-actions">
+
+                    <button
+                        type="button"
+                        id="printReportBtn"
+                    >
+                        <i class="fa-solid fa-print"></i>
+                        Print
+                    </button>
+
+                    <button
+                        type="button"
+                        id="downloadCsvBtn"
+                    >
+                        <i class="fa-solid fa-download"></i>
+                        Export CSV
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div
+                class="report-summary"
+                id="reportSummary"
+            >
+            </div>
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead id="reportTableHead">
+                    </thead>
+
+                    <tbody id="reportTableBody">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <div
+                class="empty-state"
+                id="emptyState"
+            >
+
+                <i class="fa-solid fa-file-circle-xmark"></i>
+
+                <h3>No Data Found</h3>
+
+                <p>
+                    No records are available for the selected report period.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <div class="toast" id="toast">
+
+        <i class="fa-solid fa-circle-check"></i>
+
+        <span id="toastMessage">
+            Report generated.
+        </span>
+
+    </div>
+
+
+    
+
+
+
+
+
+
+<script src="../../js/eventbox-core.js?v=popup-20261103"></script>
+<script src="../../js/eventbox-marketplace.js?v=1"></script>
+<script src="../../js/eventbox-transactions.js?v=1"></script>
+<script src="../shopowner.js/shopowner-reports.js"></script>
+<script src="../shopowner.js/shopowner-profile-header.js?v=1"></script>
+<script src="../shopowner.js/shopowner-shell.js?v=shopowner-nav-unified-20261105"></script>
+<script src="../../js/eventbox-brand.js?v=5"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

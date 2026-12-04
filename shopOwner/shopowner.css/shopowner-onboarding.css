@@ -1,0 +1,560 @@
+:root {
+    --bg: #FFF9F7;
+    --powder: #F7E8EC;
+    --rose: #EBCFD6;
+    --text: #5E524B;
+    --muted: #7E6F67;
+    --accent: #D08A9B;
+    --accent-dark: #B96F82;
+    --border: #EADFE0;
+    --white: #FFFFFF;
+    --success: #68846F;
+    --danger: #B85363;
+}
+
+
+* {
+    box-sizing: border-box;
+}
+
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+
+/* HEADER */
+
+.top-header {
+    min-height: 80px;
+    padding: 0 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    background: var(--white);
+}
+
+
+.brand {
+    font-family: Georgia, serif;
+    font-size: 27px;
+    font-weight: 700;
+}
+
+
+.logout-btn {
+    padding: 10px 15px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--white);
+    color: var(--text);
+    cursor: pointer;
+}
+
+
+/* MAIN */
+
+.onboarding-container {
+    width: min(880px, 90%);
+    margin: 55px auto 90px;
+}
+
+
+.intro {
+    margin-bottom: 36px;
+    text-align: center;
+}
+
+
+.section-label {
+    display: block;
+    margin-bottom: 9px;
+    color: var(--accent-dark);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+
+.intro h1 {
+    margin: 0 0 12px;
+    font-family: Georgia, serif;
+    font-size: 48px;
+    font-weight: 500;
+}
+
+
+.intro p {
+    max-width: 620px;
+    margin: 0 auto;
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+
+/* PROGRESS */
+
+.progress-wrapper {
+    position: relative;
+    margin-bottom: 35px;
+}
+
+
+.progress-line {
+    position: absolute;
+    top: 18px;
+    left: 16%;
+    right: 16%;
+    height: 3px;
+    background: var(--border);
+}
+
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: var(--accent);
+    transition: 0.25s;
+}
+
+
+.steps {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+
+.step {
+    text-align: center;
+    color: var(--muted);
+}
+
+
+.step span {
+    width: 38px;
+    height: 38px;
+    margin: 0 auto 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--border);
+    border-radius: 50%;
+    background: var(--white);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+.step strong {
+    font-size: 11px;
+}
+
+
+.step.active,
+.step.completed {
+    color: var(--accent-dark);
+}
+
+
+.step.active span,
+.step.completed span {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--white);
+}
+
+
+/* FORM STEP */
+
+.form-step {
+    display: none;
+}
+
+
+.form-step.active {
+    display: block;
+}
+
+
+.form-card {
+    padding: 34px;
+    border: 1px solid var(--border);
+    border-radius: 21px;
+    background: var(--white);
+}
+
+
+.form-card h2 {
+    margin: 0 0 8px;
+    font-family: Georgia, serif;
+    font-size: 31px;
+    font-weight: 500;
+}
+
+
+.card-description {
+    margin: 0 0 27px;
+    color: var(--muted);
+    line-height: 1.7;
+    font-size: 13px;
+}
+
+
+/* FORM */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+}
+
+
+.form-group.full {
+    grid-column: 1 / -1;
+}
+
+
+.form-group label,
+.group-label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 13px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--text);
+    outline: none;
+}
+
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--accent);
+    background: var(--white);
+}
+
+
+.form-group textarea {
+    min-height: 145px;
+    resize: vertical;
+}
+
+
+.error {
+    display: block;
+    min-height: 15px;
+    margin-top: 5px;
+    color: var(--danger);
+    font-size: 11px;
+}
+
+
+.character-count {
+    margin-top: 5px;
+    text-align: right;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+
+/* OFFERINGS */
+
+.services-section {
+    margin-top: 27px;
+}
+
+
+.services-section > p {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+
+.checkbox-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 11px;
+}
+
+
+.checkbox-card {
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: var(--bg);
+    cursor: pointer;
+}
+
+
+.checkbox-card:has(input:checked) {
+    border-color: var(--accent);
+    background: var(--powder);
+}
+
+
+.checkbox-card input {
+    accent-color: var(--accent);
+}
+
+
+.checkbox-card span {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+/* DOCUMENT */
+
+.document-note,
+.approval-note {
+    margin-top: 25px;
+    padding: 17px;
+    border-left: 3px solid var(--accent);
+    border-radius: 9px;
+    background: var(--powder);
+}
+
+
+.document-note strong,
+.approval-note strong {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 12px;
+}
+
+
+.document-note p,
+.approval-note p {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.6;
+    font-size: 11px;
+}
+
+
+/* REVIEW */
+
+.review-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+
+.review-grid div,
+.review-description {
+    padding: 15px;
+    border-radius: 11px;
+    background: var(--bg);
+}
+
+
+.review-grid span,
+.review-description span {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--muted);
+    font-size: 10px;
+    text-transform: uppercase;
+}
+
+
+.review-grid strong {
+    font-size: 12px;
+}
+
+
+.review-description {
+    margin-top: 12px;
+}
+
+
+.review-description p {
+    margin: 0;
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 12px;
+}
+
+
+.terms-check {
+    margin-top: 25px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+}
+
+
+.terms-check input {
+    margin-top: 3px;
+    accent-color: var(--accent);
+}
+
+
+.terms-check span {
+    color: var(--muted);
+    line-height: 1.6;
+    font-size: 12px;
+}
+
+
+/* ACTIONS */
+
+.step-actions {
+    margin-top: 18px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+
+.primary-btn,
+.secondary-btn {
+    min-width: 130px;
+    padding: 12px 19px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+
+.primary-btn {
+    border: 0;
+    background: var(--accent);
+    color: var(--white);
+}
+
+
+.primary-btn:hover {
+    background: var(--accent-dark);
+}
+
+
+.secondary-btn {
+    border: 1px solid var(--border);
+    background: var(--white);
+    color: var(--text);
+}
+
+
+/* MODAL */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(45, 35, 33, 0.44);
+    z-index: 500;
+}
+
+
+.modal-overlay.show {
+    display: flex;
+}
+
+
+.success-card {
+    width: min(470px, 100%);
+    padding: 36px;
+    border-radius: 22px;
+    background: var(--white);
+    text-align: center;
+}
+
+
+.success-mark {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(104, 132, 111, 0.12);
+    color: var(--success);
+    font-size: 30px;
+    font-weight: 700;
+}
+
+
+.success-card h2 {
+    margin: 0 0 10px;
+    font-family: Georgia, serif;
+    font-size: 31px;
+    font-weight: 500;
+}
+
+
+.success-card p {
+    margin: 0 0 23px;
+    color: var(--muted);
+    line-height: 1.7;
+    font-size: 13px;
+}
+
+
+@media (max-width: 650px) {
+
+    .form-grid,
+    .checkbox-grid,
+    .review-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    .form-group.full {
+        grid-column: auto;
+    }
+
+
+    .form-card {
+        padding: 25px;
+    }
+
+
+    .intro h1 {
+        font-size: 38px;
+    }
+
+
+    .step-actions {
+        flex-direction: column-reverse;
+    }
+
+
+    .step-actions button {
+        width: 100%;
+    }
+
+}

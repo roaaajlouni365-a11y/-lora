@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Box | Add Product</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../shopowner.css/shopowner-sidebar-unified.css?v=active-blush-20261120">
+  <link rel="stylesheet" href="../../Share/eventbox-brand.css?v=9">
+  <link rel="stylesheet" href="../shopowner.css/shopowner-studio.css?v=1">
+  <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=sidebar-797f82">
+  <link rel="stylesheet" href="../shopowner.css/shopowner-add-product.css?v=tabbed-editor-20261121">
+</head>
+<body class="shopowner-shell">
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <div class="logo"><h2>Event Box</h2><span>Shop Owner</span></div>
+      <nav class="sidebar-menu sidebar-nav" aria-label="Shop owner navigation">
+        <a class="nav-item" href="shopowner-dashboard.html"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+        <a class="nav-item active" href="shopowner-products.html" aria-current="page"><i class="fa-solid fa-box"></i><span>Products</span></a>
+        <a class="nav-item" href="shopowner-inventory.html"><i class="fa-solid fa-warehouse"></i><span>Inventory</span></a>
+        <a class="nav-item" href="shopowner-categories.html"><i class="fa-solid fa-layer-group"></i><span>Categories</span></a>
+        <a class="nav-item" href="shopowner-services.html"><i class="fa-solid fa-bell-concierge"></i><span>Services</span></a>
+        <a class="nav-item" href="shopowner-orders.html"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span></a>
+        <a class="nav-item" href="shopowner-bookings.html"><i class="fa-solid fa-calendar-check"></i><span>Bookings</span></a>
+        <a class="nav-item" href="shopowner-reviews.html"><i class="fa-solid fa-star"></i><span>Reviews</span></a>
+        <a class="nav-item" href="shopowner-notifications.html"><i class="fa-solid fa-bell"></i><span>Notifications</span></a>
+        <a class="nav-item" href="shopowner-subscription.html"><i class="fa-solid fa-repeat"></i><span>Subscription</span></a>
+        <a class="nav-item" href="shopowner-profile.html"><i class="fa-solid fa-user"></i><span>Profile</span></a>
+        <a class="nav-item" href="shopowner-settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+      </nav>
+      <button type="button" id="logoutBtn" class="logout-btn">Logout</button>
+    </aside>
+
+    <main class="add-product-main">
+      <header class="page-header">
+        <div>
+          <span class="section-label">PRODUCT MANAGEMENT</span>
+          <h1 id="pageTitle">Add New Product</h1>
+          <p>Add the product details below. It will be available in your shop after you save it.</p>
+        </div>
+        <a class="back-btn" href="shopowner-products.html">Back to Products</a>
+      </header>
+
+      <form id="productForm" class="product-form tabbed-product-form" novalidate>
+        <div class="product-tabs" role="tablist" aria-label="Product editor sections">
+          <button type="button" class="product-tab is-active" id="tabDetails" role="tab" aria-selected="true" aria-controls="panelDetails" data-product-tab="details"><i class="fa-regular fa-rectangle-list" aria-hidden="true"></i><span>Product Details</span></button>
+          <button type="button" class="product-tab" id="tabInventory" role="tab" aria-selected="false" aria-controls="panelInventory" data-product-tab="inventory"><i class="fa-solid fa-cubes-stacked" aria-hidden="true"></i><span>Inventory &amp; Pricing</span></button>
+          <button type="button" class="product-tab" id="tabPreview" role="tab" aria-selected="false" aria-controls="panelPreview" data-product-tab="preview"><i class="fa-regular fa-eye" aria-hidden="true"></i><span>Preview</span></button>
+        </div>
+
+        <section class="form-card form-tab-panel is-active" id="panelDetails" role="tabpanel" aria-labelledby="tabDetails" data-product-panel="details">
+          <div class="details-editor-layout">
+            <div class="details-fields">
+              <h2>Product details</h2>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="productName">Product name <span class="required-mark">*</span></label>
+                  <input id="productName" name="productName" type="text" maxlength="100" placeholder="e.g. Yellow flowers" required>
+                </div>
+                <div class="form-group">
+                  <label for="productCategory">Category <span class="required-mark">*</span></label>
+                  <select id="productCategory" name="productCategory" required>
+                    <option value="">Choose a category</option>
+                    <option value="Gifts">Gifts</option>
+                    <option value="Flowers">Flowers</option>
+                    <option value="Cakes">Cakes</option>
+                  </select>
+                </div>
+                <div class="form-group full-width">
+                  <label for="productDescription">Description</label>
+                  <textarea id="productDescription" name="productDescription" maxlength="1000" placeholder="Describe the product for your customers" required></textarea>
+                </div>
+              </div>
+            </div>
+            <aside class="editor-image-column">
+              <div id="imagePreview" class="image-preview" aria-label="Product image preview">🎁</div>
+              <div class="form-group image-upload-group">
+                <label for="productImage" class="image-upload-label"><i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i><span>Upload new image</span><small>JPG, PNG (Max 2 MB)</small></label>
+                <input id="productImage" name="productImage" type="file" accept="image/*">
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="form-card form-tab-panel" id="panelInventory" role="tabpanel" aria-labelledby="tabInventory" data-product-panel="inventory" hidden>
+          <div class="inventory-editor">
+            <div><h2>Inventory &amp; pricing</h2><p class="panel-help">Set the customer price and the quantity available in your store.</p></div>
+            <div class="form-grid inventory-fields">
+              <div class="form-group"><label for="productPrice">Price (JD) <span class="required-mark">*</span></label><div class="input-with-suffix"><input id="productPrice" name="productPrice" type="number" min="0" step="0.01" placeholder="0.00" required><span>JD</span></div></div>
+              <div class="form-group"><label for="productStock">Available quantity <span class="required-mark">*</span></label><input id="productStock" name="productStock" type="number" min="0" max="1000000" step="1" placeholder="0" required></div>
+            </div>
+            <div class="inventory-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>Stock changes are reflected in your inventory and storefront.</span></div>
+          </div>
+        </section>
+
+        <section class="form-card form-tab-panel preview-tab-panel" id="panelPreview" role="tabpanel" aria-labelledby="tabPreview" data-product-panel="preview" hidden>
+          <h2>Customer preview</h2>
+          <article class="customer-product-preview">
+            <div id="previewImageLarge" class="preview-image-large" aria-label="Customer-facing product image">🎁</div>
+            <div class="preview-info"><span id="previewCategory">Category</span><h3 id="previewName">Product Name</h3><p id="previewDescription">Product description will appear here.</p><strong id="previewPrice">0 JD</strong></div>
+          </article>
+        </section>
+
+        <div class="form-actions">
+          <a class="cancel-btn" href="shopowner-products.html">Cancel</a>
+          <button id="saveProductBtn" class="save-btn" type="submit">Save Product</button>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <script src="../../js/eventbox-core.js?v=popup-20261103"></script>
+  <script src="../../js/eventbox-marketplace.js?v=1"></script>
+  <script src="../../js/eventbox-transactions.js?v=1"></script>
+  <script src="../../Share/eventbox-categories.js?v=1"></script>
+  <script src="../shopowner.js/shopowner-product-repository.js?v=2"></script>
+  <script src="../shopowner.js/shopowner-add-product.js?v=tabbed-editor-20261121"></script>
+  <script src="../shopowner.js/shopowner-shell.js?v=shopowner-nav-unified-20261105"></script>
+  <script src="../../js/eventbox-brand.js?v=5"></script>
+</body>
+</html>

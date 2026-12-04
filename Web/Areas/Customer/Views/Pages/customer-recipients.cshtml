@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<script src="../../js/eventbox-server-bridge.js?v=ns-1-b2"></script>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Event Box | Recipients</title>
+
+    <link
+        rel="stylesheet"
+        href="../customer.css/customer-recipients.css?v=b2"
+    >
+
+
+<link rel="stylesheet" href="../customer.css/customer-navbar-clean.css?v=elora-6">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=navcompact-20261202">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../customer.css/customer-navbar-unified.css?v=unified-20261202"></head>
+
+<body>
+
+@await Html.PartialAsync("~/Areas/Customer/Views/Shared/_CustomerNavbar.cshtml")
+
+    
+
+
+    <main>
+
+        <section class="recipients-hero">
+
+            <div>
+
+                <span class="section-label">
+                    PEOPLE THAT MATTER
+                </span>
+
+                <h1>
+                    My Recipients
+                </h1>
+
+                <p>
+                    Save the people you celebrate so Event Box
+                    can personalize reminders and gift suggestions.
+                </p>
+
+            </div>
+
+            <button
+                type="button"
+                class="primary-btn"
+                id="addRecipientBtn"
+            >
+                Add Recipient
+            </button>
+
+        </section>
+
+
+        <section class="stats-grid">
+
+            <article>
+
+                <span>
+                    Total Recipients
+                </span>
+
+                <strong id="totalRecipients">
+                    0
+                </strong>
+
+            </article>
+
+
+            <article>
+
+                <span>
+                    Birthdays Saved
+                </span>
+
+                <strong id="birthdayCount">
+                    0
+                </strong>
+
+            </article>
+
+
+            <article>
+
+                <span>
+                    With Interests
+                </span>
+
+                <strong id="interestCount">
+                    0
+                </strong>
+
+            </article>
+
+        </section>
+
+
+        <section class="recipients-section">
+
+            <div class="toolbar">
+
+                <div>
+
+                    <h2>
+                        Saved Recipients
+                    </h2>
+
+                    <p id="recipientSummary">
+                        0 recipients
+                    </p>
+
+                </div>
+
+
+                <div class="filters">
+
+                    <input
+                        type="search"
+                        id="recipientSearch"
+                        placeholder="Search name or relationship..."
+                    >
+
+                    <select id="relationshipFilter">
+
+                        <option value="all">
+                            All Relationships
+                        </option>
+
+                        <option value="Family">
+                            Family
+                        </option>
+
+                        <option value="Friend">
+                            Friend
+                        </option>
+
+                        <option value="Partner">
+                            Partner
+                        </option>
+
+                        <option value="Colleague">
+                            Colleague
+                        </option>
+
+                        <option value="Other">
+                            Other
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <div
+                class="recipients-grid"
+                id="recipientsGrid"
+            >
+            </div>
+
+
+            <div
+                class="empty-state"
+                id="emptyState"
+            >
+
+                <h2>
+                    No Recipients Yet
+                </h2>
+
+                <p>
+                    Add someone special to start
+                    creating reminders and personalized gift ideas.
+                </p>
+
+                <button
+                    type="button"
+                    class="primary-btn"
+                    id="emptyAddRecipientBtn"
+                >
+                    Add First Recipient
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ADD / EDIT MODAL -->
+
+    <div
+        class="modal-overlay"
+        id="recipientModal"
+    >
+
+        <div class="modal-card large-modal">
+
+            <div class="modal-heading">
+
+                <div>
+
+                    <span class="section-label">
+                        RECIPIENT PROFILE
+                    </span>
+
+                    <h2 id="modalTitle">
+                        Add Recipient
+                    </h2>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="close-btn"
+                    id="closeRecipientModal"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <form id="recipientForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label for="recipientName">
+                            Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="recipientName"
+                            maxlength="80"
+                            placeholder="Recipient name"
+                        >
+
+                        <small
+                            class="error-message"
+                            id="nameError"
+                        ></small>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="relationship">
+                            Relationship
+                        </label>
+
+                        <select id="relationship">
+
+                            <option value="">
+                                Select relationship
+                            </option>
+
+                            <option value="Family">
+                                Family
+                            </option>
+
+                            <option value="Friend">
+                                Friend
+                            </option>
+
+                            <option value="Partner">
+                                Partner
+                            </option>
+
+                            <option value="Colleague">
+                                Colleague
+                            </option>
+
+                            <option value="Other">
+                                Other
+                            </option>
+
+                        </select>
+
+                        <small
+                            class="error-message"
+                            id="relationshipError"
+                        ></small>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="birthday">
+                            Birthday
+                        </label>
+
+                        <input
+                            type="date"
+                            id="birthday"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="gender">
+                            Gender
+                        </label>
+
+                        <select id="gender">
+
+                            <option value="">
+                                Prefer not to specify
+                            </option>
+
+                            <option value="Female">
+                                Female
+                            </option>
+
+                            <option value="Male">
+                                Male
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="age">
+                            Age
+                        </label>
+
+                        <input
+                            type="number"
+                            id="age"
+                            min="0"
+                            max="120"
+                            placeholder="Optional"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group full">
+
+                        <label for="interests">
+                            Interests
+                        </label>
+
+                        <input
+                            type="text"
+                            id="interests"
+                            maxlength="250"
+                            placeholder="Coffee, skincare, books, sports..."
+                        >
+
+                        <small>
+                            Separate interests with commas.
+                        </small>
+
+                    </div>
+
+
+                    <div class="form-group full">
+
+                        <label for="recipientNotes">
+                            Notes
+                        </label>
+
+                        <textarea
+                            id="recipientNotes"
+                            maxlength="500"
+                            placeholder="Favorite colors, preferences, sizes, gift ideas..."
+                        ></textarea>
+
+                    </div>
+
+                </div>
+
+
+                <div class="modal-actions">
+
+                    <button
+                        type="button"
+                        class="secondary-btn"
+                        id="cancelRecipientBtn"
+                    >
+                        Cancel
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="primary-btn"
+                    >
+                        Save Recipient
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- DELETE MODAL -->
+
+    <div
+        class="modal-overlay"
+        id="deleteModal"
+    >
+
+        <div class="modal-card">
+
+            <h2>
+                Delete Recipient?
+            </h2>
+
+            <p>
+                This recipient will be removed from your account.
+                Existing reminders will not be deleted automatically.
+            </p>
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="secondary-btn"
+                    id="cancelDeleteBtn"
+                >
+                    Keep Recipient
+                </button>
+
+                <button
+                    type="button"
+                    class="danger-btn"
+                    id="confirmDeleteBtn"
+                >
+                    Delete
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div
+        class="toast"
+        id="toast"
+    >
+    </div>
+
+
+    
+
+
+
+
+<script src="../../js/eventbox-core.js?v=billing-1"></script>
+<script src="../../js/eventbox-marketplace.js?v=1-b2"></script>
+<script src="../../js/eventbox-transactions.js?v=booking-2-b2"></script>
+<script src="../customer.js/customer-recipients.js?v=no-recipient-budget-20261119-b2"></script>
+<script src="../../js/eventbox-brand.js?v=navcompact-20261202"></script>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

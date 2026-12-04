@@ -1,0 +1,19 @@
+(function(){
+  'use strict';
+  const params=new URLSearchParams(location.search),requested=params.get('ebTarget');
+  let target;
+  try{target=requested?new URL(requested,location.href):new URL(location.href);}catch(_){document.body.textContent='This Event Box view could not be loaded.';return;}
+  const filename=target.pathname.split('/').pop().toLowerCase();
+  const allowed=new Set(['admin-booking-details.html','admin-customer-details.html','admin-order-details.html','admin-product-details.html','admin-provider-details.html','admin-service-details.html','admin-subscription-details.html','shopowner-booking-details.html','shopowner-customer-details.html','shopowner-order-details.html','shopowner-product-details.html','shopowner-review-details.html','shopowner-service-details.html','customer-booking-details.html','customer-order-details.html','customer-product-details.html','customer-provider-details.html','admin-add-product.html','admin-add-provider.html','admin-add-service.html','shopowner-add-product.html','shopowner-add-service.html','admin-send-notification.html']);
+  if(target.origin!==location.origin||!allowed.has(filename)){document.body.textContent='This Event Box view is unavailable.';return;}
+  target.searchParams.delete('ebTarget');target.searchParams.set('ebPopup','1');
+  try{history.replaceState({eventboxPopup:true},'',target.pathname+target.search+target.hash);}catch(_){ }
+  const source=window.EventBoxPopupTemplates?.[filename];
+  Promise.resolve().then(()=>{if(!source)throw Error('page template unavailable');return source;}).then(source=>{
+    const parsed=new DOMParser().parseFromString(source,'text/html'),base=parsed.createElement('base');base.href=new URL('./',target).href;parsed.head.prepend(base);
+    const css=parsed.createElement('style');css.textContent='html,body{min-height:100%;overflow-x:hidden!important}body{padding:12px!important}body>.eventbox-popup-loading{display:none!important}body .dashboard-layout{display:block!important;grid-template-columns:minmax(0,1fr)!important;min-height:0!important;height:auto!important}body .dashboard-layout>.sidebar,body .sidebar,body .sidebar-menu,body .sidebar-nav,body nav.sidebar-menu,body aside.sidebar,body>nav,body>.sidebar,body>.sidebar-menu,body>.top-header,body>.topbar,body>.public-head,body>.main-header,body>.navbar,body>header.site-header{display:none!important}body .dashboard-layout>.main-content,body .main-content,main.main-content,main.main,main.content,main,.main-content,.main-container,.content-wrapper{margin:0!important;margin-left:0!important;margin-right:0!important;width:100%!important;min-width:0!important;max-width:none!important;padding:12px!important}';parsed.head.appendChild(css);
+    const ownerPopup=parsed.createElement('style');ownerPopup.textContent='html body.shopowner-shell .sidebar{display:none!important;visibility:hidden!important}html body.shopowner-shell>main,html body.shopowner-shell>.dashboard-layout>main{margin:0!important;margin-left:0!important;width:100%!important;padding:12px!important}';parsed.head.appendChild(ownerPopup);
+    const routes=parsed.createElement('script');routes.textContent="document.addEventListener('click',function(e){var a=e.target.closest('a[href]');if(!a||a.target==='_blank'||a.hasAttribute('download')||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;try{var u=new URL(a.href,document.baseURI);if(window.EventBoxPopup&&window.EventBoxPopup.url(u.href)!==u.href){e.preventDefault();location.href=window.EventBoxPopup.url(u.href);}}catch(_){}} ,true);";parsed.body.appendChild(routes);
+    document.open();document.write('<!doctype html>'+parsed.documentElement.outerHTML);document.close();
+  }).catch(()=>{document.body.innerHTML='<main style="font:16px system-ui;padding:28px"><h1>Could not open this view</h1><p>Reload the page and try again.</p></main>';});
+})();

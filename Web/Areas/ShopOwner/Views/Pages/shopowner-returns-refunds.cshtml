@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="../../js/eventbox-server-bridge.js?v=ns-1-b2"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Returns & Refunds | Event Box</title>
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../shopowner.css/shopowner-returns-refunds.css?v=b2"
+    >
+<link rel="stylesheet" href="../shopowner.css/shopowner-sidebar-unified.css?v=hdr-3-b2">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=elora-1">
+<link rel="stylesheet" href="../shopowner.css/shopowner-studio.css?v=1-b2">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
+    <link rel="stylesheet" href="../../Share/eventbox-dashboard-theme.css?v=dusty-1-b2">
+</head>
+
+<body class="shopowner-shell">
+
+    <aside class="sidebar">
+  <div class="logo"><h2>Event Box</h2><span>Shop Owner</span></div>
+  <nav class="sidebar-menu sidebar-nav">
+    <a class="nav-item active" href="shopowner-dashboard.html" aria-current="page"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+    <a class="nav-item" href="shopowner-products.html"><i class="fa-solid fa-box"></i><span>Products</span></a>
+    <a class="nav-item" href="shopowner-inventory.html"><i class="fa-solid fa-warehouse"></i><span>Inventory</span></a>
+    <a class="nav-item" href="shopowner-categories.html"><i class="fa-solid fa-layer-group"></i><span>Categories</span></a>
+    <a class="nav-item" href="shopowner-orders.html"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span></a>
+    <a class="nav-item" href="shopowner-reviews.html"><i class="fa-solid fa-star"></i><span>Reviews</span></a>
+    <a class="nav-item" href="shopowner-notifications.html"><i class="fa-solid fa-bell"></i><span>Notifications</span></a>
+    <a class="nav-item" href="shopowner-subscription.html"><i class="fa-solid fa-repeat"></i><span>Subscription</span></a>
+    <a class="nav-item" href="shopowner-profile.html"><i class="fa-solid fa-user"></i><span>Profile</span></a>
+  </nav>
+  <button type="button" id="logoutBtn" class="logout-btn">Logout</button>
+</aside>
+
+
+    <main class="main-content">
+
+        <header class="top-header">
+
+            <div class="header-left">
+
+                <a href="shopowner-orders.html" class="back-btn">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </a>
+
+                <div>
+                    <h1>Returns & Refunds</h1>
+                    <p>
+                        Manage customer return and refund requests.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="owner-info">
+
+                <a
+                    href="shopowner-notifications.html"
+                    class="notification"
+                >
+                    <i class="fa-regular fa-bell"></i>
+                    <span>2</span>
+                </a>
+
+                <div class="owner-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <div>
+                    <h4 id="ownerName">Shop Owner</h4>
+                    <p>Vendor</p>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-rotate-left"></i>
+                </div>
+
+                <div>
+                    <p>Total Requests</p>
+                    <h3 id="totalRequests">0</h3>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-regular fa-clock"></i>
+                </div>
+
+                <div>
+                    <p>Pending</p>
+                    <h3 id="pendingRequests">0</h3>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+
+                <div>
+                    <p>Approved</p>
+                    <h3 id="approvedRequests">0</h3>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-money-bill-transfer"></i>
+                </div>
+
+                <div>
+                    <p>Refunded</p>
+                    <h3 id="refundedRequests">0</h3>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="returns-section">
+
+            <div class="section-header">
+
+                <div>
+                    <h2>Return Requests</h2>
+                    <p>
+                        Review and process customer requests.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="toolbar">
+
+                <div class="search-box">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="text"
+                        id="returnSearch"
+                        placeholder="Search customer, order or product..."
+                    >
+
+                </div>
+
+
+                <select id="statusFilter">
+
+                    <option value="All">
+                        All Status
+                    </option>
+
+                    <option value="Pending">
+                        Pending
+                    </option>
+
+                    <option value="Approved">
+                        Approved
+                    </option>
+
+                    <option value="Rejected">
+                        Rejected
+                    </option>
+
+                    <option value="Refunded">
+                        Refunded
+                    </option>
+
+                </select>
+
+
+                <select id="typeFilter">
+
+                    <option value="All">
+                        All Types
+                    </option>
+
+                    <option value="Return">
+                        Return
+                    </option>
+
+                    <option value="Refund">
+                        Refund
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Request</th>
+                            <th>Customer</th>
+                            <th>Order</th>
+                            <th>Item</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="returnsTableBody">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <div class="empty-state" id="emptyState">
+
+                <i class="fa-solid fa-box-open"></i>
+
+                <h3>No Requests Found</h3>
+
+                <p>
+                    Return and refund requests will appear here.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <div
+        class="modal-overlay"
+        id="detailsModal"
+    >
+
+        <div class="modal">
+
+            <div class="modal-header">
+
+                <div>
+                    <h2>Request Details</h2>
+                    <p id="modalRequestId">Request #</p>
+                </div>
+
+                <button
+                    type="button"
+                    class="close-btn"
+                    id="closeModalBtn"
+                >
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+            </div>
+
+
+            <div class="request-summary">
+
+                <div class="summary-icon">
+                    <i class="fa-solid fa-rotate-left"></i>
+                </div>
+
+                <div>
+                    <span>Request Type</span>
+                    <h3 id="modalType">-</h3>
+                </div>
+
+            </div>
+
+
+            <div class="details-grid">
+
+                <div class="detail-item">
+                    <span>Customer</span>
+                    <strong id="modalCustomer">-</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Order Number</span>
+                    <strong id="modalOrder">-</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Product</span>
+                    <strong id="modalProduct">-</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Refund Amount</span>
+                    <strong id="modalAmount">-</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Request Date</span>
+                    <strong id="modalDate">-</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Status</span>
+                    <strong id="modalStatus">-</strong>
+                </div>
+
+            </div>
+
+
+            <div class="reason-box">
+
+                <span>Customer Reason</span>
+
+                <p id="modalReason">
+                    -
+                </p>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="requestStatus">
+                    Update Status
+                </label>
+
+                <select id="requestStatus">
+
+                    <option value="Pending">
+                        Pending
+                    </option>
+
+                    <option value="Approved">
+                        Approved
+                    </option>
+
+                    <option value="Rejected">
+                        Rejected
+                    </option>
+
+                    <option value="Refunded">
+                        Refunded
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="shopNote">
+                    Shop Note
+                </label>
+
+                <textarea
+                    id="shopNote"
+                    rows="4"
+                    placeholder="Add a note about this request..."
+                ></textarea>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="save-btn"
+                id="saveRequestBtn"
+            >
+                <i class="fa-solid fa-floppy-disk"></i>
+                Save Changes
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div class="toast" id="toast">
+
+        <i class="fa-solid fa-circle-check"></i>
+
+        <span id="toastMessage">
+            Request updated successfully.
+        </span>
+
+    </div>
+
+
+    
+
+
+
+
+
+
+<script src="../../js/eventbox-core.js?v=billing-1"></script>
+<script src="../../js/eventbox-marketplace.js?v=1-b2"></script>
+<script src="../../js/eventbox-transactions.js?v=booking-2-b2"></script>
+<script src="../shopowner.js/shopowner-returns-refunds.js?v=b2"></script>
+<script src="../shopowner.js/shopowner-profile-header.js?v=1-b2"></script>
+<script src="../shopowner.js/shopowner-shell.js?v=mauve-1-b2"></script>
+<script src="../../js/eventbox-brand.js?v=chat-1"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

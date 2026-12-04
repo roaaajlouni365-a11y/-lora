@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<script src="../../js/eventbox-server-bridge.js?v=ns-1-b2"></script>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Event Box | Help Center</title>
+
+    <link
+        rel="stylesheet"
+        href="../customer.css/customer-help.css?v=b2"
+    >
+
+
+<link rel="stylesheet" href="../customer.css/customer-navbar-clean.css?v=elora-6">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=navcompact-20261202">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../customer.css/customer-navbar-unified.css?v=unified-20261202"></head>
+
+<body>
+
+@await Html.PartialAsync("~/Areas/Customer/Views/Shared/_CustomerNavbar.cshtml")
+
+    
+
+
+    <main>
+
+        <!-- HERO -->
+
+        <section class="help-hero">
+
+            <span class="section-label">
+                EVENT BOX SUPPORT
+            </span>
+
+            <h1>
+                How Can We Help?
+            </h1>
+
+            <p>
+                Find answers about orders, bookings,
+                payments, reminders and your Event Box account.
+            </p>
+
+
+            <div class="help-search">
+
+                <input
+                    type="search"
+                    id="helpSearch"
+                    placeholder="Search help topics..."
+                >
+
+            </div>
+
+            <button type="button" data-support-chat="Help request" style="margin-top:16px;display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;border:0;background:#700B12;color:#fff;font:inherit;font-weight:600;cursor:pointer"><i class="fa-regular fa-comments" aria-hidden="true"></i> Chat with the team</button>
+
+        </section>
+
+
+        <!-- QUICK LINKS -->
+
+        <section class="quick-grid">
+
+            <a
+                href="customer-orders.html"
+                class="quick-card"
+            >
+
+                <span class="quick-title">
+                    Orders
+                </span>
+
+                <p>
+                    View orders, details and delivery tracking.
+                </p>
+
+            </a>
+
+
+            <a
+                href="customer-bookings.html"
+                class="quick-card"
+            >
+
+                <span class="quick-title">
+                    Bookings
+                </span>
+
+                <p>
+                    Manage provider bookings and requests.
+                </p>
+
+            </a>
+
+
+            <a
+                href="customer-payment-methods.html"
+                class="quick-card"
+            >
+
+                <span class="quick-title">
+                    Payments
+                </span>
+
+                <p>
+                    Manage saved payment methods.
+                </p>
+
+            </a>
+
+
+            <a
+                href="customer-reminders.html"
+                class="quick-card"
+            >
+
+                <span class="quick-title">
+                    Reminders
+                </span>
+
+                <p>
+                    Manage occasion reminders and recipients.
+                </p>
+
+            </a>
+
+        </section>
+
+
+        <!-- FAQ -->
+
+        <section class="faq-section">
+
+            <div class="section-heading">
+
+                <span class="section-label">
+                    FREQUENTLY ASKED QUESTIONS
+                </span>
+
+                <h2>
+                    Help Topics
+                </h2>
+
+                <p id="faqSummary">
+                    Browse common Event Box questions.
+                </p>
+
+            </div>
+
+
+            <div
+                class="faq-list"
+                id="faqList"
+            >
+
+                <article
+                    class="faq-item"
+                    data-search="order tracking delivery status shipped delivered"
+                >
+
+                    <button
+                        type="button"
+                        class="faq-question"
+                    >
+
+                        <span>
+                            How can I track my order?
+                        </span>
+
+                        <span class="faq-toggle">
+                            +
+                        </span>
+
+                    </button>
+
+                    <div class="faq-answer">
+
+                        <p>
+                            Open My Orders, select the order,
+                            then choose Track Order to view
+                            its current delivery status.
+                        </p>
+
+                        <a href="customer-orders.html">
+                            View My Orders
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <article
+                    class="faq-item"
+                    data-search="booking cancel reschedule provider appointment"
+                >
+
+                    <button
+                        type="button"
+                        class="faq-question"
+                    >
+
+                        <span>
+                            Can I cancel or reschedule a booking?
+                        </span>
+
+                        <span class="faq-toggle">
+                            +
+                        </span>
+
+                    </button>
+
+                    <div class="faq-answer">
+
+                        <p>
+                            Open the booking details page.
+                            Available actions depend on the
+                            current booking status.
+                        </p>
+
+                        <a href="customer-bookings.html">
+                            View My Bookings
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <article
+                    class="faq-item"
+                    data-search="reminder birthday anniversary annual notifications"
+                >
+
+                    <button
+                        type="button"
+                        class="faq-question"
+                    >
+
+                        <span>
+                            How do occasion reminders work?
+                        </span>
+
+                        <span class="faq-toggle">
+                            +
+                        </span>
+
+                    </button>
+
+                    <div class="faq-answer">
+
+                        <p>
+                            Save a recipient and occasion,
+                            choose reminder dates, and Event Box
+                            will use those preferences for your
+                            reminder experience.
+                        </p>
+
+                        <a href="customer-reminders.html">
+                            Manage Reminders
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <article
+                    class="faq-item"
+                    data-search="ai gift recommendation suggestion recipient budget interests"
+                >
+
+                    <button
+                        type="button"
+                        class="faq-question"
+                    >
+
+                        <span>
+                            How do AI gift recommendations work?
+                        </span>
+
+                        <span class="faq-toggle">
+                            +
+                        </span>
+
+                    </button>
+
+                    <div class="faq-answer">
+
+                        <p>
+                            Event Box uses the occasion,
+                            relationship, age, interests and
+                            budget you provide to suggest
+                            suitable gift ideas.
+                        </p>
+
+                        <a href="customer-ai-recommendation.html">
+                            Get Gift Suggestions
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <article
+                    class="faq-item"
+                    data-search="payment card security cvv payment method"
+                >
+
+                    <button
+                        type="button"
+                        class="faq-question"
+                    >
+
+                        <span>
+                            Is my payment information stored?
+                        </span>
+
+                        <span class="faq-toggle">
+                            +
+                        </span>
+
+                    </button>
+
+                    <div class="faq-answer">
+
+                        <p>
+                            The frontend prototype only keeps
+                            safe display information such as
+                            card brand and last four digits.
+                            Full card numbers and CVV should
+                            be handled by the payment gateway.
+                        </p>
+
+                        <a href="customer-payment-methods.html">
+                            Payment Methods
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <article
+                    class="faq-item"
+                    data-search="subscription plus cancel renewal membership"
+                >
+
+                    <button
+                        type="button"
+                        class="faq-question"
+                    >
+
+                        <span>
+                            How do I manage my subscription?
+                        </span>
+
+                        <span class="faq-toggle">
+                            +
+                        </span>
+
+                    </button>
+
+                    <div class="faq-answer">
+
+                        <p>
+                            Open the Subscription page to view
+                            your current plan, renewal setting
+                            and available membership options.
+                        </p>
+
+                        <a href="customer-subscription.html">
+                            Manage Subscription
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <article
+                    class="faq-item"
+                    data-search="refund cancellation return policy order booking"
+                >
+
+                    <button
+                        type="button"
+                        class="faq-question"
+                    >
+
+                        <span>
+                            Where can I find cancellation and refund information?
+                        </span>
+
+                        <span class="faq-toggle">
+                            +
+                        </span>
+
+                    </button>
+
+                    <div class="faq-answer">
+
+                        <p>
+                            Review the Event Box refund and
+                            cancellation policy for information
+                            about eligible orders and bookings.
+                        </p>
+
+                        <a href="customer-refund-cancellation-policy.html">
+                            View Policy
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <article
+                    class="faq-item"
+                    data-search="account profile email password settings notifications"
+                >
+
+                    <button
+                        type="button"
+                        class="faq-question"
+                    >
+
+                        <span>
+                            Where can I update my account settings?
+                        </span>
+
+                        <span class="faq-toggle">
+                            +
+                        </span>
+
+                    </button>
+
+                    <div class="faq-answer">
+
+                        <p>
+                            Your profile information and account
+                            preferences can be managed from
+                            My Account.
+                        </p>
+
+                        <a href="customer-account.html">
+                            My Account
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+
+            <div
+                class="no-results"
+                id="noResults"
+            >
+
+                <h3>
+                    No Help Topics Found
+                </h3>
+
+                <p>
+                    Try another search or contact Event Box support.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- SUPPORT -->
+
+        <section class="support-section">
+
+            <div>
+
+                <span class="section-label">
+                    STILL NEED HELP?
+                </span>
+
+                <h2>
+                    Contact Event Box Support
+                </h2>
+
+                <p>
+                    If you cannot find the answer you need,
+                    send us a message and include any relevant
+                    order or booking number.
+                </p>
+
+            </div>
+
+
+            <a
+                href="customer-contact.html?source=help"
+                class="primary-btn"
+            >
+                Contact Support
+            </a>
+
+        </section>
+
+    </main>
+
+
+    
+
+
+
+
+<script src="../../js/eventbox-core.js?v=billing-1"></script>
+<script src="../../js/eventbox-marketplace.js?v=1-b2"></script>
+<script src="../../js/eventbox-transactions.js?v=booking-2-b2"></script>
+<script src="../customer.js/customer-help.js?v=b2"></script>
+<script src="../../js/eventbox-brand.js?v=navcompact-20261202"></script>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

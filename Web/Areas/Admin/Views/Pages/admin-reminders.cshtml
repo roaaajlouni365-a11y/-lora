@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="../../js/eventbox-server-bridge.js?v=ns-1-b2"></script>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Reminders | Event Box Admin</title>
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../admin.css/admin-reminders.css?v=b2"
+    >
+<link rel="stylesheet" href="../admin.css/admin-shell.css?v=sb-2-b2">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=elora-1">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
+    <link rel="stylesheet" href="../../Share/eventbox-dashboard-theme.css?v=3-b2">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+  <div class="logo sidebar-logo"><h2>Event Box</h2><span>Admin Panel</span></div>
+  <nav class="sidebar-menu sidebar-nav">
+    <a class="nav-item" href="admin-dashboard.html"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+    <a class="nav-item" href="admin-customers.html"><i class="fa-solid fa-users"></i><span>Customers</span></a>
+    <a class="nav-item" href="admin-providers.html?view=shop-owners"><i class="fa-solid fa-shop"></i><span>Shop Owners</span></a>
+    <a class="nav-item" href="admin-products.html"><i class="fa-solid fa-box"></i><span>Products</span></a>
+    <a class="nav-item" href="admin-services.html"><i class="fa-solid fa-bell-concierge"></i><span>Services</span></a>
+    <a class="nav-item" href="admin-orders.html"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span></a>
+    <a class="nav-item" href="admin-bookings.html"><i class="fa-solid fa-calendar-check"></i><span>Bookings</span></a>
+    <a class="nav-item" href="admin-payments.html"><i class="fa-solid fa-credit-card"></i><span>Payments</span></a>
+    <a class="nav-item" href="admin-analytics.html"><i class="fa-solid fa-chart-line"></i><span>Analytics</span></a>
+    <a class="nav-item" href="admin-subscriptions.html"><i class="fa-solid fa-repeat"></i><span>Subscriptions</span></a>
+    <a class="nav-item" href="admin-profile.html"><i class="fa-solid fa-user-shield"></i><span>Profile</span></a>
+    <a class="nav-item" href="admin-settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+  </nav>
+  <button type="button" class="logout-btn" id="logoutBtn"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</button>
+</aside>
+
+
+    <main class="main-content">
+
+        <header class="top-header">
+
+            <div>
+
+                <h1>Reminders</h1>
+
+                <p>
+                    Manage customer occasion reminders and notification schedules.
+                </p>
+
+            </div>
+
+
+            <div class="header-actions">
+
+                <button
+                    type="button"
+                    class="create-btn"
+                    id="createReminderBtn"
+                >
+                    <i class="fa-solid fa-plus"></i>
+                    Add Reminder
+                </button>
+
+
+                <div class="header-admin">
+
+                    <a
+                        href="admin-notifications.html"
+                        class="notification"
+                    >
+                        <i class="fa-regular fa-bell"></i>
+
+                        <span id="headerUnreadCount">
+                            0
+                        </span>
+                    </a>
+
+                    <div class="admin-avatar-small">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+
+                    <div>
+
+                        <h4 id="headerAdminName">
+                            Administrator
+                        </h4>
+
+                        <p>Super Admin</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-clock"></i>
+                </div>
+
+                <div>
+                    <p>Total Reminders</p>
+                    <h3 id="totalReminders">0</h3>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+
+                <div>
+                    <p>Active</p>
+                    <h3 id="activeReminders">0</h3>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-calendar-day"></i>
+                </div>
+
+                <div>
+                    <p>Upcoming 30 Days</p>
+                    <h3 id="upcomingReminders">0</h3>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </div>
+
+                <div>
+                    <p>Sent</p>
+                    <h3 id="sentReminders">0</h3>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="reminders-section">
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>Customer Reminders</h2>
+
+                    <p>
+                        Search and manage reminders for birthdays, anniversaries and events.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="toolbar">
+
+                <div class="search-box">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="text"
+                        id="reminderSearch"
+                        placeholder="Search customer, occasion or title..."
+                    >
+
+                </div>
+
+
+                <select id="typeFilter">
+
+                    <option value="All">
+                        All Occasions
+                    </option>
+
+                    <option value="Birthday">
+                        Birthday
+                    </option>
+
+                    <option value="Anniversary">
+                        Anniversary
+                    </option>
+
+                    <option value="Wedding">
+                        Wedding
+                    </option>
+
+                    <option value="Graduation">
+                        Graduation
+                    </option>
+
+                    <option value="Custom">
+                        Custom
+                    </option>
+
+                </select>
+
+
+                <select id="statusFilter">
+
+                    <option value="All">
+                        All Status
+                    </option>
+
+                    <option value="Active">
+                        Active
+                    </option>
+
+                    <option value="Sent">
+                        Sent
+                    </option>
+
+                    <option value="Paused">
+                        Paused
+                    </option>
+
+                    <option value="Cancelled">
+                        Cancelled
+                    </option>
+
+                </select>
+
+
+                <select id="sortFilter">
+
+                    <option value="Upcoming">
+                        Upcoming First
+                    </option>
+
+                    <option value="Newest">
+                        Newest Created
+                    </option>
+
+                    <option value="Oldest">
+                        Oldest Created
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Reminder</th>
+                            <th>Customer</th>
+                            <th>Occasion</th>
+                            <th>Event Date</th>
+                            <th>Notify Before</th>
+                            <th>Channel</th>
+                            <th>Recurring</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="remindersTableBody">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <div
+                class="empty-state"
+                id="emptyState"
+            >
+
+                <i class="fa-regular fa-clock"></i>
+
+                <h3>No Reminders Found</h3>
+
+                <p>
+                    No reminders match the selected search or filters.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <div
+        class="modal-overlay"
+        id="reminderModal"
+    >
+
+        <div class="modal">
+
+            <div class="modal-header">
+
+                <div>
+
+                    <h2 id="reminderModalTitle">
+                        Add Reminder
+                    </h2>
+
+                    <p>
+                        Create or update a customer occasion reminder.
+                    </p>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="close-btn"
+                    id="closeReminderModal"
+                >
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+            </div>
+
+
+            <div class="form-grid">
+
+                <div class="form-group full-width">
+
+                    <label for="customerSelect">
+                        Customer
+                    </label>
+
+                    <select id="customerSelect">
+
+                        <option value="">
+                            Select customer
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="occasionType">
+                        Occasion
+                    </label>
+
+                    <select id="occasionType">
+
+                        <option value="Birthday">
+                            Birthday
+                        </option>
+
+                        <option value="Anniversary">
+                            Anniversary
+                        </option>
+
+                        <option value="Wedding">
+                            Wedding
+                        </option>
+
+                        <option value="Graduation">
+                            Graduation
+                        </option>
+
+                        <option value="Custom">
+                            Custom
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="reminderTitle">
+                        Reminder Title
+                    </label>
+
+                    <input
+                        type="text"
+                        id="reminderTitle"
+                        maxlength="100"
+                        placeholder="Example: Sarah's Birthday"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="eventDate">
+                        Event Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="eventDate"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="notifyBefore">
+                        Notify Before
+                    </label>
+
+                    <select id="notifyBefore">
+
+                        <option value="1">
+                            1 Day Before
+                        </option>
+
+                        <option value="3">
+                            3 Days Before
+                        </option>
+
+                        <option value="7">
+                            7 Days Before
+                        </option>
+
+                        <option value="14">
+                            14 Days Before
+                        </option>
+
+                        <option value="30">
+                            30 Days Before
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="notificationChannel">
+                        Notification Channel
+                    </label>
+
+                    <select id="notificationChannel">
+
+                        <option value="In-App">
+                            In-App
+                        </option>
+
+                        <option value="Email">
+                            Email
+                        </option>
+
+                        <option value="Both">
+                            In-App + Email
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="reminderStatus">
+                        Status
+                    </label>
+
+                    <select id="reminderStatus">
+
+                        <option value="Active">
+                            Active
+                        </option>
+
+                        <option value="Paused">
+                            Paused
+                        </option>
+
+                        <option value="Cancelled">
+                            Cancelled
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group full-width checkbox-group">
+
+                    <label>
+
+                        <input
+                            type="checkbox"
+                            id="recurring"
+                        >
+
+                        <span>
+                            Repeat this reminder every year
+                        </span>
+
+                    </label>
+
+                </div>
+
+
+                <div class="form-group full-width">
+
+                    <label for="reminderNote">
+                        Note
+                    </label>
+
+                    <textarea
+                        id="reminderNote"
+                        rows="4"
+                        maxlength="300"
+                        placeholder="Optional reminder note..."
+                    ></textarea>
+
+                </div>
+
+            </div>
+
+
+            <div
+                class="form-error"
+                id="formError"
+            >
+            </div>
+
+
+            <button
+                type="button"
+                class="save-btn"
+                id="saveReminderBtn"
+            >
+                <i class="fa-solid fa-floppy-disk"></i>
+                Save Reminder
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div
+        class="modal-overlay"
+        id="deleteModal"
+    >
+
+        <div class="modal small-modal">
+
+            <div class="delete-icon">
+                <i class="fa-solid fa-trash"></i>
+            </div>
+
+            <h2>Delete Reminder?</h2>
+
+            <p>
+                This reminder will be permanently removed.
+            </p>
+
+
+            <div class="delete-actions">
+
+                <button
+                    type="button"
+                    class="cancel-delete-btn"
+                    id="cancelDeleteBtn"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="button"
+                    class="confirm-delete-btn"
+                    id="confirmDeleteBtn"
+                >
+                    Delete
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div
+        class="toast"
+        id="toast"
+    >
+
+        <i class="fa-solid fa-circle-check"></i>
+
+        <span id="toastMessage">
+            Reminder saved successfully.
+        </span>
+
+    </div>
+
+
+    
+
+
+
+
+<script src="../../js/eventbox-core.js?v=billing-1"></script>
+<script src="../../js/eventbox-marketplace.js?v=1-b2"></script>
+<script src="../../js/eventbox-transactions.js?v=booking-2-b2"></script>
+<script src="../admin.js/admin-reminders.js?v=b2"></script>
+<script src="../admin.js/admin-shell.js?v=popup-mode-1-b2"></script>
+<script src="../../js/eventbox-brand.js?v=chat-1"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Calendar | Event Box</title>
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../shopowner.css/shopowner-calendar.css"
+    >
+<link rel="stylesheet" href="../shopowner.css/shopowner-sidebar-unified.css?v=active-blush-20261120">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=9">
+<link rel="stylesheet" href="../shopowner.css/shopowner-studio.css?v=1">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=sidebar-797f82">
+</head>
+
+<body class="shopowner-shell">
+
+    <aside class="sidebar">
+  <div class="logo"><h2>Event Box</h2><span>Shop Owner</span></div>
+  <nav class="sidebar-menu sidebar-nav">
+    <a class="nav-item active" href="shopowner-dashboard.html" aria-current="page"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+    <a class="nav-item" href="shopowner-products.html"><i class="fa-solid fa-box"></i><span>Products</span></a>
+    <a class="nav-item" href="shopowner-inventory.html"><i class="fa-solid fa-warehouse"></i><span>Inventory</span></a>
+    <a class="nav-item" href="shopowner-categories.html"><i class="fa-solid fa-layer-group"></i><span>Categories</span></a>
+    <a class="nav-item" href="shopowner-orders.html"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span></a>
+    <a class="nav-item" href="shopowner-reviews.html"><i class="fa-solid fa-star"></i><span>Reviews</span></a>
+    <a class="nav-item" href="shopowner-notifications.html"><i class="fa-solid fa-bell"></i><span>Notifications</span></a>
+    <a class="nav-item" href="shopowner-subscription.html"><i class="fa-solid fa-repeat"></i><span>Subscription</span></a>
+    <a class="nav-item" href="shopowner-profile.html"><i class="fa-solid fa-user"></i><span>Profile</span></a>
+  </nav>
+  <button type="button" id="logoutBtn" class="logout-btn">Logout</button>
+</aside>
+
+
+    <main class="main-content">
+
+        <header class="top-header">
+
+            <div class="header-left">
+
+                <a
+                    href="shopowner-bookings.html"
+                    class="back-btn"
+                >
+                    <i class="fa-solid fa-arrow-left"></i>
+                </a>
+
+                <div>
+                    <h1>Booking Calendar</h1>
+                    <p>
+                        View your service bookings by date.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="owner-info">
+
+                <div class="notification">
+                    <i class="fa-regular fa-bell"></i>
+                    <span>2</span>
+                </div>
+
+                <div class="owner-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <div>
+                    <h4 id="ownerName">Shop Owner</h4>
+                    <p>Vendor</p>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <section class="calendar-container">
+
+            <div class="summary-grid">
+
+                <div class="summary-card">
+
+                    <div class="summary-icon">
+                        <i class="fa-solid fa-calendar-check"></i>
+                    </div>
+
+                    <div>
+                        <span>Total Bookings</span>
+                        <h3 id="totalBookings">0</h3>
+                    </div>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <div class="summary-icon">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+
+                    <div>
+                        <span>Today's Bookings</span>
+                        <h3 id="todayBookings">0</h3>
+                    </div>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <div class="summary-icon">
+                        <i class="fa-solid fa-calendar-day"></i>
+                    </div>
+
+                    <div>
+                        <span>This Month</span>
+                        <h3 id="monthBookings">0</h3>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="content-grid">
+
+                <div class="calendar-card">
+
+                    <div class="calendar-header">
+
+                        <button
+                            class="calendar-nav-btn"
+                            id="previousMonthBtn"
+                        >
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+
+
+                        <div class="calendar-title">
+
+                            <h2 id="calendarMonth">
+                                October 2026
+                            </h2>
+
+                            <button
+                                type="button"
+                                id="todayBtn"
+                            >
+                                Today
+                            </button>
+
+                        </div>
+
+
+                        <button
+                            class="calendar-nav-btn"
+                            id="nextMonthBtn"
+                        >
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+
+                    </div>
+
+
+                    <div class="weekdays">
+
+                        <div>Sun</div>
+                        <div>Mon</div>
+                        <div>Tue</div>
+                        <div>Wed</div>
+                        <div>Thu</div>
+                        <div>Fri</div>
+                        <div>Sat</div>
+
+                    </div>
+
+
+                    <div
+                        class="calendar-grid"
+                        id="calendarGrid"
+                    >
+                    </div>
+
+                </div>
+
+
+                <div class="side-panel">
+
+                    <div class="panel-card">
+
+                        <div class="panel-header">
+
+                            <div>
+                                <h2>Selected Date</h2>
+                                <p id="selectedDateText">
+                                    Select a day from the calendar.
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <div
+                            class="selected-bookings"
+                            id="selectedBookings"
+                        >
+
+                            <div class="empty-bookings">
+
+                                <i class="fa-regular fa-calendar"></i>
+
+                                <p>
+                                    No date selected.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="panel-card">
+
+                        <div class="panel-header">
+
+                            <div>
+                                <h2>Calendar Legend</h2>
+                                <p>
+                                    Booking status colors.
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="legend-list">
+
+                            <div class="legend-item">
+
+                                <span class="legend-dot pending"></span>
+
+                                <span>Pending</span>
+
+                            </div>
+
+
+                            <div class="legend-item">
+
+                                <span class="legend-dot confirmed"></span>
+
+                                <span>Confirmed</span>
+
+                            </div>
+
+
+                            <div class="legend-item">
+
+                                <span class="legend-dot completed"></span>
+
+                                <span>Completed</span>
+
+                            </div>
+
+
+                            <div class="legend-item">
+
+                                <span class="legend-dot cancelled"></span>
+
+                                <span>Cancelled</span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <div
+        class="modal-overlay"
+        id="bookingModal"
+    >
+
+        <div class="modal">
+
+            <div class="modal-header">
+
+                <div>
+                    <h2>Booking Details</h2>
+                    <p id="modalBookingId">
+                        Booking #
+                    </p>
+                </div>
+
+                <button
+                    class="close-btn"
+                    id="closeModalBtn"
+                >
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+            </div>
+
+
+            <div class="modal-service">
+
+                <div class="service-icon">
+                    <i class="fa-solid fa-bell-concierge"></i>
+                </div>
+
+                <div>
+                    <span>Service</span>
+                    <h3 id="modalService">
+                        -
+                    </h3>
+                </div>
+
+            </div>
+
+
+            <div class="modal-details">
+
+                <div>
+                    <span>Customer</span>
+                    <strong id="modalCustomer">-</strong>
+                </div>
+
+                <div>
+                    <span>Date</span>
+                    <strong id="modalDate">-</strong>
+                </div>
+
+                <div>
+                    <span>Time</span>
+                    <strong id="modalTime">-</strong>
+                </div>
+
+                <div>
+                    <span>Status</span>
+                    <strong id="modalStatus">-</strong>
+                </div>
+
+            </div>
+
+
+            <a
+                href="shopowner-reviews.html"
+                class="details-btn"
+                id="bookingDetailsBtn"
+            >
+                View Full Details
+            </a>
+
+        </div>
+
+    </div>
+
+
+    
+
+
+
+
+
+
+<script src="../../js/eventbox-core.js?v=popup-20261103"></script>
+<script src="../../js/eventbox-marketplace.js?v=1"></script>
+<script src="../../js/eventbox-transactions.js?v=1"></script>
+<script src="../shopowner.js/shopowner-calendar.js"></script>
+<script src="../shopowner.js/shopowner-profile-header.js?v=1"></script>
+<script src="../shopowner.js/shopowner-shell.js?v=shopowner-nav-unified-20261105"></script>
+<script src="../../js/eventbox-brand.js?v=5"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

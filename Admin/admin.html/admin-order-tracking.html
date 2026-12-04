@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Order Tracking | Event Box Admin</title>
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../admin.css/admin-order-tracking.css"
+    >
+<link rel="stylesheet" href="../admin.css/admin-shell.css?v=1">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=9">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=sidebar-797f82">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+  <div class="logo sidebar-logo"><h2>Event Box</h2><span>Admin Panel</span></div>
+  <nav class="sidebar-menu sidebar-nav">
+    <a class="nav-item" href="admin-dashboard.html"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+    <a class="nav-item" href="admin-customers.html"><i class="fa-solid fa-users"></i><span>Customers</span></a>
+    <a class="nav-item" href="admin-providers.html?view=shop-owners"><i class="fa-solid fa-shop"></i><span>Shop Owners</span></a>
+    <a class="nav-item" href="admin-products.html"><i class="fa-solid fa-box"></i><span>Products</span></a>
+    <a class="nav-item" href="admin-services.html"><i class="fa-solid fa-bell-concierge"></i><span>Services</span></a>
+    <a class="nav-item" href="admin-orders.html"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span></a>
+    <a class="nav-item" href="admin-bookings.html"><i class="fa-solid fa-calendar-check"></i><span>Bookings</span></a>
+    <a class="nav-item" href="admin-payments.html"><i class="fa-solid fa-credit-card"></i><span>Payments</span></a>
+    <a class="nav-item" href="admin-analytics.html"><i class="fa-solid fa-chart-line"></i><span>Analytics</span></a>
+    <a class="nav-item" href="admin-subscriptions.html"><i class="fa-solid fa-repeat"></i><span>Subscriptions</span></a>
+    <a class="nav-item" href="admin-profile.html"><i class="fa-solid fa-user-shield"></i><span>Profile</span></a>
+    <a class="nav-item" href="admin-settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+  </nav>
+  <button type="button" class="logout-btn" id="logoutBtn"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</button>
+</aside>
+
+
+    <main class="main-content">
+
+        <header class="top-header">
+
+            <div class="header-left">
+
+                <a
+                    href="admin-orders.html"
+                    class="back-btn"
+                >
+                    <i class="fa-solid fa-arrow-left"></i>
+                </a>
+
+                <div>
+
+                    <h1>Order Tracking</h1>
+
+                    <p>
+                        Monitor order progress and delivery status.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="header-admin">
+
+                <a
+                    href="admin-notifications.html"
+                    class="notification"
+                >
+                    <i class="fa-regular fa-bell"></i>
+                    <span>3</span>
+                </a>
+
+                <div class="admin-avatar-small">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+
+                <div>
+
+                    <h4 id="headerAdminName">
+                        Administrator
+                    </h4>
+
+                    <p>Super Admin</p>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <section
+            class="tracking-content"
+            id="trackingContent"
+        >
+
+            <div class="order-header-card">
+
+                <div>
+
+                    <div class="badge-row">
+
+                        <span
+                            class="status-badge"
+                            id="orderStatus"
+                        >
+                            Pending
+                        </span>
+
+                        <span
+                            class="payment-badge"
+                            id="paymentStatus"
+                        >
+                            Pending
+                        </span>
+
+                    </div>
+
+
+                    <h2 id="orderNumber">
+                        Order #-
+                    </h2>
+
+
+                    <p id="orderDate">
+                        -
+                    </p>
+
+                </div>
+
+
+                <div class="header-actions">
+
+                    <a
+                        href="#"
+                        class="details-btn"
+                        id="detailsBtn"
+                    >
+                        <i class="fa-solid fa-eye"></i>
+                        Order Details
+                    </a>
+
+                    <button
+                        type="button"
+                        class="update-btn"
+                        id="updateTrackingBtn"
+                    >
+                        <i class="fa-solid fa-pen"></i>
+                        Update Tracking
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <section class="summary-grid">
+
+                <div class="summary-card">
+
+                    <span>Customer</span>
+
+                    <strong id="customerName">
+                        -
+                    </strong>
+
+                    <small id="customerPhone">
+                        -
+                    </small>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <span>Shop Owner</span>
+
+                    <strong id="providerName">
+                        -
+                    </strong>
+
+                    <small id="providerId">
+                        -
+                    </small>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <span>Tracking Number</span>
+
+                    <strong id="trackingNumber">
+                        Not assigned
+                    </strong>
+
+                    <small>
+                        Shipment reference
+                    </small>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <span>Delivery Address</span>
+
+                    <strong id="deliveryCity">
+                        -
+                    </strong>
+
+                    <small id="deliveryAddress">
+                        -
+                    </small>
+
+                </div>
+
+            </section>
+
+
+            <section class="tracking-layout">
+
+                <div class="card timeline-card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <h2>Order Progress</h2>
+
+                            <p>
+                                Current order and delivery progress.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        class="timeline"
+                        id="timeline"
+                    >
+                    </div>
+
+                </div>
+
+
+                <div class="side-column">
+
+                    <div class="card current-status-card">
+
+                        <div class="card-header">
+
+                            <div>
+                                <h2>Current Status</h2>
+
+                                <p>
+                                    Latest order state.
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="current-status">
+
+                            <div
+                                class="current-status-icon"
+                                id="currentStatusIcon"
+                            >
+                                <i class="fa-solid fa-clock"></i>
+                            </div>
+
+
+                            <h3 id="currentStatusTitle">
+                                Pending
+                            </h3>
+
+
+                            <p id="currentStatusDescription">
+                                The order is waiting for confirmation.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="card delivery-card">
+
+                        <div class="card-header">
+
+                            <div>
+                                <h2>Delivery Details</h2>
+
+                                <p>
+                                    Shipping and destination information.
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="detail-list">
+
+                            <div class="detail-row">
+
+                                <span>Tracking Number</span>
+
+                                <strong id="detailTracking">
+                                    -
+                                </strong>
+
+                            </div>
+
+
+                            <div class="detail-row">
+
+                                <span>City</span>
+
+                                <strong id="detailCity">
+                                    -
+                                </strong>
+
+                            </div>
+
+
+                            <div class="detail-row">
+
+                                <span>Address</span>
+
+                                <strong id="detailAddress">
+                                    -
+                                </strong>
+
+                            </div>
+
+
+                            <div class="detail-row">
+
+                                <span>Estimated Delivery</span>
+
+                                <strong id="estimatedDelivery">
+                                    -
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <section class="card history-card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h2>Tracking History</h2>
+
+                        <p>
+                            Administrative status changes for this order.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="history-list"
+                    id="historyList"
+                >
+                </div>
+
+
+                <div
+                    class="empty-history"
+                    id="emptyHistory"
+                >
+                    No tracking history available.
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <section
+            class="not-found"
+            id="notFound"
+        >
+
+            <i class="fa-solid fa-location-dot"></i>
+
+            <h2>Order Not Found</h2>
+
+            <p>
+                The requested order could not be found.
+            </p>
+
+            <a href="admin-orders.html">
+                Back to Orders
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <div
+        class="modal-overlay"
+        id="trackingModal"
+    >
+
+        <div class="modal">
+
+            <div class="modal-header">
+
+                <div>
+
+                    <h2>Update Tracking</h2>
+
+                    <p id="modalOrderNumber">
+                        Order #-
+                    </p>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="close-btn"
+                    id="closeTrackingModal"
+                >
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="newTrackingStatus">
+                    Order Status
+                </label>
+
+                <select id="newTrackingStatus">
+
+                    <option value="Pending">
+                        Pending
+                    </option>
+
+                    <option value="Confirmed">
+                        Confirmed
+                    </option>
+
+                    <option value="Processing">
+                        Processing
+                    </option>
+
+                    <option value="Shipped">
+                        Shipped
+                    </option>
+
+                    <option value="Delivered">
+                        Delivered
+                    </option>
+
+                    <option value="Cancelled">
+                        Cancelled
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="newTrackingNumber">
+                    Tracking Number
+                </label>
+
+                <input
+                    type="text"
+                    id="newTrackingNumber"
+                    placeholder="Example: EB-TRK-10002"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="estimatedDeliveryInput">
+                    Estimated Delivery
+                </label>
+
+                <input
+                    type="date"
+                    id="estimatedDeliveryInput"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="trackingNote">
+                    Tracking Note
+                </label>
+
+                <textarea
+                    id="trackingNote"
+                    rows="4"
+                    maxlength="300"
+                    placeholder="Example: Package handed to delivery partner."
+                ></textarea>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="save-btn"
+                id="saveTrackingBtn"
+            >
+                <i class="fa-solid fa-floppy-disk"></i>
+                Save Tracking Update
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div
+        class="toast"
+        id="toast"
+    >
+
+        <i class="fa-solid fa-circle-check"></i>
+
+        <span id="toastMessage">
+            Tracking updated successfully.
+        </span>
+
+    </div>
+
+
+    
+
+
+
+
+<script src="../../js/eventbox-core.js?v=popup-20261103"></script>
+<script src="../../js/eventbox-marketplace.js?v=1"></script>
+<script src="../../js/eventbox-transactions.js?v=1"></script>
+<script src="../admin.js/admin-order-tracking.js"></script>
+<script src="../admin.js/admin-shell.js?v=admin-notification-badge-20261105"></script>
+<script src="../../js/eventbox-brand.js?v=5"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

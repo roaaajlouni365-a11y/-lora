@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="../../js/eventbox-server-bridge.js?v=ns-1-b2"></script>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Admin Profile | Event Box</title>
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../admin.css/admin-profile.css?v=ap-3-b2"
+    >
+<link rel="stylesheet" href="../admin.css/admin-shell.css?v=sb-2-b2">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=elora-1">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
+    <link rel="stylesheet" href="../../Share/eventbox-dashboard-theme.css?v=3-b2">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+  <div class="logo sidebar-logo"><h2>Event Box</h2><span>Admin Panel</span></div>
+  <nav class="sidebar-menu sidebar-nav">
+    <a class="nav-item" href="admin-dashboard.html"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+    <a class="nav-item" href="admin-customers.html"><i class="fa-solid fa-users"></i><span>Customers</span></a>
+    <a class="nav-item" href="admin-providers.html?view=shop-owners"><i class="fa-solid fa-shop"></i><span>Shop Owners</span></a>
+    <a class="nav-item" href="admin-products.html"><i class="fa-solid fa-box"></i><span>Products</span></a>
+    <a class="nav-item" href="admin-services.html"><i class="fa-solid fa-bell-concierge"></i><span>Services</span></a>
+    <a class="nav-item" href="admin-orders.html"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span></a>
+    <a class="nav-item" href="admin-bookings.html"><i class="fa-solid fa-calendar-check"></i><span>Bookings</span></a>
+    <a class="nav-item" href="admin-payments.html"><i class="fa-solid fa-credit-card"></i><span>Payments</span></a>
+    <a class="nav-item" href="admin-analytics.html"><i class="fa-solid fa-chart-line"></i><span>Analytics</span></a>
+    <a class="nav-item" href="admin-subscriptions.html"><i class="fa-solid fa-repeat"></i><span>Subscriptions</span></a>
+    <a class="nav-item" href="admin-profile.html"><i class="fa-solid fa-user-shield"></i><span>Profile</span></a>
+    <a class="nav-item" href="admin-settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+  </nav>
+  <button type="button" class="logout-btn" id="logoutBtn"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</button>
+</aside>
+
+
+    <main class="main-content ap-main">
+
+        <header class="top-header">
+
+            <div>
+                <span class="ap-title-icon" aria-hidden="true"><i class="fa-regular fa-user"></i></span><div class="ap-title"><h1>My Profile</h1><p class="ap-sub">View and manage your account information.</p></div>
+            </div>
+
+
+            <div class="header-admin">
+
+                <a
+                    href="admin-notifications.html"
+                    class="notification"
+                >
+                    <i class="fa-regular fa-bell"></i>
+                    <span>3</span>
+                </a>
+
+
+                <div class="admin-avatar-small">
+                    <span id="headerInitials">
+                        EA
+                    </span>
+                </div>
+
+
+                <div>
+
+                    <h4 id="headerAdminName">
+                        Event Box Admin
+                    </h4>
+
+                    <p id="headerAdminRole">
+                        Super Admin
+                    </p>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <section class="profile-layout">
+
+            <aside class="profile-card ap-card"><div class="ap-banner" aria-hidden="true"></div>
+
+                <div
+                    class="profile-avatar"
+                    id="profileAvatar"
+                >
+                    EA
+                </div>
+
+
+                <h2 id="profileName">
+                    Event Box Admin
+                </h2>
+
+
+                <p
+                    class="profile-role"
+                    id="profileRole"
+                >
+                    Super Admin
+                </p>
+
+
+                <p class="ap-tagline">Event Box account</p>
+
+
+                <div class="profile-divider"></div>
+
+
+                <div class="profile-detail">
+
+                    <div class="detail-icon">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+
+                    <div>
+                        <span>Email</span>
+
+                        <strong id="profileEmail">
+                            admin@@eventbox.com
+                        </strong>
+                    </div>
+
+                </div>
+
+
+                <div class="profile-detail">
+
+                    <div class="detail-icon">
+                        <i class="fa-solid fa-phone"></i>
+                    </div>
+
+                    <div>
+                        <span>Phone</span>
+
+                        <strong id="profilePhone">
+                            0790000000
+                        </strong>
+                    </div>
+
+                </div>
+
+
+                <div class="profile-detail">
+
+                    <div class="detail-icon">
+                        <i class="fa-solid fa-calendar"></i>
+                    </div>
+
+                    <div>
+                        <span>Member Since</span>
+
+                        <strong id="profileCreated">
+                            -
+                        </strong>
+                    </div>
+
+                </div><div class="ap-status-row"><span>Account Status</span><span class="ap-active">Active</span></div>
+
+            </aside>
+
+
+            <div class="profile-content">
+
+                <section class="content-card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <h2>Account Information</h2><p>Update your personal details.</p>
+
+                        </div>
+
+
+                        <button
+                            type="button"
+                            class="edit-btn"
+                            id="editProfileBtn"
+                        >
+                            <i class="fa-solid fa-pen"></i>
+                            Edit Profile
+                        </button>
+
+                    </div>
+
+
+                    <form id="profileForm">
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+
+                                <label for="fullName">
+                                    Full Name
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="fullName"
+                                    disabled
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="email">
+                                    Email Address
+                                </label>
+
+                                <input
+                                    type="email"
+                                    id="email"
+                                    disabled
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="phone">
+                                    Phone Number
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="phone"
+                                    disabled
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="role">
+                                    Role
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="role"
+                                    disabled
+                                >
+
+                            </div>
+
+
+                            <div class="form-group full-width">
+
+                                <label for="bio">
+                                    Bio
+                                </label>
+
+                                <textarea
+                                    id="bio"
+                                    rows="5"
+                                    maxlength="300"
+                                    disabled
+                                ></textarea>
+
+                                <small>
+                                    Maximum 300 characters
+                                </small>
+
+                            </div>
+
+                        </div>
+
+
+                        <div
+                            class="form-actions"
+                            id="profileActions"
+                        >
+
+                            <button
+                                type="button"
+                                class="cancel-btn"
+                                id="cancelProfileBtn"
+                            >
+                                Cancel
+                            </button>
+
+
+                            <button
+                                type="submit"
+                                class="save-btn"
+                            >
+                                <i class="fa-solid fa-floppy-disk"></i>
+                                Save Changes
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+
+                <section class="content-card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <h2>Account Security</h2><p>Keep your account secure.</p>
+
+                        </div>
+
+                    </div>
+
+
+                    <details class="ap-password"><summary><i class="fa-solid fa-lock" aria-hidden="true"></i> Change Password <i class="fa-solid fa-chevron-right ap-chev" aria-hidden="true"></i></summary><form id="passwordForm">
+
+                        <div class="form-grid">
+
+                            <div class="form-group full-width">
+
+                                <label for="currentPassword">
+                                    Current Password
+                                </label>
+
+                                <div class="password-wrapper">
+
+                                    <input
+                                        type="password"
+                                        id="currentPassword"
+                                        placeholder="Enter current password"
+                                    >
+
+                                    <button
+                                        type="button"
+                                        class="password-toggle"
+                                        data-target="currentPassword"
+                                    >
+                                        <i class="fa-regular fa-eye"></i>
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="newPassword">
+                                    New Password
+                                </label>
+
+                                <div class="password-wrapper">
+
+                                    <input
+                                        type="password"
+                                        id="newPassword"
+                                        placeholder="Minimum 8 characters"
+                                    >
+
+                                    <button
+                                        type="button"
+                                        class="password-toggle"
+                                        data-target="newPassword"
+                                    >
+                                        <i class="fa-regular fa-eye"></i>
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="confirmPassword">
+                                    Confirm Password
+                                </label>
+
+                                <div class="password-wrapper">
+
+                                    <input
+                                        type="password"
+                                        id="confirmPassword"
+                                        placeholder="Confirm new password"
+                                    >
+
+                                    <button
+                                        type="button"
+                                        class="password-toggle"
+                                        data-target="confirmPassword"
+                                    >
+                                        <i class="fa-regular fa-eye"></i>
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div
+                            class="form-error"
+                            id="passwordError"
+                        ></div>
+
+
+                        <div class="security-actions">
+
+                            <button
+                                type="submit"
+                                class="save-btn"
+                            >
+                                <i class="fa-solid fa-lock"></i>
+                                Update Password
+                            </button>
+
+                        </div>
+
+                    </form></details>
+
+                </section>
+
+
+                <section class="content-card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <h2>Access Overview</h2><p>Security and administrator access.</p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="account-grid">
+
+                        <div class="account-item">
+
+                            <div class="account-icon active">
+                                <i class="fa-solid fa-circle-check"></i>
+                            </div>
+
+                            <div>
+                                <span>Account Status</span>
+                                <strong>Active</strong>
+                            </div>
+
+                        </div>
+
+
+                        <div class="account-item">
+
+                            <div class="account-icon">
+                                <i class="fa-solid fa-key"></i>
+                            </div>
+
+                            <div>
+                                <span>Permission Level</span>
+                                <strong id="permissionLevel">
+                                    Full Access
+                                </strong>
+                            </div>
+
+                        </div>
+
+
+                        <div class="account-item">
+
+                            <div class="account-icon">
+                                <i class="fa-solid fa-clock-rotate-left"></i>
+                            </div>
+
+                            <div>
+                                <span>Last Login</span>
+                                <strong id="lastLogin">
+                                    -
+                                </strong>
+                            </div>
+
+                        </div>
+
+
+                        <div class="account-item">
+
+                            <div class="account-icon">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </div>
+
+                            <div>
+                                <span>Password</span>
+                                <strong>Protected</strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <div
+        class="toast"
+        id="toast"
+    >
+
+        <i class="fa-solid fa-circle-check"></i>
+
+        <span id="toastMessage">
+            Changes saved successfully.
+        </span>
+
+    </div>
+
+
+    
+
+
+
+
+<script src="../../js/eventbox-core.js?v=billing-1"></script>
+<script src="../../js/eventbox-marketplace.js?v=1-b2"></script>
+<script src="../../js/eventbox-transactions.js?v=booking-2-b2"></script>
+<script src="../admin.js/admin-profile.js?v=b2"></script>
+<script src="../admin.js/admin-shell.js?v=popup-mode-1-b2"></script>
+<script src="../../js/eventbox-brand.js?v=chat-1"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Event Box | Shop Owner Dashboard
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="../shopowner.css/shopowner-dashboard.css"
+    >
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../shopowner.css/shopowner-sidebar-unified.css?v=active-blush-20261120">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=9">
+<link rel="stylesheet" href="../shopowner.css/shopowner-studio.css?v=1">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=sidebar-797f82">
+    <link rel="stylesheet" href="../shopowner.css/shopowner-dashboard-refresh.css?v=remove-global-search-20261121">
+</head>
+
+<body class="shopowner-shell">
+
+    <div class="dashboard-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+  <div class="logo"><h2>Event Box</h2><span>Shop Owner</span></div>
+  <nav class="sidebar-menu sidebar-nav">
+    <a class="nav-item active" href="shopowner-dashboard.html" aria-current="page"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+    <a class="nav-item" href="shopowner-products.html"><i class="fa-solid fa-box"></i><span>Products</span></a>
+    <a class="nav-item" href="shopowner-inventory.html"><i class="fa-solid fa-warehouse"></i><span>Inventory</span></a>
+    <a class="nav-item" href="shopowner-categories.html"><i class="fa-solid fa-layer-group"></i><span>Categories</span></a>
+    <a class="nav-item" href="shopowner-orders.html"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span></a>
+    <a class="nav-item" href="shopowner-reviews.html"><i class="fa-solid fa-star"></i><span>Reviews</span></a>
+    <a class="nav-item" href="shopowner-notifications.html"><i class="fa-solid fa-bell"></i><span>Notifications</span></a>
+    <a class="nav-item" href="shopowner-subscription.html"><i class="fa-solid fa-repeat"></i><span>Subscription</span></a>
+    <a class="nav-item" href="shopowner-profile.html"><i class="fa-solid fa-user"></i><span>Profile</span></a>
+  </nav>
+  <button type="button" id="logoutBtn" class="logout-btn">Logout</button>
+</aside>
+
+
+        <!-- Main Content -->
+        <main class="dashboard-main shop-dashboard-main">
+            <header class="dashboard-topbar">
+                <div class="owner-profile">
+                    <a href="shopowner-notifications.html" class="notification" aria-label="Notifications" title="Notifications">
+                        <i class="fa-regular fa-bell" aria-hidden="true"></i><span hidden></span>
+                    </a>
+                    <div class="owner-avatar" aria-hidden="true">S</div>
+                    <div class="owner-copy">
+                        <strong id="ownerName">Shop Owner</strong>
+                        <span>Event Box Partner</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-down profile-chevron" aria-hidden="true"></i>
+                </div>
+            </header>
+
+            <section class="dashboard-welcome">
+                <div class="welcome-copy">
+                    <p class="welcome-label">WELCOME BACK!</p>
+                    <h1>Shop Dashboard</h1>
+                </div>
+            </section>
+
+            <section class="dashboard-stats" aria-label="Shop summary">
+                <article class="sales-feature-card">
+                    <div class="feature-card-heading"><i class="fa-solid fa-chart-column" aria-hidden="true"></i><span>Total Sales</span></div>
+                    <strong id="totalSales">—</strong>
+                    <div class="feature-card-footer">
+                        <span class="sales-caption">Delivered orders</span>
+                        <label class="sales-period-label"><span class="visually-hidden">Sales period</span><select id="salesPeriod"><option value="this-month">This Month</option><option value="last-month">Last Month</option><option value="all-time">All Time</option></select></label>
+                    </div>
+                </article>
+
+                <article class="stat-card dashboard-stat-card small-stat-card">
+                    <div class="small-stat-heading"><span class="stat-icon"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i></span><span>Total Orders</span></div>
+                    <strong id="totalOrders">—</strong>
+                    <span class="metric-chip">Orders placed</span>
+                </article>
+
+                <article class="stat-card dashboard-stat-card small-stat-card">
+                    <div class="small-stat-heading"><span class="stat-icon"><i class="fa-solid fa-cube" aria-hidden="true"></i></span><span>Total Products</span></div>
+                    <strong id="totalProducts">—</strong>
+                    <span class="metric-chip">Active products</span>
+                </article>
+
+                <article class="stat-card dashboard-stat-card small-stat-card pending-stat-card">
+                    <div class="small-stat-heading"><span class="stat-icon"><i class="fa-solid fa-box" aria-hidden="true"></i></span><span>Pending Orders</span></div>
+                    <strong id="pendingOrders">—</strong>
+                    <a href="shopowner-orders.html" class="metric-chip metric-action">Review orders <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                </article>
+            </section>
+
+            <section class="dashboard-middle-grid" aria-label="Revenue and top selling products">
+                <article class="dashboard-panel revenue-panel">
+                    <div class="dashboard-panel-header">
+                        <div class="panel-title"><span class="panel-symbol"><i class="fa-solid fa-chart-column" aria-hidden="true"></i></span><div><h2>Revenue Analytics</h2><p>Completed order revenue</p></div></div>
+                        <div class="revenue-tabs" role="group" aria-label="Revenue chart period">
+                            <button type="button" data-sales-range="weekly">Weekly</button>
+                            <button type="button" data-sales-range="monthly" class="active" aria-pressed="true">Monthly</button>
+                            <button type="button" data-sales-range="yearly">Yearly</button>
+                        </div>
+                    </div>
+                    <div class="revenue-total"><strong id="analyticsRevenueTotal">—</strong><span>in selected period</span></div>
+                    <div class="revenue-chart" id="revenueChart" role="img" aria-label="Revenue chart"><div class="chart-empty">Loading revenue data…</div></div>
+                </article>
+
+                <div class="dashboard-right-stack">
+                    <article class="dashboard-panel top-products-panel">
+                        <div class="dashboard-panel-header">
+                            <div class="panel-title"><span class="panel-symbol"><i class="fa-solid fa-crown" aria-hidden="true"></i></span><div><h2>Top Selling Products</h2><p>Based on completed orders</p></div></div>
+                        </div>
+                        <ul class="top-products-list" id="topSellingProducts"><li class="top-products-empty">Loading product data…</li></ul>
+                    </article>
+
+                    <article class="dashboard-panel order-status-panel">
+                        <div class="dashboard-panel-header">
+                            <div class="panel-title"><span class="panel-symbol"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i></span><div><h2>Orders by Status</h2><p>Current order breakdown</p></div></div>
+                        </div>
+                        <ul class="order-status-list" id="orderStatusList"><li class="order-status-empty">Loading order data…</li></ul>
+                    </article>
+                </div>
+            </section>
+
+            <section class="dashboard-bottom-grid">
+                <article class="dashboard-panel recent-orders-panel">
+                    <div class="dashboard-panel-header">
+                        <div class="panel-title"><span class="panel-symbol"><i class="fa-regular fa-clock" aria-hidden="true"></i></span><div><h2>Recent Orders</h2><p>Your latest customer orders</p></div></div>
+                        <a href="shopowner-orders.html" class="view-all-link">View All <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                    </div>
+                    <div class="orders-table-wrapper">
+                        <table class="orders-table">
+                            <thead><tr><th>Order ID</th><th>Customer</th><th>Total</th><th>Status</th><th>Date</th></tr></thead>
+                            <tbody id="recentOrdersTable"><tr class="empty-row"><td colspan="5">Loading order data…</td></tr></tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <article class="dashboard-panel quick-actions-panel">
+                    <div class="dashboard-panel-header"><div class="panel-title"><span class="panel-symbol"><i class="fa-solid fa-bolt" aria-hidden="true"></i></span><div><h2>Quick Actions</h2><p>Common shop tasks</p></div></div></div>
+                    <div class="quick-actions">
+                        <a class="quick-action" href="shopowner-add-product.html"><span><i class="fa-solid fa-plus" aria-hidden="true"></i></span><strong>Add Product</strong></a>
+                        <a class="quick-action" href="shopowner-products.html"><span><i class="fa-solid fa-box" aria-hidden="true"></i></span><strong>Manage Products</strong></a>
+                        <a class="quick-action" href="shopowner-orders.html"><span><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i></span><strong>View Orders</strong></a>
+                        <a class="quick-action" href="shopowner-categories.html"><span><i class="fa-solid fa-border-all" aria-hidden="true"></i></span><strong>Categories</strong></a>
+                    </div>
+                </article>
+            </section>
+
+        </main>
+
+    </div>
+
+
+    
+
+
+
+
+
+
+
+
+<script src="../../js/eventbox-core.js?v=popup-20261103"></script>
+<script src="../../js/eventbox-marketplace.js?v=1"></script>
+<script src="../../js/eventbox-transactions.js?v=1"></script>
+<script src="../shopowner.js/shopowner-product-repository.js?v=2"></script>
+<script src="../shopowner.js/shopowner-order-repository.js?v=1"></script>
+<script src="../shopowner.js/shopowner-dashboard.js?v=remove-global-search-20261121"></script>
+<script src="../shopowner.js/shopowner-profile-header.js?v=1"></script>
+<script src="../shopowner.js/shopowner-shell.js?v=shopowner-nav-unified-20261105"></script>
+<script src="../../js/eventbox-brand.js?v=5"></script>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

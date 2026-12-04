@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<script src="../../js/eventbox-server-bridge.js?v=ns-1-b2"></script>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Event Box | My Bookings</title>
+
+    <link
+        rel="stylesheet"
+        href="../customer.css/customer-bookings.css?v=account-2-b2"
+    >
+
+<link rel="stylesheet" href="../customer.css/customer-navbar-clean.css?v=elora-6">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=navcompact-20261202">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../customer.css/customer-navbar-unified.css?v=unified-20261202"></head>
+
+<body>
+
+@await Html.PartialAsync("~/Areas/Customer/Views/Shared/_CustomerNavbar.cshtml")
+
+    
+
+
+    <main class="account-page">
+        <section class="profile-layout">
+            <aside class="profile-menu account-side" aria-label="My account">
+                <h2 class="account-side-title">My Account</h2>
+                <a href="customer-profile.html"><i class="fa-solid fa-user" aria-hidden="true"></i><span>My Profile</span></a>
+                <a href="customer-orders.html"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i><span>My Orders</span></a>
+                <a href="customer-bookings.html" class="active" aria-current="page"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i><span>My Bookings</span></a>
+                <a href="customer-coordinator-messages.html"><i class="fa-solid fa-comments" aria-hidden="true"></i><span>Messages</span></a>
+                <a href="customer-reminders.html"><i class="fa-solid fa-bell" aria-hidden="true"></i><span>Reminders</span></a>
+                <a href="customer-recipients.html"><i class="fa-solid fa-user-group" aria-hidden="true"></i><span>Recipients</span></a>
+                <a href="customer-subscription.html"><i class="fa-solid fa-rotate" aria-hidden="true"></i><span>Subscription</span></a>
+                <a href="customer-payment-methods.html"><i class="fa-solid fa-credit-card" aria-hidden="true"></i><span>Payment Methods</span></a>
+                <a href="customer-settings.html"><i class="fa-solid fa-gear" aria-hidden="true"></i><span>Settings</span></a>
+            </aside>
+            <section class="bookings-card">
+                <div class="bookings-head">
+                    <div>
+                        <h1>My Bookings</h1>
+                        <p>Manage your event service bookings and track their status.</p>
+                    </div>
+                    <a href="customer-coordinators.html" class="explore-btn"><i class="fa-solid fa-compass" aria-hidden="true"></i> Explore Services</a>
+                </div>
+                <div class="bookings-tabs" role="group" aria-label="Filter bookings by status">
+                    <button type="button" class="bookings-tab active" data-status="all" aria-pressed="true">All Bookings <span data-count="all">(0)</span></button>
+                    <button type="button" class="bookings-tab" data-status="pending" aria-pressed="false">Pending <span data-count="pending">(0)</span></button>
+                    <button type="button" class="bookings-tab" data-status="confirmed" aria-pressed="false">Confirmed <span data-count="confirmed">(0)</span></button>
+                    <button type="button" class="bookings-tab" data-status="in-progress" aria-pressed="false">In Progress <span data-count="in-progress">(0)</span></button>
+                    <button type="button" class="bookings-tab" data-status="completed" aria-pressed="false">Completed <span data-count="completed">(0)</span></button>
+                    <button type="button" class="bookings-tab" data-status="rejected" aria-pressed="false">Rejected <span data-count="rejected">(0)</span></button>
+                    <button type="button" class="bookings-tab" data-status="cancelled" aria-pressed="false">Cancelled <span data-count="cancelled">(0)</span></button>
+                </div>
+                <div class="bookings-toolbar">
+                    <label class="booking-search-field"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input type="search" id="bookingSearch" placeholder="Search by booking ID, service or coordinator..." aria-label="Search bookings"></label>
+                    <p id="bookingsSummary" class="bookings-summary" aria-live="polite"></p>
+                </div>
+                <div class="bookings-state" id="bookingsLoading" role="status"><span class="spinner" aria-hidden="true"></span> Loading your bookings…</div>
+                <div class="bookings-state error" id="bookingsError" role="alert" hidden></div>
+                <div class="bookings-list" id="bookingsList" hidden></div>
+                <div class="bookings-empty" id="emptyState" hidden>
+                    <span class="empty-icon" aria-hidden="true"><i class="fa-regular fa-calendar"></i></span>
+                    <h2>No bookings yet</h2>
+                    <p>Discover event coordinators and book services for your next celebration.</p>
+                    <a href="customer-coordinators.html" class="explore-btn"><i class="fa-solid fa-compass" aria-hidden="true"></i> Explore Services</a>
+                </div>
+                <div class="bookings-empty" id="noMatchState" hidden>
+                    <span class="empty-icon" aria-hidden="true"><i class="fa-solid fa-filter-circle-xmark"></i></span>
+                    <h2>No bookings match your filters</h2>
+                    <p>Try another status or search term.</p>
+                    <button type="button" class="secondary-action" id="clearBookingFilters">Clear filters</button>
+                </div>
+            </section>
+        </section>
+    </main>
+
+
+    
+
+
+
+
+<script src="../../js/eventbox-core.js?v=billing-1"></script>
+<script src="../../js/eventbox-marketplace.js?v=1-b2"></script>
+<script src="../../js/eventbox-transactions.js?v=booking-2-b2"></script>
+<script src="../customer.js/customer-bookings.js?v=account-2-b2"></script>
+<script src="../../js/eventbox-brand.js?v=navcompact-20261202"></script>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

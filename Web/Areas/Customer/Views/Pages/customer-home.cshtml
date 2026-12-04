@@ -1,0 +1,336 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+<script src="../../js/eventbox-server-bridge.js?v=ns-1-b2"></script>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Event Box | Home</title>
+
+    <link rel="stylesheet"
+
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+
+      href="https://fonts.gstatic.com"
+
+      crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght\@@400;500;600;700&display=swap"
+
+      rel="stylesheet">
+
+    <link rel="stylesheet"
+
+          href="../customer.css/customer-home.css?v=b2">
+
+
+<link rel="stylesheet" href="../customer.css/customer-navbar-clean.css?v=elora-6">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=navcompact-20261202">
+<link rel="stylesheet" href="../customer.css/customer-home-cinematic.css?v=novideo-1-b2">
+
+<link rel="stylesheet" href="../customer.css/customer-home-showcases.css?v=slides-3">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../customer.css/customer-story-hero.css?v=loop-20261202"><link rel="stylesheet" href="../customer.css/customer-collections-edit.css?v=story-20261202"><link rel="stylesheet" href="../customer.css/customer-home-clean.css?v=20261202-1"><link rel="stylesheet" href="../customer.css/customer-navbar-unified.css?v=unified-20261202"><style>
+.el-collections-story .el-collection[href*="category=Flowers"] .el-collection-image img{object-position:center 50%;}
+.el-collections-story .el-collection[href*="category=Cakes"] .el-collection-image img{object-position:center 65%;}
+.el-celebration-services{scroll-margin-top:calc(var(--el-home-nav-height,92px) + 20px);}
+</style></head>
+
+<body>
+<!-- ================= NAVBAR ================= -->
+
+    @await Html.PartialAsync("~/Areas/Customer/Views/Shared/_CustomerNavbar.cshtml")
+
+    <main>
+
+
+
+        <!-- ================= HERO SLIDESHOW ================= -->
+        <section class="el-story" aria-labelledby="elStoryTitle">
+ <div class="el-story-copy">
+ <h1 id="elStoryTitle">Some gifts.<br><em>A whole lot<br>of love.</em></h1>
+ <p>Thoughtful gifts for the people who mean everything.</p>
+ <div class="el-story-actions"><a class="el-story-primary" href="customer-category-products.html?category=Gifts">Find their gift <span aria-hidden="true">↗</span></a></div>
+ </div>
+ <div class="el-story-visual"><div class="el-story-video-wrap"><video id="elStoryVideo" autoplay loop muted playsinline preload="metadata" aria-label="Élora animated gift story"><source src="../../Share/hero/elora-gift-story.mp4" type="video/mp4">Your browser does not support video playback. <a href="../../Share/hero/elora-gift-story.mp4">Watch the gift story</a>.</video></div>
+ <div class="el-story-caption"><span class="el-story-caption-line" aria-hidden="true"></span><span>A little thought. A lasting feeling.</span><span class="el-story-wordmark">Élora</span></div></div>
+</section>
+
+
+        <!-- ================= CATEGORIES ================= -->
+
+        <section class="el-collections el-collections-story" aria-labelledby="elCollectionsTitle"><div class="el-collections-heading"><div><span class="el-collections-eyebrow">MAKE THEIR NEXT ONE BEAUTIFUL</span><h2 id="elCollectionsTitle">Every gift has <em>a story.</em></h2></div><a class="el-collections-all" href="customer-categories.html">Explore all <span aria-hidden="true">↗</span></a></div><div class="el-collections-grid"><a class="el-collection el-collection-feature" href="customer-category-products.html?category=Gifts"><div class="el-collection-image"><img src="../../Share/home-categories/gifts.png" alt="A gift that says: I know you." loading="lazy"><span class="el-collection-number" aria-hidden="true">01</span></div><div class="el-collection-info"><div><h3>It starts with them.</h3><p>A gift that says: I know you.</p></div><span class="el-collection-arrow" aria-hidden="true">↗</span></div></a><a class="el-collection" href="customer-category-products.html?category=Flowers"><div class="el-collection-image"><img src="../../Share/home-categories/flowers-v2.png" alt="Add the flowers. Say a little more." loading="lazy"><span class="el-collection-number" aria-hidden="true">02</span></div><div class="el-collection-info"><div><h3>Let it bloom.</h3><p>Add the flowers. Say a little more.</p></div><span class="el-collection-arrow" aria-hidden="true">↗</span></div></a><a class="el-collection" href="customer-category-products.html?category=Cakes"><div class="el-collection-image"><img src="../../Share/home-categories/cakes-v2.png" alt="Something sweet to share together." loading="lazy"><span class="el-collection-number" aria-hidden="true">03</span></div><div class="el-collection-info"><div><h3>End on a sweet note.</h3><p>Something sweet to share together.</p></div><span class="el-collection-arrow" aria-hidden="true">↗</span></div></a></div></section>
+
+
+
+        <!-- ================= HOW IT WORKS ================= -->
+
+        <section class="home-picked" id="homePickedSection" aria-labelledby="homePickedTitle" hidden><div class="home-clean-heading"><div><span class="section-label">A FEW LOVELY FINDS</span><h2 id="homePickedTitle">A little something for them.</h2></div><a href="customer-categories.html">Explore the collection ↗</a></div><div class="home-picked-grid" id="homePickedGrid"></div></section>
+<!-- ================= OCCASIONS SLIDER ================= -->
+        <section class="occasions-showcase" aria-labelledby="occasionsTitle">
+            <div class="occasions-head">
+                <div>
+                    <span class="section-label">SHOP BY MOMENT</span>
+                    <h2 id="occasionsTitle">Gifts for every occasion</h2>
+                </div>
+                <div class="occasions-arrows">
+                    <button type="button" class="occasions-arrow" id="occasionsPrev" aria-label="Previous occasions"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
+                    <button type="button" class="occasions-arrow" id="occasionsNext" aria-label="Next occasions"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+                </div>
+            </div>
+            <div class="occasions-track" id="occasionsTrack" tabindex="0" aria-label="Occasions">
+                <a class="occasion-card" href="customer-category-products.html?category=Gifts&amp;type=Birthday%20Gifts"><span class="occasion-img"><img src="../../Share/BirthdayGifts.jpg" alt="" loading="lazy"></span><span class="occasion-name">Birthday</span></a>
+                <a class="occasion-card" href="customer-category-products.html?category=Cakes&amp;type=Wedding%20Cakes"><span class="occasion-img"><img src="../../Share/WeddingCakes.jpg" alt="" loading="lazy"></span><span class="occasion-name">Wedding</span></a>
+                <a class="occasion-card" href="customer-category-products.html?category=Gifts&amp;type=Anniversary%20Gifts"><span class="occasion-img"><img src="../../Share/AnniversaryGifts.jpg" alt="" loading="lazy"></span><span class="occasion-name">Anniversary</span></a>
+                <a class="occasion-card" href="customer-category-products.html?category=Gifts&amp;type=Graduation%20Gifts"><span class="occasion-img"><img src="../../Share/GraduationGifts.jpg" alt="" loading="lazy"></span><span class="occasion-name">Graduation</span></a>
+                <a class="occasion-card" href="customer-category-products.html?category=Gifts&amp;type=Thank%20You%20Gifts"><span class="occasion-img"><img src="../../Share/ThankYouGifts.jpg" alt="" loading="lazy"></span><span class="occasion-name">Thank You</span></a>
+                <a class="occasion-card" href="customer-category-products.html?category=Cakes&amp;type=Birthday%20Cakes"><span class="occasion-img"><img src="../../Share/Birthdaycakes.jpg" alt="" loading="lazy"></span><span class="occasion-name">Party Cakes</span></a>
+                <a class="occasion-card" href="customer-category-products.html?category=Gifts&amp;type=Personalized%20Gifts"><span class="occasion-img"><img src="../../Share/PersonalizedGifts.jpg" alt="" loading="lazy"></span><span class="occasion-name">Just Because</span></a>
+                <a class="occasion-card" href="customer-category-products.html?category=Gifts&amp;type=Luxury%20Gifts"><span class="occasion-img"><img src="../../Share/LuxuryGifts.jpg" alt="" loading="lazy"></span><span class="occasion-name">Something Special</span></a>
+                
+            </div>
+            <div class="occasions-progress" aria-hidden="true"><span id="occasionsProgressBar"></span></div>
+        </section>
+
+        
+
+        <!-- ===================================================
+
+             LOGGED CUSTOMER ONLY
+
+        ==================================================== -->
+
+        
+
+        <!-- ================= EVENT COORDINATORS ================= -->
+        <section class="el-collections el-collections-story el-celebration-services" id="elCelebrationServices" aria-labelledby="elCelebrationTitle"><div class="el-collections-heading"><div><span class="el-collections-eyebrow">MAKE IT A CELEBRATION</span><h2 id="elCelebrationTitle">Make it a <em>celebration.</em></h2></div></div><div class="el-collections-grid"><a class="el-collection" href="customer-category-products.html?category=Venues"><div class="el-collection-image"><img src="../../Share/venues.png" alt="A warmly lit celebration venue" loading="lazy"></div><div class="el-collection-info"><div><h3>Venues</h3><p>A place for your people.</p></div><span class="el-collection-arrow" aria-hidden="true">↗</span></div></a><a class="el-collection" href="customer-category-products.html?category=Photography"><div class="el-collection-image"><img src="../../Share/photography.png" alt="Photography for special occasions" loading="lazy"></div><div class="el-collection-info"><div><h3>Photography</h3><p>Keep the feeling forever.</p></div><span class="el-collection-arrow" aria-hidden="true">↗</span></div></a><a class="el-collection" href="customer-category-products.html?category=Events"><div class="el-collection-image"><img src="../../Share/events.png" alt="Elegant event decorations" loading="lazy"></div><div class="el-collection-info"><div><h3>Events</h3><p>Bring your occasion to life.</p></div><span class="el-collection-arrow" aria-hidden="true">↗</span></div></a></div></section>
+
+        <section class="home-showcase coordinators-showcase" aria-labelledby="homeCoordinatorsTitle">
+            <div class="showcase-heading">
+                <div>
+                    <span class="section-label">MAKE IT A CELEBRATION</span>
+                    <h2 id="homeCoordinatorsTitle">Meet your event coordinators</h2>
+                    <p>Meet the people who make every celebration feel effortless.</p>
+                </div>
+                <div class="coordinator-heading-actions">
+                    
+                    <button class="showcase-motion-toggle" id="homeCoordinatorPauseBtn" type="button" aria-pressed="false" hidden>Ⅱ Pause coordinators</button>
+                </div>
+            </div>
+            <div class="coordinator-showcase-grid" id="homeCoordinatorCards"></div>
+        </section>
+
+        <dialog class="coordinator-demo-dialog" id="coordinatorDemoDialog" aria-labelledby="coordinatorDemoTitle">
+            <button type="button" class="coordinator-demo-close" id="closeCoordinatorDemo" aria-label="Close">&times;</button>
+            <span class="section-label">DEMO PROFILE</span>
+            <h2 id="coordinatorDemoTitle">Coordinator preview</h2>
+            <p id="coordinatorDemoMessage">This sample profile shows how coordinators will appear on EventBox.</p>
+            <button type="button" class="primary-btn" id="confirmCoordinatorDemo">Got it</button>
+        </dialog>
+
+        <!-- ================= WHY EVENT BOX ================= -->
+
+        
+
+        <!-- ================= CUSTOMER FEEDBACK ================= -->
+        <section class="home-showcase feedback-showcase" aria-labelledby="homeFeedbackTitle">
+            <div class="showcase-heading feedback-heading">
+                <div>
+                    <span class="section-label">KIND WORDS, REAL MOMENTS</span>
+                    <h2 id="homeFeedbackTitle">A little love from our customers</h2>
+                    <p>Every celebration has a story. Here are a few shared by our EventBox community.</p>
+                </div>
+                <div class="feedback-heading-actions">
+                    <button class="showcase-motion-toggle" id="feedbackPauseBtn" type="button" aria-pressed="false" hidden>Ⅱ Pause reviews</button>
+                    <a class="showcase-link" href="customer-feedback.html">Share your feedback <span aria-hidden="true">↗</span></a>
+                </div>
+            </div>
+            <div class="feedback-showcase-grid" id="homeFeedbackCards"></div>
+        </section>
+
+        <!-- ================= CTA ================= -->
+
+        
+
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <!-- Brand -->
+
+        <div class="footer-brand">
+
+            <h2>
+
+                <i class="fa-solid fa-gift"></i>
+
+                Event Box
+
+            </h2>
+
+            <p>
+
+                Your one-stop destination for gifts,
+
+                celebrations, and unforgettable moments.
+
+            </p>
+
+        </div>
+
+        <!-- Quick Links -->
+
+        <div class="footer-column">
+
+            <h3>Quick Links</h3>
+
+            <a href="customer-home.html">Home</a>
+
+            <a href="customer-categories.html">Categories</a>
+
+            <a href="customer-how-it-works.html">How It Works</a>
+
+            <a href="customer-about.html">About Us</a>
+
+        </div>
+
+        <!-- Customer Support -->
+
+        <div class="footer-column">
+
+            <h3>Customer Support</h3>
+
+            <a href="customer-contact.html">Contact Us</a>
+
+            <a href="customer-help.html">Help Center</a>
+
+            <a href="customer-refund-cancellation-policy.html">
+
+                Refund & Cancellation
+
+            </a>
+
+        </div>
+
+        <!-- Explore -->
+
+        <div class="footer-column">
+
+            <h3>Explore</h3>
+
+            <a href="customer-ai-recommendation.html">
+
+                AI Gift Suggestions
+
+            </a>
+
+            <a href="customer-reminders.html">
+
+                Occasion Reminders
+
+            </a>
+
+            <a href="customer-subscription.html">
+
+                Subscriptions
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+
+        <p>
+
+            &copy; 2026 Event Box. All rights reserved.
+
+        </p>
+
+    </div>
+
+</footer>
+
+    
+
+
+
+
+<script src="../../js/eventbox-core.js?v=billing-1"></script>
+<script src="../../js/eventbox-marketplace.js?v=1-b2"></script>
+<script src="../../js/eventbox-transactions.js?v=booking-2-b2"></script>
+<script src="../customer.js/customer-home.js?v=ready-packages-20261110-b2"></script>
+<script src="../customer.js/customer-home-showcases.js?v=cleanup-20261202"></script>
+<script src="../customer.js/customer-home-cinematic.js?v=1-b2"></script>
+<script src="../../js/eventbox-brand.js?v=navcompact-20261202"></script>
+
+<script src="../customer.js/customer-home-clean.js?v=20261202-1"></script></body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

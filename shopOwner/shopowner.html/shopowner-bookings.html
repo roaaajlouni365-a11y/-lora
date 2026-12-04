@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Event Box | Bookings</title>
+
+    <link
+        rel="stylesheet"
+        href="../shopowner.css/shopowner-bookings.css"
+    >
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../shopowner.css/shopowner-sidebar-unified.css?v=active-blush-20261120">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=9">
+<link rel="stylesheet" href="../shopowner.css/shopowner-studio.css?v=1">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=sidebar-797f82">
+</head>
+
+<body class="shopowner-shell">
+
+    <div class="dashboard-layout">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+  <div class="logo"><h2>Event Box</h2><span>Shop Owner</span></div>
+  <nav class="sidebar-menu sidebar-nav">
+    <a class="nav-item active" href="shopowner-dashboard.html" aria-current="page"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+    <a class="nav-item" href="shopowner-products.html"><i class="fa-solid fa-box"></i><span>Products</span></a>
+    <a class="nav-item" href="shopowner-inventory.html"><i class="fa-solid fa-warehouse"></i><span>Inventory</span></a>
+    <a class="nav-item" href="shopowner-categories.html"><i class="fa-solid fa-layer-group"></i><span>Categories</span></a>
+    <a class="nav-item" href="shopowner-orders.html"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span></a>
+    <a class="nav-item" href="shopowner-reviews.html"><i class="fa-solid fa-star"></i><span>Reviews</span></a>
+    <a class="nav-item" href="shopowner-notifications.html"><i class="fa-solid fa-bell"></i><span>Notifications</span></a>
+    <a class="nav-item" href="shopowner-subscription.html"><i class="fa-solid fa-repeat"></i><span>Subscription</span></a>
+    <a class="nav-item" href="shopowner-profile.html"><i class="fa-solid fa-user"></i><span>Profile</span></a>
+  </nav>
+  <button type="button" id="logoutBtn" class="logout-btn">Logout</button>
+</aside>
+
+
+        <!-- MAIN -->
+
+        <main class="main-content">
+
+            <header class="page-header">
+
+                <div>
+
+                    <span class="section-label">
+                        BOOKING MANAGEMENT
+                    </span>
+
+                    <h1>
+                        Bookings
+                    </h1>
+
+                    <p>
+                        Review customer bookings,
+                        confirm requests and manage service schedules.
+                    </p>
+
+                </div>
+
+            </header>
+
+
+            <!-- STATS -->
+
+            <section class="stats-grid">
+
+                <article>
+
+                    <span>
+                        Total Bookings
+                    </span>
+
+                    <strong id="totalBookings">
+                        0
+                    </strong>
+
+                </article>
+
+
+                <article>
+
+                    <span>
+                        Pending
+                    </span>
+
+                    <strong id="pendingBookings">
+                        0
+                    </strong>
+
+                </article>
+
+
+                <article>
+
+                    <span>
+                        Confirmed
+                    </span>
+
+                    <strong id="confirmedBookings">
+                        0
+                    </strong>
+
+                </article>
+
+
+                <article>
+
+                    <span>
+                        Completed
+                    </span>
+
+                    <strong id="completedBookings">
+                        0
+                    </strong>
+
+                </article>
+
+            </section>
+
+
+            <!-- FILTERS -->
+
+            <section class="bookings-section">
+
+                <div class="toolbar">
+
+                    <input
+                        type="search"
+                        id="bookingSearch"
+                        placeholder="Search booking, customer or service..."
+                    >
+
+
+                    <select id="statusFilter">
+
+                        <option value="all">
+                            All Statuses
+                        </option>
+
+                        <option value="Pending">
+                            Pending
+                        </option>
+
+                        <option value="Confirmed">
+                            Confirmed
+                        </option>
+
+                        <option value="Reschedule Requested">
+                            Reschedule Requested
+                        </option>
+
+                        <option value="Completed">
+                            Completed
+                        </option>
+
+                        <option value="Cancelled">
+                            Cancelled
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- TABLE -->
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Booking
+                                </th>
+
+                                <th>
+                                    Customer
+                                </th>
+
+                                <th>
+                                    Service
+                                </th>
+
+                                <th>
+                                    Date
+                                </th>
+
+                                <th>
+                                    Time
+                                </th>
+
+                                <th>
+                                    Status
+                                </th>
+
+                                <th>
+                                    Action
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="bookingsTable">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <div
+                    class="empty-state"
+                    id="emptyState"
+                >
+
+                    <h2>
+                        No Bookings Found
+                    </h2>
+
+                    <p>
+                        Customer bookings for your services
+                        will appear here.
+                    </p>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- ACTION MODAL -->
+
+    <div
+        class="modal-overlay"
+        id="actionModal"
+    >
+
+        <div class="modal-card">
+
+            <div class="modal-header">
+
+                <div>
+
+                    <span class="section-label">
+                        BOOKING
+                    </span>
+
+                    <h2 id="actionModalTitle">
+                        Update Booking
+                    </h2>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="close-btn"
+                    id="closeActionModal"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <div class="booking-preview">
+
+                <div>
+
+                    <span>
+                        Customer
+                    </span>
+
+                    <strong id="modalCustomer">
+                        —
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Service
+                    </span>
+
+                    <strong id="modalService">
+                        —
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Date
+                    </span>
+
+                    <strong id="modalDate">
+                        —
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Time
+                    </span>
+
+                    <strong id="modalTime">
+                        —
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="action-buttons">
+
+                <button
+                    type="button"
+                    class="confirm-btn"
+                    id="confirmBookingBtn"
+                >
+                    Confirm Booking
+                </button>
+
+                <button
+                    type="button"
+                    class="complete-btn"
+                    id="completeBookingBtn"
+                >
+                    Mark Completed
+                </button>
+
+                <button
+                    type="button"
+                    class="cancel-btn"
+                    id="cancelBookingBtn"
+                >
+                    Cancel Booking
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- RESCHEDULE MODAL -->
+
+    <div
+        class="modal-overlay"
+        id="rescheduleModal"
+    >
+
+        <div class="modal-card">
+
+            <div class="modal-header">
+
+                <div>
+
+                    <span class="section-label">
+                        RESCHEDULE REQUEST
+                    </span>
+
+                    <h2>
+                        Review Request
+                    </h2>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="close-btn"
+                    id="closeRescheduleModal"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <div class="reschedule-info">
+
+                <div>
+
+                    <span>
+                        Current Date
+                    </span>
+
+                    <strong id="oldDate">
+                        —
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Current Time
+                    </span>
+
+                    <strong id="oldTime">
+                        —
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Requested Date
+                    </span>
+
+                    <strong id="requestedDate">
+                        —
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Requested Time
+                    </span>
+
+                    <strong id="requestedTime">
+                        —
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="request-reason">
+
+                <span>
+                    Customer Reason
+                </span>
+
+                <p id="rescheduleReason">
+                    No reason provided.
+                </p>
+
+            </div>
+
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="cancel-btn"
+                    id="rejectRescheduleBtn"
+                >
+                    Reject Request
+                </button>
+
+                <button
+                    type="button"
+                    class="confirm-btn"
+                    id="acceptRescheduleBtn"
+                >
+                    Accept Request
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div
+        class="toast"
+        id="toast"
+    ></div>
+
+
+    
+
+
+
+
+
+<script src="../../js/eventbox-core.js?v=popup-20261103"></script>
+<script src="../../js/eventbox-marketplace.js?v=1"></script>
+<script src="../../js/eventbox-transactions.js?v=1"></script>
+<script src="../shopowner.js/shopowner-bookings.js"></script>
+<script src="../shopowner.js/shopowner-shell.js?v=shopowner-nav-unified-20261105"></script>
+<script src="../../js/eventbox-brand.js?v=5"></script>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

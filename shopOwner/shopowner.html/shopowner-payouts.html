@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Event Box | Payouts</title>
+
+    <link
+        rel="stylesheet"
+        href="../shopowner.css/shopowner-payouts.css"
+    >
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../shopowner.css/shopowner-sidebar-unified.css?v=active-blush-20261120">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=9">
+<link rel="stylesheet" href="../shopowner.css/shopowner-studio.css?v=1">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=sidebar-797f82">
+</head>
+
+<body class="shopowner-shell">
+
+    <div class="dashboard-layout">
+
+        <aside class="sidebar">
+  <div class="logo"><h2>Event Box</h2><span>Shop Owner</span></div>
+  <nav class="sidebar-menu sidebar-nav">
+    <a class="nav-item active" href="shopowner-dashboard.html" aria-current="page"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+    <a class="nav-item" href="shopowner-products.html"><i class="fa-solid fa-box"></i><span>Products</span></a>
+    <a class="nav-item" href="shopowner-inventory.html"><i class="fa-solid fa-warehouse"></i><span>Inventory</span></a>
+    <a class="nav-item" href="shopowner-categories.html"><i class="fa-solid fa-layer-group"></i><span>Categories</span></a>
+    <a class="nav-item" href="shopowner-orders.html"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span></a>
+    <a class="nav-item" href="shopowner-reviews.html"><i class="fa-solid fa-star"></i><span>Reviews</span></a>
+    <a class="nav-item" href="shopowner-notifications.html"><i class="fa-solid fa-bell"></i><span>Notifications</span></a>
+    <a class="nav-item" href="shopowner-subscription.html"><i class="fa-solid fa-repeat"></i><span>Subscription</span></a>
+    <a class="nav-item" href="shopowner-profile.html"><i class="fa-solid fa-user"></i><span>Profile</span></a>
+  </nav>
+  <button type="button" id="logoutBtn" class="logout-btn">Logout</button>
+</aside>
+
+
+        <main class="main-content">
+
+            <!-- HEADER -->
+
+            <header class="page-header">
+
+                <div>
+
+                    <span class="section-label">
+                        PROVIDER PAYOUTS
+                    </span>
+
+                    <h1>
+                        Payouts
+                    </h1>
+
+                    <p>
+                        Review your available balance
+                        and track payout requests.
+                    </p>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="primary-btn"
+                    id="requestPayoutBtn"
+                >
+                    Request Payout
+                </button>
+
+            </header>
+
+
+            <!-- BALANCES -->
+
+            <section class="stats-grid">
+
+                <article class="highlight-card">
+
+                    <span>
+                        Available Balance
+                    </span>
+
+                    <strong id="availableBalance">
+                        0.00 JD
+                    </strong>
+
+                    <p>
+                        Completed revenue not already
+                        included in a payout request.
+                    </p>
+
+                </article>
+
+
+                <article>
+
+                    <span>
+                        Pending Payouts
+                    </span>
+
+                    <strong id="pendingPayouts">
+                        0.00 JD
+                    </strong>
+
+                </article>
+
+
+                <article>
+
+                    <span>
+                        Paid Out
+                    </span>
+
+                    <strong id="paidOut">
+                        0.00 JD
+                    </strong>
+
+                </article>
+
+
+                <article>
+
+                    <span>
+                        Total Requests
+                    </span>
+
+                    <strong id="payoutCount">
+                        0
+                    </strong>
+
+                </article>
+
+            </section>
+
+
+            <!-- PAYOUT DESTINATION -->
+
+            <section class="destination-card">
+
+                <div>
+
+                    <span class="section-label">
+                        PAYOUT DESTINATION
+                    </span>
+
+                    <h2>
+                        Bank Account
+                    </h2>
+
+                    <p>
+                        Banking details will be managed securely
+                        through the backend payment system.
+                        Full account details are not stored in
+                        this frontend prototype.
+                    </p>
+
+                </div>
+
+
+                <div class="destination-status">
+
+                    <span>
+                        Prototype
+                    </span>
+
+                    <strong>
+                        Backend Configuration Required
+                    </strong>
+
+                </div>
+
+            </section>
+
+
+            <!-- HISTORY -->
+
+            <section class="payouts-card">
+
+                <div class="section-header">
+
+                    <div>
+
+                        <span class="section-label">
+                            PAYOUT HISTORY
+                        </span>
+
+                        <h2>
+                            Payout Requests
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="toolbar">
+
+                    <input
+                        type="search"
+                        id="payoutSearch"
+                        placeholder="Search payout reference..."
+                    >
+
+
+                    <select id="statusFilter">
+
+                        <option value="all">
+                            All Statuses
+                        </option>
+
+                        <option value="Pending">
+                            Pending
+                        </option>
+
+                        <option value="Processing">
+                            Processing
+                        </option>
+
+                        <option value="Paid">
+                            Paid
+                        </option>
+
+                        <option value="Rejected">
+                            Rejected
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div
+                    class="table-wrapper"
+                    id="tableWrapper"
+                >
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Reference
+                                </th>
+
+                                <th>
+                                    Requested
+                                </th>
+
+                                <th>
+                                    Amount
+                                </th>
+
+                                <th>
+                                    Status
+                                </th>
+
+                                <th>
+                                    Processed
+                                </th>
+
+                                <th>
+                                    Note
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="payoutsTable">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <div
+                    class="empty-state"
+                    id="emptyState"
+                >
+
+                    <h2>
+                        No Payout Requests
+                    </h2>
+
+                    <p>
+                        Your payout requests will appear here.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- INFO -->
+
+            <section class="info-card">
+
+                <span class="section-label">
+                    IMPORTANT
+                </span>
+
+                <h2>
+                    Prototype Payout Flow
+                </h2>
+
+                <p>
+                    Creating a payout request does not transfer
+                    real money. The request is saved for the
+                    Event Box administration workflow. Actual
+                    bank transfers will be handled by the backend
+                    and payment provider later.
+                </p>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- REQUEST PAYOUT MODAL -->
+
+    <div
+        class="modal-overlay"
+        id="payoutModal"
+    >
+
+        <div class="modal-card">
+
+            <div class="modal-header">
+
+                <div>
+
+                    <span class="section-label">
+                        NEW PAYOUT
+                    </span>
+
+                    <h2>
+                        Request Payout
+                    </h2>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="close-btn"
+                    id="closePayoutModal"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <div class="available-box">
+
+                <span>
+                    Available Balance
+                </span>
+
+                <strong id="modalAvailableBalance">
+                    0.00 JD
+                </strong>
+
+            </div>
+
+
+            <form id="payoutForm">
+
+                <div class="form-group">
+
+                    <label for="payoutAmount">
+                        Amount
+                    </label>
+
+                    <div class="amount-input">
+
+                        <input
+                            type="number"
+                            id="payoutAmount"
+                            min="0"
+                            step="0.01"
+                            placeholder="0.00"
+                        >
+
+                        <span>
+                            JD
+                        </span>
+
+                    </div>
+
+                    <small
+                        class="error"
+                        id="amountError"
+                    ></small>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="payoutNote">
+                        Note
+                    </label>
+
+                    <textarea
+                        id="payoutNote"
+                        maxlength="300"
+                        placeholder="Optional note for Event Box administration..."
+                    ></textarea>
+
+                </div>
+
+
+                <div class="modal-actions">
+
+                    <button
+                        type="button"
+                        class="secondary-btn"
+                        id="cancelPayoutBtn"
+                    >
+                        Cancel
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="primary-btn"
+                    >
+                        Submit Request
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <div
+        class="toast"
+        id="toast"
+    ></div>
+
+
+    
+
+
+
+
+
+<script src="../../js/eventbox-core.js?v=popup-20261103"></script>
+<script src="../../js/eventbox-marketplace.js?v=1"></script>
+<script src="../../js/eventbox-transactions.js?v=1"></script>
+<script src="../shopowner.js/shopowner-payouts.js"></script>
+<script src="../shopowner.js/shopowner-shell.js?v=shopowner-nav-unified-20261105"></script>
+<script src="../../js/eventbox-brand.js?v=5"></script>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

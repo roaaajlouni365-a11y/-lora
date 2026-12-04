@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<script src="../../js/eventbox-server-bridge.js?v=ns-1-b2"></script>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Event Box | Subscription</title>
+
+    <link
+        rel="stylesheet"
+        href="../shopowner.css/shopowner-subscription.css?v=sb-1-b2"
+    >
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../shopowner.css/shopowner-sidebar-unified.css?v=hdr-3-b2">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=elora-1">
+<link rel="stylesheet" href="../shopowner.css/shopowner-studio.css?v=1-b2">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
+    <link rel="stylesheet" href="../../Share/eventbox-dashboard-theme.css?v=dusty-1-b2">
+</head>
+
+<body class="shopowner-shell">
+
+    <div class="dashboard-layout">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+  <div class="logo"><h2>Event Box</h2><span>Shop Owner</span></div>
+  <nav class="sidebar-menu sidebar-nav">
+    <a class="nav-item" href="shopowner-dashboard.html"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+    <a class="nav-item" href="shopowner-products.html"><i class="fa-solid fa-box"></i><span>Products</span></a>
+    <a class="nav-item" href="shopowner-inventory.html"><i class="fa-solid fa-warehouse"></i><span>Inventory</span></a>
+    <a class="nav-item" href="shopowner-categories.html"><i class="fa-solid fa-layer-group"></i><span>Categories</span></a>
+    <a class="nav-item" href="shopowner-orders.html"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span></a>
+    <a class="nav-item" href="shopowner-reviews.html"><i class="fa-solid fa-star"></i><span>Reviews</span></a>
+    <a class="nav-item" href="shopowner-notifications.html"><i class="fa-solid fa-bell"></i><span>Notifications</span></a>
+    <a class="nav-item active" href="shopowner-subscription.html" aria-current="page"><i class="fa-solid fa-repeat"></i><span>Subscription</span></a>
+    <a class="nav-item" href="shopowner-profile.html"><i class="fa-solid fa-user"></i><span>Profile</span></a>
+  </nav>
+  <button type="button" id="logoutBtn" class="logout-btn">Logout</button>
+</aside>
+
+
+        <!-- MAIN -->
+
+        <main class="main-content sb-main">
+            <header class="page-header">
+                <div>
+                    <span class="section-label">PROVIDER SUBSCRIPTION</span>
+                    <h1>Subscription</h1>
+                    <p>Manage your Event Box provider subscription and keep your store active on the platform.</p>
+                </div>
+            </header>
+
+            <section class="subscription-status-card sb-banner" id="subscriptionStatusCard">
+                <span class="sb-banner-icon"><i class="fa-solid fa-crown" aria-hidden="true"></i></span>
+                <div class="sb-banner-copy">
+                    <h2 id="currentPlanName">No Active Subscription</h2>
+                    <p id="currentPlanDescription">Choose a plan to unlock all provider features.</p>
+                </div>
+                <span class="status-badge sb-status" id="subscriptionStatus">Not Active</span>
+                <a class="sb-banner-btn" href="#plans">View Plans <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </section>
+
+            <section class="current-plan-card sb-details" id="currentPlanCard">
+                <div class="plan-detail"><span>Plan</span><strong id="currentBillingCycle">—</strong></div>
+                <div class="plan-detail"><span>Started</span><strong id="subscriptionStartDate">—</strong></div>
+                <div class="plan-detail"><span>Renewal / End Date</span><strong id="subscriptionEndDate">—</strong></div>
+                <div class="plan-detail"><span>Auto Renewal</span><strong id="autoRenewStatus">—</strong></div>
+            </section>
+
+            <section class="sb-features">
+                <div><i class="fa-solid fa-box-open" aria-hidden="true"></i><span><strong>Product Management</strong><small>Add &amp; manage products</small></span></div>
+                <div><i class="fa-regular fa-calendar-check" aria-hidden="true"></i><span><strong>Service Bookings</strong><small>Manage customer requests</small></span></div>
+                <div><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i><span><strong>Order Management</strong><small>Update fulfilment status</small></span></div>
+                <div><i class="fa-regular fa-star" aria-hidden="true"></i><span><strong>Customer Reviews</strong><small>View &amp; reply to feedback</small></span></div>
+            </section>
+
+            <section class="sb-grid" id="plans">
+                <div class="plan-section sb-plans">
+                    <h2>Choose Your Plan</h2>
+                    <p class="sb-sub">Pick the plan that fits your business needs.</p>
+                    <div class="billing-grid sb-plan-grid"></div>
+                </div>
+
+                <aside class="sb-side">
+                    <span class="sb-side-art" aria-hidden="true"><i class="fa-regular fa-calendar-check"></i><i class="fa-solid fa-crown sb-side-crown"></i></span>
+                    <h2>Grow Your Business</h2>
+                    <p>Get more visibility, manage your products efficiently, and serve more customers with a provider subscription.</p>
+                    <div class="subscription-action sb-action">
+                        <div><span>Selected Plan</span><strong id="selectedBillingText">—</strong></div>
+                        <button type="button" class="primary-btn" id="continuePaymentBtn">Continue to Payment <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+                    </div>
+                    <label class="sb-renew" id="renewalCard">
+                        <span><strong>Automatic Renewal</strong><small>Saved as a preference. No automatic payment is scheduled.</small></span>
+                        <span class="switch"><input type="checkbox" id="autoRenew"><span class="slider"></span></span>
+                    </label>
+                </aside>
+            </section>
+        </main>
+
+    </div>
+
+
+    <div
+        class="toast"
+        id="toast"
+    ></div>
+
+
+    
+
+
+
+
+
+<script src="../../js/eventbox-core.js?v=billing-1"></script>
+<script src="../../js/eventbox-marketplace.js?v=1-b2"></script>
+<script src="../../js/eventbox-transactions.js?v=booking-2-b2"></script>
+<script src="../shopowner.js/shopowner-subscription.js?v=sb-1-b2"></script>
+<script src="../shopowner.js/shopowner-profile-header.js?v=hdr-4-b2"></script>
+<script src="../shopowner.js/shopowner-shell.js?v=mauve-1-b2"></script>
+<script src="../../js/eventbox-brand.js?v=chat-1"></script>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

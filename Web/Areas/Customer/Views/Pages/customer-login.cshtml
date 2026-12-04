@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="../../js/eventbox-server-bridge.js?v=ns-1-b2"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lamma | Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../../Share/eventbox-brand.css?v=navcompact-20261202">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Great+Vibes&display=swap">
+    <link rel="stylesheet" href="../customer.css/customer-login-reveal.css?v=passkey-1">
+<style>.lr-page { display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 28px 16px; box-sizing: border-box; }.lr-panel { width: min(480px, 100%); box-sizing: border-box; padding: 36px; border: 1px solid #E5D5CE; border-radius: 20px; background: #FAF0EB; box-shadow: 0 12px 40px rgba(75,0,0,.06); }@@media(max-width:480px){.lr-panel{padding:28px 22px;}}</style></head>
+<body class="lr-body">
+    <main class="lr-page">
+
+
+        <section class="lr-panel">
+            <div class="lr-form-wrap">
+                <span class="lr-logo eb-wordmark" lang="fr">&Eacute;lora</span>
+                <h1 class="lr-title">Welcome back</h1>
+                <p class="lr-sub">One login for customers, shop owners and event coordinators.</p>
+
+                <form id="customerLoginForm" novalidate>
+                    <div class="lr-field">
+                        <label for="email">Email</label>
+                        <div class="lr-input"><i class="fa-regular fa-envelope" aria-hidden="true"></i><input type="email" id="email" placeholder="you@example.com" autocomplete="email" required></div>
+                    </div>
+                    <div class="lr-field">
+                        <label for="password">Password</label>
+                        <div class="lr-input password-field"><i class="fa-solid fa-lock" aria-hidden="true"></i><input type="password" id="password" placeholder="Your password" autocomplete="current-password" required><button type="button" id="togglePassword" class="toggle-password">Show</button></div>
+                    </div>
+                    <div class="lr-options">
+                        <label class="lr-remember"><input type="checkbox" id="rememberMe"><span>Remember me</span></label>
+                        <a href="customer-forgot-password.html" class="lr-forgot">Forgot password?</a>
+                    </div>
+                    <p id="loginError" class="lr-error" role="alert" hidden></p>
+                    <button type="submit" class="login-btn lr-submit">Log In <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+                    <button type="button" id="passkeyLogin" class="lr-passkey" hidden><i class="fa-solid fa-fingerprint" aria-hidden="true"></i> Sign in with fingerprint / Face ID</button>
+                </form>
+
+                <div class="lr-links">
+                    <p><span>Don't have an account?</span> <a href="customer-register.html">Create Account</a></p>
+                    <p><span>Want to become an Event Box partner?</span> <a href="../../shopOwner/shopowner.html/shopowner-register.html">Join Event Box</a></p>
+                    <p><span>New coordinator?</span> <a href="../../EventCoordinator/coordinator.html/coordinator-register.html">Apply to join</a></p>
+                </div>
+            </div>
+        </section>
+        <div class="lr-curtain" id="lrCurtain" aria-hidden="true"></div>
+    </main>
+<script src="../../js/eventbox-core.js?v=billing-1"></script>
+<script src="../../js/eventbox-marketplace.js?v=1-b2"></script>
+<script src="../../js/eventbox-transactions.js?v=booking-2-b2"></script>
+
+<script src="../customer.js/customer-login.js?v=passkey-1"></script>
+<script src="../../js/eventbox-brand.js?v=navcompact-20261202"></script>
+</body>
+</html>

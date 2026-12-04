@@ -1,0 +1,257 @@
+/* Shared Lamma identity and navigation spacing. */
+:root {
+    --eb-ink: #5e4d43;
+    --eb-rose: #c18f86;
+    --eb-blush: #efd2cc;
+    --eb-paper: #fffaf6;
+}
+
+.eb-brand {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    flex-shrink: 0;
+    width: auto !important;
+    height: auto !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    gap: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    line-height: 1;
+    box-sizing: border-box;
+    text-decoration: none !important;
+}
+
+.eb-brand-image {
+    display: block;
+    width: 176px;
+    height: 58px;
+    max-width: 100%;
+    flex: 0 1 auto;
+    object-fit: contain;
+}
+
+.sidebar .eb-brand {
+    width: 100% !important;
+    max-width: 210px;
+    margin: 0 0 20px !important;
+    background: transparent !important;
+}
+
+.sidebar .eb-brand-image,
+.side .eb-brand-image,
+.image-content .eb-brand-image {
+    box-sizing: border-box;
+    padding: 5px 7px;
+    border-radius: 8px;
+    background: var(--eb-paper);
+}
+
+.side .eb-brand-image {
+    padding: 0;
+    background: transparent;
+    filter: brightness(0) invert(1);
+}
+
+.sidebar .eb-brand-image {
+    width: 100%;
+    height: 64px;
+    max-width: 200px;
+    padding: 0;
+    background: transparent;
+    filter: brightness(0) invert(1);
+}
+
+.sidebar-logo h2 .eb-brand-image {
+    width: 176px;
+    height: 64px;
+}
+
+.eb-brand:focus-visible {
+    outline: 3px solid var(--eb-rose);
+    outline-offset: 4px;
+}
+
+/* Shared Customer navigation. */
+.navbar {
+    min-height: 72px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 28px !important;
+    padding: 14px 32px !important;
+    box-sizing: border-box !important;
+    position: relative !important;
+    z-index: 50 !important;
+}
+
+.navbar .logo {
+    flex: 0 0 auto !important;
+    display: flex !important;
+    align-items: center !important;
+    text-decoration: none !important;
+}
+
+.navbar .nav-links {
+    flex: 1 1 auto !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 22px !important;
+}
+
+.navbar .nav-links a {
+    text-decoration: none !important;
+    white-space: nowrap !important;
+}
+
+.navbar .nav-links a.active {
+    color: #700B12 !important;
+    border-bottom: 2px solid #A65B60 !important;
+    padding-bottom: 8px !important;
+}
+
+.navbar .nav-actions {
+    min-height: 40px !important;
+    flex: 0 0 auto !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+}
+
+.navbar .icon-btn,
+.navbar .login-btn,
+.navbar .account-trigger {
+    min-width: 38px !important;
+    min-height: 38px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.navbar .account-dropdown {
+    z-index: 100;
+}
+
+.navbar .cart-count {
+    position: relative;
+    top: -10px;
+    margin-left: -6px;
+    min-width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #700B12;
+    color: #fff;
+    font-size: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.navbar .customer-area {
+    display: flex;
+    align-items: center;
+}
+
+@media (max-width: 900px) {
+    .navbar {
+        gap: 12px !important;
+        padding: 12px 18px !important;
+    }
+
+    .navbar .nav-links {
+        gap: 10px !important;
+    }
+
+    .navbar .nav-links a {
+        font-size: 13px !important;
+    }
+}
+
+@media (max-width: 700px) {
+    header.navbar {
+        display: grid !important;
+        grid-template-columns: auto 1fr;
+        gap: 12px !important;
+        padding: 12px 16px !important;
+    }
+
+    header.navbar .eb-brand-image {
+        width: 132px;
+        height: 48px;
+    }
+
+    header.navbar .nav-actions {
+        justify-self: end;
+        gap: 5px !important;
+    }
+
+    header.navbar .nav-links {
+        grid-column: 1 / -1;
+        min-width: 0;
+        max-width: 100%;
+        padding-bottom: 2px;
+        scrollbar-width: none;
+    }
+
+    header.navbar .nav-links::-webkit-scrollbar {
+        display: none;
+    }
+
+    header.navbar .icon-btn {
+        width: 31px !important;
+        height: 31px !important;
+        min-width: 31px !important;
+        font-size: 12px !important;
+    }
+
+    header.navbar .login-btn {
+        padding: 9px 12px !important;
+        margin-left: 0 !important;
+    }
+}
+
+/* ===== Élora wordmark (all pages) ===== */
+.eb-wordmark { display: inline-block; font-family: "Edwardian Script ITC", "Great Vibes", cursive; font-weight: 400; font-style: normal;
+    font-size: 56px; line-height: .9; color: #700B12; letter-spacing: .01em; white-space: nowrap; padding: 4px 6px 2px 0; }
+header .eb-wordmark, .navbar .eb-wordmark { font-size: 54px; }
+aside .eb-wordmark, .sidebar .eb-wordmark, .side .eb-wordmark { font-size: 60px; }
+body.shopowner-shell.shop-dark .sidebar .eb-wordmark { color: #F2DFDB; }
+.lg-brand .eb-wordmark { font-size: 52px; }
+html body .eb-brand .eb-wordmark, html body .eb-wordmark { font-family: "Edwardian Script ITC", "Great Vibes", cursive !important; font-weight: 400 !important;
+    color: #700B12 !important; line-height: .9 !important; letter-spacing: .01em !important; text-transform: none !important; }
+html body aside .eb-brand .eb-wordmark, html body .sidebar .eb-brand .eb-wordmark, html body .side .eb-brand .eb-wordmark { font-size: 60px !important; }
+html body header .eb-brand .eb-wordmark, html body .navbar .eb-brand .eb-wordmark { font-size: 54px !important; }
+html body.shopowner-shell.shop-dark .sidebar .eb-wordmark { color: #F2DFDB !important; }
+html body .lr-form-wrap .lr-logo.eb-wordmark { color: #FAF0EB !important; font-size: 72px !important; }
+html body span.eb-wordmark.eb-wordmark.eb-wordmark.eb-wordmark { color: #700B12 !important; }
+html body.shopowner-shell.shop-dark span.eb-wordmark.eb-wordmark.eb-wordmark.eb-wordmark { color: #F2DFDB !important; }
+html body .lr-form-wrap span.eb-wordmark.eb-wordmark.eb-wordmark.eb-wordmark { color: #FAF0EB !important; }
+
+/* Compact customer navigation and accessible account shortcuts. */
+header.navbar.el-nav-clean .nav-actions{gap:8px!important;}
+header.navbar.el-nav-clean .el-sep{display:none!important;}
+header.navbar.el-nav-clean .nav-actions>.icon-btn,header.navbar.el-nav-clean .account-trigger{width:40px!important;height:40px!important;min-width:40px!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;color:#4b0000!important;border-radius:50%!important;}
+header.navbar.el-nav-clean .nav-actions>.icon-btn:hover,header.navbar.el-nav-clean .account-trigger:hover{background:#eadbd5!important;}
+header.navbar.el-nav-clean .account-trigger>.fa-chevron-down{display:none!important;}
+header.navbar.el-nav-clean .account-trigger>i{font-size:21px;}
+header.navbar.el-nav-clean .account-dropdown{width:260px;max-width:calc(100vw - 32px);padding:10px;background:#fffaf6!important;border:1px solid #eadbd5!important;border-radius:16px!important;box-shadow:0 16px 48px #4b000018!important;}
+header.navbar.el-nav-clean .account-dropdown[hidden]{display:none!important;}
+header.navbar.el-nav-clean .el-account-identity{display:flex;flex-direction:column;gap:5px;padding:12px 12px 14px;border-bottom:1px solid #eadbd5;margin-bottom:6px;}
+header.navbar.el-nav-clean .el-account-identity small{font:600 9px 'DM Sans',Arial,sans-serif;letter-spacing:1.6px;color:#98616a;}
+header.navbar.el-nav-clean .el-account-identity #customerName{font:600 14px 'DM Sans',Arial,sans-serif;color:#4b0000;overflow-wrap:anywhere;}
+header.navbar.el-nav-clean .el-account-shortcuts{display:grid;gap:3px;padding-bottom:6px;margin-bottom:6px;border-bottom:1px solid #eadbd5;}
+header.navbar.el-nav-clean .account-dropdown .el-account-shortcut{position:relative!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:12px!important;width:100%!important;min-height:43px!important;height:auto!important;padding:11px 12px!important;box-sizing:border-box;border:0!important;border-radius:9px!important;background:transparent!important;box-shadow:none!important;font:500 13px 'DM Sans',Arial,sans-serif!important;text-decoration:none;color:#4b0000!important;text-align:start;cursor:pointer;}
+header.navbar.el-nav-clean .account-dropdown .el-account-shortcut:hover{background:#f2e7e1!important;}
+header.navbar.el-nav-clean .el-account-shortcut i{width:18px;text-align:center;font-size:16px!important;color:#98616a!important;}
+header.navbar.el-nav-clean .el-account-shortcut-label{flex:1;}
+header.navbar.el-nav-clean .el-account-shortcut .el-badge,header.navbar.el-nav-clean .el-account-shortcut #customerNotificationBadge{position:static!important;margin-left:auto!important;transform:none!important;min-width:20px!important;height:20px!important;padding:0 5px!important;box-sizing:border-box;border-radius:10px!important;background:#700b12!important;color:#fff!important;font:500 10px/20px 'DM Sans',Arial,sans-serif!important;text-align:center;}
+header.navbar.el-nav-clean .el-account-shortcut [hidden]{display:none!important;}
+header.navbar.el-nav-clean .account-dropdown>a,header.navbar.el-nav-clean .account-dropdown>button{border-radius:9px;}
+
+body a.el-ai-toggle{color:var(--eb-card-bg)!important;background:var(--eb-primary-pink)!important}body a.el-ai-toggle svg{color:inherit;stroke:currentColor}
+
+/* Shared chat composer: the file control must never crowd out the message input. */
+body .eb-chat{display:flex;flex-direction:column;max-height:calc(100dvh - 28px);width:min(380px,calc(100vw - 28px));box-sizing:border-box;background:var(--eb-card-bg);color:var(--eb-text-primary)}body .eb-chat .eb-chat-list{flex:1;min-height:0;overflow-y:auto}body .eb-chat form{display:grid!important;grid-template-columns:36px minmax(0,1fr) auto;gap:8px;align-items:end;flex-shrink:0;box-sizing:border-box}body .eb-chat .shop-chat-attach{grid-column:1;grid-row:2;width:36px;height:42px;display:grid;place-items:center;border:1px solid var(--eb-soft-gray);border-radius:8px;color:var(--eb-primary-pink);cursor:pointer;background:var(--eb-card-bg)}body .eb-chat .shop-chat-file{position:absolute!important;width:1px!important;height:1px!important;opacity:0;overflow:hidden;padding:0;border:0}body .eb-chat .shop-chat-attach:focus-within{outline:2px solid var(--eb-primary-pink);outline-offset:2px}body .eb-chat .shop-chat-preview{grid-column:1/-1;grid-row:1;min-width:0;font-size:12px;overflow-wrap:anywhere;display:flex;gap:8px;align-items:center}body .eb-chat .shop-chat-preview:empty{display:none}body .eb-chat form textarea{grid-column:2;grid-row:2;width:100%;min-width:0;max-width:100%;height:44px;box-sizing:border-box;background:var(--eb-card-bg);color:var(--eb-text-primary);font:400 14px 'DM Sans',sans-serif}body .eb-chat form>button[type=submit]{grid-column:3;grid-row:2;min-height:42px;padding:0 12px;background:var(--eb-primary-pink);color:var(--eb-card-bg)}body .eb-chat form>button[type=submit]:hover{background:color-mix(in srgb,var(--eb-primary-pink) 88%,var(--eb-card-bg))}body .eb-chat .eb-chat-empty{padding:20px;font-size:13px;line-height:1.7}body .eb-chat header{flex-shrink:0}body .eb-chat .eb-chat-error{flex-shrink:0}

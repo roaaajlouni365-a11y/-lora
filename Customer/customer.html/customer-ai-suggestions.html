@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Event Box | AI Suggestions</title>
+
+    <link
+        rel="stylesheet"
+        href="../customer.css/customer-ai-suggestions.css"
+    >
+
+<link rel="stylesheet" href="../customer.css/customer-navbar-clean.css?v=3">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../../Share/eventbox-brand.css?v=navcompact-20261202">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=sidebar-797f82">
+</head>
+
+<body>
+
+<header class="navbar">
+
+     <a href="customer-home.html" class="logo">
+
+    <span class="logo-mark">
+
+        <i class="fa-solid fa-gift"></i>
+
+    </span>
+
+    <span class="logo-text">
+
+        Event <strong>Box</strong>
+
+    </span>
+
+</a>
+
+        <nav class="nav-links">
+
+            <a href="customer-home.html"
+
+               class="active">
+
+                Home
+
+            </a>
+
+            <a href="customer-categories.html">
+
+                Categories
+
+            </a>
+
+            <a href="customer-how-it-works.html">
+
+                How It Works
+
+            </a>
+
+            <a href="customer-about.html">
+
+                About Us
+
+            </a>
+
+            <a href="customer-contact.html">
+
+                Contact
+
+            </a>
+
+        </nav>
+
+        <div class="nav-actions">
+<button
+
+                type="button"
+
+                class="icon-btn"
+
+                id="navSearchBtn"
+
+                title="Search"
+
+            >
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+            </button>
+
+            <!-- Search -->
+
+            <button
+
+                type="button"
+
+                class="icon-btn"
+
+                id="cartBtn"
+
+                title="Cart"
+
+            >
+
+                <i class="fa-solid fa-cart-shopping"></i>
+
+            </button>
+
+            <!-- Wishlist: Logged in only -->
+
+            <button
+
+                type="button"
+
+                class="icon-btn logged-only"
+
+                id="wishlistBtn"
+
+                title="Wishlist"
+
+            >
+
+                <i class="fa-regular fa-heart"></i>
+
+            </button>
+
+            <!-- Cart stays visible -->
+
+            <a href="customer-notifications.html" class="icon-btn" id="customerNotificationsLink" aria-label="Notifications" title="Notifications"><i class="fa-regular fa-bell" aria-hidden="true"></i><span id="customerNotificationBadge" hidden></span></a>
+
+            <!-- Guest -->
+
+            <a
+
+                href="customer-login.html"
+
+                id="loginBtn"
+
+                class="login-btn"
+
+            >
+
+                Login
+
+            </a>
+
+            <!-- Logged customer -->
+
+<!-- Logged Customer Account Menu -->
+
+<div class="customer-area" id="customerArea">
+
+    <div class="account-menu">
+
+        <button
+
+            type="button"
+
+            class="account-trigger"
+
+            id="accountMenuBtn"
+
+            aria-expanded="false"
+
+            aria-controls="accountDropdown"
+
+        >
+
+            <i class="fa-regular fa-circle-user"></i>
+
+            <span id="customerName">Customer</span>
+
+            <i class="fa-solid fa-chevron-down"></i>
+
+        </button>
+
+        <div
+
+            class="account-dropdown"
+
+            id="accountDropdown"
+
+            hidden
+
+        >
+
+            <a href="customer-account.html">
+
+                <i class="fa-regular fa-user"></i>
+
+                My Account
+
+            </a>
+
+            <a href="customer-orders.html">
+
+                <i class="fa-solid fa-box"></i>
+
+                My Orders
+
+            </a>
+
+            <a href="customer-bookings.html">
+
+                <i class="fa-regular fa-calendar-check"></i>
+
+                My Bookings
+
+            </a>
+
+            <div class="dropdown-divider"></div>
+
+            <button
+
+                type="button"
+
+                id="logoutBtn"
+
+                class="dropdown-logout"
+
+            >
+
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+
+                Logout
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+        </div>
+
+    </header>
+
+    <!-- Navbar -->
+    
+
+
+    <main class="suggestions-page">
+
+        <!-- Header -->
+        <section class="suggestions-header">
+
+            <span class="section-label">
+                AI RECOMMENDATIONS
+            </span>
+
+            <h1>
+                Perfect Gifts For You
+            </h1>
+
+            <p>
+                Based on your budget and preferences,
+                our AI selected these gift ideas for you.
+            </p>
+
+        </section>
+
+
+        <!-- Preferences Summary -->
+        <section class="preferences-summary">
+
+            <div class="summary-item">
+                <span>Occasion</span>
+                <strong id="summaryOccasion">Birthday</strong>
+            </div>
+
+            <div class="summary-item">
+                <span>Budget</span>
+                <strong id="summaryBudget">50 JD</strong>
+            </div>
+
+            <div class="summary-item">
+                <span>Relationship</span>
+                <strong id="summaryRelationship">Friend</strong>
+            </div>
+
+            <div class="summary-item">
+                <span>Interests</span>
+                <strong id="summaryInterests">Coffee</strong>
+            </div>
+
+        </section>
+
+
+        <!-- Suggestions -->
+        <section class="suggestions-container">
+
+            <div class="section-top">
+
+                <div>
+                    <span class="section-label">
+                        RECOMMENDED FOR YOU
+                    </span>
+
+                    <h2>
+                        AI Gift Suggestions
+                    </h2>
+                </div>
+
+                <button
+                    id="changePreferencesBtn"
+                    class="change-btn"
+                >
+                    Change Preferences
+                </button>
+
+            </div>
+
+
+            <div class="suggestions-grid">
+
+
+                <!-- Product 1 -->
+                <article
+                    class="suggestion-card"
+                    data-product-id="1"
+                >
+
+                    <div class="product-image">
+                        🎁
+                    </div>
+
+                    <div class="match-badge">
+                        96% Match
+                    </div>
+
+                    <h3>
+                        Coffee Gift Box
+                    </h3>
+
+                    <p class="reason">
+                        Recommended because the recipient
+                        loves coffee and thoughtful gifts.
+                    </p>
+
+                    <div class="product-footer">
+
+                        <strong class="price">
+                            35 JD
+                        </strong>
+
+                        <button class="view-product-btn">
+                            View Details
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Product 2 -->
+                <article
+                    class="suggestion-card"
+                    data-product-id="2"
+                >
+
+                    <div class="product-image">
+                        🧴
+                    </div>
+
+                    <div class="match-badge">
+                        91% Match
+                    </div>
+
+                    <h3>
+                        Skincare Set
+                    </h3>
+
+                    <p class="reason">
+                        A relaxing self-care gift selected
+                        based on the recipient's interests.
+                    </p>
+
+                    <div class="product-footer">
+
+                        <strong class="price">
+                            42 JD
+                        </strong>
+
+                        <button class="view-product-btn">
+                            View Details
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Product 3 -->
+                <article
+                    class="suggestion-card"
+                    data-product-id="3"
+                >
+
+                    <div class="product-image">
+                        ☕
+                    </div>
+
+                    <div class="match-badge">
+                        87% Match
+                    </div>
+
+                    <h3>
+                        Customized Mug
+                    </h3>
+
+                    <p class="reason">
+                        A personalized and affordable gift
+                        that fits your selected budget.
+                    </p>
+
+                    <div class="product-footer">
+
+                        <strong class="price">
+                            18 JD
+                        </strong>
+
+                        <button class="view-product-btn">
+                            View Details
+                        </button>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    
+
+
+
+
+<script src="../../js/eventbox-core.js?v=annual-reminders-20261104"></script>
+<script src="../../js/eventbox-marketplace.js?v=1"></script>
+<script src="../../js/eventbox-transactions.js?v=1"></script>
+<script src="../customer.js/customer-ai-suggestions.js"></script>
+  <script src="../../js/eventbox-brand.js?v=navcompact-20261202"></script>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

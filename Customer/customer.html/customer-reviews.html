@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Event Box | Reviews</title>
+
+    <link
+        rel="stylesheet"
+        href="../customer.css/customer-reviews.css?v=reviews-moderation-20261104"
+    >
+
+
+<link rel="stylesheet" href="../customer.css/customer-navbar-clean.css?v=3">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=navcompact-20261202">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=sidebar-797f82">
+</head>
+
+<body>
+
+<header class="navbar">
+
+     <a href="customer-home.html" class="logo">
+
+    <span class="logo-mark">
+
+        <i class="fa-solid fa-gift"></i>
+
+    </span>
+
+    <span class="logo-text">
+
+        Event <strong>Box</strong>
+
+    </span>
+
+</a>
+
+        <nav class="nav-links">
+
+            <a href="customer-home.html"
+
+               class="active">
+
+                Home
+
+            </a>
+
+            <a href="customer-categories.html">
+
+                Categories
+
+            </a>
+
+            <a href="customer-how-it-works.html">
+
+                How It Works
+
+            </a>
+
+            <a href="customer-about.html">
+
+                About Us
+
+            </a>
+
+            <a href="customer-contact.html">
+
+                Contact
+
+            </a>
+
+        </nav>
+
+        <div class="nav-actions">
+<button
+
+                type="button"
+
+                class="icon-btn"
+
+                id="navSearchBtn"
+
+                title="Search"
+
+            >
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+            </button>
+
+            <!-- Search -->
+
+            <button
+
+                type="button"
+
+                class="icon-btn"
+
+                id="cartBtn"
+
+                title="Cart"
+
+            >
+
+                <i class="fa-solid fa-cart-shopping"></i>
+
+            </button>
+
+            <!-- Wishlist: Logged in only -->
+
+            <button
+
+                type="button"
+
+                class="icon-btn logged-only"
+
+                id="wishlistBtn"
+
+                title="Wishlist"
+
+            >
+
+                <i class="fa-regular fa-heart"></i>
+
+            </button>
+
+            <!-- Cart stays visible -->
+
+            <a href="customer-notifications.html" class="icon-btn" id="customerNotificationsLink" aria-label="Notifications" title="Notifications"><i class="fa-regular fa-bell" aria-hidden="true"></i><span id="customerNotificationBadge" hidden></span></a>
+
+            <!-- Guest -->
+
+            <a
+
+                href="customer-login.html"
+
+                id="loginBtn"
+
+                class="login-btn"
+
+            >
+
+                Login
+
+            </a>
+
+            <!-- Logged customer -->
+
+<!-- Logged Customer Account Menu -->
+
+<div class="customer-area" id="customerArea">
+
+    <div class="account-menu">
+
+        <button
+
+            type="button"
+
+            class="account-trigger"
+
+            id="accountMenuBtn"
+
+            aria-expanded="false"
+
+            aria-controls="accountDropdown"
+
+        >
+
+            <i class="fa-regular fa-circle-user"></i>
+
+            <span id="customerName">Customer</span>
+
+            <i class="fa-solid fa-chevron-down"></i>
+
+        </button>
+
+        <div
+
+            class="account-dropdown"
+
+            id="accountDropdown"
+
+            hidden
+
+        >
+
+            <a href="customer-account.html">
+
+                <i class="fa-regular fa-user"></i>
+
+                My Account
+
+            </a>
+
+            <a href="customer-orders.html">
+
+                <i class="fa-solid fa-box"></i>
+
+                My Orders
+
+            </a>
+
+            <a href="customer-bookings.html">
+
+                <i class="fa-regular fa-calendar-check"></i>
+
+                My Bookings
+
+            </a>
+
+            <div class="dropdown-divider"></div>
+
+            <button
+
+                type="button"
+
+                id="logoutBtn"
+
+                class="dropdown-logout"
+
+            >
+
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+
+                Logout
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+        </div>
+
+    </header>
+
+    
+
+
+    <main>
+
+        <!-- HERO -->
+
+        <section class="reviews-hero">
+
+            <div>
+
+                <span class="section-label">
+                    CUSTOMER EXPERIENCE
+                </span>
+
+                <h1 id="pageTitle">
+                    My Reviews
+                </h1>
+
+                <p id="pageDescription">
+                    Share your experience with products,
+                    services and Event Box providers.
+                </p>
+
+            </div>
+
+            <button
+                type="button"
+                class="primary-btn"
+                id="writeReviewBtn"
+            >
+                Write a Review
+            </button>
+
+        </section>
+
+
+        <!-- PROVIDER SUMMARY -->
+
+        <section
+            class="provider-summary"
+            id="providerSummary"
+        >
+
+            <div
+                class="provider-avatar"
+                id="providerAvatar"
+            >
+                EB
+            </div>
+
+            <div>
+
+                <span class="section-label">
+                    PROVIDER REVIEWS
+                </span>
+
+                <h2 id="providerName">
+                    Provider
+                </h2>
+
+                <p id="providerCategory">
+                    Event Services
+                </p>
+
+            </div>
+
+            <div class="provider-rating">
+
+                <span>
+                    Average Rating
+                </span>
+
+                <strong id="averageRating">
+                    New
+                </strong>
+
+            </div>
+
+        </section>
+
+
+        <!-- STATS -->
+
+        <section class="stats-grid">
+
+            <article>
+
+                <span>
+                    Total Reviews
+                </span>
+
+                <strong id="totalReviews">
+                    0
+                </strong>
+
+            </article>
+
+
+            <article>
+
+                <span>
+                    My Reviews
+                </span>
+
+                <strong id="myReviewsCount">
+                    0
+                </strong>
+
+            </article>
+
+
+            <article>
+
+                <span>
+                    Average Rating
+                </span>
+
+                <strong id="ratingAverage">
+                    —
+                </strong>
+
+            </article>
+
+        </section>
+
+
+        <!-- REVIEWS -->
+
+        <section class="reviews-section">
+
+            <div class="toolbar">
+
+                <div>
+
+                    <h2 id="listTitle">
+                        Reviews
+                    </h2>
+
+                    <p id="reviewSummary">
+                        0 reviews
+                    </p>
+
+                </div>
+
+
+                <div class="filters">
+
+                    <select id="typeFilter">
+
+                        <option value="all">
+                            All Types
+                        </option>
+
+                        <option value="Provider">
+                            Provider
+                        </option>
+
+                        <option value="Product">
+                            Product
+                        </option>
+
+                        <option value="Service">
+                            Service
+                        </option>
+
+                    </select>
+
+
+                    <select id="ratingFilter">
+
+                        <option value="all">
+                            All Ratings
+                        </option>
+
+                        <option value="5">
+                            5 / 5
+                        </option>
+
+                        <option value="4">
+                            4 / 5
+                        </option>
+
+                        <option value="3">
+                            3 / 5
+                        </option>
+
+                        <option value="2">
+                            2 / 5
+                        </option>
+
+                        <option value="1">
+                            1 / 5
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <div
+                class="reviews-list"
+                id="reviewsList"
+            >
+            </div>
+
+
+            <div
+                class="empty-state"
+                id="emptyState"
+            >
+
+                <h2>
+                    No Reviews Yet
+                </h2>
+
+                <p>
+                    There are no reviews matching
+                    the selected filters.
+                </p>
+
+                <button
+                    type="button"
+                    class="primary-btn"
+                    id="emptyReviewBtn"
+                >
+                    Write a Review
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- REVIEW MODAL -->
+
+    <div
+        class="modal-overlay"
+        id="reviewModal"
+    >
+
+        <div class="modal-card">
+
+            <div class="modal-heading">
+
+                <div>
+
+                    <span class="section-label">
+                        SHARE YOUR EXPERIENCE
+                    </span>
+
+                    <h2 id="reviewModalTitle">
+                        Write a Review
+                    </h2>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="close-btn"
+                    id="closeReviewModal"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <form id="reviewForm">
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="reviewType">
+                            Review Type
+                        </label>
+
+                        <select id="reviewType">
+
+                            <option value="Provider">
+                                Provider
+                            </option>
+
+                            <option value="Product">
+                                Product
+                            </option>
+
+                            <option value="Service">
+                                Service
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="reviewTarget">
+                            Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="reviewTarget"
+                            maxlength="100"
+                            placeholder="Provider, product or service name"
+                        >
+
+                        <small
+                            class="error-message"
+                            id="targetError"
+                        ></small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Rating
+                    </label>
+
+                    <div
+                        class="rating-selector"
+                        id="ratingSelector"
+                    >
+
+                        <button
+                            type="button"
+                            data-rating="1"
+                        >
+                            1
+                        </button>
+
+                        <button
+                            type="button"
+                            data-rating="2"
+                        >
+                            2
+                        </button>
+
+                        <button
+                            type="button"
+                            data-rating="3"
+                        >
+                            3
+                        </button>
+
+                        <button
+                            type="button"
+                            data-rating="4"
+                        >
+                            4
+                        </button>
+
+                        <button
+                            type="button"
+                            data-rating="5"
+                        >
+                            5
+                        </button>
+
+                    </div>
+
+                    <small
+                        class="error-message"
+                        id="ratingError"
+                    ></small>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="reviewTitle">
+                        Review Title
+                    </label>
+
+                    <input
+                        type="text"
+                        id="reviewTitle"
+                        maxlength="100"
+                        placeholder="Summarize your experience"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="reviewComment">
+                        Your Review
+                    </label>
+
+                    <textarea
+                        id="reviewComment"
+                        maxlength="1000"
+                        placeholder="Tell us about your experience..."
+                    ></textarea>
+
+                    <small
+                        class="error-message"
+                        id="commentError"
+                    ></small>
+
+                </div>
+
+
+                <div class="modal-actions">
+
+                    <button
+                        type="button"
+                        class="secondary-btn"
+                        id="cancelReviewBtn"
+                    >
+                        Cancel
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="primary-btn"
+                    >
+                        Submit Review
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- DELETE MODAL -->
+
+    <div
+        class="modal-overlay"
+        id="deleteModal"
+    >
+
+        <div class="modal-card small-modal">
+
+            <h2>
+                Delete Review?
+            </h2>
+
+            <p>
+                This review will be permanently removed.
+            </p>
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="secondary-btn"
+                    id="cancelDeleteBtn"
+                >
+                    Keep Review
+                </button>
+
+                <button
+                    type="button"
+                    class="danger-btn"
+                    id="confirmDeleteBtn"
+                >
+                    Delete
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div
+        class="toast"
+        id="toast"
+    >
+    </div>
+
+
+    
+
+
+
+
+<script src="../../js/eventbox-core.js?v=annual-reminders-20261104"></script>
+<script src="../../js/eventbox-marketplace.js?v=1"></script>
+<script src="../../js/eventbox-transactions.js?v=1"></script>
+<script src="../customer.js/customer-reviews.js?v=reviews-moderation-20261104"></script>
+<script src="../../js/eventbox-brand.js?v=navcompact-20261202"></script>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Order Tracking | Event Box</title>
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../shopowner.css/shopowner-order-tracking.css"
+    >
+<link rel="stylesheet" href="../shopowner.css/shopowner-sidebar-unified.css?v=active-blush-20261120">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=9">
+<link rel="stylesheet" href="../shopowner.css/shopowner-studio.css?v=1">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=sidebar-797f82">
+</head>
+
+<body class="shopowner-shell">
+
+    <aside class="sidebar">
+  <div class="logo"><h2>Event Box</h2><span>Shop Owner</span></div>
+  <nav class="sidebar-menu sidebar-nav">
+    <a class="nav-item active" href="shopowner-dashboard.html" aria-current="page"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+    <a class="nav-item" href="shopowner-products.html"><i class="fa-solid fa-box"></i><span>Products</span></a>
+    <a class="nav-item" href="shopowner-inventory.html"><i class="fa-solid fa-warehouse"></i><span>Inventory</span></a>
+    <a class="nav-item" href="shopowner-categories.html"><i class="fa-solid fa-layer-group"></i><span>Categories</span></a>
+    <a class="nav-item" href="shopowner-orders.html"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span></a>
+    <a class="nav-item" href="shopowner-reviews.html"><i class="fa-solid fa-star"></i><span>Reviews</span></a>
+    <a class="nav-item" href="shopowner-notifications.html"><i class="fa-solid fa-bell"></i><span>Notifications</span></a>
+    <a class="nav-item" href="shopowner-subscription.html"><i class="fa-solid fa-repeat"></i><span>Subscription</span></a>
+    <a class="nav-item" href="shopowner-profile.html"><i class="fa-solid fa-user"></i><span>Profile</span></a>
+  </nav>
+  <button type="button" id="logoutBtn" class="logout-btn">Logout</button>
+</aside>
+
+
+    <main class="main-content">
+
+        <header class="top-header">
+
+            <div class="header-left">
+
+                <a href="shopowner-orders.html" class="back-btn">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </a>
+
+                <div>
+                    <h1>Order Tracking</h1>
+                    <p>Track and update the delivery progress.</p>
+                </div>
+
+            </div>
+
+
+            <div class="owner-info">
+
+                <div class="notification">
+                    <i class="fa-regular fa-bell"></i>
+                    <span>2</span>
+                </div>
+
+                <div class="owner-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <div>
+                    <h4 id="ownerName">Shop Owner</h4>
+                    <p>Vendor</p>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <section class="tracking-container">
+
+            <div class="order-summary-card">
+
+                <div>
+
+                    <span class="label">
+                        Tracking Order
+                    </span>
+
+                    <h2 id="orderNumber">
+                        #0000
+                    </h2>
+
+                    <p id="customerName">
+                        Customer Name
+                    </p>
+
+                </div>
+
+
+                <div class="summary-right">
+
+                    <span
+                        id="currentStatus"
+                        class="status-badge"
+                    >
+                        Processing
+                    </span>
+
+                    <strong id="orderTotal">
+                        JD 0.00
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="tracking-grid">
+
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <h3>
+                            <i class="fa-solid fa-route"></i>
+                            Delivery Progress
+                        </h3>
+
+                    </div>
+
+
+                    <div
+                        class="tracking-timeline"
+                        id="trackingTimeline"
+                    >
+                    </div>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <h3>
+                            <i class="fa-solid fa-pen-to-square"></i>
+                            Update Tracking
+                        </h3>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="trackingStatus">
+                            Status
+                        </label>
+
+                        <select id="trackingStatus">
+
+                            <option value="Confirmed">
+                                Confirmed
+                            </option>
+
+                            <option value="Processing">
+                                Processing
+                            </option>
+
+                            <option value="Ready">
+                                Ready
+                            </option>
+
+                            <option value="Out for Delivery">
+                                Out for Delivery
+                            </option>
+
+                            <option value="Delivered">
+                                Delivered
+                            </option>
+
+                            <option value="Cancelled">
+                                Cancelled
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="trackingNote">
+                            Tracking Note
+                        </label>
+
+                        <textarea
+                            id="trackingNote"
+                            rows="4"
+                            placeholder="Example: Order left the shop and is on the way..."
+                        ></textarea>
+
+                    </div>
+
+
+                    <button
+                        id="updateTrackingBtn"
+                        class="update-btn"
+                    >
+                        <i class="fa-solid fa-check"></i>
+                        Update Tracking
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="details-grid">
+
+                <div class="detail-card">
+
+                    <div class="detail-icon">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+
+                    <div>
+                        <span>Customer</span>
+                        <strong id="detailCustomer">
+                            -
+                        </strong>
+                    </div>
+
+                </div>
+
+
+                <div class="detail-card">
+
+                    <div class="detail-icon">
+                        <i class="fa-solid fa-phone"></i>
+                    </div>
+
+                    <div>
+                        <span>Phone</span>
+                        <strong id="detailPhone">
+                            -
+                        </strong>
+                    </div>
+
+                </div>
+
+
+                <div class="detail-card">
+
+                    <div class="detail-icon">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+
+                    <div>
+                        <span>Address</span>
+                        <strong id="detailAddress">
+                            -
+                        </strong>
+                    </div>
+
+                </div>
+
+
+                <div class="detail-card">
+
+                    <div class="detail-icon">
+                        <i class="fa-regular fa-calendar"></i>
+                    </div>
+
+                    <div>
+                        <span>Order Date</span>
+                        <strong id="detailDate">
+                            -
+                        </strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <div
+            class="not-found"
+            id="notFound"
+        >
+
+            <i class="fa-solid fa-circle-exclamation"></i>
+
+            <h2>Order Not Found</h2>
+
+            <p>
+                The requested order does not exist.
+            </p>
+
+            <a href="shopowner-orders.html">
+                Back to Orders
+            </a>
+
+        </div>
+
+    </main>
+
+
+    <div class="toast" id="toast">
+
+        <i class="fa-solid fa-circle-check"></i>
+
+        <span>
+            Tracking updated successfully.
+        </span>
+
+    </div>
+
+
+    
+
+
+
+
+
+
+
+
+<script src="../../js/eventbox-core.js?v=popup-20261103"></script>
+<script src="../../js/eventbox-marketplace.js?v=1"></script>
+<script src="../../js/eventbox-transactions.js?v=1"></script>
+<script src="../shopowner.js/shopowner-product-repository.js?v=2"></script>
+<script src="../shopowner.js/shopowner-order-repository.js?v=1"></script>
+<script src="../shopowner.js/shopowner-order-tracking.js?v=2"></script>
+<script src="../shopowner.js/shopowner-profile-header.js?v=1"></script>
+<script src="../shopowner.js/shopowner-shell.js?v=shopowner-nav-unified-20261105"></script>
+<script src="../../js/eventbox-brand.js?v=5"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

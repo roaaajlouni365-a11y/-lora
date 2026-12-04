@@ -1,0 +1,29 @@
+/* Product Details navbar reference, scoped to avoid changing page content. */
+header.navbar { --text:#5e524b; --muted:#7e6f67; --border:#eadfe0; --pink-main:#d08a9b; --pink-dark:#b96f82; --pink-light:#f7e8ec; --white:#fff; min-height:82px; height:auto; width:100%; box-sizing:border-box; display:flex; align-items:center; justify-content:space-between; gap:20px; padding:0 60px; background:rgba(255,255,255,.97); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:1000; font-family:Arial,Helvetica,sans-serif; }
+header.navbar * { box-sizing:border-box; }
+header.navbar .logo { display:flex; align-items:center; gap:10px; margin:0; padding:0; text-decoration:none; flex-shrink:0; }
+header.navbar .logo-mark { display:inline-flex; align-items:center; justify-content:center; width:42px; height:42px; border-radius:13px; background:var(--pink-light); color:var(--pink-main); font-size:22px; }
+header.navbar .logo-text { font-family:Georgia,serif; font-size:23px; font-weight:bold; color:var(--text); white-space:nowrap; }
+header.navbar .logo-text strong { color:var(--pink-main); }
+header.navbar .nav-links { display:flex; align-items:center; gap:28px; margin:0; padding:0; }
+header.navbar .nav-links a { position:relative; display:inline-block; color:var(--muted); font-size:14px; font-weight:400; line-height:normal; padding:30px 0; text-decoration:none!important; border:0!important; box-shadow:none!important; white-space:nowrap; }
+header.navbar .nav-links a:hover,header.navbar .nav-links a.active { color:var(--pink-main); }
+header.navbar .nav-links a::after,header.navbar .nav-links a::before { content:none!important; display:none!important; }
+header.navbar .nav-actions { display:flex; align-items:center; gap:9px; margin:0; }
+header.navbar .icon-btn { display:inline-flex; align-items:center; justify-content:center; position:relative; width:39px; height:39px; min-width:39px; padding:0; border-radius:50%; border:1px solid var(--border); background:#fff; color:var(--text); font-size:15px; cursor:pointer; }
+header.navbar .icon-btn:hover { background:var(--pink-light); color:var(--pink-main); }
+header.navbar #wishlistBtn { display:inline-flex!important; }
+header.navbar .login-btn { display:inline-flex; align-items:center; justify-content:center; padding:10px 22px; border:0; border-radius:10px; background:var(--pink-main); color:#fff; font-size:14px; font-weight:600; text-decoration:none; margin-left:5px; }
+header.navbar .customer-area { align-items:center; gap:12px; margin-left:5px; }
+header.navbar .account-menu { position:relative; }
+header.navbar .account-trigger { display:flex; align-items:center; gap:8px; border:1px solid var(--border); border-radius:10px; padding:10px; background:#fff; color:var(--text); font:inherit; font-size:13px; cursor:pointer; }
+header.navbar .account-dropdown { position:absolute; top:calc(100% + 8px); right:0; min-width:190px; background:#fff; border:1px solid var(--border); border-radius:12px; padding:8px; box-shadow:0 8px 25px #5e524b15; z-index:1001; }
+header.navbar .account-dropdown[hidden] { display:none!important; }
+header.navbar .account-dropdown a,header.navbar .account-dropdown button { display:flex; align-items:center; gap:10px; width:100%; padding:12px; background:transparent; border:0; color:var(--text); text-decoration:none; font:inherit; font-size:14px; cursor:pointer; text-align:left; }
+@media(max-width:1100px) { header.navbar { padding:14px 20px; flex-wrap:wrap; } header.navbar .nav-links { order:3; width:100%; gap:18px; justify-content:center; overflow-x:auto; } header.navbar .nav-links a { padding:8px 0; } }
+@media(max-width:600px) { header.navbar { gap:10px; } header.navbar .logo-text { font-size:20px; } header.navbar .nav-actions { gap:5px; } header.navbar .nav-links { justify-content:flex-start; } header.navbar .account-trigger { max-width:140px; } header.navbar #customerName { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } }
+
+/* Real notification count; no placeholder badge. */
+.navbar #customerNotificationsLink{text-decoration:none;position:relative}.navbar #customerNotificationBadge:not([hidden]){position:absolute;top:-4px;right:-4px;min-width:16px;height:16px;border-radius:9px;background:#D08A9B;color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center;padding:0 3px}.navbar #customerNotificationBadge[hidden]{display:none}
+
+header.navbar .account-menu-info{padding:12px;color:var(--text);font-size:13px;max-width:260px;overflow-wrap:anywhere}header.navbar .account-menu-info strong,header.navbar .account-menu-info span{display:block}header.navbar .account-menu-info span{color:var(--muted);margin-top:4px}

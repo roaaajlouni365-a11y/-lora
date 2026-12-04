@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<script src="../../js/eventbox-server-bridge.js?v=ns-1-b2"></script>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Event Box | My Profile</title>
+
+    <link
+        rel="stylesheet"
+        href="../customer.css/customer-profile.css?v=account-1-b2"
+    >
+
+<link rel="stylesheet" href="../customer.css/customer-navbar-clean.css?v=elora-6">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=navcompact-20261202">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../customer.css/customer-navbar-unified.css?v=unified-20261202"></head>
+
+<body>
+
+@await Html.PartialAsync("~/Areas/Customer/Views/Shared/_CustomerNavbar.cshtml")
+
+    
+
+
+    <main class="account-page">
+        <section class="profile-layout">
+            <aside class="profile-menu account-side" aria-label="My account">
+                <h2 class="account-side-title">My Account</h2>
+                <a href="customer-profile.html" class="active" aria-current="page"><i class="fa-solid fa-user" aria-hidden="true"></i><span>My Profile</span></a>
+                <a href="customer-orders.html"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i><span>My Orders</span></a>
+                <a href="customer-bookings.html"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i><span>My Bookings</span></a>
+                <a href="customer-coordinator-messages.html"><i class="fa-solid fa-comments" aria-hidden="true"></i><span>Messages</span></a>
+                <a href="customer-reminders.html"><i class="fa-solid fa-bell" aria-hidden="true"></i><span>Reminders</span></a>
+                <a href="customer-recipients.html"><i class="fa-solid fa-user-group" aria-hidden="true"></i><span>Recipients</span></a>
+                <a href="customer-subscription.html"><i class="fa-solid fa-rotate" aria-hidden="true"></i><span>Subscription</span></a>
+                <a href="customer-payment-methods.html"><i class="fa-solid fa-credit-card" aria-hidden="true"></i><span>Payment Methods</span></a>
+                <a href="customer-settings.html"><i class="fa-solid fa-gear" aria-hidden="true"></i><span>Settings</span></a>
+            </aside>
+            <section class="profile-card">
+                <div class="card-heading">
+                    <div>
+                        <h1>My Profile</h1>
+                        <p>Your personal account information.</p>
+                    </div>
+                    <button type="button" id="editProfileBtn" class="edit-btn"><i class="fa-solid fa-pen" aria-hidden="true"></i> Edit Profile</button>
+                </div>
+                <div class="profile-identity">
+                    <div class="profile-avatar"><span id="profileInitials">EB</span></div>
+                    <div class="identity-copy">
+                        <h2 id="profileHeading">My Profile</h2>
+                        <span class="role-chip">Customer</span>
+                    </div>
+                </div>
+                <form id="profileForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <span class="field-icon" aria-hidden="true"><i class="fa-regular fa-user"></i></span>
+                            <div class="field-body"><label for="firstName">First Name</label><input type="text" id="firstName" disabled><small class="error-message" id="firstNameError"></small></div>
+                        </div>
+                        <div class="form-group">
+                            <span class="field-icon" aria-hidden="true"><i class="fa-regular fa-user"></i></span>
+                            <div class="field-body"><label for="lastName">Last Name</label><input type="text" id="lastName" disabled><small class="error-message" id="lastNameError"></small></div>
+                        </div>
+                        <div class="form-group">
+                            <span class="field-icon" aria-hidden="true"><i class="fa-regular fa-envelope"></i></span>
+                            <div class="field-body"><label for="email">Email Address</label><input type="email" id="email" disabled><small class="error-message" id="emailError"></small></div>
+                        </div>
+                        <div class="form-group">
+                            <span class="field-icon" aria-hidden="true"><i class="fa-solid fa-phone"></i></span>
+                            <div class="field-body"><label for="phone">Phone Number</label><input type="tel" id="phone" disabled><small class="error-message" id="phoneError"></small></div>
+                        </div>
+                        <div class="form-group">
+                            <span class="field-icon" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
+                            <div class="field-body"><label for="city">City</label><input type="text" id="city" placeholder="Not provided" disabled></div>
+                        </div>
+                        <div class="form-group">
+                            <span class="field-icon" aria-hidden="true"><i class="fa-regular fa-calendar"></i></span>
+                            <div class="field-body"><label for="dateOfBirth">Date of Birth</label><input type="date" id="dateOfBirth" disabled></div>
+                        </div>
+                        <div class="form-group">
+                            <span class="field-icon" aria-hidden="true"><i class="fa-solid fa-venus-mars"></i></span>
+                            <div class="field-body"><label for="gender">Gender</label><select id="gender" disabled><option value="">Not provided</option><option value="Female">Female</option><option value="Male">Male</option><option value="Prefer not to say">Prefer not to say</option></select></div>
+                        </div>
+                    </div>
+                    <div class="form-message" id="formMessage"></div>
+                    <div class="form-actions" id="formActions">
+                        <button type="button" id="cancelEditBtn" class="secondary-btn">Cancel</button>
+                        <button type="submit" class="primary-btn">Save Changes</button>
+                    </div>
+                </form>
+            </section>
+        </section>
+    </main>
+
+
+    <div
+        class="toast"
+        id="toast"
+    >
+    </div>
+
+
+    
+
+
+
+
+<script src="../../js/eventbox-core.js?v=billing-1"></script>
+<script src="../../js/eventbox-marketplace.js?v=1-b2"></script>
+<script src="../../js/eventbox-transactions.js?v=booking-2-b2"></script>
+<script src="../customer.js/customer-profile.js?v=b2"></script>
+<script src="../../js/eventbox-brand.js?v=navcompact-20261202"></script>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,149 @@
+document.addEventListener('DOMContentLoaded',function(){
+if(window.EventBoxCategories)window.EventBoxCategories.migrateProductRecords();
+const productForm=document.getElementById('productForm');
+const productName=document.getElementById('productName');
+const productCategory=document.getElementById('productCategory');
+const productPrice=document.getElementById('productPrice');
+const productStock=document.getElementById('productStock');
+const productImage=document.getElementById('productImage');
+const productDescription=document.getElementById('productDescription');
+const imagePreview=document.getElementById('imagePreview');
+const previewImageLarge=document.getElementById('previewImageLarge');
+const previewCategory=document.getElementById('previewCategory');
+const previewName=document.getElementById('previewName');
+const previewDescription=document.getElementById('previewDescription');
+const previewPrice=document.getElementById('previewPrice');
+const pageTitle=document.getElementById('pageTitle');
+const saveProductBtn=document.getElementById('saveProductBtn');
+const logoutBtn=document.getElementById('logoutBtn');
+const repo=window.EventBoxShopProducts;
+let ownerId;
+try{ownerId=repo.account().id;}catch(error){alert(error.message);saveProductBtn.disabled=true;return;}
+let initialFields=null;
+let imageChanged=false;
+let imageLoading=false;
+let saving=false;
+const urlParams=new URLSearchParams(window.location.search);
+const editProductId=urlParams.get('id');
+let editingProduct=null;
+let selectedImage='🎁';
+if(editProductId){
+    try{editingProduct=repo.get(editProductId,ownerId);}
+    catch(error){alert(error.message);saveProductBtn.disabled=true;return;}
+}
+
+function displayPreviewImage(value){
+    const raw=typeof value==='string'?value:'';
+    const legacy=raw.match(/<img\b[^>]*src\s*=\s*["']([^"']+)["']/i);
+    const src=legacy?legacy[1]:raw;
+    [imagePreview,previewImageLarge].filter(Boolean).forEach(target=>{
+        target.replaceChildren();
+        if(legacy||/^(?:https?:|data:image\/|blob:|\.?\.?\/)|\.(png|jpe?g|gif|webp|svg)(?:[?#]|$)/i.test(src)){
+            const image=document.createElement('img');image.src=src;image.alt='Product preview';target.appendChild(image);
+        }else target.textContent=raw||'🎁';
+    });
+}
+function updatePreview(){
+    previewName.textContent=productName.value.trim()||'Product Name';
+    previewCategory.textContent=productCategory.value||'Category';
+    previewDescription.textContent=productDescription.value.trim()||'Product description will appear here.';
+    previewPrice.textContent=productPrice.value?productPrice.value+' JD':'0 JD';
+    displayPreviewImage(selectedImage);
+}
+
+const productTabs=Array.from(document.querySelectorAll('[data-product-tab]'));
+const productPanels=Array.from(document.querySelectorAll('[data-product-panel]'));
+function activateProductTab(name,focus=false){
+    productTabs.forEach(tab=>{
+        const active=tab.dataset.productTab===name;
+        tab.classList.toggle('is-active',active);
+        tab.setAttribute('aria-selected',String(active));
+        tab.tabIndex=active?0:-1;
+        if(active&&focus)tab.focus();
+    });
+    productPanels.forEach(panel=>{
+        const active=panel.dataset.productPanel===name;
+        panel.hidden=!active;
+        panel.classList.toggle('is-active',active);
+    });
+}
+productTabs.forEach((tab,index)=>{
+    tab.addEventListener('click',()=>activateProductTab(tab.dataset.productTab));
+    tab.addEventListener('keydown',event=>{
+        if(!['ArrowRight','ArrowLeft','Home','End'].includes(event.key))return;
+        event.preventDefault();
+        const next=event.key==='Home'?0:event.key==='End'?productTabs.length-1:
+            (index+(event.key==='ArrowRight'?1:-1)+productTabs.length)%productTabs.length;
+        activateProductTab(productTabs[next].dataset.productTab,true);
+    });
+});
+activateProductTab('details');
+
+if(editingProduct){
+    pageTitle.textContent='Edit Product';
+    saveProductBtn.textContent='Update Product';
+    productName.value=editingProduct.name??editingProduct.productName??'';
+    const existingCategory=editingProduct.category??editingProduct.categoryName??'Gifts';
+    if(!Array.from(productCategory.options).some(option=>option.value===String(existingCategory)))productCategory.add(new Option(existingCategory,existingCategory));
+    productCategory.value=editingProduct.category??editingProduct.categoryName??'Gifts';
+    productPrice.value=editingProduct.price??editingProduct.productPrice??'';
+    productStock.value=repo.stock(editingProduct)??'';
+    productDescription.value=editingProduct.description||'';
+    selectedImage=editingProduct.image??editingProduct.imageUrl??'🎁';
+    updatePreview();
+}
+
+productName.addEventListener('input',updatePreview);
+productCategory.addEventListener('change',updatePreview);
+productPrice.addEventListener('input',updatePreview);
+productDescription.addEventListener('input',updatePreview);
+
+productImage.addEventListener('change',function(){
+    const file=productImage.files[0];
+    if(!file)return;
+    if(!file.type.startsWith('image/')){alert('Please select an image file.');productImage.value='';return;}
+    if(file.size>2*1024*1024){alert('Please select an image smaller than 2 MB.');productImage.value='';return;}
+    const reader=new FileReader();
+    imageLoading=true;
+    reader.addEventListener('error',()=>{imageLoading=false;alert('Could not read this image. Your saved image has not been changed.');});
+    reader.addEventListener('load',function(){imageLoading=false;imageChanged=true;selectedImage=reader.result;updatePreview();});
+    reader.readAsDataURL(file);
+});
+
+initialFields={name:productName.value,category:productCategory.value,price:productPrice.value,stock:productStock.value,description:productDescription.value};
+productForm.addEventListener('submit',function(event){
+    event.preventDefault();
+    if(saving)return;
+    if(imageLoading){alert('Wait for the selected image to finish loading.');return;}
+    const fields={name:productName.value.trim(),category:productCategory.value,price:Number(productPrice.value),description:productDescription.value.trim()};
+    if(!fields.name||!fields.category||!fields.description){activateProductTab('details');alert('Complete the product name, category, and description first.');return;}
+    if(productPrice.value.trim()===''||productStock.value.trim()===''){activateProductTab('inventory');alert('Enter the product price and available quantity.');return;}
+    if(!Number.isFinite(fields.price)||fields.price<0||!Number.isSafeInteger(Number(productStock.value))||Number(productStock.value)<0||Number(productStock.value)>1000000){activateProductTab('inventory');alert('Enter a valid non-negative price and whole-number stock from 0 to 1,000,000.');return;}
+    saving=true;saveProductBtn.disabled=true;
+    try{
+        if(editProductId){
+            const patch={};
+            for(const field of ['name','category','price','description']){
+                const value=field==='price'?productPrice.value:fields[field];
+                if(String(value)!==String(initialFields[field]))patch[field]=fields[field];
+            }
+            if(imageChanged)patch.image=selectedImage;
+            const stockChanged=String(productStock.value)!==String(initialFields.stock);
+            repo.update(editProductId,patch,stockChanged?{stock:productStock.value,reason:'Product editor stock adjustment'}:{},ownerId);
+        }else repo.create({...fields,image:selectedImage},productStock.value,ownerId);
+        if(window.top!==window){
+            try{
+                const closeButton=window.top.document.querySelector('#eventboxPageDialog.is-open .eb-dialog-close');
+                if(closeButton){closeButton.click();return;}
+            }catch(_){/* Fall back to the products page if embedded cross-origin. */}
+        }
+        location.href='shopowner-products.html';
+    }catch(error){saving=false;saveProductBtn.disabled=false;alert(error.message);}
+});
+
+logoutBtn.addEventListener('click',function(){
+    EventBoxAuth.sessionData.removeItem('currentShopOwner');
+    window.location.href='shopowner-login.html';
+});
+if(!editingProduct)updatePreview();
+});

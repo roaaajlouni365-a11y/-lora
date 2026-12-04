@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Messages | Event Box Admin</title>
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../admin.css/admin-messages.css"
+    >
+<link rel="stylesheet" href="../admin.css/admin-shell.css?v=1">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=9">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=sidebar-797f82">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+  <div class="logo sidebar-logo"><h2>Event Box</h2><span>Admin Panel</span></div>
+  <nav class="sidebar-menu sidebar-nav">
+    <a class="nav-item" href="admin-dashboard.html"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+    <a class="nav-item" href="admin-customers.html"><i class="fa-solid fa-users"></i><span>Customers</span></a>
+    <a class="nav-item" href="admin-providers.html?view=shop-owners"><i class="fa-solid fa-shop"></i><span>Shop Owners</span></a>
+    <a class="nav-item" href="admin-products.html"><i class="fa-solid fa-box"></i><span>Products</span></a>
+    <a class="nav-item" href="admin-services.html"><i class="fa-solid fa-bell-concierge"></i><span>Services</span></a>
+    <a class="nav-item" href="admin-orders.html"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span></a>
+    <a class="nav-item" href="admin-bookings.html"><i class="fa-solid fa-calendar-check"></i><span>Bookings</span></a>
+    <a class="nav-item" href="admin-payments.html"><i class="fa-solid fa-credit-card"></i><span>Payments</span></a>
+    <a class="nav-item" href="admin-analytics.html"><i class="fa-solid fa-chart-line"></i><span>Analytics</span></a>
+    <a class="nav-item" href="admin-subscriptions.html"><i class="fa-solid fa-repeat"></i><span>Subscriptions</span></a>
+    <a class="nav-item" href="admin-profile.html"><i class="fa-solid fa-user-shield"></i><span>Profile</span></a>
+    <a class="nav-item" href="admin-settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+  </nav>
+  <button type="button" class="logout-btn" id="logoutBtn"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</button>
+</aside>
+
+
+    <main class="main-content">
+
+        <header class="top-header">
+
+            <div>
+
+                <h1>Messages</h1>
+
+                <p>
+                    Manage conversations with customers and service shop owners.
+                </p>
+
+            </div>
+
+
+            <div class="header-admin">
+
+                <a
+                    href="admin-notifications.html"
+                    class="notification"
+                >
+                    <i class="fa-regular fa-bell"></i>
+
+                    <span id="headerUnreadCount">
+                        0
+                    </span>
+                </a>
+
+
+                <div class="admin-avatar-small">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+
+
+                <div>
+
+                    <h4 id="headerAdminName">
+                        Administrator
+                    </h4>
+
+                    <p>Super Admin</p>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-comments"></i>
+                </div>
+
+                <div>
+                    <p>Total Conversations</p>
+                    <h3 id="totalConversations">0</h3>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-envelope"></i>
+                </div>
+
+                <div>
+                    <p>Unread</p>
+                    <h3 id="unreadConversations">0</h3>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <div>
+                    <p>Customers</p>
+                    <h3 id="customerConversations">0</h3>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-store"></i>
+                </div>
+
+                <div>
+                    <p>Shop Owners</p>
+                    <h3 id="providerConversations">0</h3>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="messages-wrapper">
+
+            <aside class="conversations-panel">
+
+                <div class="conversations-header">
+
+                    <div>
+
+                        <h2>Inbox</h2>
+
+                        <p>
+                            Recent conversations
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="conversation-tools">
+
+                    <div class="search-box">
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                        <input
+                            type="text"
+                            id="conversationSearch"
+                            placeholder="Search messages..."
+                        >
+
+                    </div>
+
+
+                    <select id="conversationFilter">
+
+                        <option value="All">
+                            All
+                        </option>
+
+                        <option value="Unread">
+                            Unread
+                        </option>
+
+                        <option value="Customer">
+                            Customers
+                        </option>
+
+                        <option value="Provider">
+                            Shop Owners
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div
+                    class="conversations-list"
+                    id="conversationsList"
+                >
+                </div>
+
+
+                <div
+                    class="conversation-empty"
+                    id="conversationEmpty"
+                >
+
+                    <i class="fa-regular fa-message"></i>
+
+                    <p>
+                        No conversations found.
+                    </p>
+
+                </div>
+
+            </aside>
+
+
+            <section class="chat-panel">
+
+                <div
+                    class="chat-empty"
+                    id="chatEmpty"
+                >
+
+                    <i class="fa-regular fa-comments"></i>
+
+                    <h2>Select a Conversation</h2>
+
+                    <p>
+                        Choose a conversation from the inbox to view messages.
+                    </p>
+
+                </div>
+
+
+                <div
+                    class="chat-content"
+                    id="chatContent"
+                >
+
+                    <div class="chat-header">
+
+                        <div class="chat-user">
+
+                            <div
+                                class="chat-avatar"
+                                id="chatAvatar"
+                            >
+                                <i class="fa-solid fa-user"></i>
+                            </div>
+
+
+                            <div>
+
+                                <h3 id="chatName">
+                                    -
+                                </h3>
+
+                                <p id="chatMeta">
+                                    -
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="chat-header-actions">
+
+                            <a
+                                href="#"
+                                class="profile-btn"
+                                id="profileBtn"
+                            >
+                                <i class="fa-solid fa-user"></i>
+                                Profile
+                            </a>
+
+
+                            <button
+                                type="button"
+                                class="delete-conversation-btn"
+                                id="deleteConversationBtn"
+                                title="Delete Conversation"
+                            >
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        class="messages-area"
+                        id="messagesArea"
+                    >
+                    </div>
+
+
+                    <div class="message-compose">
+
+                        <textarea
+                            id="messageInput"
+                            rows="2"
+                            maxlength="500"
+                            placeholder="Write a reply..."
+                        ></textarea>
+
+
+                        <button
+                            type="button"
+                            id="sendMessageBtn"
+                        >
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+
+    <div
+        class="modal-overlay"
+        id="deleteModal"
+    >
+
+        <div class="modal">
+
+            <div class="delete-icon">
+                <i class="fa-solid fa-trash"></i>
+            </div>
+
+            <h2>Delete Conversation?</h2>
+
+            <p>
+                All messages in this conversation will be permanently removed.
+            </p>
+
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="cancel-btn"
+                    id="cancelDeleteBtn"
+                >
+                    Cancel
+                </button>
+
+
+                <button
+                    type="button"
+                    class="confirm-btn"
+                    id="confirmDeleteBtn"
+                >
+                    Delete
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div
+        class="toast"
+        id="toast"
+    >
+
+        <i class="fa-solid fa-circle-check"></i>
+
+        <span id="toastMessage">
+            Message sent successfully.
+        </span>
+
+    </div>
+
+
+    
+
+
+
+
+<script src="../../js/eventbox-core.js?v=popup-20261103"></script>
+<script src="../../js/eventbox-marketplace.js?v=1"></script>
+<script src="../../js/eventbox-transactions.js?v=1"></script>
+<script src="../admin.js/admin-messages.js"></script>
+<script src="../admin.js/admin-shell.js?v=admin-notification-badge-20261105"></script>
+<script src="../../js/eventbox-brand.js?v=5"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

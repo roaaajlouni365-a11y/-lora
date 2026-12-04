@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="../../js/eventbox-server-bridge.js?v=ns-1-b2"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Box | Find Event Coordinators</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../../EventCoordinator/coordinator.css/coordinator.css?v=2-b2">
+  <link rel="stylesheet" href="../../Share/eventbox-brand.css?v=navcompact-20261202">
+  <link rel="stylesheet" href="../customer.css/customer-navbar-clean.css?v=elora-6">
+  <link rel="stylesheet" href="../customer.css/customer-coordinators.css?v=directory-polish-20261109-b2">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../customer.css/customer-navbar-unified.css?v=unified-20261202"></head>
+<body data-page="customer-directory">
+  @await Html.PartialAsync("~/Areas/Customer/Views/Shared/_CustomerNavbar.cshtml")
+  <main class="coordinator-page">
+    <section class="directory-intro" aria-labelledby="directoryTitle">
+      <div>
+        <h1 id="directoryTitle">Event Coordinators</h1>
+        <p>Find a professional for your celebration.</p>
+      </div>
+    </section>
+    <section class="coordinator-discovery" aria-label="Find and filter coordinators">
+      <div class="directory-search-row">
+        <label class="directory-search" for="coordinatorSearch"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="coordinatorSearch" type="search" placeholder="Search coordinators, services, or city" aria-label="Search coordinators"></label>
+        <button class="filter-toggle" id="coordinatorFilterToggle" type="button" aria-expanded="false" aria-controls="coordinatorFilters"><i class="fa-solid fa-sliders" aria-hidden="true"></i><span>Filters</span><span class="filter-count" id="coordinatorFilterCount" hidden>0</span></button>
+      </div>
+      <div class="filter-panel" id="coordinatorFilters" hidden>
+        <label>City<select id="coordinatorCity" aria-label="Filter by city"><option value="">All cities</option></select></label>
+        <label>Specialty<select id="coordinatorSpecialty" aria-label="Filter by specialty"><option value="">All specialties</option></select></label>
+        <label>Sort by<select id="coordinatorSort" aria-label="Sort coordinators"><option value="name">Name</option><option value="services">Most services</option></select></label>
+        <button class="clear-filters" id="clearCoordinatorFilters" type="button">Clear filters</button>
+      </div>
+      <div class="directory-results-meta"><span id="coordinatorResultCount" aria-live="polite"></span></div>
+    </div>
+    <div id="coordinatorDirectory" class="public-services" aria-live="polite"></div>
+  </main>
+  <script src="../../js/eventbox-core.js?v=billing-1"></script>
+  <script src="../../js/eventbox-marketplace.js?v=3-b2"></script>
+  <script src="../customer.js/customer-coordinators.js?v=no-service-prices-20261110-b2"></script>
+  <script src="../../js/eventbox-brand.js?v=navcompact-20261202"></script>
+</body>
+</html>

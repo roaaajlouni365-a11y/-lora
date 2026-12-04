@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Reviews | Event Box Admin</title>
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../admin.css/admin-reviews.css"
+    >
+<link rel="stylesheet" href="../admin.css/admin-shell.css?v=1">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=9">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=sidebar-797f82">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+  <div class="logo sidebar-logo"><h2>Event Box</h2><span>Admin Panel</span></div>
+  <nav class="sidebar-menu sidebar-nav">
+    <a class="nav-item" href="admin-dashboard.html"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+    <a class="nav-item" href="admin-customers.html"><i class="fa-solid fa-users"></i><span>Customers</span></a>
+    <a class="nav-item" href="admin-providers.html?view=shop-owners"><i class="fa-solid fa-shop"></i><span>Shop Owners</span></a>
+    <a class="nav-item" href="admin-products.html"><i class="fa-solid fa-box"></i><span>Products</span></a>
+    <a class="nav-item" href="admin-services.html"><i class="fa-solid fa-bell-concierge"></i><span>Services</span></a>
+    <a class="nav-item" href="admin-orders.html"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span></a>
+    <a class="nav-item" href="admin-bookings.html"><i class="fa-solid fa-calendar-check"></i><span>Bookings</span></a>
+    <a class="nav-item" href="admin-payments.html"><i class="fa-solid fa-credit-card"></i><span>Payments</span></a>
+    <a class="nav-item" href="admin-analytics.html"><i class="fa-solid fa-chart-line"></i><span>Analytics</span></a>
+    <a class="nav-item" href="admin-subscriptions.html"><i class="fa-solid fa-repeat"></i><span>Subscriptions</span></a>
+    <a class="nav-item" href="admin-profile.html"><i class="fa-solid fa-user-shield"></i><span>Profile</span></a>
+    <a class="nav-item" href="admin-settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+  </nav>
+  <button type="button" class="logout-btn" id="logoutBtn"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</button>
+</aside>
+
+
+    <main class="main-content">
+
+        <header class="top-header">
+
+            <div>
+
+                <h1>Reviews</h1>
+
+                <p>
+                    Manage customer ratings and reviews across Event Box.
+                </p>
+
+            </div>
+
+
+            <div class="header-admin">
+
+                <a
+                    href="admin-notifications.html"
+                    class="notification"
+                >
+                    <i class="fa-regular fa-bell"></i>
+                    <span>3</span>
+                </a>
+
+                <div class="admin-avatar-small">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+
+                <div>
+                    <h4 id="headerAdminName">
+                        Administrator
+                    </h4>
+
+                    <p>Super Admin</p>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-star"></i>
+                </div>
+
+                <div>
+                    <p>Total Reviews</p>
+                    <h3 id="totalReviews">0</h3>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-chart-simple"></i>
+                </div>
+
+                <div>
+                    <p>Average Rating</p>
+                    <h3 id="averageRating">0.0</h3>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-clock"></i>
+                </div>
+
+                <div>
+                    <p>Pending</p>
+                    <h3 id="pendingReviews">0</h3>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+
+                <div>
+                    <p>Reported</p>
+                    <h3 id="reportedReviews">0</h3>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="reviews-section">
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>Customer Reviews</h2>
+
+                    <p>
+                        Moderate reviews for products and services.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="toolbar">
+
+                <div class="search-box">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="text"
+                        id="reviewSearch"
+                        placeholder="Search customer, item, shop owner or review..."
+                    >
+
+                </div>
+
+
+                <select id="typeFilter">
+
+                    <option value="All">
+                        All Types
+                    </option>
+
+                    <option value="Product">
+                        Products
+                    </option>
+
+                    <option value="Service">
+                        Services
+                    </option>
+                    <option value="Provider">
+                        Providers
+                    </option>
+
+                </select>
+
+
+                <select id="ratingFilter">
+
+                    <option value="All">
+                        All Ratings
+                    </option>
+
+                    <option value="5">
+                        5 Stars
+                    </option>
+
+                    <option value="4">
+                        4 Stars
+                    </option>
+
+                    <option value="3">
+                        3 Stars
+                    </option>
+
+                    <option value="2">
+                        2 Stars
+                    </option>
+
+                    <option value="1">
+                        1 Star
+                    </option>
+
+                </select>
+
+
+                <select id="statusFilter">
+
+                    <option value="All">
+                        All Status
+                    </option>
+
+                    <option value="Published">
+                        Published
+                    </option>
+
+                    <option value="Pending">
+                        Pending
+                    </option>
+
+                    <option value="Hidden">
+                        Hidden
+                    </option>
+
+                    <option value="Reported">
+                        Reported
+                    </option>
+
+                </select>
+
+
+                <select id="sortFilter">
+
+                    <option value="Newest">
+                        Newest
+                    </option>
+
+                    <option value="Oldest">
+                        Oldest
+                    </option>
+
+                    <option value="Highest">
+                        Highest Rating
+                    </option>
+
+                    <option value="Lowest">
+                        Lowest Rating
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div
+                class="reviews-list"
+                id="reviewsList"
+            >
+            </div>
+
+
+            <div
+                class="empty-state"
+                id="emptyState"
+            >
+
+                <i class="fa-regular fa-star"></i>
+
+                <h3>No Reviews Found</h3>
+
+                <p>
+                    No reviews match the selected search or filters.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <div
+        class="modal-overlay"
+        id="reviewModal"
+    >
+
+        <div class="modal">
+
+            <div class="modal-header">
+
+                <div>
+
+                    <h2>Review Details</h2>
+
+                    <p id="modalReviewId">
+                        Review #-
+                    </p>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="close-btn"
+                    id="closeReviewModal"
+                >
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+            </div>
+
+
+            <div class="review-summary">
+
+                <div>
+                    <span>Customer</span>
+                    <strong id="modalCustomer">-</strong>
+                </div>
+
+                <div>
+                    <span>Target</span>
+                    <strong id="modalTarget">-</strong>
+                </div>
+
+                <div>
+                    <span>Shop Owner</span>
+                    <strong id="modalProvider">-</strong>
+                </div>
+
+                <div>
+                    <span>Rating</span>
+                    <strong id="modalRating">-</strong>
+                </div>
+
+                <div>
+                    <span>Status</span>
+                    <strong id="modalStatus">-</strong>
+                </div>
+
+                <div>
+                    <span>Date</span>
+                    <strong id="modalDate">-</strong>
+                </div>
+
+            </div>
+
+
+            <div class="review-text-box">
+
+                <span>Customer Review</span>
+
+                <p id="modalComment">
+                    -
+                </p>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="newStatus">
+                    Moderation Status
+                </label>
+
+                <select id="newStatus">
+
+                    <option value="Published">
+                        Published
+                    </option>
+
+                    <option value="Pending">
+                        Pending
+                    </option>
+
+                    <option value="Hidden">
+                        Hidden
+                    </option>
+
+                    <option value="Reported">
+                        Reported
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="adminNote">
+                    Admin Note
+                </label>
+
+                <textarea
+                    id="adminNote"
+                    rows="4"
+                    maxlength="300"
+                    placeholder="Internal moderation note..."
+                ></textarea>
+
+            </div>
+
+
+            <div class="modal-actions">
+
+                <a
+                    href="#"
+                    class="target-btn"
+                    id="viewTargetBtn"
+                >
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    View Item
+                </a>
+
+
+                <button
+                    type="button"
+                    class="save-btn"
+                    id="saveReviewBtn"
+                >
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    Save Changes
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div
+        class="modal-overlay"
+        id="deleteModal"
+    >
+
+        <div class="modal small-modal">
+
+            <div class="delete-icon">
+                <i class="fa-solid fa-trash"></i>
+            </div>
+
+            <h2>Delete Review?</h2>
+
+            <p>
+                This review will be permanently removed.
+            </p>
+
+
+            <div class="delete-actions">
+
+                <button
+                    type="button"
+                    class="cancel-delete-btn"
+                    id="cancelDeleteBtn"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="button"
+                    class="confirm-delete-btn"
+                    id="confirmDeleteBtn"
+                >
+                    Delete
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div
+        class="toast"
+        id="toast"
+    >
+
+        <i class="fa-solid fa-circle-check"></i>
+
+        <span id="toastMessage">
+            Review updated successfully.
+        </span>
+
+    </div>
+
+
+    
+
+
+
+
+<script src="../../js/eventbox-core.js?v=popup-20261103"></script>
+<script src="../../js/eventbox-marketplace.js?v=1"></script>
+<script src="../../js/eventbox-transactions.js?v=1"></script>
+<script src="../admin.js/admin-reviews.js?v=reviews-moderation-20261104"></script>
+<script src="../admin.js/admin-shell.js?v=admin-notification-badge-20261105"></script>
+<script src="../../js/eventbox-brand.js?v=5"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

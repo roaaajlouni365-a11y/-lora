@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Event Box | Reviews</title>
+
+    <link
+        rel="stylesheet"
+        href="../shopowner.css/shopowner-reviews.css"
+    >
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../shopowner.css/shopowner-sidebar-unified.css?v=active-blush-20261120">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=9">
+<link rel="stylesheet" href="../shopowner.css/shopowner-studio.css?v=1">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=sidebar-797f82">
+</head>
+
+<body class="shopowner-shell">
+
+    <div class="dashboard-layout">
+
+        <aside class="sidebar">
+  <div class="logo"><h2>Event Box</h2><span>Shop Owner</span></div>
+  <nav class="sidebar-menu sidebar-nav">
+    <a class="nav-item" href="shopowner-dashboard.html"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+    <a class="nav-item" href="shopowner-products.html"><i class="fa-solid fa-box"></i><span>Products</span></a>
+    <a class="nav-item" href="shopowner-inventory.html"><i class="fa-solid fa-warehouse"></i><span>Inventory</span></a>
+    <a class="nav-item" href="shopowner-categories.html"><i class="fa-solid fa-layer-group"></i><span>Categories</span></a>
+    <a class="nav-item" href="shopowner-orders.html"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span></a>
+    <a class="nav-item active" href="shopowner-reviews.html" aria-current="page"><i class="fa-solid fa-star"></i><span>Reviews</span></a>
+    <a class="nav-item" href="shopowner-notifications.html"><i class="fa-solid fa-bell"></i><span>Notifications</span></a>
+    <a class="nav-item" href="shopowner-subscription.html"><i class="fa-solid fa-repeat"></i><span>Subscription</span></a>
+    <a class="nav-item" href="shopowner-profile.html"><i class="fa-solid fa-user"></i><span>Profile</span></a>
+  </nav>
+  <button type="button" id="logoutBtn" class="logout-btn">Logout</button>
+</aside>
+
+
+        <main class="main-content">
+
+            <header class="page-header">
+
+                <div>
+
+                    <span class="section-label">
+                        CUSTOMER REVIEWS
+                    </span>
+
+                    <h1>
+                        Reviews
+                    </h1>
+
+                    <p>
+                        See what customers are saying about
+                        your products, services and provider profile.
+                    </p>
+
+                </div>
+
+            </header>
+
+
+            <section class="stats-grid">
+
+                <article>
+
+                    <span>
+                        Total Reviews
+                    </span>
+
+                    <strong id="totalReviews">
+                        0
+                    </strong>
+
+                </article>
+
+
+                <article>
+
+                    <span>
+                        Average Rating
+                    </span>
+
+                    <strong id="averageRating">
+                        —
+                    </strong>
+
+                </article>
+
+
+                <article>
+
+                    <span>
+                        5 / 5 Reviews
+                    </span>
+
+                    <strong id="fiveStarReviews">
+                        0
+                    </strong>
+
+                </article>
+
+
+                <article>
+
+                    <span>
+                        Awaiting Reply
+                    </span>
+
+                    <strong id="awaitingReply">
+                        0
+                    </strong>
+
+                </article>
+
+            </section>
+
+
+            <section class="reviews-section">
+
+                <div class="toolbar">
+
+                    <input
+                        type="search"
+                        id="reviewSearch"
+                        placeholder="Search customer or review..."
+                    >
+
+
+                    <select id="typeFilter">
+
+                        <option value="all">
+                            All Types
+                        </option>
+
+                        <option value="Provider">
+                            Provider
+                        </option>
+
+                        <option value="Product">
+                            Product
+                        </option>
+
+                        <option value="Service">
+                            Service
+                        </option>
+
+                    </select>
+
+
+                    <select id="ratingFilter">
+
+                        <option value="all">
+                            All Ratings
+                        </option>
+
+                        <option value="5">
+                            5 / 5
+                        </option>
+
+                        <option value="4">
+                            4 / 5
+                        </option>
+
+                        <option value="3">
+                            3 / 5
+                        </option>
+
+                        <option value="2">
+                            2 / 5
+                        </option>
+
+                        <option value="1">
+                            1 / 5
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div
+                    class="reviews-list"
+                    id="reviewsList"
+                >
+                </div>
+
+
+                <div
+                    class="empty-state"
+                    id="emptyState"
+                >
+
+                    <h2>
+                        No Reviews Found
+                    </h2>
+
+                    <p>
+                        Customer reviews for your products
+                        and services will appear here.
+                    </p>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- REPLY MODAL -->
+
+    <div
+        class="modal-overlay"
+        id="replyModal"
+    >
+
+        <div class="modal-card">
+
+            <div class="modal-header">
+
+                <div>
+
+                    <span class="section-label">
+                        PROVIDER RESPONSE
+                    </span>
+
+                    <h2>
+                        Reply to Review
+                    </h2>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="close-btn"
+                    id="closeReplyModal"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <div class="review-preview">
+
+                <strong id="replyCustomerName">
+                    Customer
+                </strong>
+
+                <span id="replyRating">
+                    0 / 5
+                </span>
+
+                <p id="replyReviewText">
+                </p>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="providerReply">
+                    Your Reply
+                </label>
+
+                <textarea
+                    id="providerReply"
+                    maxlength="700"
+                    placeholder="Write a professional response..."
+                ></textarea>
+
+                <small
+                    class="error"
+                    id="replyError"
+                ></small>
+
+            </div>
+
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="secondary-btn"
+                    id="cancelReplyBtn"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="button"
+                    class="primary-btn"
+                    id="saveReplyBtn"
+                >
+                    Save Reply
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div
+        class="toast"
+        id="toast"
+    ></div>
+
+
+    
+
+
+
+
+
+<script src="../../js/eventbox-core.js?v=popup-20261103"></script>
+<script src="../../js/eventbox-marketplace.js?v=1"></script>
+<script src="../../js/eventbox-transactions.js?v=1"></script>
+<script src="../shopowner.js/shopowner-reviews.js?v=reviews-moderation-20261104"></script>
+<script src="../shopowner.js/shopowner-shell.js?v=shopowner-nav-unified-20261105"></script>
+<script src="../../js/eventbox-brand.js?v=5"></script>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

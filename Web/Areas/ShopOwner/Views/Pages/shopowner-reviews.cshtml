@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<script src="../../js/eventbox-server-bridge.js?v=ns-1-b2"></script>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Event Box | Reviews</title>
+
+    <link
+        rel="stylesheet"
+        href="../shopowner.css/shopowner-reviews.css?v=rv-2-b2"
+    >
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../shopowner.css/shopowner-sidebar-unified.css?v=hdr-3-b2">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=elora-1">
+<link rel="stylesheet" href="../shopowner.css/shopowner-studio.css?v=1-b2">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
+    <link rel="stylesheet" href="../../Share/eventbox-dashboard-theme.css?v=dusty-1-b2">
+</head>
+
+<body class="shopowner-shell">
+
+    <div class="dashboard-layout">
+
+        <aside class="sidebar">
+  <div class="logo"><h2>Event Box</h2><span>Shop Owner</span></div>
+  <nav class="sidebar-menu sidebar-nav">
+    <a class="nav-item" href="shopowner-dashboard.html"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+    <a class="nav-item" href="shopowner-products.html"><i class="fa-solid fa-box"></i><span>Products</span></a>
+    <a class="nav-item" href="shopowner-inventory.html"><i class="fa-solid fa-warehouse"></i><span>Inventory</span></a>
+    <a class="nav-item" href="shopowner-categories.html"><i class="fa-solid fa-layer-group"></i><span>Categories</span></a>
+    <a class="nav-item" href="shopowner-orders.html"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span></a>
+    <a class="nav-item active" href="shopowner-reviews.html" aria-current="page"><i class="fa-solid fa-star"></i><span>Reviews</span></a>
+    <a class="nav-item" href="shopowner-notifications.html"><i class="fa-solid fa-bell"></i><span>Notifications</span></a>
+    <a class="nav-item" href="shopowner-subscription.html"><i class="fa-solid fa-repeat"></i><span>Subscription</span></a>
+    <a class="nav-item" href="shopowner-profile.html"><i class="fa-solid fa-user"></i><span>Profile</span></a>
+  </nav>
+  <button type="button" id="logoutBtn" class="logout-btn">Logout</button>
+</aside>
+
+
+        <main class="main-content rv-main">
+            <header class="page-header">
+                <div>
+                    <span class="section-label">CUSTOMER REVIEWS</span>
+                    <h1>Reviews</h1>
+                    <p>See what customers are saying about your products, services and provider profile.</p>
+                </div>
+            </header>
+
+            <section class="stats-grid rv-stats">
+                <article><span class="rv-stat-icon"><i class="fa-regular fa-star" aria-hidden="true"></i></span><div><span>Total Reviews</span><strong id="totalReviews">0</strong></div></article>
+                <article><span class="rv-stat-icon"><i class="fa-solid fa-star-half-stroke" aria-hidden="true"></i></span><div><span>Average Rating</span><strong id="averageRating">—</strong></div></article>
+                <article><span class="rv-stat-icon"><i class="fa-regular fa-comment" aria-hidden="true"></i></span><div><span>5 Star Reviews</span><strong id="fiveStarReviews">0</strong></div></article>
+                <article><span class="rv-stat-icon"><i class="fa-regular fa-clock" aria-hidden="true"></i></span><div><span>Awaiting Reply</span><strong id="awaitingReply">0</strong></div></article>
+            </section>
+
+            <section class="rv-summary">
+                <div class="rv-satisfaction">
+                    <div class="rv-ring" id="rvRing"><div><strong id="rvAverage">—</strong><span>/ 5</span></div></div>
+                    <div>
+                        <h2>Customer Satisfaction</h2>
+                        <div class="rv-summary-stars" id="rvStars"></div>
+                        <p id="rvBasedOn">No reviews yet</p>
+                    </div>
+                </div>
+                <div class="rv-distribution">
+                    <h2>Rating Distribution</h2>
+                    <ul id="rvDistribution"></ul>
+                </div>
+            </section>
+
+            <section class="reviews-section">
+                <div class="toolbar rv-toolbar">
+                    <label class="rv-control rv-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input type="search" id="reviewSearch" placeholder="Search customer or review..."></label>
+                    <label class="rv-control"><i class="fa-regular fa-calendar" aria-hidden="true"></i>
+                        <select id="periodFilter" aria-label="Review period">
+                            <option value="all">All Time</option>
+                            <option value="week">Last 7 Days</option>
+                            <option value="month">Last 30 Days</option>
+                            <option value="year">Last 12 Months</option>
+                        </select>
+                    </label>
+                    <label class="rv-control"><i class="fa-solid fa-tag" aria-hidden="true"></i>
+                        <select id="typeFilter" aria-label="Review type">
+                            <option value="all">All Types</option>
+                            <option value="Provider">Provider</option>
+                            <option value="Product">Product</option>
+                            <option value="Service">Service</option>
+                        </select>
+                    </label>
+                    <label class="rv-control"><i class="fa-regular fa-star" aria-hidden="true"></i>
+                        <select id="ratingFilter" aria-label="Rating">
+                            <option value="all">All Ratings</option>
+                            <option value="5">5 / 5</option>
+                            <option value="4">4 / 5</option>
+                            <option value="3">3 / 5</option>
+                            <option value="2">2 / 5</option>
+                            <option value="1">1 / 5</option>
+                        </select>
+                    </label>
+                </div>
+                <div class="rv-list-card">
+                    <div class="reviews-list" id="reviewsList"></div>
+                    <div class="empty-state" id="emptyState">
+                        <h2>No Reviews Found</h2>
+                        <p>Customer reviews for your products and services will appear here.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+    </div>
+
+
+    <!-- REPLY MODAL -->
+
+    <div
+        class="modal-overlay"
+        id="replyModal"
+    >
+
+        <div class="modal-card">
+
+            <div class="modal-header">
+
+                <div>
+
+                    <span class="section-label">
+                        PROVIDER RESPONSE
+                    </span>
+
+                    <h2>
+                        Reply to Review
+                    </h2>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="close-btn"
+                    id="closeReplyModal"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <div class="review-preview">
+
+                <strong id="replyCustomerName">
+                    Customer
+                </strong>
+
+                <span id="replyRating">
+                    0 / 5
+                </span>
+
+                <p id="replyReviewText">
+                </p>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="providerReply">
+                    Your Reply
+                </label>
+
+                <textarea
+                    id="providerReply"
+                    maxlength="700"
+                    placeholder="Write a professional response..."
+                ></textarea>
+
+                <small
+                    class="error"
+                    id="replyError"
+                ></small>
+
+            </div>
+
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="secondary-btn"
+                    id="cancelReplyBtn"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="button"
+                    class="primary-btn"
+                    id="saveReplyBtn"
+                >
+                    Save Reply
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div
+        class="toast"
+        id="toast"
+    ></div>
+
+
+    
+
+
+
+
+
+<script src="../../js/eventbox-core.js?v=billing-1"></script>
+<script src="../../js/eventbox-marketplace.js?v=1-b2"></script>
+<script src="../../js/eventbox-transactions.js?v=booking-2-b2"></script>
+<script src="../shopowner.js/shopowner-reviews.js?v=rv-1-b2"></script>
+<script src="../shopowner.js/shopowner-profile-header.js?v=hdr-4-b2"></script>
+<script src="../shopowner.js/shopowner-shell.js?v=mauve-1-b2"></script>
+<script src="../../js/eventbox-brand.js?v=chat-1"></script>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

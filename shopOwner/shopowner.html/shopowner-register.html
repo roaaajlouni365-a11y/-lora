@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Event Box | Shop Owner Register</title>
+
+    <link
+        rel="stylesheet"
+        href="../shopowner.css/shopowner-register.css"
+    >
+
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=9">
+<link rel="stylesheet" href="../shopowner.css/shopowner-studio.css?v=1">
+
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=sidebar-797f82">
+</head>
+
+<body>
+    <main class="register-page">
+
+        <section class="brand-section">
+            <a href="shopowner-login.html" class="brand">
+                Event Box
+            </a>
+
+            <div class="brand-content">
+                <span class="section-label">
+                    EVENT BOX PARTNERS
+                </span>
+
+                <h1>Grow Your Business With Event Box</h1>
+
+                <p>
+                    Connect with customers and turn their special
+                    occasions into memorable experiences.
+                </p>
+
+                <ul class="benefits">
+                    <li>Showcase your products and services</li>
+                    <li>Manage orders and bookings</li>
+                    <li>Reach more customers</li>
+                </ul>
+            </div>
+
+            <p class="brand-footer">
+                Your business. More possibilities.
+            </p>
+        </section>
+
+        <section class="form-section">
+            <div class="register-card">
+                <span class="section-label">
+                    SHOP OWNER PORTAL
+                </span>
+
+                <h2>Create Your Account</h2>
+
+                <p class="description">
+                    Register your account, then complete your business profile.
+                </p>
+
+                <p class="demo-note">
+                    Demo registration: business details are saved in this
+                    browser. Passwords are not stored.
+                </p>
+
+                <form id="shopOwnerRegisterForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fullName">Full Name</label>
+
+                            <input
+                                type="text"
+                                id="fullName"
+                                name="fullName"
+                                placeholder="Enter your full name"
+                                autocomplete="name"
+                                maxlength="100"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+
+                            <input
+                                type="tel"
+                                id="phone"
+                                name="phone"
+                                placeholder="+962 7X XXX XXXX"
+                                autocomplete="tel"
+                                maxlength="25"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="you@example.com"
+                            autocomplete="email"
+                            maxlength="254"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="businessName">Business Name</label>
+
+                        <input
+                            type="text"
+                            id="businessName"
+                            name="businessName"
+                            placeholder="Enter your business name"
+                            autocomplete="organization"
+                            maxlength="120"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="businessCategory">
+                            Business Category
+                        </label>
+
+                        <select
+                            id="businessCategory"
+                            name="businessCategory"
+                            required
+                        >
+                            <option value="">Select your category</option>
+                            <option value="Gifts">Gifts</option>
+                            <option value="Cakes">Cakes</option>
+                            <option value="Flowers">Flowers</option>
+                            <option value="Venues">Venues</option>
+                            <option value="Photography">Photography</option>
+                            <option value="Event Coordination">
+                                Event Coordination
+                            </option>
+                            <option value="Handcraft">Handcraft</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+
+                        <div class="password-field">
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Create a password"
+                                autocomplete="new-password"
+                                minlength="8"
+                                aria-describedby="passwordHint"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                data-target="password"
+                                aria-label="Show password"
+                                aria-pressed="false"
+                            >
+                                Show
+                            </button>
+                        </div>
+
+                        <small id="passwordHint">
+                            At least 8 characters, including an uppercase
+                            letter and a number.
+                        </small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">
+                            Confirm Password
+                        </label>
+
+                        <div class="password-field">
+                            <input
+                                type="password"
+                                id="confirmPassword"
+                                name="confirmPassword"
+                                placeholder="Repeat your password"
+                                autocomplete="new-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                data-target="confirmPassword"
+                                aria-label="Show confirm password"
+                                aria-pressed="false"
+                            >
+                                Show
+                            </button>
+                        </div>
+                    </div>
+
+                    <label class="consent">
+                        <input
+                            type="checkbox"
+                            id="demoConsent"
+                            required
+                        >
+
+                        <span>
+                            I understand this is a demo and my business
+                            details will be stored in this browser.
+                        </span>
+                    </label>
+
+                    <p
+                        class="form-message"
+                        id="formMessage"
+                        role="alert"
+                        hidden
+                    ></p>
+
+                    <button type="submit" class="register-btn">
+                        Create Account
+                    </button>
+                </form>
+
+                <p class="login-link">
+                    Already have an account?
+                    <a href="shopowner-login.html">Log In</a>
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    
+
+
+
+<script src="../../js/eventbox-core.js?v=popup-20261103"></script>
+<script src="../../js/eventbox-marketplace.js?v=1"></script>
+<script src="../../js/eventbox-transactions.js?v=1"></script>
+<script src="../shopowner.js/shopowner-register.js?v=phase-a-20261017"></script>
+<script src="../../js/eventbox-brand.js?v=5"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

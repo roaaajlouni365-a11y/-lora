@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Event Box | Availability</title>
+
+    <link
+        rel="stylesheet"
+        href="../shopowner.css/shopowner-availability.css"
+    >
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../shopowner.css/shopowner-sidebar-unified.css?v=active-blush-20261120">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=9">
+<link rel="stylesheet" href="../shopowner.css/shopowner-studio.css?v=1">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=sidebar-797f82">
+</head>
+
+<body class="shopowner-shell">
+
+    <div class="dashboard-layout">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+  <div class="logo"><h2>Event Box</h2><span>Shop Owner</span></div>
+  <nav class="sidebar-menu sidebar-nav">
+    <a class="nav-item active" href="shopowner-dashboard.html" aria-current="page"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+    <a class="nav-item" href="shopowner-products.html"><i class="fa-solid fa-box"></i><span>Products</span></a>
+    <a class="nav-item" href="shopowner-inventory.html"><i class="fa-solid fa-warehouse"></i><span>Inventory</span></a>
+    <a class="nav-item" href="shopowner-categories.html"><i class="fa-solid fa-layer-group"></i><span>Categories</span></a>
+    <a class="nav-item" href="shopowner-orders.html"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span></a>
+    <a class="nav-item" href="shopowner-reviews.html"><i class="fa-solid fa-star"></i><span>Reviews</span></a>
+    <a class="nav-item" href="shopowner-notifications.html"><i class="fa-solid fa-bell"></i><span>Notifications</span></a>
+    <a class="nav-item" href="shopowner-subscription.html"><i class="fa-solid fa-repeat"></i><span>Subscription</span></a>
+    <a class="nav-item" href="shopowner-profile.html"><i class="fa-solid fa-user"></i><span>Profile</span></a>
+  </nav>
+  <button type="button" id="logoutBtn" class="logout-btn">Logout</button>
+</aside>
+
+
+        <!-- MAIN -->
+
+        <main class="main-content">
+
+            <header class="page-header">
+
+                <div>
+
+                    <span class="section-label">
+                        SCHEDULE MANAGEMENT
+                    </span>
+
+                    <h1>
+                        Availability
+                    </h1>
+
+                    <p>
+                        Set your weekly working hours
+                        and block dates when bookings
+                        should not be accepted.
+                    </p>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="primary-btn"
+                    id="saveAvailabilityBtn"
+                >
+                    Save Availability
+                </button>
+
+            </header>
+
+
+            <!-- SUMMARY -->
+
+            <section class="stats-grid">
+
+                <article>
+
+                    <span>
+                        Working Days
+                    </span>
+
+                    <strong id="workingDaysCount">
+                        0
+                    </strong>
+
+                </article>
+
+
+                <article>
+
+                    <span>
+                        Blocked Dates
+                    </span>
+
+                    <strong id="blockedDatesCount">
+                        0
+                    </strong>
+
+                </article>
+
+
+                <article>
+
+                    <span>
+                        Booking Status
+                    </span>
+
+                    <strong id="availabilityStatus">
+                        Available
+                    </strong>
+
+                </article>
+
+            </section>
+
+
+            <section class="availability-layout">
+
+                <!-- WEEKLY -->
+
+                <div class="left-column">
+
+                    <section class="card">
+
+                        <span class="section-label">
+                            WEEKLY SCHEDULE
+                        </span>
+
+                        <h2>
+                            Working Hours
+                        </h2>
+
+                        <p class="section-description">
+                            Choose which days customers
+                            can request bookings.
+                        </p>
+
+
+                        <div
+                            class="schedule-list"
+                            id="scheduleList"
+                        >
+
+                            <!-- MONDAY -->
+
+                            <div
+                                class="day-row"
+                                data-day="Monday"
+                            >
+
+                                <div class="day-control">
+
+                                    <label class="switch">
+
+                                        <input
+                                            type="checkbox"
+                                            class="day-enabled"
+                                            checked
+                                        >
+
+                                        <span class="slider"></span>
+
+                                    </label>
+
+                                    <strong>
+                                        Monday
+                                    </strong>
+
+                                </div>
+
+
+                                <div class="time-controls">
+
+                                    <input
+                                        type="time"
+                                        class="start-time"
+                                        value="09:00"
+                                    >
+
+                                    <span>
+                                        to
+                                    </span>
+
+                                    <input
+                                        type="time"
+                                        class="end-time"
+                                        value="17:00"
+                                    >
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- TUESDAY -->
+
+                            <div
+                                class="day-row"
+                                data-day="Tuesday"
+                            >
+
+                                <div class="day-control">
+
+                                    <label class="switch">
+
+                                        <input
+                                            type="checkbox"
+                                            class="day-enabled"
+                                            checked
+                                        >
+
+                                        <span class="slider"></span>
+
+                                    </label>
+
+                                    <strong>
+                                        Tuesday
+                                    </strong>
+
+                                </div>
+
+
+                                <div class="time-controls">
+
+                                    <input
+                                        type="time"
+                                        class="start-time"
+                                        value="09:00"
+                                    >
+
+                                    <span>
+                                        to
+                                    </span>
+
+                                    <input
+                                        type="time"
+                                        class="end-time"
+                                        value="17:00"
+                                    >
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- WEDNESDAY -->
+
+                            <div
+                                class="day-row"
+                                data-day="Wednesday"
+                            >
+
+                                <div class="day-control">
+
+                                    <label class="switch">
+
+                                        <input
+                                            type="checkbox"
+                                            class="day-enabled"
+                                            checked
+                                        >
+
+                                        <span class="slider"></span>
+
+                                    </label>
+
+                                    <strong>
+                                        Wednesday
+                                    </strong>
+
+                                </div>
+
+
+                                <div class="time-controls">
+
+                                    <input
+                                        type="time"
+                                        class="start-time"
+                                        value="09:00"
+                                    >
+
+                                    <span>
+                                        to
+                                    </span>
+
+                                    <input
+                                        type="time"
+                                        class="end-time"
+                                        value="17:00"
+                                    >
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- THURSDAY -->
+
+                            <div
+                                class="day-row"
+                                data-day="Thursday"
+                            >
+
+                                <div class="day-control">
+
+                                    <label class="switch">
+
+                                        <input
+                                            type="checkbox"
+                                            class="day-enabled"
+                                            checked
+                                        >
+
+                                        <span class="slider"></span>
+
+                                    </label>
+
+                                    <strong>
+                                        Thursday
+                                    </strong>
+
+                                </div>
+
+
+                                <div class="time-controls">
+
+                                    <input
+                                        type="time"
+                                        class="start-time"
+                                        value="09:00"
+                                    >
+
+                                    <span>
+                                        to
+                                    </span>
+
+                                    <input
+                                        type="time"
+                                        class="end-time"
+                                        value="17:00"
+                                    >
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- FRIDAY -->
+
+                            <div
+                                class="day-row"
+                                data-day="Friday"
+                            >
+
+                                <div class="day-control">
+
+                                    <label class="switch">
+
+                                        <input
+                                            type="checkbox"
+                                            class="day-enabled"
+                                        >
+
+                                        <span class="slider"></span>
+
+                                    </label>
+
+                                    <strong>
+                                        Friday
+                                    </strong>
+
+                                </div>
+
+
+                                <div class="time-controls">
+
+                                    <input
+                                        type="time"
+                                        class="start-time"
+                                        value="09:00"
+                                        disabled
+                                    >
+
+                                    <span>
+                                        to
+                                    </span>
+
+                                    <input
+                                        type="time"
+                                        class="end-time"
+                                        value="17:00"
+                                        disabled
+                                    >
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- SATURDAY -->
+
+                            <div
+                                class="day-row"
+                                data-day="Saturday"
+                            >
+
+                                <div class="day-control">
+
+                                    <label class="switch">
+
+                                        <input
+                                            type="checkbox"
+                                            class="day-enabled"
+                                            checked
+                                        >
+
+                                        <span class="slider"></span>
+
+                                    </label>
+
+                                    <strong>
+                                        Saturday
+                                    </strong>
+
+                                </div>
+
+
+                                <div class="time-controls">
+
+                                    <input
+                                        type="time"
+                                        class="start-time"
+                                        value="10:00"
+                                    >
+
+                                    <span>
+                                        to
+                                    </span>
+
+                                    <input
+                                        type="time"
+                                        class="end-time"
+                                        value="16:00"
+                                    >
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- SUNDAY -->
+
+                            <div
+                                class="day-row"
+                                data-day="Sunday"
+                            >
+
+                                <div class="day-control">
+
+                                    <label class="switch">
+
+                                        <input
+                                            type="checkbox"
+                                            class="day-enabled"
+                                            checked
+                                        >
+
+                                        <span class="slider"></span>
+
+                                    </label>
+
+                                    <strong>
+                                        Sunday
+                                    </strong>
+
+                                </div>
+
+
+                                <div class="time-controls">
+
+                                    <input
+                                        type="time"
+                                        class="start-time"
+                                        value="09:00"
+                                    >
+
+                                    <span>
+                                        to
+                                    </span>
+
+                                    <input
+                                        type="time"
+                                        class="end-time"
+                                        value="17:00"
+                                    >
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+
+                <!-- BLOCK DATES -->
+
+                <aside class="right-column">
+
+                    <section class="card">
+
+                        <span class="section-label">
+                            BLOCK DATES
+                        </span>
+
+                        <h2>
+                            Unavailable Dates
+                        </h2>
+
+                        <p class="section-description">
+                            Add holidays, fully booked days,
+                            or any date when you cannot
+                            accept bookings.
+                        </p>
+
+
+                        <form id="blockDateForm">
+
+                            <div class="form-group">
+
+                                <label for="blockedDate">
+                                    Date
+                                </label>
+
+                                <input
+                                    type="date"
+                                    id="blockedDate"
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="blockedReason">
+                                    Reason
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="blockedReason"
+                                    maxlength="120"
+                                    placeholder="Holiday, fully booked..."
+                                >
+
+                            </div>
+
+
+                            <small
+                                id="blockDateError"
+                                class="error"
+                            ></small>
+
+
+                            <button
+                                type="submit"
+                                class="secondary-btn full-btn"
+                            >
+                                Add Blocked Date
+                            </button>
+
+                        </form>
+
+
+                        <div
+                            class="blocked-list"
+                            id="blockedDatesList"
+                        >
+                        </div>
+
+
+                        <div
+                            class="empty-blocked"
+                            id="blockedEmpty"
+                        >
+                            No blocked dates.
+                        </div>
+
+                    </section>
+
+
+                    <!-- BOOKING SWITCH -->
+
+                    <section class="card">
+
+                        <span class="section-label">
+                            BOOKING CONTROL
+                        </span>
+
+                        <h2>
+                            Accept New Bookings
+                        </h2>
+
+                        <div class="booking-control">
+
+                            <div>
+
+                                <strong>
+                                    Booking Requests
+                                </strong>
+
+                                <p>
+                                    Turn this off if you temporarily
+                                    want to stop receiving bookings.
+                                </p>
+
+                            </div>
+
+
+                            <label class="switch large-switch">
+
+                                <input
+                                    type="checkbox"
+                                    id="acceptBookings"
+                                    checked
+                                >
+
+                                <span class="slider"></span>
+
+                            </label>
+
+                        </div>
+
+                    </section>
+
+                </aside>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <div
+        class="toast"
+        id="toast"
+    ></div>
+
+
+    
+
+
+
+
+
+<script src="../../js/eventbox-core.js?v=popup-20261103"></script>
+<script src="../../js/eventbox-marketplace.js?v=1"></script>
+<script src="../../js/eventbox-transactions.js?v=1"></script>
+<script src="../shopowner.js/shopowner-availability.js"></script>
+<script src="../shopowner.js/shopowner-shell.js?v=shopowner-nav-unified-20261105"></script>
+<script src="../../js/eventbox-brand.js?v=5"></script>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

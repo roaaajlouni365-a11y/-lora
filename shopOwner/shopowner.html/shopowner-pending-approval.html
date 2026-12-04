@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Event Box | Approval Status</title>
+
+    <link
+        rel="stylesheet"
+        href="../shopowner.css/shopowner-pending-approval.css"
+    >
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../shopowner.css/shopowner-sidebar-unified.css?v=active-blush-20261120">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=9">
+<link rel="stylesheet" href="../shopowner.css/shopowner-studio.css?v=1">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=sidebar-797f82">
+</head>
+
+<body>
+
+    <div class="approval-page">
+
+        <!-- HEADER -->
+
+        <header class="top-header">
+
+            <div class="brand">
+                Event Box
+            </div>
+
+            <button
+                type="button"
+                id="logoutBtn"
+                class="logout-btn"
+            >
+                Log Out
+            </button>
+
+        </header>
+
+
+        <main class="approval-container">
+
+            <!-- STATUS CARD -->
+
+            <section class="status-card">
+
+                <div
+                    class="status-icon"
+                    id="statusIcon"
+                >
+                    <span></span>
+                </div>
+
+
+                <span class="section-label">
+                    PROVIDER APPLICATION
+                </span>
+
+
+                <h1 id="statusTitle">
+                    Application Under Review
+                </h1>
+
+
+                <p
+                    class="status-description"
+                    id="statusDescription"
+                >
+                    Your Event Box provider application has been
+                    submitted successfully and is waiting for
+                    administrator review.
+                </p>
+
+
+                <span
+                    class="status-badge pending"
+                    id="statusBadge"
+                >
+                    Pending Approval
+                </span>
+
+
+                <button
+                    type="button"
+                    class="primary-btn"
+                    id="checkStatusBtn"
+                >
+                    Check Status
+                </button>
+
+
+                <p
+                    class="last-checked"
+                    id="lastChecked"
+                >
+                    Status not checked yet.
+                </p>
+
+            </section>
+
+
+            <!-- APPLICATION SUMMARY -->
+
+            <section class="summary-card">
+
+                <div class="section-heading">
+
+                    <span class="section-label">
+                        APPLICATION SUMMARY
+                    </span>
+
+                    <h2>
+                        Your Business
+                    </h2>
+
+                </div>
+
+
+                <div class="summary-grid">
+
+                    <div>
+
+                        <span>
+                            Business Name
+                        </span>
+
+                        <strong id="businessName">
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Category
+                        </span>
+
+                        <strong id="businessCategory">
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            City
+                        </span>
+
+                        <strong id="businessCity">
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Business Email
+                        </span>
+
+                        <strong id="businessEmail">
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Submitted
+                        </span>
+
+                        <strong id="submittedDate">
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Application Status
+                        </span>
+
+                        <strong id="summaryStatus">
+                            Pending
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- PROCESS -->
+
+            <section class="process-card">
+
+                <span class="section-label">
+                    APPROVAL PROCESS
+                </span>
+
+                <h2>
+                    What Happens Next?
+                </h2>
+
+
+                <div class="process-list">
+
+                    <div class="process-item completed">
+
+                        <div class="process-number">
+                            1
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Business Information Submitted
+                            </strong>
+
+                            <p>
+                                Your provider information has been
+                                successfully submitted.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        class="process-item active"
+                        id="reviewStep"
+                    >
+
+                        <div class="process-number">
+                            2
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Event Box Review
+                            </strong>
+
+                            <p>
+                                The administration team reviews
+                                your provider application.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        class="process-item"
+                        id="approvalStep"
+                    >
+
+                        <div class="process-number">
+                            3
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Provider Approval
+                            </strong>
+
+                            <p>
+                                Once approved, you can continue
+                                with your provider subscription.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        class="process-item"
+                        id="activationStep"
+                    >
+
+                        <div class="process-number">
+                            4
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Activate Your Store
+                            </strong>
+
+                            <p>
+                                Complete the required subscription
+                                step and access your dashboard.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- REJECTION MESSAGE -->
+
+            <section
+                class="rejection-card"
+                id="rejectionCard"
+            >
+
+                <span class="section-label">
+                    APPLICATION UPDATE
+                </span>
+
+                <h2>
+                    Application Requires Attention
+                </h2>
+
+                <p id="rejectionReason">
+                    Please review the information provided
+                    by the Event Box administration team.
+                </p>
+
+
+                <a
+                    href="shopowner-onboarding.html"
+                    class="secondary-link"
+                >
+                    Update Application
+                </a>
+
+            </section>
+
+
+            <!-- APPROVED MESSAGE -->
+
+            <section
+                class="approved-card"
+                id="approvedCard"
+            >
+
+                <span class="section-label">
+                    APPLICATION APPROVED
+                </span>
+
+                <h2>
+                    Your Business Has Been Approved
+                </h2>
+
+                <p>
+                    Your Event Box provider application has been
+                    approved. Continue to the subscription step
+                    to activate your provider account.
+                </p>
+
+
+                <a
+                    href="shopowner-subscription.html"
+                    class="primary-link"
+                >
+                    Continue to Subscription
+                </a>
+
+            </section>
+
+
+            <!-- HELP -->
+
+            <section class="help-card">
+
+                <div>
+
+                    <strong>
+                        Need help with your application?
+                    </strong>
+
+                    <p>
+                        You can contact Event Box provider support
+                        if you need assistance with your application.
+                    </p>
+
+                </div>
+
+
+                <a href="shopowner-support.html">
+                    Contact Support
+                </a>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <div
+        class="toast"
+        id="toast"
+    ></div>
+
+
+    
+
+
+
+
+<script src="../../js/eventbox-core.js?v=popup-20261103"></script>
+<script src="../../js/eventbox-marketplace.js?v=1"></script>
+<script src="../../js/eventbox-transactions.js?v=1"></script>
+<script src="../shopowner.js/shopowner-pending-approval.js?v=phase-a-20261017"></script>
+<script src="../../js/eventbox-brand.js?v=5"></script>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

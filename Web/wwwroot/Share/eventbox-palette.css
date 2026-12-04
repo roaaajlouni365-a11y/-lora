@@ -1,0 +1,293 @@
+@import url("https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap");
+/* Shared EventBox palette. Color-only layer loaded last on every role page. */
+:root {
+  --eb-sidebar-bg: #700B12;
+  --eb-sidebar-surface-bg: #A65B60;
+  --eb-main-bg: #F6E9E5;
+  --eb-card-bg: #FAF0EB;
+  --eb-soft-blush: #DEBAB6;
+  --eb-primary-pink: #700B12;
+  --eb-soft-gray: #E5D5CE;
+  --eb-text-primary: #4B0000;
+  --eb-text-secondary: #6B6260;
+  --eb-pink-hover: #700B12;
+  --bg: var(--eb-main-bg);
+  --main-bg: var(--eb-main-bg);
+  --cream: var(--eb-main-bg);
+  --paper: var(--eb-main-bg);
+  --white: var(--eb-card-bg);
+  --card: var(--eb-card-bg);
+  --card-bg: var(--eb-card-bg);
+  --pink-light: var(--eb-soft-blush);
+  --pink-soft: var(--eb-soft-blush);
+  --rose-soft: var(--eb-soft-blush);
+  --powder: var(--eb-soft-blush);
+  --pink-main: var(--eb-primary-pink);
+  --rose: var(--eb-primary-pink);
+  --accent: var(--eb-primary-pink);
+  --accent-pink: var(--eb-primary-pink);
+  --pink-dark: var(--eb-pink-hover);
+  --rose-dark: var(--eb-pink-hover);
+  --accent-dark: var(--eb-pink-hover);
+  --border: var(--eb-soft-gray);
+  --line: var(--eb-soft-gray);
+  --soft-gray: var(--eb-soft-gray);
+  --text: var(--eb-text-primary);
+  --ink: var(--eb-text-primary);
+  --text-primary: var(--eb-text-primary);
+  --muted: var(--eb-text-secondary);
+  --text-secondary: var(--eb-text-secondary);
+  --sidebar: var(--eb-sidebar-bg);
+  --sidebar-bg: var(--eb-sidebar-bg);
+  --shadow: 0 8px 24px rgba(75,0,0, .07);
+  --eb-ink: var(--eb-text-primary);
+  --eb-rose: var(--eb-primary-pink);
+  --eb-blush: var(--eb-soft-blush);
+  --eb-paper: var(--eb-main-bg);
+  --owner-sidebar-width: 220px;
+}
+
+html, body { background-color: var(--eb-main-bg) !important; color: var(--eb-text-primary); }
+body { --bg: var(--eb-main-bg); --cream: var(--eb-main-bg); --ink: var(--eb-text-primary); --text: var(--eb-text-primary); --muted: var(--eb-text-secondary); --border: var(--eb-soft-gray); --line: var(--eb-soft-gray); }
+
+/* Role navigation */
+body .sidebar,
+body .side,
+body.shopowner-shell .sidebar,
+body .admin-sidebar,
+body .coordinator-sidebar {
+  background: var(--eb-sidebar-bg) !important;
+  color: #FFFFFF !important;
+  border-color: var(--eb-soft-gray) !important;
+}
+body .sidebar .logo h2,
+body .sidebar .logo,
+body .side .brand,
+body .sidebar .logo span,
+body .side-label { color: #FFFFFF !important; }
+body .sidebar nav a,
+body .side nav a,
+body .sidebar .nav-item { color: #FFFFFF !important; }
+body .sidebar nav a:hover,
+body .sidebar nav a.active,
+body .side nav a:hover,
+body .side nav a.active,
+body .sidebar .nav-item:hover,
+body .sidebar .nav-item.active {
+  background: var(--eb-soft-blush) !important;
+  color: var(--eb-text-primary) !important;
+}
+body .sidebar nav a.active i,
+body .side nav a.active i { color: var(--eb-text-primary) !important; }
+body .side .brand strong,
+body .sidebar .logo span { color: var(--eb-soft-blush) !important; }
+body .sidebar .logout-btn,
+body .side .logout { color: #FFFFFF !important; border-color: rgba(255,255,255,.65) !important; }
+body .sidebar .logout-btn:hover,
+body .side .logout:hover { background: var(--eb-soft-blush) !important; color: var(--eb-text-primary) !important; }
+
+/* Main surfaces, cards and typography */
+body .main,
+body main.main-content,
+body main.dashboard-main,
+body .dashboard-main,
+body .main-content,
+body .main-container { background-color: var(--eb-main-bg) !important; color: var(--eb-text-primary) !important; }
+body.shopowner-shell .dashboard-layout > main,
+body.shopowner-shell > main,
+body.admin-shell main,
+body .main { background-color: var(--eb-main-bg) !important; }
+body h1, body h2, body h3, body h4,
+body .topbar h1, body .top-header h1,
+body .page-header h1, body .dashboard-heading h1 { color: var(--eb-text-primary); }
+body p, body small, body .muted, body .stat-label,
+body .field label, body .helper-text { color: var(--eb-text-secondary); }
+body .panel, body .stat, body .stat-card, body .dashboard-card,
+body .content-card, body .chart-card, body .analytics-card,
+body .table-card, body .action-card, body .service-card,
+body .form-card, body .recent-orders, body .review-card,
+body .public-service, body .auth-card, body .application-card,
+body .booking-card, body .order-card {
+  background-color: var(--eb-card-bg) !important;
+  border-color: var(--eb-soft-gray) !important;
+  color: var(--eb-text-primary) !important;
+  box-shadow: var(--shadow);
+}
+body.shopowner-shell .stat-card,
+body.shopowner-shell .service-card,
+body.shopowner-shell .products-section,
+body.shopowner-shell .form-card {
+  background-color: var(--eb-card-bg) !important;
+  border-color: var(--eb-soft-gray) !important;
+}
+body .stat-icon, body .action-icon, body .overview-icon,
+body .dashboard-stat-icon, body .dashboard-row-icon,
+body .owner-avatar, body .avatar, body .icon-bubble {
+  background-color: var(--eb-soft-blush) !important;
+  color: var(--eb-pink-hover) !important;
+}
+body .topbar, body .top-header, body .section-header,
+body .panel-head, body .panel-header { border-color: var(--eb-soft-gray); }
+body hr, body table th, body table td { border-color: var(--eb-soft-gray) !important; }
+body table th { background: #FBF9F8 !important; color: var(--eb-text-secondary) !important; }
+body table td { color: var(--eb-text-primary); }
+
+/* Pink controls and selected accents */
+body .btn:not(.secondary):not(.danger),
+body .primary-btn, body .cta-btn,
+body .save-btn, body .submit-btn, body .add-product-btn,
+body .add-provider-btn, body .add-service-btn,
+body .view-all-btn, body .action-button {
+  background-color: var(--eb-primary-pink) !important;
+  border-color: var(--eb-primary-pink) !important;
+  color: #FFFFFF !important;
+}
+body .btn:not(.secondary):not(.danger):hover,
+body .primary-btn:hover, body .cta-btn:hover,
+body .save-btn:hover, body .submit-btn:hover,
+body .add-product-btn:hover, body .add-provider-btn:hover,
+body .add-service-btn:hover, body .view-all-btn:hover,
+body .action-button:hover {
+  background-color: var(--eb-pink-hover) !important;
+  border-color: var(--eb-pink-hover) !important;
+}
+body .btn.secondary, body .secondary-btn {
+  background-color: #FFFFFF !important;
+  border-color: var(--eb-soft-gray) !important;
+  color: var(--eb-text-primary) !important;
+}
+body a:not(.btn):not(.nav-item):not(.brand),
+body .section-label, body .eyebrow,
+body .rating, body .view-all-link, body .text-link,
+body .collection-view-all { color: var(--eb-pink-hover); }
+body .icon-link, body .icon-btn, body .notification,
+body .dashboard-icon-link, body .chat-attach,
+body .chat-zoom-trigger {
+  border-color: var(--eb-soft-gray) !important;
+}
+body .icon-link:hover, body .icon-btn:hover,
+body .dashboard-icon-link:hover, body .chat-attach:hover,
+body .chat-zoom-trigger:hover { background: var(--eb-soft-blush) !important; }
+body .nav-count, body .notification-dot, body .notification-badge,
+body .cart-count, body .message-count, body .badge-count {
+  background: var(--eb-primary-pink) !important;
+  color: #FFFFFF !important;
+}
+
+/* Forms and data tables */
+body input:not([type="checkbox"]):not([type="radio"]),
+body select, body textarea {
+  border-color: var(--eb-soft-gray) !important;
+  color: var(--eb-text-primary) !important;
+}
+body input:focus-visible, body select:focus-visible,
+body textarea:focus-visible, body button:focus-visible,
+body a:focus-visible { outline-color: rgba(217,154,163,.55) !important; }
+body .badge, body .status-badge { border-color: var(--eb-soft-gray); }
+body .badge.confirmed, body .badge.approved, body .badge.completed,
+body .badge.active, body .status-badge.confirmed,
+body .status-badge.approved, body .status-badge.completed,
+body .status-badge.active { background: var(--eb-soft-blush) !important; color: var(--eb-text-primary) !important; }
+body .badge.pending, body .status-badge.pending { background: var(--eb-soft-gray) !important; color: var(--eb-text-secondary) !important; }
+body .badge.rejected, body .badge.cancelled,
+body .status-badge.rejected, body .status-badge.cancelled { background: var(--eb-sidebar-surface-bg) !important; color: #FFFFFF !important; }
+
+/* Customer navigation uses white cards within the same shared palette. */
+body .navbar, body .public-head {
+  background: #FFFFFF !important;
+  border-color: var(--eb-soft-gray) !important;
+}
+body .navbar .nav-links a.active,
+body .navbar .nav-links a:hover { color: var(--eb-pink-hover) !important; }
+body .navbar .nav-links a.active:after { background: var(--eb-primary-pink) !important; }
+body .navbar .login-btn { background: var(--eb-primary-pink) !important; border-color: var(--eb-primary-pink) !important; color: #FFFFFF !important; }
+body .auth-aside { background: var(--eb-sidebar-surface-bg) !important; color: #FFFFFF !important; }
+body .auth-aside h1, body .auth-aside p, body .auth-aside .brand { color: #FFFFFF !important; }
+body .auth-aside .brand strong { color: var(--eb-soft-blush) !important; }
+body .auth-aside .eb-brand-image,
+body .side .eb-brand-image,
+body .sidebar .eb-brand-image { filter: brightness(0) invert(1) !important; }
+
+/* Homepage and public-facing sections keep the same light surfaces and pink accents. */
+body .hero h1 { color: #4B0000 !important; }
+body .hero .hero-label, body .hero h1 span { color: #A65B60 !important; }
+body .hero-content > p, body .hero .hero-note { color: #6B6260 !important; }
+body .hero-note::before { color: #A65B60 !important; }
+body .hero-video-wrapper .video-overlay { background: linear-gradient(180deg, transparent 55%, rgba(75,0,0,.55)) !important; }
+body .categories-section, body .how-preview,
+body .customer-dashboard-section, body .home-showcase,
+body .why-section, body .cta-section {
+  background-color: var(--eb-main-bg) !important;
+  color: var(--eb-text-primary) !important;
+}
+body .cta-section h2, body .cta-section p,
+body .cta-section .section-label { color: var(--eb-text-primary) !important; }
+body footer { background-color: var(--eb-text-primary) !important; color: #FFFFFF !important; }
+body footer p, body footer span { color: #E8E8E7 !important; }
+body footer a, body footer h2, body footer h3 { color: var(--eb-soft-blush) !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  body *, body *::before, body *::after { scroll-behavior: auto !important; }
+}
+
+/* Filled link-buttons keep white text (the generic link colour above must not darken them). */
+body a.dashboard-action:not(.btn):not(.nav-item):not(.brand),
+body a.primary-btn:not(.btn):not(.nav-item):not(.brand),
+body a.cta-btn:not(.btn):not(.nav-item):not(.brand) { color: #FFFFFF !important; }
+body a.continue-shopping-btn:not(.btn):not(.nav-item):not(.brand),
+body a.eb-card-cta:not(.btn):not(.nav-item):not(.brand),
+body .journey-item span, body .booking-steps strong,
+body .order-status span, body .recipient-avatar { color: #FFFFFF !important; }
+body a.account-edit:not(.btn):not(.nav-item):not(.brand),
+body a.view-btn:not(.btn):not(.nav-item):not(.brand),
+body a.package-button:not(.btn):not(.nav-item):not(.brand) { color: #FFFFFF !important; }
+body footer.coordinator-card-footer { background: transparent !important; }
+
+/* ===== Lamma burgundy palette (site-wide) ===== */
+:root {
+  --bg-outer: #F2E5DF;
+  --bg-main:#F7F2EF;
+  --sidebar-light: #F6E9E5;
+  --card-bg:#FAF6F3;
+  --input-bg: #FAF0EB;
+  --primary: #700B12;
+  --primary-dark: #4B0000;
+  --primary-light: #A65B60;
+  --primary-hover: #58080E;
+  --secondary: #DEBAB6;
+  --accent-soft: #F2DFDB;
+  --active-menu: #700B12;
+  --active-menu-text: #FFFFFF;
+  --text-primary:#30203F;
+  --text-secondary:#786D80;
+  --text-muted: #948580;
+  --border-color:#E5DCE5;
+  --card-shadow: 0 6px 20px rgba(75, 0, 0, 0.08);
+  --primary-gradient: linear-gradient(115deg, #4B0000, #700B12, #8C2633);
+  --background-gradient: linear-gradient(135deg, #FAF0EB, #F6E9E5, #F2E5DF);
+  --sidebar-gradient: linear-gradient(180deg, #FAF0EB, #F6E9E5, #F2E5DF);
+  --chart-line: #700B12;
+  --chart-fill: rgba(112, 11, 18, 0.15);
+  --success: #527A45;
+  --warning: #B68A45;
+  --danger: #A62C35;
+  --font-heading: "Playfair Display", Georgia, serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --font-script: "Great Vibes", cursive;
+
+  /* Existing names used by the pages */
+  --eb-main-bg: #F6E9E5;
+  --eb-card-bg: #FAF0EB;
+  --eb-soft-blush: #DEBAB6;
+  --eb-primary-pink: #700B12;
+  --eb-soft-gray: #E5D5CE;
+  --eb-text-primary: #4B0000;
+  --eb-text-secondary: #6B6260;
+  --eb-pink-hover: #58080E;
+  --border: #E5D5CE;
+  --line: #E5D5CE;
+  --muted: #6B6260;
+  --shadow: 0 6px 20px rgba(75, 0, 0, 0.08);
+}
+/* Logo text and decorative phrases only */
+.logo-text, .brand-script, .lg-brand > span:last-child { font-family: var(--font-script); font-weight: 400; letter-spacing: 0; }

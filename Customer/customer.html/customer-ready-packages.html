@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EventBox | Ready Packages</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../customer.css/customer-home.css">
+  <link rel="stylesheet" href="../customer.css/customer-navbar-clean.css?v=3">
+  <link rel="stylesheet" href="../../Share/eventbox-brand.css?v=navcompact-20261202">
+  <link rel="stylesheet" href="../customer.css/customer-ready-packages.css?v=real-packages-20261110">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=sidebar-797f82">
+</head>
+<body>
+  <header class="navbar">
+    <a class="logo" href="customer-home.html"><span class="logo-mark"><i class="fa-solid fa-gift"></i></span><span class="logo-text">Event <strong>Box</strong></span></a>
+    <nav class="nav-links" aria-label="Main navigation"><a href="customer-home.html">Home</a><a href="customer-categories.html">Categories</a><a class="active" href="customer-ready-packages.html" aria-current="page">Ready Packages</a><a href="customer-how-it-works.html">How It Works</a><a href="customer-contact.html">Contact Us</a></nav>
+    <div class="nav-actions"><a class="icon-btn" href="customer-cart.html" aria-label="Cart"><i class="fa-solid fa-cart-shopping"></i></a><a class="login-btn" id="packageLogin" href="customer-login.html">Login</a><a class="package-account-link" id="packageAccount" href="customer-account.html" hidden><i class="fa-regular fa-circle-user"></i><span id="packageCustomerName">My Account</span></a></div>
+  </header>
+  <main class="package-page">
+    <section class="package-hero"><div><span class="package-eyebrow">BUILD YOUR CELEBRATION</span><h1>Ready Packages</h1><p>Start with a combination, then choose the actual flowers, cake, and gifts available from EventBox shops. You see the item total before adding them to your cart.</p><a href="#packageChoices" class="package-button">Explore combinations <i class="fa-solid fa-arrow-down"></i></a></div><div class="package-hero-note"><h2>How it works</h2><ol><li>Choose a combination below.</li><li>Pick an available product for each part.</li><li>Review the total and add the items to your cart.</li></ol><p>Items may come from different shops. Delivery is calculated at checkout.</p></div></section>
+    <section id="packageChoices" class="package-section"><div class="package-section-head"><span class="package-eyebrow">CHOOSE YOUR COMBINATION</span><h2>A thoughtful start, with room to choose</h2><p>Combinations use current shop inventory. Unavailable combinations cannot be added to your cart.</p></div><div id="packageTemplates" class="package-templates"></div></section>
+    <section id="packageBuilder" class="package-builder" hidden aria-live="polite"><div class="package-builder-head"><div><span class="package-eyebrow">PERSONALIZE YOUR PACKAGE</span><h2 id="builderTitle"></h2><p id="builderDescription"></p></div><button type="button" class="package-text-button" id="changePackage">Change package</button></div><div id="packageSlots" class="package-slots"></div><div class="package-summary"><div><span>Package total</span><strong id="packageTotal">0.00 JD</strong><small>Calculated from the products you choose. Delivery is added at checkout. Products from different shops may be prepared separately.</small></div><button type="button" id="addPackage" class="package-button">Add package to cart <i class="fa-solid fa-arrow-right"></i></button></div><p id="packageFeedback" class="package-feedback" role="status"></p></section>
+  </main>
+  <script src="../../js/eventbox-core.js?v=annual-reminders-20261104"></script>
+  <script src="../../js/eventbox-marketplace.js?v=3"></script>
+  <script src="../../js/eventbox-transactions.js?v=3"></script>
+  <script src="../../Share/eventbox-categories.js"></script>
+  <script src="../customer.js/customer-ready-packages.js?v=real-packages-20261110"></script>
+  <script src="../../js/eventbox-brand.js?v=navcompact-20261202"></script>
+</body>
+</html>

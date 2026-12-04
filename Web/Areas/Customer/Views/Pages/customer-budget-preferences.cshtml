@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<script src="../../js/eventbox-server-bridge.js?v=ns-1-b2"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Event Box | Budget & Preferences</title>
+
+    <link
+        rel="stylesheet"
+        href="../customer.css/customer-budget-preferences.css?v=b2"
+    >
+
+<link rel="stylesheet" href="../customer.css/customer-navbar-clean.css?v=elora-6">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=navcompact-20261202">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
+    <link rel="stylesheet" href="../customer.css/customer-ai-gifts.css?v=3-b2">
+<link rel="stylesheet" href="../customer.css/customer-navbar-unified.css?v=unified-20261202"></head>
+
+<body>
+
+@await Html.PartialAsync("~/Areas/Customer/Views/Shared/_CustomerNavbar.cshtml")
+
+    
+
+
+    <main class="gift-ai-page">
+
+        <section class="gift-ai-head">
+            <span class="gift-ai-label"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> AI Gift Assistant</span>
+            <h1>Tell us about the person you're celebrating</h1>
+            <p>Our AI reads your answers and picks real gifts from Lamma shops that are in stock and within your budget.</p>
+            <p class="gift-ai-status" id="aiStatus" role="status"><span class="dot"></span><span id="aiStatusText">Checking the AI assistant…</span></p>
+        </section>
+
+        <form id="giftPreferencesForm" class="gift-form" novalidate>
+
+            <fieldset class="gift-step">
+                <legend><span>1</span> The occasion</legend>
+                <div class="chip-group" id="occasionChips" role="radiogroup" aria-label="Occasion"></div>
+                <input type="text" id="occasionOther" class="gift-input other-input" maxlength="40" placeholder="Describe the occasion" hidden>
+                <p class="field-error" data-for="occasion"></p>
+            </fieldset>
+
+            <fieldset class="gift-step">
+                <legend><span>2</span> Budget and recipient</legend>
+                <div class="gift-grid">
+                    <label class="gift-field">
+                        <span>Budget (JOD)</span>
+                        <div class="input-affix"><input type="number" id="budget" class="gift-input" min="1" max="5000" step="1" placeholder="e.g. 40" inputmode="decimal"><em>JD</em></div>
+                        <small>We only suggest gifts at or under this price.</small>
+                        <p class="field-error" data-for="budget"></p>
+                    </label>
+                    <label class="gift-field">
+                        <span>Recipient's age</span>
+                        <input type="number" id="recipientAge" class="gift-input" min="1" max="110" step="1" placeholder="e.g. 28" inputmode="numeric">
+                        <p class="field-error" data-for="recipientAge"></p>
+                    </label>
+                    <label class="gift-field">
+                        <span>Your relationship</span>
+                        <select id="relationship" class="gift-input"><option value="">Choose…</option></select>
+                        <input type="text" id="relationshipOther" class="gift-input other-input" maxlength="40" placeholder="Describe your relationship" hidden>
+                        <p class="field-error" data-for="relationship"></p>
+                    </label>
+                </div>
+            </fieldset>
+
+            <fieldset class="gift-step">
+                <legend><span>3</span> Interests and hobbies</legend>
+                <p class="gift-hint">Pick all that apply, or add your own.</p>
+                <div class="chip-group multi" id="interestChips" aria-label="Interests"></div>
+                <div class="add-interest">
+                    <input type="text" id="customInterest" class="gift-input" maxlength="40" placeholder="Add another interest (e.g. gardening)">
+                    <button type="button" id="addInterestBtn" class="gift-btn ghost"><i class="fa-solid fa-plus" aria-hidden="true"></i> Add</button>
+                </div>
+                <p class="field-error" data-for="interests"></p>
+            </fieldset>
+
+            <fieldset class="gift-step">
+                <legend><span>4</span> Preferred gift categories <em>(optional)</em></legend>
+                <div class="chip-group multi" id="categoryChips" aria-label="Categories"></div>
+            </fieldset>
+
+            <fieldset class="gift-step">
+                <legend><span>5</span> Anything else? <em>(optional)</em></legend>
+                <textarea id="notes" class="gift-input" rows="3" maxlength="500" placeholder="Favourite colours, things to avoid, allergies…"></textarea>
+                <small class="counter"><span id="notesCount">0</span>/500</small>
+            </fieldset>
+
+            <p class="form-error" id="formError" role="alert" hidden></p>
+
+            <div class="gift-actions">
+                <button type="button" id="backBtn" class="gift-btn ghost"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back</button>
+                <button type="submit" id="findGiftBtn" class="gift-btn primary"><i class="fa-solid fa-gift" aria-hidden="true"></i> Find My Perfect Gift</button>
+            </div>
+        </form>
+
+        <div class="gift-loading" id="giftLoading" hidden aria-live="polite">
+            <div class="gift-loading-card">
+                <div class="loader-ring" aria-hidden="true"><i class="fa-solid fa-gift"></i></div>
+                <h2 id="loadingText">Understanding your preferences…</h2>
+                <ol class="loading-steps">
+                    <li data-step="0">Understanding your preferences</li>
+                    <li data-step="1">Finding gifts within your budget</li>
+                    <li data-step="2">Selecting the best matches for you</li>
+                </ol>
+                <p>This usually takes 10–40 seconds.</p>
+            </div>
+        </div>
+
+    </main>
+
+
+    
+
+
+
+
+<script src="../../js/eventbox-core.js?v=billing-1"></script>
+<script src="../../js/eventbox-marketplace.js?v=1-b2"></script>
+<script src="../../js/eventbox-transactions.js?v=booking-2-b2"></script>
+<script src="../customer.js/customer-budget-preferences.js?v=ai-1-b2"></script>
+<script src="../../js/eventbox-brand.js?v=navcompact-20261202"></script>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Earnings | Event Box</title>
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../shopowner.css/shopowner-earnings.css"
+    >
+<link rel="stylesheet" href="../shopowner.css/shopowner-sidebar-unified.css?v=active-blush-20261120">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=9">
+<link rel="stylesheet" href="../shopowner.css/shopowner-studio.css?v=1">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=sidebar-797f82">
+</head>
+
+<body class="shopowner-shell">
+
+    <aside class="sidebar">
+  <div class="logo"><h2>Event Box</h2><span>Shop Owner</span></div>
+  <nav class="sidebar-menu sidebar-nav">
+    <a class="nav-item active" href="shopowner-dashboard.html" aria-current="page"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+    <a class="nav-item" href="shopowner-products.html"><i class="fa-solid fa-box"></i><span>Products</span></a>
+    <a class="nav-item" href="shopowner-inventory.html"><i class="fa-solid fa-warehouse"></i><span>Inventory</span></a>
+    <a class="nav-item" href="shopowner-categories.html"><i class="fa-solid fa-layer-group"></i><span>Categories</span></a>
+    <a class="nav-item" href="shopowner-orders.html"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span></a>
+    <a class="nav-item" href="shopowner-reviews.html"><i class="fa-solid fa-star"></i><span>Reviews</span></a>
+    <a class="nav-item" href="shopowner-notifications.html"><i class="fa-solid fa-bell"></i><span>Notifications</span></a>
+    <a class="nav-item" href="shopowner-subscription.html"><i class="fa-solid fa-repeat"></i><span>Subscription</span></a>
+    <a class="nav-item" href="shopowner-profile.html"><i class="fa-solid fa-user"></i><span>Profile</span></a>
+  </nav>
+  <button type="button" id="logoutBtn" class="logout-btn">Logout</button>
+</aside>
+
+
+    <main class="main-content">
+
+        <header class="top-header">
+
+            <div>
+                <h1>Earnings</h1>
+                <p>Track your revenue, transactions and available balance.</p>
+            </div>
+
+            <div class="owner-info">
+
+                <a
+                    href="shopowner-notifications.html"
+                    class="notification"
+                >
+                    <i class="fa-regular fa-bell"></i>
+                    <span>2</span>
+                </a>
+
+                <div class="owner-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <div>
+                    <h4 id="ownerName">Shop Owner</h4>
+                    <p>Vendor</p>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <section class="stats-grid">
+
+            <div class="stat-card main-stat">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-wallet"></i>
+                </div>
+
+                <div>
+                    <p>Available Balance</p>
+
+                    <h2 id="availableBalance">
+                        JD 0.00
+                    </h2>
+
+                    <span>
+                        Ready for withdrawal
+                    </span>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-coins"></i>
+                </div>
+
+                <div>
+                    <p>Total Earnings</p>
+
+                    <h3 id="totalEarnings">
+                        JD 0.00
+                    </h3>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-chart-line"></i>
+                </div>
+
+                <div>
+                    <p>This Month</p>
+
+                    <h3 id="monthlyEarnings">
+                        JD 0.00
+                    </h3>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-hourglass-half"></i>
+                </div>
+
+                <div>
+                    <p>Pending</p>
+
+                    <h3 id="pendingEarnings">
+                        JD 0.00
+                    </h3>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="content-grid">
+
+            <div class="earnings-card">
+
+                <div class="card-header">
+
+                    <div>
+                        <h2>Earnings Overview</h2>
+                        <p>Monthly revenue summary.</p>
+                    </div>
+
+                    <select id="yearFilter">
+                    </select>
+
+                </div>
+
+
+                <div
+                    class="chart-container"
+                    id="earningsChart"
+                >
+                </div>
+
+            </div>
+
+
+            <div class="withdraw-card">
+
+                <div class="withdraw-icon">
+                    <i class="fa-solid fa-money-bill-transfer"></i>
+                </div>
+
+                <h2>Withdraw Earnings</h2>
+
+                <p>
+                    Request a withdrawal from your available balance.
+                </p>
+
+
+                <div class="balance-box">
+
+                    <span>Available</span>
+
+                    <strong id="withdrawBalance">
+                        JD 0.00
+                    </strong>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    id="withdrawBtn"
+                    class="withdraw-btn"
+                >
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    Request Withdrawal
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <section class="transactions-section">
+
+            <div class="section-header">
+
+                <div>
+                    <h2>Transactions</h2>
+                    <p>View all earnings and payout activity.</p>
+                </div>
+
+            </div>
+
+
+            <div class="toolbar">
+
+                <div class="search-box">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="text"
+                        id="transactionSearch"
+                        placeholder="Search transaction..."
+                    >
+
+                </div>
+
+
+                <select id="transactionFilter">
+
+                    <option value="All">
+                        All Transactions
+                    </option>
+
+                    <option value="Order">
+                        Orders
+                    </option>
+
+                    <option value="Booking">
+                        Bookings
+                    </option>
+
+                    <option value="Withdrawal">
+                        Withdrawals
+                    </option>
+
+                </select>
+
+
+                <select id="statusFilter">
+
+                    <option value="All">
+                        All Status
+                    </option>
+
+                    <option value="Completed">
+                        Completed
+                    </option>
+
+                    <option value="Pending">
+                        Pending
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Transaction</th>
+                            <th>Source</th>
+                            <th>Date</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="transactionsTable">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <div
+                class="empty-state"
+                id="emptyState"
+            >
+
+                <i class="fa-solid fa-receipt"></i>
+
+                <h3>No Transactions Found</h3>
+
+                <p>
+                    No transactions match your filters.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <div
+        class="modal-overlay"
+        id="withdrawModal"
+    >
+
+        <div class="modal">
+
+            <div class="modal-header">
+
+                <div>
+                    <h2>Request Withdrawal</h2>
+
+                    <p>
+                        Withdraw from your available earnings.
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    class="close-btn"
+                    id="closeWithdrawModal"
+                >
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+            </div>
+
+
+            <div class="available-box">
+
+                <span>Available Balance</span>
+
+                <strong id="modalAvailableBalance">
+                    JD 0.00
+                </strong>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="withdrawAmount">
+                    Withdrawal Amount
+                </label>
+
+                <div class="amount-input">
+
+                    <span>JD</span>
+
+                    <input
+                        type="number"
+                        id="withdrawAmount"
+                        min="1"
+                        step="0.01"
+                        placeholder="0.00"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="paymentMethod">
+                    Payment Method
+                </label>
+
+                <select id="paymentMethod">
+
+                    <option value="Bank Transfer">
+                        Bank Transfer
+                    </option>
+
+                    <option value="CliQ">
+                        CliQ
+                    </option>
+
+                    <option value="Wallet">
+                        Mobile Wallet
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <button
+                type="button"
+                id="confirmWithdrawBtn"
+                class="confirm-btn"
+            >
+                Submit Request
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div
+        class="toast"
+        id="toast"
+    >
+
+        <i class="fa-solid fa-circle-check"></i>
+
+        <span id="toastMessage">
+            Withdrawal requested successfully.
+        </span>
+
+    </div>
+
+
+    
+
+
+
+
+
+
+<script src="../../js/eventbox-core.js?v=popup-20261103"></script>
+<script src="../../js/eventbox-marketplace.js?v=1"></script>
+<script src="../../js/eventbox-transactions.js?v=1"></script>
+<script src="../shopowner.js/shopowner-earnings.js"></script>
+<script src="../shopowner.js/shopowner-profile-header.js?v=1"></script>
+<script src="../shopowner.js/shopowner-shell.js?v=shopowner-nav-unified-20261105"></script>
+<script src="../../js/eventbox-brand.js?v=5"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

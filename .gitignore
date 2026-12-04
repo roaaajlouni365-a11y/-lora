@@ -1,0 +1,23 @@
+# Build output and local tooling
+**/bin/
+**/obj/
+**/.vs/
+**/node_modules/
+*.user
+*.suo
+*.log
+*.zip
+# Private runtime data and credentials
+**/App_Data/
+*.local.*
+.env
+.env.*
+appsettings.Local.json
+appsettings.*.Local.json
+*.eml
+*.mdf
+*.ldf
+*.bak
+*.pfx
+*.pem
+*.key

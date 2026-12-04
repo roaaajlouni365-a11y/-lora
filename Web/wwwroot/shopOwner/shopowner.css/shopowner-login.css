@@ -1,0 +1,612 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #F6E9E5;
+
+    --pink-light: #F2DFDB;
+    --pink-soft: #DEBAB6;
+    --pink-main: #700B12;
+    --pink-dark: #700B12;
+
+    --text: #700B12;
+    --muted: #6B6260;
+
+    --border: #E5D5CE;
+
+    --white: #ffffff;
+    --card: #F6E9E5;
+}
+
+body {
+    font-family: "DM Sans", Arial, sans-serif;
+
+    background: var(--bg);
+    color: var(--text);
+}
+
+
+/* =========================
+   Main Layout
+========================= */
+
+.login-page {
+    min-height: 100vh;
+
+    display: grid;
+
+    grid-template-columns:
+        1.05fr 1fr;
+}
+
+
+/* =========================
+   Left Side
+========================= */
+
+.login-image {
+    min-height: 100vh;
+
+    padding: 45px;
+
+    display: flex;
+    align-items: stretch;
+
+    background:
+        linear-gradient(
+            135deg,
+            #F2DFDB,
+            #DEBAB6
+        );
+}
+
+.image-content {
+    width: 100%;
+
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: space-between;
+
+    padding: 35px;
+
+    border-radius: 28px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.75),
+            rgba(242,223,219, 0.75)
+        );
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.7);
+
+    overflow: hidden;
+}
+
+
+/* Decorative Circle */
+
+.image-content::before {
+    content: "";
+
+    position: absolute;
+
+    width: 350px;
+    height: 350px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(166,91,96, 0.18);
+
+    right: -100px;
+    bottom: -100px;
+}
+
+
+.image-content::after {
+    content: "🎁";
+
+    position: absolute;
+
+    right: 70px;
+    bottom: 80px;
+
+    font-size: 150px;
+
+    transform: rotate(-8deg);
+
+    opacity: 0.95;
+}
+
+
+/* Brand */
+
+.brand {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    position: relative;
+
+    z-index: 2;
+}
+
+.brand-icon {
+    font-size: 27px;
+}
+
+.brand span:last-child {
+    font-family: "Playfair Display", Georgia, serif;
+
+    font-size: 25px;
+
+    color: var(--text);
+}
+
+
+/* Image Text */
+
+.image-text {
+    max-width: 480px;
+
+    position: relative;
+
+    z-index: 2;
+
+    margin-bottom: 40px;
+}
+
+.small-label {
+    display: block;
+
+    color: var(--pink-main);
+
+    font-size: 11px;
+    font-weight: bold;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 15px;
+}
+
+.image-text h1 {
+    font-family: "Playfair Display", Georgia, serif;
+
+    font-size: 52px;
+    font-weight: 500;
+
+    line-height: 1.08;
+
+    margin-bottom: 20px;
+
+    max-width: 450px;
+}
+
+.image-text p {
+    color: var(--muted);
+
+    max-width: 390px;
+
+    font-size: 15px;
+
+    line-height: 1.8;
+}
+
+
+/* =========================
+   Right Side
+========================= */
+
+.login-content {
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 50px 30px;
+
+    background: var(--white);
+}
+
+.login-card {
+    width: 100%;
+    max-width: 430px;
+}
+
+
+/* Header */
+
+.login-label {
+    display: block;
+
+    color: var(--pink-main);
+
+    font-size: 11px;
+    font-weight: bold;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 12px;
+}
+
+.login-card h2 {
+    font-family: "Playfair Display", Georgia, serif;
+
+    font-size: 42px;
+    font-weight: 500;
+
+    margin-bottom: 10px;
+}
+
+.login-description {
+    color: var(--muted);
+
+    font-size: 14px;
+    line-height: 1.7;
+
+    margin-bottom: 32px;
+}
+
+
+/* =========================
+   Form
+========================= */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: var(--text);
+
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.form-group input {
+    width: 100%;
+
+    height: 50px;
+
+    padding: 0 15px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 11px;
+
+    background: var(--white);
+
+    color: var(--text);
+
+    font-size: 14px;
+
+    outline: none;
+
+    transition: 0.3s;
+}
+
+.form-group input::placeholder {
+    color: #aa9d96;
+}
+
+.form-group input:focus {
+    border-color: var(--pink-main);
+
+    box-shadow:
+        0 0 0 3px
+        rgba(166,91,96, 0.12);
+}
+
+
+/* Password */
+
+.password-field {
+    position: relative;
+}
+
+.password-field input {
+    padding-right: 75px;
+}
+
+.toggle-password {
+    position: absolute;
+
+    right: 12px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    border: none;
+
+    background: transparent;
+
+    color: var(--pink-main);
+
+    font-size: 12px;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+
+/* Login Options */
+
+.login-options {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 15px;
+
+    margin:
+        5px
+        0
+        25px;
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+
+    gap: 7px;
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+    cursor: pointer;
+}
+
+.remember-me input {
+    accent-color: var(--pink-main);
+}
+
+.forgot-password {
+    color: var(--pink-main);
+
+    font-size: 12px;
+    font-weight: bold;
+
+    text-decoration: none;
+}
+
+.forgot-password:hover {
+    text-decoration: underline;
+}
+
+
+/* Login Button */
+
+.login-btn {
+    width: 100%;
+
+    padding: 15px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    background: var(--pink-main);
+
+    color: var(--white);
+
+    font-size: 14px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.login-btn:hover {
+    background: var(--pink-dark);
+
+    transform: translateY(-2px);
+}
+
+
+/* Partner Link */
+
+.partner-note {
+    margin-top: 28px;
+
+    padding-top: 25px;
+
+    border-top: 1px solid var(--border);
+
+    text-align: center;
+
+    font-size: 12px;
+
+    color: var(--muted);
+}
+
+.partner-note a {
+    margin-left: 4px;
+
+    color: var(--pink-main);
+
+    font-weight: bold;
+
+    text-decoration: none;
+}
+
+.partner-note a:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================
+   Responsive
+========================= */
+
+@media (max-width: 900px) {
+
+    .login-page {
+        grid-template-columns: 1fr;
+    }
+
+    .login-image {
+        min-height: 420px;
+
+        padding: 25px;
+    }
+
+    .image-content {
+        min-height: 370px;
+    }
+
+    .image-text h1 {
+        font-size: 42px;
+    }
+
+    .image-content::after {
+        font-size: 110px;
+
+        right: 40px;
+        bottom: 50px;
+    }
+
+    .login-content {
+        min-height: auto;
+
+        padding:
+            60px
+            25px;
+    }
+
+}
+
+
+@media (max-width: 550px) {
+
+    .login-image {
+        min-height: 360px;
+
+        padding: 15px;
+    }
+
+    .image-content {
+        min-height: 330px;
+
+        padding: 25px;
+    }
+
+    .image-text {
+        margin-bottom: 15px;
+    }
+
+    .image-text h1 {
+        font-size: 34px;
+
+        max-width: 300px;
+    }
+
+    .image-text p {
+        max-width: 280px;
+
+        font-size: 13px;
+    }
+
+    .image-content::after {
+        font-size: 80px;
+
+        right: 25px;
+        bottom: 25px;
+
+        opacity: 0.55;
+    }
+
+    .login-card h2 {
+        font-size: 35px;
+    }
+
+    .login-options {
+        align-items: flex-start;
+
+        flex-direction: column;
+    }
+
+}
+/* EventBox login: reference layout (shared by Shop Owner and Admin login pages) */
+html body:has(.lg-page){margin:0!important;min-height:100vh;background:#E5D5CE!important;font-family:"DM Sans",Arial,sans-serif!important}
+.lg-page{display:grid!important;place-items:center;min-height:100vh;padding:32px;box-sizing:border-box;background:transparent!important}
+.lg-card{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);width:min(1320px,100%);min-height:min(760px,calc(100vh - 64px));overflow:hidden;border-radius:28px;background:#FAF0EB;box-shadow:0 30px 70px rgba(75,0,0,.14)}
+.lg-form-side{position:relative;display:flex;flex-direction:column;padding:40px 56px 40px 64px;z-index:2}
+.lg-leaves{position:absolute;left:0;top:18%;bottom:0;width:150px;border-radius:0 140px 0 0;background:linear-gradient(160deg,#A65B60,#700B12);opacity:.92;z-index:-1}
+.lg-leaves::after{content:"";position:absolute;inset:0 -60px 0 auto;width:200px;border-radius:0 0 0 200px;background:#FAF0EB;clip-path:ellipse(70% 60% at 100% 55%)}
+.lg-brand{display:flex!important;align-items:center;gap:12px;font:700 26px "Playfair Display",Georgia,serif!important;color:#700B12!important;background:none!important;padding:0!important}
+.lg-brand .eb-brand-image{height:54px;width:auto}
+.lg-form-wrap{width:min(440px,100%);margin:auto;padding:24px 0}
+.lg-title{margin:0 0 14px!important;text-align:center;font:700 64px/1.05 "Playfair Display",Georgia,serif!important;color:#4B0000!important;letter-spacing:-.01em}
+.lg-title span{display:block;margin-bottom:4px;font:400 34px/1.2 "DM Sans",Arial,sans-serif;color:#4B0000}
+.lg-sub{margin:0 auto 30px!important;max-width:420px;text-align:center;color:#6B6260!important;font-size:16px;line-height:1.55}
+.lg-page .form-group{margin:0 0 18px!important}
+.lg-page label{display:block;margin:0 0 8px;font-weight:600;font-size:15px;color:#4B0000!important}
+.lg-input{position:relative;display:flex;align-items:center;gap:12px;height:52px;padding:0 16px;border:1px solid #E5D5CE;border-radius:12px;background:#fff;transition:border-color .15s,box-shadow .15s}
+.lg-input:focus-within{border-color:#A65B60;box-shadow:0 0 0 3px rgba(166,91,96,.18)}
+.lg-input svg{flex:0 0 22px;width:22px;height:22px;color:#6B6260}
+.lg-input input{flex:1;min-width:0;height:100%;border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;font-size:15px;color:#4B0000;padding:0!important}
+.lg-input .toggle-password{position:static!important;transform:none!important;border:0!important;background:transparent!important;color:#700B12!important;font-weight:600;font-size:13px;cursor:pointer;padding:4px!important}
+.lg-page .login-options{display:flex!important;align-items:center;justify-content:space-between;margin:-4px 0 26px!important;font-size:14px}
+.lg-page .remember-me{display:flex;align-items:center;gap:8px;margin:0;font-weight:400;color:#6B6260!important}
+.lg-page .remember-me input{accent-color:#700B12}
+.lg-page .forgot-password{color:#700B12!important;font-weight:500;text-decoration:none}
+.lg-page .forgot-password:hover{text-decoration:underline}
+.lg-page .login-btn{display:flex!important;align-items:center;justify-content:center;gap:12px;width:78%;height:56px;margin:0 auto!important;border:0!important;border-radius:14px!important;background:linear-gradient(180deg,#700B12,#700B12)!important;color:#fff!important;font:600 19px "DM Sans",Arial,sans-serif!important;cursor:pointer;box-shadow:0 12px 24px rgba(112,11,18,.25)}
+.lg-page .login-btn svg{width:22px;height:22px}
+.lg-page .login-btn:hover{filter:brightness(1.07)}
+.lg-foot{margin:26px 0 0!important;text-align:center;color:#6B6260!important;font-size:14px;background:none!important;border:0!important;padding:0!important}
+.lg-foot a{color:#700B12!important;font-weight:600}
+.lg-art-side{position:relative;overflow:hidden;background:#E5D5CE}
+.lg-art-side::before{content:"";position:absolute;inset:-10% -20% 18% 0;border-radius:0 0 0 70%;background:linear-gradient(160deg,#948580,#A65B60);z-index:0}
+.lg-photo{position:absolute;inset:0;background:url("../../Share/GiftBoxes.jpg") center 70%/cover no-repeat;clip-path:path("M180 0 C 40 120, 10 260, 110 380 C 220 510, 60 640, 0 900 L 2000 900 L 2000 0 Z");z-index:1}
+@supports not (clip-path:path("M0 0")){.lg-photo{border-radius:220px 0 0 0}}
+.lg-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(112,11,18,.25),transparent 40%)}
+.lg-top-links{position:absolute;top:44px;right:56px;z-index:3;display:flex;align-items:center;gap:22px;padding:10px 22px;border-radius:999px;background:rgba(255,255,255,.85);backdrop-filter:blur(6px)}
+.lg-top-links a{color:#700B12;font-weight:600;font-size:16px;text-decoration:none}
+.lg-top-links a.is-current{color:#4B0000}
+.lg-top-links span{width:1px;height:22px;background:#700B12}
+@media(max-width:980px){.lg-card{grid-template-columns:1fr}.lg-art-side{display:none}.lg-form-side{padding:32px 24px}.lg-leaves{display:none}.lg-title{font-size:48px!important}.lg-title span{font-size:26px}.lg-page .login-btn{width:100%}}
+@media(max-width:520px){.lg-page{padding:0}.lg-card{border-radius:0;min-height:100vh}}
+.lg-page{grid-template-columns:1fr!important;grid-template-rows:auto!important}.lg-page .lg-form-side .lg-brand{font-size:26px!important}
+
+/* v2: use the reference artwork itself; the real form sits in its white area */
+.lg-card{display:block!important;width:min(1400px,calc(100vw - 64px),calc((100vh - 64px) * 1.773))!important;min-height:0!important;aspect-ratio:1507/850;background:#F6E9E5 url("../../Share/eventbox-login-art.webp") 50.3% 47.3%/110.95% 110.7% no-repeat!important;border-radius:26px!important}
+.lg-blob{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.lg-leaves,.lg-photo,.lg-art-side::before{display:none!important}
+.lg-form-side{position:absolute!important;left:0;top:0;bottom:0;width:62%;padding:3% 0 2% 4%!important;box-sizing:border-box;z-index:2;display:flex!important;flex-direction:column}
+.lg-art-side{position:absolute!important;inset:0 0 0 auto;width:38%;background:none!important;overflow:visible!important;z-index:2}
+.lg-brand .eb-brand-image{height:58px!important}
+.lg-form-wrap{width:min(420px,72%)!important;margin:auto auto auto 21%!important;padding:0!important}
+.lg-title{font-size:clamp(44px,4.6vw,66px)!important;margin-bottom:10px!important}
+.lg-title span{font-size:clamp(24px,2.4vw,34px)!important}
+.lg-sub{font-size:15px!important;margin-bottom:22px!important}
+.lg-page .form-group{margin-bottom:14px!important}
+.lg-input{height:48px!important}
+.lg-page .login-options{margin-bottom:20px!important}
+.lg-page .login-btn{height:52px!important}
+.lg-foot{margin-top:18px!important}
+.lg-top-links{top:5.5%!important;right:4.5%!important;padding:10px 24px!important;background:#F2DFDB!important;box-shadow:0 4px 14px rgba(75,0,0,.06)}
+.lg-art-side .lg-badge{position:absolute;top:5.5%;right:4.5%;padding:12px 24px;border-radius:999px;background:#F2DFDB;color:#4B0000;font-weight:600;font-size:16px;box-shadow:0 4px 14px rgba(75,0,0,.06)}
+@media(max-width:980px){.lg-card{aspect-ratio:auto;width:100%!important;background:#F6E9E5!important}.lg-blob,.lg-art-side{display:none!important}.lg-form-side{position:relative!important;width:100%;padding:28px 22px!important}.lg-form-wrap{margin:24px auto!important;width:100%!important}}
+.lg-top-links,.lg-art-side .lg-badge{top:3.6%!important;right:3%!important;width:19%;height:8.4%;box-sizing:border-box;display:flex!important;align-items:center;justify-content:center;gap:22px;padding:0!important;background:#F2DFDB!important}
+.lg-top-links,.lg-art-side .lg-badge{width:50%!important;right:3%!important}
+.lg-page{padding:24px!important}.lg-card{width:min(calc(100vw - 48px),calc((100vh - 48px) * 1.773))!important}.lg-input .toggle-password{width:30px;height:30px;font-size:0!important;color:transparent!important;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%234A5563%27 stroke-width=%271.7%27%3E%3Cpath d=%27M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z%27/%3E%3Ccircle cx=%2712%27 cy=%2712%27 r=%273%27/%3E%3C/svg%3E") center/22px no-repeat!important}
+.lg-input input:-webkit-autofill,.lg-input input:-webkit-autofill:hover,.lg-input input:-webkit-autofill:focus{-webkit-box-shadow:0 0 0 40px #fff inset!important;-webkit-text-fill-color:#4B0000!important;caret-color:#4B0000}

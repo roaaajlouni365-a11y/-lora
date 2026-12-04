@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<script src="../../js/eventbox-server-bridge.js?v=ns-1-b2"></script>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Event Box | Recipient Details</title>
+
+    <link
+        rel="stylesheet"
+        href="../customer.css/customer-recipient-details.css?v=b2"
+    >
+
+
+<link rel="stylesheet" href="../customer.css/customer-navbar-clean.css?v=elora-6">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=navcompact-20261202">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../customer.css/customer-navbar-unified.css?v=unified-20261202"></head>
+
+<body>
+
+@await Html.PartialAsync("~/Areas/Customer/Views/Shared/_CustomerNavbar.cshtml")
+
+    
+
+
+    <main>
+
+        <section
+            class="recipient-header"
+            id="recipientHeader"
+        >
+
+            <div>
+
+                <a
+                    href="customer-recipients.html"
+                    class="back-link"
+                >
+                    ← Back to Recipients
+                </a>
+
+                <span class="section-label">
+                    RECIPIENT PROFILE
+                </span>
+
+                <div class="recipient-heading-row">
+
+                    <div
+                        class="recipient-avatar"
+                        id="recipientAvatar"
+                    >
+                        R
+                    </div>
+
+                    <div>
+
+                        <h1 id="recipientName">
+                            Recipient
+                        </h1>
+
+                        <p id="recipientRelationship">
+                            Relationship
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="header-actions">
+
+                <button
+                    type="button"
+                    class="secondary-btn"
+                    id="editRecipientBtn"
+                >
+                    Edit Recipient
+                </button>
+
+                <button
+                    type="button"
+                    class="primary-btn"
+                    id="createReminderBtn"
+                >
+                    Create Reminder
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <section
+            class="details-layout"
+            id="recipientContent"
+        >
+
+            <div class="left-column">
+
+                <!-- PERSONAL INFO -->
+
+                <section class="card">
+
+                    <span class="section-label">
+                        PERSONAL DETAILS
+                    </span>
+
+                    <h2>
+                        Recipient Information
+                    </h2>
+
+
+                    <div class="info-grid">
+
+                        <div class="info-item">
+
+                            <span>
+                                Full Name
+                            </span>
+
+                            <strong id="infoName">
+                                —
+                            </strong>
+
+                        </div>
+
+
+                        <div class="info-item">
+
+                            <span>
+                                Relationship
+                            </span>
+
+                            <strong id="infoRelationship">
+                                —
+                            </strong>
+
+                        </div>
+
+
+                        <div class="info-item">
+
+                            <span>
+                                Birthday
+                            </span>
+
+                            <strong id="infoBirthday">
+                                —
+                            </strong>
+
+                        </div>
+
+
+                        <div class="info-item">
+
+                            <span>
+                                Age
+                            </span>
+
+                            <strong id="infoAge">
+                                —
+                            </strong>
+
+                        </div>
+
+
+                        <div class="info-item">
+
+                            <span>
+                                Gender
+                            </span>
+
+                            <strong id="infoGender">
+                                —
+                            </strong>
+
+                        </div>
+
+
+                    </div>
+
+                </section>
+
+
+                <!-- INTERESTS -->
+
+                <section class="card">
+
+                    <span class="section-label">
+                        PERSONALIZATION
+                    </span>
+
+                    <h2>
+                        Interests
+                    </h2>
+
+                    <div
+                        class="interests-list"
+                        id="interestsList"
+                    >
+                    </div>
+
+                    <p
+                        class="empty-text"
+                        id="noInterests"
+                    >
+                        No interests have been added yet.
+                    </p>
+
+                </section>
+
+
+                <!-- NOTES -->
+
+                <section class="card">
+
+                    <span class="section-label">
+                        NOTES
+                    </span>
+
+                    <h2>
+                        Gift Notes
+                    </h2>
+
+                    <p
+                        class="notes-text"
+                        id="recipientNotes"
+                    >
+                        No notes saved.
+                    </p>
+
+                </section>
+
+
+                <!-- REMINDERS -->
+
+                <section class="card">
+
+                    <div class="card-heading-row">
+
+                        <div>
+
+                            <span class="section-label">
+                                SPECIAL DATES
+                            </span>
+
+                            <h2>
+                                Reminders
+                            </h2>
+
+                        </div>
+
+                        <button
+                            type="button"
+                            class="small-primary-btn"
+                            id="addReminderInsideBtn"
+                        >
+                            Add Reminder
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        class="reminders-list"
+                        id="remindersList"
+                    >
+                    </div>
+
+
+                    <div
+                        class="reminder-empty"
+                        id="reminderEmpty"
+                    >
+
+                        <p>
+                            No reminders are linked
+                            to this recipient yet.
+                        </p>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <!-- RIGHT -->
+
+            <aside class="right-column">
+
+                <section class="ai-card">
+
+                    <span class="section-label">
+                        AI GIFT PLANNER
+                    </span>
+
+                    <h2>
+                        Find a Gift
+                    </h2>
+
+                    <p>
+                        Use this recipient's saved interests and relationship
+                        to personalize gift suggestions. Set a budget for each occasion.
+                    </p>
+
+                    <button
+                        type="button"
+                        class="primary-btn full-btn"
+                        id="aiSuggestionsBtn"
+                    >
+                        Get AI Suggestions
+                    </button>
+
+                </section>
+
+
+                <section class="summary-card">
+
+                    <span class="section-label">
+                        PROFILE SUMMARY
+                    </span>
+
+                    <div class="summary-row">
+
+                        <span>
+                            Reminders
+                        </span>
+
+                        <strong id="reminderCount">
+                            0
+                        </strong>
+
+                    </div>
+
+                    <div class="summary-row">
+
+                        <span>
+                            Interests
+                        </span>
+
+                        <strong id="interestCount">
+                            0
+                        </strong>
+
+                    </div>
+
+                </section>
+
+
+                <section class="manage-card">
+
+                    <h3>
+                        Manage Recipient
+                    </h3>
+
+                    <a href="customer-recipients.html">
+                        View All Recipients
+                    </a>
+
+                    <a href="customer-reminders.html">
+                        View All Reminders
+                    </a>
+
+                </section>
+
+            </aside>
+
+        </section>
+
+
+        <!-- NOT FOUND -->
+
+        <section
+            class="not-found"
+            id="notFound"
+        >
+
+            <h2>
+                Recipient Not Found
+            </h2>
+
+            <p>
+                We could not find this recipient.
+            </p>
+
+            <a
+                href="customer-recipients.html"
+                class="primary-link"
+            >
+                Back to Recipients
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- EDIT MODAL -->
+
+    <div
+        class="modal-overlay"
+        id="editModal"
+    >
+
+        <div class="modal-card">
+
+            <div class="modal-heading">
+
+                <div>
+
+                    <span class="section-label">
+                        EDIT PROFILE
+                    </span>
+
+                    <h2>
+                        Edit Recipient
+                    </h2>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="close-btn"
+                    id="closeEditModal"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <form id="editRecipientForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label for="editName">
+                            Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="editName"
+                        >
+
+                        <small
+                            class="error-message"
+                            id="editNameError"
+                        ></small>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="editRelationship">
+                            Relationship
+                        </label>
+
+                        <select id="editRelationship">
+
+                            <option value="Family">
+                                Family
+                            </option>
+
+                            <option value="Friend">
+                                Friend
+                            </option>
+
+                            <option value="Partner">
+                                Partner
+                            </option>
+
+                            <option value="Colleague">
+                                Colleague
+                            </option>
+
+                            <option value="Other">
+                                Other
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="editBirthday">
+                            Birthday
+                        </label>
+
+                        <input
+                            type="date"
+                            id="editBirthday"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="editGender">
+                            Gender
+                        </label>
+
+                        <select id="editGender">
+
+                            <option value="">
+                                Prefer not to specify
+                            </option>
+
+                            <option value="Female">
+                                Female
+                            </option>
+
+                            <option value="Male">
+                                Male
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="editAge">
+                            Age
+                        </label>
+
+                        <input
+                            type="number"
+                            id="editAge"
+                            min="0"
+                            max="120"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group full">
+
+                        <label for="editInterests">
+                            Interests
+                        </label>
+
+                        <input
+                            type="text"
+                            id="editInterests"
+                            placeholder="Coffee, books, skincare..."
+                        >
+
+                    </div>
+
+
+                    <div class="form-group full">
+
+                        <label for="editNotes">
+                            Notes
+                        </label>
+
+                        <textarea
+                            id="editNotes"
+                        ></textarea>
+
+                    </div>
+
+                </div>
+
+
+                <div class="modal-actions">
+
+                    <button
+                        type="button"
+                        class="secondary-btn"
+                        id="cancelEditBtn"
+                    >
+                        Cancel
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="primary-btn"
+                    >
+                        Save Changes
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <div
+        class="toast"
+        id="toast"
+    >
+    </div>
+
+
+    
+
+
+
+
+<script src="../../js/eventbox-core.js?v=billing-1"></script>
+<script src="../../js/eventbox-marketplace.js?v=1-b2"></script>
+<script src="../../js/eventbox-transactions.js?v=booking-2-b2"></script>
+<script src="../customer.js/customer-recipient-details.js?v=no-recipient-budget-20261119-b2"></script>
+<script src="../../js/eventbox-brand.js?v=navcompact-20261202"></script>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

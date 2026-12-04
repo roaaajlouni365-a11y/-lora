@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Event Box | Support</title>
+
+    <link
+        rel="stylesheet"
+        href="../shopowner.css/shopowner-support.css"
+    >
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../shopowner.css/shopowner-sidebar-unified.css?v=active-blush-20261120">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=9">
+<link rel="stylesheet" href="../shopowner.css/shopowner-studio.css?v=1">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=sidebar-797f82">
+</head>
+
+<body class="shopowner-shell">
+
+    <div class="dashboard-layout">
+
+        <aside class="sidebar">
+  <div class="logo"><h2>Event Box</h2><span>Shop Owner</span></div>
+  <nav class="sidebar-menu sidebar-nav">
+    <a class="nav-item active" href="shopowner-dashboard.html" aria-current="page"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+    <a class="nav-item" href="shopowner-products.html"><i class="fa-solid fa-box"></i><span>Products</span></a>
+    <a class="nav-item" href="shopowner-inventory.html"><i class="fa-solid fa-warehouse"></i><span>Inventory</span></a>
+    <a class="nav-item" href="shopowner-categories.html"><i class="fa-solid fa-layer-group"></i><span>Categories</span></a>
+    <a class="nav-item" href="shopowner-orders.html"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span></a>
+    <a class="nav-item" href="shopowner-reviews.html"><i class="fa-solid fa-star"></i><span>Reviews</span></a>
+    <a class="nav-item" href="shopowner-notifications.html"><i class="fa-solid fa-bell"></i><span>Notifications</span></a>
+    <a class="nav-item" href="shopowner-subscription.html"><i class="fa-solid fa-repeat"></i><span>Subscription</span></a>
+    <a class="nav-item" href="shopowner-profile.html"><i class="fa-solid fa-user"></i><span>Profile</span></a>
+  </nav>
+  <button type="button" id="logoutBtn" class="logout-btn">Logout</button>
+</aside>
+
+
+        <main class="main-content">
+
+            <header class="page-header">
+
+                <div>
+
+                    <span class="section-label">
+                        PROVIDER SUPPORT
+                    </span>
+
+                    <h1>
+                        Support Center
+                    </h1>
+
+                    <p>
+                        Send a support request to the Event Box team
+                        and track your previous requests.
+                    </p>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="primary-btn"
+                    id="newTicketBtn"
+                >
+                    New Support Request
+                </button>
+
+            </header>
+
+
+            <!-- STATS -->
+
+            <section class="stats-grid">
+
+                <article>
+
+                    <span>
+                        Total Requests
+                    </span>
+
+                    <strong id="totalTickets">
+                        0
+                    </strong>
+
+                </article>
+
+
+                <article>
+
+                    <span>
+                        Open
+                    </span>
+
+                    <strong id="openTickets">
+                        0
+                    </strong>
+
+                </article>
+
+
+                <article>
+
+                    <span>
+                        In Progress
+                    </span>
+
+                    <strong id="progressTickets">
+                        0
+                    </strong>
+
+                </article>
+
+
+                <article>
+
+                    <span>
+                        Resolved
+                    </span>
+
+                    <strong id="resolvedTickets">
+                        0
+                    </strong>
+
+                </article>
+
+            </section>
+
+
+            <!-- QUICK HELP -->
+
+            <section class="quick-help">
+
+                <div class="help-card">
+
+                    <span class="help-label">
+                        ACCOUNT
+                    </span>
+
+                    <h3>
+                        Account & Approval
+                    </h3>
+
+                    <p>
+                        Get help with provider approval,
+                        profile status or account access.
+                    </p>
+
+                </div>
+
+
+                <div class="help-card">
+
+                    <span class="help-label">
+                        ORDERS
+                    </span>
+
+                    <h3>
+                        Orders & Bookings
+                    </h3>
+
+                    <p>
+                        Report issues related to customer
+                        orders or service bookings.
+                    </p>
+
+                </div>
+
+
+                <div class="help-card">
+
+                    <span class="help-label">
+                        BILLING
+                    </span>
+
+                    <h3>
+                        Subscription & Payment
+                    </h3>
+
+                    <p>
+                        Ask about subscription activation,
+                        renewal or payment problems.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- TICKETS -->
+
+            <section class="tickets-card">
+
+                <div class="section-header">
+
+                    <div>
+
+                        <span class="section-label">
+                            MY REQUESTS
+                        </span>
+
+                        <h2>
+                            Support Tickets
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="toolbar">
+
+                    <input
+                        type="search"
+                        id="ticketSearch"
+                        placeholder="Search ticket..."
+                    >
+
+
+                    <select id="statusFilter">
+
+                        <option value="all">
+                            All Statuses
+                        </option>
+
+                        <option value="Open">
+                            Open
+                        </option>
+
+                        <option value="In Progress">
+                            In Progress
+                        </option>
+
+                        <option value="Resolved">
+                            Resolved
+                        </option>
+
+                        <option value="Closed">
+                            Closed
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div
+                    class="tickets-list"
+                    id="ticketsList"
+                >
+                </div>
+
+
+                <div
+                    class="empty-state"
+                    id="emptyState"
+                >
+
+                    <h2>
+                        No Support Requests
+                    </h2>
+
+                    <p>
+                        You have not submitted any
+                        support requests yet.
+                    </p>
+
+                    <button
+                        type="button"
+                        class="primary-btn"
+                        id="emptyNewTicketBtn"
+                    >
+                        Create Request
+                    </button>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- NEW TICKET MODAL -->
+
+    <div
+        class="modal-overlay"
+        id="ticketModal"
+    >
+
+        <div class="modal-card">
+
+            <div class="modal-header">
+
+                <div>
+
+                    <span class="section-label">
+                        SUPPORT REQUEST
+                    </span>
+
+                    <h2>
+                        Contact Event Box
+                    </h2>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="close-btn"
+                    id="closeTicketModal"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <form id="ticketForm">
+
+                <div class="form-group">
+
+                    <label for="ticketSubject">
+                        Subject
+                    </label>
+
+                    <input
+                        type="text"
+                        id="ticketSubject"
+                        maxlength="120"
+                        placeholder="Describe the issue briefly"
+                    >
+
+                    <small
+                        class="error"
+                        id="subjectError"
+                    ></small>
+
+                </div>
+
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label for="ticketCategory">
+                            Category
+                        </label>
+
+                        <select id="ticketCategory">
+
+                            <option value="">
+                                Select category
+                            </option>
+
+                            <option value="Account">
+                                Account
+                            </option>
+
+                            <option value="Products">
+                                Products
+                            </option>
+
+                            <option value="Orders">
+                                Orders
+                            </option>
+
+                            <option value="Bookings">
+                                Bookings
+                            </option>
+
+                            <option value="Subscription">
+                                Subscription
+                            </option>
+
+                            <option value="Payment">
+                                Payment
+                            </option>
+
+                            <option value="Technical">
+                                Technical Issue
+                            </option>
+
+                            <option value="Other">
+                                Other
+                            </option>
+
+                        </select>
+
+                        <small
+                            class="error"
+                            id="categoryError"
+                        ></small>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="ticketPriority">
+                            Priority
+                        </label>
+
+                        <select id="ticketPriority">
+
+                            <option value="Normal">
+                                Normal
+                            </option>
+
+                            <option value="High">
+                                High
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="ticketMessage">
+                        Message
+                    </label>
+
+                    <textarea
+                        id="ticketMessage"
+                        maxlength="1500"
+                        placeholder="Explain the issue and include any useful details..."
+                    ></textarea>
+
+                    <small
+                        class="error"
+                        id="messageError"
+                    ></small>
+
+                </div>
+
+
+                <div class="modal-actions">
+
+                    <button
+                        type="button"
+                        class="secondary-btn"
+                        id="cancelTicketBtn"
+                    >
+                        Cancel
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="primary-btn"
+                    >
+                        Submit Request
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- DETAILS MODAL -->
+
+    <div
+        class="modal-overlay"
+        id="detailsModal"
+    >
+
+        <div class="modal-card">
+
+            <div class="modal-header">
+
+                <div>
+
+                    <span class="section-label">
+                        SUPPORT TICKET
+                    </span>
+
+                    <h2 id="detailsTicketId">
+                        Ticket
+                    </h2>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="close-btn"
+                    id="closeDetailsModal"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <div class="ticket-details-grid">
+
+                <div>
+
+                    <span>
+                        Subject
+                    </span>
+
+                    <strong id="detailsSubject">
+                        —
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Category
+                    </span>
+
+                    <strong id="detailsCategory">
+                        —
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Priority
+                    </span>
+
+                    <strong id="detailsPriority">
+                        —
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Status
+                    </span>
+
+                    <strong id="detailsStatus">
+                        —
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="message-box">
+
+                <span>
+                    Your Message
+                </span>
+
+                <p id="detailsMessage">
+                </p>
+
+            </div>
+
+
+            <div
+                class="response-box"
+                id="responseBox"
+            >
+
+                <span>
+                    Event Box Response
+                </span>
+
+                <p id="detailsResponse">
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div
+        class="toast"
+        id="toast"
+    ></div>
+
+
+    
+
+
+
+
+
+<script src="../../js/eventbox-core.js?v=popup-20261103"></script>
+<script src="../../js/eventbox-marketplace.js?v=1"></script>
+<script src="../../js/eventbox-transactions.js?v=1"></script>
+<script src="../shopowner.js/shopowner-support.js"></script>
+<script src="../shopowner.js/shopowner-shell.js?v=shopowner-nav-unified-20261105"></script>
+<script src="../../js/eventbox-brand.js?v=5"></script>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

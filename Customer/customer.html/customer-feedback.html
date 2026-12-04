@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Event Box | Feedback</title>
+
+    <link
+        rel="stylesheet"
+        href="../customer.css/customer-feedback.css?v=feedback-shared-20261104"
+    >
+
+
+<link rel="stylesheet" href="../customer.css/customer-navbar-clean.css?v=3">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=navcompact-20261202">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=sidebar-797f82">
+</head>
+
+<body>
+
+<header class="navbar">
+
+     <a href="customer-home.html" class="logo">
+
+    <span class="logo-mark">
+
+        <i class="fa-solid fa-gift"></i>
+
+    </span>
+
+    <span class="logo-text">
+
+        Event <strong>Box</strong>
+
+    </span>
+
+</a>
+
+        <nav class="nav-links">
+
+            <a href="customer-home.html"
+
+               class="active">
+
+                Home
+
+            </a>
+
+            <a href="customer-categories.html">
+
+                Categories
+
+            </a>
+
+            <a href="customer-how-it-works.html">
+
+                How It Works
+
+            </a>
+
+            <a href="customer-about.html">
+
+                About Us
+
+            </a>
+
+            <a href="customer-contact.html">
+
+                Contact
+
+            </a>
+
+        </nav>
+
+        <div class="nav-actions">
+<button
+
+                type="button"
+
+                class="icon-btn"
+
+                id="navSearchBtn"
+
+                title="Search"
+
+            >
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+            </button>
+
+            <!-- Search -->
+
+            <button
+
+                type="button"
+
+                class="icon-btn"
+
+                id="cartBtn"
+
+                title="Cart"
+
+            >
+
+                <i class="fa-solid fa-cart-shopping"></i>
+
+            </button>
+
+            <!-- Wishlist: Logged in only -->
+
+            <button
+
+                type="button"
+
+                class="icon-btn logged-only"
+
+                id="wishlistBtn"
+
+                title="Wishlist"
+
+            >
+
+                <i class="fa-regular fa-heart"></i>
+
+            </button>
+
+            <!-- Cart stays visible -->
+
+            <a href="customer-notifications.html" class="icon-btn" id="customerNotificationsLink" aria-label="Notifications" title="Notifications"><i class="fa-regular fa-bell" aria-hidden="true"></i><span id="customerNotificationBadge" hidden></span></a>
+
+            <!-- Guest -->
+
+            <a
+
+                href="customer-login.html"
+
+                id="loginBtn"
+
+                class="login-btn"
+
+            >
+
+                Login
+
+            </a>
+
+            <!-- Logged customer -->
+
+<!-- Logged Customer Account Menu -->
+
+<div class="customer-area" id="customerArea">
+
+    <div class="account-menu">
+
+        <button
+
+            type="button"
+
+            class="account-trigger"
+
+            id="accountMenuBtn"
+
+            aria-expanded="false"
+
+            aria-controls="accountDropdown"
+
+        >
+
+            <i class="fa-regular fa-circle-user"></i>
+
+            <span id="customerName">Customer</span>
+
+            <i class="fa-solid fa-chevron-down"></i>
+
+        </button>
+
+        <div
+
+            class="account-dropdown"
+
+            id="accountDropdown"
+
+            hidden
+
+        >
+
+            <a href="customer-account.html">
+
+                <i class="fa-regular fa-user"></i>
+
+                My Account
+
+            </a>
+
+            <a href="customer-orders.html">
+
+                <i class="fa-solid fa-box"></i>
+
+                My Orders
+
+            </a>
+
+            <a href="customer-bookings.html">
+
+                <i class="fa-regular fa-calendar-check"></i>
+
+                My Bookings
+
+            </a>
+
+            <div class="dropdown-divider"></div>
+
+            <button
+
+                type="button"
+
+                id="logoutBtn"
+
+                class="dropdown-logout"
+
+            >
+
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+
+                Logout
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+        </div>
+
+    </header>
+
+    
+
+
+    <main>
+
+        <!-- HERO -->
+
+        <section class="feedback-hero">
+
+            <span class="section-label">
+                YOUR EXPERIENCE MATTERS
+            </span>
+
+            <h1>
+                Share Your Feedback
+            </h1>
+
+            <p>
+                Tell us about your experience with Event Box.
+                Your feedback helps us improve the platform.
+            </p>
+
+        </section>
+
+
+        <section class="feedback-layout">
+
+            <!-- FORM -->
+
+            <section class="feedback-card">
+
+                <div class="card-heading">
+
+                    <span class="section-label">
+                        EVENT BOX FEEDBACK
+                    </span>
+
+                    <h2>
+                        Tell Us What You Think
+                    </h2>
+
+                    <p>
+                        This form is for feedback about
+                        the Event Box platform and overall experience.
+                    </p>
+
+                </div>
+
+
+                <form id="feedbackForm">
+
+                    <div class="form-group">
+
+                        <label for="feedbackType">
+                            Feedback Type
+                        </label>
+
+                        <select id="feedbackType">
+
+                            <option value="">
+                                Select feedback type
+                            </option>
+
+                            <option value="General Feedback">
+                                General Feedback
+                            </option>
+
+                            <option value="Suggestion">
+                                Suggestion
+                            </option>
+
+                            <option value="Website Experience">
+                                Website Experience
+                            </option>
+
+                            <option value="AI Experience">
+                                AI Experience
+                            </option>
+
+                            <option value="Booking Experience">
+                                Booking Experience
+                            </option>
+
+                            <option value="Order Experience">
+                                Order Experience
+                            </option>
+
+                            <option value="Problem">
+                                Report a Problem
+                            </option>
+
+                        </select>
+
+                        <small
+                            class="error-message"
+                            id="feedbackTypeError"
+                        ></small>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="feedbackSubject">
+                            Subject
+                        </label>
+
+                        <input
+                            type="text"
+                            id="feedbackSubject"
+                            maxlength="100"
+                            placeholder="Short title for your feedback"
+                        >
+
+                        <div class="field-footer">
+
+                            <small
+                                class="error-message"
+                                id="feedbackSubjectError"
+                            ></small>
+
+                            <span id="subjectCount">
+                                0 / 100
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- RATING -->
+
+                    <div class="form-group">
+
+                        <label>
+                            Overall Experience
+                        </label>
+
+                        <div
+                            class="rating-group"
+                            id="ratingGroup"
+                        >
+
+                            <button
+                                type="button"
+                                class="rating-btn"
+                                data-rating="1"
+                            >
+                                1
+                            </button>
+
+                            <button
+                                type="button"
+                                class="rating-btn"
+                                data-rating="2"
+                            >
+                                2
+                            </button>
+
+                            <button
+                                type="button"
+                                class="rating-btn"
+                                data-rating="3"
+                            >
+                                3
+                            </button>
+
+                            <button
+                                type="button"
+                                class="rating-btn"
+                                data-rating="4"
+                            >
+                                4
+                            </button>
+
+                            <button
+                                type="button"
+                                class="rating-btn"
+                                data-rating="5"
+                            >
+                                5
+                            </button>
+
+                        </div>
+
+                        <div class="rating-labels">
+
+                            <span>
+                                Poor
+                            </span>
+
+                            <span>
+                                Excellent
+                            </span>
+
+                        </div>
+
+                        <small
+                            class="error-message"
+                            id="ratingError"
+                        ></small>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="feedbackMessage">
+                            Your Feedback
+                        </label>
+
+                        <textarea
+                            id="feedbackMessage"
+                            maxlength="1000"
+                            placeholder="Tell us about your experience..."
+                        ></textarea>
+
+                        <div class="field-footer">
+
+                            <small
+                                class="error-message"
+                                id="feedbackMessageError"
+                            ></small>
+
+                            <span id="messageCount">
+                                0 / 1000
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- RECOMMEND -->
+
+                    <div class="form-group">
+
+                        <label>
+                            Would you recommend Event Box?
+                        </label>
+
+                        <div class="recommend-options">
+
+                            <label>
+
+                                <input
+                                    type="radio"
+                                    name="recommend"
+                                    value="Yes"
+                                >
+
+                                <span>
+                                    Yes
+                                </span>
+
+                            </label>
+
+
+                            <label>
+
+                                <input
+                                    type="radio"
+                                    name="recommend"
+                                    value="Maybe"
+                                >
+
+                                <span>
+                                    Maybe
+                                </span>
+
+                            </label>
+
+
+                            <label>
+
+                                <input
+                                    type="radio"
+                                    name="recommend"
+                                    value="No"
+                                >
+
+                                <span>
+                                    No
+                                </span>
+
+                            </label>
+
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        class="form-message"
+                        id="formMessage"
+                    >
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="submit-btn"
+                        id="submitFeedbackBtn"
+                    >
+                        Submit Feedback
+                    </button>
+
+                </form>
+
+            </section>
+
+
+            <!-- SIDE -->
+
+            <aside class="feedback-side">
+
+                <section class="side-card">
+
+                    <span class="section-label">
+                        YOUR ACCOUNT
+                    </span>
+
+                    <h3 id="customerName">
+                        Customer
+                    </h3>
+
+                    <p id="customerEmail">
+                    </p>
+
+                </section>
+
+
+                <section class="side-card">
+
+                    <h3>
+                        Need Support?
+                    </h3>
+
+                    <p>
+                        If you need help with an order,
+                        booking or account issue,
+                        contact our support team instead.
+                    </p>
+
+                    <a href="customer-contact.html">
+                        Contact Support
+                    </a>
+
+                </section>
+
+
+                <section class="side-card">
+
+                    <h3>
+                        Product or Provider Review?
+                    </h3>
+
+                    <p>
+                        Reviews for purchased products,
+                        services and providers are handled separately.
+                    </p>
+
+                    <a href="customer-reviews.html">
+                        My Reviews
+                    </a>
+
+                </section>
+
+            </aside>
+
+        </section>
+
+
+        <!-- PREVIOUS FEEDBACK -->
+
+        <section class="history-section">
+
+            <div class="history-heading">
+
+                <div>
+
+                    <span class="section-label">
+                        MY FEEDBACK
+                    </span>
+
+                    <h2>
+                        Previous Submissions
+                    </h2>
+
+                </div>
+
+                <span id="feedbackCount">
+                    0 submissions
+                </span>
+
+            </div>
+
+
+            <div
+                class="feedback-history"
+                id="feedbackHistory"
+            >
+            </div>
+
+
+            <div
+                class="history-empty"
+                id="historyEmpty"
+            >
+
+                <p>
+                    You have not submitted any feedback yet.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- SUCCESS MODAL -->
+
+    <div
+        class="modal-overlay"
+        id="successModal"
+    >
+
+        <div class="modal-card">
+
+            <div class="success-mark">
+                ✓
+            </div>
+
+            <h2>
+                Thank You
+            </h2>
+
+            <p>
+                Your feedback has been submitted successfully.
+            </p>
+
+            <button
+                type="button"
+                class="submit-btn"
+                id="closeSuccessBtn"
+            >
+                Done
+            </button>
+
+        </div>
+
+    </div>
+
+
+    
+
+
+
+
+<script src="../../js/eventbox-core.js?v=annual-reminders-20261104"></script>
+<script src="../../js/eventbox-marketplace.js?v=1"></script>
+<script src="../../js/eventbox-transactions.js?v=1"></script>
+<script src="../customer.js/customer-feedback.js?v=feedback-shared-20261104"></script>
+<script src="../../js/eventbox-brand.js?v=navcompact-20261202"></script>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

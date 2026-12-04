@@ -1,0 +1,18 @@
+:root { --primary:#700B12; --pink:#DEBAB6; --white:#fff; --text:#4B0000; --border:#E5D5CE; }
+/* Clean shared Admin sidebar reference. */
+.sidebar { position:fixed; top:0; left:0; bottom:0; width:250px; min-width:250px; height:100vh; box-sizing:border-box; display:flex; flex-direction:column; padding:25px 18px; background:#A65B60; color:var(--white); z-index:1000; overflow-y:auto; overflow-x:hidden; border:0; box-shadow:none; }
+.sidebar .logo, .sidebar .sidebar-logo { padding:0 12px; margin:0 0 35px; display:block; }
+.sidebar .logo h2, .sidebar .sidebar-logo h2 { margin:0; color:var(--white); font-size:26px; line-height:1.2; }
+.sidebar .logo span, .sidebar .sidebar-logo span { display:block; margin-top:5px; color:var(--pink); font-size:14px; }
+.sidebar .sidebar-menu, .sidebar .sidebar-nav { display:flex; flex:1 1 auto; flex-direction:column; gap:4px; margin:0; padding:0; overflow:visible; }
+.sidebar .sidebar-menu a, .sidebar .sidebar-nav a, .sidebar .nav-item { display:flex; align-items:center; gap:12px; width:100%; min-height:38px; box-sizing:border-box; padding:9px 12px; color:var(--white); background:transparent; border:0; border-radius:10px; text-decoration:none; font-size:14px; }
+.sidebar .sidebar-menu a i, .sidebar .sidebar-nav a i { width:18px; min-width:18px; text-align:center; }
+.sidebar .sidebar-menu a.active, .sidebar .sidebar-nav a.active { color:var(--text); background:var(--pink); font-weight:700; }
+.sidebar .sidebar-menu a:hover, .sidebar .sidebar-nav a:hover { color:var(--text); background:#ead9dd; }
+.sidebar .logout-btn { flex:0 0 auto; margin-top:12px; width:100%; box-sizing:border-box; }
+.sidebar::-webkit-scrollbar { width:3px; }
+.sidebar::-webkit-scrollbar-thumb { background:#c9aab5; border-radius:3px; }
+.sidebar::-webkit-scrollbar-track { background:transparent; }
+@media (max-width:700px) { .sidebar { width:75px; min-width:75px; padding:20px 10px; } .sidebar .logo span, .sidebar .sidebar-logo span, .sidebar .sidebar-menu a span, .sidebar .sidebar-nav a span { display:none; } .sidebar .logo, .sidebar .sidebar-logo { padding:0; text-align:center; } .sidebar .logo h2, .sidebar .sidebar-logo h2 { font-size:0; } .sidebar .logo h2:after, .sidebar .sidebar-logo h2:after { content:'EB'; font-size:20px; } .sidebar .sidebar-menu a, .sidebar .sidebar-nav a { justify-content:center; padding:10px 4px; } .sidebar .logout-btn { font-size:0; } }
+
+

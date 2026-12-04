@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<script src="../../js/eventbox-server-bridge.js?v=ns-1-b2"></script>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Event Box | My Orders</title>
+
+    <link
+        rel="stylesheet"
+        href="../customer.css/customer-orders.css?v=account-1-b2"
+    >
+
+<link rel="stylesheet" href="../customer.css/customer-navbar-clean.css?v=elora-6">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=navcompact-20261202">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../customer.css/customer-navbar-unified.css?v=unified-20261202"></head>
+
+<body>
+
+@await Html.PartialAsync("~/Areas/Customer/Views/Shared/_CustomerNavbar.cshtml")
+
+    
+
+
+    <main class="account-page">
+        <section class="profile-layout">
+            <aside class="profile-menu account-side" aria-label="My account">
+                <h2 class="account-side-title">My Account</h2>
+                <a href="customer-profile.html"><i class="fa-solid fa-user" aria-hidden="true"></i><span>My Profile</span></a>
+                <a href="customer-orders.html" class="active" aria-current="page"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i><span>My Orders</span></a>
+                <a href="customer-bookings.html"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i><span>My Bookings</span></a>
+                <a href="customer-coordinator-messages.html"><i class="fa-solid fa-comments" aria-hidden="true"></i><span>Messages</span></a>
+                <a href="customer-reminders.html"><i class="fa-solid fa-bell" aria-hidden="true"></i><span>Reminders</span></a>
+                <a href="customer-recipients.html"><i class="fa-solid fa-user-group" aria-hidden="true"></i><span>Recipients</span></a>
+                <a href="customer-subscription.html"><i class="fa-solid fa-rotate" aria-hidden="true"></i><span>Subscription</span></a>
+                <a href="customer-payment-methods.html"><i class="fa-solid fa-credit-card" aria-hidden="true"></i><span>Payment Methods</span></a>
+                <a href="customer-settings.html"><i class="fa-solid fa-gear" aria-hidden="true"></i><span>Settings</span></a>
+            </aside>
+            <section class="orders-section orders-card">
+                <div class="orders-head">
+                    <div>
+                        <h1>My Orders</h1>
+                        <p>View your orders, track delivery, and check order details.</p>
+                    </div>
+                    <span class="orders-head-art" aria-hidden="true"><i class="fa-solid fa-bag-shopping"></i></span>
+                </div>
+                <div class="orders-tabs" role="group" aria-label="Filter orders by status">
+                    <button type="button" class="orders-tab active" data-status="all" aria-pressed="true">All Orders <span data-count="all">(0)</span></button>
+                    <button type="button" class="orders-tab" data-status="pending" aria-pressed="false">Pending <span data-count="pending">(0)</span></button>
+                    <button type="button" class="orders-tab" data-status="delivered" aria-pressed="false">Delivered <span data-count="delivered">(0)</span></button>
+                    <button type="button" class="orders-tab" data-status="cancelled" aria-pressed="false">Cancelled <span data-count="cancelled">(0)</span></button>
+                </div>
+                <div class="orders-toolbar">
+                    <p id="ordersSummary" class="orders-summary">0 orders</p>
+                    <div class="filters">
+                        <label class="order-search-field"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input type="search" id="orderSearch" placeholder="Search by order number..." aria-label="Search orders"></label>
+                        <select id="statusFilter" aria-label="Filter by status">
+                            <option value="all">All statuses</option>
+                            <option value="pending">Pending</option>
+                            <option value="confirmed">Confirmed</option>
+                            <option value="preparing">Preparing</option>
+                            <option value="shipped">Shipped</option>
+                            <option value="delivered">Delivered</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="orders-list" id="ordersList"></div>
+                <div class="empty-state" id="emptyState">
+                    <h2>No Orders Yet</h2>
+                    <p>When you place an order, it will appear here.</p>
+                    <a href="customer-categories.html" class="primary-btn">Start Shopping</a>
+                </div>
+            </section>
+        </section>
+    </main>
+
+
+    <div
+        class="toast"
+        id="toast"
+    >
+    </div>
+
+
+    
+
+
+
+
+<script src="../../js/eventbox-core.js?v=billing-1"></script>
+<script src="../../js/eventbox-marketplace.js?v=1-b2"></script>
+<script src="../../js/eventbox-transactions.js?v=booking-2-b2"></script>
+<link rel="stylesheet" href="../customer.css/customer-delivery-review.css?v=1-b2">
+<script src="../customer.js/customer-orders.js?v=pay-1-b2"></script>
+<script src="../customer.js/customer-delivery-review.js?v=1-b2"></script>
+<script src="../../js/eventbox-brand.js?v=navcompact-20261202"></script>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

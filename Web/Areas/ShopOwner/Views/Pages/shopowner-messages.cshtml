@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="../../js/eventbox-server-bridge.js?v=ns-1-b2"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Messages | Event Box</title>
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../shopowner.css/shopowner-messages.css?v=b2"
+    >
+<link rel="stylesheet" href="../shopowner.css/shopowner-sidebar-unified.css?v=hdr-3-b2">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=elora-1">
+<link rel="stylesheet" href="../shopowner.css/shopowner-studio.css?v=1-b2">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
+    <link rel="stylesheet" href="../../Share/eventbox-dashboard-theme.css?v=dusty-1-b2">
+</head>
+
+<body class="shopowner-shell">
+
+    <aside class="sidebar">
+  <div class="logo"><h2>Event Box</h2><span>Shop Owner</span></div>
+  <nav class="sidebar-menu sidebar-nav">
+    <a class="nav-item active" href="shopowner-dashboard.html" aria-current="page"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+    <a class="nav-item" href="shopowner-products.html"><i class="fa-solid fa-box"></i><span>Products</span></a>
+    <a class="nav-item" href="shopowner-inventory.html"><i class="fa-solid fa-warehouse"></i><span>Inventory</span></a>
+    <a class="nav-item" href="shopowner-categories.html"><i class="fa-solid fa-layer-group"></i><span>Categories</span></a>
+    <a class="nav-item" href="shopowner-orders.html"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span></a>
+    <a class="nav-item" href="shopowner-reviews.html"><i class="fa-solid fa-star"></i><span>Reviews</span></a>
+    <a class="nav-item" href="shopowner-notifications.html"><i class="fa-solid fa-bell"></i><span>Notifications</span></a>
+    <a class="nav-item" href="shopowner-subscription.html"><i class="fa-solid fa-repeat"></i><span>Subscription</span></a>
+    <a class="nav-item" href="shopowner-profile.html"><i class="fa-solid fa-user"></i><span>Profile</span></a>
+  </nav>
+  <button type="button" id="logoutBtn" class="logout-btn">Logout</button>
+</aside>
+
+
+    <main class="main-content">
+
+        <header class="top-header">
+
+            <div>
+                <h1>Messages</h1>
+                <p>
+                    Communicate with your customers directly.
+                </p>
+            </div>
+
+
+            <div class="owner-info">
+
+                <a
+                    href="shopowner-notifications.html"
+                    class="notification"
+                >
+                    <i class="fa-regular fa-bell"></i>
+                    <span>2</span>
+                </a>
+
+                <div class="owner-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <div>
+                    <h4 id="ownerName">
+                        Shop Owner
+                    </h4>
+
+                    <p>Vendor</p>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <section class="messages-layout">
+
+            <div class="conversations-panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h2>Conversations</h2>
+                        <p id="conversationCount">
+                            0 conversations
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="search-box">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="text"
+                        id="conversationSearch"
+                        placeholder="Search conversations..."
+                    >
+
+                </div>
+
+
+                <div
+                    class="conversation-list"
+                    id="conversationList"
+                >
+                </div>
+
+            </div>
+
+
+            <div class="chat-panel">
+
+                <div
+                    class="empty-chat"
+                    id="emptyChat"
+                >
+
+                    <div class="empty-chat-icon">
+                        <i class="fa-regular fa-comments"></i>
+                    </div>
+
+                    <h2>Your Messages</h2>
+
+                    <p>
+                        Select a conversation to start messaging.
+                    </p>
+
+                </div>
+
+
+                <div
+                    class="chat-content"
+                    id="chatContent"
+                >
+
+                    <div class="chat-header">
+
+                        <div class="chat-customer">
+
+                            <div
+                                class="chat-avatar"
+                                id="chatAvatar"
+                            >
+                                SA
+                            </div>
+
+                            <div>
+                                <h3 id="chatCustomerName">
+                                    Customer
+                                </h3>
+
+                                <p>
+                                    <span class="online-dot"></span>
+                                    Customer
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <a
+                            href="shopowner-reviews.html"
+                            id="viewCustomerBtn"
+                            class="view-customer-btn"
+                        >
+                            <i class="fa-solid fa-user"></i>
+                            View Customer
+                        </a>
+
+                    </div>
+
+
+                    <div
+                        class="messages-area"
+                        id="messagesArea"
+                    >
+                    </div>
+
+
+                    <div class="message-input-area">
+
+                        <button
+                            type="button"
+                            class="attachment-btn"
+                            id="attachmentBtn"
+                            title="Attach"
+                        >
+                            <i class="fa-solid fa-paperclip"></i>
+                        </button>
+
+                        <textarea
+                            id="messageInput"
+                            rows="1"
+                            maxlength="1000"
+                            placeholder="Type your message..."
+                        ></textarea>
+
+                        <button
+                            type="button"
+                            class="send-btn"
+                            id="sendMessageBtn"
+                        >
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <div
+        class="toast"
+        id="toast"
+    >
+
+        <i class="fa-solid fa-circle-check"></i>
+
+        <span id="toastMessage">
+            Message sent.
+        </span>
+
+    </div>
+
+
+    
+
+
+
+
+
+
+<script src="../../js/eventbox-core.js?v=billing-1"></script>
+<script src="../../js/eventbox-marketplace.js?v=1-b2"></script>
+<script src="../../js/eventbox-transactions.js?v=booking-2-b2"></script>
+<script src="../shopowner.js/shopowner-messages.js?v=threads-1"></script>
+<script src="../shopowner.js/shopowner-profile-header.js?v=1-b2"></script>
+<script src="../shopowner.js/shopowner-shell.js?v=mauve-1-b2"></script>
+<script src="../../js/eventbox-brand.js?v=chat-1"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

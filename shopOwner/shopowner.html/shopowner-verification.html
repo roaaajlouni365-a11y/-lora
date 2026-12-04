@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Event Box | Business Verification</title>
+
+    <link
+        rel="stylesheet"
+        href="../shopowner.css/shopowner-verification.css"
+    >
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../shopowner.css/shopowner-sidebar-unified.css?v=active-blush-20261120">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=9">
+<link rel="stylesheet" href="../shopowner.css/shopowner-studio.css?v=1">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=sidebar-797f82">
+</head>
+
+<body class="shopowner-shell">
+    <div class="dashboard-layout">
+
+        <aside class="sidebar">
+  <div class="logo"><h2>Event Box</h2><span>Shop Owner</span></div>
+  <nav class="sidebar-menu sidebar-nav">
+    <a class="nav-item active" href="shopowner-dashboard.html" aria-current="page"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+    <a class="nav-item" href="shopowner-products.html"><i class="fa-solid fa-box"></i><span>Products</span></a>
+    <a class="nav-item" href="shopowner-inventory.html"><i class="fa-solid fa-warehouse"></i><span>Inventory</span></a>
+    <a class="nav-item" href="shopowner-categories.html"><i class="fa-solid fa-layer-group"></i><span>Categories</span></a>
+    <a class="nav-item" href="shopowner-orders.html"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span></a>
+    <a class="nav-item" href="shopowner-reviews.html"><i class="fa-solid fa-star"></i><span>Reviews</span></a>
+    <a class="nav-item" href="shopowner-notifications.html"><i class="fa-solid fa-bell"></i><span>Notifications</span></a>
+    <a class="nav-item" href="shopowner-subscription.html"><i class="fa-solid fa-repeat"></i><span>Subscription</span></a>
+    <a class="nav-item" href="shopowner-profile.html"><i class="fa-solid fa-user"></i><span>Profile</span></a>
+  </nav>
+  <button type="button" id="logoutBtn" class="logout-btn">Logout</button>
+</aside>
+
+        <main class="main-content">
+
+            <header class="page-header">
+                <span class="section-label">BUSINESS VERIFICATION</span>
+                <h1>Verify Your Business</h1>
+
+                <p>
+                    Add your legal business details and supporting documents.
+                </p>
+            </header>
+
+            <div class="verification-layout">
+
+                <aside class="status-card">
+                    <span class="section-label">REQUEST STATUS</span>
+
+                    <h2 id="businessHeading">Your Business</h2>
+
+                    <span id="statusBadge" class="status-badge">
+                        Not Submitted
+                    </span>
+
+                    <p id="statusDescription">
+                        Complete the form to prepare your verification request.
+                    </p>
+
+                    <dl class="status-details">
+                        <dt>Last saved</dt>
+                        <dd id="savedDate">—</dd>
+
+                        <dt>Submitted</dt>
+                        <dd id="submittedDate">—</dd>
+                    </dl>
+
+                    <div class="demo-note">
+                        This is a local demo. Documents remain in this browser.
+                        No request is sent to an administrator.
+                    </div>
+                </aside>
+
+                <section class="form-card">
+                    <form id="verificationForm">
+
+                        <fieldset id="verificationFields" disabled>
+                            <div class="card-heading">
+                                <h2>Legal Business Details</h2>
+                                <p>
+                                    Enter the details shown on your business document.
+                                </p>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="legalName">
+                                    Legal Business Name
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="legalName"
+                                    name="legalName"
+                                    maxlength="150"
+                                    placeholder="Registered business name"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="registrationNumber">
+                                        Registration Number
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="registrationNumber"
+                                        name="registrationNumber"
+                                        maxlength="80"
+                                        placeholder="Business registration number"
+                                        required
+                                    >
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="businessType">
+                                        Business Type
+                                    </label>
+
+                                    <select
+                                        id="businessType"
+                                        name="businessType"
+                                        required
+                                    >
+                                        <option value="">Select type</option>
+                                        <option value="Individual">
+                                            Individual Business
+                                        </option>
+                                        <option value="Company">Company</option>
+                                        <option value="Partnership">
+                                            Partnership
+                                        </option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="registeredAddress">
+                                    Registered Address
+                                </label>
+
+                                <textarea
+                                    id="registeredAddress"
+                                    name="registeredAddress"
+                                    rows="3"
+                                    maxlength="500"
+                                    placeholder="Your registered business address"
+                                    required
+                                ></textarea>
+                            </div>
+
+                            <div class="card-heading divider">
+                                <h2>Supporting Documents</h2>
+
+                                <p>
+                                    Upload a PDF, JPG or PNG.
+                                    Maximum size: 5 MB per document.
+                                </p>
+                            </div>
+
+                            <div class="upload-box">
+                                <label for="businessDocument">
+                                    Business Registration / License
+                                </label>
+
+                                <p>
+                                    Choose a document showing your business details.
+                                </p>
+
+                                <input
+                                    type="file"
+                                    id="businessDocument"
+                                    accept=".pdf,.jpg,.jpeg,.png"
+                                >
+
+                                <small id="businessDocumentInfo">
+                                    No document selected.
+                                </small>
+                            </div>
+
+                            <div class="upload-box">
+                                <label for="identityDocument">
+                                    Owner Identification
+                                </label>
+
+                                <p>
+                                    Choose a supporting identification document.
+                                </p>
+
+                                <input
+                                    type="file"
+                                    id="identityDocument"
+                                    accept=".pdf,.jpg,.jpeg,.png"
+                                >
+
+                                <small id="identityDocumentInfo">
+                                    No document selected.
+                                </small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="notes">
+                                    Additional Notes — Optional
+                                </label>
+
+                                <textarea
+                                    id="notes"
+                                    name="notes"
+                                    rows="3"
+                                    maxlength="1000"
+                                    placeholder="Add any information about your documents."
+                                ></textarea>
+                            </div>
+
+                            <label class="confirmation">
+                                <input type="checkbox" id="confirmation">
+
+                                <span>
+                                    I confirm that the supplied information
+                                    and documents are accurate.
+                                </span>
+                            </label>
+
+                            <div class="form-actions">
+                                <button
+                                    type="button"
+                                    id="saveDraftBtn"
+                                    class="secondary-btn"
+                                >
+                                    Save Draft
+                                </button>
+
+                                <button
+                                    type="submit"
+                                    class="primary-btn"
+                                >
+                                    Submit Demo Request
+                                </button>
+                            </div>
+                        </fieldset>
+
+                        <p
+                            id="formMessage"
+                            class="form-message"
+                            role="status"
+                            aria-live="polite"
+                            hidden
+                        ></p>
+                    </form>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    
+
+
+
+
+<script src="../../js/eventbox-core.js?v=popup-20261103"></script>
+<script src="../../js/eventbox-marketplace.js?v=1"></script>
+<script src="../../js/eventbox-transactions.js?v=1"></script>
+<script src="../shopowner.js/shopowner-verification.js"></script>
+<script src="../shopowner.js/shopowner-shell.js?v=shopowner-nav-unified-20261105"></script>
+<script src="../../js/eventbox-brand.js?v=5"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

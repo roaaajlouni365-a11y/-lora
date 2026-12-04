@@ -1,0 +1,10 @@
+using EventBox.Web.Data;
+using EventBox.Web.Data.Entities;
+using Microsoft.EntityFrameworkCore;
+namespace EventBox.Web.Services;
+// In-app reminders only. Never places an order or charges a payment method.
+public sealed class ReminderDeliveryWorker(IServiceScopeFactory scopes, ILogger<ReminderDeliveryWorker> logger) : BackgroundService
+{
+ protected override async Task ExecuteAsync(CancellationToken token){while(!token.IsCancellationRequested){try{await Deliver(token);}catch(OperationCanceledException) when(token.IsCancellationRequested){break;}catch(Exception error){logger.LogError(error,"Occasion reminder delivery failed");}await Task.Delay(TimeSpan.FromMinutes(1),token);}}
+ private async Task Deliver(CancellationToken token){using var scope=scopes.CreateScope();var db=scope.ServiceProvider.GetRequiredService<AppDbContext>();var zone=TimeZoneInfo.FindSystemTimeZoneById("Asia/Amman");var today=DateOnly.FromDateTime(TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow,zone));var reminders=await db.Reminders.Where(r=>r.DeletedAt==null&&r.Status=="Active").ToListAsync(token);foreach(var r in reminders){if(!DateOnly.TryParseExact(r.OccasionDate,"yyyy-MM-dd",out var date))continue;if(r.RepeatYearly){date=new DateOnly(today.Year,date.Month,Math.Min(date.Day,DateTime.DaysInMonth(today.Year,date.Month)));if(date<today)date=date.AddYears(1);}var remaining=date.DayNumber-today.DayNumber;if(!r.ReminderDays.Split(',').Any(d=>int.TryParse(d,out var n)&&n==remaining))continue;var key=$"occasion:{r.ClientId}:{date:yyyy-MM-dd}:{remaining}";if(await db.Notifications.AnyAsync(n=>n.EventKey==key&&n.RecipientId==r.CustomerId,token))continue;db.Notifications.Add(new Notification{ClientId=Guid.NewGuid().ToString("N"),RecipientId=r.CustomerId,RecipientRole="Customer",Type="OCCASION_REMINDER",Title="Upcoming occasion",Message=$"{r.Occasion}{(string.IsNullOrWhiteSpace(r.RecipientName)?"":" for "+r.RecipientName)} is in {remaining} day(s).",RelatedEntityId=r.ClientId,EventKey=key});}await db.SaveChangesAsync(token);}
+}

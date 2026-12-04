@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<script src="../../js/eventbox-server-bridge.js?v=ns-1-b2"></script>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Event Box | Subscription</title>
+
+    <link
+        rel="stylesheet"
+        href="../customer.css/customer-subscription.css?v=b2"
+    >
+
+
+<link rel="stylesheet" href="../customer.css/customer-navbar-clean.css?v=elora-6">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=navcompact-20261202">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../customer.css/customer-navbar-unified.css?v=unified-20261202"></head>
+
+<body>
+
+@await Html.PartialAsync("~/Areas/Customer/Views/Shared/_CustomerNavbar.cshtml")
+
+    
+
+
+    <main>
+
+        <!-- HERO -->
+
+        <section class="subscription-hero">
+
+            <span class="section-label">
+                EVENT BOX MEMBERSHIP
+            </span>
+
+            <h1>
+                Make Every Occasion Easier
+            </h1>
+
+            <p>
+                Upgrade your Event Box experience with
+                smarter reminders, personalized planning
+                and enhanced gift recommendations.
+            </p>
+
+        </section>
+
+
+        <!-- CURRENT SUBSCRIPTION -->
+
+        <section
+            class="current-section"
+            id="currentSubscriptionSection"
+        >
+
+            <div class="current-card">
+
+                <div>
+
+                    <span class="section-label">
+                        CURRENT PLAN
+                    </span>
+
+                    <h2 id="currentPlanName">
+                        Free Plan
+                    </h2>
+
+                    <p id="currentPlanDescription">
+                        You are currently using the free Event Box plan.
+                    </p>
+
+                </div>
+
+
+                <div class="current-plan-info">
+
+                    <div>
+
+                        <span>
+                            Status
+                        </span>
+
+                        <strong
+                            class="status-badge"
+                            id="subscriptionStatus"
+                        >
+                            Active
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Started
+                        </span>
+
+                        <strong id="subscriptionStartDate">
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div id="renewalInfo">
+
+                        <span>
+                            Renews
+                        </span>
+
+                        <strong id="subscriptionRenewalDate">
+                            —
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PLANS -->
+
+        <section class="plans-section">
+
+            <div class="section-heading">
+
+                <span class="section-label">
+                    MEMBERSHIP OPTIONS
+                </span>
+
+                <h2>
+                    Choose Your Plan
+                </h2>
+
+                <p>
+                    Start for free or upgrade for additional
+                    planning and reminder features.
+                </p>
+
+            </div>
+
+
+            <div class="plans-grid">
+
+                <!-- FREE -->
+
+                <article
+                    class="plan-card"
+                    data-plan="Free"
+                >
+
+                    <span class="plan-label">
+                        BASIC
+                    </span>
+
+                    <h3>
+                        Free
+                    </h3>
+
+                    <div class="price">
+
+                        <strong>
+                            0 JD
+                        </strong>
+
+                        <span>
+                            / forever
+                        </span>
+
+                    </div>
+
+                    <ul>
+
+                        <li>
+                            Browse gifts and event services
+                        </li>
+
+                        <li>
+                            Place orders and bookings
+                        </li>
+
+                        <li>
+                            Save wishlist items
+                        </li>
+
+                        <li>
+                            Basic AI gift recommendations
+                        </li>
+
+                        <li>
+                            Manage recipients
+                        </li>
+
+                    </ul>
+
+                    <button
+                        type="button"
+                        class="secondary-btn plan-button"
+                        data-select-plan="Free"
+                    >
+                        Use Free Plan
+                    </button>
+
+                </article>
+
+
+                <!-- PLUS -->
+
+                <article
+                    class="plan-card featured"
+                    data-plan="Plus"
+                >
+
+                    <span class="recommended">
+                        RECOMMENDED
+                    </span>
+
+                    <span class="plan-label">
+                        ANNUAL MEMBERSHIP
+                    </span>
+
+                    <h3>
+                        Event Box Plus
+                    </h3>
+
+                    <div class="price">
+
+                        <strong>
+                            24.99 JD
+                        </strong>
+
+                        <span>
+                            / year
+                        </span>
+
+                    </div>
+
+                    <ul>
+
+                        <li>
+                            Everything included in Free
+                        </li>
+
+                        <li>
+                            Annual occasion reminders
+                        </li>
+
+                        <li>
+                            30, 14, 7 and 1 day alerts
+                        </li>
+
+                        <li>
+                            Personalized recipient profiles
+                        </li>
+
+                        <li>
+                            Enhanced AI gift suggestions
+                        </li>
+
+                        <li>
+                            Saved occasion preferences
+                        </li>
+
+                        <li>
+                            Faster planning for repeated occasions
+                        </li>
+
+                    </ul>
+
+                    <button
+                        type="button"
+                        class="primary-btn plan-button"
+                        data-select-plan="Plus"
+                    >
+                        Choose Plus
+                    </button>
+
+                </article>
+
+            </div>
+
+            <p class="pricing-note">
+                Subscription pricing is currently part of the
+                frontend prototype and can be changed later
+                when payment integration is connected.
+            </p>
+
+        </section>
+
+
+        <!-- MANAGEMENT -->
+
+        <section
+            class="management-section"
+            id="managementSection"
+        >
+
+            <div class="management-card">
+
+                <div>
+
+                    <span class="section-label">
+                        SUBSCRIPTION SETTINGS
+                    </span>
+
+                    <h2>
+                        Manage Subscription
+                    </h2>
+
+                </div>
+
+
+                <div class="setting-row">
+
+                    <div>
+
+                        <h3>
+                            Automatic Renewal
+                        </h3>
+
+                        <p>
+                            Automatically renew your annual
+                            subscription at the end of the term.
+                        </p>
+
+                    </div>
+
+                    <label class="switch">
+
+                        <input
+                            type="checkbox"
+                            id="autoRenewToggle"
+                        >
+
+                        <span class="slider"></span>
+
+                    </label>
+
+                </div>
+
+
+                <div class="management-actions">
+
+                    <a
+                        href="customer-payment-methods.html"
+                        class="secondary-link"
+                    >
+                        Payment Methods
+                    </a>
+
+                    <button
+                        type="button"
+                        class="cancel-btn"
+                        id="cancelSubscriptionBtn"
+                    >
+                        Cancel Subscription
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- SUBSCRIBE CONFIRMATION -->
+
+    <div
+        class="modal-overlay"
+        id="subscribeModal"
+    >
+
+        <div class="modal-card">
+
+            <span class="section-label">
+                CONFIRM PLAN
+            </span>
+
+            <h2>
+                Event Box Plus
+            </h2>
+
+            <p>
+                You are selecting the annual
+                Event Box Plus subscription.
+            </p>
+
+            <div class="modal-price">
+
+                <span>
+                    Annual Total
+                </span>
+
+                <strong>
+                    24.99 JD
+                </strong>
+
+            </div>
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="secondary-btn"
+                    id="closeSubscribeModal"
+                >
+                    Back
+                </button>
+
+                <button
+                    type="button"
+                    class="primary-btn"
+                    id="continueSubscriptionBtn"
+                >
+                    Continue
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- CANCEL MODAL -->
+
+    <div
+        class="modal-overlay"
+        id="cancelModal"
+    >
+
+        <div class="modal-card">
+
+            <h2>
+                Cancel Subscription?
+            </h2>
+
+            <p>
+                Your Plus features will remain available
+                until the end of the current subscription period.
+            </p>
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="secondary-btn"
+                    id="keepSubscriptionBtn"
+                >
+                    Keep Subscription
+                </button>
+
+                <button
+                    type="button"
+                    class="danger-btn"
+                    id="confirmCancellationBtn"
+                >
+                    Cancel Subscription
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div
+        class="toast"
+        id="toast"
+    >
+    </div>
+
+
+    
+
+
+
+
+<script src="../../js/eventbox-core.js?v=billing-1"></script>
+<script src="../../js/eventbox-marketplace.js?v=1-b2"></script>
+<script src="../../js/eventbox-transactions.js?v=booking-2-b2"></script>
+<script src="../customer.js/customer-subscription.js?v=pending-1"></script>
+<script src="../../js/eventbox-brand.js?v=navcompact-20261202"></script>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

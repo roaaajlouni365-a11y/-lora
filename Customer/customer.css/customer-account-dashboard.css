@@ -1,0 +1,22 @@
+/* Account dashboard only; other customer layouts retain their existing styles. */
+.customer-account-dashboard{--bg:#fff9f7;--powder:#f7e8ec;--rose:#ebcfd6;--text:#5e524b;--muted:#7e6f67;--accent:#d08a9b;--border:#eadfe0;display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;max-width:1280px;margin:40px auto;padding:0 24px;color:var(--text)}
+.customer-account-dashboard .account-navigation{position:sticky;top:var(--account-nav-offset,98px);max-height:calc(100dvh - var(--account-nav-offset,98px) - 16px);overflow-y:auto;align-self:start;background:#fff;border:1px solid var(--border);border-radius:16px;padding:20px 12px}
+.customer-account-dashboard .account-navigation h1{font-size:23px;margin:0 12px 20px}
+.customer-account-dashboard .account-navigation nav{display:flex;flex-direction:column;gap:4px}
+.customer-account-dashboard .account-navigation a{display:flex;align-items:center;gap:12px;padding:13px 12px;border-radius:9px;color:var(--text);text-decoration:none;font-size:14px}
+.customer-account-dashboard .account-navigation i{width:18px;text-align:center}
+.customer-account-dashboard .account-navigation a:hover{background:var(--bg)}
+.customer-account-dashboard .account-navigation a[aria-current]{background:var(--powder);font-weight:600}
+.customer-account-dashboard .account-main{min-width:0;background:#fff;border:1px solid var(--border);border-radius:16px;padding:28px}
+.customer-account-dashboard h2{margin:0 0 10px;font-size:27px}
+.customer-account-dashboard .account-intro{color:var(--muted);margin-bottom:28px}
+.customer-account-dashboard dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-bottom:30px}
+.customer-account-dashboard dt{font-size:13px;color:var(--muted);margin-bottom:8px}
+.customer-account-dashboard dd{margin:0;overflow-wrap:anywhere}
+.customer-account-dashboard .account-edit{display:inline-block;padding:12px 20px;background:var(--accent);color:#fff;border-radius:10px;text-decoration:none}
+.customer-account-dashboard iframe{width:100%;min-height:650px;border:0;display:block}
+.customer-account-dashboard [hidden]{display:none!important}
+@media(max-width:768px){.customer-account-dashboard{grid-template-columns:1fr;margin:24px auto;gap:18px;padding:0 14px}.customer-account-dashboard .account-navigation{position:static;max-height:none;overflow:visible}.customer-account-dashboard .account-navigation nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.customer-account-dashboard .account-navigation a{white-space:normal;min-width:0}.customer-account-dashboard .account-main{padding:20px}.customer-account-dashboard dl{grid-template-columns:1fr}}
+
+.customer-account-dashboard .account-main{height:auto;max-height:none;overflow:visible;scroll-margin-top:var(--account-nav-offset,98px)}
+@media(max-width:380px){.customer-account-dashboard .account-navigation nav{grid-template-columns:1fr}}

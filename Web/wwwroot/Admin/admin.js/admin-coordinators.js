@@ -1,0 +1,279 @@
+document.addEventListener('DOMContentLoaded', () => {
+  const admin = window.EventBoxAuth?.requireRole('Admin');
+  if (!admin) return;
+
+  const $ = id => document.getElementById(id);
+  const host = $('coordinatorRows'), search = $('coordinatorSearch'), filter = $('statusFilter');
+  const feedback = $('coordinatorFeedback'), modal = $('applicationModal');
+  const dialog = modal.querySelector('.application-dialog'), modalBody = $('applicationModalBody');
+  const pageSize = 5;
+  let page = 1, activeApplicationId = null, returnFocus = null;
+  const requestedStatus = new URLSearchParams(location.search).get('status');
+  if (['Pending', 'Approved', 'Rejected'].includes(requestedStatus)) filter.value = requestedStatus;
+  const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+  const statusOf = user => ['Pending', 'Approved', 'Rejected'].includes(user.accountApprovalStatus) ? user.accountApprovalStatus : 'Pending';
+  const submittedAt = user => user.applicationSubmittedAt || user.createdAt || user.applicationHistory?.find(item => item.type === 'Submitted')?.timestamp || '';
+  const formatDate = (value, includeTime = false) => {
+    const date = new Date(value);
+    if (!value || !Number.isFinite(date.getTime())) return 'Date not provided';
+    return new Intl.DateTimeFormat('en-US', includeTime
+      ? { month: 'short', day: '2-digit', year: 'numeric', hour: 'numeric', minute: '2-digit' }
+      : { month: 'short', day: '2-digit', year: 'numeric' }).format(date);
+  };
+  const statusBadge = status => `<span class="status-badge ${esc(String(status).toLowerCase())}"><i class="fa-solid ${status === 'Approved' ? 'fa-check' : status === 'Rejected' ? 'fa-xmark' : 'fa-clock'}" aria-hidden="true"></i>${esc(status)}</span>`;
+  const directoryBadge = user => user.listingStatus === 'Hidden' ? '<span class="listing-badge unlisted"><i class="fa-regular fa-eye-slash" aria-hidden="true"></i> Unlisted</span>' : '';
+  const applications = () => EventBoxAuth.users()
+    .filter(user => user?.role === 'EventCoordinator' && !user.deletedAt && user.accountAccessStatus !== 'Deleted')
+    .sort((a, b) => (Date.parse(submittedAt(b)) || 0) - (Date.parse(submittedAt(a)) || 0));
+
+  function safeImage(value) {
+    const source = String(value || '').trim();
+    if (!source) return '';
+    if (/^data:image\/(?:png|jpeg|webp|gif);base64,/i.test(source)) return source;
+    try { const url = new URL(source, location.href); return ['http:', 'https:'].includes(url.protocol) ? url.href : ''; }
+    catch (_) { return ''; }
+  }
+
+  function filteredApplications(all = applications()) {
+    const term = search.value.trim().toLocaleLowerCase();
+    return all.filter(user => filter.value === 'All' || statusOf(user) === filter.value)
+      .filter(user => [user.businessName, user.name, user.city, user.location, user.email]
+        .some(value => String(value || '').toLocaleLowerCase().includes(term)));
+  }
+
+  function showMessage(message, kind = 'success') {
+    feedback.textContent = message;
+    feedback.dataset.kind = kind;
+    feedback.hidden = false;
+  }
+
+  function card(user) {
+    const status = statusOf(user), image = safeImage(user.businessImage || user.shopImage || user.profileImage);
+    return `<article class="application-card" dir="auto">
+      <div class="application-image">${image ? `<img src="${esc(image)}" alt="${esc(user.businessName || user.name || 'Coordinator business')}" loading="lazy">` : '<span class="image-placeholder" aria-hidden="true"><i class="fa-regular fa-image"></i></span>'}</div>
+      <div class="application-main"><div class="application-title-row"><div><h3>${esc(user.businessName || user.name || 'Coordinator application')}</h3><p class="coordinator-name"><i class="fa-regular fa-user" aria-hidden="true"></i>${esc(user.name || 'Name not provided')}</p></div><div class="application-card-status">${statusBadge(status)}${directoryBadge(user)}</div></div>
+        <div class="application-meta"><span><i class="fa-solid fa-location-dot" aria-hidden="true"></i>${esc(user.city || user.location || 'Location not provided')}</span><span><i class="fa-regular fa-calendar" aria-hidden="true"></i>Submitted ${esc(formatDate(submittedAt(user)))}</span></div></div>
+      <button class="view-details-button" type="button" data-view-details="${esc(user.id)}"><i class="fa-regular fa-eye" aria-hidden="true"></i>View Details</button>
+    </article>`;
+  }
+
+  function render() {
+    const all = applications(), filtered = filteredApplications(all), totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+    page = Math.min(page, totalPages);
+    $('totalApplications').textContent = String(all.length);
+    $('pendingApplications').textContent = String(all.filter(user => statusOf(user) === 'Pending').length);
+    $('approvedApplications').textContent = String(all.filter(user => statusOf(user) === 'Approved').length);
+    $('rejectedApplications').textContent = String(all.filter(user => statusOf(user) === 'Rejected').length);
+    const start = (page - 1) * pageSize;
+    const pageRows = filtered.slice(start, start + pageSize);
+    $('applicationCount').textContent = filtered.length
+      ? `Showing ${start + 1}–${start + pageRows.length} of ${filtered.length} applications`
+      : `Showing 0 of ${filtered.length} applications`;
+    host.innerHTML = pageRows.length ? pageRows.map(card).join('')
+      : `<div class="coordinator-empty"><i class="fa-regular fa-folder-open" aria-hidden="true"></i><p>${all.length ? 'No coordinator applications match this search or status.' : 'No coordinator applications have been submitted yet.'}</p></div>`;
+    host.querySelectorAll('.application-image img').forEach(image => image.addEventListener('error', () => {
+      const placeholder = document.createElement('span');
+      placeholder.className = 'image-placeholder';
+      placeholder.setAttribute('aria-hidden', 'true');
+      placeholder.innerHTML = '<i class="fa-regular fa-image"></i>';
+      image.replaceWith(placeholder);
+    }, { once: true }));
+    renderPagination(filtered.length);
+  }
+
+  function socialLink(label, value) {
+    const raw = String(value || '').trim();
+    if (!raw) return '';
+    try {
+      const url = new URL(/^https?:\/\//i.test(raw) ? raw : `https://${raw}`);
+      if (!['http:', 'https:'].includes(url.protocol)) return '';
+      return `<a href="${esc(url.href)}" target="_blank" rel="noopener noreferrer">${esc(raw)}</a>`;
+    } catch (_) { return ''; }
+  }
+
+  function submittedDocuments(user) {
+    const source = user.submittedDocuments ?? user.documents ?? user.supportingDocuments ?? [];
+    const records = Array.isArray(source) ? source : source ? [source] : [];
+    if (!records.length) return '<div class="documents-empty"><i class="fa-regular fa-folder-open" aria-hidden="true"></i><span>No supporting documents were submitted.</span></div>';
+    return `<div class="document-list">${records.map((record, index) => {
+      const item = typeof record === 'string' ? { name: `Document ${index + 1}`, value: record } : record || {};
+      const name = item.name || item.fileName || item.filename || `Document ${index + 1}`;
+      const raw = item.dataUrl || item.data || item.content || '';
+      const safeData = typeof raw === 'string' && /^data:(?:application\/pdf|image\/(?:png|jpeg|webp|gif));base64,[A-Za-z0-9+/=]+$/i.test(raw) ? raw : '';
+      return `<div class="document-item"><i class="fa-regular fa-file-lines" aria-hidden="true"></i><div><strong dir="auto">${esc(name)}</strong><small>${safeData ? 'Available in this browser session' : 'File preview is not available through the current secure document system.'}</small></div>${safeData ? `<a class="document-download" href="${safeData}" download="${esc(name)}" aria-label="Download ${esc(name)}"><i class="fa-solid fa-download"></i></a>` : '<span class="document-locked" title="Secure document viewer is not configured"><i class="fa-solid fa-lock"></i></span>'}</div>`;
+    }).join('')}</div>`;
+  }
+
+  function fixHeroImage(user) {
+    const img = modalBody.querySelector('.hero-image img');
+    if (!img) return;
+    img.addEventListener('error', () => { const box = document.createElement('span'); box.className = 'image-placeholder'; const name = document.createElement('span'); name.dir = 'auto'; name.textContent = user.businessName || user.name || ''; const leaf = document.createElement('i'); leaf.className = 'fa-solid fa-leaf'; leaf.setAttribute('aria-hidden', 'true'); box.append(name, leaf); img.replaceWith(box); }, { once: true });
+  }
+
+  function detailMarkup(user) {
+    const status = statusOf(user), image = safeImage(user.businessImage || user.shopImage || user.profileImage);
+    const history = Array.isArray(user.applicationHistory) ? user.applicationHistory : [];
+    const socials = [socialLink('Website', user.website), socialLink('Instagram', user.instagram)].filter(Boolean);
+    const listingAction = status === 'Approved'
+      ? user.listingStatus === 'Hidden'
+        ? '<button class="modal-action approve-button" type="button" data-action="list"><i class="fa-solid fa-eye"></i>List Coordinator</button>'
+        : '<button class="modal-action danger-button" type="button" data-action="unlist"><i class="fa-regular fa-eye-slash"></i>Unlist Coordinator</button>'
+      : status === 'Pending'
+        ? '<button class="modal-action approve-button" type="button" data-action="approve"><i class="fa-solid fa-check"></i>Approve &amp; List</button><button class="modal-action danger-button" type="button" data-action="reject"><i class="fa-solid fa-xmark"></i>Reject</button>'
+        : '';
+    return `<div class="application-hero" dir="auto"><div class="hero-image">${image ? `<img src="${esc(image)}" alt="${esc(user.businessName || 'Business image')}">` : `<span class="image-placeholder"><span dir="auto">${esc(user.businessName || user.name || '')}</span><i class="fa-solid fa-leaf" aria-hidden="true"></i></span>`}</div><div class="hero-copy"><span class="eyebrow">EVENT COORDINATOR APPLICATION</span><h3>${esc(user.businessName || user.name || 'Coordinator')}</h3><p>${esc(user.name || 'Name not provided')}</p><div class="hero-badges">${statusBadge(status)}${directoryBadge(user)}</div></div></div>
+      <div class="detail-grid"><section class="detail-section"><h3><i class="fa-regular fa-building" aria-hidden="true"></i> Business Information</h3><dl><div><dt>Business name</dt><dd dir="auto">${esc(user.businessName || 'Not provided')}</dd></div><div><dt>City / location</dt><dd dir="auto">${esc(user.city || user.location || 'Not provided')}</dd></div><div class="detail-wide"><dt>Business description</dt><dd class="description-box" dir="auto">${esc(user.description || 'No business description was supplied.')}</dd></div>${socials.length ? `<div class="detail-wide"><dt>Links</dt><dd class="social-links">${socials.join('')}</dd></div>` : ''}</dl></section>
+      <section class="detail-section"><h3><i class="fa-regular fa-user" aria-hidden="true"></i> Coordinator Information</h3><dl><div><dt>Full name</dt><dd dir="auto">${esc(user.name || 'Not provided')}</dd></div><div><dt>Email</dt><dd><bdi dir="ltr">${user.email ? `<a href="mailto:${esc(user.email)}">${esc(user.email)}</a>` : 'Not provided'}</bdi></dd></div><div><dt>Phone</dt><dd><bdi dir="ltr">${user.phone ? `<a href="tel:${esc(user.phone)}">${esc(user.phone)}</a>` : 'Not provided'}</bdi></dd></div></dl></section>
+      <section class="detail-section portfolio-section"><h3><i class="fa-solid fa-briefcase" aria-hidden="true"></i> Public Profile and Portfolio</h3><p><strong>Specialization:</strong> ${esc(user.specialization || "Not provided")} &nbsp; <strong>Experience:</strong> ${esc(user.experience || "Not provided")}</p><p>${esc(user.description || "No business description")}</p><div class="coordinator-admin-portfolio">${(Array.isArray(user.portfolio)?user.portfolio:[]).map((item,index)=>item.kind === "video" ? `<video controls preload="metadata" src="${esc(item.src)}" aria-label="Portfolio video ${index+1}"></video>` : `<img loading="lazy" src="${safeImage(item.src)}" alt="${esc(item.name || "Coordinator portfolio photo")}">`).join("") || "No portfolio media submitted."}</div></section><section class="detail-section"><h3><i class="fa-solid fa-paperclip" aria-hidden="true"></i> Submitted Documents</h3>${submittedDocuments(user)}</section>
+      <section class="detail-section application-info"><h3><i class="fa-regular fa-calendar" aria-hidden="true"></i> Application Information</h3><dl><div><dt>Submitted</dt><dd><bdi dir="auto">${esc(formatDate(submittedAt(user), true))}</bdi></dd></div><div><dt>Application ID</dt><dd><bdi dir="ltr">${esc(user.providerApplicationId || user.id || 'Not available')}</bdi></dd></div><div><dt>Approval status</dt><dd>${statusBadge(status)}</dd></div><div><dt>Directory status</dt><dd>${user.listingStatus === 'Hidden' ? '<span class="listing-badge unlisted">Unlisted</span>' : status === 'Approved' ? '<span class="listing-badge listed">Listed</span>' : '<span class="listing-badge">Not listed</span>'}</dd></div>${status === 'Rejected' && user.rejectionReason ? `<div class="detail-wide"><dt>Rejection reason</dt><dd class="description-box" dir="auto">${esc(user.rejectionReason)}</dd></div>` : ''}</dl>${history.length ? `<details class="history-details"><summary>Decision history (${history.length})</summary><ol>${history.slice().reverse().map(entry => `<li><strong dir="auto">${esc(entry.type || entry.decision || 'Update')}</strong><span>${esc(formatDate(entry.timestamp, true))}</span>${entry.reason ? `<p dir="auto">${esc(entry.reason)}</p>` : ''}</li>`).join('')}</ol></details>` : ''}</section></div>
+      <div class="modal-feedback" id="modalFeedback" role="status" aria-live="polite" hidden></div><footer class="application-dialog-actions"><button class="modal-action secondary-action" type="button" data-close-modal>Close</button>${listingAction}</footer>`;
+  }
+
+  function openDetails(id, trigger) {
+    const matches = applications().filter(user => String(user.id) === String(id));
+    if (matches.length !== 1) { showMessage('This coordinator application could not be verified. Refresh the page and try again.', 'error'); return; }
+    activeApplicationId = matches[0].id;
+    if (trigger?.isConnected) returnFocus = trigger;
+    else if (!returnFocus?.isConnected) returnFocus = search;
+    modalBody.innerHTML = detailMarkup(matches[0]); fixHeroImage(matches[0]);
+    modal.hidden = false;
+    document.body.classList.add('application-modal-open');
+    $('closeApplicationModal').focus();
+  }
+
+  function closeDetails() {
+    modal.hidden = true;
+    document.body.classList.remove('application-modal-open');
+    activeApplicationId = null;
+    if (returnFocus?.isConnected) returnFocus.focus(); else search.focus();
+  }
+
+  function modalMessage(message, kind = 'success') {
+    const target = $('modalFeedback');
+    if (!target) return;
+    target.textContent = message;
+    target.dataset.kind = kind;
+    target.hidden = false;
+  }
+
+  function performDecision(action, button) {
+    const activeAdmin = EventBoxAuth.current();
+    if (!activeAdmin || activeAdmin.role !== 'Admin' || activeAdmin.accountAccessStatus !== 'Active' || activeAdmin.deletedAt) {
+      modalMessage('An active Admin account is required to change coordinator applications.', 'error');
+      return;
+    }
+    const matches = EventBoxAuth.users().filter(user => String(user?.id) === String(activeApplicationId) && user.role === 'EventCoordinator' && !user.deletedAt && user.accountAccessStatus !== 'Deleted');
+    if (matches.length !== 1) { modalMessage('The application identity could not be verified. No change was made.', 'error'); return; }
+    const user = matches[0], status = statusOf(user);
+    if ((action === 'approve' || action === 'reject') && status !== 'Pending' || action === 'unlist' && (status !== 'Approved' || user.listingStatus === 'Hidden') || action === 'list' && (status !== 'Approved' || user.listingStatus !== 'Hidden')) {
+      modalMessage('This application has changed since it was opened. The latest details are shown.', 'info');
+      render(); openDetails(user.id, returnFocus); return;
+    }
+
+    const names = user.businessName || user.name || 'this coordinator';
+    let reason = '';
+    if (action === 'approve' && !window.confirm(`Approve ${names} and list this coordinator in the Customer directory?`)) return;
+    if (action === 'reject') {
+      if (!window.confirm(`Reject ${names}'s application?`)) return;
+      reason = window.prompt('Enter a rejection reason:', '');
+      if (reason === null) return;
+      reason = reason.trim();
+      if (!reason) { modalMessage('A rejection reason is required.', 'error'); return; }
+    }
+    if (action === 'unlist' && !window.confirm(`Remove ${names} from the Customer directory? The approval will be preserved.`)) return;
+    if (action === 'list' && !window.confirm(`List ${names} in the Customer directory again?`)) return;
+
+    button.disabled = true;
+    const users = EventBoxAuth.users(), index = users.findIndex(item => String(item.id) === String(user.id) && item.role === 'EventCoordinator');
+    if (index < 0) { modalMessage('The application could not be found. No change was made.', 'error'); button.disabled = false; return; }
+    const timestamp = EventBoxAuth.now(), prior = users[index];
+    if (prior.applicationHistory != null && !Array.isArray(prior.applicationHistory)) { modalMessage('Application history needs review. No change was made.', 'error'); button.disabled = false; return; }
+    const history = [...(prior.applicationHistory || [])];
+    const eventType = action === 'approve' ? 'Approved' : action === 'reject' ? 'Rejected' : action === 'unlist' ? 'Unlisted' : 'Listed';
+    history.push({ type: eventType, timestamp, actorId: activeAdmin.id, reason: reason || null });
+    const patch = {
+      ...(action === 'approve' ? { accountApprovalStatus: 'Approved', listingStatus: 'Listed', rejectionReason: null, reviewedAt: timestamp, reviewedBy: activeAdmin.id } : {}),
+      ...(action === 'reject' ? { accountApprovalStatus: 'Rejected', listingStatus: 'Hidden', rejectionReason: reason, reviewedAt: timestamp, reviewedBy: activeAdmin.id } : {}),
+      ...(action === 'unlist' ? { listingStatus: 'Hidden', unlistedAt: timestamp, unlistedBy: activeAdmin.id } : {}),
+      ...(action === 'list' ? { listingStatus: 'Listed', listedAt: timestamp, listedBy: activeAdmin.id } : {}),
+      applicationHistory: history
+    };
+    try {
+      if (!EventBoxAuth.updateUser(prior.id, patch)) throw new Error('The decision could not be saved. Existing application data was preserved.');
+      let notificationSaved = true;
+      const notice = action === 'approve'
+        ? ['COORDINATOR_APPROVED', 'Coordinator application approved', 'Your profile was approved and is eligible to appear in the Event Box coordinator directory.']
+        : action === 'reject'
+          ? ['COORDINATOR_REJECTED', 'Coordinator application decision', reason]
+          : action === 'unlist'
+            ? ['COORDINATOR_UNLISTED', 'Coordinator listing updated', 'Your approved profile was removed from the customer directory.']
+            : ['COORDINATOR_LISTED', 'Coordinator listing restored', 'Your approved profile is listed in the customer directory again.'];
+      try { notificationSaved = EventBoxAuth.notify(prior.id, 'EventCoordinator', notice[0], notice[1], notice[2], prior.id) !== false; } catch (_) { notificationSaved = false; }
+      EventBoxAuth.broadcast?.(EventBoxAuth.KEYS.users);
+      window.dispatchEvent(new CustomEvent('eventbox:data-changed', { detail: EventBoxAuth.KEYS.users }));
+      const success = action === 'approve' ? 'Application approved and listed.' : action === 'reject' ? 'Application rejected. The reason and decision were saved.' : action === 'unlist' ? 'Coordinator unlisted. Approval and application history were preserved.' : 'Coordinator listed again.';
+      render(); openDetails(prior.id, returnFocus);
+      modalMessage(notificationSaved ? success : `${success} The coordinator notification could not be saved.`, notificationSaved ? 'success' : 'info');
+    } catch (error) {
+      modalMessage(error.message || 'The decision could not be saved. Please try again.', 'error');
+      button.disabled = false;
+    }
+  }
+
+  function render() {
+    const records = filteredApplications();
+    const pages = Math.max(1, Math.ceil(records.length / pageSize));
+    page = Math.max(1, Math.min(page, pages));
+    const start = (page - 1) * pageSize;
+    const visible = records.slice(start, start + pageSize);
+    $('totalApplications').textContent = String(applications().length);
+    $('pendingApplications').textContent = String(applications().filter(user => statusOf(user) === 'Pending').length);
+    $('approvedApplications').textContent = String(applications().filter(user => statusOf(user) === 'Approved').length);
+    $('rejectedApplications').textContent = String(applications().filter(user => statusOf(user) === 'Rejected').length);
+    $('applicationCount').textContent = records.length ? `Showing ${start + 1}–${start + visible.length} of ${records.length} applications` : 'Showing 0 of 0 applications';
+    host.innerHTML = visible.length ? visible.map(card).join('') : `<div class="coordinator-empty"><i class="fa-regular fa-folder-open" aria-hidden="true"></i><p>${applications().length ? 'No coordinator applications match your search or filter.' : 'No coordinator applications have been submitted yet.'}</p></div>`;
+    const pagination = $('coordinatorPagination');
+    if (records.length <= pageSize) pagination.innerHTML = '';
+    else {
+      const first = Math.max(1, Math.min(page - 2, pages - 4)), last = Math.min(pages, first + 4);
+      pagination.innerHTML = `<span>Showing ${start + 1}–${Math.min(start + pageSize, records.length)} of ${records.length}</span><div>${page > 1 ? `<button type="button" data-page="${page - 1}" aria-label="Previous page"><i class="fa-solid fa-chevron-left"></i></button>` : ''}${Array.from({ length: last - first + 1 }, (_, index) => first + index).map(value => `<button type="button" data-page="${value}" class="${value === page ? 'active' : ''}" aria-current="${value === page ? 'page' : 'false'}">${value}</button>`).join('')}${page < pages ? `<button type="button" data-page="${page + 1}" aria-label="Next page"><i class="fa-solid fa-chevron-right"></i></button>` : ''}</div>`;
+    }
+    if (activeApplicationId) {
+      const active = applications().find(user => String(user.id) === String(activeApplicationId));
+      if (active) { modalBody.innerHTML = detailMarkup(active); fixHeroImage(active); }
+      else closeDetails();
+    }
+  }
+
+  search.addEventListener('input', () => { page = 1; render(); });
+  filter.addEventListener('change', () => { page = 1; render(); });
+  host.addEventListener('click', event => {
+    const view = event.target.closest('[data-view-details]');
+    if (view) { openDetails(view.dataset.viewDetails, view); return; }
+  });
+  $('coordinatorPagination').addEventListener('click', event => {
+    const button = event.target.closest('[data-page]');
+    if (!button || button.disabled) return;
+    const next = Number(button.dataset.page), max = Math.max(1, Math.ceil(filteredApplications().length / pageSize));
+    if (Number.isInteger(next) && next >= 1 && next <= max) { page = next; render(); $('coordinatorRows').focus?.(); }
+  });
+  modal.addEventListener('click', event => {
+    if (event.target.closest('[data-close-modal]')) { closeDetails(); return; }
+    const action = event.target.closest('[data-action]');
+    if (action) performDecision(action.dataset.action, action);
+  });
+  $('closeApplicationModal').addEventListener('click', closeDetails);
+  document.addEventListener('keydown', event => {
+    if (modal.hidden) return;
+    if (event.key === 'Escape') { event.preventDefault(); closeDetails(); return; }
+    if (event.key !== 'Tab') return;
+    const focusable = [...dialog.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(item => item.offsetParent !== null);
+    if (!focusable.length) { event.preventDefault(); dialog.focus(); return; }
+    if (event.shiftKey && document.activeElement === focusable[0]) { event.preventDefault(); focusable.at(-1).focus(); }
+    else if (!event.shiftKey && document.activeElement === focusable.at(-1)) { event.preventDefault(); focusable[0].focus(); }
+  });
+  window.addEventListener('storage', event => { if (event.key === EventBoxAuth.KEYS.users) render(); });
+  window.addEventListener('eventbox:data-changed', event => { if (event.detail === EventBoxAuth.KEYS.users) render(); });
+  $('logoutBtn')?.addEventListener('click', () => { EventBoxAuth.logout(); location.href = 'admin-login.html'; });
+  render();
+});

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<script src="../../js/eventbox-server-bridge.js?v=ns-1-b2"></script>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Event Box | Provider Profile</title>
+
+    <link
+        rel="stylesheet"
+        href="../shopowner.css/shopowner-profile.css?v=pf-2-b2"
+    >
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../shopowner.css/shopowner-sidebar-unified.css?v=hdr-3-b2">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=elora-1">
+<link rel="stylesheet" href="../shopowner.css/shopowner-studio.css?v=1-b2">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
+    <link rel="stylesheet" href="../../Share/eventbox-dashboard-theme.css?v=dusty-1-b2">
+</head>
+
+<body class="shopowner-shell">
+
+    <div class="dashboard-layout">
+
+        <aside class="sidebar">
+  <div class="logo"><h2>Event Box</h2><span>Shop Owner</span></div>
+  <nav class="sidebar-menu sidebar-nav">
+    <a class="nav-item" href="shopowner-dashboard.html"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+    <a class="nav-item" href="shopowner-products.html"><i class="fa-solid fa-box"></i><span>Products</span></a>
+    <a class="nav-item" href="shopowner-inventory.html"><i class="fa-solid fa-warehouse"></i><span>Inventory</span></a>
+    <a class="nav-item" href="shopowner-categories.html"><i class="fa-solid fa-layer-group"></i><span>Categories</span></a>
+    <a class="nav-item" href="shopowner-orders.html"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span></a>
+    <a class="nav-item" href="shopowner-reviews.html"><i class="fa-solid fa-star"></i><span>Reviews</span></a>
+    <a class="nav-item" href="shopowner-notifications.html"><i class="fa-solid fa-bell"></i><span>Notifications</span></a>
+    <a class="nav-item" href="shopowner-subscription.html"><i class="fa-solid fa-repeat"></i><span>Subscription</span></a>
+    <a class="nav-item active" href="shopowner-profile.html" aria-current="page"><i class="fa-solid fa-user"></i><span>Profile</span></a>
+  </nav>
+  <button type="button" id="logoutBtn" class="logout-btn">Logout</button>
+</aside>
+
+
+        <main class="main-content pf-main">
+            <header class="page-header pf-header">
+                <div>
+                    <span class="section-label">ACCOUNT</span>
+                    <h1>My Profile</h1>
+                    <p>Manage your personal and business information.</p>
+                </div>
+            </header>
+
+            <section class="profile-layout pf-layout">
+                <aside class="profile-preview pf-preview">
+                    <div class="pf-banner" aria-hidden="true"></div>
+                    <div class="profile-avatar pf-avatar" id="profileAvatar">EB</div>
+                    <h2 id="previewBusinessName">Business Name</h2>
+                    <p class="preview-category pf-pill" id="previewCategory">Provider</p>
+                    <p class="preview-description pf-desc" id="previewDescription">Add information about your business.</p>
+                    <ul class="preview-info pf-info">
+                        <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span class="visually-hidden">City</span><strong id="previewCity">—</strong></li>
+                        <li><i class="fa-solid fa-phone" aria-hidden="true"></i><span class="visually-hidden">Phone</span><strong id="previewPhone">—</strong></li>
+                        <li><i class="fa-regular fa-envelope" aria-hidden="true"></i><span class="visually-hidden">Email</span><strong id="previewEmail">—</strong></li>
+                        <li><i class="fa-solid fa-globe" aria-hidden="true"></i><span class="visually-hidden">Website</span><strong id="previewWebsite">—</strong></li>
+                    </ul>
+                    <div class="status-box pf-status" id="providerStatusBox">
+                        <span>Account Status</span>
+                        <strong id="providerStatus">Active</strong>
+                    </div>
+                </aside>
+
+                <section class="profile-card pf-card">
+                    <div class="pf-tabs" role="tablist" aria-label="Profile sections">
+                        <button type="button" class="pf-tab is-active" role="tab" aria-selected="true" data-pf-tab="business"><i class="fa-solid fa-store" aria-hidden="true"></i> Business Info</button>
+                        <button type="button" class="pf-tab" role="tab" aria-selected="false" data-pf-tab="contact"><i class="fa-regular fa-address-card" aria-hidden="true"></i> Contact &amp; Links</button>
+                    </div>
+
+                    <form id="profileForm">
+                        <div class="pf-panel" data-pf-panel="business">
+                            <h2>Business Information</h2>
+                            <p class="pf-panel-sub">Update the details customers see on your profile.</p>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="businessName"><i class="fa-regular fa-user" aria-hidden="true"></i> Business Name <span class="pf-req">*</span></label>
+                                    <input type="text" id="businessName" maxlength="100" placeholder="Your business name">
+                                    <small class="error" id="businessNameError"></small>
+                                </div>
+                                <div class="form-group">
+                                    <label for="businessCategory"><i class="fa-solid fa-store" aria-hidden="true"></i> Business Category <span class="pf-req">*</span></label>
+                                    <select id="businessCategory">
+                                        <option value="">Select category</option>
+                                        <option value="Gifts">Gifts</option>
+                                        <option value="Cakes">Cakes</option>
+                                        <option value="Flowers">Flowers</option>
+                                        <option value="Venues">Venues</option>
+                                        <option value="Photography">Photography</option>
+                                        <option value="Events">Event Planning</option>
+                                        <option value="Handcraft">Handcraft</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                    <small class="error" id="categoryError"></small>
+                                </div>
+                                <div class="form-group full">
+                                    <label for="businessDescription"><i class="fa-regular fa-file-lines" aria-hidden="true"></i> Description</label>
+                                    <textarea id="businessDescription" maxlength="1000" placeholder="Tell customers about your business, products and services..."></textarea>
+                                    <div class="character-count"><span id="descriptionCount">0 / 1000</span></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pf-panel" data-pf-panel="contact" hidden>
+                            <h2>Contact &amp; Links</h2>
+                            <p class="pf-panel-sub">How customers can reach and find you.</p>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="businessPhone"><i class="fa-solid fa-phone" aria-hidden="true"></i> Phone Number</label>
+                                    <input type="tel" id="businessPhone" maxlength="30" placeholder="+962...">
+                                </div>
+                                <div class="form-group">
+                                    <label for="businessEmail"><i class="fa-regular fa-envelope" aria-hidden="true"></i> Business Email</label>
+                                    <input type="email" id="businessEmail" maxlength="120" placeholder="business@@example.com">
+                                    <small class="error" id="emailError"></small>
+                                </div>
+                                <div class="form-group">
+                                    <label for="city"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> City</label>
+                                    <input type="text" id="city" maxlength="80" placeholder="Amman">
+                                </div>
+                                <div class="form-group">
+                                    <label for="website"><i class="fa-solid fa-globe" aria-hidden="true"></i> Website</label>
+                                    <input type="text" id="website" maxlength="200" placeholder="www.example.com">
+                                </div>
+                                <div class="form-group">
+                                    <label for="instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i> Instagram</label>
+                                    <input type="text" id="instagram" maxlength="150" placeholder="@@yourbusiness">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions pf-actions">
+                            <button type="button" class="secondary-btn" id="resetBtn">Reset Changes</button>
+                            <button type="submit" class="primary-btn"><i class="fa-solid fa-check" aria-hidden="true"></i> Save Changes</button>
+                        </div>
+                    </form>
+                </section>
+            </section>
+        </main>
+
+    </div>
+
+
+    <div
+        class="toast"
+        id="toast"
+    ></div>
+
+
+    
+
+
+
+
+
+<script src="../../js/eventbox-core.js?v=billing-1"></script>
+<script src="../../js/eventbox-marketplace.js?v=1-b2"></script>
+<script src="../../js/eventbox-transactions.js?v=booking-2-b2"></script>
+<script src="../shopowner.js/shopowner-business-profile.js?v=pf-1-b2"></script>
+<script src="../shopowner.js/shopowner-profile-header.js?v=hdr-4-b2"></script>
+<script src="../shopowner.js/shopowner-shell.js?v=mauve-1-b2"></script>
+<script src="../../js/eventbox-brand.js?v=chat-1"></script>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<script src="../../js/eventbox-server-bridge.js?v=ns-1-b2"></script>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Event Box | Search Results</title>
+
+    <link
+        rel="stylesheet"
+        href="../customer.css/customer-search-results.css?v=b2"
+    >
+
+
+<link rel="stylesheet" href="../customer.css/customer-navbar-clean.css?v=elora-6">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=navcompact-20261202">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../customer.css/customer-navbar-unified.css?v=unified-20261202"></head>
+
+<body>
+
+@await Html.PartialAsync("~/Areas/Customer/Views/Shared/_CustomerNavbar.cshtml")
+
+    
+
+
+    <main>
+
+        <!-- SEARCH HERO -->
+
+        <section class="search-hero">
+
+            <span class="section-label">
+                FIND WHAT YOU NEED
+            </span>
+
+            <h1>
+                Search Event Box
+            </h1>
+
+
+            <form
+                class="search-form"
+                id="searchForm"
+            >
+
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search gifts, cakes, venues, photography..."
+                    autocomplete="off"
+                >
+
+                <button
+                    type="submit"
+                    class="search-btn"
+                >
+                    Search
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- RESULTS -->
+
+        <section class="results-section">
+
+            <div class="results-header">
+
+                <div>
+
+                    <span class="section-label">
+                        SEARCH RESULTS
+                    </span>
+
+                    <h2 id="resultsTitle">
+                        Explore Event Box
+                    </h2>
+
+                    <p id="resultsSummary">
+                        Search for products and providers.
+                    </p>
+
+                </div>
+
+
+                <select id="sortSelect">
+
+                    <option value="relevance">
+                        Most Relevant
+                    </option>
+
+                    <option value="price-low">
+                        Price: Low to High
+                    </option>
+
+                    <option value="price-high">
+                        Price: High to Low
+                    </option>
+
+                    <option value="name">
+                        Name A-Z
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- TABS -->
+
+            <div class="tabs">
+
+                <button
+                    type="button"
+                    class="tab-btn active"
+                    data-tab="products"
+                >
+                    Products
+
+                    <span id="productCount">
+                        0
+                    </span>
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="tab-btn"
+                    data-tab="providers"
+                >
+                    Providers
+
+                    <span id="providerCount">
+                        0
+                    </span>
+
+                </button>
+
+            </div>
+
+
+            <!-- PRODUCT RESULTS -->
+
+            <div
+                class="tab-content active"
+                id="productsTab"
+            >
+
+                <div
+                    class="products-grid"
+                    id="productsGrid"
+                >
+                </div>
+
+
+                <div
+                    class="empty-state"
+                    id="productEmpty"
+                >
+
+                    <h2>
+                        No Products Found
+                    </h2>
+
+                    <p>
+                        Try a different search term
+                        or browse all Event Box categories.
+                    </p>
+
+                    <a
+                        href="customer-categories.html"
+                        class="primary-link"
+                    >
+                        Browse Categories
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- PROVIDER RESULTS -->
+
+            <div
+                class="tab-content"
+                id="providersTab"
+            >
+
+                <div
+                    class="providers-grid"
+                    id="providersGrid"
+                >
+                </div>
+
+
+                <div
+                    class="empty-state"
+                    id="providerEmpty"
+                >
+
+                    <h2>
+                        No Providers Found
+                    </h2>
+
+                    <p>
+                        Try another search
+                        or explore available categories.
+                    </p>
+
+                    <a
+                        href="customer-categories.html"
+                        class="primary-link"
+                    >
+                        Explore Categories
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    
+
+
+
+
+<script src="../../js/eventbox-core.js?v=billing-1"></script>
+<script src="../../js/eventbox-marketplace.js?v=1-b2"></script>
+<script src="../../js/eventbox-transactions.js?v=booking-2-b2"></script>
+<script src="../customer.js/customer-search-results.js?v=b2"></script>
+<script src="../../js/eventbox-brand.js?v=navcompact-20261202"></script>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

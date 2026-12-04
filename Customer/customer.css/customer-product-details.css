@@ -1,0 +1,371 @@
+@import url("customer-home.css");
+
+.product-page {
+    min-height: calc(100vh - 82px);
+    background: var(--bg);
+    padding: 60px 25px 80px;
+}
+
+/* Main Product Layout */
+
+.product-container {
+    max-width: 1200px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+
+    align-items: start;
+}
+
+/* Product Image */
+
+.product-gallery {
+    width: 100%;
+}
+
+.main-product-image {
+    height: 520px;
+
+    background: var(--pink-light);
+
+    border: 1px solid var(--border);
+    border-radius: 25px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 150px;
+}
+
+/* Product Info */
+
+.product-info {
+    padding-top: 10px;
+}
+
+.product-category {
+    display: inline-block;
+
+    color: var(--pink-main);
+    background: var(--pink-light);
+
+    padding: 7px 13px;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: bold;
+
+    margin-bottom: 18px;
+}
+
+.product-info h1 {
+    font-family: Georgia, serif;
+
+    font-size: 44px;
+    font-weight: 500;
+
+    margin-bottom: 15px;
+}
+
+/* Rating */
+
+.rating {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 25px;
+}
+
+.rating span {
+    color: #d4a373;
+    letter-spacing: 2px;
+}
+
+.rating p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* Description */
+
+.product-description {
+    color: var(--muted);
+
+    font-size: 15px;
+    line-height: 1.8;
+
+    margin-bottom: 30px;
+}
+
+/* Price */
+
+.product-price {
+    padding: 20px 0;
+
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+
+    margin-bottom: 25px;
+}
+
+.product-price span {
+    display: block;
+
+    color: var(--muted);
+    font-size: 13px;
+
+    margin-bottom: 6px;
+}
+
+.product-price strong {
+    font-size: 28px;
+    color: var(--text);
+}
+
+/* Product Information */
+
+.product-meta {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 15px;
+
+    margin-bottom: 30px;
+}
+
+.product-meta div {
+    background: var(--card);
+
+    border: 1px solid var(--border);
+    border-radius: 14px;
+
+    padding: 15px;
+}
+
+.product-meta span {
+    display: block;
+
+    color: var(--muted);
+    font-size: 11px;
+
+    margin-bottom: 6px;
+}
+
+.product-meta strong {
+    font-size: 13px;
+    color: var(--text);
+}
+
+/* Quantity */
+
+.quantity-section {
+    margin-bottom: 28px;
+}
+
+.quantity-section label {
+    display: block;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    margin-bottom: 10px;
+}
+
+.quantity-control {
+    display: flex;
+    align-items: center;
+
+    width: fit-content;
+
+    border: 1px solid var(--border);
+    border-radius: 11px;
+
+    overflow: hidden;
+}
+
+.quantity-control button {
+    width: 42px;
+    height: 42px;
+
+    border: none;
+
+    background: var(--pink-light);
+    color: var(--text);
+
+    font-size: 20px;
+
+    cursor: pointer;
+}
+
+.quantity-control span {
+    width: 50px;
+
+    text-align: center;
+
+    font-weight: bold;
+}
+
+/* Buttons */
+
+.product-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.add-cart-btn {
+    flex: 1;
+
+    padding: 15px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: var(--pink-main);
+    color: var(--white);
+
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.add-cart-btn:hover {
+    background: var(--pink-dark);
+    transform: translateY(-2px);
+}
+
+.wishlist-btn {
+    width: 52px;
+
+    border: 1px solid var(--pink-soft);
+    border-radius: 12px;
+
+    background: var(--white);
+    color: var(--pink-main);
+
+    font-size: 24px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.wishlist-btn:hover {
+    background: var(--pink-light);
+}
+
+/* Details Section */
+
+.details-section {
+    max-width: 1200px;
+    margin: 60px auto 0;
+
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 25px;
+}
+
+.details-card {
+    background: var(--white);
+
+    border: 1px solid var(--border);
+    border-radius: 20px;
+
+    padding: 30px;
+}
+
+.details-card h2 {
+    font-family: Georgia, serif;
+
+    font-size: 25px;
+    font-weight: 500;
+
+    margin-bottom: 15px;
+}
+
+.details-card p {
+    color: var(--muted);
+
+    font-size: 14px;
+    line-height: 1.7;
+
+    margin-bottom: 15px;
+}
+
+.details-card ul {
+    padding-left: 20px;
+
+    color: var(--muted);
+
+    font-size: 14px;
+    line-height: 2;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+
+    .product-container {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .main-product-image {
+        height: 400px;
+    }
+
+    .details-section {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .product-page {
+        padding: 35px 18px 60px;
+    }
+
+    .product-info h1 {
+        font-size: 35px;
+    }
+
+    .main-product-image {
+        height: 320px;
+        font-size: 110px;
+    }
+
+    .product-meta {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+.product-reviews{max-width:1200px;margin:38px auto 0;padding:30px;border:1px solid #eadfe0;border-radius:22px;background:#fff}
+.product-reviews-head h2{margin:8px 0;font:500 30px Georgia,serif;color:#59484e}
+.product-reviews-head p,.product-review-action p{color:#7e6f67;line-height:1.6}
+.product-reviews-eyebrow{color:#b96f82;font-size:12px;font-weight:800;letter-spacing:1.5px}
+.product-review-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:23px}
+.product-review-card{padding:20px;border:1px solid #eadfe0;border-radius:15px;background:#fffaf9}
+.product-review-top{display:flex;justify-content:space-between;gap:12px;align-items:center;color:#59484e}
+.product-review-stars{color:#d08a9b;letter-spacing:2px;white-space:nowrap}
+.product-review-card p{margin:13px 0;color:#5e524b;line-height:1.6;overflow-wrap:anywhere}
+.product-review-card small{color:#7e6f67}
+.product-review-card .product-review-reply{padding:12px;border-radius:10px;background:#f7e8ec;font-size:13px}
+.product-review-action{margin-top:25px;padding-top:20px;border-top:1px solid #eadfe0}
+.product-review-form{display:grid;gap:13px;max-width:620px}
+.product-review-form h3{margin:0;font:500 23px Georgia,serif;color:#59484e}
+.product-review-form label{display:grid;gap:7px;color:#59484e;font-weight:700;font-size:14px}
+.product-review-form select,.product-review-form textarea{width:100%;padding:12px;border:1px solid #eadfe0;border-radius:10px;background:#fff;color:#59484e;font:inherit}
+.product-review-form button{width:max-content;padding:12px 20px;border:0;border-radius:10px;background:#d08a9b;color:white;font-weight:700;cursor:pointer}
+.product-review-feedback{margin:0;color:#a74655}
+@media(max-width:700px){.product-reviews{padding:20px}.product-review-list{grid-template-columns:1fr}}

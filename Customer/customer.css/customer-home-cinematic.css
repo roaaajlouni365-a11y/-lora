@@ -1,0 +1,41 @@
+/* The dream film is the hero's centerpiece; the existing planning actions remain intact. */
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:690px;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:48px;padding:68px max(5vw,24px) 80px;background:radial-gradient(ellipse at 10% 15%,#fffdf9 10%,transparent 60%),linear-gradient(125deg,#fffaf6,#f6e8e1)}
+.hero::before{content:'';position:absolute;z-index:-1;width:500px;height:500px;border:1px solid #c7a69b44;border-radius:50%;left:-260px;bottom:-340px;box-shadow:0 0 0 42px #c7a69b0a,0 0 0 84px #c7a69b08}
+.hero-content{position:relative;z-index:2;max-width:530px;animation:eb-arrive .9s ease both}
+.hero .hero-label{display:flex;align-items:center;gap:10px;color:#8c625a;font-size:10px;letter-spacing:2.7px;line-height:1.7}
+.hero-label::before{content:'';width:26px;height:1px;background:currentColor}
+.hero h1{font-size:clamp(46px,5.2vw,78px);letter-spacing:-3px;color:#58483f;line-height:1.07;margin:22px 0}
+.hero h1 span{color:#b47e74;font-style:italic;font-weight:400}
+.hero-content>p{font-size:16px;line-height:1.85;color:#76685e;max-width:420px}
+.hero-actions{gap:12px;flex-wrap:wrap}
+.hero .primary-btn{background:#624e43;color:#fffaf6;box-shadow:0 9px 24px #624e4320;border-radius:9px;padding:16px 24px;transition:transform .2s,background .2s}
+.hero .primary-btn:hover{background:#7b5e50;transform:translateY(-3px)}
+.hero .secondary-btn{border:1px solid #cdb2a6;background:#fffaf680;color:#624e43;border-radius:9px;padding:16px 24px}
+.hero-note{margin-top:30px;display:flex;align-items:center;gap:12px;color:#8b796d;font-size:11px;letter-spacing:.5px}
+.hero-note::before{content:'✧';font-size:25px;color:#b78075}
+.hero-video-wrapper{position:relative;width:100%;height:530px;border-radius:180px 180px 24px 24px;overflow:hidden;background:#e9d7ce;box-shadow:0 26px 65px #60483a21;outline:1px solid #fff9;outline-offset:9px;animation:eb-film-in 1.2s ease both}
+.hero-video-wrapper .hero-video{display:block;width:100%;height:100%;object-fit:cover;object-position:center;border:0;border-radius:0}
+.hero-video-wrapper .video-overlay{pointer-events:none;position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,#30241e88)}
+.hero-film-caption{position:absolute;bottom:26px;left:26px;right:80px;z-index:2;color:#fffaf6;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;line-height:1.8}
+.hero-film-caption strong{display:block;font:italic 27px Georgia,serif;letter-spacing:0;text-transform:none}
+.hero-film-toggle{position:absolute;z-index:3;right:22px;bottom:24px;width:44px;height:44px;border:1px solid #ffffff85;border-radius:50%;background:#fffaf622;backdrop-filter:blur(12px);color:white;cursor:pointer;font:17px Arial;display:grid;place-items:center;transition:background .2s}
+.hero-film-toggle:hover{background:#fffaf64d}.hero-film-toggle:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.hero-film-toggle[hidden],.hero-video-wrapper .hero-video[hidden]{display:none}
+.hero-film-error{position:absolute;top:24px;left:24px;right:24px;padding:12px 16px;border-radius:10px;background:#fffaf6ed;color:#624e43;font-size:13px}
+@keyframes eb-arrive{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes eb-film-in{from{opacity:0;transform:translateY(28px) scale(.97)}to{opacity:1;transform:none}}
+.eb-reveal{animation:eb-arrive .65s ease both}
+@media(min-width:1600px){.hero{padding-left:calc((100vw - 1440px)/2);padding-right:calc((100vw - 1440px)/2)}}
+@media(max-width:1000px){.hero{gap:30px;min-height:600px}.hero-video-wrapper{height:450px}.hero h1{letter-spacing:-2px}}
+@media(max-width:700px){.hero{grid-template-columns:1fr;padding:36px 24px 48px;gap:32px}.hero-content{max-width:none}.hero h1{font-size:49px}.hero-video-wrapper{height:420px;border-radius:140px 140px 20px 20px;max-width:520px;margin:auto}.hero-note{margin-top:18px}.hero-actions>a,.hero-actions>button{flex:1;text-align:center}.hero-content>p{max-width:none}}
+@media(prefers-reduced-motion:reduce){.hero-content,.hero-video-wrapper,.eb-reveal{animation:none!important}.hero *{transition:none!important}}
+
+/* Full-width video backdrop for the home hero. */
+.hero{grid-template-columns:1fr;background:#30241e}
+.hero::before{display:none}
+.hero .hero-video-wrapper{position:absolute;inset:0;z-index:-1;width:100%;height:100%;max-width:none;margin:0;border-radius:0;outline:0;box-shadow:none;animation:none;background:#30241e url('../../Share/gifts.png') center/cover no-repeat}
+.hero-video-wrapper .video-overlay{background:linear-gradient(90deg,rgba(24,18,15,.78),rgba(24,18,15,.42) 55%,rgba(24,18,15,.2))}
+.hero .hero-label,.hero h1,.hero h1 span,.hero-content>p,.hero .hero-note{color:#fffaf6}
+.hero .secondary-btn{color:#fffaf6;border-color:#fff9;background:#ffffff1a;backdrop-filter:blur(8px)}
+.hero-film-caption{display:none}
+@media(max-width:700px){.hero-video-wrapper .video-overlay{background:rgba(24,18,15,.62)}}

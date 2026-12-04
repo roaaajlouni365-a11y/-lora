@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Box | Admin Dashboard</title>
+    <link rel="stylesheet" href="../admin.css/admin-dashboard.css?v=dashboard-refresh-20261105">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../admin.css/admin-shell.css?v=dashboard-refresh-20261105">
+    <link rel="stylesheet" href="../admin.css/admin-dashboard-refresh.css?v=20261105-1">
+    <link rel="stylesheet" href="../../Share/eventbox-brand.css?v=9">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=sidebar-797f82">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <div class="logo sidebar-logo"><h2>Event Box</h2><span>Admin Panel</span></div>
+            <nav class="sidebar-menu sidebar-nav" aria-label="Admin navigation">
+                <a class="nav-item active" href="admin-dashboard.html" aria-current="page"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+                <a class="nav-item" href="admin-customers.html"><i class="fa-solid fa-users"></i><span>Customers</span></a>
+                <a class="nav-item" href="admin-providers.html?view=shop-owners"><i class="fa-solid fa-shop"></i><span>Shop Owners</span></a>
+                <a class="nav-item" href="admin-coordinators.html"><i class="fa-solid fa-calendar-check"></i><span>Event Coordinators</span></a>
+                <a class="nav-item" href="admin-products.html"><i class="fa-solid fa-box"></i><span>Products</span></a>
+                <a class="nav-item" href="admin-services.html"><i class="fa-solid fa-bell-concierge"></i><span>Services</span></a>
+                <a class="nav-item" href="admin-orders.html"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span></a>
+                <a class="nav-item" href="admin-bookings.html"><i class="fa-solid fa-calendar-check"></i><span>Bookings</span></a>
+                <a class="nav-item" href="admin-payments.html"><i class="fa-solid fa-credit-card"></i><span>Payments</span></a>
+                <a class="nav-item" href="admin-analytics.html"><i class="fa-solid fa-chart-line"></i><span>Analytics</span></a>
+                <a class="nav-item" href="admin-subscriptions.html"><i class="fa-solid fa-repeat"></i><span>Subscriptions</span></a>
+                <a class="nav-item" href="admin-profile.html"><i class="fa-solid fa-user-shield"></i><span>Profile</span></a>
+                <a class="nav-item" href="admin-settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+            </nav>
+            <button type="button" class="logout-btn" id="logoutBtn"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</button>
+        </aside>
+
+        <main class="dashboard-main main-content">
+            <header class="topbar">
+                <div class="dashboard-heading">
+                    <span class="section-label">ADMINISTRATION</span>
+                    <h1>Dashboard</h1>
+                    <p>Welcome back. Here’s what’s happening across Event Box.</p>
+                </div>
+                <div class="admin-profile">
+                    <div class="admin-avatar">A</div>
+                    <div><strong>Event Box Admin</strong><span>Administrator</span></div>
+                </div>
+            </header>
+
+            <section class="stats-grid overview-stats" aria-label="Platform overview">
+                <a class="stat-card overview-card" href="admin-customers.html"><span class="overview-icon"><i class="fa-solid fa-users"></i></span><span class="stat-label">Customers</span><strong id="totalCustomers">0</strong><p>Customer accounts</p></a>
+                <div class="stat-card overview-card" id="shopOwnersOverview"><span class="overview-icon"><i class="fa-solid fa-shop"></i></span><span class="stat-label">Shop Owners</span><strong id="totalProviders">0</strong><p>Registered shop owners</p></div>
+                <a class="stat-card overview-card" href="admin-products.html"><span class="overview-icon"><i class="fa-solid fa-box"></i></span><span class="stat-label">Products</span><strong id="totalProducts">0</strong><p>Product listings</p></a>
+                <a class="stat-card overview-card" href="admin-orders.html"><span class="overview-icon"><i class="fa-solid fa-cart-shopping"></i></span><span class="stat-label">Orders</span><strong id="totalOrders">0</strong><p>Customer orders</p></a>
+            </section>
+
+            <section class="operations-strip" aria-label="Other platform totals">
+                <a href="admin-coordinators.html"><span><i class="fa-regular fa-calendar-check"></i> Event Coordinators</span><strong id="totalCoordinators">0</strong></a>
+                <a href="admin-services.html"><span><i class="fa-solid fa-bell-concierge"></i> Services</span><strong id="totalServices">0</strong></a>
+                <a href="admin-bookings.html"><span><i class="fa-regular fa-calendar"></i> Bookings</span><strong id="totalBookings">0</strong></a>
+            </section>
+
+            <div class="dashboard-content redesigned-dashboard-content">
+                <section class="dashboard-card recent-activity-card">
+                    <div class="card-header">
+                        <div><span class="card-label">LATEST UPDATES</span><h2>Recent Activity</h2><p class="panel-hint">The latest changes recorded across the platform.</p></div>
+                        <a href="admin-analytics.html" class="view-all-btn">View Analytics <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    </div>
+                    <ul id="recentAdminActivity" class="recent-admin-activity"><li class="empty-row">No recent platform activity.</li></ul>
+                </section>
+
+                <section class="dashboard-card approval-queue-card">
+                    <div class="card-header">
+                        <div><span class="card-label">REVIEW & APPROVAL</span><h2>Approval Queue</h2><p class="panel-hint">Review new providers before listing them.</p></div>
+                    </div>
+                    <div class="approval-summary" aria-label="Shop owner application statuses">
+                        <a href="admin-providers.html?view=shop-owners&status=Pending" class="approval-count pending-count"><span>Pending shops</span><strong id="pendingProviders">0</strong></a>
+                        <a href="admin-providers.html?view=shop-owners&status=Approved" class="approval-count approved-count"><span>Approved</span><strong id="approvedProviders">0</strong></a>
+                        <a href="admin-providers.html?view=shop-owners&status=Rejected" class="approval-count rejected-count"><span>Rejected</span><strong id="rejectedProviders">0</strong></a>
+                    </div>
+                    <div class="approval-tabs" role="tablist" aria-label="Application type">
+                        <button type="button" class="approval-tab is-active" id="shopQueueTab" role="tab" aria-selected="true" aria-controls="shopQueuePanel">Shop Owners <span id="shopQueuePending">0</span></button>
+                        <button type="button" class="approval-tab" id="coordinatorQueueTab" role="tab" aria-selected="false" aria-controls="coordinatorQueuePanel">Coordinators <span id="coordinatorQueuePending">0</span></button>
+                    </div>
+                    <section class="queue-panel" id="shopQueuePanel" role="tabpanel" aria-labelledby="shopQueueTab">
+                        <div class="queue-panel-heading"><h3>Pending Shop Owner Requests</h3><a href="admin-providers.html?view=shop-owners&status=Pending">View all</a></div>
+                        <div class="table-wrapper"><table class="providers-table"><thead><tr><th>Shop Owner</th><th>Business Type</th><th>Submitted</th><th>Status</th><th>Action</th></tr></thead><tbody id="pendingProvidersTable"><tr class="empty-row"><td colspan="5">No pending shop owners.</td></tr></tbody></table></div>
+                    </section>
+                    <section class="queue-panel" id="coordinatorQueuePanel" role="tabpanel" aria-labelledby="coordinatorQueueTab" hidden>
+                        <div class="queue-panel-heading"><h3>Pending Coordinator Applications</h3><a href="admin-coordinators.html?status=Pending">View all</a></div>
+                        <div class="table-wrapper"><table class="providers-table"><thead><tr><th>Business</th><th>Coordinator</th><th>Submitted</th><th>Status</th><th>Action</th></tr></thead><tbody id="pendingCoordinatorsTable"><tr class="empty-row"><td colspan="5">No pending coordinator applications.</td></tr></tbody></table></div>
+                    </section>
+                </section>
+            </div>
+
+            <section class="dashboard-card quick-actions-card">
+                <div class="card-header"><div><span class="card-label">SHORTCUTS</span><h2>Admin Tools</h2></div></div>
+                <div class="quick-actions">
+                    <a href="admin-providers.html?view=shop-owners" class="quick-action"><span class="action-icon"><i class="fa-solid fa-shop"></i></span><span><strong>Manage Shop Owners</strong><small>Review and manage store accounts</small></span><i class="fa-solid fa-arrow-right action-arrow"></i></a>
+                    <a href="admin-coordinators.html?status=Pending" class="quick-action"><span class="action-icon"><i class="fa-solid fa-calendar-check"></i></span><span><strong>Review Coordinators</strong><small>Approve or reject applications</small></span><i class="fa-solid fa-arrow-right action-arrow"></i></a>
+                    <a href="admin-products.html" class="quick-action"><span class="action-icon"><i class="fa-solid fa-box"></i></span><span><strong>Manage Products</strong><small>Review marketplace listings</small></span><i class="fa-solid fa-arrow-right action-arrow"></i></a>
+                    <a href="admin-orders.html" class="quick-action"><span class="action-icon"><i class="fa-solid fa-cart-shopping"></i></span><span><strong>Manage Orders</strong><small>Open customer order management</small></span><i class="fa-solid fa-arrow-right action-arrow"></i></a>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="../../js/eventbox-core.js?v=popup-20261103"></script>
+    <script src="../../js/eventbox-marketplace.js?v=1"></script>
+    <script src="../../js/eventbox-transactions.js?v=1"></script>
+    <script src="../admin.js/admin-provider-approval.js?v=phase-a-20261017"></script>
+    <script src="../admin.js/admin-dashboard.js?v=dashboard-refresh-20261105"></script>
+    <script src="../admin.js/admin-shell.js?v=admin-notification-badge-20261105"></script>
+    <script src="../../js/eventbox-brand.js?v=5"></script>
+</body>
+</html>

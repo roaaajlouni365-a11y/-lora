@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<script src="../../js/eventbox-server-bridge.js?v=ns-1-b2"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Event Box | Cart</title>
+
+    <link
+        rel="stylesheet"
+        href="../customer.css/customer-cart.css?v=b2"
+    >
+
+<link rel="stylesheet" href="../customer.css/customer-navbar-clean.css?v=elora-6">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=navcompact-20261202">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../customer.css/customer-navbar-unified.css?v=unified-20261202"></head>
+
+<body>
+
+@await Html.PartialAsync("~/Areas/Customer/Views/Shared/_CustomerNavbar.cshtml")
+
+    <!-- Navbar -->
+    
+
+
+    <main class="cart-page">
+
+        <!-- Header -->
+        <section class="cart-header">
+
+            <span class="section-label">
+                YOUR ORDER
+            </span>
+
+            <h1>
+                Your Cart
+            </h1>
+
+            <p>
+                Review your selected items before checkout.
+            </p>
+
+        </section>
+
+
+        <section class="cart-container">
+
+            <!-- Cart Items -->
+            <div class="cart-items-section">
+
+                <div class="cart-title">
+
+                    <h2>
+                        Cart Items
+                    </h2>
+
+                    <span id="cartItemCount">
+                        0 Items
+                    </span>
+
+                </div>
+
+
+                <!-- JavaScript will add products here -->
+                <div id="cartItems">
+
+                </div>
+
+
+                <!-- Empty Cart -->
+                <div
+                    id="emptyCart"
+                    class="empty-cart">
+
+                    <div class="empty-icon">
+                        🛒
+                    </div>
+
+                    <h3>
+                        Your cart is empty
+                    </h3>
+
+                    <p>
+                        Discover something special
+                        for your next celebration.
+                    </p>
+
+                    <a
+                        href="customer-categories.html"
+                        class="continue-shopping-btn">
+                        Explore Categories
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- Order Summary -->
+            <aside class="order-summary">
+
+                <h2>
+                    Order Summary
+                </h2>
+
+
+                <div class="summary-row">
+
+                    <span>
+                        Subtotal
+                    </span>
+
+                    <strong id="subtotal">
+                        0 JD
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-row">
+
+                    <span>
+                        Delivery
+                    </span>
+
+                    <strong id="delivery">
+                        3 JD
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-divider"></div>
+
+
+                <div class="summary-row total-row">
+
+                    <span>
+                        Total
+                    </span>
+
+                    <strong id="total">
+                        0 JD
+                    </strong>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    id="checkoutBtn"
+                    class="checkout-btn">
+                    Proceed to Checkout
+                </button>
+
+
+                <a href="customer-categories.html"
+                    class="continue-link">
+                    ← Continue Shopping
+                </a>
+
+            </aside>
+
+        </section>
+
+    </main>
+
+
+    
+
+
+
+
+<script src="../../js/eventbox-core.js?v=billing-1"></script>
+<script src="../../js/eventbox-marketplace.js?v=1-b2"></script>
+<script src="../../js/eventbox-transactions.js?v=booking-2-b2"></script>
+<script src="../customer.js/customer-cart.js?v=packages-20261110-b2"></script>
+<script src="../../js/eventbox-brand.js?v=navcompact-20261202"></script>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

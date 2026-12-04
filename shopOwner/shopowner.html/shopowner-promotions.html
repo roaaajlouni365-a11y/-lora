@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Promotions | Event Box</title>
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../shopowner.css/shopowner-promotions.css"
+    >
+<link rel="stylesheet" href="../shopowner.css/shopowner-sidebar-unified.css?v=active-blush-20261120">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=9">
+<link rel="stylesheet" href="../shopowner.css/shopowner-studio.css?v=1">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=sidebar-797f82">
+</head>
+
+<body class="shopowner-shell">
+
+    <aside class="sidebar">
+  <div class="logo"><h2>Event Box</h2><span>Shop Owner</span></div>
+  <nav class="sidebar-menu sidebar-nav">
+    <a class="nav-item active" href="shopowner-dashboard.html" aria-current="page"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+    <a class="nav-item" href="shopowner-products.html"><i class="fa-solid fa-box"></i><span>Products</span></a>
+    <a class="nav-item" href="shopowner-inventory.html"><i class="fa-solid fa-warehouse"></i><span>Inventory</span></a>
+    <a class="nav-item" href="shopowner-categories.html"><i class="fa-solid fa-layer-group"></i><span>Categories</span></a>
+    <a class="nav-item" href="shopowner-orders.html"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span></a>
+    <a class="nav-item" href="shopowner-reviews.html"><i class="fa-solid fa-star"></i><span>Reviews</span></a>
+    <a class="nav-item" href="shopowner-notifications.html"><i class="fa-solid fa-bell"></i><span>Notifications</span></a>
+    <a class="nav-item" href="shopowner-subscription.html"><i class="fa-solid fa-repeat"></i><span>Subscription</span></a>
+    <a class="nav-item" href="shopowner-profile.html"><i class="fa-solid fa-user"></i><span>Profile</span></a>
+  </nav>
+  <button type="button" id="logoutBtn" class="logout-btn">Logout</button>
+</aside>
+
+
+    <main class="main-content">
+
+        <header class="top-header">
+
+            <div>
+                <h1>Promotions</h1>
+                <p>
+                    Create and manage promotional offers for your products and services.
+                </p>
+            </div>
+
+            <div class="header-actions">
+
+                <button
+                    type="button"
+                    class="create-btn"
+                    id="createPromotionBtn"
+                >
+                    <i class="fa-solid fa-plus"></i>
+                    Create Promotion
+                </button>
+
+                <div class="owner-info">
+
+                    <a
+                        href="shopowner-notifications.html"
+                        class="notification"
+                    >
+                        <i class="fa-regular fa-bell"></i>
+                        <span>2</span>
+                    </a>
+
+                    <div class="owner-avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+
+                    <div>
+                        <h4 id="ownerName">
+                            Shop Owner
+                        </h4>
+                        <p>Vendor</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-bullhorn"></i>
+                </div>
+
+                <div>
+                    <p>Total Promotions</p>
+                    <h3 id="totalPromotions">0</h3>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+
+                <div>
+                    <p>Active</p>
+                    <h3 id="activePromotions">0</h3>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-regular fa-clock"></i>
+                </div>
+
+                <div>
+                    <p>Scheduled</p>
+                    <h3 id="scheduledPromotions">0</h3>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-ban"></i>
+                </div>
+
+                <div>
+                    <p>Expired</p>
+                    <h3 id="expiredPromotions">0</h3>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="promotions-section">
+
+            <div class="section-header">
+
+                <div>
+                    <h2>Promotion Campaigns</h2>
+                    <p>
+                        View, edit and manage all promotional campaigns.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="toolbar">
+
+                <div class="search-box">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="text"
+                        id="promotionSearch"
+                        placeholder="Search promotions..."
+                    >
+
+                </div>
+
+
+                <select id="statusFilter">
+
+                    <option value="All">
+                        All Status
+                    </option>
+
+                    <option value="Active">
+                        Active
+                    </option>
+
+                    <option value="Scheduled">
+                        Scheduled
+                    </option>
+
+                    <option value="Expired">
+                        Expired
+                    </option>
+
+                    <option value="Paused">
+                        Paused
+                    </option>
+
+                </select>
+
+
+                <select id="typeFilter">
+
+                    <option value="All">
+                        All Types
+                    </option>
+
+                    <option value="Percentage">
+                        Percentage Discount
+                    </option>
+
+                    <option value="Fixed">
+                        Fixed Discount
+                    </option>
+
+                    <option value="Free Delivery">
+                        Free Delivery
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div
+                class="promotion-grid"
+                id="promotionGrid"
+            >
+            </div>
+
+
+            <div
+                class="empty-state"
+                id="emptyState"
+            >
+
+                <i class="fa-solid fa-bullhorn"></i>
+
+                <h3>No Promotions Found</h3>
+
+                <p>
+                    Create your first promotion to attract more customers.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <div
+        class="modal-overlay"
+        id="promotionModal"
+    >
+
+        <div class="modal">
+
+            <div class="modal-header">
+
+                <div>
+                    <h2 id="promotionModalTitle">
+                        Create Promotion
+                    </h2>
+
+                    <p>
+                        Add a promotional campaign for your shop.
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    class="close-btn"
+                    id="closePromotionModal"
+                >
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+            </div>
+
+
+            <div class="form-grid">
+
+                <div class="form-group full-width">
+
+                    <label for="promotionName">
+                        Promotion Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="promotionName"
+                        maxlength="80"
+                        placeholder="Example: Weekend Special"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="promotionType">
+                        Discount Type
+                    </label>
+
+                    <select id="promotionType">
+
+                        <option value="Percentage">
+                            Percentage Discount
+                        </option>
+
+                        <option value="Fixed">
+                            Fixed Discount
+                        </option>
+
+                        <option value="Free Delivery">
+                            Free Delivery
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="promotionValue">
+                        Discount Value
+                    </label>
+
+                    <input
+                        type="number"
+                        id="promotionValue"
+                        min="0"
+                        step="0.01"
+                        placeholder="10"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="promotionTarget">
+                        Applies To
+                    </label>
+
+                    <select id="promotionTarget">
+
+                        <option value="All Products">
+                            All Products
+                        </option>
+
+                        <option value="All Services">
+                            All Services
+                        </option>
+
+                        <option value="Products & Services">
+                            Products & Services
+                        </option>
+
+                        <option value="Selected Products">
+                            Selected Products
+                        </option>
+
+                        <option value="Selected Services">
+                            Selected Services
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="promotionStatus">
+                        Status
+                    </label>
+
+                    <select id="promotionStatus">
+
+                        <option value="Active">
+                            Active
+                        </option>
+
+                        <option value="Scheduled">
+                            Scheduled
+                        </option>
+
+                        <option value="Paused">
+                            Paused
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="startDate">
+                        Start Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="startDate"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="endDate">
+                        End Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="endDate"
+                    >
+
+                </div>
+
+
+                <div class="form-group full-width">
+
+                    <label for="promotionDescription">
+                        Description
+                    </label>
+
+                    <textarea
+                        id="promotionDescription"
+                        rows="4"
+                        maxlength="300"
+                        placeholder="Write a short promotion description..."
+                    ></textarea>
+
+                    <small id="descriptionCount">
+                        0 / 300
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="save-btn"
+                id="savePromotionBtn"
+            >
+                <i class="fa-solid fa-floppy-disk"></i>
+                Save Promotion
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div
+        class="modal-overlay"
+        id="deleteModal"
+    >
+
+        <div class="modal small-modal">
+
+            <div class="delete-icon">
+                <i class="fa-solid fa-trash"></i>
+            </div>
+
+            <h2>Delete Promotion?</h2>
+
+            <p>
+                This promotion will be permanently removed.
+            </p>
+
+            <div class="delete-actions">
+
+                <button
+                    type="button"
+                    class="cancel-btn"
+                    id="cancelDeleteBtn"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="button"
+                    class="delete-btn"
+                    id="confirmDeleteBtn"
+                >
+                    Delete
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div
+        class="toast"
+        id="toast"
+    >
+
+        <i class="fa-solid fa-circle-check"></i>
+
+        <span id="toastMessage">
+            Promotion saved successfully.
+        </span>
+
+    </div>
+
+
+    
+
+
+
+
+
+
+<script src="../../js/eventbox-core.js?v=popup-20261103"></script>
+<script src="../../js/eventbox-marketplace.js?v=1"></script>
+<script src="../../js/eventbox-transactions.js?v=1"></script>
+<script src="../shopowner.js/shopowner-promotions.js"></script>
+<script src="../shopowner.js/shopowner-profile-header.js?v=1"></script>
+<script src="../shopowner.js/shopowner-shell.js?v=shopowner-nav-unified-20261105"></script>
+<script src="../../js/eventbox-brand.js?v=5"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

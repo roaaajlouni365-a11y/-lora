@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<script src="../../js/eventbox-server-bridge.js?v=ns-1-b2"></script>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Élora | Contact Us</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link
+        rel="stylesheet"
+        href="../customer.css/customer-contact.css?v=concierge-20261204"
+    >
+
+<link rel="stylesheet" href="../customer.css/customer-navbar-clean.css?v=elora-6">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=navcompact-20261202">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../customer.css/customer-navbar-unified.css?v=unified-20261202"></head>
+
+<body>
+
+@await Html.PartialAsync("~/Areas/Customer/Views/Shared/_CustomerNavbar.cshtml")
+
+    <!-- =========================
+         NAVBAR
+    ========================== -->
+
+    
+
+
+    <main translate="no" class="notranslate"><section class="contact-editorial-hero"><div><span class="contact-kicker">WE'RE HERE FOR YOU.</span><h1>Let's make something beautiful together.</h1><p>A question about a gift, a service, or your next celebration? Tell us what you have in mind.</p><a class="contact-action" href="#contactForm">Get in Touch <span aria-hidden="true">↘</span></a></div><figure><img src="../../Share/home-categories/gifts.png" alt="A thoughtfully wrapped gift with satin ribbon and stationery" fetchpriority="high" decoding="async"></figure></section><section class="contact-main"><aside><span class="contact-kicker">ÉLORA</span><h2>A thoughtful conversation starts here.</h2><p>Send your inquiry through the form. It is saved for the Élora support team in our existing contact inbox.</p><div class="contact-info-row"><i class="fa-regular fa-envelope" aria-hidden="true"></i><div><strong>Customer support</strong><p>For help with an existing order or booking, include its reference in your message.</p></div></div><a class="contact-help-link" href="customer-help.html">Visit Help Center ↗</a></aside><div class="contact-form-wrap"><h2>Send us a message</h2><p>Share a few details so we can understand your request.</p><form id="contactForm" novalidate=""><div class="contact-form-grid"><div class="contact-field"><label for="fullName">Full Name <span aria-hidden="true">*</span></label><input id="fullName" type="text" required="" maxlength="120" autocomplete="name" aria-describedby="fullNameError"><small id="fullNameError" class="contact-error"></small></div><div class="contact-field"><label for="email">Email Address <span aria-hidden="true">*</span></label><input id="email" type="email" required="" maxlength="254" autocomplete="email" aria-describedby="emailError"><small id="emailError" class="contact-error"></small></div><div class="contact-field"><label for="phone">Phone Number (optional)</label><input id="phone" type="tel" maxlength="32" autocomplete="tel" aria-describedby="phoneError"><small id="phoneError" class="contact-error"></small></div><div class="contact-field"><label for="inquiryType">Inquiry Type *</label><select id="inquiryType" required="" aria-describedby="inquiryTypeError"><option value="">Select an inquiry type</option><option value="Products">Products</option><option value="Services">Services</option><option value="Providers">Providers</option><option value="AI Planner">AI Planner</option><option value="General">General Inquiry</option></select><small class="contact-error" id="inquiryTypeError"></small></div></div><div class="contact-field"><label for="message">Message *</label><textarea id="message" required="" minlength="10" maxlength="500" rows="5" aria-describedby="messageError messageCount"></textarea><div class="contact-message-meta"><small class="contact-error" id="messageError"></small><small id="messageCount">0 / 500</small></div></div><p id="contactStatus" role="status" aria-live="polite"></p><button class="contact-action" type="submit">Send Message <span aria-hidden="true">↗</span></button></form></div></section><section class="contact-quick"><h2>A little help, right when you need it.</h2><details><summary>Where can I track an order?</summary><p>Open My Orders in your account to view the current order status and available tracking information.</p></details><details><summary>How can I discuss a booking?</summary><p>Open My Bookings or message your coordinator. Available actions depend on the current booking status.</p></details><details><summary>Where can I find payment and refund guidance?</summary><p>Visit the Help Center and existing policy pages for the information that applies to your request.</p></details><a class="contact-help-link" href="customer-help.html">Visit Help Center ↗</a></section></main>
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer class="footer">
+
+    <div class="footer-container">
+
+        <!-- Brand -->
+
+        <div class="footer-brand">
+
+            <h2>
+
+                <i class="fa-solid fa-gift"></i>
+
+                Event Box
+
+            </h2>
+
+            <p>
+
+                Your one-stop destination for gifts,
+
+                celebrations, and unforgettable moments.
+
+            </p>
+
+        </div>
+
+        <!-- Quick Links -->
+
+        <div class="footer-column">
+
+            <h3>Quick Links</h3>
+
+            <a href="customer-home.html">Home</a>
+
+            <a href="customer-categories.html">Categories</a>
+
+            <a href="customer-how-it-works.html">How It Works</a>
+
+            <a href="customer-about.html">About Us</a>
+
+        </div>
+
+        <!-- Customer Support -->
+
+        <div class="footer-column">
+
+            <h3>Customer Support</h3>
+
+            <a href="customer-contact.html">Contact Us</a>
+
+            <a href="customer-help.html">Help Center</a>
+
+            <a href="customer-refund-cancellation-policy.html">
+
+                Refund & Cancellation
+
+            </a>
+
+        </div>
+
+        <!-- Explore -->
+
+        <div class="footer-column">
+
+            <h3>Explore</h3>
+
+            <a href="customer-ai-recommendation.html">
+
+                AI Gift Suggestions
+
+            </a>
+
+            <a href="customer-reminders.html">
+
+                Occasion Reminders
+
+            </a>
+
+            <a href="customer-subscription.html">
+
+                Subscriptions
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+
+        <p>
+
+            &copy; 2026 Event Box. All rights reserved.
+
+        </p>
+
+    </div>
+
+</footer>
+
+
+    
+
+
+
+
+<script src="../../js/eventbox-core.js?v=billing-1"></script>
+<script src="../../js/eventbox-marketplace.js?v=1-b2"></script>
+<script src="../../js/eventbox-transactions.js?v=booking-2-b2"></script>
+<script src="../customer.js/customer-contact.js?v=concierge-20261204"></script>
+<script src="../../js/eventbox-brand.js?v=navcompact-20261202"></script>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,63 @@
+/* Match the customer's split conversation workspace while retaining coordinator colors. */
+body[data-page="messages"] .coordinator-shell { min-height:100vh; }
+body[data-page="messages"] .main { max-width:none; }
+body[data-page="messages"] .topbar { margin-bottom:16px; }
+body[data-page="messages"] .topbar h1 { font-size:30px; }
+body[data-page="messages"] #pageContent > .panel {
+  min-height:calc(100dvh - 145px);
+  margin:0;
+  padding:20px;
+  overflow:hidden;
+  border:1px solid #eadfda;
+  border-radius:18px;
+  background:#fff;
+  box-shadow:0 16px 45px rgba(94,82,75,.08);
+  animation:coordinator-chat-enter .38s ease both;
+}
+body[data-page="messages"] .chat-page-head { display:flex; align-items:flex-start; justify-content:space-between; gap:18px; }
+body[data-page="messages"] .conversation-tools { grid-template-columns:minmax(180px,1fr) 210px; width:min(100%,510px); margin:0; }
+body[data-page="messages"] .chat-layout {
+  min-height:calc(100dvh - 285px);
+  grid-template-columns:minmax(260px,320px) minmax(0,1fr);
+  border-radius:15px;
+  box-shadow:0 10px 32px rgba(94,82,75,.07);
+}
+body[data-page="messages"] .chat-list { background:#fffaf8; }
+body[data-page="messages"] .chat-person { transition:background .18s ease,transform .18s ease; }
+body[data-page="messages"] .chat-person:hover { transform:translateX(2px); }
+body[data-page="messages"] .chat-person.active { box-shadow:inset 3px 0 #bd7185; }
+body[data-page="messages"] .chat-window { background:#fff; }
+body[data-page="messages"] .chat-thread-head { background:linear-gradient(100deg,#fff,#fffaf8); }
+body[data-page="messages"] .chat-thread-actions .chat-zoom-trigger,
+body[data-page="messages"] .chat-more-trigger { transition:transform .18s ease,box-shadow .18s ease; }
+body[data-page="messages"] .chat-thread-actions .chat-zoom-trigger:hover,
+body[data-page="messages"] .chat-more-trigger:hover { transform:translateY(-2px); box-shadow:0 5px 14px rgba(94,82,75,.12); }
+body[data-page="messages"] .chat-messages { background-image:radial-gradient(#5e524b0a .65px,transparent .65px); background-size:18px 18px; }
+body[data-page="messages"] .message-row { animation:coordinator-message-in .3s ease both; }
+body[data-page="messages"] .message-row:nth-child(2) { animation-delay:.04s; }
+body[data-page="messages"] .message-row:nth-child(3) { animation-delay:.08s; }
+body[data-page="messages"] .message-row:nth-child(n+4) { animation-delay:.1s; }
+body[data-page="messages"] .bubble { transition:transform .16s ease,box-shadow .16s ease; }
+body[data-page="messages"] .bubble:hover { transform:translateY(-1px); box-shadow:0 5px 15px rgba(94,82,75,.1); }
+body[data-page="messages"] .chat-compose .btn { transition:transform .16s ease,box-shadow .16s ease; }
+body[data-page="messages"] .chat-compose .btn:hover { transform:translateY(-1px); box-shadow:0 6px 16px rgba(94,82,75,.14); }
+body[data-page="messages"] .chat-more-menu { border-color:#eadfda; background:#fff; }
+@keyframes coordinator-chat-enter { from { opacity:0; transform:translateY(7px); } to { opacity:1; transform:translateY(0); } }
+@keyframes coordinator-message-in { from { opacity:0; transform:translateY(7px); } to { opacity:1; transform:translateY(0); } }
+@media(max-width:1100px) {
+  body[data-page="messages"] .chat-page-head { display:block; }
+  body[data-page="messages"] .conversation-tools { width:100%; margin-top:12px; }
+}
+@media(max-width:900px) {
+  body[data-page="messages"] #pageContent > .panel { min-height:auto; }
+  body[data-page="messages"] .chat-layout { min-height:640px; }
+}
+@media(max-width:620px) {
+  body[data-page="messages"] #pageContent > .panel { padding:13px; }
+  body[data-page="messages"] .conversation-tools { grid-template-columns:minmax(0,1fr) 150px; }
+  body[data-page="messages"] .chat-layout { min-height:calc(100dvh - 350px); }
+  body[data-page="messages"] .chat-messages { min-height:250px; padding:16px 12px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  body[data-page="messages"] *,body[data-page="messages"] *::before,body[data-page="messages"] *::after { animation-duration:.01ms!important; animation-iteration-count:1!important; scroll-behavior:auto!important; transition-duration:.01ms!important; }
+}

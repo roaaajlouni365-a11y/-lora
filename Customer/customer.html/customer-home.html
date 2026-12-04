@@ -1,0 +1,999 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Event Box | Home</title>
+
+    <link rel="stylesheet"
+
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+
+      href="https://fonts.gstatic.com"
+
+      crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght\@400;500;600;700&display=swap"
+
+      rel="stylesheet">
+
+    <link rel="stylesheet"
+
+          href="../customer.css/customer-home.css">
+
+
+<link rel="stylesheet" href="../customer.css/customer-navbar-clean.css?v=3">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=navcompact-20261202">
+<link rel="stylesheet" href="../customer.css/customer-home-cinematic.css?v=1">
+<link rel="stylesheet" href="../customer.css/glassy-carousel.css?v=1">
+<link rel="stylesheet" href="../customer.css/customer-home-showcases.css?v=coordinator-marquee-20261103">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=sidebar-797f82">
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="navbar">
+
+     <a href="customer-home.html" class="logo eb-brand" aria-label="Lamma home">
+        <img class="eb-brand-image" src="../../Share/lamma-logo.png" alt="Lamma">
+     </a>
+
+        <nav class="nav-links">
+
+            <a href="customer-home.html"
+
+               class="active">
+
+                Home
+
+            </a>
+
+            <a href="customer-categories.html">
+
+                Categories
+
+            </a>
+
+            <a href="customer-how-it-works.html">
+
+                How It Works
+
+            </a>
+
+            <a href="customer-about.html">
+
+                About Us
+
+            </a>
+
+            <a href="customer-contact.html">
+
+                Contact
+
+            </a>
+
+        </nav>
+
+        <div class="nav-actions">
+<button
+
+                type="button"
+
+                class="icon-btn"
+
+                id="navSearchBtn"
+
+                title="Search"
+
+            >
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+            </button>
+
+            <!-- Search -->
+
+            <button
+
+                type="button"
+
+                class="icon-btn"
+
+                id="cartBtn"
+
+                title="Cart"
+
+            >
+
+                <i class="fa-solid fa-cart-shopping"></i>
+
+            </button>
+
+            <!-- Wishlist: Logged in only -->
+
+            <button
+
+                type="button"
+
+                class="icon-btn logged-only"
+
+                id="wishlistBtn"
+
+                title="Wishlist"
+
+            >
+
+                <i class="fa-regular fa-heart"></i>
+
+            </button>
+
+            <!-- Cart stays visible -->
+
+            <a href="customer-notifications.html" class="icon-btn" id="customerNotificationsLink" aria-label="Notifications" title="Notifications"><i class="fa-regular fa-bell" aria-hidden="true"></i><span id="customerNotificationBadge" hidden></span></a>
+
+            <!-- Guest -->
+
+            <a
+
+                href="customer-login.html"
+
+                id="loginBtn"
+
+                class="login-btn"
+
+            >
+
+                Login
+
+            </a>
+
+            <!-- Logged customer -->
+
+<!-- Logged Customer Account Menu -->
+
+<div class="customer-area" id="customerArea">
+
+    <div class="account-menu">
+
+        <button
+
+            type="button"
+
+            class="account-trigger"
+
+            id="accountMenuBtn"
+
+            aria-expanded="false"
+
+            aria-controls="accountDropdown"
+
+        >
+
+            <i class="fa-regular fa-circle-user"></i>
+
+            <span id="customerName">Customer</span>
+
+            <i class="fa-solid fa-chevron-down"></i>
+
+        </button>
+
+        <div
+
+            class="account-dropdown"
+
+            id="accountDropdown"
+
+            hidden
+
+        >
+
+            <a href="customer-account.html">
+
+                <i class="fa-regular fa-user"></i>
+
+                My Account
+
+            </a>
+
+            <a href="customer-orders.html">
+
+                <i class="fa-solid fa-box"></i>
+
+                My Orders
+
+            </a>
+
+            <a href="customer-bookings.html">
+
+                <i class="fa-regular fa-calendar-check"></i>
+
+                My Bookings
+
+            </a>
+
+            <div class="dropdown-divider"></div>
+
+            <button
+
+                type="button"
+
+                id="logoutBtn"
+
+                class="dropdown-logout"
+
+            >
+
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+
+                Logout
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+        </div>
+
+    </header>
+
+    <main>
+
+        <!-- ================= HERO ================= -->
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <span class="hero-label">
+
+                    THOUGHTFULLY CHOSEN. BEAUTIFULLY CELEBRATED.
+
+                </span>
+
+                <h1>
+
+                    Every moment,<span>beautifully yours.</span>
+
+                </h1>
+
+                <p>
+
+                    Discover gifts, cakes, flowers, venues and services
+
+                    that make every special moment easier to plan.
+
+                </p>
+
+                <div class="hero-actions">
+
+                    <a
+
+                        href="customer-categories.html"
+
+                        class="primary-btn"
+
+                    >
+
+                     Explore the collections <span aria-hidden="true">↗</span></a>
+
+                    <button
+
+                        type="button"
+
+                        class="secondary-btn"
+
+                        id="aiPlannerBtn"
+
+                    >
+
+                         Plan With AI
+
+                    </button>
+
+                </div>
+<p class="hero-note">Gifts, gatherings &amp; everything in between.</p>
+
+            </div>
+
+            <div class="hero-video-wrapper">
+  <video id="eventboxDreamFilm" class="hero-video" autoplay muted loop playsinline preload="metadata" aria-label="EventBox celebration film" poster="../../Share/gifts.png">
+    <source src="../../Share/eventbox-wall.mp4" type="video/mp4">
+  </video>
+  <div class="video-overlay"></div>
+  <div class="hero-film-caption">Made for your moments<strong>A little wonder. A lasting memory.</strong></div>
+  <button type="button" id="heroFilmToggle" class="hero-film-toggle" aria-label="Play celebration film" aria-pressed="false">▶</button>
+ </div>
+        </section>
+
+        <!-- ================= CATEGORIES ================= -->
+
+        <section class="categories-section">
+
+            <div class="section-header">
+
+                <div>
+
+                    <span class="section-label">
+
+                        DISCOVER
+
+                    </span>
+
+                    <h2>
+
+                        Popular Categories
+
+                    </h2>
+
+                    <p>
+
+                        Start by choosing what you need for your event.
+
+                    </p>
+
+                </div>
+
+                <a
+
+                    href="customer-categories.html"
+
+                    class="view-all" >
+
+                    View All →
+
+                </a>
+
+            </div>
+
+           <div id="homeGlassyCarousel"></div>
+           <div class="category-grid" id="homeCategoryGrid"></div>
+
+        </section>
+
+        <!-- ================= HOW IT WORKS ================= -->
+
+        <section class="how-preview">
+
+            <div class="center-header">
+
+                <span class="section-label">
+
+                    SIMPLE & EASY
+
+                </span>
+
+                <h2>
+
+                    How Event Box Works
+
+                </h2>
+
+                <p>
+
+                    Plan your celebration in four simple steps.
+
+                </p>
+
+            </div>
+
+            <div class="steps-grid">
+
+                <div class="step-card">
+
+                    <span>01</span>
+
+                    <i class="fa-regular fa-calendar"></i>
+
+                    <h3>
+
+                        Choose Occasion
+
+                    </h3>
+
+                    <p>
+
+                        Tell us what you're celebrating.
+
+                    </p>
+
+                </div>
+
+                <div class="step-card">
+
+                    <span>02</span>
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <h3>
+
+                        Explore
+
+                    </h3>
+
+                    <p>
+
+                        Find products and services.
+
+                    </p>
+
+                </div>
+
+                <div class="step-card">
+
+                    <span>03</span>
+
+                    <i class="fa-solid fa-cart-shopping"></i>
+
+                    <h3>
+
+                        Order or Book
+
+                    </h3>
+
+                    <p>
+
+                        Select what works best for you.
+
+                    </p>
+
+                </div>
+
+                <div class="step-card">
+
+                    <span>04</span>
+
+                    <i class="fa-solid fa-champagne-glasses"></i>
+
+                    <h3>
+
+                        Celebrate
+
+                    </h3>
+
+                    <p>
+
+                        Enjoy your special moment.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <a
+
+                href="customer-how-it-works.html"
+
+                class="learn-more"
+
+            >
+
+                Learn More →
+
+            </a>
+
+        </section>
+
+        <!-- ===================================================
+
+             LOGGED CUSTOMER ONLY
+
+        ==================================================== -->
+
+        <section
+
+            class="customer-dashboard-section"
+
+            id="customerDashboardSection"
+
+        >
+
+            <div class="dashboard-heading">
+
+                <span class="section-label">
+
+                    YOUR EVENT BOX
+
+                </span>
+
+                <h2>
+
+                    Welcome Back,
+
+                    <span id="homeCustomerName">
+
+                        Customer
+
+                    </span>
+
+                </h2>
+
+                <p>
+
+                    Keep track of your upcoming celebrations.
+
+                </p>
+
+            </div>
+
+            <div class="customer-dashboard-grid">
+
+                <div class="dashboard-card">
+
+                    <div class="dashboard-icon">
+
+                        <i class="fa-regular fa-bell"></i>
+
+                    </div>
+
+                    <h3>
+
+                        Upcoming Occasions
+
+                    </h3>
+
+                    <div id="homeReminders">
+
+                        <p class="empty-message">
+
+                            No upcoming occasions yet.
+
+                        </p>
+
+                    </div>
+
+<a href="customer-reminders.html" class="dashboard-action">
+
+    View All Reminders →
+
+</a>
+
+                </div>
+
+                <div class="dashboard-card">
+
+                    <div class="dashboard-icon">
+
+                        <i class="fa-regular fa-heart"></i>
+
+                    </div>
+
+                    <h3>
+
+                        Your Favorites
+
+                    </h3>
+
+                    <p>
+
+                        Save products and ideas you love
+
+                        while planning your next celebration.
+
+                    </p>
+
+<a href="customer-wishlist.html" class="dashboard-action">
+
+    View My Wishlist →
+
+</a>
+
+                </div>
+
+                <div class="dashboard-card">
+
+                    <div class="dashboard-icon">
+
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+                    </div>
+
+                    <h3>
+
+                        AI Planning
+
+                    </h3>
+
+                    <p>
+
+                        Get personalized recommendations
+
+                        based on your event.
+
+                    </p>
+
+                    <button
+
+                        type="button"
+
+                        class="dashboard-action"
+
+                        id="dashboardAiBtn"
+
+                    >
+
+                        Plan With AI
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ================= EVENT COORDINATORS ================= -->
+        <section class="home-showcase coordinators-showcase" aria-labelledby="homeCoordinatorsTitle">
+            <div class="showcase-heading">
+                <div>
+                    <span class="section-label">MAKE IT A CELEBRATION</span>
+                    <h2 id="homeCoordinatorsTitle">Meet your event coordinators</h2>
+                    <p>Meet the people who make every celebration feel effortless.</p>
+                </div>
+                <div class="coordinator-heading-actions">
+                    <span class="most-loved-pill"><i class="fa-solid fa-star" aria-hidden="true"></i> Most loved</span>
+                    <button class="showcase-motion-toggle" id="homeCoordinatorPauseBtn" type="button" aria-pressed="false" hidden>Ⅱ Pause coordinators</button>
+                </div>
+            </div>
+            <div class="coordinator-showcase-grid" id="homeCoordinatorCards"></div>
+        </section>
+
+        <dialog class="coordinator-demo-dialog" id="coordinatorDemoDialog" aria-labelledby="coordinatorDemoTitle">
+            <button type="button" class="coordinator-demo-close" id="closeCoordinatorDemo" aria-label="Close">&times;</button>
+            <span class="section-label">DEMO PROFILE</span>
+            <h2 id="coordinatorDemoTitle">Coordinator preview</h2>
+            <p id="coordinatorDemoMessage">This sample profile shows how coordinators will appear on EventBox.</p>
+            <button type="button" class="primary-btn" id="confirmCoordinatorDemo">Got it</button>
+        </dialog>
+
+        <!-- ================= WHY EVENT BOX ================= -->
+
+        <section class="why-section">
+
+            <div class="center-header">
+
+                <span class="section-label">
+
+                    WHY EVENT BOX?
+
+                </span>
+
+                <h2>
+
+                    Everything in One Place
+
+                </h2>
+
+                <p>
+
+                    Less searching. Less stress. More celebrating.
+
+                </p>
+
+            </div>
+
+            <div class="why-grid">
+
+                <div class="why-card">
+
+                    <i class="fa-solid fa-store"></i>
+
+                    <h3>
+
+                        Trusted Providers
+
+                    </h3>
+
+                    <p>
+
+                        Browse products and services from
+
+                        different providers.
+
+                    </p>
+
+                </div>
+
+                <div class="why-card">
+
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+                    <h3>
+
+                        Smart Suggestions
+
+                    </h3>
+
+                    <p>
+
+                        Get personalized ideas for your occasion.
+
+                    </p>
+
+                </div>
+
+                <div class="why-card">
+
+                    <i class="fa-solid fa-gift"></i>
+
+                    <h3>
+
+                        Everything Together
+
+                    </h3>
+
+                    <p>
+
+                        Gifts, cakes, flowers and services
+
+                        in one platform.
+
+                    </p>
+
+                </div>
+
+                <div class="why-card">
+
+                    <i class="fa-regular fa-bell"></i>
+
+                    <h3>
+
+                        Occasion Reminders
+
+                    </h3>
+
+                    <p>
+
+                        Remember the special dates that matter.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ================= CUSTOMER FEEDBACK ================= -->
+        <section class="home-showcase feedback-showcase" aria-labelledby="homeFeedbackTitle">
+            <div class="showcase-heading feedback-heading">
+                <div>
+                    <span class="section-label">KIND WORDS, REAL MOMENTS</span>
+                    <h2 id="homeFeedbackTitle">A little love from our customers</h2>
+                    <p>Every celebration has a story. Here are a few shared by our EventBox community.</p>
+                </div>
+                <div class="feedback-heading-actions">
+                    <button class="showcase-motion-toggle" id="feedbackPauseBtn" type="button" aria-pressed="false" hidden>Ⅱ Pause reviews</button>
+                    <a class="showcase-link" href="customer-feedback.html">Share your feedback <span aria-hidden="true">↗</span></a>
+                </div>
+            </div>
+            <div class="feedback-showcase-grid" id="homeFeedbackCards"></div>
+        </section>
+
+        <!-- ================= CTA ================= -->
+
+        <section class="cta-section">
+
+            <div>
+
+                <span class="section-label">
+
+                    START EXPLORING
+
+                </span>
+
+                <h2>
+
+                    Planning Something Special?
+
+                </h2>
+
+                <p>
+
+                    Find everything you need for your next celebration.
+
+                </p>
+
+            </div>
+
+            <a
+
+                href="customer-categories.html"
+
+                class="cta-btn"
+
+            >
+
+                Explore Categories →
+
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <!-- Brand -->
+
+        <div class="footer-brand">
+
+            <h2>
+
+                <i class="fa-solid fa-gift"></i>
+
+                Event Box
+
+            </h2>
+
+            <p>
+
+                Your one-stop destination for gifts,
+
+                celebrations, and unforgettable moments.
+
+            </p>
+
+        </div>
+
+        <!-- Quick Links -->
+
+        <div class="footer-column">
+
+            <h3>Quick Links</h3>
+
+            <a href="customer-home.html">Home</a>
+
+            <a href="customer-categories.html">Categories</a>
+
+            <a href="customer-how-it-works.html">How It Works</a>
+
+            <a href="customer-about.html">About Us</a>
+
+        </div>
+
+        <!-- Customer Support -->
+
+        <div class="footer-column">
+
+            <h3>Customer Support</h3>
+
+            <a href="customer-contact.html">Contact Us</a>
+
+            <a href="customer-help.html">Help Center</a>
+
+            <a href="customer-refund-cancellation-policy.html">
+
+                Refund & Cancellation
+
+            </a>
+
+        </div>
+
+        <!-- Explore -->
+
+        <div class="footer-column">
+
+            <h3>Explore</h3>
+
+            <a href="customer-ai-recommendation.html">
+
+                AI Gift Suggestions
+
+            </a>
+
+            <a href="customer-reminders.html">
+
+                Occasion Reminders
+
+            </a>
+
+            <a href="customer-subscription.html">
+
+                Subscriptions
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+
+        <p>
+
+            &copy; 2026 Event Box. All rights reserved.
+
+        </p>
+
+    </div>
+
+</footer>
+
+    
+
+
+
+
+<script src="../../js/eventbox-core.js?v=annual-reminders-20261104"></script>
+<script src="../../js/eventbox-marketplace.js?v=1"></script>
+<script src="../../js/eventbox-transactions.js?v=1"></script>
+<script src="../customer.js/customer-home.js?v=ready-packages-20261110"></script>
+<script src="../customer.js/customer-home-showcases.js?v=profile-images-20261104"></script>
+<script src="../customer.js/customer-home-cinematic.js?v=1"></script>
+<script src="../../js/eventbox-brand.js?v=navcompact-20261202"></script>
+<script defer src="../customer.js/glassy-carousel.bundle.js?v=2"></script>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

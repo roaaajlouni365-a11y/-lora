@@ -1,0 +1,28 @@
+Event Box — مشروع تجريبي مع Backend
+
+تشغيل نسخة ASP.NET Core MVC ذات قاعدة بيانات مشتركة:
+1) افتحي مجلد Web في Terminal.
+2) شغّلي: dotnet tool restore
+3) اضبطي إعدادات الجهاز المحلية عبر User Secrets:
+   dotnet user-secrets set "ConnectionStrings:EventBox" "Server=localhost;Database=EventBox_Dev;Trusted_Connection=True;TrustServerCertificate=True"
+   dotnet user-secrets set "DevSeed:Password" "Choose-A-Local-Development-Password!"
+4) شغّلي: dotnet run --launch-profile http
+5) افتحي http://localhost:5115
+
+حسابات التجربة تُنشأ محليًا فقط عند ضبط DevSeed:Password:
+- صاحب المتجر: shopowner@eventbox.local
+- العميل: customer@eventbox.local
+- الإدارة: admin@eventbox.local
+كلمة المرور للحسابات الثلاثة هي القيمة المحلية التي وضعتها في DevSeed:Password.
+
+أول مسار مكتمل للتجربة:
+- صاحب المتجر يضيف منتجًا في Cakes.
+- العميل يضيف المنتج للسلة ويكمل الشراء Cash on Delivery.
+- الطلب يظهر للعميل، ولصاحب المتجر المرتبط بالمنتجات، وللإدارة.
+
+ملاحظات:
+- قاعدة البيانات المحلية: EventBox_Dev على SQL Server.
+- التطبيق يطبق EF migrations عند التشغيل.
+- لا تحفظي كلمات المرور في ملفات المشروع ولا ترفعي User Secrets.
+- مجلدات HTML/JS القديمة تبقى كنسخة Frontend تجريبية مستقلة بتخزين المتصفح؛ نسخة ASP.NET Core موضحة في Web/README.md.
+- أحداث المناسبات والـvenues/coordination وبقية الميزات لم تُنقل بعد إلى Backend.

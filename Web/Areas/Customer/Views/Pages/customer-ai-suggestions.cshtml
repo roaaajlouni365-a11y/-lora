@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<script src="../../js/eventbox-server-bridge.js?v=ns-1-b2"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Event Box | AI Suggestions</title>
+
+    <link
+        rel="stylesheet"
+        href="../customer.css/customer-ai-suggestions.css?v=b2"
+    >
+
+<link rel="stylesheet" href="../customer.css/customer-navbar-clean.css?v=elora-6">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../../Share/eventbox-brand.css?v=navcompact-20261202">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
+    <link rel="stylesheet" href="../customer.css/customer-ai-gifts.css?v=3-b2">
+<link rel="stylesheet" href="../customer.css/customer-navbar-unified.css?v=unified-20261202"></head>
+
+<body>
+
+@await Html.PartialAsync("~/Areas/Customer/Views/Shared/_CustomerNavbar.cshtml")
+
+    <!-- Navbar -->
+    
+
+
+    <main class="gift-ai-page results">
+
+        <div class="gift-state" id="resultsLoading"><div class="loader-ring" aria-hidden="true"><i class="fa-solid fa-gift"></i></div><p>Loading your recommendations…</p></div>
+
+        <div class="gift-state" id="resultsError" hidden>
+            <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+            <h2 id="resultsErrorTitle">We couldn't load your recommendations</h2>
+            <p id="resultsErrorText"></p>
+            <a class="gift-btn primary" href="customer-budget-preferences.html">Start a recommendation</a>
+        </div>
+
+        <div id="resultsContent" hidden>
+            <section class="gift-ai-head result-head">
+                <span class="gift-ai-label" id="sourceLabel"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> AI Gift Recommendations</span>
+                <h1>Gifts picked for your <span id="headOccasion">occasion</span></h1>
+                <p class="result-summary" id="resultSummary"></p>
+                <p class="result-notice" id="resultNotice" hidden></p>
+                <dl class="result-facts">
+                    <div><dt>Occasion</dt><dd id="factOccasion"></dd></div>
+                    <div><dt>Budget</dt><dd id="factBudget"></dd></div>
+                    <div><dt>For</dt><dd id="factFor"></dd></div>
+                    <div><dt>Matches</dt><dd id="factCount"></dd></div>
+                </dl>
+                <p class="result-interests" id="factInterests"></p>
+                <div class="result-actions">
+                    <button type="button" class="gift-btn ghost" id="resultsBackBtn"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back</button>
+                    <a class="gift-btn ghost" href="customer-budget-preferences.html?edit=1"><i class="fa-solid fa-sliders" aria-hidden="true"></i> Edit Preferences</a>
+                    <button type="button" class="gift-btn ghost" id="regenerateBtn"><i class="fa-solid fa-rotate" aria-hidden="true"></i> Generate New Recommendations</button>
+                    <a class="gift-btn ghost" href="customer-categories.html"><i class="fa-solid fa-store" aria-hidden="true"></i> Browse All Gifts</a>
+                </div>
+            </section>
+
+            <section class="gift-results" id="giftResults" aria-label="Recommended gifts"></section>
+
+            <section class="gift-state empty" id="resultsEmpty" hidden>
+                <i class="fa-regular fa-face-smile" aria-hidden="true"></i>
+                <h2>No matching gifts right now</h2>
+                <p id="resultsEmptyText">Try a higher budget, other categories or fewer interests.</p>
+                <a class="gift-btn primary" href="customer-budget-preferences.html?edit=1">Adjust my preferences</a>
+            </section>
+
+            <p class="result-disclaimer">Match scores are the AI's estimate of how well a gift fits your answers, not a guarantee. Prices and stock are checked again when you add to cart and at checkout.</p>
+        </div>
+
+        <div class="gift-loading" id="giftLoading" hidden aria-live="polite">
+            <div class="gift-loading-card">
+                <div class="loader-ring" aria-hidden="true"><i class="fa-solid fa-gift"></i></div>
+                <h2 id="loadingText">Understanding your preferences…</h2>
+                <ol class="loading-steps">
+                    <li data-step="0">Understanding your preferences</li>
+                    <li data-step="1">Finding gifts within your budget</li>
+                    <li data-step="2">Selecting the best matches for you</li>
+                </ol>
+                <p>This usually takes 10–40 seconds.</p>
+            </div>
+        </div>
+
+    </main>
+
+
+    
+
+
+
+
+<script src="../../js/eventbox-core.js?v=billing-1"></script>
+<script src="../../js/eventbox-marketplace.js?v=1-b2"></script>
+<script src="../../js/eventbox-transactions.js?v=booking-2-b2"></script>
+<script src="../customer.js/customer-ai-suggestions.js?v=ai-1-b2"></script>
+  <script src="../../js/eventbox-brand.js?v=navcompact-20261202"></script>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

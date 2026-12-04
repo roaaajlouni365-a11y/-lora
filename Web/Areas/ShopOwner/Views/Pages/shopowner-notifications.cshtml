@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<script src="../../js/eventbox-server-bridge.js?v=ns-1-b2"></script>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Event Box | Notifications</title>
+
+    <link
+        rel="stylesheet"
+        href="../shopowner.css/shopowner-notifications.css?v=nt-8-b2"
+    >
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../shopowner.css/shopowner-sidebar-unified.css?v=hdr-3-b2">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=elora-1">
+<link rel="stylesheet" href="../shopowner.css/shopowner-studio.css?v=1-b2">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
+    <link rel="stylesheet" href="../../Share/eventbox-dashboard-theme.css?v=dusty-1-b2">
+</head>
+
+<body class="shopowner-shell">
+
+    <div class="dashboard-layout">
+
+        <aside class="sidebar">
+  <div class="logo"><h2>Event Box</h2><span>Shop Owner</span></div>
+  <nav class="sidebar-menu sidebar-nav">
+    <a class="nav-item" href="shopowner-dashboard.html"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+    <a class="nav-item" href="shopowner-products.html"><i class="fa-solid fa-box"></i><span>Products</span></a>
+    <a class="nav-item" href="shopowner-inventory.html"><i class="fa-solid fa-warehouse"></i><span>Inventory</span></a>
+    <a class="nav-item" href="shopowner-categories.html"><i class="fa-solid fa-layer-group"></i><span>Categories</span></a>
+    <a class="nav-item" href="shopowner-orders.html"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span></a>
+    <a class="nav-item" href="shopowner-reviews.html"><i class="fa-solid fa-star"></i><span>Reviews</span></a>
+    <a class="nav-item active" href="shopowner-notifications.html" aria-current="page"><i class="fa-solid fa-bell"></i><span>Notifications</span></a>
+    <a class="nav-item" href="shopowner-subscription.html"><i class="fa-solid fa-repeat"></i><span>Subscription</span></a>
+    <a class="nav-item" href="shopowner-profile.html"><i class="fa-solid fa-user"></i><span>Profile</span></a>
+  </nav>
+  <button type="button" id="logoutBtn" class="logout-btn">Logout</button>
+</aside>
+
+
+        <main class="main-content">
+
+            <header class="page-header">
+
+                <div>
+
+                    <span class="section-label">
+                        ACTIVITY CENTER
+                    </span>
+
+                    <h1>
+                        Notifications
+                    </h1>
+
+                    <p>
+                        Stay updated about new orders,
+                        bookings, reviews and account activity.
+                    </p>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="nt-markall-btn"
+                    id="markAllReadBtn"
+                ><i class="fa-solid fa-check" aria-hidden="true"></i> Mark All as Read
+                </button>
+
+            </header>
+
+
+            <!-- STATS -->
+
+            <section class="stats-grid">
+
+                <article><i class="fa-regular fa-bell nt-stat-icon" aria-hidden="true"></i><div>
+
+                    <span>
+                        Total
+                    </span>
+
+                    <strong id="totalNotifications">
+                        0
+                    </strong></div>
+
+                </article>
+
+
+                <article><i class="fa-regular fa-envelope nt-stat-icon" aria-hidden="true"></i><div>
+
+                    <span>
+                        Unread
+                    </span>
+
+                    <strong id="unreadNotifications">
+                        0
+                    </strong></div>
+
+                </article>
+
+
+                <article><i class="fa-solid fa-cart-shopping nt-stat-icon" aria-hidden="true"></i><div>
+
+                    <span>
+                        Orders
+                    </span>
+
+                    <strong id="orderNotifications">
+                        0
+                    </strong></div>
+
+                </article>
+
+
+                <article><i class="fa-regular fa-calendar nt-stat-icon" aria-hidden="true"></i><div>
+
+                    <span>
+                        Bookings
+                    </span>
+
+                    <strong id="bookingNotifications">
+                        0
+                    </strong></div>
+
+                </article>
+
+            </section>
+
+
+            <!-- FILTERS -->
+
+            <section class="nt-split">
+            <section class="notifications-card">
+                <div class="nt-list-head">
+                    <h2>All Notifications (<span id="ntListCount">0</span>)</h2>
+                    <div class="nt-filters">
+                        <button type="button" class="nt-filters-btn" id="ntFiltersBtn" aria-expanded="false" aria-controls="ntFiltersMenu"><i class="fa-solid fa-sliders" aria-hidden="true"></i> Filters <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+                        <div class="nt-filters-menu" id="ntFiltersMenu" hidden>
+                            <label for="statusFilter">Show</label>
+                            <select id="statusFilter">
+                                <option value="all">All Notifications</option>
+                                <option value="unread">Unread</option>
+                                <option value="read">Read</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="toolbar">
+                    <label class="nt-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input type="search" id="notificationSearch" placeholder="Search notifications..."></label>
+                    <select id="typeFilter" hidden aria-hidden="true" tabindex="-1">
+                        <option value="all">All Types</option>
+                        <option value="Order">Orders</option>
+                        <option value="Booking">Bookings</option>
+                        <option value="Review">Reviews</option>
+                        <option value="Subscription">Subscription</option>
+                        <option value="Account">Account</option>
+                    </select>
+                </div>
+                <div class="nt-chips" id="ntChips" role="group" aria-label="Filter by type"></div>
+                <div class="notifications-list" id="notificationsList"></div>
+                <div class="empty-state" id="emptyState">
+                    <h2>No Notifications</h2>
+                    <p>New Event Box activity will appear here.</p>
+                </div>
+            </section>
+
+            <aside class="nt-detail" id="ntDetail" role="dialog" aria-modal="true" aria-labelledby="ntDetailTitle">
+                <div class="nt-detail-empty" id="ntDetailEmpty">
+                    <i class="fa-regular fa-bell" aria-hidden="true"></i>
+                    <p>Select a notification to see its details.</p>
+                </div>
+                <div class="nt-detail-card"><div class="nt-detail-body" id="ntDetailBody" hidden>
+                    <button type="button" class="nt-detail-close" id="ntDetailClose" aria-label="Close details"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+                    <div class="nt-detail-head">
+                        <span class="nt-detail-icon" id="ntDetailIcon"></span>
+                        <div>
+                            <h2 id="ntDetailTitle"></h2>
+                            <p id="ntDetailSubtitle"></p>
+                        </div>
+                    </div>
+                    <div class="nt-detail-meta">
+                        <span><i class="fa-regular fa-calendar" aria-hidden="true"></i> <span id="ntDetailDate"></span></span>
+                        <span class="nt-type" id="ntDetailType"></span>
+                    </div>
+                    <div class="nt-detail-message">
+                        <p id="ntDetailMessage"></p>
+                        <i class="fa-solid fa-clipboard-check" aria-hidden="true"></i>
+                    </div>
+                    <div class="nt-detail-actions">
+                        <button type="button" class="nt-detail-btn" id="ntDetailOpen"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Open</button>
+                        <button type="button" class="nt-detail-btn" id="ntDetailRead"><i class="fa-solid fa-check" aria-hidden="true"></i> Mark as Read</button>
+                        <button type="button" class="nt-detail-btn nt-detail-delete" id="ntDetailDelete" aria-label="Delete notification"><i class="fa-solid fa-trash" aria-hidden="true"></i></button>
+                    </div>
+                </div></div>
+            </aside>
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <div
+        class="toast"
+        id="toast"
+    ></div>
+
+
+    
+
+
+
+
+
+<script src="../../js/eventbox-core.js?v=billing-1"></script>
+<script src="../../js/eventbox-marketplace.js?v=1-b2"></script>
+<script src="../../js/eventbox-transactions.js?v=booking-2-b2"></script>
+<script src="../shopowner.js/shopowner-notifications.js?v=nt-7-b2"></script>
+<script src="../shopowner.js/shopowner-profile-header.js?v=hdr-4-b2"></script>
+<script src="../shopowner.js/shopowner-shell.js?v=mauve-1-b2"></script>
+<script src="../../js/eventbox-brand.js?v=chat-1"></script>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Event Box | Create Account</title>
+
+    <link
+        rel="stylesheet"
+        href="../customer.css/customer-register.css"
+    >
+
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=navcompact-20261202">
+
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=sidebar-797f82">
+</head>
+
+<body>
+    <main class="register-page">
+        <section class="register-card">
+
+            <div class="register-header">
+                <a href="customer-home.html" class="brand">
+                    Event Box
+                </a>
+
+                <span class="section-label">
+                    CREATE ACCOUNT
+                </span>
+
+                <h1>Join Event Box</h1>
+
+                <p>
+                    Create your account and make every celebration
+                    easier to plan.
+                </p>
+            </div>
+
+            <form id="registerForm">
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="firstName">First Name</label>
+
+                        <input
+                            type="text"
+                            id="firstName"
+                            placeholder="Enter first name"
+                        >
+
+                        <small
+                            class="error-message"
+                            id="firstNameError"
+                        ></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lastName">Last Name</label>
+
+                        <input
+                            type="text"
+                            id="lastName"
+                            placeholder="Enter last name"
+                        >
+
+                        <small
+                            class="error-message"
+                            id="lastNameError"
+                        ></small>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="example@email.com"
+                    >
+
+                    <small
+                        class="error-message"
+                        id="emailError"
+                    ></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        placeholder="+962"
+                    >
+
+                    <small
+                        class="error-message"
+                        id="phoneError"
+                    ></small>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="password">Password</label>
+
+                        <div class="password-field">
+                            <input
+                                type="password"
+                                id="password"
+                                placeholder="Create password"
+                            >
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                data-target="password"
+                            >
+                                Show
+                            </button>
+                        </div>
+
+                        <small
+                            class="error-message"
+                            id="passwordError"
+                        ></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">
+                            Confirm Password
+                        </label>
+
+                        <div class="password-field">
+                            <input
+                                type="password"
+                                id="confirmPassword"
+                                placeholder="Repeat password"
+                            >
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                data-target="confirmPassword"
+                            >
+                                Show
+                            </button>
+                        </div>
+
+                        <small
+                            class="error-message"
+                            id="confirmPasswordError"
+                        ></small>
+                    </div>
+                </div>
+
+                <div class="password-requirements">
+                    <span>Password must contain:</span>
+
+                    <ul>
+                        <li id="lengthRule">
+                            At least 8 characters
+                        </li>
+
+                        <li id="uppercaseRule">
+                            One uppercase letter
+                        </li>
+
+                        <li id="numberRule">
+                            One number
+                        </li>
+                    </ul>
+                </div>
+
+                <label class="terms-check">
+                    <input type="checkbox" id="acceptTerms">
+
+                    <span>
+                        I agree to the Event Box account terms.
+                    </span>
+                </label>
+
+                <small
+                    class="error-message"
+                    id="termsError"
+                ></small>
+
+                <div class="form-alert" id="formAlert"></div>
+
+                <button type="submit" class="register-btn">
+                    Create Account
+                </button>
+
+                <p class="login-link">
+                    Already have an account?
+
+                    <a href="customer-login.html">
+                        Sign In
+                    </a>
+                </p>
+            </form>
+
+        </section>
+    </main>
+
+    
+
+
+
+<script src="../../js/eventbox-core.js?v=annual-reminders-20261104"></script>
+<script src="../../js/eventbox-marketplace.js?v=1"></script>
+<script src="../../js/eventbox-transactions.js?v=1"></script>
+<script src="../customer.js/customer-register.js"></script>
+<script src="../../js/eventbox-brand.js?v=navcompact-20261202"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

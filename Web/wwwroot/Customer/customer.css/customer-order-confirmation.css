@@ -1,0 +1,424 @@
+@import url("customer-home.css");
+
+.confirmation-page {
+    min-height: calc(100vh - 82px);
+
+    background: linear-gradient(
+        180deg,
+        #F6E9E5 0%,
+        #F2DFDB 100%
+    );
+
+    padding: 70px 20px 90px;
+}
+
+/* Main Card */
+
+.confirmation-card {
+    max-width: 850px;
+
+    margin: auto;
+
+    background: var(--white);
+
+    border: 1px solid var(--border);
+    border-radius: 28px;
+
+    padding: 50px;
+
+    text-align: center;
+
+    box-shadow:
+        0 18px 50px
+        rgba(112,11,18, 0.08);
+}
+
+/* Success Icon */
+
+.success-icon {
+    width: 85px;
+    height: 85px;
+
+    margin: 0 auto 20px;
+
+    border-radius: 50%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: var(--pink-light);
+    color: var(--pink-main);
+
+    font-size: 38px;
+    font-weight: bold;
+}
+
+/* Header */
+
+.section-label {
+    display: block;
+
+    color: var(--pink-main);
+
+    font-size: 12px;
+    font-weight: bold;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 12px;
+}
+
+.confirmation-card h1 {
+    font-family: "Playfair Display", Georgia, serif;
+
+    font-size: 42px;
+    font-weight: 500;
+
+    margin-bottom: 14px;
+}
+
+.confirmation-message {
+    color: var(--muted);
+
+    font-size: 15px;
+    line-height: 1.7;
+
+    max-width: 600px;
+
+    margin: 0 auto 30px;
+}
+
+/* Order Number */
+
+.order-number-box {
+    background: var(--pink-light);
+
+    border: 1px solid var(--pink-soft);
+
+    border-radius: 16px;
+
+    padding: 20px;
+
+    margin-bottom: 30px;
+}
+
+.order-number-box span {
+    display: block;
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+    margin-bottom: 6px;
+}
+
+.order-number-box strong {
+    color: var(--text);
+
+    font-size: 20px;
+}
+
+/* Order Info */
+
+.order-info-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 15px;
+
+    margin-bottom: 35px;
+}
+
+.order-info-item {
+    background: var(--card);
+
+    border: 1px solid var(--border);
+    border-radius: 14px;
+
+    padding: 18px;
+
+    text-align: left;
+}
+
+.order-info-item span {
+    display: block;
+
+    color: var(--muted);
+
+    font-size: 11px;
+
+    margin-bottom: 7px;
+}
+
+.order-info-item strong {
+    color: var(--text);
+
+    font-size: 14px;
+}
+
+/* Status */
+
+.status {
+    display: inline-block;
+
+    background: var(--pink-light);
+
+    color: var(--pink-main);
+
+    padding: 6px 11px;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+}
+
+/* Products */
+
+.ordered-products {
+    text-align: left;
+
+    margin-bottom: 30px;
+}
+
+.ordered-products h2,
+.delivery-info h2 {
+    font-family: "Playfair Display", Georgia, serif;
+
+    font-size: 24px;
+    font-weight: 500;
+
+    margin-bottom: 18px;
+}
+
+.confirmation-item {
+    display: grid;
+
+    grid-template-columns: 55px 1fr auto;
+
+    gap: 15px;
+
+    align-items: center;
+
+    padding: 15px 0;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.confirmation-item-image {
+    width: 55px;
+    height: 55px;
+
+    border-radius: 11px;
+
+    background: var(--pink-light);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 25px;
+}
+
+.confirmation-item-info h3 {
+    font-size: 14px;
+
+    margin-bottom: 4px;
+}
+
+.confirmation-item-info span {
+    color: var(--muted);
+
+    font-size: 12px;
+}
+
+.confirmation-item-price {
+    color: var(--text);
+
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* Price Summary */
+
+.confirmation-summary {
+    background: var(--card);
+
+    border: 1px solid var(--border);
+    border-radius: 16px;
+
+    padding: 22px;
+
+    margin-bottom: 30px;
+}
+
+.summary-row {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    color: var(--muted);
+
+    font-size: 14px;
+
+    margin-bottom: 15px;
+}
+
+.summary-row strong {
+    color: var(--text);
+}
+
+.summary-divider {
+    height: 1px;
+
+    background: var(--border);
+
+    margin: 18px 0;
+}
+
+.total-row {
+    color: var(--text);
+
+    font-size: 18px;
+}
+
+.total-row strong {
+    font-size: 21px;
+}
+
+/* Delivery */
+
+.delivery-info {
+    text-align: left;
+
+    padding: 25px;
+
+    background: var(--pink-light);
+
+    border-radius: 16px;
+
+    margin-bottom: 30px;
+}
+
+.delivery-info p {
+    color: var(--muted);
+
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Buttons */
+
+.confirmation-actions {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 15px;
+}
+
+.home-btn,
+.shopping-btn,
+.track-order-btn {
+    padding: 14px 25px;
+
+    border-radius: 11px;
+
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+.track-order-btn[hidden] {
+    display: none;
+}
+
+.track-order-btn {
+    background: var(--pink-dark);
+    color: var(--white);
+}
+
+.track-order-btn:hover {
+    background: var(--pink-main);
+    transform: translateY(-2px);
+}
+
+.home-btn {
+    background: var(--pink-main);
+    color: var(--white);
+}
+
+.home-btn:hover {
+    background: var(--pink-dark);
+
+    transform: translateY(-2px);
+}
+
+.shopping-btn {
+    background: var(--white);
+
+    color: var(--pink-main);
+
+    border: 1px solid var(--pink-soft);
+}
+
+.shopping-btn:hover {
+    background: var(--pink-light);
+}
+
+/* Responsive */
+
+@media (max-width: 650px) {
+
+    .confirmation-card {
+        padding: 35px 22px;
+    }
+
+    .confirmation-card h1 {
+        font-size: 34px;
+    }
+
+    .order-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .confirmation-actions {
+        flex-direction: column;
+    }
+
+    .home-btn,
+    .shopping-btn,
+    .track-order-btn {
+        width: 100%;
+
+        text-align: center;
+    }
+
+}
+
+.confirmation-package-label{display:block;margin:5px 0;color:#700B12;font-size:12px;font-weight:700}
+
+/* Readable actions: the global "a:not(.btn)" pink link colour was overriding these button labels
+   (Track This Order rendered pink-on-pink). Primary = white on dark pink; secondary = dark text on light. */
+html body main :is(a.track-order-btn,a.home-btn,a.shopping-btn){display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 24px;border-radius:12px;font:700 14px "DM Sans",Arial,sans-serif;text-decoration:none;transition:background-color .15s,box-shadow .15s,transform .15s}
+html body main a.track-order-btn{background:#700B12;border:1px solid #700B12;color:#FFFFFF!important}
+html body main a.track-order-btn:hover{background:#8C2633;border-color:#8C2633;transform:translateY(-1px)}
+html body main a.home-btn{background:#EAF1F3;border:1px solid #E5D5CE;color:#700B12!important}
+html body main a.home-btn:hover{background:#F2DFDB}
+html body main a.shopping-btn{background:#FFFFFF;border:1px solid #E5D5CE;color:#700B12!important}
+html body main a.shopping-btn:hover{background:#F5F8F9}
+html body main :is(a.track-order-btn,a.home-btn,a.shopping-btn):focus-visible{outline:2px solid #700B12;outline-offset:2px}
+html body main :is(a.track-order-btn,a.home-btn,a.shopping-btn):active{transform:none}
+html body main :is(a.track-order-btn,a.home-btn,a.shopping-btn)[aria-disabled="true"]{opacity:.6;pointer-events:none}
+@media(max-width:650px){html body main :is(a.track-order-btn,a.home-btn,a.shopping-btn){width:100%}}
+html body main :is(a.track-order-btn,a.home-btn,a.shopping-btn){height:46px;min-height:46px;padding:0 24px!important;box-sizing:border-box;line-height:1}
+.payment-result{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 20px;padding:14px 18px;border-radius:12px;font:500 15px "DM Sans",Arial,sans-serif}
+.payment-success{background:#E4F1EA;color:#3E5E34}
+.payment-cancelled,.payment-failed{background:#FBF1DE;color:#8A6420}
+.pay-again-btn{margin-left:auto;background:#700B12;color:#FFFFFF;border:0;border-radius:10px;padding:9px 16px;font:600 14px "DM Sans",Arial,sans-serif;cursor:pointer}
+.pay-again-btn:disabled{opacity:.6}

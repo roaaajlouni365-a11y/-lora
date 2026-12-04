@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="../../js/eventbox-server-bridge.js?v=ns-1-b2"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Analytics | Event Box</title>
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../shopowner.css/shopowner-analytics.css?v=b2"
+    >
+<link rel="stylesheet" href="../shopowner.css/shopowner-sidebar-unified.css?v=hdr-3-b2">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=elora-1">
+<link rel="stylesheet" href="../shopowner.css/shopowner-studio.css?v=1-b2">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
+    <link rel="stylesheet" href="../../Share/eventbox-dashboard-theme.css?v=dusty-1-b2">
+</head>
+
+<body class="shopowner-shell">
+
+    <aside class="sidebar">
+  <div class="logo"><h2>Event Box</h2><span>Shop Owner</span></div>
+  <nav class="sidebar-menu sidebar-nav">
+    <a class="nav-item active" href="shopowner-dashboard.html" aria-current="page"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+    <a class="nav-item" href="shopowner-products.html"><i class="fa-solid fa-box"></i><span>Products</span></a>
+    <a class="nav-item" href="shopowner-inventory.html"><i class="fa-solid fa-warehouse"></i><span>Inventory</span></a>
+    <a class="nav-item" href="shopowner-categories.html"><i class="fa-solid fa-layer-group"></i><span>Categories</span></a>
+    <a class="nav-item" href="shopowner-orders.html"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span></a>
+    <a class="nav-item" href="shopowner-reviews.html"><i class="fa-solid fa-star"></i><span>Reviews</span></a>
+    <a class="nav-item" href="shopowner-notifications.html"><i class="fa-solid fa-bell"></i><span>Notifications</span></a>
+    <a class="nav-item" href="shopowner-subscription.html"><i class="fa-solid fa-repeat"></i><span>Subscription</span></a>
+    <a class="nav-item" href="shopowner-profile.html"><i class="fa-solid fa-user"></i><span>Profile</span></a>
+  </nav>
+  <button type="button" id="logoutBtn" class="logout-btn">Logout</button>
+</aside>
+
+
+    <main class="main-content">
+
+        <header class="top-header">
+
+            <div>
+                <h1>Analytics</h1>
+
+                <p>
+                    Track your shop performance, sales and customer activity.
+                </p>
+            </div>
+
+
+            <div class="header-right">
+
+                <select id="periodFilter">
+                    <option value="7">Last 7 Days</option>
+                    <option value="30" selected>Last 30 Days</option>
+                    <option value="90">Last 3 Months</option>
+                    <option value="365">This Year</option>
+                </select>
+
+
+                <div class="owner-info">
+
+                    <a
+                        href="shopowner-notifications.html"
+                        class="notification"
+                    >
+                        <i class="fa-regular fa-bell"></i>
+                        <span>2</span>
+                    </a>
+
+                    <div class="owner-avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+
+                    <div>
+                        <h4 id="ownerName">
+                            Shop Owner
+                        </h4>
+
+                        <p>Vendor</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-coins"></i>
+                    </div>
+
+                    <span class="trend positive">
+                        <i class="fa-solid fa-arrow-trend-up"></i>
+                        12.5%
+                    </span>
+
+                </div>
+
+                <p>Total Revenue</p>
+
+                <h3 id="totalRevenue">
+                    JD 0.00
+                </h3>
+
+                <span class="stat-note">
+                    From completed sales
+                </span>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                    </div>
+
+                    <span class="trend positive">
+                        <i class="fa-solid fa-arrow-trend-up"></i>
+                        8.2%
+                    </span>
+
+                </div>
+
+                <p>Total Orders</p>
+
+                <h3 id="totalOrders">
+                    0
+                </h3>
+
+                <span class="stat-note">
+                    Product purchases
+                </span>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-calendar-check"></i>
+                    </div>
+
+                    <span class="trend positive">
+                        <i class="fa-solid fa-arrow-trend-up"></i>
+                        5.4%
+                    </span>
+
+                </div>
+
+                <p>Total Bookings</p>
+
+                <h3 id="totalBookings">
+                    0
+                </h3>
+
+                <span class="stat-note">
+                    Service reservations
+                </span>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+
+                    <span class="trend positive">
+                        <i class="fa-solid fa-arrow-trend-up"></i>
+                        9.1%
+                    </span>
+
+                </div>
+
+                <p>Customers</p>
+
+                <h3 id="totalCustomers">
+                    0
+                </h3>
+
+                <span class="stat-note">
+                    Unique customers
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <section class="analytics-grid">
+
+            <div class="card revenue-card">
+
+                <div class="card-header">
+
+                    <div>
+                        <h2>Revenue Overview</h2>
+
+                        <p>
+                            Revenue performance over time.
+                        </p>
+                    </div>
+
+                    <div class="chart-total">
+
+                        <span>Period Revenue</span>
+
+                        <strong id="periodRevenue">
+                            JD 0.00
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="revenue-chart"
+                    id="revenueChart"
+                >
+                </div>
+
+            </div>
+
+
+            <div class="card performance-card">
+
+                <div class="card-header">
+
+                    <div>
+                        <h2>Sales Performance</h2>
+
+                        <p>
+                            Orders compared with bookings.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="performance-content">
+
+                    <div class="donut-chart">
+
+                        <div
+                            class="donut"
+                            id="salesDonut"
+                        >
+                            <div class="donut-center">
+
+                                <strong id="totalSalesCount">
+                                    0
+                                </strong>
+
+                                <span>Total</span>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="legend">
+
+                        <div class="legend-item">
+
+                            <span class="legend-color orders-color"></span>
+
+                            <div>
+                                <span>Orders</span>
+                                <strong id="ordersPercentage">
+                                    0%
+                                </strong>
+                            </div>
+
+                        </div>
+
+
+                        <div class="legend-item">
+
+                            <span class="legend-color bookings-color"></span>
+
+                            <div>
+                                <span>Bookings</span>
+                                <strong id="bookingsPercentage">
+                                    0%
+                                </strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="lower-grid">
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <div>
+                        <h2>Top Products</h2>
+
+                        <p>
+                            Best performing products by sales.
+                        </p>
+                    </div>
+
+                    <a href="shopowner-products.html">
+                        View Products
+                    </a>
+
+                </div>
+
+
+                <div
+                    class="ranking-list"
+                    id="topProductsList"
+                >
+                </div>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <div>
+                        <h2>Top Services</h2>
+
+                        <p>
+                            Most booked services.
+                        </p>
+                    </div>
+
+                    <a href="shopowner-services.html">
+                        View Services
+                    </a>
+
+                </div>
+
+
+                <div
+                    class="ranking-list"
+                    id="topServicesList"
+                >
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="bottom-grid">
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <div>
+                        <h2>Customer Overview</h2>
+
+                        <p>
+                            Customer distribution by type.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="customer-bars">
+
+                    <div class="customer-bar-item">
+
+                        <div class="bar-title">
+                            <span>New Customers</span>
+                            <strong id="newCustomersValue">0</strong>
+                        </div>
+
+                        <div class="progress">
+                            <div
+                                class="progress-fill"
+                                id="newCustomersBar"
+                            ></div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="customer-bar-item">
+
+                        <div class="bar-title">
+                            <span>Returning Customers</span>
+                            <strong id="returningCustomersValue">0</strong>
+                        </div>
+
+                        <div class="progress">
+                            <div
+                                class="progress-fill"
+                                id="returningCustomersBar"
+                            ></div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="customer-bar-item">
+
+                        <div class="bar-title">
+                            <span>VIP Customers</span>
+                            <strong id="vipCustomersValue">0</strong>
+                        </div>
+
+                        <div class="progress">
+                            <div
+                                class="progress-fill"
+                                id="vipCustomersBar"
+                            ></div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <div>
+                        <h2>Performance Summary</h2>
+
+                        <p>
+                            Key shop performance indicators.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="summary-list">
+
+                    <div class="summary-row">
+
+                        <div>
+                            <i class="fa-solid fa-receipt"></i>
+                            Average Order Value
+                        </div>
+
+                        <strong id="averageOrderValue">
+                            JD 0.00
+                        </strong>
+
+                    </div>
+
+
+                    <div class="summary-row">
+
+                        <div>
+                            <i class="fa-solid fa-calendar-check"></i>
+                            Average Booking Value
+                        </div>
+
+                        <strong id="averageBookingValue">
+                            JD 0.00
+                        </strong>
+
+                    </div>
+
+
+                    <div class="summary-row">
+
+                        <div>
+                            <i class="fa-solid fa-star"></i>
+                            Average Rating
+                        </div>
+
+                        <strong id="averageRating">
+                            0.0
+                        </strong>
+
+                    </div>
+
+
+                    <div class="summary-row">
+
+                        <div>
+                            <i class="fa-solid fa-ticket"></i>
+                            Coupon Usage
+                        </div>
+
+                        <strong id="couponUsage">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    
+
+
+
+
+
+
+<script src="../../js/eventbox-core.js?v=billing-1"></script>
+<script src="../../js/eventbox-marketplace.js?v=1-b2"></script>
+<script src="../../js/eventbox-transactions.js?v=booking-2-b2"></script>
+<script src="../shopowner.js/shopowner-analytics.js?v=b2"></script>
+<script src="../shopowner.js/shopowner-profile-header.js?v=1-b2"></script>
+<script src="../shopowner.js/shopowner-shell.js?v=mauve-1-b2"></script>
+<script src="../../js/eventbox-brand.js?v=chat-1"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

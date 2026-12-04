@@ -1,0 +1,659 @@
+:root {
+    --bg: #FFF9F7;
+    --powder: #F7E8EC;
+    --text: #5E524B;
+    --muted: #7E6F67;
+    --accent: #D08A9B;
+    --accent-dark: #B96F82;
+    --border: #EADFE0;
+    --white: #FFFFFF;
+    --success: #68846F;
+    --warning: #B68A52;
+    --danger: #B85363;
+    --info: #6D7E98;
+}
+
+
+* {
+    box-sizing: border-box;
+}
+
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+
+.navbar {
+    min-height: 88px;
+    padding: 0 5%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 25px;
+
+    background: var(--white);
+
+    border-bottom: 1px solid var(--border);
+
+    position: sticky;
+    top: 0;
+
+    z-index: 100;
+}
+
+
+.logo {
+    color: var(--text);
+    text-decoration: none;
+
+    font-family: Georgia, serif;
+    font-size: 27px;
+    font-weight: 700;
+}
+
+
+.nav-links,
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+
+.nav-links a,
+.nav-actions a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 14px;
+}
+
+
+.nav-links a:hover,
+.nav-actions a:hover {
+    color: var(--accent-dark);
+}
+
+
+.details-header {
+    padding: 60px 8%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 30px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #FFF9F7,
+            #F4E3E7
+        );
+}
+
+
+.back-link {
+    display: inline-block;
+
+    margin-bottom: 25px;
+
+    color: var(--muted);
+
+    text-decoration: none;
+
+    font-size: 13px;
+}
+
+
+.section-label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: var(--accent-dark);
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    letter-spacing: 3px;
+}
+
+
+.details-header h1 {
+    margin: 0 0 8px;
+
+    font-family: Georgia, serif;
+
+    font-size: 45px;
+
+    font-weight: 500;
+}
+
+
+.details-header p {
+    margin: 0;
+
+    color: var(--muted);
+}
+
+
+.status-badge {
+    padding: 9px 16px;
+
+    border-radius: 25px;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    text-transform: capitalize;
+}
+
+
+.status-pending {
+    background: rgba(182, 138, 82, 0.12);
+    color: var(--warning);
+}
+
+
+.status-confirmed {
+    background: rgba(109, 126, 152, 0.12);
+    color: var(--info);
+}
+
+
+.status-completed {
+    background: rgba(104, 132, 111, 0.12);
+    color: var(--success);
+}
+
+
+.status-cancelled {
+    background: rgba(184, 83, 99, 0.1);
+    color: var(--danger);
+}
+
+
+.status-reschedule-requested {
+    background: var(--powder);
+    color: var(--accent-dark);
+}
+
+
+.booking-layout {
+    width: min(1180px, 90%);
+
+    margin: 60px auto 100px;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        340px;
+
+    gap: 28px;
+
+    align-items: start;
+}
+
+
+.left-column {
+    display: grid;
+    gap: 22px;
+}
+
+
+.right-column {
+    display: grid;
+    gap: 22px;
+
+    position: sticky;
+    top: 110px;
+}
+
+
+.card,
+.actions-card,
+.provider-card {
+    padding: 30px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 20px;
+
+    background: var(--white);
+}
+
+
+.card h2,
+.actions-card h2 {
+    margin: 0 0 22px;
+
+    font-family: Georgia, serif;
+
+    font-size: 27px;
+
+    font-weight: 500;
+}
+
+
+.card-heading {
+    margin-bottom: 25px;
+}
+
+
+.card-heading h2 {
+    margin: 0;
+}
+
+
+.info-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 22px;
+}
+
+
+.info-item {
+    padding-bottom: 15px;
+
+    border-bottom:
+        1px solid
+        var(--border);
+}
+
+
+.info-item.full {
+    grid-column: 1 / -1;
+}
+
+
+.info-item span {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: var(--muted);
+
+    font-size: 12px;
+}
+
+
+.info-item strong {
+    font-size: 14px;
+
+    line-height: 1.6;
+}
+
+
+.actions-card p {
+    margin: 0 0 22px;
+
+    color: var(--muted);
+
+    line-height: 1.6;
+
+    font-size: 14px;
+}
+
+
+.primary-btn,
+.secondary-btn,
+.danger-btn {
+    width: 100%;
+
+    margin-bottom: 10px;
+
+    padding: 13px 18px;
+
+    border-radius: 11px;
+
+    cursor: pointer;
+
+    font-weight: 700;
+
+    border: 0;
+}
+
+
+.primary-btn {
+    background: var(--accent);
+    color: var(--white);
+}
+
+
+.primary-btn:hover {
+    background: var(--accent-dark);
+}
+
+
+.secondary-btn {
+    background: var(--white);
+
+    border: 1px solid var(--border);
+
+    color: var(--text);
+}
+
+
+.secondary-btn:hover {
+    background: var(--powder);
+}
+
+
+.danger-btn {
+    background: rgba(184, 83, 99, 0.1);
+
+    color: var(--danger);
+}
+
+
+.danger-btn:hover {
+    background: var(--danger);
+    color: var(--white);
+}
+
+
+.provider-card h3 {
+    margin: 0 0 10px;
+
+    font-family: Georgia, serif;
+
+    font-size: 24px;
+}
+
+
+.provider-card p {
+    color: var(--muted);
+
+    line-height: 1.6;
+
+    font-size: 14px;
+}
+
+
+.provider-card a {
+    color: var(--accent-dark);
+
+    text-decoration: none;
+
+    font-weight: 700;
+
+    font-size: 14px;
+}
+
+
+/* MODAL */
+
+.modal-overlay {
+    position: fixed;
+
+    inset: 0;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background:
+        rgba(45, 35, 33, 0.42);
+
+    z-index: 500;
+}
+
+
+.modal-overlay.show {
+    display: flex;
+}
+
+
+.modal-card {
+    width: min(480px, 100%);
+
+    padding: 32px;
+
+    border-radius: 22px;
+
+    background: var(--white);
+}
+
+
+.modal-card h2 {
+    margin: 0 0 10px;
+
+    font-family: Georgia, serif;
+
+    font-size: 30px;
+
+    text-align: center;
+}
+
+
+.modal-card > p {
+    margin: 0 0 24px;
+
+    color: var(--muted);
+
+    line-height: 1.6;
+
+    text-align: center;
+}
+
+
+.modal-card textarea,
+.modal-field input {
+    width: 100%;
+
+    padding: 12px 13px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 10px;
+
+    outline: none;
+
+    background: var(--bg);
+
+    color: var(--text);
+}
+
+
+.modal-card textarea {
+    min-height: 100px;
+
+    resize: vertical;
+}
+
+
+.modal-field {
+    margin-bottom: 17px;
+}
+
+
+.modal-field label {
+    display: block;
+
+    margin-bottom: 7px;
+
+    font-size: 13px;
+
+    font-weight: 700;
+}
+
+
+.modal-actions {
+    margin-top: 22px;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 10px;
+}
+
+
+.modal-actions button {
+    margin: 0;
+}
+
+
+.modal-error {
+    display: block;
+
+    min-height: 15px;
+
+    margin-top: 6px;
+
+    color: var(--danger);
+
+    font-size: 12px;
+}
+
+
+/* NOT FOUND */
+
+.not-found {
+    display: none;
+
+    width: min(600px, 90%);
+
+    margin: 100px auto;
+
+    text-align: center;
+}
+
+
+.not-found h2 {
+    margin: 0 0 12px;
+
+    font-family: Georgia, serif;
+
+    font-size: 36px;
+}
+
+
+.not-found p {
+    margin: 0 0 25px;
+
+    color: var(--muted);
+}
+
+
+.primary-link {
+    display: inline-block;
+
+    padding: 13px 22px;
+
+    border-radius: 11px;
+
+    background: var(--accent);
+
+    color: var(--white);
+
+    text-decoration: none;
+
+    font-weight: 700;
+}
+
+
+/* TOAST */
+
+.toast {
+    position: fixed;
+
+    right: 25px;
+    bottom: 25px;
+
+    padding: 14px 18px;
+
+    border-radius: 11px;
+
+    background: var(--text);
+
+    color: var(--white);
+
+    opacity: 0;
+
+    transform: translateY(15px);
+
+    pointer-events: none;
+
+    transition: 0.25s;
+
+    z-index: 600;
+}
+
+
+.toast.show {
+    opacity: 1;
+
+    transform: translateY(0);
+}
+
+
+@media (max-width: 950px) {
+
+    .nav-links {
+        display: none;
+    }
+
+
+    .booking-layout {
+        grid-template-columns: 1fr;
+    }
+
+
+    .right-column {
+        position: static;
+    }
+
+}
+
+
+@media (max-width: 650px) {
+
+    .nav-actions a:not(:last-child) {
+        display: none;
+    }
+
+
+    .details-header {
+        align-items: flex-start;
+
+        flex-direction: column;
+    }
+
+
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    .info-item.full {
+        grid-column: auto;
+    }
+
+
+    .modal-actions {
+        grid-template-columns: 1fr;
+    }
+
+}

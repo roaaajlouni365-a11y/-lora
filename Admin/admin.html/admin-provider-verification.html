@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Shop Owner Verification | Event Box Admin</title>
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../admin.css/admin-provider-verification.css"
+    >
+<link rel="stylesheet" href="../admin.css/admin-shell.css?v=1">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=9">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=sidebar-797f82">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+  <div class="logo sidebar-logo"><h2>Event Box</h2><span>Admin Panel</span></div>
+  <nav class="sidebar-menu sidebar-nav">
+    <a class="nav-item" href="admin-dashboard.html"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+    <a class="nav-item" href="admin-customers.html"><i class="fa-solid fa-users"></i><span>Customers</span></a>
+    <a class="nav-item" href="admin-providers.html?view=shop-owners"><i class="fa-solid fa-shop"></i><span>Shop Owners</span></a>
+    <a class="nav-item" href="admin-products.html"><i class="fa-solid fa-box"></i><span>Products</span></a>
+    <a class="nav-item" href="admin-services.html"><i class="fa-solid fa-bell-concierge"></i><span>Services</span></a>
+    <a class="nav-item" href="admin-orders.html"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span></a>
+    <a class="nav-item" href="admin-bookings.html"><i class="fa-solid fa-calendar-check"></i><span>Bookings</span></a>
+    <a class="nav-item" href="admin-payments.html"><i class="fa-solid fa-credit-card"></i><span>Payments</span></a>
+    <a class="nav-item" href="admin-analytics.html"><i class="fa-solid fa-chart-line"></i><span>Analytics</span></a>
+    <a class="nav-item" href="admin-subscriptions.html"><i class="fa-solid fa-repeat"></i><span>Subscriptions</span></a>
+    <a class="nav-item" href="admin-profile.html"><i class="fa-solid fa-user-shield"></i><span>Profile</span></a>
+    <a class="nav-item" href="admin-settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+  </nav>
+  <button type="button" class="logout-btn" id="logoutBtn"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</button>
+</aside>
+
+
+    <main class="main-content">
+
+        <header class="top-header">
+
+            <div class="header-left">
+
+                <a
+                    href="admin-providers.html?view=shop-owners"
+                    class="back-btn"
+                >
+                    <i class="fa-solid fa-arrow-left"></i>
+                </a>
+
+                <div>
+                    <h1>Shop Owner Verification</h1>
+
+                    <p>
+                        Review shop owner applications and approve or reject verification requests.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="header-admin">
+
+                <a
+                    href="admin-notifications.html"
+                    class="notification"
+                >
+                    <i class="fa-regular fa-bell"></i>
+                    <span>3</span>
+                </a>
+
+                <div class="admin-avatar-small">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+
+                <div>
+                    <h4 id="headerAdminName">
+                        Administrator
+                    </h4>
+
+                    <p>Super Admin</p>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-hourglass-half"></i>
+                </div>
+
+                <div>
+                    <p>Pending Review</p>
+                    <h3 id="pendingCount">0</h3>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+
+                <div>
+                    <p>Verified</p>
+                    <h3 id="verifiedCount">0</h3>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-circle-xmark"></i>
+                </div>
+
+                <div>
+                    <p>Rejected</p>
+                    <h3 id="rejectedCount">0</h3>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-store"></i>
+                </div>
+
+                <div>
+                    <p>Total Shop Owners</p>
+                    <h3 id="totalProviders">0</h3>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="verification-section">
+
+            <div class="section-header">
+
+                <div>
+                    <h2>Verification Requests</h2>
+
+                    <p>
+                        Review shop owner information before making a decision.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="toolbar">
+
+                <div class="search-box">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="text"
+                        id="providerSearch"
+                        placeholder="Search shop owner, owner, email or ID..."
+                    >
+
+                </div>
+
+
+                <select id="verificationFilter">
+
+                    <option value="All">
+                        All Verification
+                    </option>
+
+                    <option value="Pending">
+                        Pending
+                    </option>
+
+                    <option value="Verified">
+                        Verified
+                    </option>
+
+                    <option value="Rejected">
+                        Rejected
+                    </option>
+
+                </select>
+
+
+                <select id="typeFilter">
+
+                    <option value="All">
+                        All Business Types
+                    </option>
+
+                    <option value="Gift Shop">
+                        Gift Shop
+                    </option>
+
+                    <option value="Cake Shop">
+                        Cake Shop
+                    </option>
+
+                    <option value="Venue">
+                        Venue
+                    </option>
+
+                    <option value="Event Coordinator">
+                        Event Coordinator
+                    </option>
+
+                    <option value="Handcraft">
+                        Handcraft
+                    </option>
+
+                    <option value="Photographer">
+                        Photographer
+                    </option>
+
+                    <option value="Other">
+                        Other
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div
+                class="verification-list"
+                id="verificationList"
+            >
+            </div>
+
+
+            <div
+                class="empty-state"
+                id="emptyState"
+            >
+
+                <i class="fa-solid fa-user-check"></i>
+
+                <h3>No Verification Requests</h3>
+
+                <p>
+                    No shop owners match the selected filters.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <div
+        class="modal-overlay"
+        id="detailsModal"
+    >
+
+        <div class="modal">
+
+            <div class="modal-header">
+
+                <div>
+                    <h2>Shop Owner Verification</h2>
+
+                    <p id="modalProviderId">
+                        Shop Owner #-
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    class="close-btn"
+                    id="closeDetailsModal"
+                >
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+            </div>
+
+
+            <div class="provider-summary">
+
+                <div
+                    class="provider-avatar"
+                    id="modalAvatar"
+                >
+                    EB
+                </div>
+
+                <div>
+                    <h3 id="modalBusinessName">
+                        Business Name
+                    </h3>
+
+                    <p id="modalOwnerName">
+                        Owner
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="details-grid">
+
+                <div class="detail-box">
+                    <span>Business Type</span>
+                    <strong id="modalBusinessType">-</strong>
+                </div>
+
+                <div class="detail-box">
+                    <span>Category</span>
+                    <strong id="modalCategory">-</strong>
+                </div>
+
+                <div class="detail-box">
+                    <span>Email</span>
+                    <strong id="modalEmail">-</strong>
+                </div>
+
+                <div class="detail-box">
+                    <span>Phone</span>
+                    <strong id="modalPhone">-</strong>
+                </div>
+
+                <div class="detail-box">
+                    <span>City</span>
+                    <strong id="modalCity">-</strong>
+                </div>
+
+                <div class="detail-box">
+                    <span>Joined</span>
+                    <strong id="modalJoined">-</strong>
+                </div>
+
+            </div>
+
+
+            <div class="address-box">
+
+                <span>Business Address</span>
+
+                <p id="modalAddress">
+                    -
+                </p>
+
+            </div>
+
+
+            <div class="description-box">
+
+                <span>Business Description</span>
+
+                <p id="modalDescription">
+                    -
+                </p>
+
+            </div>
+
+
+            <div class="verification-status-box">
+
+                <span>Current Verification Status</span>
+
+                <strong
+                    class="verification-badge"
+                    id="modalVerificationStatus"
+                >
+                    Pending
+                </strong>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="verificationNote">
+                    Verification Note
+                </label>
+
+                <textarea
+                    id="verificationNote"
+                    rows="4"
+                    maxlength="400"
+                    placeholder="Add an internal note or rejection reason..."
+                ></textarea>
+
+            </div>
+
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="reject-btn"
+                    id="rejectBtn"
+                >
+                    <i class="fa-solid fa-xmark"></i>
+                    Reject
+                </button>
+
+                <button
+                    type="button"
+                    class="approve-btn"
+                    id="approveBtn"
+                >
+                    <i class="fa-solid fa-check"></i>
+                    Approve
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div
+        class="toast"
+        id="toast"
+    >
+        <i class="fa-solid fa-circle-check"></i>
+
+        <span id="toastMessage">
+            Shop Owner updated.
+        </span>
+    </div>
+
+
+    
+
+
+
+
+<script src="../../js/eventbox-core.js?v=popup-20261103"></script>
+<script src="../../js/eventbox-marketplace.js?v=1"></script>
+<script src="../../js/eventbox-transactions.js?v=1"></script>
+<script src="../admin.js/admin-provider-verification.js"></script>
+<script src="../admin.js/admin-shell.js?v=admin-notification-badge-20261105"></script>
+<script src="../../js/eventbox-brand.js?v=5"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

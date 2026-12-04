@@ -1,0 +1,282 @@
+@import url("customer-home.css");
+
+.suggestions-page {
+    min-height: calc(100vh - 82px);
+    background: var(--bg);
+    padding-bottom: 80px;
+}
+
+/* Header */
+
+.suggestions-header {
+    text-align: center;
+    max-width: 760px;
+    margin: auto;
+    padding: 65px 20px 35px;
+}
+
+.suggestions-header .section-label,
+.section-top .section-label {
+    display: block;
+    color: var(--pink-main);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.suggestions-header h1 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 46px;
+    font-weight: 500;
+    margin-bottom: 14px;
+}
+
+.suggestions-header p {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* Preferences Summary */
+
+.preferences-summary {
+    max-width: 1100px;
+    margin: 0 auto 50px;
+    padding: 20px 25px;
+
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.summary-item {
+    text-align: center;
+    padding: 8px;
+}
+
+.summary-item span {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 7px;
+}
+
+.summary-item strong {
+    color: var(--text);
+    font-size: 15px;
+}
+
+/* Suggestions Container */
+
+.suggestions-container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 25px;
+}
+
+.section-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 20px;
+
+    margin-bottom: 28px;
+}
+
+.section-top h2 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 32px;
+    font-weight: 500;
+}
+
+/* Change Preferences Button */
+
+.change-btn {
+    padding: 12px 18px;
+
+    background: var(--white);
+    color: var(--pink-main);
+
+    border: 1px solid var(--pink-soft);
+    border-radius: 11px;
+
+    font-weight: bold;
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.change-btn:hover {
+    background: var(--pink-light);
+}
+
+/* Suggestions Grid */
+
+.suggestions-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+/* Product Card */
+
+.suggestion-card {
+    position: relative;
+
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+
+    padding: 18px;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.suggestion-card:hover {
+    transform: translateY(-6px);
+
+    box-shadow:
+        0 16px 35px
+        rgba(112,11,18, 0.10);
+}
+
+/* Product Image */
+
+.product-image {
+    height: 230px;
+
+    background: var(--pink-light);
+    border-radius: 17px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 80px;
+
+    margin-bottom: 20px;
+}
+
+/* Match Badge */
+
+.match-badge {
+    display: inline-block;
+
+    padding: 7px 11px;
+
+    background: var(--pink-soft);
+    color: var(--text);
+
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: bold;
+
+    margin-bottom: 14px;
+}
+
+/* Text */
+
+.suggestion-card h3 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 23px;
+    font-weight: 500;
+
+    margin-bottom: 10px;
+}
+
+.reason {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+
+    min-height: 72px;
+}
+
+/* Footer */
+
+.product-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 12px;
+
+    margin-top: 20px;
+}
+
+.price {
+    color: var(--text);
+    font-size: 18px;
+}
+
+/* View Product Button */
+
+.view-product-btn {
+    padding: 11px 16px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: var(--pink-main);
+    color: var(--white);
+
+    font-size: 13px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.view-product-btn:hover {
+    background: var(--pink-dark);
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+
+    .suggestions-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .preferences-summary {
+        grid-template-columns: repeat(2, 1fr);
+        margin-left: 20px;
+        margin-right: 20px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .suggestions-header h1 {
+        font-size: 36px;
+    }
+
+    .suggestions-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .preferences-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .section-top {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .change-btn {
+        width: 100%;
+    }
+
+}

@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Event Box | Subscription</title>
+
+    <link
+        rel="stylesheet"
+        href="../shopowner.css/shopowner-subscription.css"
+    >
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../shopowner.css/shopowner-sidebar-unified.css?v=active-blush-20261120">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=9">
+<link rel="stylesheet" href="../shopowner.css/shopowner-studio.css?v=1">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=sidebar-797f82">
+</head>
+
+<body class="shopowner-shell">
+
+    <div class="dashboard-layout">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+  <div class="logo"><h2>Event Box</h2><span>Shop Owner</span></div>
+  <nav class="sidebar-menu sidebar-nav">
+    <a class="nav-item" href="shopowner-dashboard.html"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+    <a class="nav-item" href="shopowner-products.html"><i class="fa-solid fa-box"></i><span>Products</span></a>
+    <a class="nav-item" href="shopowner-inventory.html"><i class="fa-solid fa-warehouse"></i><span>Inventory</span></a>
+    <a class="nav-item" href="shopowner-categories.html"><i class="fa-solid fa-layer-group"></i><span>Categories</span></a>
+    <a class="nav-item" href="shopowner-orders.html"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span></a>
+    <a class="nav-item" href="shopowner-reviews.html"><i class="fa-solid fa-star"></i><span>Reviews</span></a>
+    <a class="nav-item" href="shopowner-notifications.html"><i class="fa-solid fa-bell"></i><span>Notifications</span></a>
+    <a class="nav-item active" href="shopowner-subscription.html" aria-current="page"><i class="fa-solid fa-repeat"></i><span>Subscription</span></a>
+    <a class="nav-item" href="shopowner-profile.html"><i class="fa-solid fa-user"></i><span>Profile</span></a>
+  </nav>
+  <button type="button" id="logoutBtn" class="logout-btn">Logout</button>
+</aside>
+
+
+        <!-- MAIN -->
+
+        <main class="main-content">
+
+            <header class="page-header">
+
+                <div>
+
+                    <span class="section-label">
+                        PROVIDER SUBSCRIPTION
+                    </span>
+
+                    <h1>
+                        Subscription
+                    </h1>
+
+                    <p>
+                        Manage your Event Box provider subscription
+                        and keep your store active on the platform.
+                    </p>
+
+                </div>
+
+            </header>
+
+
+            <!-- CURRENT STATUS -->
+
+            <section
+                class="subscription-status-card"
+                id="subscriptionStatusCard"
+            >
+
+                <div>
+
+                    <span class="section-label">
+                        CURRENT STATUS
+                    </span>
+
+                    <h2 id="currentPlanName">
+                        No Active Subscription
+                    </h2>
+
+                    <p id="currentPlanDescription">
+                        Select a billing option below to continue
+                        your provider activation.
+                    </p>
+
+                </div>
+
+
+                <span
+                    class="status-badge"
+                    id="subscriptionStatus"
+                >
+                    Not Active
+                </span>
+
+            </section>
+
+
+            <!-- ACTIVE SUBSCRIPTION DETAILS -->
+
+            <section
+                class="current-plan-card"
+                id="currentPlanCard"
+            >
+
+                <div class="plan-detail">
+
+                    <span>
+                        Billing Cycle
+                    </span>
+
+                    <strong id="currentBillingCycle">
+                        —
+                    </strong>
+
+                </div>
+
+
+                <div class="plan-detail">
+
+                    <span>
+                        Started
+                    </span>
+
+                    <strong id="subscriptionStartDate">
+                        —
+                    </strong>
+
+                </div>
+
+
+                <div class="plan-detail">
+
+                    <span>
+                        Renewal / End Date
+                    </span>
+
+                    <strong id="subscriptionEndDate">
+                        —
+                    </strong>
+
+                </div>
+
+
+                <div class="plan-detail">
+
+                    <span>
+                        Auto Renewal
+                    </span>
+
+                    <strong id="autoRenewStatus">
+                        —
+                    </strong>
+
+                </div>
+
+            </section>
+
+
+            <!-- PLAN -->
+
+            <section class="plan-section">
+
+                <div class="section-heading">
+
+                    <span class="section-label">
+                        SELECT BILLING
+                    </span>
+
+                    <h2>
+                        Provider Subscription
+                    </h2>
+
+                    <p>
+                        Choose how you want your Event Box
+                        provider subscription to be billed.
+                    </p>
+
+                </div>
+
+
+                <div class="billing-grid">
+
+                    <!-- MONTHLY -->
+
+                    <article
+                        class="billing-card selected"
+                        data-cycle="Monthly"
+                    >
+
+                        <div class="radio-circle"></div>
+
+                        <span class="billing-label">
+                            MONTHLY
+                        </span>
+
+                        <h3>
+                            Monthly Billing
+                        </h3>
+
+                        <p>
+                            Continue your provider access
+                            one month at a time.
+                        </p>
+
+                        <div class="price-note">
+                            Price confirmed at payment
+                        </div>
+
+                    </article>
+
+
+                    <!-- YEARLY -->
+
+                    <article
+                        class="billing-card"
+                        data-cycle="Yearly"
+                    >
+
+                        <div class="radio-circle"></div>
+
+                        <span class="billing-label">
+                            YEARLY
+                        </span>
+
+                        <h3>
+                            Annual Billing
+                        </h3>
+
+                        <p>
+                            Keep your provider account active
+                            for a yearly billing period.
+                        </p>
+
+                        <div class="price-note">
+                            Price confirmed at payment
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- FEATURES -->
+
+            <section class="features-card">
+
+                <span class="section-label">
+                    PROVIDER ACCESS
+                </span>
+
+                <h2>
+                    Included With Provider Access
+                </h2>
+
+
+                <div class="features-grid">
+
+                    <div class="feature-item">
+
+                        <strong>
+                            Product Management
+                        </strong>
+
+                        <p>
+                            Add and manage products
+                            available to customers.
+                        </p>
+
+                    </div>
+
+
+                    <div class="feature-item">
+
+                        <strong>
+                            Service Bookings
+                        </strong>
+
+                        <p>
+                            Offer services and manage
+                            customer booking requests.
+                        </p>
+
+                    </div>
+
+
+                    <div class="feature-item">
+
+                        <strong>
+                            Order Management
+                        </strong>
+
+                        <p>
+                            Review orders and update
+                            fulfilment status.
+                        </p>
+
+                    </div>
+
+
+                    <div class="feature-item">
+
+                        <strong>
+                            Availability
+                        </strong>
+
+                        <p>
+                            Control working hours
+                            and unavailable dates.
+                        </p>
+
+                    </div>
+
+
+                    <div class="feature-item">
+
+                        <strong>
+                            Customer Reviews
+                        </strong>
+
+                        <p>
+                            View customer feedback
+                            and respond to reviews.
+                        </p>
+
+                    </div>
+
+
+                    <div class="feature-item">
+
+                        <strong>
+                            Provider Profile
+                        </strong>
+
+                        <p>
+                            Maintain your public
+                            business information.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- RENEWAL -->
+
+            <section
+                class="renewal-card"
+                id="renewalCard"
+            >
+
+                <div>
+
+                    <span class="section-label">
+                        RENEWAL SETTINGS
+                    </span>
+
+                    <h2>
+                        Automatic Renewal
+                    </h2>
+
+                    <p>
+                        Control whether your subscription
+                        should renew automatically when
+                        payment integration is enabled.
+                    </p>
+
+                </div>
+
+
+                <label class="switch">
+
+                    <input
+                        type="checkbox"
+                        id="autoRenew"
+                    >
+
+                    <span class="slider"></span>
+
+                </label>
+
+            </section>
+
+
+            <!-- ACTION -->
+
+            <section class="subscription-action">
+
+                <div>
+
+                    <span>
+                        Selected Billing
+                    </span>
+
+                    <strong id="selectedBillingText">
+                        Monthly
+                    </strong>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="primary-btn"
+                    id="continuePaymentBtn"
+                >
+                    Continue to Payment
+                </button>
+
+            </section>
+
+
+            <!-- PROTOTYPE NOTE -->
+
+            <section class="prototype-note">
+
+                <strong>
+                    Event Box Prototype
+                </strong>
+
+                <p>
+                    Subscription pricing and production payment
+                    terms will be configured when the final
+                    provider subscription model is approved.
+                </p>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <div
+        class="toast"
+        id="toast"
+    ></div>
+
+
+    
+
+
+
+
+
+<script src="../../js/eventbox-core.js?v=popup-20261103"></script>
+<script src="../../js/eventbox-marketplace.js?v=1"></script>
+<script src="../../js/eventbox-transactions.js?v=1"></script>
+<script src="../shopowner.js/shopowner-subscription.js"></script>
+<script src="../shopowner.js/shopowner-shell.js?v=shopowner-nav-unified-20261105"></script>
+<script src="../../js/eventbox-brand.js?v=5"></script>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

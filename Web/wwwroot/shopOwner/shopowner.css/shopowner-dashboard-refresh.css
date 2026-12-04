@@ -1,0 +1,242 @@
+/* Shop Owner dashboard layout and visuals, using the shared EventBox palette. */
+body.shopowner-shell{--owner-sidebar-width:220px;--dash-bg:#F6E9E5;--dash-card:#FFFFFF;--dash-blush:#E5D5CE;--dash-pink:#A65B60;--dash-soft-gray:#E5D5CE;--dash-line:#E5D5CE;--dash-ink:#4B0000;--dash-muted:#6B6260;--dash-sidebar:#FAF0EB;font-family: "DM Sans", Arial, sans-serif;background:var(--dash-bg);color:var(--dash-ink)}
+body.shopowner-shell .sidebar{width:var(--owner-sidebar-width)!important;min-width:var(--owner-sidebar-width)!important;background:var(--dash-sidebar)!important;color:#6B6260!important}
+body.shopowner-shell .sidebar nav a{color:#6B6260!important;border-radius:12px!important}
+body.shopowner-shell .sidebar nav a.active,body.shopowner-shell .sidebar nav a:hover{background:var(--dash-blush)!important;color:var(--dash-ink)!important}
+body.shopowner-shell .sidebar nav a.active i,body.shopowner-shell .sidebar nav a:hover i{color:var(--dash-ink)!important}
+body.shopowner-shell .sidebar .logo h2{font:600 24px "Playfair Display", Georgia, serif!important;color:#700B12!important}
+body.shopowner-shell .sidebar .logo span{color:#6B6260!important}
+body.shopowner-shell .dashboard-layout>main{margin-left:var(--owner-sidebar-width)!important;width:calc(100% - var(--owner-sidebar-width))!important;min-height:100vh;padding:24px 28px 40px!important;background:var(--dash-bg)!important}
+.dashboard-main.shop-dashboard-main{display:grid;grid-template-rows:auto auto auto auto;gap:16px;align-content:start}
+.dashboard-topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;min-width:0}
+.dashboard-search{display:flex;align-items:center;gap:11px;width:min(440px,52%);height:44px;padding:0 15px;border:1px solid var(--dash-line);border-radius:24px;background:#fff;color:var(--dash-muted);box-shadow:0 2px 8px #4B000008}
+.dashboard-search i{color:var(--dash-ink);font-size:15px}.dashboard-search input{width:100%;min-width:0;border:0!important;outline:0!important;background:transparent!important;color:var(--dash-ink)!important;font-size:13px}.dashboard-search input::placeholder{color:var(--dash-muted)}
+.dashboard-topbar .owner-profile{display:flex;align-items:center;gap:11px;min-width:0;margin-left:auto;padding:0;border:0;background:transparent}
+.dashboard-topbar .notification{position:relative;display:grid;place-items:center;width:42px;height:42px;flex:0 0 42px;border:0!important;border-radius:50%;background:#fff;color:var(--dash-ink);font-size:17px;text-decoration:none}
+.dashboard-topbar .notification span:not([hidden]){position:absolute;top:1px;right:1px;width:9px;height:9px;border-radius:50%;background:var(--dash-pink)}
+.dashboard-topbar .owner-avatar{display:grid;place-items:center;width:42px;height:42px;flex:0 0 42px;border:2px solid #fff;border-radius:50%;background:var(--dash-blush)!important;color:var(--dash-ink)!important;font-size:15px;font-weight:700;overflow:hidden}
+.dashboard-topbar .owner-copy{display:grid;min-width:0;gap:3px}.dashboard-topbar .owner-copy strong{overflow:hidden;color:var(--dash-ink);font-size:14px;text-overflow:ellipsis;white-space:nowrap}.dashboard-topbar .owner-copy span{overflow:hidden;color:var(--dash-muted);font-size:12px;text-overflow:ellipsis;white-space:nowrap}.profile-chevron{margin-left:5px;color:var(--dash-ink);font-size:12px}
+.dashboard-welcome{position:relative;isolation:isolate;display:flex;align-items:center;min-height:142px;padding:12px 10px;overflow:hidden;border-radius:18px;background:var(--dash-bg)}
+.welcome-copy{position:relative;z-index:1;max-width:62%;padding:8px 0 10px}.welcome-label{margin:0 0 6px;color:var(--dash-pink);font-size:11px;font-weight:800;letter-spacing:1.8px}.welcome-copy h1{margin:0;color:var(--dash-ink);font:600 clamp(30px,3vw,39px)/1.1 "Playfair Display", Georgia, serif;letter-spacing:-.7px}.welcome-description{max-width:550px;margin:7px 0 12px;color:var(--dash-muted);font-size:13px;line-height:1.5}
+.add-product-cta{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:9px 15px;border-radius:22px;background:var(--dash-pink);color:#fff;text-decoration:none;font-size:13px;font-weight:700;transition:background .18s,transform .18s}.add-product-cta:hover{transform:translateY(-1px);background:#700B12}
+.welcome-art{position:absolute;z-index:0;right:1%;top:-30px;width:min(38%,330px);height:190px;pointer-events:none;opacity:.92;mask-image:linear-gradient(90deg,transparent 0%,#000 22%)}.welcome-art img{width:100%;height:100%;object-fit:cover;object-position:center 53%;mix-blend-mode:multiply}
+.dashboard-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin:0}
+.dashboard-stat-card{position:relative;display:flex;align-items:center;gap:13px;min-width:0;min-height:103px;padding:15px!important;border:1px solid var(--dash-line)!important;border-radius:17px!important;background:var(--dash-card)!important;box-shadow:0 8px 20px #4B00000b!important;overflow:hidden;transition:transform .18s,box-shadow .18s}.dashboard-stat-card:hover{transform:translateY(-2px);box-shadow:0 12px 26px #4B000014!important}
+.dashboard-stat-card .stat-icon{display:grid;place-items:center;width:48px;height:48px;flex:0 0 48px;margin:0;border-radius:15px;background:var(--dash-blush)!important;color:#C76F80!important;font-size:18px}
+.stat-copy{display:grid;min-width:0;gap:3px}.stat-copy>span{color:var(--dash-muted);font-size:11px}.stat-copy strong{overflow:hidden;color:var(--dash-ink);font:600 clamp(22px,2vw,27px)/1 "Playfair Display", Georgia, serif;text-overflow:ellipsis;white-space:nowrap}.stat-copy small{overflow:hidden;color:var(--dash-muted);font-size:10px;text-overflow:ellipsis;white-space:nowrap}
+.dashboard-analytics{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,.95fr);gap:14px;min-width:0}
+.dashboard-panel{min-width:0;padding:17px 18px;border:1px solid var(--dash-line);border-radius:18px;background:var(--dash-card);box-shadow:0 7px 20px #4B000009}
+.dashboard-panel-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.panel-title{display:flex;align-items:center;gap:10px;min-width:0}.panel-title>div{min-width:0}.panel-title h2{margin:0;color:var(--dash-ink);font:600 19px/1.2 "Playfair Display", Georgia, serif}.panel-title p{margin:4px 0 0;color:var(--dash-muted);font-size:11px}.panel-symbol{display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px;border-radius:11px;background:#fff;color:#C76F80;font-size:15px}
+.range-select select{min-height:34px;padding:6px 27px 6px 10px;border:1px solid var(--dash-line)!important;border-radius:18px;background:#fff;color:var(--dash-muted);font-size:11px}
+.sales-panel{min-height:252px}.sales-chart-wrap{min-height:178px}.sales-chart-wrap svg{display:block;width:100%;height:178px;overflow:visible}.chart-grid-line{stroke:#E5D5CE;stroke-width:1}.chart-axis-text{fill:#6B6260;font:10px "DM Sans", Arial, sans-serif}.chart-area{fill:#A65B601F}.chart-line{fill:none;stroke:#A65B60;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.chart-point{fill:#fff;stroke:#A65B60;stroke-width:2.5}.chart-empty{display:grid;min-height:178px;place-items:center;color:var(--dash-muted);font-size:12px}
+.status-panel{min-height:252px}.status-chart-content{display:grid;grid-template-columns:minmax(130px,.9fr) minmax(125px,1fr);align-items:center;gap:12px;min-height:175px}.status-donut{position:relative;display:grid;place-items:center;width:min(170px,100%);aspect-ratio:1;margin:auto;border-radius:50%;background:conic-gradient(var(--dash-line) 0deg 360deg)}.status-donut::before{position:absolute;inset:24%;border-radius:50%;background:#fff;content:""}.status-donut>div{position:relative;z-index:1;display:grid;gap:2px;text-align:center}.status-donut strong{color:var(--dash-ink);font:600 26px/1 "Playfair Display", Georgia, serif}.status-donut span{color:var(--dash-muted);font-size:11px}.status-legend{display:grid;gap:12px;margin:0;padding:0;list-style:none}.status-legend li{display:grid;grid-template-columns:10px minmax(0,1fr) auto;align-items:center;gap:8px;color:var(--dash-muted);font-size:11px}.status-dot{width:9px;height:9px;border-radius:50%}.status-legend strong{color:var(--dash-ink);font-size:11px;font-weight:600}
+.dashboard-bottom-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,.8fr);gap:14px;min-width:0}.recent-orders-panel{min-height:210px}.recent-orders-panel .dashboard-panel-header{margin-bottom:11px}.view-all-link{display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;color:#C76F80!important;font-size:11px;font-weight:700;text-decoration:none}.view-all-link:hover{text-decoration:underline}.orders-table-wrapper{width:100%;overflow-x:auto}.orders-table{width:100%;min-width:590px;border-collapse:collapse;text-align:left}.orders-table th{padding:9px 10px;border:0!important;background:#F7EEEE!important;color:var(--dash-ink)!important;font-size:10px;font-weight:700;letter-spacing:0;text-transform:none}.orders-table th:first-child{border-radius:8px 0 0 8px}.orders-table th:last-child{border-radius:0 8px 8px 0}.orders-table td{padding:10px;border-bottom:1px solid #F0EEEE;color:var(--dash-ink);font-size:10px;white-space:nowrap}.orders-table tbody tr:last-child td{border-bottom:0}.orders-table tbody tr:hover{background:#FBF8F8}.orders-table .order-number{color:#700B12;font-weight:700}.status-pill{display:inline-flex;padding:5px 10px;border-radius:20px;background:var(--dash-blush);color:#694D53;font-size:9px;font-weight:700}.status-pill[data-status="Delivered"]{background:#E5D5CE;color:#4B0000}.status-pill[data-status="Pending"]{background:#E5D5CE;color:#84535C}.status-pill[data-status="Rejected"],.status-pill[data-status="Cancelled"]{background:#A65B60;color:#fff}.table-action-btn{display:inline-grid;place-items:center;width:28px;height:28px;border:1px solid var(--dash-line);border-radius:50%;background:#fff;color:var(--dash-muted);text-decoration:none}.table-action-btn:hover{background:var(--dash-blush);color:#4B0000}.empty-row td{text-align:center;color:var(--dash-muted);padding:26px}
+.quick-actions-panel{min-height:210px}.quick-actions-panel .dashboard-panel-header{margin-bottom:12px}.quick-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.quick-action{display:flex;min-width:0;min-height:90px;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:9px 5px;border:1px solid var(--dash-line);border-radius:13px;background:#fff;color:var(--dash-ink);text-decoration:none;text-align:center;transition:transform .16s,border-color .16s,box-shadow .16s}.quick-action:hover{transform:translateY(-2px);border-color:var(--dash-pink);box-shadow:0 5px 14px #4B00000c}.quick-action>span{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--dash-blush);color:#C76F80;font-size:16px}.quick-action strong{font-size:9px;line-height:1.25}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:1120px){.dashboard-analytics{grid-template-columns:minmax(0,1.2fr) minmax(270px,.9fr)}.dashboard-bottom-grid{grid-template-columns:minmax(0,1.2fr) minmax(270px,.9fr)}.dashboard-stat-card{padding:13px!important}.dashboard-stat-card .stat-icon{width:42px;height:42px;flex-basis:42px}}
+@media(max-width:850px){.dashboard-analytics,.dashboard-bottom-grid{grid-template-columns:1fr}.dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.status-chart-content{grid-template-columns:160px minmax(0,1fr);justify-content:center}.dashboard-search{width:min(430px,55%)}.welcome-art{right:-2%;width:40%}}
+@media(max-width:600px){body.shopowner-shell .dashboard-layout>main{padding:18px 14px 30px!important}.dashboard-main.shop-dashboard-main{gap:12px}.dashboard-topbar{align-items:flex-start;flex-wrap:wrap}.dashboard-topbar .owner-profile{margin-left:auto}.dashboard-search{order:2;width:100%}.dashboard-topbar .owner-menu-toggle{order:1}.dashboard-welcome{min-height:165px;padding:12px 3px}.welcome-copy{max-width:80%}.welcome-copy h1{font-size:30px}.welcome-description{max-width:290px;font-size:12px}.welcome-art{right:-13%;top:-5px;width:55%;height:150px;opacity:.5}.dashboard-stats{gap:9px}.dashboard-stat-card{min-height:90px;gap:9px;padding:10px!important}.dashboard-stat-card .stat-icon{width:38px;height:38px;flex-basis:38px;font-size:15px}.stat-copy>span{font-size:10px}.stat-copy strong{font-size:21px}.stat-copy small{font-size:9px}.stat-corner{display:none}.dashboard-panel{padding:14px 12px}.panel-title h2{font-size:17px}.panel-title p{font-size:10px}.status-chart-content{grid-template-columns:minmax(118px,.8fr) minmax(115px,1fr);gap:8px}.status-donut{max-width:135px}.status-donut::before{inset:23%}.status-legend{gap:9px}.quick-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.quick-action{min-height:84px}.dashboard-topbar .owner-copy span{max-width:110px}.profile-chevron{display:none}}
+/* Keep the analytics and activity areas open instead of enclosing them in large cards. */
+.dashboard-analytics,.dashboard-bottom-grid{column-gap:34px;row-gap:28px}
+.dashboard-panel{padding:16px 10px;border:0;border-radius:0;background:transparent;box-shadow:none}
+.dashboard-analytics .recent-orders-panel{grid-column:1;grid-row:1;min-height:230px}
+.dashboard-analytics .quick-actions-panel{grid-column:1;grid-row:2}
+.dashboard-analytics .status-panel{grid-column:2;grid-row:1 / span 2;align-self:start}
+.orders-table th{background:#E8DEDE!important}
+.orders-table td{border-bottom-color:#DED8D7}
+.chart-grid-line{stroke:#D6D2D1}
+.dashboard-stat-card .stat-icon,.quick-action>span{color:#B76877!important}
+@media(max-width:850px){.dashboard-analytics,.dashboard-bottom-grid{column-gap:0;row-gap:22px}.dashboard-analytics .recent-orders-panel,.dashboard-analytics .quick-actions-panel,.dashboard-analytics .status-panel{grid-column:1;grid-row:auto}}
+@media(max-width:600px){.dashboard-stats{gap:13px}.dashboard-panel{padding:12px 2px}}
+/* Use the user's approved palette exactly throughout this dashboard. */
+.dashboard-stat-card .stat-icon,.quick-action>span,.view-all-link,.panel-symbol{color:var(--dash-pink)!important}
+.add-product-cta,.add-product-cta:hover{background:var(--dash-pink)}
+.dashboard-search,.dashboard-panel-header .range-select select,.table-action-btn{border-color:var(--dash-line)}
+.orders-table th{background:var(--dash-blush)!important}
+.orders-table td{border-bottom-color:var(--dash-line)}
+.orders-table .order-number{color:var(--dash-ink)}
+.orders-table tbody tr:hover{background:var(--dash-bg)}
+.status-pill{background:var(--dash-blush);color:var(--dash-ink)}
+.status-pill[data-status="Delivered"],.status-pill[data-status="Confirmed"],.status-pill[data-status="Preparing"],.status-pill[data-status="Ready"],.status-pill[data-status="Out for Delivery"]{background:var(--dash-soft-gray);color:var(--dash-ink)}
+.status-pill[data-status="Rejected"],.status-pill[data-status="Cancelled"]{background:var(--dash-sidebar);color:#FFFFFF}
+.quick-action:hover{border-color:var(--dash-pink)}
+@media(prefers-reduced-motion:reduce){.dashboard-stat-card,.add-product-cta,.quick-action{transition:none!important}.dashboard-stat-card:hover,.add-product-cta:hover,.quick-action:hover{transform:none}}
+
+/* Reference dashboard layout: sales feature, revenue chart, best sellers, orders. */
+body.shopowner-shell .dashboard-layout>main{padding:22px 25px 36px!important}
+.dashboard-main.shop-dashboard-main{grid-template-rows:none;gap:17px}
+.dashboard-topbar{min-height:42px}
+.dashboard-search{width:min(520px,55%);height:44px}
+.dashboard-welcome{min-height:106px;padding:7px 12px 10px;background:transparent;border-radius:0}
+.welcome-copy{max-width:100%;padding:0}
+.welcome-copy::after{display:block;width:70px;height:4px;margin-top:12px;border-radius:4px;background:var(--dash-pink);content:""}
+.welcome-label{margin-bottom:5px;color:var(--dash-pink);font-size:12px;letter-spacing:1.1px}
+.welcome-copy h1{font:700 clamp(32px,3vw,39px)/1.08 "DM Sans", Arial, sans-serif;letter-spacing:-1px}
+.welcome-description{margin:7px 0 0;color:var(--dash-ink);font-size:14px}
+.dashboard-stats{grid-template-columns:minmax(280px,1.62fr) repeat(3,minmax(175px,1fr));gap:17px;margin:0}
+.sales-feature-card{display:flex;min-width:0;min-height:174px;flex-direction:column;justify-content:space-between;padding:20px 24px;border:1px solid var(--dash-pink);border-radius:20px;background:var(--dash-pink);color:#fff;box-shadow:0 8px 22px #4B000010}
+.feature-card-heading{display:flex;align-items:center;gap:12px;font-size:17px;font-weight:700}
+.feature-card-heading i{font-size:23px}
+.sales-feature-card>strong{margin:6px 0;color:#fff;font:700 clamp(31px,3vw,40px)/1 "Playfair Display", Georgia, serif;white-space:nowrap}
+.feature-card-footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sales-caption{font-size:12px;opacity:.96}
+.sales-period-label select{min-height:36px;padding:7px 30px 7px 12px;border:1px solid #FFFFFF80;border-radius:20px;background:transparent;color:#fff;font-size:12px;font-weight:700}
+.sales-period-label option{background:#fff;color:var(--dash-ink)}
+.small-stat-card{display:flex!important;min-width:0;min-height:174px;flex-direction:column!important;align-items:flex-start!important;justify-content:space-between;padding:18px!important;border:1px solid var(--dash-line)!important;border-radius:20px!important;background:var(--dash-card)!important;box-shadow:0 8px 20px #4B00000e!important}
+.small-stat-heading{display:flex;align-items:center;gap:11px;color:var(--dash-ink);font-size:15px;font-weight:700}
+.small-stat-card .stat-icon{display:grid;place-items:center;width:48px;height:48px;flex:0 0 48px;margin:0;border-radius:15px;background:var(--dash-blush)!important;color:var(--dash-pink)!important;font-size:19px}
+.small-stat-card>strong{color:var(--dash-ink);font:700 34px/1 "Playfair Display", Georgia, serif}
+.metric-chip{align-self:center;padding:8px 15px;border-radius:20px;background:var(--dash-soft-gray);color:var(--dash-ink);font-size:12px;font-weight:700}
+.metric-action{align-self:stretch;display:flex;align-items:center;justify-content:center;gap:8px;min-height:38px;border-radius:20px;background:var(--dash-pink);color:#fff;text-decoration:none;font-size:12px;font-weight:700}
+.metric-action:hover{background:var(--dash-pink)}
+.dashboard-middle-grid,.dashboard-bottom-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(350px,.95fr);gap:17px;min-width:0}
+.dashboard-panel{min-width:0;padding:17px 19px;border:1px solid var(--dash-line);border-radius:20px;background:var(--dash-card);box-shadow:0 7px 18px #4B00000c}
+.dashboard-panel-header{min-height:37px;margin-bottom:11px}
+.panel-title h2{color:var(--dash-ink);font:700 20px/1.2 "DM Sans", Arial, sans-serif}
+.panel-title p{color:var(--dash-muted);font-size:11px}
+.panel-symbol{width:34px;height:34px;border-radius:10px;background:transparent;color:var(--dash-pink)!important;font-size:21px}
+.revenue-tabs{display:flex;align-items:center;gap:2px;padding:3px;border-radius:22px;background:var(--dash-soft-gray)}
+.revenue-tabs button{min-width:62px;padding:8px 13px;border:0;border-radius:20px;background:transparent;color:var(--dash-ink);font-size:12px;cursor:pointer}
+.revenue-tabs button.active{background:var(--dash-pink);color:#fff;font-weight:700}
+.revenue-total{display:flex;align-items:center;gap:13px;margin:3px 0 6px 45px}
+.revenue-total strong{color:var(--dash-ink);font:700 32px/1 "Playfair Display", Georgia, serif}
+.revenue-total span{padding:6px 11px;border-radius:18px;background:var(--dash-soft-gray);color:var(--dash-muted);font-size:11px}
+.revenue-chart{width:100%;min-height:190px}
+.revenue-chart svg{display:block;width:100%;height:190px;overflow:visible}
+.revenue-grid-line{stroke:var(--dash-line);stroke-width:1}
+.revenue-axis-label{fill:var(--dash-muted);font:11px "DM Sans", Arial, sans-serif}
+.revenue-bucket-label{fill:var(--dash-ink)}
+.revenue-bar{fill:var(--dash-blush)}
+.revenue-bar.current{fill:var(--dash-pink)}
+.revenue-empty-label{fill:var(--dash-muted);font:12px "DM Sans", Arial, sans-serif}
+.top-products-list{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.top-product-item{display:grid;grid-template-columns:62px minmax(0,1fr) auto;align-items:center;gap:13px;min-height:72px;padding:8px 0;border-bottom:1px solid var(--dash-line)}
+.top-product-item:last-child{border-bottom:0}
+.top-product-icon{display:grid;place-items:center;width:62px;height:58px;border-radius:13px;background:var(--dash-blush);color:var(--dash-pink);font-size:23px}
+.top-product-details{display:grid;gap:5px;min-width:0}
+.top-product-details strong{overflow:hidden;color:var(--dash-ink);font-size:13px;text-overflow:ellipsis;white-space:nowrap}
+.top-product-details span{color:var(--dash-ink);font-size:13px;font-weight:700}
+.sold-badge{padding:8px 12px;border-radius:18px;background:var(--dash-blush);color:var(--dash-pink);font-size:11px;font-weight:700;white-space:nowrap}
+.top-products-empty{display:grid;min-height:185px;place-items:center;color:var(--dash-muted);font-size:12px;text-align:center}
+.orders-table{min-width:590px}
+.orders-table th{background:var(--dash-blush)!important;color:var(--dash-ink)!important;font-size:11px}
+.orders-table td{padding:12px 10px;border-bottom:1px solid var(--dash-line);font-size:11px}
+.order-number-link{color:var(--dash-pink);font-weight:700;text-decoration:none}
+.order-number-link:hover{text-decoration:underline}
+.status-pill[data-status="Delivered"],.status-pill[data-status="Preparing"],.status-pill[data-status="Confirmed"]{background:var(--dash-soft-gray);color:var(--dash-ink)}
+.status-pill[data-status="Pending"]{background:var(--dash-blush);color:var(--dash-ink)}
+.quick-actions-panel{min-height:0}
+.quick-actions{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.quick-action{min-height:130px;padding:10px 6px;border-radius:17px;background:var(--dash-card);box-shadow:0 5px 13px #4B000010}
+.quick-action>span{width:48px;height:48px;border-radius:50%;background:var(--dash-blush);color:var(--dash-pink)!important;font-size:22px}
+.quick-action strong{color:var(--dash-ink);font-size:11px}
+@media(max-width:1120px){.dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.sales-feature-card{grid-column:span 2}.dashboard-middle-grid,.dashboard-bottom-grid{grid-template-columns:minmax(0,1.25fr) minmax(300px,.9fr)}}
+@media(max-width:850px){.dashboard-middle-grid,.dashboard-bottom-grid{grid-template-columns:1fr}.dashboard-topbar{flex-wrap:wrap}.dashboard-search{width:min(430px,55%)}.top-products-empty{min-height:120px}}
+@media(max-width:600px){body.shopowner-shell .dashboard-layout>main{padding:16px 13px 28px!important}.dashboard-main.shop-dashboard-main{gap:13px}.dashboard-topbar{align-items:flex-start}.dashboard-search{order:2;width:100%}.dashboard-welcome{min-height:90px;padding:4px 2px}.welcome-copy h1{font-size:29px}.welcome-description{font-size:12px}.dashboard-stats{gap:10px}.sales-feature-card{min-height:155px;padding:17px}.small-stat-card{min-height:145px;padding:12px!important}.small-stat-heading{gap:7px;font-size:11px}.small-stat-card .stat-icon{width:36px;height:36px;flex-basis:36px;font-size:15px}.small-stat-card>strong{font-size:28px}.metric-chip,.metric-action{font-size:10px}.dashboard-panel{padding:14px 11px}.dashboard-panel-header{align-items:flex-start;flex-wrap:wrap}.panel-title h2{font-size:17px}.revenue-tabs{margin-left:44px}.revenue-tabs button{min-width:52px;padding:7px 9px;font-size:10px}.revenue-total{margin-left:0}.revenue-total strong{font-size:27px}.revenue-chart,.revenue-chart svg{height:170px;min-height:170px}.top-product-item{grid-template-columns:48px minmax(0,1fr) auto;gap:9px}.top-product-icon{width:48px;height:48px}.sold-badge{padding:6px 8px;font-size:10px}.quick-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.quick-action{min-height:95px}.orders-table td{padding:10px 8px}}
+/* Compact, evenly spaced cards across dashboard sections. */
+body.shopowner-shell>.dashboard-layout>main.dashboard-main.shop-dashboard-main{display:grid!important;grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-rows:max-content;align-content:start;gap:22px}
+.dashboard-stats,.dashboard-middle-grid,.dashboard-bottom-grid{gap:18px}
+.sales-feature-card,.small-stat-card{min-height:136px}
+.sales-feature-card{padding:15px 20px}
+.sales-feature-card>strong{font-size:34px}
+.small-stat-card{padding:14px!important}
+.small-stat-heading{gap:9px;font-size:13px}
+.small-stat-card .stat-icon{width:42px;height:42px;flex-basis:42px;font-size:17px}
+.small-stat-card>strong{font-size:30px}
+.metric-chip{padding:6px 12px;font-size:11px}
+.metric-action{min-height:33px;font-size:11px}
+.dashboard-panel{padding:14px 16px;border-radius:18px}
+.revenue-chart,.revenue-chart svg{height:164px;min-height:164px}
+.revenue-chart .chart-empty{min-height:160px}
+.revenue-total strong{font-size:29px}
+.top-product-item{min-height:62px;padding:6px 0}
+.top-products-panel{align-self:start}
+.top-product-icon{width:52px;height:50px;font-size:20px}
+.quick-action{min-height:108px}
+.quick-action>span{width:43px;height:43px;font-size:20px}
+@media(max-width:600px){.dashboard-main.shop-dashboard-main{gap:14px}.dashboard-stats,.dashboard-middle-grid,.dashboard-bottom-grid{gap:13px}.sales-feature-card{min-height:126px;padding:13px 16px}.small-stat-card{min-height:118px;padding:11px!important}.small-stat-heading{gap:7px;font-size:11px}.small-stat-card .stat-icon{width:34px;height:34px;flex-basis:34px;font-size:14px}.small-stat-card>strong{font-size:25px}.metric-chip{padding:5px 8px;font-size:9px}.metric-action{min-height:29px;font-size:9px}.dashboard-panel{padding:12px 10px}.revenue-chart,.revenue-chart svg{height:145px;min-height:145px}.top-product-item{min-height:54px}.top-product-icon{width:42px;height:42px}.quick-action{min-height:90px}}
+@media(max-width:600px){body.shopowner-shell>.dashboard-layout>main.dashboard-main.shop-dashboard-main{gap:16px}}
+.dashboard-right-stack{display:grid;align-content:start;gap:18px;min-width:0}
+.order-status-panel{padding:13px 16px}
+.order-status-panel .dashboard-panel-header{min-height:32px;margin-bottom:8px}
+.order-status-panel .panel-symbol{width:30px;height:30px;font-size:18px}
+.order-status-list{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.order-status-row{display:grid;gap:5px}
+.order-status-details{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--dash-muted);font-size:11px}
+.order-status-details strong{color:var(--dash-ink);font-size:11px}
+.order-status-track{display:block;height:6px;overflow:hidden;border-radius:8px;background:var(--dash-soft-gray)}
+.order-status-fill{display:block;height:100%;min-width:0;border-radius:inherit}
+.order-status-empty{display:grid;min-height:54px;place-items:center;color:var(--dash-muted);font-size:11px;text-align:center}
+.sales-feature-card{background:var(--dash-soft-gray);border-color:var(--dash-soft-gray);color:var(--dash-ink)}
+.sales-feature-card .feature-card-heading i{color:var(--dash-pink)}
+.sales-feature-card>strong{color:var(--dash-ink)}
+.sales-caption{color:var(--dash-muted);opacity:1}
+.sales-period-label select{border-color:var(--dash-line);background:var(--dash-card);color:var(--dash-ink)}
+.metric-action{align-self:center;display:inline-flex;width:auto;min-height:0;align-items:center;justify-content:center;gap:6px;padding:6px 12px;border-radius:20px;background:var(--dash-soft-gray);color:var(--dash-muted);font-size:11px}
+.metric-action:hover{background:var(--dash-soft-gray);color:var(--dash-ink)}
+@media(max-width:600px){.metric-action{align-self:center;min-height:0;padding:5px 8px;font-size:9px}}
+
+/* Reference layout (blue-gray theme) */
+body.shopowner-shell .sidebar nav a.active{background:#DEBAB6!important;color:#4B0000!important;font-weight:600}
+body.shopowner-shell .sidebar nav a i{color:#700B12!important}
+body.shopowner-shell .sidebar .logout-btn{background:#F2DFDB!important;border:1px solid #E5D5CE!important;color:#700B12!important;text-align:center!important}
+.welcome-copy::after{display:none}
+.welcome-label{color:#700B12!important;font-weight:700}
+.welcome-copy h1{font:700 clamp(32px,3vw,40px)/1.08 "Playfair Display",Georgia,serif!important;color:#4B0000!important}
+.welcome-subtitle{margin:8px 0 0;color:#6B6260;font-size:14px}
+.sales-feature-card{background:linear-gradient(115deg,#700B12,#700B12,#A65B60)!important;border:0!important;color:#fff!important;box-shadow:0 14px 30px rgba(112,11,18,.22)!important}
+.sales-feature-card>strong,.sales-feature-card .feature-card-heading,.sales-feature-card .feature-card-heading i,.sales-feature-card .sales-caption{color:#fff!important}
+.small-stat-card strong{font-family:"Playfair Display",Georgia,serif!important;font-size:34px!important;color:#4B0000!important}
+.small-stat-card .stat-icon{background:#F2DFDB!important;color:#700B12!important;border-radius:12px!important}
+.metric-chip{background:#F2DFDB!important;color:#700B12!important;border:0!important}
+.revenue-tabs{background:#F2DFDB;border-radius:999px;padding:4px;gap:2px}
+.revenue-tabs button{border:0!important;background:transparent!important;color:#6B6260!important;border-radius:999px!important;padding:7px 16px!important}
+.revenue-tabs button.active{background:#700B12!important;color:#fff!important}
+.revenue-total strong{font-family:"Playfair Display",Georgia,serif;color:#4B0000}
+.revenue-grid-line{stroke:#E5D5CE}
+.revenue-axis-label{fill:#6B6260;font-size:11px}
+.top-product-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #E5D5CE}
+.top-product-item:last-child{border-bottom:0}
+.top-product-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:12px;background:#F2DFDB;color:#700B12}
+.sold-badge{margin-left:auto;padding:7px 14px;border-radius:999px;background:#E3ECEE;color:#4B0000;font-weight:600;font-size:13px;white-space:nowrap}
+.orders-table thead th{background:#F2DFDB!important;color:#4B0000!important;font-weight:600}
+.orders-table thead th:first-child{border-radius:10px 0 0 10px}
+.orders-table thead th:last-child{border-radius:0 10px 10px 0}
+.status-pill{display:inline-block;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:600;background:#F2DFDB;color:#700B12}
+.status-pill[data-status="Delivered"]{background:#E1F1E7;color:#3E5E34}
+.status-pill[data-status="Pending"]{background:#FBF1DE;color:#8A6420}
+.status-pill[data-status="Cancelled"],.status-pill[data-status="Rejected"]{background:#F6E4E4;color:#7E1F27}
+.status-pill[data-status="Confirmed"],.status-pill[data-status="Preparing"],.status-pill[data-status="Ready"],.status-pill[data-status="Out for Delivery"]{background:#F2DFDB;color:#700B12}
+.order-status-panel{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr;column-gap:24px;align-items:center}
+.order-status-panel>.dashboard-panel-header{grid-column:1/-1}
+.order-status-donut{position:relative;width:170px;height:170px}
+.order-status-donut svg{width:100%;height:100%}
+.order-status-donut-center{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.order-status-donut-center strong{font:700 28px/1 "Playfair Display",Georgia,serif;color:#4B0000}
+.order-status-donut-center span{color:#6B6260;font-size:13px}
+.order-status-list{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.order-status-track{display:none!important}
+.order-status-details{display:flex;justify-content:space-between;gap:12px;font-size:13px}
+.order-status-details span{display:flex;align-items:center;gap:9px;color:#4B0000}
+.order-status-details span::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--status-color,#DEBAB6)}
+.order-status-details strong{color:#4B0000}
+.dashboard-actions-row .quick-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:600px){.dashboard-actions-row .quick-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.order-status-panel{grid-template-columns:1fr;justify-items:center}.order-status-list{width:100%}}
+@media(min-width:901px){.recent-orders-panel .orders-table{min-width:0!important;width:100%}}
+@media(max-width:900px){body.shopowner-shell .dashboard-layout>main{margin-left:0!important;width:100%!important}}
+
+/* Reference illustrations */
+body.shopowner-shell .sidebar{position:fixed}
+body.shopowner-shell .sidebar>*{position:relative;z-index:1}
+.sales-feature-card{position:relative;overflow:hidden}
+.sales-feature-card>*{position:relative;z-index:1}
+
+.sales-feature-card .feature-card-footer{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.sales-feature-card .sales-caption{white-space:nowrap}
+
+@media(min-width:901px){body.shopowner-shell .sidebar{scrollbar-width:none}body.shopowner-shell .sidebar::-webkit-scrollbar{display:none}}
+@media(min-width:901px){
+body.shopowner-shell .sidebar{top:14px!important;bottom:14px!important;left:14px!important;height:auto!important;border:1px solid #E5D5CE!important;border-radius:22px!important;box-shadow:0 10px 30px rgba(75,0,0,.07)!important}
+body.shopowner-shell .dashboard-layout>main{margin-left:calc(var(--owner-sidebar-width) + 28px)!important;width:calc(100% - var(--owner-sidebar-width) - 28px)!important}
+}
+

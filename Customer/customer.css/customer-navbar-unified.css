@@ -1,0 +1,13 @@
+/* Shared Customer navigation: same spacing and controls on every Customer page. */
+.navbar { min-height:72px !important; display:flex !important; align-items:center !important; gap:28px !important; padding:14px 32px !important; box-sizing:border-box !important; position:relative !important; z-index:50 !important; }
+.navbar .logo { flex:0 0 auto !important; display:flex !important; align-items:center !important; text-decoration:none !important; }
+.navbar .nav-links { flex:1 1 auto !important; display:flex !important; align-items:center !important; justify-content:center !important; gap:22px !important; }
+.navbar .nav-links a { text-decoration:none !important; white-space:nowrap !important; }
+.navbar .nav-actions { flex:0 0 auto !important; display:flex !important; align-items:center !important; gap:10px !important; }
+.navbar .icon-btn, .navbar .login-btn, .navbar .account-trigger { min-width:38px !important; min-height:38px !important; display:inline-flex !important; align-items:center !important; justify-content:center !important; }
+.navbar .account-dropdown { z-index:100 !important; }
+@media (max-width:900px) { .navbar { gap:12px !important; padding:12px 18px !important; } .navbar .nav-links { gap:10px !important; } .navbar .nav-links a { font-size:13px !important; } }
+.navbar .nav-links a.active { color:#d1849c !important; border-bottom:2px solid #d1849c !important; padding-bottom:8px !important; }
+.navbar .nav-actions { min-height:40px !important; }
+.navbar .cart-count { position:relative; top:-10px; margin-left:-6px; min-width:16px; height:16px; border-radius:50%; background:#d1849c; color:#fff; font-size:10px; display:inline-flex; align-items:center; justify-content:center; }
+.navbar .customer-area { display:flex; align-items:center; }

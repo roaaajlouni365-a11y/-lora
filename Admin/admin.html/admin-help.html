@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Help Center | Event Box Admin</title>
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../admin.css/admin-help.css"
+    >
+<link rel="stylesheet" href="../admin.css/admin-shell.css?v=1">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=9">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=sidebar-797f82">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+  <div class="logo sidebar-logo"><h2>Event Box</h2><span>Admin Panel</span></div>
+  <nav class="sidebar-menu sidebar-nav">
+    <a class="nav-item" href="admin-dashboard.html"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+    <a class="nav-item" href="admin-customers.html"><i class="fa-solid fa-users"></i><span>Customers</span></a>
+    <a class="nav-item" href="admin-providers.html?view=shop-owners"><i class="fa-solid fa-shop"></i><span>Shop Owners</span></a>
+    <a class="nav-item" href="admin-products.html"><i class="fa-solid fa-box"></i><span>Products</span></a>
+    <a class="nav-item" href="admin-services.html"><i class="fa-solid fa-bell-concierge"></i><span>Services</span></a>
+    <a class="nav-item" href="admin-orders.html"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span></a>
+    <a class="nav-item" href="admin-bookings.html"><i class="fa-solid fa-calendar-check"></i><span>Bookings</span></a>
+    <a class="nav-item" href="admin-payments.html"><i class="fa-solid fa-credit-card"></i><span>Payments</span></a>
+    <a class="nav-item" href="admin-analytics.html"><i class="fa-solid fa-chart-line"></i><span>Analytics</span></a>
+    <a class="nav-item" href="admin-subscriptions.html"><i class="fa-solid fa-repeat"></i><span>Subscriptions</span></a>
+    <a class="nav-item" href="admin-profile.html"><i class="fa-solid fa-user-shield"></i><span>Profile</span></a>
+    <a class="nav-item" href="admin-settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+  </nav>
+  <button type="button" class="logout-btn" id="logoutBtn"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</button>
+</aside>
+
+
+    <main class="main-content">
+
+        <header class="top-header">
+
+            <div>
+
+                <h1>Help Center</h1>
+
+                <p>
+                    Find answers, guides and support for managing Event Box.
+                </p>
+
+            </div>
+
+
+            <div class="header-admin">
+
+                <a
+                    href="admin-notifications.html"
+                    class="notification"
+                >
+                    <i class="fa-regular fa-bell"></i>
+
+                    <span id="headerUnreadCount">
+                        0
+                    </span>
+                </a>
+
+                <div class="admin-avatar-small">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+
+                <div>
+
+                    <h4 id="headerAdminName">
+                        Administrator
+                    </h4>
+
+                    <p>Super Admin</p>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <section class="help-hero">
+
+            <div class="hero-icon">
+                <i class="fa-solid fa-headset"></i>
+            </div>
+
+            <h2>
+                How can we help?
+            </h2>
+
+            <p>
+                Search the admin help center or browse the common topics below.
+            </p>
+
+
+            <div class="help-search">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="text"
+                    id="helpSearch"
+                    placeholder="Search help topics..."
+                >
+
+            </div>
+
+        </section>
+
+
+        <section class="quick-links-grid">
+
+            <a
+                href="admin-orders.html"
+                class="quick-link-card"
+            >
+
+                <div class="quick-icon">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                </div>
+
+                <h3>Orders</h3>
+
+                <p>
+                    Manage order status, tracking and refunds.
+                </p>
+
+            </a>
+
+
+            <a
+                href="admin-bookings.html"
+                class="quick-link-card"
+            >
+
+                <div class="quick-icon">
+                    <i class="fa-solid fa-calendar-check"></i>
+                </div>
+
+                <h3>Bookings</h3>
+
+                <p>
+                    Review and manage service bookings.
+                </p>
+
+            </a>
+
+
+            <a
+                href="admin-providers.html?view=shop-owners"
+                class="quick-link-card"
+            >
+
+                <div class="quick-icon">
+                    <i class="fa-solid fa-store"></i>
+                </div>
+
+                <h3>Shop Owners</h3>
+
+                <p>
+                    Handle shop owners and verification.
+                </p>
+
+            </a>
+
+
+            <a
+                href="admin-settings.html"
+                class="quick-link-card"
+            >
+
+                <div class="quick-icon">
+                    <i class="fa-solid fa-gear"></i>
+                </div>
+
+                <h3>Settings</h3>
+
+                <p>
+                    Configure platform and business settings.
+                </p>
+
+            </a>
+
+        </section>
+
+
+        <section class="help-layout">
+
+            <div class="faq-card">
+
+                <div class="section-header">
+
+                    <div>
+
+                        <h2>Frequently Asked Questions</h2>
+
+                        <p>
+                            Common questions about the Event Box admin panel.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="faq-list"
+                    id="faqList"
+                >
+                </div>
+
+
+                <div
+                    class="empty-state"
+                    id="faqEmpty"
+                >
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <h3>No Help Topics Found</h3>
+
+                    <p>
+                        Try another search term.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <aside class="support-column">
+
+                <div class="support-card">
+
+                    <div class="support-icon">
+                        <i class="fa-solid fa-headset"></i>
+                    </div>
+
+                    <h2>
+                        Need More Help?
+                    </h2>
+
+                    <p>
+                        Send an internal support request if you cannot find the answer you need.
+                    </p>
+
+
+                    <button
+                        type="button"
+                        class="support-btn"
+                        id="openSupportBtn"
+                    >
+                        <i class="fa-solid fa-paper-plane"></i>
+                        Contact Support
+                    </button>
+
+                </div>
+
+
+                <div class="system-info-card">
+
+                    <h3>
+                        System Information
+                    </h3>
+
+
+                    <div class="info-row">
+
+                        <span>Platform</span>
+
+                        <strong>
+                            Event Box
+                        </strong>
+
+                    </div>
+
+
+                    <div class="info-row">
+
+                        <span>Admin Version</span>
+
+                        <strong>
+                            1.0
+                        </strong>
+
+                    </div>
+
+
+                    <div class="info-row">
+
+                        <span>Environment</span>
+
+                        <strong>
+                            Demo
+                        </strong>
+
+                    </div>
+
+
+                    <div class="info-row">
+
+                        <span>Storage</span>
+
+                        <strong>
+                            LocalStorage
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </aside>
+
+        </section>
+
+    </main>
+
+
+    <div
+        class="modal-overlay"
+        id="supportModal"
+    >
+
+        <div class="modal">
+
+            <div class="modal-header">
+
+                <div>
+
+                    <h2>Contact Support</h2>
+
+                    <p>
+                        Submit an internal support request.
+                    </p>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="close-btn"
+                    id="closeSupportModal"
+                >
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="supportCategory">
+                    Category
+                </label>
+
+                <select id="supportCategory">
+
+                    <option value="General">
+                        General
+                    </option>
+
+                    <option value="Technical">
+                        Technical Issue
+                    </option>
+
+                    <option value="Orders">
+                        Orders
+                    </option>
+
+                    <option value="Bookings">
+                        Bookings
+                    </option>
+
+                    <option value="Payments">
+                        Payments
+                    </option>
+
+                    <option value="Account">
+                        Admin Account
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="supportPriority">
+                    Priority
+                </label>
+
+                <select id="supportPriority">
+
+                    <option value="Low">
+                        Low
+                    </option>
+
+                    <option value="Medium" selected>
+                        Medium
+                    </option>
+
+                    <option value="High">
+                        High
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="supportSubject">
+                    Subject
+                </label>
+
+                <input
+                    type="text"
+                    id="supportSubject"
+                    maxlength="120"
+                    placeholder="Enter support request subject..."
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="supportMessage">
+                    Message
+                </label>
+
+                <textarea
+                    id="supportMessage"
+                    rows="6"
+                    maxlength="600"
+                    placeholder="Describe the issue or question..."
+                ></textarea>
+
+            </div>
+
+
+            <div
+                class="form-error"
+                id="formError"
+            >
+            </div>
+
+
+            <button
+                type="button"
+                class="submit-btn"
+                id="submitSupportBtn"
+            >
+                <i class="fa-solid fa-paper-plane"></i>
+                Submit Request
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div
+        class="toast"
+        id="toast"
+    >
+
+        <i class="fa-solid fa-circle-check"></i>
+
+        <span id="toastMessage">
+            Support request submitted.
+        </span>
+
+    </div>
+
+
+    
+
+
+
+
+<script src="../../js/eventbox-core.js?v=popup-20261103"></script>
+<script src="../../js/eventbox-marketplace.js?v=1"></script>
+<script src="../../js/eventbox-transactions.js?v=1"></script>
+<script src="../admin.js/admin-help.js"></script>
+<script src="../admin.js/admin-shell.js?v=admin-notification-badge-20261105"></script>
+<script src="../../js/eventbox-brand.js?v=5"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Booking Calendar | Event Box Admin</title>
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../admin.css/admin-calendar.css"
+    >
+<link rel="stylesheet" href="../admin.css/admin-shell.css?v=1">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=9">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=sidebar-797f82">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+  <div class="logo sidebar-logo"><h2>Event Box</h2><span>Admin Panel</span></div>
+  <nav class="sidebar-menu sidebar-nav">
+    <a class="nav-item" href="admin-dashboard.html"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+    <a class="nav-item" href="admin-customers.html"><i class="fa-solid fa-users"></i><span>Customers</span></a>
+    <a class="nav-item" href="admin-providers.html?view=shop-owners"><i class="fa-solid fa-shop"></i><span>Shop Owners</span></a>
+    <a class="nav-item" href="admin-products.html"><i class="fa-solid fa-box"></i><span>Products</span></a>
+    <a class="nav-item" href="admin-services.html"><i class="fa-solid fa-bell-concierge"></i><span>Services</span></a>
+    <a class="nav-item" href="admin-orders.html"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span></a>
+    <a class="nav-item" href="admin-bookings.html"><i class="fa-solid fa-calendar-check"></i><span>Bookings</span></a>
+    <a class="nav-item" href="admin-payments.html"><i class="fa-solid fa-credit-card"></i><span>Payments</span></a>
+    <a class="nav-item" href="admin-analytics.html"><i class="fa-solid fa-chart-line"></i><span>Analytics</span></a>
+    <a class="nav-item" href="admin-subscriptions.html"><i class="fa-solid fa-repeat"></i><span>Subscriptions</span></a>
+    <a class="nav-item" href="admin-profile.html"><i class="fa-solid fa-user-shield"></i><span>Profile</span></a>
+    <a class="nav-item" href="admin-settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+  </nav>
+  <button type="button" class="logout-btn" id="logoutBtn"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</button>
+</aside>
+
+
+    <main class="main-content">
+
+        <header class="top-header">
+
+            <div class="header-left">
+
+                <a
+                    href="admin-bookings.html"
+                    class="back-btn"
+                >
+                    <i class="fa-solid fa-arrow-left"></i>
+                </a>
+
+                <div>
+                    <h1>Booking Calendar</h1>
+
+                    <p>
+                        View and manage all Event Box bookings by date.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="header-actions">
+
+                <a
+                    href="admin-create-booking.html"
+                    class="create-btn"
+                >
+                    <i class="fa-solid fa-plus"></i>
+                    Create Booking
+                </a>
+
+
+                <div class="header-admin">
+
+                    <a
+                        href="admin-notifications.html"
+                        class="notification"
+                    >
+                        <i class="fa-regular fa-bell"></i>
+                        <span>3</span>
+                    </a>
+
+
+                    <div class="admin-avatar-small">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+
+
+                    <div>
+                        <h4 id="headerAdminName">
+                            Administrator
+                        </h4>
+
+                        <p>Super Admin</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-calendar-days"></i>
+                </div>
+
+                <div>
+                    <p>This Month</p>
+                    <h3 id="monthBookings">0</h3>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-calendar-day"></i>
+                </div>
+
+                <div>
+                    <p>Today</p>
+                    <h3 id="todayBookings">0</h3>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-clock"></i>
+                </div>
+
+                <div>
+                    <p>Upcoming</p>
+                    <h3 id="upcomingBookings">0</h3>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+
+                <div>
+                    <p>Confirmed</p>
+                    <h3 id="confirmedBookings">0</h3>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="calendar-section">
+
+            <div class="calendar-toolbar">
+
+                <div class="month-navigation">
+
+                    <button
+                        type="button"
+                        class="nav-btn"
+                        id="prevMonthBtn"
+                        title="Previous Month"
+                    >
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+
+
+                    <div class="month-title">
+
+                        <h2 id="calendarMonth">
+                            October 2026
+                        </h2>
+
+                        <p>
+                            Booking schedule
+                        </p>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        class="nav-btn"
+                        id="nextMonthBtn"
+                        title="Next Month"
+                    >
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+
+                </div>
+
+
+                <div class="calendar-actions">
+
+                    <select id="statusFilter">
+
+                        <option value="All">
+                            All Status
+                        </option>
+
+                        <option value="Pending">
+                            Pending
+                        </option>
+
+                        <option value="Confirmed">
+                            Confirmed
+                        </option>
+
+                        <option value="Completed">
+                            Completed
+                        </option>
+
+                        <option value="Cancelled">
+                            Cancelled
+                        </option>
+
+                    </select>
+
+
+                    <button
+                        type="button"
+                        class="today-btn"
+                        id="todayBtn"
+                    >
+                        Today
+                    </button>
+
+
+                    <a
+                        href="admin-bookings.html"
+                        class="list-btn"
+                    >
+                        <i class="fa-solid fa-list"></i>
+                        List View
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="legend">
+
+                <div>
+                    <span class="legend-dot pending"></span>
+                    Pending
+                </div>
+
+                <div>
+                    <span class="legend-dot confirmed"></span>
+                    Confirmed
+                </div>
+
+                <div>
+                    <span class="legend-dot completed"></span>
+                    Completed
+                </div>
+
+                <div>
+                    <span class="legend-dot cancelled"></span>
+                    Cancelled
+                </div>
+
+            </div>
+
+
+            <div class="calendar-wrapper">
+
+                <div class="weekdays">
+
+                    <div>Sun</div>
+                    <div>Mon</div>
+                    <div>Tue</div>
+                    <div>Wed</div>
+                    <div>Thu</div>
+                    <div>Fri</div>
+                    <div>Sat</div>
+
+                </div>
+
+
+                <div
+                    class="calendar-grid"
+                    id="calendarGrid"
+                >
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="upcoming-section">
+
+            <div class="section-header">
+
+                <div>
+                    <h2>Upcoming Bookings</h2>
+
+                    <p>
+                        Closest scheduled bookings.
+                    </p>
+                </div>
+
+                <a href="admin-bookings.html">
+                    View All
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+
+            <div
+                class="upcoming-list"
+                id="upcomingList"
+            >
+            </div>
+
+
+            <div
+                class="empty-upcoming"
+                id="emptyUpcoming"
+            >
+                No upcoming bookings found.
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <div
+        class="modal-overlay"
+        id="bookingModal"
+    >
+
+        <div class="modal">
+
+            <div class="modal-header">
+
+                <div>
+
+                    <h2 id="modalBookingTitle">
+                        Booking #-
+                    </h2>
+
+                    <p id="modalBookingStatus">
+                        -
+                    </p>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="close-btn"
+                    id="closeBookingModal"
+                >
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+            </div>
+
+
+            <div class="modal-info">
+
+                <div>
+                    <span>Customer</span>
+                    <strong id="modalCustomer">-</strong>
+                </div>
+
+                <div>
+                    <span>Service</span>
+                    <strong id="modalService">-</strong>
+                </div>
+
+                <div>
+                    <span>Shop Owner</span>
+                    <strong id="modalProvider">-</strong>
+                </div>
+
+                <div>
+                    <span>Date</span>
+                    <strong id="modalDate">-</strong>
+                </div>
+
+                <div>
+                    <span>Time</span>
+                    <strong id="modalTime">-</strong>
+                </div>
+
+                <div>
+                    <span>Amount</span>
+                    <strong id="modalAmount">-</strong>
+                </div>
+
+            </div>
+
+
+            <div class="modal-actions">
+
+                <a
+                    href="#"
+                    class="details-btn"
+                    id="modalDetailsBtn"
+                >
+                    <i class="fa-solid fa-eye"></i>
+                    View Details
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    
+
+
+
+
+<script src="../../js/eventbox-core.js?v=popup-20261103"></script>
+<script src="../../js/eventbox-marketplace.js?v=1"></script>
+<script src="../../js/eventbox-transactions.js?v=1"></script>
+<script src="../admin.js/admin-calendar.js"></script>
+<script src="../admin.js/admin-shell.js?v=admin-notification-badge-20261105"></script>
+<script src="../../js/eventbox-brand.js?v=5"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

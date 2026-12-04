@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Box | Find Event Coordinators</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../../EventCoordinator/coordinator.css/coordinator.css?v=2">
+  <link rel="stylesheet" href="../../Share/eventbox-brand.css?v=navcompact-20261202">
+  <link rel="stylesheet" href="../customer.css/customer-navbar-clean.css?v=3">
+  <link rel="stylesheet" href="../customer.css/customer-coordinators.css?v=directory-polish-20261109">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=sidebar-797f82">
+</head>
+<body data-page="customer-directory">
+  <header class="navbar">
+    <a href="customer-home.html" class="logo" aria-label="Event Box home">
+      <span class="logo-mark"><i class="fa-solid fa-gift"></i></span>
+      <span class="logo-text">Event <strong>Box</strong></span>
+    </a>
+    <nav class="nav-links" aria-label="Customer navigation">
+      <a href="customer-coordinators.html" class="active" aria-current="page">Event Coordinators</a>
+      <a href="customer-coordinator-messages.html">Messages</a>
+      <a href="customer-home.html">Home</a>
+      <a href="customer-about.html">About Us</a>
+      <a href="customer-how-it-works.html">How It Works</a>
+      <a href="customer-categories.html">Categories</a>
+      <a href="customer-contact.html">Contact Us</a>
+    </nav>
+    <div class="nav-actions">
+      <button type="button" class="icon-btn" id="navSearchBtn" title="Search" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+      <button type="button" class="icon-btn" id="cartBtn" title="Cart" aria-label="Cart"><i class="fa-solid fa-cart-shopping"></i></button>
+      <button type="button" class="icon-btn logged-only" id="wishlistBtn" title="Wishlist" aria-label="Wishlist"><i class="fa-regular fa-heart"></i></button>
+      <a href="customer-notifications.html" class="icon-btn" id="customerNotificationsLink" aria-label="Notifications" title="Notifications"><i class="fa-regular fa-bell"></i><span id="customerNotificationBadge" hidden></span></a>
+      <a href="customer-login.html" id="loginBtn" class="login-btn">Login</a>
+      <div class="customer-area" id="customerArea">
+        <div class="account-menu">
+          <button type="button" class="account-trigger" id="accountMenuBtn" aria-expanded="false" aria-controls="accountDropdown">
+            <i class="fa-regular fa-circle-user"></i><span id="customerName">Customer</span><i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="account-dropdown" id="accountDropdown" hidden>
+            <a href="customer-account.html"><i class="fa-regular fa-user"></i>My Account</a>
+            <a href="customer-orders.html"><i class="fa-solid fa-box"></i>My Orders</a>
+            <a href="customer-bookings.html"><i class="fa-regular fa-calendar-check"></i>My Bookings</a>
+            <a href="customer-coordinator-messages.html"><i class="fa-regular fa-comments"></i>Coordinator Messages</a>
+            <div class="dropdown-divider"></div>
+            <button type="button" id="logoutBtn" class="dropdown-logout"><i class="fa-solid fa-arrow-right-from-bracket"></i>Logout</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="coordinator-page">
+    <section class="directory-intro" aria-labelledby="directoryTitle">
+      <div>
+        <h1 id="directoryTitle">Event Coordinators</h1>
+        <p>Find a professional for your celebration.</p>
+      </div>
+    </section>
+    <section class="coordinator-discovery" aria-label="Find and filter coordinators">
+      <div class="directory-search-row">
+        <label class="directory-search" for="coordinatorSearch"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="coordinatorSearch" type="search" placeholder="Search coordinators, services, or city" aria-label="Search coordinators"></label>
+        <button class="filter-toggle" id="coordinatorFilterToggle" type="button" aria-expanded="false" aria-controls="coordinatorFilters"><i class="fa-solid fa-sliders" aria-hidden="true"></i><span>Filters</span><span class="filter-count" id="coordinatorFilterCount" hidden>0</span></button>
+      </div>
+      <div class="filter-panel" id="coordinatorFilters" hidden>
+        <label>City<select id="coordinatorCity" aria-label="Filter by city"><option value="">All cities</option></select></label>
+        <label>Specialty<select id="coordinatorSpecialty" aria-label="Filter by specialty"><option value="">All specialties</option></select></label>
+        <label>Sort by<select id="coordinatorSort" aria-label="Sort coordinators"><option value="name">Name</option><option value="services">Most services</option></select></label>
+        <button class="clear-filters" id="clearCoordinatorFilters" type="button">Clear filters</button>
+      </div>
+      <div class="directory-results-meta"><span id="coordinatorResultCount" aria-live="polite"></span></div>
+    </div>
+    <div id="coordinatorDirectory" class="public-services" aria-live="polite"></div>
+  </main>
+  <script src="../../js/eventbox-core.js?v=annual-reminders-20261104"></script>
+  <script src="../../js/eventbox-marketplace.js?v=3"></script>
+  <script src="../customer.js/customer-coordinators.js?v=no-service-prices-20261110"></script>
+  <script src="../../js/eventbox-brand.js?v=navcompact-20261202"></script>
+</body>
+</html>

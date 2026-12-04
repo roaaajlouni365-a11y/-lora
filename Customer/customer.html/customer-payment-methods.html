@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Event Box | Payment Methods</title>
+
+    <link
+        rel="stylesheet"
+        href="../customer.css/customer-payment-methods.css"
+    >
+
+
+<link rel="stylesheet" href="../customer.css/customer-navbar-clean.css?v=3">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../../Share/eventbox-brand.css?v=navcompact-20261202">
+    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=sidebar-797f82">
+</head>
+
+<body>
+
+<header class="navbar">
+
+     <a href="customer-home.html" class="logo">
+
+    <span class="logo-mark">
+
+        <i class="fa-solid fa-gift"></i>
+
+    </span>
+
+    <span class="logo-text">
+
+        Event <strong>Box</strong>
+
+    </span>
+
+</a>
+
+        <nav class="nav-links">
+
+            <a href="customer-home.html"
+
+               class="active">
+
+                Home
+
+            </a>
+
+            <a href="customer-categories.html">
+
+                Categories
+
+            </a>
+
+            <a href="customer-how-it-works.html">
+
+                How It Works
+
+            </a>
+
+            <a href="customer-about.html">
+
+                About Us
+
+            </a>
+
+            <a href="customer-contact.html">
+
+                Contact
+
+            </a>
+
+        </nav>
+
+        <div class="nav-actions">
+<button
+
+                type="button"
+
+                class="icon-btn"
+
+                id="navSearchBtn"
+
+                title="Search"
+
+            >
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+            </button>
+
+            <!-- Search -->
+
+            <button
+
+                type="button"
+
+                class="icon-btn"
+
+                id="cartBtn"
+
+                title="Cart"
+
+            >
+
+                <i class="fa-solid fa-cart-shopping"></i>
+
+            </button>
+
+            <!-- Wishlist: Logged in only -->
+
+            <button
+
+                type="button"
+
+                class="icon-btn logged-only"
+
+                id="wishlistBtn"
+
+                title="Wishlist"
+
+            >
+
+                <i class="fa-regular fa-heart"></i>
+
+            </button>
+
+            <!-- Cart stays visible -->
+
+            <a href="customer-notifications.html" class="icon-btn" id="customerNotificationsLink" aria-label="Notifications" title="Notifications"><i class="fa-regular fa-bell" aria-hidden="true"></i><span id="customerNotificationBadge" hidden></span></a>
+
+            <!-- Guest -->
+
+            <a
+
+                href="customer-login.html"
+
+                id="loginBtn"
+
+                class="login-btn"
+
+            >
+
+                Login
+
+            </a>
+
+            <!-- Logged customer -->
+
+<!-- Logged Customer Account Menu -->
+
+<div class="customer-area" id="customerArea">
+
+    <div class="account-menu">
+
+        <button
+
+            type="button"
+
+            class="account-trigger"
+
+            id="accountMenuBtn"
+
+            aria-expanded="false"
+
+            aria-controls="accountDropdown"
+
+        >
+
+            <i class="fa-regular fa-circle-user"></i>
+
+            <span id="customerName">Customer</span>
+
+            <i class="fa-solid fa-chevron-down"></i>
+
+        </button>
+
+        <div
+
+            class="account-dropdown"
+
+            id="accountDropdown"
+
+            hidden
+
+        >
+
+            <a href="customer-account.html">
+
+                <i class="fa-regular fa-user"></i>
+
+                My Account
+
+            </a>
+
+            <a href="customer-orders.html">
+
+                <i class="fa-solid fa-box"></i>
+
+                My Orders
+
+            </a>
+
+            <a href="customer-bookings.html">
+
+                <i class="fa-regular fa-calendar-check"></i>
+
+                My Bookings
+
+            </a>
+
+            <div class="dropdown-divider"></div>
+
+            <button
+
+                type="button"
+
+                id="logoutBtn"
+
+                class="dropdown-logout"
+
+            >
+
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+
+                Logout
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+        </div>
+
+    </header>
+
+    
+
+
+    <main>
+
+        <!-- HERO -->
+
+        <section class="payment-hero">
+
+            <div>
+
+                <span class="section-label">
+                    ACCOUNT PAYMENTS
+                </span>
+
+                <h1>
+                    Payment Methods
+                </h1>
+
+                <p>
+                    Manage the payment methods used for
+                    Event Box subscriptions and future payments.
+                </p>
+
+            </div>
+
+            <button
+                type="button"
+                class="primary-btn"
+                id="addPaymentBtn"
+            >
+                Add Payment Method
+            </button>
+
+        </section>
+
+
+        <!-- SUBSCRIPTION MESSAGE -->
+
+        <section
+            class="subscription-message"
+            id="subscriptionMessage"
+        >
+
+            <div>
+
+                <span class="section-label">
+                    EVENT BOX PLUS
+                </span>
+
+                <h2>
+                    Payment Method Required
+                </h2>
+
+                <p>
+                    Add a payment method to continue
+                    setting up your Event Box Plus subscription.
+                </p>
+
+            </div>
+
+            <a
+                href="customer-subscription.html"
+                class="secondary-link"
+            >
+                Back to Subscription
+            </a>
+
+        </section>
+
+
+        <!-- PAYMENT METHODS -->
+
+        <section class="methods-section">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="section-label">
+                        SAVED METHODS
+                    </span>
+
+                    <h2>
+                        My Payment Methods
+                    </h2>
+
+                    <p id="methodsSummary">
+                        0 payment methods
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div
+                class="methods-grid"
+                id="methodsGrid"
+            >
+            </div>
+
+
+            <div
+                class="empty-state"
+                id="emptyState"
+            >
+
+                <div class="empty-card-icon">
+
+                    <svg viewBox="0 0 24 24">
+
+                        <rect
+                            x="2"
+                            y="5"
+                            width="20"
+                            height="14"
+                            rx="2"
+                        ></rect>
+
+                        <path d="M2 10h20"></path>
+
+                    </svg>
+
+                </div>
+
+                <h2>
+                    No Payment Methods
+                </h2>
+
+                <p>
+                    Add a payment method to use
+                    for subscriptions and supported payments.
+                </p>
+
+                <button
+                    type="button"
+                    class="primary-btn"
+                    id="emptyAddPaymentBtn"
+                >
+                    Add Payment Method
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- SECURITY -->
+
+        <section class="security-section">
+
+            <div>
+
+                <span class="section-label">
+                    PAYMENT SECURITY
+                </span>
+
+                <h2>
+                    Your Payment Information
+                </h2>
+
+                <p>
+                    Event Box will use a secure payment gateway
+                    when the backend payment integration is added.
+                    Full card numbers and security codes should
+                    never be stored directly by Event Box.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ADD PAYMENT MODAL -->
+
+    <div
+        class="modal-overlay"
+        id="paymentModal"
+    >
+
+        <div class="modal-card">
+
+            <div class="modal-heading">
+
+                <div>
+
+                    <span class="section-label">
+                        PAYMENT METHOD
+                    </span>
+
+                    <h2>
+                        Add Card
+                    </h2>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="close-btn"
+                    id="closePaymentModal"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <form id="paymentForm">
+
+                <div class="form-group">
+
+                    <label for="cardholderName">
+                        Cardholder Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="cardholderName"
+                        placeholder="Name on card"
+                        autocomplete="cc-name"
+                    >
+
+                    <small
+                        class="error-message"
+                        id="cardholderError"
+                    ></small>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="cardNumber">
+                        Card Number
+                    </label>
+
+                    <input
+                        type="text"
+                        id="cardNumber"
+                        inputmode="numeric"
+                        maxlength="19"
+                        placeholder="0000 0000 0000 0000"
+                        autocomplete="cc-number"
+                    >
+
+                    <small
+                        class="error-message"
+                        id="cardNumberError"
+                    ></small>
+
+                </div>
+
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="expiryDate">
+                            Expiry
+                        </label>
+
+                        <input
+                            type="text"
+                            id="expiryDate"
+                            inputmode="numeric"
+                            maxlength="7"
+                            placeholder="MM/YY"
+                            autocomplete="cc-exp"
+                        >
+
+                        <small
+                            class="error-message"
+                            id="expiryError"
+                        ></small>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="cvv">
+                            CVV
+                        </label>
+
+                        <input
+                            type="password"
+                            id="cvv"
+                            inputmode="numeric"
+                            maxlength="4"
+                            placeholder="123"
+                            autocomplete="cc-csc"
+                        >
+
+                        <small
+                            class="error-message"
+                            id="cvvError"
+                        ></small>
+
+                    </div>
+
+                </div>
+
+
+                <label class="default-option">
+
+                    <input
+                        type="checkbox"
+                        id="makeDefault"
+                    >
+
+                    <span>
+                        Make this my default payment method
+                    </span>
+
+                </label>
+
+
+                <div class="security-note">
+
+                    For this frontend prototype,
+                    only the card brand, last 4 digits
+                    and expiry will be saved.
+
+                </div>
+
+
+                <div class="modal-actions">
+
+                    <button
+                        type="button"
+                        class="secondary-btn"
+                        id="cancelPaymentBtn"
+                    >
+                        Cancel
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="primary-btn"
+                    >
+                        Save Payment Method
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- DELETE MODAL -->
+
+    <div
+        class="modal-overlay"
+        id="deleteModal"
+    >
+
+        <div class="modal-card small-modal">
+
+            <h2>
+                Remove Payment Method?
+            </h2>
+
+            <p>
+                This payment method will be removed
+                from your Event Box account.
+            </p>
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="secondary-btn"
+                    id="cancelDeleteBtn"
+                >
+                    Keep Card
+                </button>
+
+                <button
+                    type="button"
+                    class="danger-btn"
+                    id="confirmDeleteBtn"
+                >
+                    Remove
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div
+        class="toast"
+        id="toast"
+    >
+    </div>
+
+
+    
+
+
+
+
+<script src="../../js/eventbox-core.js?v=annual-reminders-20261104"></script>
+<script src="../../js/eventbox-marketplace.js?v=1"></script>
+<script src="../../js/eventbox-transactions.js?v=1"></script>
+<script src="../customer.js/customer-payment-methods.js?v=3"></script>
+<script src="../../js/eventbox-brand.js?v=navcompact-20261202"></script>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
