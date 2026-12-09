@@ -1,0 +1,49 @@
+Unified Customer Orders — 2026-12-09
+
+Implemented:
+- My Orders exposes one View Order link per order. Removed the details dialog and separate tracking action.
+- Canonical page remains customer-order-tracking.html?id=...; legacy customer-order-details.html redirects server-side preserving query parameters.
+- Removed Customer order details from the shared popup registry; other role popups remain unchanged.
+- Unified page GETs the customer-owned /Customer/api/orders/{id} DTO. No order data is read from lastOrder or legacy aliases.
+- Compact actual order header, backend-provided stages, real history dates, item snapshots, per-shop fulfillment status/history/contact, delivery fields and complete payment totals.
+- OrderProjector derives overall status with the existing OrderService aggregation policy. Payment status is never inferred from fulfillment status.
+- Persisted subtotal/delivery/total used verbatim. Shop-scoped projections remain shop-only.
+- Supports legacy img-tag snapshots, current-image fallback and stored data:image raster thumbnails; broken URLs have a visible neutral fallback.
+- Cancel action uses server eligibility recheck, required inline reason, CSRF, submission lock and existing API. Pay uses existing Stripe service without claiming success.
+- Delivered order feedback flow retained. Historical missing delivery method is explicitly shown as Not provided, not invented.
+- Warm cream/burgundy, subtle scoped transparency/blur; shared sidebar retained, responsive RTL/LTR and existing dark mode.
+
+Files changed for this task:
+Web/Areas/Customer/Controllers/PagesController.cs
+Web/Areas/Customer/Views/Pages/customer-orders.cshtml
+Web/Areas/Customer/Views/Pages/customer-order-tracking.cshtml
+Web/Services/OrderService.cs
+Web/Services/CustomerOrdersQueryService.cs
+Web/Services/Sync/OrdersSync.cs
+Web/wwwroot/js/eventbox-core.js
+Web/wwwroot/Customer/customer.js/customer-orders-paged.js
+Web/wwwroot/Customer/customer.js/customer-order-unified.js (new)
+Web/wwwroot/Customer/customer.css/customer-order-unified.css (new)
+tests/customer-flow-tests/Program.cs
+tests/customer-flow-http.test.cjs
+
+Verification:
+67 backend SQL/policy assertions passed against existing data, without order/payment writes.
+22 Node tests passed: checkout 9, cart 6, HTTP 7 including legacy redirect, authentication and antiforgery.
+Build succeeded (two existing warnings CS0162 and CS0219).
+Browser: actual two-shop order 45+3=48 JOD, both thumbnails loaded; independent DANA/OBA statuses and history disclosure.
+Actual Paid Card order subtotal90+delivery3=total93; no Pay action for Paid.
+Actual Delivered COD order remains Unpaid until cash collection is confirmed; no Cancel/Pay actions. Existing submitted feedback respected.
+Cancel reason form opened then dismissed using Keep order; no cancellation submitted.
+Back to Orders returns to list with one View Order action. Legacy details URL redirects to unified page.
+Desktop1280x720 actual two-item/two-shop order panel bottom714.4px, images loaded, no horizontal overflow. Single-line order fit also verified.
+Mobile390px RTL/dark: no horizontal overflow, stacked sections, images loaded. Restored English/light and reset viewport override.
+Final browser errors: none.
+Screenshot: C:/Users/user/Documents/Codex/2026-11-26/new-chat/unified-order-final.jpg
+
+Limits:
+No real payment, cash collection, cancellation, refund, new order, DB schema or relationship change was performed.
+Live Stripe end-to-end and financial state mutations require dedicated test transactions; not represented as tested.
+Orders larger than the standard viewport naturally scroll; no content is clipped to force no-scroll.
+Some legacy orders have no saved delivery method; unavailable historical values cannot be reconstructed reliably.
+Delivered orders remain in My Orders, sorted by creation date, with existing status filtering; no automatic deletion/reordering/archive was added.

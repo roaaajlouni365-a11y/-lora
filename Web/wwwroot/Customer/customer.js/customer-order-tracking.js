@@ -373,6 +373,7 @@
         document.getElementById(
             "customerPhone"
         ).textContent =
+            order.delivery?.phone ||
             order.customerPhone ||
             order.phone ||
             currentCustomer.phone ||
@@ -382,6 +383,7 @@
         document.getElementById(
             "customerCity"
         ).textContent =
+            order.delivery?.city ||
             order.city ||
             order.shippingAddress?.city ||
             "—";
@@ -390,11 +392,13 @@
         document.getElementById(
             "deliveryMethod"
         ).textContent =
+            order.delivery?.method ||
             order.deliveryMethod ||
             "Standard Delivery";
 
 
         let address =
+            order.delivery?.address ||
             order.address ||
             order.deliveryAddress ||
             order.shippingAddress?.address ||
@@ -501,6 +505,34 @@
                 orderId
             );
 
+
+
+        // Reference layout uses the existing canonical order and timeline above.
+        if (!document.querySelector('.tracking-page-heading')) {
+          const heading=document.createElement('div');heading.className='tracking-page-heading';
+          const back=document.querySelector('.tracking-header .back-link');if(back)heading.append(back);
+          const title=document.createElement('h1');title.textContent='Order Tracking';
+          const subtitle=document.createElement('p');subtitle.textContent='Track your order status and delivery details.';
+          heading.append(title,subtitle);document.querySelector('.tracking-header').before(heading);
+          document.querySelector('.tracking-header .section-label')?.remove();
+          const content=document.getElementById('trackingContent');
+          const header=document.querySelector('.tracking-header');content.prepend(header);
+          const tracker=document.querySelector('.tracking-card');content.append(tracker);
+          const grid=document.createElement('div');grid.className='tracking-detail-grid';content.append(grid);
+          const products=document.createElement('section');products.className='tracking-products';products.innerHTML='<h2>Order Items (<span id="trackingProductCount"></span>)</h2><div id="trackingProducts"></div><div class="tracking-total"><span>Total</span><strong id="trackingActualTotal"></strong></div>';grid.append(products);
+          const delivery=document.querySelector('.info-card');delivery.querySelector('h2').textContent='Delivery & Payment';grid.append(delivery);
+          const payment=document.createElement('div');payment.innerHTML='<span>Payment Method</span><strong id="trackingPayment"></strong>';delivery.querySelector('.info-grid').append(payment);
+          const actions=document.createElement('div');actions.className='tracking-actions';
+          const updates=document.createElement('button');updates.type='button';updates.textContent='Track Updates';updates.className='tracking-updates';updates.onclick=()=>{document.querySelector('#timeline').scrollIntoView({behavior:'smooth',block:'nearest'});};
+          actions.append(updates,document.getElementById('detailsBtn'));content.append(actions);
+          const extra=document.createElement('details');extra.className='tracking-additional';const summary=document.createElement('summary');summary.textContent='Delivery updates & support';extra.append(summary,document.querySelector('.estimate-card'),document.querySelector('.support-card'));content.append(extra);
+          document.querySelector('.left-column')?.remove();const legacySummary=document.querySelector('.right-column');if(legacySummary)legacySummary.hidden=true;
+        }
+        document.getElementById('trackingProductCount').textContent=itemQuantity;
+        document.getElementById('trackingActualTotal').textContent=total.toFixed(2)+' JD';
+        document.getElementById('trackingPayment').textContent=order.paymentMethod||'—';
+        const productsRoot=document.getElementById('trackingProducts');productsRoot.replaceChildren();
+        for(const item of items){const row=document.createElement('article');row.className='tracking-product';const image=document.createElement('img');const raw=String(item.image||'');try{const u=new URL(raw,location.href);if(raw&&['http:','https:'].includes(u.protocol))image.src=u.href;}catch(_){}image.alt=item.name||item.productName||'Product';image.addEventListener('error',()=>image.hidden=true,{once:true});const info=document.createElement('div'),name=document.createElement('h3'),qty=document.createElement('p'),price=document.createElement('strong');name.textContent=item.name||item.productName||'Product';qty.textContent='Quantity: '+item.quantity;price.textContent=(Number(item.price)*Number(item.quantity)).toFixed(2)+' JD';info.append(name,qty);row.append(image,info,price);productsRoot.append(row);}
 
         // =========================
         // ESTIMATED DELIVERY

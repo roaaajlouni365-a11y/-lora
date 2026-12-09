@@ -1,5 +1,5 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
-const root=path.resolve(__dirname,'..'),copy=x=>JSON.parse(JSON.stringify(x));
+const root=path.resolve(__dirname,'fixtures/legacy-ui'),copy=x=>JSON.parse(JSON.stringify(x));
 const a={id:'A',providerId:'store-A',name:'Owner A',businessName:'Store A',email:'a@example.invalid',phone:'0791234567',password:'Fixture123!',role:'ShopOwner',accountAccessStatus:'Active',accountApprovalStatus:'Approved'},b={...a,id:'B',providerId:'store-B',businessName:'Store B',email:'b@example.invalid'};
 const applicationBusiness={businessName:'Fixture Store',businessCategory:'Gifts',city:'Amman',businessPhone:'0791234567',businessEmail:'business@example.invalid',description:'Complete fictional business description for validation.',offerings:['Products']};
 const customer={...a,id:'C',role:'Customer',name:'Real Customer',email:'c@example.invalid'};

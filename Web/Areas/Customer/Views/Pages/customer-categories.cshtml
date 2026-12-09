@@ -3,7 +3,8 @@
 <html lang="en">
 
 <head>
-<script src="../../js/eventbox-server-bridge.js?v=ns-1-b2"></script>
+<script src="/Share/elora-theme.js?v=midnight-2"></script>
+<script src="../../js/eventbox-server-bridge.js?v=marketplace-guest-6"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -19,9 +20,15 @@
 <link rel="stylesheet" href="../../Share/eventbox-brand.css?v=navcompact-20261202">
     <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="../customer.css/customer-flower-catalogue.css?v=all-categories-20261202"><link rel="stylesheet" href="../customer.css/customer-category-shop.css?v=nav-unified-20261202"><link rel="stylesheet" href="../customer.css/customer-catalogue-compact.css?v=compact-1"><link rel="stylesheet" href="../customer.css/customer-navbar-unified.css?v=unified-20261202"></head>
+<link rel="stylesheet" href="../customer.css/customer-flower-catalogue.css?v=all-categories-20261202"><link rel="stylesheet" href="../customer.css/customer-category-shop.css?v=nav-unified-20261202"><link rel="stylesheet" href="../customer.css/customer-catalogue-compact.css?v=compact-1"><link rel="stylesheet" href="../customer.css/customer-navbar-unified.css?v=unified-20261202"><link rel="stylesheet" href="/Customer/customer.css/customer-home-colors.css?v=20261207-1">
+<link rel="stylesheet" href="/Customer/customer.css/customer-commerce.css?v=marketplace-6">
+<link rel="stylesheet" href="/Customer/customer.css/customer-marketplace.css?v=marketplace-6">
+<link rel="stylesheet" href="../customer.css/customer-marketplace-topbar.css?v=1"><link rel="stylesheet" href="/Customer/customer.css/customer-glass-surfaces.css?v=solid-home-2">
+<link rel="stylesheet" href="/Customer/customer.css/customer-owner-colors.css?v=light-sidebar-2">
+<link rel="stylesheet" href="/Share/elora-dark-theme.css?v=midnight-2">
+</head>
 
-<body class="el-category-shop">
+<body class="el-customer-glass el-category-shop">
 
 @await Html.PartialAsync("~/Areas/Customer/Views/Shared/_CustomerNavbar.cshtml")
 
@@ -30,7 +37,7 @@
 
 
     <main class="el-shop-page">
-<nav class="el-shop-categories" aria-label="Shop categories"><button type="button" data-shop-category="All" aria-pressed="true"><i class="fa-solid fa-border-all" aria-hidden="true"></i><span>All</span></button><button type="button" data-shop-category="Gifts" aria-pressed="false"><i class="fa-solid fa-gift" aria-hidden="true"></i><span>Gifts</span></button><button type="button" data-shop-category="Cakes" aria-pressed="false"><i class="fa-solid fa-cake-candles" aria-hidden="true"></i><span>Cakes & Desserts</span></button><button type="button" data-shop-category="Flowers" aria-pressed="false"><i class="fa-solid fa-seedling" aria-hidden="true"></i><span>Flowers</span></button><button type="button" data-shop-category="Events" aria-pressed="false"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i><span>Events</span></button><button type="button" data-shop-category="Photography" aria-pressed="false"><i class="fa-solid fa-camera" aria-hidden="true"></i><span>Photography</span></button><button type="button" data-shop-category="Venues" aria-pressed="false"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>Venues</span></button><button type="button" data-shop-category="Activities" aria-pressed="false"><i class="fa-solid fa-palette" aria-hidden="true"></i><span>Activities</span></button></nav>
+<nav class="el-shop-categories" aria-label="Shop categories"><button type="button" data-shop-category="All" aria-pressed="true"><i class="fa-solid fa-border-all" aria-hidden="true"></i><span>All</span></button><button type="button" data-shop-category="Gifts" aria-pressed="false"><i class="fa-solid fa-gift" aria-hidden="true"></i><span>Gifts</span></button><button type="button" data-shop-category="Cakes" aria-pressed="false"><i class="fa-solid fa-cake-candles" aria-hidden="true"></i><span>Cakes & Desserts</span></button><button type="button" data-shop-category="Chocolate" aria-pressed="false"><i class="fa-solid fa-table-cells-large" aria-hidden="true"></i><span>Chocolate</span></button><button type="button" data-shop-category="Flowers" aria-pressed="false"><i class="fa-solid fa-seedling" aria-hidden="true"></i><span>Flowers</span></button><button type="button" data-shop-category="Events" aria-pressed="false"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i><span>Events</span></button><button type="button" data-shop-category="Photography" aria-pressed="false"><i class="fa-solid fa-camera" aria-hidden="true"></i><span>Photography</span></button><button type="button" data-shop-category="Venues" aria-pressed="false"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>Venues</span></button><button type="button" data-shop-category="Activities" aria-pressed="false"><i class="fa-solid fa-star" aria-hidden="true"></i><span>Activities</span></button></nav>
 <section class="products-section" aria-label="Shop results"><div class="container"></div></section><span id="productCount" hidden></span>
 </main>
 
@@ -96,13 +103,14 @@
 
 
 
-<script src="../../js/eventbox-core.js?v=billing-1"></script>
-<script src="../../js/eventbox-marketplace.js?v=1-b2"></script>
-<script src="../../js/eventbox-transactions.js?v=booking-2-b2"></script>
-<script src="../../Share/eventbox-categories.js?v=1-b2"></script>
+<script src="../../js/eventbox-core.js?v=marketplace-guest-6"></script>
+<script src="../../js/eventbox-marketplace.js?v=chocolate-1"></script>
+<script src="../../js/eventbox-transactions.js?v=marketplace-guest-6"></script>
+<script src="/Customer/customer.js/customer-commerce.js?v=chocolate-1"></script>
+<script src="../../Share/eventbox-categories.js?v=chocolate-3"></script>
 <script src="../customer.js/customer-categories.js?v=elora-1"></script>
-<script src="../customer.js/customer-category-shop.js?v=nav-unified-20261202"></script>
-<script src="../../js/eventbox-brand.js?v=navcompact-20261202"></script>
+<script src="../customer.js/customer-category-shop.js?v=topbar-2"></script>
+<script src="../../js/eventbox-brand.js?v=midnight-2"></script>
 </body>
 </html>
 

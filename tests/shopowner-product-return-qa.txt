@@ -1,0 +1,9 @@
+2026-12-07 — Product editor return navigation
+Root cause: Back to Products and Cancel were ordinary iframe links. The dialog only promoted login navigation, so returning to the parent list rendered a duplicate list inside the editor iframe.
+Fix: On the Shop Owner products parent page, intercept same-origin links returning to that exact pathname and use the existing dialog close lifecycle. Preserve the mounted parent list, filters, paging, focus and scroll instead of navigating/reloading. A frame-load guard also closes the dialog if programmatic navigation reaches the parent list. Unrelated routes are unchanged.
+Files: Web/wwwroot/js/eventbox-core.js; Web/Areas/ShopOwner/Views/Pages/shopowner-products.cshtml (cache version); tests/shopowner-product-return.test.cjs; tests/shopowner-product-return-browser.cjs; this report.
+PASS: 4 targeted Node regression checks: Back, Cancel, programmatic return fallback and unrelated navigation.
+PASS: 5 existing profile/sidebar regression checks.
+PASS: Actual IAB browser clicks through the production popup module in an isolated navigation fixture: Back and Cancel both close the editor; parent search remains unchanged; focus returns to opener; no duplicate list; console error log empty.
+PASS: dotnet build with 0 errors; two existing unrelated warnings.
+No database or product records changed. Authenticated owner page was not separately retested; browser navigation test uses no business data or authentication bypass.

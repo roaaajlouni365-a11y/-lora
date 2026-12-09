@@ -217,8 +217,8 @@ public sealed class CartSync : ISyncHandler
         {
             var o = Json.Parse(c.ClientJson);
             o["id"] = c.Product.ClientId; o["productSourceKey"] = "shopProducts"; o["name"] = c.Product.Name;
-            o["image"] = c.Product.ImageUrl ?? ""; o["price"] = c.Variant?.Price ?? c.Product.Price; o["quantity"] = c.Quantity;
-            if (c.Variant != null) o["variantId"] = c.Variant.ClientId;
+            o["image"] = c.Product.ImageUrl ?? ""; o["price"] = c.Variant?.Price ?? c.Product.Price; o["quantity"] = (decimal)c.Quantity;
+            if (c.Variant != null) { o["variantId"] = c.Variant.ClientId; o["variantName"] = c.Variant.Name; }
             if (c.OptionsJson != null) o["options"] = JsonNode.Parse(c.OptionsJson);
             if (c.CustomizationJson != null) o["customization"] = JsonNode.Parse(c.CustomizationJson);
             result.Add(o);
@@ -226,13 +226,29 @@ public sealed class CartSync : ISyncHandler
         return result;
     }
 
+    private static JsonNode? Canonical(JsonNode? value) => value switch
+    {
+        JsonObject obj => new JsonObject(obj.OrderBy(pair => pair.Key, StringComparer.Ordinal).Select(pair => new KeyValuePair<string, JsonNode?>(pair.Key, Canonical(pair.Value)))),
+        JsonArray array => new JsonArray(array.Select(Canonical).ToArray()),
+        _ => value?.DeepClone()
+    };
+
     public async Task ApplyAsync(SyncContext ctx, string key, JsonArray incoming)
     {
         if (!ctx.Is(AppRoles.Customer) || key != Key + ctx.UserId) return;
         var db = ctx.Db;
+        var lines = await BuildLinesAsync(db, incoming, ctx.UserId!);
+        // The cart is working data, not history, so it is replaced as a whole.
+        db.CartItems.RemoveRange(db.CartItems.Where(c => c.CustomerId == ctx.UserId));
+        db.CartItems.AddRange(lines);
+    }
+    public static async Task<List<CartItem>> BuildLinesAsync(EventBox.Web.Data.AppDbContext db, JsonArray incoming, string customerId)
+    {
+        SyncHelpers.Require(incoming.Count <= 60, "Your cart can contain at most 60 selections.");
         var lines = new List<CartItem>();
         foreach (var o in incoming.Objects())
         {
+            SyncHelpers.Require((o["options"] is null or JsonObject) && (o["customization"] is null or JsonObject), "Invalid product options.");
             var productId = o.FirstStr("id", "productId");
             var qty = o.Int("quantity");
             SyncHelpers.Require(qty is >= 1, "Cart quantities must be positive whole numbers.");
@@ -240,10 +256,19 @@ public sealed class CartSync : ISyncHandler
             SyncHelpers.Require(product != null && ProductProjector.CatalogueVisible(product), "This product is unavailable.");
             var variantId = o.Str("variantId") ?? (o["options"] as JsonObject)?.Str("variantId");
             var variant = variantId == null ? null : product!.Variants.FirstOrDefault(v => v.ClientId == variantId);
+            SyncHelpers.Require(variantId == null || variant != null, "The selected option is invalid.");
+            SyncHelpers.Require(product!.Variants.Count == 0 || variant != null, "Choose a product option.");
+            SyncHelpers.Require(variant == null || variant.Available, "This option is unavailable.");
+            var selectedOptions = (o["options"] as JsonObject)?.DeepClone().AsObject() ?? new JsonObject();
+            if (variant != null) { selectedOptions.Remove("variantId"); selectedOptions.Remove("label"); selectedOptions.Remove("variantName"); }
+            var options = Canonical(selectedOptions)!.ToJsonString();
+            var customization = Canonical(o["customization"] ?? new JsonObject())!.ToJsonString();
+            var existing = lines.FirstOrDefault(line => line.ProductId == product!.Id && line.VariantId == variant?.Id && line.OptionsJson == options && line.CustomizationJson == customization);
+            if (existing != null) { existing.Quantity = checked(existing.Quantity + qty!.Value); continue; }
             lines.Add(new CartItem
             {
-                CustomerId = ctx.UserId!, ProductId = product!.Id, VariantId = variant?.Id, Quantity = qty!.Value,
-                OptionsJson = o["options"]?.ToJsonString(), CustomizationJson = o["customization"]?.ToJsonString(),
+                CustomerId = customerId, ProductId = product!.Id, VariantId = variant?.Id, Quantity = qty!.Value,
+                OptionsJson = options, CustomizationJson = customization,
                 ClientJson = o.ToJsonString()
             });
         }
@@ -252,8 +277,12 @@ public sealed class CartSync : ISyncHandler
             var stock = await db.Products.Where(p => p.Id == group.Key).Select(p => p.StockQuantity).FirstAsync();
             SyncHelpers.Require(group.Sum(l => l.Quantity) <= stock, $"Only {stock} units are available.");
         }
-        // The cart is working data, not history, so it is replaced as a whole.
-        db.CartItems.RemoveRange(db.CartItems.Where(c => c.CustomerId == ctx.UserId));
-        db.CartItems.AddRange(lines);
+        foreach (var group in lines.Where(line => line.VariantId != null).GroupBy(line => line.VariantId))
+        {
+            var variant = await db.ProductVariants.FirstAsync(v => v.Id == group.Key);
+            SyncHelpers.Require(variant.Available && group.Sum(line => line.Quantity) <= variant.StockQuantity, "The selected option has insufficient stock.");
+        }
+        return lines;
     }
+
 }

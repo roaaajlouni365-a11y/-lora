@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مخططات سايكلات EventBox</title>
+  <style>
+    :root {
+      --ink: #5e4d43;
+      --rose: #c97f94;
+      --rose-pale: #f7e8ec;
+      --cream: #fffaf7;
+      --line: #ead8d3;
+      --muted: #8a7770;
+      --green: #56876e;
+      --green-pale: #eaf4ed;
+      --red: #ac5d65;
+      --red-pale: #faeeee;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #fdf8f5;
+      color: var(--ink);
+      font-family: Arial, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    header {
+      padding: 42px 22px 32px;
+      text-align: center;
+      background: linear-gradient(135deg, #f8e9ec, #fffaf7 70%);
+      border-bottom: 1px solid var(--line);
+    }
+    .eyebrow { margin: 0 0 8px; color: var(--rose); font-weight: 700; letter-spacing: .14em; font-size: 12px; }
+    h1 { margin: 0; font: 44px/1.2 Georgia, serif; color: var(--ink); }
+    header p:last-child { margin: 12px auto 0; color: var(--muted); max-width: 720px; }
+    main { width: min(1120px, calc(100% - 32px)); margin: 30px auto 56px; }
+    .cycle {
+      margin: 0 0 22px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--cream);
+      box-shadow: 0 8px 24px rgb(94 77 67 / 5%);
+      break-inside: avoid;
+    }
+    .cycle-head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+    .number { flex: 0 0 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; background: var(--rose-pale); color: var(--rose); font-weight: 700; }
+    h2 { margin: 0; font: 26px Georgia, serif; }
+    .flow { display: flex; align-items: stretch; justify-content: center; gap: 8px; flex-wrap: wrap; }
+    .step {
+      flex: 1 1 132px;
+      min-width: 120px;
+      max-width: 205px;
+      min-height: 78px;
+      display: grid;
+      place-items: center;
+      padding: 12px;
+      text-align: center;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+      font-weight: 600;
+    }
+    .step.start, .step.finish { background: var(--rose-pale); border-color: #edc9d2; }
+    .arrow { align-self: center; color: var(--rose); font-size: 24px; font-weight: 700; }
+    .decision { border: 2px solid #dfbd85; background: #fff8e9; }
+    .branches { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; width: 100%; margin-top: 2px; }
+    .branch { padding: 9px 14px; border-radius: 999px; background: var(--green-pale); color: var(--green); font-size: 14px; font-weight: 700; }
+    .branch.no { background: var(--red-pale); color: var(--red); }
+    .note { margin: 15px 0 0; color: var(--muted); font-size: 14px; }
+    footer { padding: 0 16px 30px; text-align: center; color: var(--muted); font-size: 13px; }
+    @media (max-width: 680px) {
+      header { padding: 32px 18px 24px; }
+      h1 { font-size: 34px; }
+      .cycle { padding: 18px 14px; }
+      .cycle-head { margin-bottom: 14px; }
+      h2 { font-size: 22px; }
+      .flow { flex-direction: column; align-items: stretch; }
+      .step { max-width: none; min-height: 60px; }
+      .arrow { transform: rotate(-90deg); height: 20px; line-height: 20px; text-align: center; }
+    }
+    @media print {
+      body { background: #fff; }
+      header { padding: 24px; }
+      main { width: 100%; margin: 18px auto; }
+      .cycle { box-shadow: none; margin-bottom: 14px; }
+      .flow { flex-wrap: nowrap; gap: 5px; }
+      .step { min-width: 0; padding: 8px; font-size: 12px; }
+      .arrow { font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="eyebrow">EVENTBOX · USER JOURNEYS</p>
+    <h1>مخططات سايكلات الموقع</h1>
+    <p>تسع رحلات أساسية توضح انتقال المستخدم بين الخطوات والأدوار في EventBox.</p>
+  </header>
+  <main>
+    <section class="cycle">
+      <div class="cycle-head"><span class="number">١</span><h2>دخول العميل وإنشاء حساب</h2></div>
+      <div class="flow">
+        <div class="step start">زائر</div><span class="arrow">←</span>
+        <div class="step">الصفحة الرئيسية</div><span class="arrow">←</span>
+        <div class="step decision">هل لديه حساب؟<div class="branches"><span class="branch">نعم: تسجيل الدخول</span><span class="branch no">لا: إنشاء حساب</span></div></div><span class="arrow">←</span>
+        <div class="step finish">حساب العميل وتصفح الموقع</div>
+      </div>
+    </section>
+
+    <section class="cycle">
+      <div class="cycle-head"><span class="number">٢</span><h2>اكتشاف الهدية واختيارها</h2></div>
+      <div class="flow">
+        <div class="step start">الصفحة الرئيسية</div><span class="arrow">←</span>
+        <div class="step">التصنيفات أو البحث أو اقتراحات الهدايا</div><span class="arrow">←</span>
+        <div class="step">عرض المنتجات</div><span class="arrow">←</span>
+        <div class="step">تفاصيل المنتج</div><span class="arrow">←</span>
+        <div class="step finish">إضافة للمفضلة أو للسلة</div>
+      </div>
+    </section>
+
+    <section class="cycle">
+      <div class="cycle-head"><span class="number">٣</span><h2>شراء الهدية ومتابعة الطلب</h2></div>
+      <div class="flow">
+        <div class="step start">سلة المشتريات</div><span class="arrow">←</span>
+        <div class="step">إتمام الطلب وتحديد المستلم والعنوان</div><span class="arrow">←</span>
+        <div class="step">تأكيد الطلب</div><span class="arrow">←</span>
+        <div class="step">حفظه في «طلباتي»</div><span class="arrow">←</span>
+        <div class="step">المتجر يحدّث حالة الطلب</div><span class="arrow">←</span>
+        <div class="step finish">العميل يتابع حتى التسليم</div>
+      </div>
+    </section>
+
+    <section class="cycle">
+      <div class="cycle-head"><span class="number">٤</span><h2>انضمام المتجر وإضافة المنتجات</h2></div>
+      <div class="flow">
+        <div class="step start">صاحب المتجر ينشئ حسابًا</div><span class="arrow">←</span>
+        <div class="step">يرسل طلب الانضمام</div><span class="arrow">←</span>
+        <div class="step">الأدمن يراجع الطلب</div><span class="arrow">←</span>
+        <div class="step decision">قرار الأدمن<div class="branches"><span class="branch">موافقة</span><span class="branch no">رفض</span></div></div><span class="arrow">←</span>
+        <div class="step finish">بعد الموافقة: إضافة منتجات تظهر للعميل</div>
+      </div>
+    </section>
+
+    <section class="cycle">
+      <div class="cycle-head"><span class="number">٥</span><h2>انضمام المنسق وموافقة الأدمن</h2></div>
+      <div class="flow">
+        <div class="step start">المنسق ينشئ حسابًا</div><span class="arrow">←</span>
+        <div class="step">يرسل بياناته وخدماته</div><span class="arrow">←</span>
+        <div class="step">الأدمن يراجع الطلب</div><span class="arrow">←</span>
+        <div class="step decision">قرار الأدمن<div class="branches"><span class="branch">موافقة</span><span class="branch no">رفض أو انتظار المراجعة</span></div></div><span class="arrow">←</span>
+        <div class="step finish">المنسق المعتمد يظهر للعملاء</div>
+      </div>
+    </section>
+
+    <section class="cycle">
+      <div class="cycle-head"><span class="number">٦</span><h2>اختيار المنسق والتواصل وطلب الحجز</h2></div>
+      <div class="flow">
+        <div class="step start">العميل يستعرض المنسقين المعتمدين</div><span class="arrow">←</span>
+        <div class="step">يفتح ملف المنسق</div><span class="arrow">←</span>
+        <div class="step">يراسله ويناقش تفاصيل المناسبة</div><span class="arrow">←</span>
+        <div class="step">يرسل طلب حجز</div><span class="arrow">←</span>
+        <div class="step">المنسق يراجع ويرد</div><span class="arrow">←</span>
+        <div class="step decision">نتيجة الطلب<div class="branches"><span class="branch">قبول: تأكيد ومتابعة الحجز</span><span class="branch no">اعتذار: إبلاغ العميل</span></div></div>
+      </div>
+    </section>
+
+    <section class="cycle">
+      <div class="cycle-head"><span class="number">٧</span><h2>الاشتراك والتذكير بالمناسبات</h2></div>
+      <div class="flow">
+        <div class="step start">العميل يضيف مناسبة</div><span class="arrow">←</span>
+        <div class="step">يحدد التاريخ والتكرار</div><span class="arrow">←</span>
+        <div class="step">يختار الهدية أو الاشتراك</div><span class="arrow">←</span>
+        <div class="step">يحفظ التذكير</div><span class="arrow">←</span>
+        <div class="step">إشعار قبل المناسبة</div><span class="arrow">←</span>
+        <div class="step finish">تأكيد الهدية وإرسال الطلب بموعده</div>
+      </div>
+    </section>
+
+    <section class="cycle">
+      <div class="cycle-head"><span class="number">٨</span><h2>التقييم والـ Feedback</h2></div>
+      <div class="flow">
+        <div class="step start">اكتمال الطلب أو الحجز</div><span class="arrow">←</span>
+        <div class="step">العميل يكتب تقييمًا أو Feedback</div><span class="arrow">←</span>
+        <div class="step">يحفظ التقييم</div><span class="arrow">←</span>
+        <div class="step finish">يظهر في صفحة التقييمات، والأدمن يراجع المحتوى</div>
+      </div>
+    </section>
+
+    <section class="cycle">
+      <div class="cycle-head"><span class="number">٩</span><h2>إدارة الأدمن ومتابعة الموقع</h2></div>
+      <div class="flow">
+        <div class="step start">الأدمن يدخل لوحة التحكم</div><span class="arrow">←</span>
+        <div class="step">يراجع طلبات المتاجر والمنسقين ويقرر</div><span class="arrow">←</span>
+        <div class="step">يدير المنتجات والخدمات</div><span class="arrow">←</span>
+        <div class="step">يتابع الطلبات والحجوزات</div><span class="arrow">←</span>
+        <div class="step">يراجع التقييمات والشكاوى</div><span class="arrow">←</span>
+        <div class="step finish">يرسل الإشعارات ويتابع نشاط الموقع</div>
+      </div>
+    </section>
+  </main>
+  <footer>EventBox · مخططات توضيحية لرحلات المستخدم</footer>
+</body>
+</html>

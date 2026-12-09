@@ -1,58 +1,40 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<script src="../../js/eventbox-server-bridge.js?v=ns-1-b2"></script>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Event Box | Create Account</title>
-
-    <link
-        rel="stylesheet"
-        href="../customer.css/customer-register.css?v=b2"
-    >
-
+<script src="/Share/elora-theme.js?v=midnight-2"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Élora | Create Account</title>
+<script src="../../js/eventbox-server-bridge.js?v=marketplace-guest-6"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="stylesheet" href="../../Share/eventbox-brand.css?v=navcompact-20261202">
-
-    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@@400;500;600;700&family=Playfair+Display:wght@@500;600;700&display=swap">
+<link rel="stylesheet" href="/Share/elora-registration.css?v=unified-20261206">
+<link rel="stylesheet" href="/Customer/customer.css/customer-home-colors.css?v=20261207-1">
+<link rel="stylesheet" href="/Customer/customer.css/customer-commerce.css?v=marketplace-6">
+<link rel="stylesheet" href="/Customer/customer.css/customer-glass-surfaces.css?v=solid-home-2">
+<link rel="stylesheet" href="/Customer/customer.css/customer-owner-colors.css?v=light-sidebar-2">
+<link rel="stylesheet" href="/Share/elora-dark-theme.css?v=midnight-2">
 </head>
-
-<body>
-    <main class="register-page">
-        <section class="register-card">
-
-            <div class="register-header">
-                <a href="customer-home.html" class="brand">
-                    Event Box
-                </a>
-
-                <span class="section-label">
-                    CREATE ACCOUNT
-                </span>
-
-                <h1>Join Event Box</h1>
-
-                <p>
-                    Create your account and make every celebration
-                    easier to plan.
-                </p>
-            </div>
-
-            <form id="registerForm">
+<body class="el-customer-glass el-register-page el-customer reg-unified">
+@await Html.PartialAsync("~/Views/Shared/_RegistrationChrome.cshtml", "/Customer/customer.html/customer-login.html")
+<main class="register-page reg-frame">
+<section class="register-card reg-layout" aria-labelledby="registerTitle">
+<div class="register-header reg-intro"><div class="registration-emblem" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="7" r="4"/><path d="M3 21v-3a7 7 0 0 1 12-5m4 0v8m-4-4h8"/></svg></div><span class="section-label">CREATE ACCOUNT</span><h1 id="registerTitle">Create your <br>Élora account</h1><p>Join Élora and make every celebration easier to plan.</p></div>
+<form id="registerForm" class="reg-panel">
                 <div class="form-row">
 
                     <div class="form-group">
                         <label for="firstName">First Name</label>
 
-                        <input
+                        <div class="input-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-3a8 8 0 0 1 16 0v3Z"/></svg><input
                             type="text"
                             id="firstName"
                             placeholder="Enter first name"
-                        >
+                         name="firstName" autocomplete="given-name" aria-describedby="firstNameError"></div>
 
                         <small
-                            class="error-message"
+                            class="error-message" aria-live="polite"
                             id="firstNameError"
                         ></small>
                     </div>
@@ -60,14 +42,14 @@
                     <div class="form-group">
                         <label for="lastName">Last Name</label>
 
-                        <input
+                        <div class="input-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-3a8 8 0 0 1 16 0v3Z"/></svg><input
                             type="text"
                             id="lastName"
                             placeholder="Enter last name"
-                        >
+                         name="lastName" autocomplete="family-name" aria-describedby="lastNameError"></div>
 
                         <small
-                            class="error-message"
+                            class="error-message" aria-live="polite"
                             id="lastNameError"
                         ></small>
                     </div>
@@ -76,14 +58,14 @@
                 <div class="form-group">
                     <label for="email">Email Address</label>
 
-                    <input
+                    <div class="input-field"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><input
                         type="email"
                         id="email"
-                        placeholder="example@@email.com"
-                    >
+                        placeholder="Enter email address"
+                     name="email" autocomplete="email" aria-describedby="emailError"></div>
 
                     <small
-                        class="error-message"
+                        class="error-message" aria-live="polite"
                         id="emailError"
                     ></small>
                 </div>
@@ -91,14 +73,14 @@
                 <div class="form-group">
                     <label for="phone">Phone Number</label>
 
-                    <input
+                    <div class="input-field"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 3 4 5-2 3c2 3 3 4 6 6l3-2 5 4c-1 4-5 3-8 1A23 23 0 0 1 4 11C2 7 2 4 5 3Z"/></svg><input
                         type="tel"
                         id="phone"
                         placeholder="+962"
-                    >
+                     name="phone" autocomplete="tel" aria-describedby="phoneError"></div>
 
                     <small
-                        class="error-message"
+                        class="error-message" aria-live="polite"
                         id="phoneError"
                     ></small>
                 </div>
@@ -107,12 +89,12 @@
                     <div class="form-group">
                         <label for="password">Password</label>
 
-                        <div class="password-field">
+                        <div class="password-field"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V6a4 4 0 0 1 8 0v4M12 15v2"/></svg>
                             <input
                                 type="password"
                                 id="password"
                                 placeholder="Create password"
-                            >
+                             name="password" autocomplete="new-password" aria-describedby="passwordError">
 
                             <button
                                 type="button"
@@ -124,7 +106,7 @@
                         </div>
 
                         <small
-                            class="error-message"
+                            class="error-message" aria-live="polite"
                             id="passwordError"
                         ></small>
                     </div>
@@ -134,12 +116,12 @@
                             Confirm Password
                         </label>
 
-                        <div class="password-field">
+                        <div class="password-field"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V6a4 4 0 0 1 8 0v4M12 15v2"/></svg>
                             <input
                                 type="password"
                                 id="confirmPassword"
                                 placeholder="Repeat password"
-                            >
+                             name="confirmPassword" autocomplete="new-password" aria-describedby="confirmPasswordError">
 
                             <button
                                 type="button"
@@ -151,7 +133,7 @@
                         </div>
 
                         <small
-                            class="error-message"
+                            class="error-message" aria-live="polite"
                             id="confirmPasswordError"
                         ></small>
                     </div>
@@ -179,16 +161,16 @@
                     <input type="checkbox" id="acceptTerms">
 
                     <span>
-                        I agree to the Event Box account terms.
+                        I agree to the Élora account terms and privacy policy.
                     </span>
                 </label>
 
                 <small
-                    class="error-message"
+                    class="error-message" aria-live="polite"
                     id="termsError"
                 ></small>
 
-                <div class="form-alert" id="formAlert"></div>
+                <div class="form-alert" id="formAlert" role="status" aria-live="polite"></div>
 
                 <button type="submit" class="register-btn">
                     Create Account
@@ -202,63 +184,15 @@
                     </a>
                 </p>
             </form>
-
-        </section>
-    </main>
-
-    
-
-
-
-<script src="../../js/eventbox-core.js?v=billing-1"></script>
-<script src="../../js/eventbox-marketplace.js?v=1-b2"></script>
-<script src="../../js/eventbox-transactions.js?v=booking-2-b2"></script>
-<script src="../customer.js/customer-register.js?v=b2"></script>
-<script src="../../js/eventbox-brand.js?v=navcompact-20261202"></script>
-</body>
-</html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+</section>
+</main>
+<script src="../../js/eventbox-core.js?v=marketplace-guest-6"></script>
+<script src="/Share/eventbox-categories.js?v=chocolate-3"></script>
+<script src="../../js/eventbox-marketplace.js?v=chocolate-1"></script>
+<script src="../../js/eventbox-transactions.js?v=marketplace-guest-6"></script>
+<script src="/Customer/customer.js/customer-commerce.js?v=chocolate-1"></script>
+<script src="../customer.js/customer-register.js?v=marketplace-guest-6"></script>
+<script src="../../js/eventbox-brand.js?v=midnight-2"></script>
+<script src="../customer.js/customer-register-ui.js?v=reference-20261206"></script>
+<script src="/Share/elora-registration.js?v=unified-20261206"></script>
+</body></html>

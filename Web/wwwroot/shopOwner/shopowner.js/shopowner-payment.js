@@ -13,21 +13,28 @@ document.addEventListener('DOMContentLoaded', function () {
   $('paymentPlanName').textContent = plan.name;
   $('paymentPlanAmount').textContent = Number(plan.price).toFixed(2) + ' ' + (plan.currency || 'JOD');
   $('paymentPlanDuration').textContent = plan.durationDays + ' days';
-  button.textContent = 'Pay by card';
+  $('selectedPlanName').textContent=plan.name;
+  $('selectedPlanDescription').textContent=plan.description||'Your selected subscription plan.';
+  const benefits=Array.isArray(plan.benefits)?plan.benefits:[];
+  $('planBenefitsCard').hidden=!benefits.length;
+  benefits.forEach(benefit=>{const li=document.createElement('li'),icon=document.createElement('i');icon.className='fa-solid fa-check';icon.setAttribute('aria-hidden','true');li.append(icon,document.createTextNode(String(benefit)));$('paymentPlanBenefits').append(li);});
+  const payLabel='Pay '+Number(plan.price).toFixed(2)+' '+(plan.currency||'JOD');
+  button.textContent=payLabel;
 
-  window.EventBoxPayments?.config && fetch('/shopOwner/api/payments/subscription-config', { credentials: 'same-origin' })
+  fetch('/shopOwner/api/payments/subscription-config', { credentials: 'same-origin' })
     .then(r => r.ok ? r.json() : null).then(cfg => {
-      if (!cfg) return;
+      if (!cfg) {feedback.textContent='Payment availability could not be verified. Please reload.';return;}
       if (!cfg.cardEnabled) { button.disabled = true; feedback.textContent = 'Card payment is not available yet.'; return; }
+      button.disabled=false;
       if (cfg.currency && cfg.currency !== 'JOD') feedback.textContent = 'You will pay on Stripe\'s secure page. Charged in ' + cfg.currency + ': ' + Number(plan.price).toFixed(2) + ' JD ≈ ' + (Number(plan.price) * Number(cfg.jodRate || 1)).toFixed(2) + ' ' + cfg.currency + '.';
-    }).catch(() => {});
+    }).catch(() => {feedback.textContent='Payment availability could not be verified. Please reload.';});
 
   let busy = false;
   form.addEventListener('submit', async function (event) {
     event.preventDefault(); if (busy) return;
     if (String(auth.current()?.id) !== String(user.id)) { feedback.textContent = 'Your account changed. Reload before paying.'; return; }
     busy = true; button.disabled = true; feedback.textContent = 'Opening the secure payment page...';
-    const res = await window.EventBoxPayments.startSubscriptionCheckout(plan.id);
+    let res;try{res=await window.EventBoxPayments.startSubscriptionCheckout(plan.id);}catch(error){res={ok:false,message:'The secure payment page could not be reached. Please try again.'};}
     if (res.ok && res.url) { sessionStorage.removeItem('eb.pendingShopSubscription.v1'); location.href = res.url; return; }
     feedback.textContent = res.message || 'The payment page could not be opened. Please try again.';
     busy = false; button.disabled = false;

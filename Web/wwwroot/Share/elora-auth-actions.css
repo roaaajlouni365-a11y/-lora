@@ -1,0 +1,10 @@
+/* Reuse the home navbar's compact sign-in appearance for account actions. */
+body .elora-auth-button,body[data-page=pending] #logoutBtn.elora-auth-button,.el-coordinator-register .co-registration>p:last-child a.elora-auth-button{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;box-sizing:border-box!important;height:40px!important;min-height:40px!important;padding:0 17px!important;margin:0!important;border:0!important;border-radius:999px!important;background:#701d2d!important;color:#fff!important;font:600 14px 'DM Sans',system-ui,sans-serif!important;text-decoration:none!important;white-space:nowrap;cursor:pointer;box-shadow:none!important}
+body .elora-auth-button :is(i,span){color:inherit!important}
+body .elora-auth-button:hover,body[data-page=pending] #logoutBtn.elora-auth-button:hover{background:#5b1724!important;filter:none;box-shadow:none!important}
+body .elora-auth-button:focus-visible,body .elora-back-button:focus-visible{outline:2px solid #700B12;outline-offset:3px}
+body .status-brand-group{display:flex;align-items:center;gap:20px;min-width:0}
+body .elora-back-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;box-sizing:border-box;padding:0 15px;border:1px solid #700B12;border-radius:999px;color:#700B12;background:transparent;font:600 14px 'DM Sans',system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+body .elora-back-button:hover{background:#F2DFDB}body:dir(rtl) .elora-back-button i{transform:scaleX(-1)}
+.el-coordinator-register .co-registration>p:last-child:has(.elora-auth-button){display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;padding-block:8px 12px}
+@media(max-width:600px){body .status-brand-group{gap:12px}body .elora-back-button{font-size:12px;min-height:36px;padding:0 10px}body .elora-auth-button,body[data-page=pending] #logoutBtn.elora-auth-button{height:36px!important;min-height:36px!important;padding-inline:14px!important;font-size:13px!important}}

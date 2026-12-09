@@ -13,8 +13,7 @@ dotnet run --launch-profile http
 
 Then open http://localhost:5050. Package Manager Console alternative: `Update-Database`.
 
-* Pages: `Areas/*/Views/Pages` (generated from the approved HTML by `node tools/convert-pages.cjs`;
-  `--check` verifies they still match). They are served at their original URLs.
+* Pages: `Areas/*/Views/Pages` contain the current MVC UI, including shared Razor partials and custom account pages. They are served at their original URLs. The HTML folders under `tests/fixtures/legacy-ui` are historical import inputs; regenerating runtime views from them can revert the UI and disconnect current scripts. The converter now imports missing pages only, preserves customized views, and supports `--check` for coverage. Intentional reimport of one page requires `--overwrite --page <name>` and saves a backup under `obj/page-import-backups`.
 * Data: SQL Server through EF Core 10 (`Data/`), Identity with roles Customer, ShopOwner,
   EventCoordinator, Admin. The browser bridge `wwwroot/js/eventbox-server-bridge.js` connects the
   unchanged page scripts to `/{area}/api/...`.

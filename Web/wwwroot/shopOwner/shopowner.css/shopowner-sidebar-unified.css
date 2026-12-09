@@ -10,6 +10,7 @@ body.shopowner-shell{display:block;min-height:100vh;margin:0;background:var(--bg
 @media(max-width:900px){.shopowner-shell .sidebar{transform:translateX(-100%);transition:transform .2s}.owner-nav-open .sidebar{transform:translateX(0)}.shopowner-shell>main,.shopowner-shell>.dashboard-layout>main{margin-left:0!important;width:100%!important;padding:24px!important}.shopowner-shell>.payment-page{margin-left:0!important;width:100%!important}.owner-menu-toggle{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--border);border-radius:10px;background:#fff;color:var(--text);cursor:pointer}.shopowner-shell .sidebar{max-width:85vw}}
 @media(max-width:560px){.shopowner-shell>main,.shopowner-shell>.dashboard-layout>main{padding:18px!important}.shopowner-shell .payment-page .payment-container{width:calc(100% - 32px)!important;grid-template-columns:1fr}.shopowner-shell .stats-grid,.shopowner-shell .statistics{grid-template-columns:1fr!important}.shopowner-shell .profile-layout,.shopowner-shell .form-row{grid-template-columns:1fr!important}.shopowner-shell h1{overflow-wrap:anywhere}}
 
+
 /* Dashboard sidebar style, shared by every Shop Owner page */
 body.shopowner-shell .sidebar{background:#FAF0EB!important;color:#4B0000!important}
 body.shopowner-shell .sidebar .logo h2{font:600 24px "Playfair Display",Georgia,serif!important;color:#700B12!important}

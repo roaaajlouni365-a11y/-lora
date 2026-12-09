@@ -1,0 +1,118 @@
+Élora — Marketplace & Guest Shopping QA
+Date: 2026-12-07
+Scope: marketplace, dedicated physical product details, guest/authenticated cart, shopping confirmation, login/register continuation. No Home Page redesign or database migration.
+
+Implemented phases
+1. Public shopping boundary: marketplace/details/cart public; checkout, wishlist and shop communication remain authenticated. Removed both old cart guards.
+2. SQL-backed guest cart: existing ClientRecords table; HttpOnly random guest cookie, hashed scope, 30-day expiry; only selection references stored. SQL product/variant prices, stock and approval status are authoritative. No browser business-record storage or JSON files.
+3. Cart integration: canonical selections merge quantities; differing options stay separate; SQL application locks serialize concurrent writes; anti-forgery and role checks retained. Immediate counts/totals after server success.
+4. Marketplace: image-led compact cards, heart and quick-add, real count, search/sort/filters, existing pagination, 4/3/2-column responsive grid. Transient marketplace UI state retained across product navigation.
+5. Physical product page: dedicated MVC route, actual product/shop data, reviews/no-reviews state, image preview, thumbnails when multiple real images exist, variants/quantity/availability, cart/wishlist/chat actions. Removed old generic popup interception for customer product details only.
+6. Confirmation: native accessible dialog after server success, accepted item/options/quantity/price, actual total, up to three real available complementary products, same-dialog recommendation additions.
+7. Login/register cart continuation: atomic idempotent merge; stock conflicts retain the guest cart. New authenticated cart section exposes pending guest lines for adjustment/removal and explicit retry. Checkout blocked until pending guest lines are resolved.
+8. Message Shop: existing secure panel with product preview/removal, correct owner and details link; no auto-send; quantity preserved after closing.
+9. Arabic RTL and existing dark-mode integration for new components. Native top-layer dialogs now use the same existing dark-mode filter as the page.
+
+Confirmed root causes and fixes
+- Two separate legacy auth guards blocked public cart access: removed cart only, preserved private-page guards.
+- Cart projection emitted an Int32 JsonValue consumed as Decimal: quantity projection now uses decimal.
+- Moved card quick-add left cartIndicators querying a missing ancestor: corrected the card ancestor; search/sort/Back restoration retested.
+- Global margin reset positioned native dialog at top-left: explicit fixed inset + auto margin restores centering.
+- Legacy color rules made View Cart text unreadable: scoped approved button contrast.
+- Generic popup host intercepted product links and loaded old fixture UI: customer-product-details removed from popup interception.
+- Merge correctly rejected a guest Berry Cake when account already held all stock, but offered no recovery UI: retained SQL guest items now visible/editable in account cart.
+- Omitting a variant bypassed availability when all variants were unavailable: cart validation and order validation require a selected valid variant whenever variants exist; cart availability projection aligned.
+- Google translation retranslated native Arabic labels: new shopping main/dialog roots excluded from Google Translate and use targeted native interface translations; product names/descriptions remain actual database content.
+- Native dialogs escaped the document dark-mode filter: scoped same-filter rule added.
+
+Verification matrix — actual runtime
+PASS Guest marketplace browsing and dedicated product navigation.
+PASS Search, price sort, price filter (max25 ->3 real results; Reset ->6).
+PASS Product image enlargement and closing preview.
+PASS Guest add, duplicate same selection -> one line with increased quantity.
+PASS Guest SQL persistence after page refresh.
+PASS Recommendation add inside the same confirmation dialog, updated count/total.
+PASS Guest cart quantity changes and removal.
+PASS Guest wishlist and Message Shop require login.
+PASS Manual customer login, conflict-safe guest cart retention.
+PASS Conflict recovery: remove only guest Berry Cake, merge Burgundy qty3.
+PASS Merge persisted after refresh without duplication: count13/subtotal430/total433.
+PASS Cleanup restored original Red flowers7, Berry Cake2, Pastel Pink Bouquet1; count10/subtotal370/delivery3/total373.
+PASS Authenticated same-product add: Pastel1 ->2 in one line; refreshed cart count11/total403; reversed only added quantity afterward.
+PASS Authenticated wishlist save, refresh persistence, removal of newly added test favorite.
+PASS Authenticated Message Shop opens existing thread with product preview; closing retained quantity2. NO message sent.
+PASS Checkout page reachable with correct original cart and total373; Place Order NOT clicked.
+PASS Marketplace widths1920,1440,1024,768,390,375: no horizontal overflow; columns4,3,3,2,2,2.
+PASS Product page widths1440,768,390,375: no horizontal overflow.
+PASS Confirmation widths1440,768,390,375: centered, one open dialog, close/purchase actions visible.
+PASS Native Escape close, background scroll lock/unlock, focus return.
+PASS Arabic RTL / dark mode product and cart, mobile Arabic dark confirmation390px. Light/English restored afterward.
+PASS No current-version marketplace-guest-6 console errors observed in final browser sequence. Historical errors were retained in browser logs and fixed; this is not a claim that all application requests/routes were exhaustively audited.
+NOT TESTED Live multi-image switching: current catalogue products provide no distinct multiple images.
+NOT TESTED Live product option dropdown: current catalogue has no actual variants; SQL validation covered using temporary rollback-only variant.
+NOT TESTED Multi-page UI pagination: only6 current results, less than pageSize12.
+BLOCKED Owner receipt/sending workflow: user explicitly instructed not to send to Test Gift Shop; no message sent.
+NOT TESTED New registration end-to-end with new account.
+NOT TESTED Complete Admin/Owner/Coordinator dashboard regression; unrelated dashboards not redesigned.
+NOT TESTED Payment/order placement intentionally excluded. No real payment or order created.
+
+Automated/source verification
+PASS dotnet build Web/EventBox.Web.csproj --no-restore -p:UseAppHost=false;0errors.
+Existing warnings: CS0162 ClientStore; CS0219 hiwCelebrationImage. Not introduced by this task.
+PASS node --test tests/guest-cart-http.test.cjs tests/customer-cart-regression.test.cjs:8/8.
+HTTP tests use actual running ASP.NET/SQL cart, real public products, separate guest cookies and anti-forgery:
+- server ignores submitted product name/price
+- canonical options merge, refresh persistence
+- guest isolation
+- CSRF rejection without changes
+- negative quantity rejection
+- overstock rejection without changes
+- anonymous merge and authenticated-only pending-guest route denied
+-4 concurrent requests serialize to one line qty4
+- update/remove and precise guest test cleanup
+SQL harness PASS --check-cart-contracts:
+- actual EF cart merge/separation/reload
+- aggregate product and variant stock limits
+- invalid variant rejected
+- all-unavailable variants cannot be bypassed (test failed before fix and passed after)
+- archived product rejected
+- transaction rolled back; original cart record IDs preserved
+PASS --check-market-cart: authenticated SQL cart numeric projection; canonical guest/account merge unit contract.
+PASS syntax checks of changed shopping/shared scripts.
+No schema changes, migrations, credentials or mock database records added.
+Test-only variant and cart changes in SQL harness rolled back; browser test cart/favorite additions cleaned up.
+
+Modified production files
+Web/Services/MarketplaceCartService.cs (new)
+Web/Controllers/Api/MarketplaceCartApiController.cs (new)
+Web/Services/Sync/CustomerSync.cs
+Web/Services/OrderService.cs
+Web/Program.cs
+Web/Areas/Customer/Controllers/PagesController.cs
+Web/Areas/Customer/Views/Pages/customer-product-details.cshtml (new)
+Web/wwwroot/Customer/customer.js/customer-commerce.js (new)
+Web/wwwroot/Customer/customer.js/customer-product-page.js (new)
+Web/wwwroot/Customer/customer.css/customer-commerce.css (new)
+Web/wwwroot/Customer/customer.css/customer-marketplace.css (new)
+Web/wwwroot/Customer/customer.css/customer-product-page.css (new)
+Web/wwwroot/Customer/customer.js/customer-category-shop.js
+Web/wwwroot/Customer/customer.js/customer-cart.js
+Web/wwwroot/Customer/customer.js/customer-login.js
+Web/wwwroot/Customer/customer.js/customer-register.js
+Web/wwwroot/js/eventbox-core.js
+Web/wwwroot/js/eventbox-brand.js
+Web/wwwroot/js/eventbox-server-bridge.js
+Customer Razor page shared asset references: commerce client/style, deduplicated bridge, cache version. Existing page interfaces otherwise preserved.
+Tests: tests/guest-cart-http.test.cjs (new); tests/customer-cart-regression.test.cjs (existing targeted tests retained).
+External SQL diagnostic harness: C:/Users/user/Documents/Codex/2026-11-26/new-chat/db-audit-probe/Program.cs and CartContractChecks.cs.
+
+Screenshots
+C:/Users/user/Documents/Codex/2026-11-26/new-chat/elora-marketplace-redesign.jpg
+C:/Users/user/Documents/Codex/2026-11-26/new-chat/elora-product-page-redesign.jpg
+C:/Users/user/Documents/Codex/2026-11-26/new-chat/elora-cart-confirmation-redesign.jpg
+C:/Users/user/Documents/Codex/2026-11-26/new-chat/elora-cart-arabic-dark-mobile.jpg
+
+Remaining practical limitations
+- Expired guest SQL rows are ignored after30days, but no unrelated database cleanup job was introduced.
+- Full cross-role messaging and live multi-image/variant UI need appropriate authorized accounts/catalogue records.
+- Existing external Google Translate still handles unrelated/shared website copy; new shopping interfaces use scoped native translations.

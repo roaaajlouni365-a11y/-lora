@@ -1,11 +1,11 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
-const source=fs.readFileSync(path.join(__dirname,'../shopOwner/shopowner.js/shopowner-service-repository.js'),'utf8');
+const source=fs.readFileSync(path.join(__dirname,'fixtures/legacy-ui/shopOwner/shopowner.js/shopowner-service-repository.js'),'utf8');
 function setup(){
  let current={id:'owner-A',providerId:'store-A',role:'ShopOwner',accountApprovalStatus:'Approved',accountAccessStatus:'Active'},fail=false;
  const users=[current,{...current,id:'owner-B',providerId:'store-B'}],data=new Map();
  const context={EventBoxAuth:{current:()=>current,users:()=>users,now:()=>new Date().toISOString(),id:()=>require('node:crypto').randomUUID(),write:(key,value)=>{if(fail)return false;data.set(key,JSON.stringify(value));return true;}},localStorage:{getItem:k=>data.get(k)??null},CustomEvent:class{},dispatchEvent(){},Date,Math};
  context.window=context;vm.createContext(context);
- vm.runInContext(fs.readFileSync(path.join(__dirname,'../js/eventbox-marketplace.js'),'utf8'),context);
+ vm.runInContext(fs.readFileSync(path.join(__dirname,'fixtures/legacy-ui/js/eventbox-marketplace.js'),'utf8'),context);
  vm.runInContext(source,context);
  return{repo:context.EventBoxShopServices,data,changeOwner:()=>{current=users[1];},suspend:()=>current.accountAccessStatus='Suspended',fail:()=>fail=true};
 }

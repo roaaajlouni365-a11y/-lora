@@ -257,21 +257,7 @@ document.addEventListener("DOMContentLoaded", function () {
             categoryFilter.value;
 
 
-        const categories =
-            [
-                ...new Set(
-                    products
-                        .map(
-                            function (product) {
-
-                                return product.category;
-
-                            }
-                        )
-                        .filter(Boolean)
-                )
-            ]
-                .sort();
+        const categories = [...new Set([...EventBoxMarketplace.productCategoryNames(),...products.map(product=>product.category).filter(Boolean)])];
 
 
         categoryFilter.innerHTML =

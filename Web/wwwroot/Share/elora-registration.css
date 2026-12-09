@@ -1,0 +1,122 @@
+/* These rules are used only by the three registration documents. Favorites surface: #FAF4EE. */
+html:has(>body.reg-unified){background:#faf4ee!important}
+body.reg-unified{--reg-bg:#faf4ee;--reg-input:#faf6f0;--reg-space:clamp(10px,1.45dvh,18px);--reg-edge:clamp(28px,5vw,86px);margin:0;min-height:100dvh;height:100dvh;display:grid;grid-template-rows:minmax(0,1fr);background:var(--reg-bg)!important;color:var(--eb-text-primary);font-family:'DM Sans',Arial,sans-serif}
+.reg-unified *{box-sizing:border-box}
+.reg-unified :is(button,input,textarea,select){font:inherit}
+.reg-unified :is(button,a,input,select,textarea){transition:background-color 200ms,border-color 200ms,box-shadow 200ms}
+.reg-unified button{cursor:pointer}
+.reg-unified :is(button,a,input,select,textarea):focus-visible{outline:2px solid var(--eb-primary-pink);outline-offset:3px}
+.reg-unified svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.reg-unified .registration-chrome{position:absolute;z-index:3;top:clamp(18px,2.8dvh,30px);left:var(--reg-edge);display:flex;flex-direction:column;align-items:flex-start;gap:clamp(20px,3.6dvh,40px)}
+.reg-unified .registration-back{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-width:92px;height:38px;padding:0 16px;border:1px solid var(--eb-primary-pink);border-radius:13px;background:transparent;color:var(--eb-primary-pink);font-size:13px;font-weight:600;text-decoration:none}
+.reg-unified .registration-back svg{width:16px;height:16px}
+.reg-unified:dir(rtl) .registration-back svg{transform:scaleX(-1)}
+.reg-unified .registration-back:hover{background:color-mix(in srgb,var(--eb-soft-blush) 25%,var(--reg-bg))}
+.reg-unified .registration-logo{text-decoration:none;line-height:1}
+.reg-unified .registration-logo .eb-wordmark{font-size:clamp(50px,7dvh,76px);line-height:1;color:var(--eb-primary-pink)}
+.reg-unified :is(.eb-theme-toggle,.eb-lang-toggle){position:absolute;top:clamp(18px,2.8dvh,30px);bottom:auto;left:auto!important;box-shadow:none;border:1px solid var(--eb-soft-gray);background:var(--reg-bg);color:var(--eb-primary-pink);height:38px;transform:none}
+.reg-unified .eb-lang-toggle{right:var(--reg-edge);width:96px;font-size:0;border-radius:30px}
+.reg-unified .eb-lang-toggle::after{content:'العربية';font-size:13px}
+.reg-unified:dir(rtl) .eb-lang-toggle::after{content:'English'}
+.reg-unified .eb-theme-toggle{right:calc(var(--reg-edge) + 108px);width:38px}
+.reg-unified #coordinatorApp{height:100%;min-height:0}
+.reg-unified .reg-frame{width:min(100%,1620px);margin-inline:auto;height:100%;min-height:0;padding:clamp(18px,2.6dvh,36px) var(--reg-edge);display:grid;align-items:center}
+.reg-unified .reg-layout{display:grid;grid-template-columns:minmax(0,36fr) minmax(0,64fr);gap:clamp(30px,4.5vw,76px);align-items:center;min-height:0;width:100%;margin:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+.reg-unified .reg-intro{align-self:stretch;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:start;padding:clamp(110px,18dvh,170px) clamp(22px,3vw,48px) 0 0;border-inline-end:1px solid var(--eb-soft-gray);background:transparent;min-width:0}
+.reg-unified:dir(rtl) .reg-intro{padding-inline:0 clamp(22px,3vw,48px)}
+.reg-unified .reg-intro :is(h1,p){max-width:100%}
+.reg-unified :is(.section-label,.eyebrow){display:block;color:var(--eb-primary-pink);font-size:clamp(10px,.9vw,13px);font-weight:700;letter-spacing:2px;line-height:1.5}
+.reg-unified .reg-intro h1{font:600 clamp(30px,3vw,48px)/1.22 'Playfair Display',Georgia,serif;letter-spacing:-.8px;margin:clamp(16px,2dvh,28px) 0 20px}
+.reg-unified .reg-intro p{font-size:clamp(13px,1.15vw,18px);line-height:1.7;color:var(--eb-text-secondary);margin:0}
+.reg-unified .benefits{list-style:none;display:grid;gap:12px;margin:clamp(20px,3.5dvh,38px) 0 0;padding:0;font-size:clamp(12px,1vw,16px);line-height:1.5;color:var(--eb-primary-pink)}
+.reg-unified .benefits li{display:flex;align-items:start;gap:12px}.reg-unified .benefits li::before{content:'✓';font-size:19px;line-height:1.1;font-weight:700}
+.reg-unified .auth-aside>span{display:block;margin-top:22px;font-size:11px;color:var(--eb-text-secondary)}
+.reg-unified .reg-panel{width:100%;min-width:0;margin:0;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none}
+.reg-unified :is(.auth-card,.auth-main){max-width:none;min-width:0;padding:0;border:0;border-radius:0;box-shadow:none;background:transparent}
+.reg-unified .owner-form-head{text-align:center;margin:0 0 clamp(12px,1.7dvh,22px)}
+.reg-unified .auth-card{text-align:center}
+.reg-unified :is(.owner-form-head,.auth-card) h2{font:600 clamp(28px,4.1dvh,45px)/1.17 'Playfair Display',Georgia,serif;letter-spacing:-.6px;margin:6px 0 9px}
+.reg-unified :is(.description,.auth-card>.muted){font-size:clamp(12px,1.05vw,17px);line-height:1.5;color:var(--eb-text-secondary);margin:0 0 clamp(12px,1.7dvh,22px)}
+.reg-unified .owner-form-head .description{margin-bottom:0}
+.reg-unified :is(.owner-emblem,.registration-emblem,.reg-emblem){width:clamp(34px,5dvh,57px);height:clamp(34px,5dvh,57px);margin:0 auto 7px;border-radius:50%;display:grid;place-items:center;color:var(--eb-primary-pink);background:color-mix(in srgb,var(--eb-soft-blush) 32%,var(--reg-bg))}
+.reg-unified .registration-emblem{margin:0 0 12px}
+.reg-unified :is(.owner-emblem,.registration-emblem,.reg-emblem) svg{width:26px;height:26px}
+.reg-unified :is(#registerForm,#shopOwnerRegisterForm,#authForm){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--reg-space) clamp(20px,2.4vw,40px);margin:0;min-width:0;text-align:start}
+.reg-unified :is(.form-row,.form-grid){display:contents}
+.reg-unified :is(.form-group,.field){min-width:0;margin:0}
+.reg-unified :is(.form-group,.field)>label{display:block;margin:0 0 5px;font-size:clamp(12px,1vw,16px);font-weight:600;color:var(--eb-primary-pink);line-height:1.4}
+.reg-unified :is(.input-field,.password-field,.owner-input,.reg-input){display:flex;align-items:center;gap:10px;min-width:0;height:clamp(38px,5.2dvh,52px);padding-inline:13px;border:1px solid var(--eb-soft-gray);border-radius:11px;background:var(--reg-input);color:var(--eb-primary-pink)}
+.reg-unified :is(.input-field,.password-field,.owner-input,.reg-input):focus-within{border-color:var(--eb-primary-pink);box-shadow:0 0 0 3px color-mix(in srgb,var(--eb-primary-pink) 8%,transparent)}
+.reg-unified :is(.input-field,.password-field,.owner-input,.reg-input) :is(input,select,textarea){width:100%;min-width:0;height:100%;border:0;background:transparent;outline:0;box-shadow:none;padding:0;font-size:clamp(12px,1vw,15px);color:var(--eb-text-primary)}
+.reg-unified :is(input,textarea)::placeholder{color:var(--eb-text-secondary);opacity:1}
+.reg-unified input:is(:autofill,:-webkit-autofill){-webkit-box-shadow:0 0 0 1000px var(--reg-input) inset!important;-webkit-text-fill-color:var(--eb-text-primary)!important;caret-color:var(--eb-text-primary)}
+.reg-unified :is(input[type=email],input[type=tel]){direction:ltr;text-align:start}
+.reg-unified .reg-textarea{height:clamp(62px,8dvh,83px);padding-block:10px;align-items:flex-start}
+.reg-unified .reg-textarea textarea{resize:vertical;min-height:40px;line-height:1.5}
+.reg-unified :is(.password-toggle,.reg-password-toggle){flex:none;min-width:30px;padding:6px 0;border:0;background:transparent;color:var(--eb-primary-pink);font-size:11px;font-weight:600}
+.reg-unified :is(.form-group:has(#businessCategory),.field:has([name=description]),.field:has([name=email]),.field:has([name=password])){grid-column:1/-1}
+.reg-unified :is(.password-requirements,.password-checklist){grid-column:1/-1;margin:0;padding:0;border:0;background:none;box-shadow:none;color:var(--eb-text-secondary);font-size:clamp(11px,.9vw,14px);line-height:1.5}
+.reg-unified :is(.password-requirements,.password-checklist)>span{font-weight:600;color:var(--eb-text-primary)}
+.reg-unified .password-checklist{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.reg-unified :is(.password-requirements,.password-checklist) ul{list-style:none;margin:5px 0 0;padding:0;display:grid;gap:3px}
+.reg-unified .password-checklist ul{display:flex;gap:6px 14px;flex-wrap:wrap;margin:0}
+.reg-unified :is(.password-requirements,.password-checklist) li{display:flex;gap:7px;align-items:center}
+.reg-unified :is(.password-requirements,.password-checklist) li::before{content:'○';width:15px;text-align:center}
+.reg-unified :is(.password-requirements,.password-checklist) li.valid{color:var(--eb-primary-pink)}
+.reg-unified :is(.password-requirements,.password-checklist) li.valid::before{content:'✓'}
+.reg-unified :is(.terms-check,.consent){display:flex;align-items:start;gap:10px;grid-column:1/-1;margin:0;font-size:clamp(11px,1vw,15px);line-height:1.5;color:var(--eb-text-primary);cursor:pointer}
+.reg-unified :is(.terms-check,.consent) input{width:18px;height:18px;margin:1px 0 0;flex:none;accent-color:var(--eb-primary-pink)}
+.reg-unified :is(.register-btn,#authForm>.btn){grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:12px;width:100%;height:clamp(42px,5.7dvh,58px);padding:0 20px;border:1px solid var(--eb-primary-pink);border-radius:11px;background:var(--eb-primary-pink)!important;color:var(--reg-input)!important;font-size:clamp(14px,1.15vw,18px);font-weight:600;box-shadow:none}
+.reg-unified :is(.register-btn,#authForm>.btn):is(:hover,:active){background:color-mix(in srgb,var(--eb-primary-pink) 88%,var(--reg-input))!important}
+.reg-unified :is(.login-link,.auth-foot){font-size:clamp(12px,1vw,16px);line-height:1.5;color:var(--eb-text-secondary);text-align:center;margin:clamp(12px,1.7dvh,22px) 0 0}
+.reg-unified #registerForm .login-link{grid-column:1/-1;margin:0}
+.reg-unified .auth-foot+.auth-foot{margin-top:8px}
+.reg-unified :is(.login-link,.auth-foot) a{font-weight:600;color:var(--eb-primary-pink);text-decoration:none;margin-inline-start:5px}
+.reg-unified :is(.login-link,.auth-foot) a:hover{text-decoration:underline}
+.reg-unified :is(.form-error,.form-alert,.form-message){grid-column:1/-1;margin:0;padding:8px 10px;border-inline-start:2px solid var(--eb-primary-pink);background:color-mix(in srgb,var(--eb-soft-blush) 18%,var(--reg-bg));color:var(--eb-primary-pink);font-size:12px;line-height:1.5;overflow-wrap:anywhere;text-align:start}
+.reg-unified :is(.form-error,.form-alert,.form-message):empty,.reg-unified [hidden]{display:none!important}
+.reg-unified .error-message{display:block;font-size:11px;color:var(--eb-primary-pink);line-height:1.4;margin-top:5px;overflow-wrap:anywhere}
+.reg-unified .error-message:empty{display:none}
+.reg-unified #termsError{grid-column:1/-1}
+.reg-unified :is(.input-field,.password-field):has(.field-error){border-color:var(--eb-primary-pink)}
+.reg-unified:has(.error-message:not(:empty),.form-alert:not(:empty),#authError:not(:empty),#formMessage:not([hidden])){height:auto}
+.reg-unified>.skiptranslate{display:none!important}
+@media(max-width:950px){body.reg-unified{height:auto;display:block;min-height:100dvh}.reg-unified #coordinatorApp{height:auto}.reg-unified .registration-chrome{top:18px;left:22px;gap:20px}.reg-unified .registration-logo .eb-wordmark{font-size:52px}.reg-unified .reg-frame{height:auto;padding:174px 28px 36px}.reg-unified .reg-layout{grid-template-columns:1fr;gap:28px}.reg-unified .reg-intro,.reg-unified:dir(rtl) .reg-intro{border:0;padding:0;align-items:center;text-align:center}.reg-unified .reg-intro h1{font-size:31px;margin:12px 0}.reg-unified .reg-intro p{font-size:14px;max-width:560px}.reg-unified .reg-intro h1 br{display:none}.reg-unified .reg-intro .benefits,.reg-unified .auth-aside>span{display:none}.reg-unified .registration-emblem{margin-inline:auto}.reg-unified .reg-panel{max-width:720px;justify-self:center}.reg-unified .auth-card h2,.reg-unified .owner-form-head h2{font-size:30px}.reg-unified :is(.description,.auth-card>.muted){font-size:13px}.reg-unified .eb-lang-toggle{right:22px;width:88px}.reg-unified .eb-theme-toggle{right:122px}.reg-unified :is(#registerForm,#shopOwnerRegisterForm,#authForm){gap:16px 22px}}
+@media(max-width:600px){.reg-unified .reg-frame{padding-inline:22px}.reg-unified .registration-back{min-width:82px;height:36px;padding-inline:12px}.reg-unified .registration-logo .eb-wordmark{font-size:47px}.reg-unified :is(#registerForm,#shopOwnerRegisterForm,#authForm){grid-template-columns:1fr}.reg-unified :is(.form-group,.field)>label{font-size:13px}.reg-unified :is(.input-field,.password-field,.owner-input,.reg-input){height:44px}.reg-unified :is(.input-field,.password-field,.owner-input,.reg-input) :is(input,select,textarea){font-size:14px}.reg-unified .reg-textarea{height:80px}.reg-unified .password-checklist{flex-direction:column;align-items:start}.reg-unified .password-checklist ul{display:grid}.reg-unified :is(.terms-check,.consent){font-size:12px}.reg-unified .eb-lang-toggle{width:82px}.reg-unified .eb-theme-toggle{right:116px}}
+@media(min-width:951px) and (max-height:650px){body.reg-unified{height:auto;min-height:100dvh}.reg-unified .reg-frame{min-height:650px}}
+@media(prefers-reduced-motion:reduce){.reg-unified :is(button,a,input,select,textarea){transition:none!important}}
+
+/* Override the old palette sidebar treatment on registration only. */
+.reg-unified .auth-aside{background:transparent!important;color:var(--eb-text-primary)!important}
+.reg-unified .auth-aside h1{color:var(--eb-text-primary)!important}
+.reg-unified .auth-aside p{color:var(--eb-text-secondary)!important}
+.reg-unified .auth-card,.reg-unified .register-card{background:transparent!important;border:0!important;box-shadow:none!important}
+
+.reg-unified .reg-layout{height:100%}
+@media(max-width:950px){.reg-unified .reg-layout{height:auto}}
+
+.reg-unified .registration-chrome{direction:ltr}
+.reg-unified:dir(rtl) .registration-back{direction:rtl}
+
+/* Registration keeps only its dedicated header controls. */
+.reg-unified .el-ai-toggle { display: none !important; }
+
+/* Provider registration: centered form without the promotional introduction. */
+.reg-unified:is(.el-owner-register,.el-coordinator-register) .reg-intro{display:none!important}
+.reg-unified:is(.el-owner-register,.el-coordinator-register) .reg-layout{grid-template-columns:minmax(0,1fr);gap:0}
+.reg-unified:is(.el-owner-register,.el-coordinator-register) .reg-panel{width:100%;max-width:900px;justify-self:center;margin-inline:auto}
+@media(min-width:951px){
+.reg-unified:is(.el-owner-register,.el-coordinator-register) .reg-frame{padding-top:76px;padding-bottom:24px}
+}
+
+/* Customer registration: centered brand and form, without promotional copy. */
+.reg-unified.el-customer .registration-chrome{right:var(--reg-edge)}
+.reg-unified.el-customer .registration-logo{position:absolute;left:50%;top:0;transform:translateX(-50%)}
+.reg-unified.el-customer .reg-layout{grid-template-columns:minmax(0,1fr);align-content:center;gap:18px}
+.reg-unified.el-customer .register-header{display:block;padding:0;border:0;text-align:center;align-self:auto}
+.reg-unified.el-customer .register-header :is(.registration-emblem,.section-label,p){display:none}
+.reg-unified.el-customer .register-header h1{margin:0;font-size:clamp(26px,3.5dvh,38px);max-width:none}
+.reg-unified.el-customer .register-header h1 br{display:none}
+.reg-unified.el-customer .reg-panel{width:100%;max-width:900px;justify-self:center;margin-inline:auto}
+@media(min-width:951px){.reg-unified.el-customer .reg-frame{padding-top:100px;padding-bottom:24px}}
+@media(max-width:950px){.reg-unified.el-customer .reg-frame{padding-top:118px}.reg-unified.el-customer .registration-chrome{right:22px}.reg-unified.el-customer .registration-logo{top:48px}.reg-unified.el-customer .registration-logo .eb-wordmark{font-size:44px}}

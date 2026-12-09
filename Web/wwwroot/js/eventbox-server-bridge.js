@@ -107,7 +107,7 @@
     old.forEach(function (k) { try { nativeRemove.call(ls, k); } catch (_) { } });
   }
   function hydrate(announce) {
-    var r = call('GET', 'state');
+    var r = call('GET', 'state' + (area.role==='Customer' && /customer-orders\.html$/.test(pagePath) ? '?pagedOrders=true' : ''));
     if (!r.ok || !r.data) { console.error('Élora: server data is unavailable; no browser database fallback is used.'); return false; }
     managed = []; prefixes = [];
     (r.data.managed || []).forEach(function (m) { (m.prefix ? prefixes : managed).push(m.key); });
@@ -178,7 +178,8 @@
     else if (lastSynced[key] != null) { applying = true; try { nativeSet.call(ls, sk(key), lastSynced[key]); } finally { applying = false; } }
     if (!r.ok || !r.data || r.data.ok !== true) {
       var message = (r.data && r.data.message) || 'The server could not be reached. Your change was not saved.';
-      try { window.alert(message); } catch (_) { }
+      // Product editors own an inline error region; preserve error propagation without a popup.
+      if (key !== 'shopProducts') try { window.alert(message); } catch (_) { }
       throw new Error(message);
     }
   };
@@ -256,9 +257,17 @@
       var d = result(call('POST', 'account/register-customer', data));
       return d.ok ? { ok: true, user: d.user } : { ok: false, message: d.message };
     };
-    A.registerEventCoordinator = function (data) {
-      var d = result(call('POST', 'account/register-coordinator', data));
-      return d.ok ? { ok: true, user: d.user } : { ok: false, message: d.message };
+    A.registerEventCoordinator = async function (data) {
+      try {
+        const root = '/EventCoordinator/api/account';
+        const csrf = await fetch(root + '/csrf', { credentials: 'same-origin', cache: 'no-store' });
+        if (!csrf.ok) return { ok: false, message: 'Unable to validate the session. Please retry.' };
+        const token = document.cookie.split('; ').find(v => v.startsWith('XSRF-TOKEN-EventCoordinator='));
+        const response = await fetch(root + '/register-coordinator', { method: 'POST', credentials: 'same-origin', body: data,
+          headers: token ? { 'X-XSRF-TOKEN': decodeURIComponent(token.split('=').slice(1).join('=')) } : {} });
+        const d = await response.json().catch(() => ({}));
+        return response.ok && d.ok ? { ok: true, user: d.user } : { ok: false, message: d.message || 'The PDF or application could not be saved. Please retry.' };
+      } catch (_) { return { ok: false, message: 'Connection failed. Your application has not been confirmed. Please retry.' }; }
     };
     A.beginProviderRegistration = function (data) {
       var d = result(call('POST', 'account/register-provider', data));
@@ -283,9 +292,11 @@
     var d = result(r);
     return d.ok ? { ok: true, order: d.order, alreadySaved: !!d.alreadySaved } : { ok: false, message: d.message };
   }
+  window.EloraServerState={accept:function(keys){if(keys)applyKeys(keys,false);}};
   function patchTransactions(T) {
     if (!T || T.__ebBridge) return;
     T.__ebBridge = true;
+    if(area.role==='Customer')T.addToCart=function(item){var r=call('POST','cart',{action:'add',item:{id:item.id??item.productId,variantId:item.variantId,quantity:item.quantity??1,options:item.options,customization:item.customization}});if(!r.ok||!r.data?.ok)return {ok:false,message:r.data?.message||'Your cart could not be saved.'};window.EloraCommerce?.accept(r.data);if(r.data.keys)applyKeys(r.data.keys,false);return {ok:true,cart:r.data.items,total:r.data.total};};
     T.createOrder = function (input) { return orderReply(call('POST', 'orders', input || {})); };
     T.placeOrder = function (input) { return Promise.resolve(T.createOrder(input)); };
     T.transitionOrder = function (id, status, reason, providerId, trackingNumber) {
@@ -352,7 +363,7 @@
     try { owner = ls.getItem(OWNER_KEY); } catch (_) { }
     if (owner !== ownerMarker()) return;
     polling = true;
-    window.fetch(api + 'state/refresh?keys=' + encodeURIComponent(LIVE_KEYS.join(',')), { credentials: 'same-origin', headers: { Accept: 'application/json' }, cache: 'no-store' })
+    window.fetch(api + 'state/refresh?keys=' + encodeURIComponent(LIVE_KEYS.filter(k=>!(area.role==='Customer'&&/customer-orders\.html$/.test(pagePath)&&k==='eb.orders')).join(',')), { credentials: 'same-origin', headers: { Accept: 'application/json' }, cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (data) {
         if (!data || !data.authenticated || !data.keys || typing()) return;

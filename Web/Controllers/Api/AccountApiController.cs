@@ -17,6 +17,7 @@ public sealed class LoginRequest
     public string? Email { get; set; }
     public string? Password { get; set; }
     public string? Role { get; set; }
+    public bool RememberMe { get; set; }
 }
 
 /// <summary>Sign-in, sign-out and registration (ASP.NET Core Identity).</summary>
@@ -25,6 +26,13 @@ public sealed class LoginRequest
 public sealed class AccountApiController(AccountService accounts, SyncService sync, IAntiforgery antiforgery)
     : AreaApiController(accounts, sync, antiforgery)
 {
+    [HttpGet("csrf")]
+    public IActionResult Csrf()
+    {
+        Response.Headers.CacheControl = "no-store";
+        IssueXsrfToken();
+        return Ok(new { ok = true });
+    }
     async Task<IActionResult> Reply(AccountService.Result result, bool signedIn)
     {
         if (signedIn) IssueXsrfToken();
@@ -43,7 +51,9 @@ public sealed class AccountApiController(AccountService accounts, SyncService sy
     {
         if (request.Role != null && request.Role != Area.Role)
             return Ok(new { ok = false, message = "This account cannot sign in here. Use the sign-in page for its role.", code = "ROLE_MISMATCH" });
-        var result = await Accounts.LoginAsync(HttpContext, Area, request.Email, request.Password);
+        var result = await Accounts.LoginAsync(HttpContext, Area, request.Email, request.Password, request.RememberMe);
+        if (result.Ok && Area.Role == AppRoles.EventCoordinator && result.User!.AccountApprovalStatus != "Approved")
+            result = result with { NextPage = "coordinator-pending-approval.html" };
         return await Reply(result, result.Ok);
     }
 
@@ -115,9 +125,29 @@ public sealed class AccountApiController(AccountService accounts, SyncService sy
     }
 
     [HttpPost("register-coordinator")]
-    public async Task<IActionResult> RegisterCoordinator([FromBody] JsonObject data)
+    [RequestSizeLimit(11 * 1024 * 1024)]
+    [RequestFormLimits(MultipartBodyLengthLimit = 11 * 1024 * 1024)]
+    public async Task<IActionResult> RegisterCoordinator([FromForm] CoordinatorApplicationRequest request)
     {
         if (Area != SiteAreas.Coordinator) return NotFound();
-        return await Reply(await Accounts.RegisterCoordinatorAsync(data), false);
+        if (request.Document == null || request.Document.Length == 0 || request.Document.Length > ProviderDocumentFiles.MaxBytes)
+            return BadRequest(new { ok = false, message = "Attach a PDF containing your license or examples of your work (up to 10 MB)." });
+        using var stream = new MemoryStream();
+        await request.Document.CopyToAsync(stream);
+        var data = new JsonObject { ["name"] = request.Name, ["email"] = request.Email, ["password"] = request.Password,
+            ["phone"] = request.Phone, ["businessName"] = request.BusinessName, ["city"] = request.City, ["description"] = request.Description };
+        return await Reply(await Accounts.RegisterCoordinatorAsync(data, request.Document.FileName, request.Document.ContentType, stream.ToArray()), false);
     }
+}
+
+public sealed class CoordinatorApplicationRequest
+{
+    public string? Name { get; set; }
+    public string? Email { get; set; }
+    public string? Password { get; set; }
+    public string? Phone { get; set; }
+    public string? BusinessName { get; set; }
+    public string? City { get; set; }
+    public string? Description { get; set; }
+    public IFormFile? Document { get; set; }
 }

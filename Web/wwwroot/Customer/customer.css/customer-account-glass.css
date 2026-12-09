@@ -1,0 +1,76 @@
+/* Opt-in account glass surfaces. Loaded only by My Bookings and My Profile. */
+body.el-account-glass{--account-glass-bg:var(--customer-card,#faf6f3);--account-glass-line:var(--customer-border,#E5D5CE);--account-glass-shadow:none;background:var(--customer-page,#FAF6F0)!important}
+body.el-account-glass .account-page{max-width:1800px;padding:26px 32px 40px;margin:auto}
+body.el-account-glass .account-page .profile-layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;align-items:start}
+body.el-account-glass .account-page :is(.account-side,.booking-card,.bookings-empty,.bookings-state,.profile-identity,#profileForm,.profile-security){background:var(--account-glass-bg)!important;border:1px solid var(--account-glass-line)!important;border-radius:18px!important;box-shadow:var(--account-glass-shadow)!important;backdrop-filter:none;-webkit-backdrop-filter:none}
+body.el-account-glass .account-page .account-side{padding:22px 14px;top:108px;gap:3px}
+body.el-account-glass .account-page .account-side-title{font-size:23px;margin:0 0 12px 12px}
+body.el-account-glass .account-page .account-side a{padding:11px 12px!important;font-size:14px!important;gap:12px}
+body.el-account-glass .account-page .account-side a.active{background:var(--customer-brand,#700B12)!important;color:#fff!important}
+body.el-account-glass .account-page .account-side a.active i{color:#fff}
+body.el-account-glass .account-page :is(.bookings-card,.profile-card){padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;min-width:0;margin:0}
+body.el-account-glass .account-page :is(.bookings-head,.card-heading){align-items:center;gap:18px;margin:0 0 24px}
+body.el-account-glass .account-page :is(.bookings-head,.card-heading) h1{font-size:36px;line-height:1.2;margin:0 0 8px;color:var(--customer-ink,#4B0000)}
+body.el-account-glass .account-page :is(.bookings-head,.card-heading) p{font-size:14px;line-height:1.5;color:var(--customer-muted,#6B6260);margin:0}
+body.el-account-glass .account-page :is(.explore-btn,.edit-btn){background:var(--customer-brand,#700B12)!important;color:#fff!important;border-radius:14px!important;padding:12px 18px!important;font-size:14px!important;box-shadow:0 4px 12px #4b000010;min-height:42px}
+body.el-account-glass .bookings-controls{display:grid;grid-template-columns:minmax(240px,1fr) minmax(0,2fr);gap:16px;align-items:start;margin-bottom:20px}
+body.el-account-glass .bookings-tabs{grid-column:2;grid-row:1;display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;padding:0 0 8px;margin:0;scrollbar-width:thin;min-width:0}
+body.el-account-glass .bookings-tab{flex:0 0 auto;border:1px solid var(--customer-border,#E5D5CE);background:var(--account-glass-bg);font-size:12px;padding:11px 12px;border-radius:12px;white-space:nowrap;color:var(--customer-ink,#4B0000)}
+body.el-account-glass .bookings-tab.active{background:var(--customer-brand,#700B12);color:#fff;border-color:var(--customer-brand,#700B12)}
+body.el-account-glass .bookings-toolbar{grid-column:1;grid-row:1;min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:8px;margin:0}
+body.el-account-glass .booking-search-field input{height:42px;border-radius:12px;font-size:13px;padding-inline:38px 12px}
+body.el-account-glass .booking-search-field i{left:auto;inset-inline-start:13px}
+body.el-account-glass .bookings-summary{font-size:12px}
+body.el-account-glass .bookings-list{gap:14px}
+body.el-account-glass .account-page .booking-card{grid-template-columns:112px minmax(0,1fr) minmax(140px,auto);grid-template-areas:'media info side' 'media actions actions';gap:12px 18px;padding:16px}
+body.el-account-glass .booking-media{min-height:110px;max-height:180px;border-radius:14px;background:var(--customer-field,#FAF0EB)}
+body.el-account-glass .booking-info h3{font-family:'Playfair Display',Georgia,serif;font-size:21px;color:var(--customer-ink,#4B0000)}
+body.el-account-glass .booking-meta{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px}
+body.el-account-glass .booking-meta li{font-size:12px;flex-wrap:wrap;color:var(--customer-muted,#6B6260)}
+body.el-account-glass .booking-ref{font-size:11px;overflow-wrap:anywhere}
+body.el-account-glass .booking-category{background:var(--customer-field,#FAF0EB);color:var(--customer-brand,#700B12);font-size:11px}
+body.el-account-glass .booking-side{min-width:0;text-align:end;align-items:flex-end;gap:12px}
+body.el-account-glass .booking-status{border:1px solid var(--customer-border,#E5D5CE);border-radius:999px;font-size:12px}
+body.el-account-glass .booking-price{font-size:17px}
+body.el-account-glass .booking-actions{gap:8px;padding-top:10px;margin:0;border-color:var(--customer-border,#E5D5CE)}
+body.el-account-glass .booking-actions :is(a,button){font-size:12px;height:36px;border-radius:10px;padding:0 12px}
+body.el-account-glass .bookings-empty{padding:56px 24px}
+body.el-account-glass .bookings-empty .empty-icon{background:var(--customer-field,#FAF0EB);border:1px solid var(--customer-border,#E5D5CE);border-radius:18px;width:60px;height:60px;font-size:26px}
+body.el-account-glass .bookings-card:has(#emptyState:not([hidden])) .bookings-head .explore-btn{display:none}
+body.el-account-glass .profile-identity{padding:22px;margin:0 0 20px;gap:24px}
+body.el-account-glass .profile-avatar{width:104px;height:104px;flex-basis:104px;background:var(--customer-brand,#700B12)!important;box-shadow:0 4px 12px #4b000010;font-size:32px}
+body.el-account-glass .identity-copy h2{font-size:28px}
+body.el-account-glass .role-chip{background:var(--customer-field,#FAF0EB);color:var(--customer-brand,#700B12);font-size:12px;padding:5px 12px}
+body.el-account-glass #profileForm{padding:22px}
+body.el-account-glass .profile-section-heading{font-size:23px;margin:0 0 10px;color:var(--customer-ink,#4B0000)}
+body.el-account-glass .account-page .form-grid{column-gap:32px;row-gap:0}
+body.el-account-glass .account-page .form-group{padding:13px 0;gap:12px;min-width:0;border-color:var(--customer-border,#E5D5CE)}
+body.el-account-glass .field-icon{background:transparent;width:28px;height:28px;flex-basis:28px;font-size:18px}
+body.el-account-glass .account-page .field-body label{font-size:12px!important;color:var(--customer-muted,#6B6260)!important}
+body.el-account-glass .account-page .field-body :is(input,select){font-size:15px!important;min-height:32px;padding:7px 10px!important}
+body.el-account-glass .account-page .field-body :is(input,select):disabled{background:transparent!important;border-color:transparent!important;color:var(--customer-ink,#4B0000)!important;-webkit-text-fill-color:var(--customer-ink,#4B0000);padding:0!important}
+body.el-account-glass .profile-security{grid-column:2;padding:18px 22px;margin:0}
+body.el-account-glass .profile-security h2{font-size:23px;margin:0 0 6px}
+body.el-account-glass .profile-security details{font-size:14px}
+body.el-account-glass .form-actions{margin-top:18px;padding-top:14px}
+body.el-account-glass .profile-menu{grid-row:1/span 2}
+html.eb-dark body.el-account-glass .account-page :is(.account-side a.active,.explore-btn,.edit-btn,.bookings-tab.active,.action-primary){filter:invert(1) hue-rotate(180deg)}
+@supports not (backdrop-filter:blur(16px)){body.el-account-glass .account-page :is(.account-side,.booking-card,.bookings-empty,.profile-identity,#profileForm,.profile-security){background:var(--customer-card,#FAF0EB)!important}}
+@media(max-width:1100px){body.el-account-glass .account-page{padding:22px}body.el-account-glass .account-page .profile-layout{grid-template-columns:210px minmax(0,1fr);gap:18px}body.el-account-glass .bookings-controls{grid-template-columns:minmax(200px,1fr) minmax(0,1fr)}body.el-account-glass .account-page .booking-card{grid-template-columns:90px minmax(0,1fr);grid-template-areas:'media info' 'side side' 'actions actions'}body.el-account-glass .booking-side{flex-direction:row;justify-content:space-between;align-items:center}body.el-account-glass .booking-actions{flex-wrap:wrap}body.el-account-glass .booking-meta{grid-template-columns:1fr}}
+@media(max-width:760px){body.el-account-glass .account-page{padding:18px 16px 30px}body.el-account-glass .account-page .profile-layout{grid-template-columns:minmax(0,1fr);gap:18px}body.el-account-glass .account-page .account-side{grid-row:auto;position:static;display:flex;flex-direction:row;overflow-x:auto;padding:10px;gap:4px}body.el-account-glass .account-side-title{display:none}body.el-account-glass .account-page .account-side a{white-space:nowrap}body.el-account-glass .account-page :is(.bookings-head,.card-heading){flex-direction:row;flex-wrap:wrap;align-items:center;gap:14px;margin-bottom:18px}body.el-account-glass .account-page :is(.bookings-head,.card-heading) h1{font-size:30px}body.el-account-glass .bookings-controls{grid-template-columns:minmax(0,1fr);gap:12px}body.el-account-glass .bookings-tabs{grid-column:1;grid-row:2}body.el-account-glass .bookings-toolbar{grid-column:1;grid-row:1}body.el-account-glass .profile-security{grid-column:1}body.el-account-glass .profile-identity{padding:18px;gap:16px}body.el-account-glass .profile-avatar{width:76px;height:76px;flex-basis:76px}body.el-account-glass .identity-copy h2{font-size:23px}body.el-account-glass #profileForm{padding:18px}body.el-account-glass .account-page .form-grid{grid-template-columns:minmax(0,1fr)!important}body.el-account-glass .booking-actions :is(a,button){flex:1 1 auto}body.el-account-glass .booking-status{white-space:nowrap}body.el-account-glass .bookings-empty{padding:36px 18px}}
+body.el-account-glass .error-message:empty{display:none}
+body.el-account-glass .profile-identity{padding:18px;margin-bottom:16px}
+body.el-account-glass .profile-avatar{width:84px;height:84px;flex-basis:84px}
+body.el-account-glass .account-page .form-group{padding:10px 0}
+/* Profile fields retain the same editable inputs and save handlers. */
+body.el-account-shell.el-account-glass #profileForm .form-group{align-items:start;gap:12px;padding:12px 0}
+body.el-account-shell.el-account-glass #profileForm .field-icon{margin-top:22px}
+body.el-account-shell.el-account-glass #profileForm .field-body{gap:7px}
+body.el-account-shell.el-account-glass #profileForm .field-body :is(input,select){box-sizing:border-box;min-height:42px;height:42px;padding:10px 12px!important;line-height:20px;border-radius:9px!important}
+body.el-account-shell.el-account-glass #profileForm .field-body :is(input,select):disabled{padding:10px 12px!important}
+body.el-account-shell.el-account-glass .card-heading{margin-bottom:20px;align-items:center}
+body.el-account-shell.el-account-glass .profile-identity{margin-bottom:20px}
+body.el-account-shell.el-account-glass .profile-date-display{display:block;min-height:42px;padding:10px 12px;box-sizing:border-box;font-size:15px;line-height:20px;color:var(--customer-ink);background:var(--customer-field);border:1px solid var(--customer-border);border-radius:9px}
+body.el-account-shell.el-account-glass #dateOfBirth{direction:ltr;text-align:start}
+body.el-account-shell.el-account-glass #dateOfBirth[hidden]{display:none!important}
+body.el-account-shell.el-account-glass .profile-date-display[hidden]{display:none!important}

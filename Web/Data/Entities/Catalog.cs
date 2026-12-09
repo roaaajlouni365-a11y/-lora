@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace EventBox.Web.Data.Entities;
 
-/// <summary>Product categories. The approved list is exactly Gifts, Flowers and Cakes (Share/eventbox-categories.js).</summary>
+/// <summary>Product categories. The approved list is Gifts, Cakes, Chocolate and Flowers (Share/eventbox-categories.js).</summary>
 public class Category
 {
     public int Id { get; set; }

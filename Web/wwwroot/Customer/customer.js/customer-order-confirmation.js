@@ -159,18 +159,20 @@ if (order) {
 
 // Card payment result shown after returning from Stripe (the server already recorded the real status).
 document.addEventListener("DOMContentLoaded", function () {
-    const state = new URLSearchParams(location.search).get("payment");
+    let state = new URLSearchParams(location.search).get("payment");
     const card = document.querySelector(".confirmation-card");
     if (!state || !card) return;
     const orderId = new URLSearchParams(location.search).get("id") || "";
+    const actual = window.EventBoxCustomerRecords?.orders().find(o=>String(o.id)===String(orderId));
+    if(state==='success' && actual?.paymentStatus!=='Paid')state='pending';
     const box = document.createElement("div");
     box.className = "payment-result payment-" + state;
     box.setAttribute("role", "status");
-    const text = { success: "Payment received. Thank you!", cancelled: "Payment was cancelled. Your order is saved and not paid yet.", failed: "The payment page could not be opened. Your order is saved and not paid yet." }[state];
+    const text = { pending: "Payment is awaiting confirmation. Your order is saved.", success: "Payment received. Thank you!", cancelled: "Payment was cancelled. Your order is saved and not paid yet.", failed: "The payment page could not be opened. Your order is saved and not paid yet." }[state];
     if (!text) return;
     box.innerHTML = '<i class="fa-solid ' + (state === "success" ? "fa-circle-check" : "fa-circle-exclamation") + '" aria-hidden="true"></i><span></span>';
     box.querySelector("span").textContent = text;
-    if (state !== "success" && orderId && window.EventBoxPayments) {
+    if (state !== "success" && actual?.paymentMethod === "Card" && !["Cancelled","Rejected"].includes(actual.status) && orderId && window.EventBoxPayments) {
         const btn = document.createElement("button");
         btn.type = "button"; btn.className = "pay-again-btn"; btn.textContent = "Pay now";
         btn.addEventListener("click", async function () {
@@ -184,3 +186,21 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     card.prepend(box);
 });
+
+// Presentation controls keep the existing verified order/payment flow intact.
+if (order) {
+ document.getElementById('deliveryPreview').textContent = [order.delivery?.city, order.delivery?.area].filter(Boolean).join(', ');
+ document.getElementById('copyOrderNumber').addEventListener('click', async function () {
+ const feedback=document.getElementById('copyOrderFeedback');
+ try { await navigator.clipboard.writeText(String(order.orderNumber)); feedback.textContent='Copied'; }
+ catch (_) { feedback.textContent='Select the order number to copy it.'; }
+ });
+} else {
+ document.querySelector('.section-label').textContent='Order details';
+ document.querySelector('.confirmation-card h1').textContent='Order not found';
+ document.querySelector('.success-icon').hidden=true;
+ document.querySelector('.confirmation-purchase').hidden=true;
+ document.querySelector('.delivery-info').hidden=true;
+ document.querySelector('.order-info-grid').hidden=true;
+ document.getElementById('copyOrderNumber').hidden=true;
+}

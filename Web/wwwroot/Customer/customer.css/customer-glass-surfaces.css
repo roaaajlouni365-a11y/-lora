@@ -1,0 +1,9 @@
+/* Customer-wide opt-in material layer; existing page geometry and interactions stay intact. */
+body.el-customer-glass{--el-glass-surface:var(--customer-card,var(--white,#faf6f3));--el-glass-border:var(--customer-border,var(--border,#E5D5CE));--el-glass-shadow:none;background-color:var(--customer-page,var(--bg,#FAF6F0))}
+body.el-customer-glass :is(.el-glass-surface,.account-sidebar,.account-overview-panel,.order-card,.booking-card,.recipient-card,.reminder-card,.notification-card,.wishlist-card,.favorite-card,.product-card,.service-card,.coordinator-card,.subscription-card,.plan-card,.payment-card,.settings-card,.checkout-card,.checkout-summary,.cart-card,.cart-summary,.cart-items-panel,.cart-summary-panel,.filter-panel,.el-shop-filters,.fl-toolbar,.login-card,.register-card,.contact-card,.help-card,.faq-card,.profile-security){background:var(--el-glass-surface)!important;border-color:var(--el-glass-border)!important;border-radius:16px;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:var(--el-glass-shadow)!important}
+/* Keep the booking and profile geometry compatible with the shared account shell. */
+body.el-account-glass.el-account-shell .account-page .profile-layout{display:block}
+body.el-account-glass.el-account-shell .profile-security{margin-top:20px}
+body.el-customer-glass .account-sidebar{background:var(--el-glass-surface)!important;border:1px solid var(--el-glass-border);border-radius:18px;box-shadow:var(--el-glass-shadow)}
+@supports not (backdrop-filter:blur(16px)){body.el-customer-glass{--el-glass-surface:var(--customer-card,var(--white,#FAF0EB))}}
+@media(prefers-reduced-transparency:reduce){body.el-customer-glass{--el-glass-surface:var(--customer-card,var(--white,#FAF0EB))}}

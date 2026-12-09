@@ -1,0 +1,5 @@
+.elora-image-feedback{margin:8px 0;padding:8px 12px;border:1px solid var(--border);border-radius:8px;background:var(--powder,var(--bg));color:var(--text);font-size:.875rem;line-height:1.5;overflow-wrap:anywhere}
+.elora-image-feedback.is-error{color:var(--danger,var(--text))}
+.elora-image-feedback[hidden]{display:none}
+.elora-product-upload{display:block;margin-block:12px;max-width:100%;color:var(--text);font:inherit}
+.elora-image-hint{display:block;margin-block:6px;color:var(--muted);line-height:1.5}

@@ -1,310 +1,60 @@
-:root {
-    --bg: #F6E9E5;
-    --powder: #F2DFDB;
-    --rose: #DEBAB6;
-    --text: #700B12;
-    --muted: #6B6260;
-    --accent: #A65B60;
-    --accent-dark: #700B12;
-    --border: #E5D5CE;
-    --white: #FFFFFF;
-    --danger: #A62C35;
-    --success: #527A45;
-}
-
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    min-height: 100vh;
-
-    font-family: "DM Sans", Arial, sans-serif;
-
-    background: linear-gradient(
-        135deg,
-        #F6E9E5,
-        #F2DFDB
-    );
-
-    color: var(--text);
-}
-
-button,
-input {
-    font: inherit;
-}
-
-.register-page {
-    min-height: 100vh;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    padding: 50px 20px;
-}
-
-.register-card {
-    width: min(760px, 100%);
-    padding: 48px;
-
-    background: var(--white);
-
-    border: 1px solid var(--border);
-    border-radius: 30px;
-
-    box-shadow: 0 24px 60px rgba(112,11,18, 0.1);
-}
-
-.register-header {
-    margin-bottom: 35px;
-    text-align: center;
-}
-
-.brand {
-    display: inline-block;
-    margin-bottom: 30px;
-
-    color: var(--text);
-    text-decoration: none;
-
-    font-family: "Playfair Display", Georgia, serif;
-    font-size: 28px;
-    font-weight: 700;
-}
-
-.section-label {
-    display: block;
-    margin-bottom: 10px;
-
-    color: var(--accent-dark);
-
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 3px;
-}
-
-.register-header h1 {
-    margin: 0 0 13px;
-
-    font-family: "Playfair Display", Georgia, serif;
-    font-size: 46px;
-    font-weight: 500;
-}
-
-.register-header p {
-    max-width: 520px;
-    margin: 0 auto;
-
-    color: var(--muted);
-    line-height: 1.7;
-}
-
-.form-row {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
-}
-
-.form-group {
-    margin-bottom: 21px;
-}
-
-.form-group label {
-    display: block;
-    margin-bottom: 8px;
-
-    font-size: 14px;
-    font-weight: 600;
-}
-
-.form-group input {
-    width: 100%;
-    padding: 14px 15px;
-
-    border: 1px solid var(--border);
-    border-radius: 12px;
-
-    outline: none;
-
-    background: var(--bg);
-    color: var(--text);
-
-    transition:
-        border-color 0.2s,
-        box-shadow 0.2s,
-        background 0.2s;
-}
-
-.form-group input:focus {
-    background: var(--white);
-    border-color: var(--accent);
-
-    box-shadow: 0 0 0 3px rgba(166,91,96, 0.1);
-}
-
-.password-field {
-    position: relative;
-}
-
-.password-field input {
-    padding-right: 70px;
-}
-
-.password-toggle {
-    position: absolute;
-
-    top: 50%;
-    right: 12px;
-
-    transform: translateY(-50%);
-
-    padding: 5px 8px;
-    border: 0;
-
-    background: transparent;
-    color: var(--accent-dark);
-
-    cursor: pointer;
-
-    font-size: 12px;
-    font-weight: 700;
-}
-
-.password-requirements {
-    margin: 2px 0 22px;
-    padding: 15px 17px;
-
-    border-radius: 14px;
-
-    background: var(--powder);
-    color: var(--muted);
-
-    font-size: 13px;
-}
-
-.password-requirements span {
-    display: block;
-    margin-bottom: 8px;
-
-    font-weight: 700;
-    color: var(--text);
-}
-
-.password-requirements ul {
-    margin: 0;
-    padding-left: 20px;
-    line-height: 1.7;
-}
-
-.password-requirements li.valid {
-    color: var(--success);
-}
-
-.terms-check {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-
-    cursor: pointer;
-    color: var(--muted);
-
-    font-size: 14px;
-    line-height: 1.5;
-}
-
-.terms-check input {
-    margin-top: 3px;
-}
-
-.error-message {
-    min-height: 16px;
-
-    display: block;
-    margin-top: 6px;
-
-    color: var(--danger);
-    font-size: 12px;
-}
-
-.field-error {
-    border-color: var(--danger) !important;
-}
-
-.form-alert {
-    display: none;
-
-    margin: 10px 0 18px;
-    padding: 13px 15px;
-
-    border-radius: 11px;
-    font-size: 14px;
-}
-
-.form-alert.error {
-    display: block;
-    background: rgba(166,44,53, 0.08);
-    color: var(--danger);
-}
-
-.form-alert.success {
-    display: block;
-    background: rgba(104, 132, 111, 0.1);
-    color: var(--success);
-}
-
-.register-btn {
-    width: 100%;
-    margin-top: 7px;
-    padding: 15px 20px;
-
-    border: 0;
-    border-radius: 13px;
-
-    background: var(--accent);
-    color: var(--white);
-
-    font-weight: 700;
-    cursor: pointer;
-
-    transition:
-        background 0.2s,
-        transform 0.2s;
-}
-
-.register-btn:hover {
-    background: var(--accent-dark);
-    transform: translateY(-2px);
-}
-
-.login-link {
-    margin: 24px 0 0;
-    text-align: center;
-
-    color: var(--muted);
-    font-size: 14px;
-}
-
-.login-link a {
-    color: var(--accent-dark);
-    font-weight: 700;
-    text-decoration: none;
-}
-
-@media (max-width: 650px) {
-    .register-card {
-        padding: 32px 22px;
-        border-radius: 22px;
-    }
-
-    .form-row {
-        grid-template-columns: 1fr;
-        gap: 0;
-    }
-
-    .register-header h1 {
-        font-size: 38px;
-    }
-}
+/* Registration only. Warm surface from the existing Favorites account shell. */
+html:has(>body.el-register-page){background:#faf4ee!important}
+body.el-register-page{--account-page-bg:#faf4ee;--register-bg:var(--account-page-bg);--register-input:#faf6f0;--register-header:92px;margin:0;min-height:100dvh;height:100dvh;display:grid;grid-template-rows:var(--register-header) minmax(0,1fr);background:var(--register-bg)!important;color:var(--eb-text-primary);font-family:'DM Sans',Arial,sans-serif}
+.el-register-page *{box-sizing:border-box}
+.el-register-page :is(input,button){font:inherit}
+.el-register-page button{cursor:pointer}
+.el-register-page :is(input,button,a){transition:background-color 200ms,border-color 200ms,box-shadow 200ms}
+.el-register-page :is(button,a,input):focus-visible{outline:2px solid var(--eb-primary-pink);outline-offset:3px}
+html body.el-register-page header.navbar.el-nav-unified{background:var(--register-bg)!important;position:relative!important;z-index:1000;align-self:start}
+.el-register-page .register-page{min-height:0;width:min(100%,1580px);padding:clamp(18px,3.5dvh,48px) clamp(44px,5.6vw,90px);margin-inline:auto;display:grid;align-items:center}
+.el-register-page .register-card{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,7fr);align-items:center;column-gap:clamp(30px,4.5vw,78px);width:100%;min-width:0;padding:0;margin:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+.el-register-page .register-header{align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(12px,2dvh,30px) clamp(20px,2.8vw,48px) clamp(12px,2dvh,30px) 0;border-inline-end:1px solid var(--eb-soft-gray)}
+.el-register-page:dir(rtl) .register-header{padding-inline:0 clamp(20px,2.8vw,48px)}
+.el-register-page .registration-emblem{display:grid;place-items:center;width:clamp(48px,7.8dvh,76px);height:clamp(48px,7.8dvh,76px);border-radius:50%;background:color-mix(in srgb,var(--eb-soft-blush) 35%,var(--register-bg));color:var(--eb-primary-pink);margin-bottom:clamp(12px,2dvh,24px)}
+.el-register-page svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.el-register-page .registration-emblem svg{width:34px;height:34px}
+.el-register-page .section-label{font-size:12px;font-weight:700;letter-spacing:2.5px;line-height:1.5;color:var(--eb-primary-pink)}
+.el-register-page h1{font:600 clamp(30px,3.4vw,49px)/1.22 'Playfair Display',Georgia,serif;letter-spacing:-.9px;margin:clamp(20px,3dvh,36px) 0 18px;color:var(--eb-text-primary)}
+.el-register-page .register-header p{font-size:clamp(14px,1.4vw,20px);line-height:1.65;color:var(--eb-text-secondary);margin:0;max-width:300px}
+.el-register-page #registerForm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2.2dvh,25px) clamp(18px,2.2vw,36px);min-width:0;margin:0}
+.el-register-page .form-row{display:contents}
+.el-register-page .form-group{min-width:0;margin:0}
+.el-register-page .form-group>label{display:block;font-size:clamp(13px,1vw,16px);font-weight:600;color:var(--eb-primary-pink);line-height:1.5;margin:0 0 7px}
+.el-register-page :is(.input-field,.password-field){display:flex;align-items:center;gap:12px;min-width:0;height:clamp(42px,5.5dvh,54px);padding-inline:15px;border:1px solid var(--eb-soft-gray);border-radius:12px;background:var(--register-input);color:var(--eb-primary-pink)}
+.el-register-page :is(.input-field,.password-field):focus-within{border-color:var(--eb-primary-pink);box-shadow:0 0 0 3px color-mix(in srgb,var(--eb-primary-pink) 8%,transparent)}
+.el-register-page :is(.input-field,.password-field) input{min-width:0;width:100%;height:100%;border:0;background:transparent;padding:0;outline:0;box-shadow:none;color:var(--eb-text-primary);font-size:clamp(13px,1.1vw,16px)}
+.el-register-page input::placeholder{color:var(--eb-text-secondary);opacity:1}
+.el-register-page input:is(:autofill,:-webkit-autofill){-webkit-box-shadow:0 0 0 1000px var(--register-input) inset!important;-webkit-text-fill-color:var(--eb-text-primary)!important;caret-color:var(--eb-text-primary)}
+.el-register-page .password-toggle{flex:none;padding:6px 0;border:0;background:transparent;color:var(--eb-primary-pink);font-size:11px;font-weight:600}
+.el-register-page .password-requirements{grid-column:1/-1;margin:0;padding:0;border:0;background:none;box-shadow:none}
+.el-register-page .password-requirements>span{display:block;font-size:clamp(13px,1.1vw,16px);font-weight:600;line-height:1.5;margin-bottom:5px}
+.el-register-page .password-requirements ul{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+.el-register-page .password-requirements li{display:flex;align-items:center;gap:9px;font-size:clamp(12px,1vw,15px);line-height:1.5;color:var(--eb-text-secondary)}
+.el-register-page .password-requirements li::before{content:'○';font:16px/1 Arial,sans-serif;width:17px;text-align:center;color:var(--eb-text-secondary)}
+.el-register-page .password-requirements li.valid::before{content:'✓';color:var(--eb-primary-pink)}
+.el-register-page .password-requirements li.valid{color:var(--eb-primary-pink)}
+.el-register-page .terms-check{grid-column:1/-1;display:flex;align-items:center;gap:10px;font-size:clamp(12px,1.15vw,16px);line-height:1.5;margin:0;color:var(--eb-text-primary);cursor:pointer}
+.el-register-page #acceptTerms{width:18px;height:18px;flex:none;margin:0;accent-color:var(--eb-primary-pink)}
+.el-register-page .error-message{display:block;color:var(--eb-primary-pink);font-size:11px;line-height:1.4;margin-top:5px;overflow-wrap:anywhere}
+.el-register-page .error-message:empty{display:none}
+.el-register-page #termsError{grid-column:1/-1;margin-top:-8px}
+.el-register-page :is(.input-field,.password-field):has(.field-error){border-color:var(--eb-primary-pink)}
+.el-register-page .form-alert{grid-column:1/-1;padding:9px 12px;border-inline-start:2px solid var(--eb-primary-pink);background:color-mix(in srgb,var(--eb-soft-blush) 20%,var(--register-bg));font-size:13px;line-height:1.5;color:var(--eb-text-primary)}
+.el-register-page .form-alert:empty{display:none}
+.el-register-page .register-btn{grid-column:1/-1;display:block;width:100%;height:clamp(44px,6dvh,60px);padding:0 20px;background:var(--eb-primary-pink)!important;color:var(--register-input)!important;border:1px solid var(--eb-primary-pink);border-radius:12px;font-size:clamp(14px,1.25vw,18px);font-weight:600;box-shadow:none}
+.el-register-page .register-btn:is(:hover,:active){background:color-mix(in srgb,var(--eb-primary-pink) 88%,var(--register-input))!important}
+.el-register-page .login-link{grid-column:1/-1;margin:0;text-align:center;font-size:clamp(13px,1.15vw,17px);line-height:1.5;color:var(--eb-text-secondary)}
+.el-register-page .login-link a{color:var(--eb-primary-pink);font-weight:600;text-decoration:none;margin-inline-start:4px}
+.el-register-page .login-link a:hover{text-decoration:underline}
+/* Additional validation content is allowed to grow and scroll naturally. */
+.el-register-page:has(.error-message:not(:empty),.form-alert:not(:empty)){height:auto;grid-template-rows:var(--register-header) auto}
+@media(max-width:950px){body.el-register-page{height:auto;grid-template-rows:var(--register-header) auto}.el-register-page .register-page{padding:24px 28px 36px}.el-register-page .register-card{grid-template-columns:1fr;gap:26px}.el-register-page .register-header,.el-register-page:dir(rtl) .register-header{border:0;padding:0}.el-register-page .registration-emblem{width:44px;height:44px;margin-bottom:10px}.el-register-page h1{font-size:32px;margin:12px 0}.el-register-page h1 br{display:none}.el-register-page .register-header p{max-width:520px;font-size:15px}.el-register-page #registerForm{gap:18px}.el-register-page .register-header .section-label{font-size:10px}}
+@media(max-width:600px){.el-register-page .register-page{padding:22px 22px 32px}.el-register-page #registerForm{grid-template-columns:1fr;gap:17px}.el-register-page .form-group>label{font-size:14px}.el-register-page :is(.input-field,.password-field){height:46px}.el-register-page :is(.input-field,.password-field) input{font-size:14px}.el-register-page .register-btn{height:48px}.el-register-page .terms-check{font-size:13px}.el-register-page .register-header p{font-size:14px}.el-register-page .register-header h1{font-size:31px}.el-register-page :is(.eb-theme-toggle,.eb-lang-toggle){left:10px;width:38px;height:38px}.el-register-page .eb-ai-toggle{left:10px}}
+@media(min-width:951px) and (max-height:650px){body.el-register-page{height:auto;grid-template-rows:var(--register-header) auto}.el-register-page .register-page{min-height:560px}}
+@media(prefers-reduced-motion:reduce){.el-register-page :is(input,button,a){transition:none!important}}
+
+.el-register-page :is(#email,#phone){direction:ltr;text-align:start}
+
+/* The existing translation banner must not become an extra CSS Grid row. */
+.el-register-page>.skiptranslate{display:none!important}

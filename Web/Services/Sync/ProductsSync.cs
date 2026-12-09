@@ -8,7 +8,7 @@ public static class ProductProjector
 {
     static readonly Dictionary<string, string> LegacyCategories = new(StringComparer.OrdinalIgnoreCase)
     {
-        ["gifts"] = "Gifts", ["flowers"] = "Flowers", ["cakes"] = "Cakes",
+        ["gifts"] = "Gifts", ["flowers"] = "Flowers", ["cakes"] = "Cakes", ["chocolate"] = "Chocolate", ["الشوكولاتة"] = "Chocolate",
         // Same legacy mapping as Share/eventbox-categories.js
         ["birthday gifts"] = "Gifts", ["gift boxes"] = "Gifts"
     };
@@ -188,7 +188,9 @@ public sealed class ProductsSync : ISyncHandler
         var category = ProductProjector.CanonicalCategory(r.FirstStr("category", "categoryName"));
         var status = r.Str("status", 16) ?? "Active";
         SyncHelpers.Require(name != null && name.Length <= 180, "Product name is required (180 characters at most).");
-        SyncHelpers.Require(category != null, "Choose one of the categories: Gifts, Flowers or Cakes.");
+        SyncHelpers.Require(category != null, "Choose one of the categories: Gifts, Cakes, Chocolate or Flowers.");
+        if (ctx.Is(AppRoles.ShopOwner))
+            SyncHelpers.Require(ProviderProductCategories.CanAssign(p.ShopOwner, category), "This product category is not approved for your shop. Choose one of your approved business activities.");
         var price = r.Dec("price");
         SyncHelpers.Require(price is >= 0 and < 100_000_000m, "Enter a valid non-negative price.");
         var stockValue = r.Dec("stockQuantity") ?? r.Dec("stock") ?? r.Dec("inventory") ?? 0;
@@ -203,7 +205,21 @@ public sealed class ProductsSync : ISyncHandler
         p.Sku = r.Str("sku", 80);
         p.Description = r.Str("description", 4000);
         p.LowStockLimit = r.Int("lowStockLimit");
-        p.ImageUrl = r.Str("image", 3_000_000) ?? r.Str("imageUrl", 3_000_000);
+        var previousImages = p.Images.Select(i => i.Url).Append(p.ImageUrl).Where(v => v != null).ToHashSet();
+        var processed = new Dictionary<string, string>();
+        string? NormalizeImage(string? value)
+        {
+            if (string.IsNullOrWhiteSpace(value)) return value;
+            if (value == "🎁") return null; // The existing optional-image placeholder is not an upload.
+            // Do not re-encode or reject historical images when editing other product fields.
+            if (previousImages.Contains(value)) return value;
+            if (!processed.TryGetValue(value, out var normalized))
+                processed[value] = normalized = ProductImageProcessor.Normalize(value);
+            return normalized;
+        }
+        p.ImageUrl = NormalizeImage(r.Str("image", ProductImageProcessor.MaxDataUrlLength + 1) ?? r.Str("imageUrl", ProductImageProcessor.MaxDataUrlLength + 1));
+        if (r.ContainsKey("image")) r["image"] = p.ImageUrl;
+        if (r.ContainsKey("imageUrl")) r["imageUrl"] = p.ImageUrl;
         if (r.ContainsKey("adminNote") && ctx.IsAdmin) p.AdminNote = r.Str("adminNote", 1000);
         var archived = status == "Archived" || r.Bool("archived");
         p.Status = status;
@@ -211,7 +227,10 @@ public sealed class ProductsSync : ISyncHandler
         p.UpdatedAt = DateTime.UtcNow;
 
         // Images (replaceable: they are presentation data, not history).
-        var urls = (r["images"] as JsonArray)?.Select(n => n?.GetValueKind() == System.Text.Json.JsonValueKind.String ? n.GetValue<string>() : (n as JsonObject)?.FirstStr("url", "src")).Where(u => !string.IsNullOrWhiteSpace(u)).ToList() ?? [];
+        var urls = (r["images"] as JsonArray)?.Select(n => n?.GetValueKind() == System.Text.Json.JsonValueKind.String ? n.GetValue<string>() : (n as JsonObject)?.Str("url", ProductImageProcessor.MaxDataUrlLength + 1) ?? (n as JsonObject)?.Str("src", ProductImageProcessor.MaxDataUrlLength + 1)).Where(u => !string.IsNullOrWhiteSpace(u)).ToList() ?? [];
+        SyncHelpers.Require(urls.Count <= Math.Max(8, p.Images.Count), "Use at most eight product images.");
+        urls = urls.Select(u => NormalizeImage(u)).ToList();
+        if (r.ContainsKey("images")) r["images"] = new JsonArray(urls.Select(u => (JsonNode?)JsonValue.Create(u)).ToArray());
         var currentUrls = p.Images.OrderBy(i => i.SortOrder).Select(i => i.Url).ToList();
         if (!urls.SequenceEqual(currentUrls))
         {

@@ -1,0 +1,52 @@
+2026-12-08 — Shop offerings versus coordinator appointments
+
+Verified source findings
+- shopServices is backed by CoordinatorServices SQL table, partitioned by provider AppRole via ServicesSync; approved Shop Owners can create/edit their own services.
+- Shop services management pages existed but the unified owner sidebar removed their navigation link.
+- Public provider details resolves Shop Owners and listed their services with a generic Book Service action.
+- Booking validation uses coordinator availability, assigns coordinator role and notifies that role; Shop Owners cannot read/update this booking pipeline. Routing shop service requests into it was disconnected.
+- Current SQL read-only audit: 0 Shop Owner services; 0 bookings assigned to Shop Owners. No existing records needed correction.
+
+Implemented
+- Removed Booking-Based Services from Shop Owner onboarding. Server accepts only Products/Services for new shop onboarding. Existing completed applications and coordinator onboarding unchanged.
+- Renamed Services to Shop services (inquiries); explains that cart purchases are products and appointment bookings belong to coordinators.
+- Shows Shop Services navigation for approved shops declaring Services; added navigation to existing owner Messages so inquiries can be accessed.
+- Public shop service action opens existing authenticated shop chat, with correct shop identity, service subject and editable message draft. Nothing sends until the customer presses Send.
+- Server rejects appointment creation for a Shop Owner's service. Coordinator booking paths stay unchanged.
+- Owner services list uses canonical authenticated user; create/edit repository publishes confirmed server state to the parent list. Parent refreshes without reload; add-service save closes its dialog. Back/Cancel returns to the existing Products or Services list rather than loading a duplicate inside the iframe.
+- Hid legacy appointment capacity/advance-booking inputs in the Shop Owner add-service editor, retaining IDs/data for compatibility.
+
+Files modified
+Web/Areas/ShopOwner/Views/Pages/shopowner-onboarding.cshtml
+Web/Services/AccountService.cs
+Web/Services/Sync/CoordinationSync.cs
+Web/wwwroot/Customer/customer.js/customer-provider-details.js
+Web/wwwroot/js/eventbox-brand.js
+Web/wwwroot/js/eventbox-core.js
+Web/wwwroot/shopOwner/shopowner.js/shopowner-shell.js
+Web/wwwroot/shopOwner/shopowner.js/shopowner-services.js
+Web/wwwroot/shopOwner/shopowner.js/shopowner-service-repository.js
+Web/wwwroot/shopOwner/shopowner.js/shopowner-add-service.js
+Web/wwwroot/shopOwner/shopowner.css/shopowner-documents.css
+Web/wwwroot/Admin/admin.js/admin-popup-host.js
+Web/Areas/Admin/Views/Pages/admin-product-details.cshtml
+ShopOwner view script cache versions (shared shell/core/service modules).
+tests/shop-service-inquiries.test.cjs
+tests/approved-categories-tests/Program.cs (optional read-only service count audit)
+tests/shop-services-cycle-audit.txt
+
+Tests performed
+PASS: 6 isolated unit checks using production scripts: correct-shop inquiry with service subject; guest login gating; no Bookings offering; Services nav conditional and Messages accessible; successful service save updates parent; failed save does not publish success.
+PASS: 8 existing product live-update and dialog navigation regressions (14 combined Node tests).
+PASS: existing 14 backend category-policy checks and actual SQL read-only service/booking counts.
+PASS: build and changed JavaScript syntax checks.
+
+NOT TESTED / required for a complete cycle
+- Authenticated Shop Owner create/edit/persist/archive service through the browser.
+- Customer sees the saved service, opens inquiry, edits the draft and presses Send.
+- Authorized same-shop owner receives/replies; customer sees reply after refresh/login.
+- No test message or request was sent to anyone. No accounts/services/bookings were created; no original records modified.
+- Manual Owner then Customer login requested; full cross-role cycle is BLOCKED pending those sessions.
+
+Scope of Services
+Shop Services now means a listing plus customer inquiry through existing messaging. It does not claim a paid service order, appointment, checkout, refund or fulfillment lifecycle. Those would require a separately specified business workflow. Coordinator appointments remain in their existing workflow.

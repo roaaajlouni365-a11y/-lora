@@ -79,7 +79,7 @@ public sealed class GiftRecommendationService(AppDbContext db, OllamaClient olla
         var interests = (input.Interests ?? []).Select(i => Clean(i, 40)).Where(i => i.Length > 0)
             .Distinct(StringComparer.OrdinalIgnoreCase).Take(12).ToList();
         if (interests.Count == 0) throw new GiftRecommendationException("Add at least one interest or hobby.");
-        var categories = (input.Categories ?? []).Select(c => Clean(c, 24)).Where(c => c.Length > 0).Distinct(StringComparer.OrdinalIgnoreCase).Take(10).ToList();
+        var categories = (input.Categories ?? []).Select(c => EventBox.Web.Services.Sync.ProductProjector.CanonicalCategory(Clean(c, 24)) ?? Clean(c, 24)).Where(c => c.Length > 0).Distinct(StringComparer.OrdinalIgnoreCase).Take(10).ToList();
         return new(occasion, Math.Round(budget, 2), age, relationship, interests, categories, Clean(input.Notes, 500));
     }
 

@@ -1207,6 +1207,7 @@ document.addEventListener("DOMContentLoaded", function () {
     function getReferenceUrl(
         notification
     ) {
+            if(notification.link)return notification.link;
             if(/^SUPPORT_/.test(notification.eventType||notification.type||"")){const ref=notification.referenceId||notification.relatedEntityId;return notification.link||"admin-messages.html?thread="+encodeURIComponent(ref||"");}
 
         if (

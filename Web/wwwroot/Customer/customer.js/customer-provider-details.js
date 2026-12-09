@@ -708,39 +708,18 @@ document.addEventListener(
 
 
                     button.textContent =
-                        "Book Service";
+                        "Ask the Shop";
+                    button.disabled = !window.EventBoxShopChat;
+                    if (button.disabled) button.title = 'Shop messaging is unavailable. Reload the page to retry.';
 
 
                     button.addEventListener(
                         "click",
                         function () {
-
-                            const bookingDraft = {
-
-                                providerId:
-                                    provider.id,
-
-                                providerName:
-                                    provider.name,
-
-                                serviceId:
-                                    serviceId,
-
-                                serviceName:
-                                    serviceName,
-
-                                price:
-                                    servicePrice,
-
-                                createdAt:
-                                    new Date()
-                                        .toISOString()
-
-                            };
-
-
-                            openServiceBooking(bookingDraft);
-
+                            if (!EventBoxAuth.requireCustomer(location.pathname.split('/').pop() + location.search)) return;
+                            if (window.EventBoxShopChat) {
+                                EventBoxShopChat.open({shopId:provider.shopOwnerId || provider.userId || provider.id,shopName:provider.businessName || provider.name || 'Shop',subject:'Service inquiry: '+serviceName,draftText:'I would like to ask about: '+serviceName+'.'});
+                            }
                         }
                     );
 

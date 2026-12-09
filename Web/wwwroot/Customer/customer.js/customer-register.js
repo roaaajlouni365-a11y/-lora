@@ -150,7 +150,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // REGISTER
     // =========================
 
-    registerForm.addEventListener("submit", function (event) {
+    registerForm.addEventListener("submit", async function (event) {
         event.preventDefault();
 
         clearErrors();
@@ -274,6 +274,7 @@ document.addEventListener("DOMContentLoaded", function () {
         if(!created.ok){formAlert.className='form-alert error';formAlert.textContent=created.message;return;}
         const session=EventBoxAuth.login(emailValue,passwordValue,'Customer');if(!session.ok){formAlert.className='form-alert error';formAlert.textContent=session.message;return;}
 
+        try{await window.EloraCommerce?.merge();}catch(error){formAlert.textContent=error.message;window.location.href='customer-cart.html';return;}
         const pending=EventBoxAuth.read('eb.pendingShopping',null);
         if(pending){
             if(pending.kind==='cart'){

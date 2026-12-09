@@ -1,80 +1,28 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html class="elora-owner-theme" lang="en">
 <head>
+<script src="/Share/elora-theme.js?v=midnight-2"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Élora | Shop Owner Register</title>
 <script src="../../js/eventbox-server-bridge.js?v=ns-1-b2"></script>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Event Box | Shop Owner Register</title>
-
-    <link
-        rel="stylesheet"
-        href="../shopowner.css/shopowner-register.css?v=b2"
-    >
-
 <link rel="stylesheet" href="../../Share/eventbox-brand.css?v=elora-1">
-<link rel="stylesheet" href="../shopowner.css/shopowner-studio.css?v=1-b2">
-
-    <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
-    <link rel="stylesheet" href="../../Share/eventbox-dashboard-theme.css?v=dusty-1-b2">
+<link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@@400;500;600;700&family=Playfair+Display:wght@@500;600;700&display=swap">
+<link rel="stylesheet" href="/Share/elora-registration.css?v=unified-20261206">
+<script src="/Share/eventbox-categories.js?v=shop-only-1"></script>
+<link rel="stylesheet" href="/shopOwner/shopowner.css/shopowner-palette.css?v=2"><link rel="stylesheet" href="/Share/elora-dark-theme.css?v=midnight-2">
 </head>
-
-<body>
-    <main class="register-page">
-
-        <section class="brand-section">
-            <a href="shopowner-login.html" class="brand">
-                Event Box
-            </a>
-
-            <div class="brand-content">
-                <span class="section-label">
-                    EVENT BOX PARTNERS
-                </span>
-
-                <h1>Grow Your Business With Event Box</h1>
-
-                <p>
-                    Connect with customers and turn their special
-                    occasions into memorable experiences.
-                </p>
-
-                <ul class="benefits">
-                    <li>Showcase your products and services</li>
-                    <li>Manage orders and bookings</li>
-                    <li>Reach more customers</li>
-                </ul>
-            </div>
-
-            <p class="brand-footer">
-                Your business. More possibilities.
-            </p>
-        </section>
-
-        <section class="form-section">
-            <div class="register-card">
-                <span class="section-label">
-                    SHOP OWNER PORTAL
-                </span>
-
-                <h2>Create Your Account</h2>
-
-                <p class="description">
-                    Register your account, then complete your business profile.
-                </p>
-
-                <p class="demo-note">
-                    Demo registration: business details are saved in this
-                    browser. Passwords are not stored.
-                </p>
-
-                <form id="shopOwnerRegisterForm">
+<body class="el-owner-register reg-unified">
+@await Html.PartialAsync("~/Views/Shared/_RegistrationChrome.cshtml", "/shopOwner/shopowner.html/shopowner-login.html")
+<main class="owner-register-layout reg-layout reg-frame">
+<section class="brand-section reg-intro" aria-labelledby="ownerPortalTitle"><span class="section-label">SHOP OWNER PORTAL</span><h1 id="ownerPortalTitle">Grow Your Business With Élora</h1><p>Join Élora as a shop owner and turn your products into unforgettable celebrations.</p><ul class="benefits"><li>Showcase your products and services</li><li>Manage orders and bookings</li><li>Reach more customers</li></ul></section>
+<section class="form-section reg-panel" aria-labelledby="ownerRegisterTitle"><header class="owner-form-head"><div class="owner-emblem" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v11h16V10M3 4h18l1 6a3 3 0 0 1-5 2 3 3 0 0 1-5 0 3 3 0 0 1-5 0 3 3 0 0 1-5-2l1-6ZM9 21v-6h6v6"/></svg></div><span class="section-label">SHOP OWNER REGISTER</span><h2 id="ownerRegisterTitle">Create Your Account</h2><p class="description">Register your account, then complete your business profile.</p></header>
+<form id="shopOwnerRegisterForm">
                     <div class="form-row">
                         <div class="form-group">
                             <label for="fullName">Full Name</label>
 
-                            <input
+                            <div class="owner-input"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-3a8 8 0 0 1 16 0v3Z"/></svg><input
                                 type="text"
                                 id="fullName"
                                 name="fullName"
@@ -82,13 +30,13 @@
                                 autocomplete="name"
                                 maxlength="100"
                                 required
-                            >
+                            ></div>
                         </div>
 
                         <div class="form-group">
                             <label for="phone">Phone Number</label>
 
-                            <input
+                            <div class="owner-input"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 3 4 5-2 3c2 3 3 4 6 6l3-2 5 4c-1 4-5 3-8 1A23 23 0 0 1 4 11C2 7 2 4 5 3Z"/></svg><input
                                 type="tel"
                                 id="phone"
                                 name="phone"
@@ -96,14 +44,14 @@
                                 autocomplete="tel"
                                 maxlength="25"
                                 required
-                            >
+                            ></div>
                         </div>
                     </div>
 
                     <div class="form-group">
                         <label for="email">Email Address</label>
 
-                        <input
+                        <div class="owner-input"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><input
                             type="email"
                             id="email"
                             name="email"
@@ -111,13 +59,13 @@
                             autocomplete="email"
                             maxlength="254"
                             required
-                        >
+                        ></div>
                     </div>
 
                     <div class="form-group">
                         <label for="businessName">Business Name</label>
 
-                        <input
+                        <div class="owner-input"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v11h16V10M3 4h18l1 6a3 3 0 0 1-5 2 3 3 0 0 1-5 0 3 3 0 0 1-5 0 3 3 0 0 1-5-2l1-6ZM9 21v-6h6v6"/></svg><input
                             type="text"
                             id="businessName"
                             name="businessName"
@@ -125,7 +73,7 @@
                             autocomplete="organization"
                             maxlength="120"
                             required
-                        >
+                        ></div>
                     </div>
 
                     <div class="form-group">
@@ -133,7 +81,7 @@
                             Business Category
                         </label>
 
-                        <select
+                        <div class="owner-input owner-select"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 10 6-10 6L2 9zM2 13l10 6 10-6M2 17l10 6 10-6"/></svg><select
                             id="businessCategory"
                             name="businessCategory"
                             required
@@ -142,20 +90,13 @@
                             <option value="Gifts">Gifts</option>
                             <option value="Cakes">Cakes</option>
                             <option value="Flowers">Flowers</option>
-                            <option value="Venues">Venues</option>
-                            <option value="Photography">Photography</option>
-                            <option value="Event Coordination">
-                                Event Coordination
-                            </option>
-                            <option value="Handcraft">Handcraft</option>
-                            <option value="Other">Other</option>
-                        </select>
+                        </select></div>
                     </div>
 
                     <div class="form-group">
                         <label for="password">Password</label>
 
-                        <div class="password-field">
+                        <div class="password-field"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V6a4 4 0 0 1 8 0v4M12 15v2"/></svg>
                             <input
                                 type="password"
                                 id="password"
@@ -178,10 +119,7 @@
                             </button>
                         </div>
 
-                        <small id="passwordHint">
-                            At least 8 characters, including an uppercase
-                            letter and a number.
-                        </small>
+                        
                     </div>
 
                     <div class="form-group">
@@ -189,7 +127,7 @@
                             Confirm Password
                         </label>
 
-                        <div class="password-field">
+                        <div class="password-field"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V6a4 4 0 0 1 8 0v4M12 15v2"/></svg>
                             <input
                                 type="password"
                                 id="confirmPassword"
@@ -211,7 +149,7 @@
                         </div>
                     </div>
 
-                    <label class="consent">
+                    <div id="passwordHint" class="password-checklist"><span>Password must contain:</span><ul><li data-owner-rule="length">At least 8 characters</li><li data-owner-rule="uppercase">One uppercase letter</li><li data-owner-rule="number">One number</li></ul></div><label class="consent">
                         <input
                             type="checkbox"
                             id="demoConsent"
@@ -219,8 +157,7 @@
                         >
 
                         <span>
-                            I understand this is a demo and my business
-                            details will be stored in this browser.
+                            I understand that I need to complete my business profile and submit it for review.
                         </span>
                     </label>
 
@@ -235,72 +172,9 @@
                         Create Account
                     </button>
                 </form>
-
-                <p class="login-link">
-                    Already have an account?
-                    <a href="shopowner-login.html">Log In</a>
-                </p>
-            </div>
-        </section>
-
-    </main>
-
-    
-
-
-
-<script src="../../js/eventbox-core.js?v=billing-1"></script>
-<script src="../../js/eventbox-marketplace.js?v=1-b2"></script>
-<script src="../../js/eventbox-transactions.js?v=booking-2-b2"></script>
-<script src="../shopowner.js/shopowner-register.js?v=phase-a-20261017-b2"></script>
-<script src="../../js/eventbox-brand.js?v=chat-1"></script>
-</body>
-</html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+<p class="login-link">Already have an account? <a href="shopowner-login.html">Log In</a></p>
+</section>
+</main>
+<script src="../../js/eventbox-core.js?v=shop-service-inquiries-2"></script><script src="../../js/eventbox-marketplace.js?v=chocolate-1"></script><script src="../../js/eventbox-transactions.js?v=booking-2-b2"></script><script src="../shopowner.js/shopowner-register.js?v=phase-a-20261017-b2"></script><script src="../../js/eventbox-brand.js?v=midnight-2"></script><script src="../shopowner.js/shopowner-register-ui.js?v=reference-20261206"></script>
+<script src="/Share/elora-registration.js?v=unified-20261206"></script>
+</body></html>

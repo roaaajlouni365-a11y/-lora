@@ -11,7 +11,7 @@ using Microsoft.AspNetCore.RateLimiting;
 
 namespace EventBox.Web.Controllers.Api;
 
-public sealed class PasskeyFinishRequest { public string? Credential { get; set; } public string? State { get; set; } }
+public sealed class PasskeyFinishRequest { public string? Credential { get; set; } public string? State { get; set; } public string? Role { get; set; } }
 
 /// <summary>Fingerprint / Face ID sign-in using WebAuthn passkeys (ASP.NET Core Identity passkey handler).
 /// The challenge state goes back to the browser encrypted and expires after 5 minutes.</summary>
@@ -69,6 +69,8 @@ public sealed class PasskeyApiController(AccountService accounts, SyncService sy
         var result = await passkeys.PerformAssertionAsync(new PasskeyAssertionContext { HttpContext = HttpContext, CredentialJson = request.Credential, AssertionState = state });
         if (!result.Succeeded || result.User == null) return Ok(new { ok = false, message = "Fingerprint / Face ID sign-in failed. Use your password." });
         var user = result.User;
+        if (request.Role != null && (request.Role != Area.Role || request.Role != user.AppRole))
+            return Ok(new { ok = false, message = "Select the account type associated with your account.", code = "ROLE_MISMATCH" });
         if (await users.IsLockedOutAsync(user)) return Ok(new { ok = false, message = "Too many failed attempts. Try again in a few minutes." });
         await users.AddOrUpdatePasskeyAsync(user, result.Passkey);
 

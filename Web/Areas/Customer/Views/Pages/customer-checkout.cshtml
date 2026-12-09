@@ -2,7 +2,8 @@
 <html lang="en">
 
 <head>
-<script src="../../js/eventbox-server-bridge.js?v=ns-1-b2"></script>
+<script src="/Share/elora-theme.js?v=midnight-2"></script>
+<script src="../../js/eventbox-server-bridge.js?v=marketplace-guest-6"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -18,9 +19,15 @@
 <link rel="stylesheet" href="../../Share/eventbox-brand.css?v=navcompact-20261202">
     <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="../customer.css/customer-navbar-unified.css?v=unified-20261202"></head>
+<link rel="stylesheet" href="../customer.css/customer-navbar-unified.css?v=unified-20261202"><link rel="stylesheet" href="/Customer/customer.css/customer-home-colors.css?v=20261207-1">
+<link rel="stylesheet" href="/Customer/customer.css/customer-commerce.css?v=marketplace-6">
+<link rel="stylesheet" href="../customer.css/customer-checkout-reference.css?v=2">
+<link rel="stylesheet" href="/Customer/customer.css/customer-glass-surfaces.css?v=solid-home-2">
+<link rel="stylesheet" href="/Customer/customer.css/customer-owner-colors.css?v=light-sidebar-2">
+<link rel="stylesheet" href="/Share/elora-dark-theme.css?v=midnight-2">
+</head>
 
-<body>
+<body class="el-customer-glass el-checkout">
 
 @await Html.PartialAsync("~/Areas/Customer/Views/Shared/_CustomerNavbar.cshtml")
 
@@ -33,17 +40,14 @@
         <!-- Page Header -->
         <section class="checkout-header">
 
-            <span class="section-label">
-                SECURE CHECKOUT
-            </span>
+            
 
             <h1>
                 Checkout
             </h1>
 
             <p>
-                Complete your delivery information
-                and review your order.
+                Review your details and place your order.
             </p>
 
         </section>
@@ -69,12 +73,12 @@
                         <div class="form-group">
 
                             <label for="fullName">
-                                Full Name
+                                Full Name <span class="required-mark" aria-hidden="true">*</span>
                             </label>
 
                             <input
                                 type="text"
-                                id="fullName"
+                                id="fullName" autocomplete="name"
                                 placeholder="Enter your full name"
                                 required
                             >
@@ -85,12 +89,12 @@
                         <div class="form-group">
 
                             <label for="phone">
-                                Phone Number
+                                Phone Number <span class="required-mark" aria-hidden="true">*</span>
                             </label>
 
                             <input
                                 type="tel"
-                                id="phone"
+                                id="phone" autocomplete="tel"
                                 placeholder="07XXXXXXXX"
                                 required
                             >
@@ -101,12 +105,12 @@
                         <div class="form-group full-width">
 
                             <label for="email">
-                                Email Address
+                                Email Address <span class="required-mark" aria-hidden="true">*</span>
                             </label>
 
                             <input
                                 type="email"
-                                id="email"
+                                id="email" autocomplete="email"
                                 placeholder="example@@email.com"
                                 required
                             >
@@ -130,11 +134,11 @@
                         <div class="form-group">
 
                             <label for="city">
-                                City
+                                City <span class="required-mark" aria-hidden="true">*</span>
                             </label>
 
                             <select
-                                id="city"
+                                id="city" autocomplete="address-level1"
                                 required
                             >
 
@@ -166,12 +170,12 @@
                         <div class="form-group">
 
                             <label for="area">
-                                Area
+                                Area <span class="required-mark" aria-hidden="true">*</span>
                             </label>
 
                             <input
                                 type="text"
-                                id="area"
+                                id="area" autocomplete="address-level2"
                                 placeholder="Enter your area"
                                 required
                             >
@@ -179,15 +183,15 @@
                         </div>
 
 
-                        <div class="form-group full-width">
+                        <div class="form-group">
 
                             <label for="address">
-                                Full Address
+                                Full Address <span class="required-mark" aria-hidden="true">*</span>
                             </label>
 
                             <input
                                 type="text"
-                                id="address"
+                                id="address" autocomplete="street-address"
                                 placeholder="Street, building number..."
                                 required
                             >
@@ -195,15 +199,15 @@
                         </div>
 
 
-                        <div class="form-group full-width">
+                        <div class="form-group">
 
                             <label for="deliveryNotes">
-                                Delivery Notes
+                                Delivery Notes <span class="optional-label">(Optional)</span>
                             </label>
 
                             <textarea
                                 id="deliveryNotes"
-                                rows="4"
+                                rows="2"
                                 placeholder="Any additional delivery instructions..."
                             ></textarea>
 
@@ -259,11 +263,11 @@
                             <div>
 
                                 <strong>
-                                    Card Payment
+                                    Card Payment (Stripe)
                                 </strong>
 
                                 <span>
-                                    Online payment will be connected later.
+                                    Pay securely with Stripe.
                                 </span>
 
                             </div>
@@ -367,14 +371,17 @@
 
 
 
-<script src="../../js/eventbox-core.js?v=billing-1"></script>
-<script src="../../js/eventbox-marketplace.js?v=1-b2"></script>
-<script src="../../js/eventbox-transactions.js?v=booking-2-b2"></script>
-<script src="../customer.js/customer-checkout.js?v=pay-2-b2"></script>
-<script src="../../js/eventbox-brand.js?v=navcompact-20261202"></script>
+<script src="../../js/eventbox-core.js?v=marketplace-guest-6"></script>
+<script src="/Share/eventbox-categories.js?v=chocolate-3"></script>
+<script src="../../js/eventbox-marketplace.js?v=chocolate-1"></script>
+<script src="../../js/eventbox-transactions.js?v=marketplace-guest-6"></script>
+<script src="/Customer/customer.js/customer-commerce.js?v=chocolate-1"></script>
+<script src="../customer.js/customer-checkout.js?v=server-cart-5"></script>
+<script src="../../js/eventbox-brand.js?v=midnight-2"></script>
 </body>
 
 </html>
+
 
 
 

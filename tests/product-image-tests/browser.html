@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Élora image processing verification</title>
+<link rel="stylesheet" href="http://localhost:5050/Share/elora-product-images.css?v=1">
+<style>body{max-width:800px;margin:32px auto;padding:16px;font:16px system-ui}img{max-width:100%;max-height:300px;object-fit:contain}li{margin:8px 0}</style>
+<h1>Product image verification</h1><p>Isolated fixtures only. No authentication, API writes or database access.</p>
+<button id="run">Run browser checks</button><input type="file" id="testUpload" aria-label="Test image"><p id="summary" role="status">Ready</p><ol id="results"></ol><img id="preview" alt="Processed product image preview">
+<script src="http://localhost:5050/Share/elora-product-images.js?v=1"></script>
+<script>
+run.onclick=async()=>{
+ run.disabled=true;results.replaceChildren();let passed=0;
+ async function check(label,fn){try{if(!await fn())throw Error('Assertion failed');const row=document.createElement('li');row.textContent='PASS — '+label;results.append(row);passed++;}catch(e){const row=document.createElement('li');row.textContent='FAIL — '+label+': '+e.message;results.append(row);}}
+ async function rejects(file){try{await EloraProductImages.prepare(file);return false;}catch{return true;}}
+ const largeBlob=await(await fetch('fixtures/large.png')).blob(), smallBlob=await(await fetch('fixtures/small.png')).blob();
+ await check('Real 2–10 MB PNG: resize, compress and show live preview',async()=>{const data=await EloraProductImages.prepare(new File([largeBlob],'large.png',{type:'image/png'}));preview.src=data;await preview.decode();return largeBlob.size>2097152&&preview.naturalWidth===1600&&preview.naturalHeight===800&&data.length<largeBlob.size*4/3;});
+ await check('Small transparent PNG is not upscaled',async()=>{const i=new Image();i.src=await EloraProductImages.prepare(new File([smallBlob],'small.png',{type:'image/png'}));await i.decode();return i.naturalWidth===80&&i.naturalHeight===40;});
+ await check('WebP portrait retains aspect ratio',async()=>{const b=await(await fetch('fixtures/portrait.webp')).blob();const i=new Image();i.src=await EloraProductImages.prepare(new File([b],'portrait.webp',{type:'image/webp'}));await i.decode();return i.naturalWidth===533&&i.naturalHeight===1600;});
+ await check('Over 10 MB is rejected',()=>rejects(new File([new Uint8Array(10485761)],'large.png',{type:'image/png'})));
+ await check('Disguised image with wrong content is rejected',()=>rejects(new File([smallBlob],'fake.jpg',{type:'image/jpeg'})));
+ await check('Corrupted PNG with valid signature is rejected',()=>rejects(new File([new Uint8Array([137,80,78,71,13,10,26,10,0,0,0,0])],'broken.png',{type:'image/png'})));
+ await check('Unsupported GIF is rejected',()=>rejects(new File(['GIF89a'],'animation.gif',{type:'image/gif'})));
+ await check('Validation is inline, accessible and replaceable',async()=>{EloraProductImages.feedback(testUpload,'Choose another image.');EloraProductImages.feedback(testUpload,'File rejected.');return document.querySelectorAll('#testUploadUploadFeedback').length===1&&testUpload.getAttribute('aria-invalid')==='true'&&document.getElementById('testUploadUploadFeedback').textContent==='File rejected.';});
+ summary.textContent=passed+'/8 browser checks passed';run.disabled=false;
+};
+</script></html>

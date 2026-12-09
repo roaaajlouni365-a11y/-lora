@@ -12,7 +12,7 @@ public sealed class PagesController(ICompositeViewEngine views) : AreaPagesContr
     protected override SiteArea Site => SiteAreas.Coordinator;
 
     [HttpGet("/EventCoordinator/coordinator.html/{page}.html")]
-    public IActionResult Show(string page) => Page(page);
+    public IActionResult Show(string page) => page == "coordinator-login" ? Redirect("/Customer/customer.html/customer-login.html?role=EventCoordinator") : Page(page);
 
     [HttpGet("/EventCoordinator/{slug?}")]
     public IActionResult ShortUrl(string? slug) => Short(slug);

@@ -287,3 +287,4 @@ body.shopowner-shell:not(.shop-dark) :is(.badge,.status-badge).processing{backgr
 body.shopowner-shell:not(.shop-dark) :is(.badge,.status-badge):is(.delivered,.completed,.paid){background:#E6EFE4!important;color:#3F6B47!important}
 body.shopowner-shell:not(.shop-dark) :is(.badge,.status-badge):is(.unpaid,.cancelled,.rejected){background:#F8E5DE!important;color:#9A4E3B!important}
 body.shopowner-shell:not(.shop-dark) .sales-feature-card{box-shadow:0 12px 28px rgba(112,11,18,.3)!important}
+

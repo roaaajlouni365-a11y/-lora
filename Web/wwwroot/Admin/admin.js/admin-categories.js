@@ -83,56 +83,7 @@ document.addEventListener("DOMContentLoaded", function () {
         null;
 
 
-    const defaultCategories = [
-        {
-            id: 8001,
-            name: "Gift Boxes",
-            description: "Gift boxes for birthdays and special occasions.",
-            icon: "fa-gift",
-            status: "Active",
-            createdAt: "2026-09-01"
-        },
-        {
-            id: 8002,
-            name: "Flowers",
-            description: "Fresh bouquets and flower arrangements.",
-            icon: "fa-seedling",
-            status: "Active",
-            createdAt: "2026-09-03"
-        },
-        {
-            id: 8003,
-            name: "Chocolate",
-            description: "Chocolate gifts and premium sweet boxes.",
-            icon: "fa-cookie-bite",
-            status: "Active",
-            createdAt: "2026-09-05"
-        },
-        {
-            id: 8004,
-            name: "Cakes",
-            description: "Celebration cakes and custom cake designs.",
-            icon: "fa-cake-candles",
-            status: "Active",
-            createdAt: "2026-09-08"
-        },
-        {
-            id: 8005,
-            name: "Custom Gifts",
-            description: "Personalized and custom-made gift items.",
-            icon: "fa-star",
-            status: "Active",
-            createdAt: "2026-09-10"
-        },
-        {
-            id: 8006,
-            name: "Handcraft",
-            description: "Handmade items and creative products.",
-            icon: "fa-palette",
-            status: "Inactive",
-            createdAt: "2026-09-12"
-        }
-    ];
+    const defaultCategories = []; // No generated business records; SQL categories are authoritative.
 
 
     function getCategories() {

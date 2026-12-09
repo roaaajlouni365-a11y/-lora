@@ -339,7 +339,11 @@ document.addEventListener('DOMContentLoaded', function () {
     });
     category.addEventListener('change', render);
     window.addEventListener('storage', event => { if (event.key === 'shopProducts' || event.key === null) render(); });
-    window.addEventListener('eventbox:shop-products-changed', render);
+    window.addEventListener('eventbox:shop-products-changed', event => {
+        if (event.detail?.ownerId && String(event.detail.ownerId) !== String(ownerId)) return;
+        if (event.detail?.action === 'created') page = 1;
+        render();
+    });
     window.addEventListener('focus', render);
     render();
 });

@@ -1,9 +1,24 @@
 document.addEventListener("DOMContentLoaded", function () {
+    // Both profile routes share this controller; retain their existing markup IDs.
+    function profileElement(id) {
+        const aliases = {
+            businessProfileForm: 'profileForm', description: 'businessDescription',
+            previewAvatar: 'profileAvatar', previewName: 'previewBusinessName',
+            previewStatus: 'providerStatus'
+        };
+        return document.getElementById(id) || document.getElementById(aliases[id] || id);
+    }
     const form =
-        document.getElementById("businessProfileForm");
+        profileElement("businessProfileForm");
 
-    const message =
-        document.getElementById("formMessage");
+    const message = profileElement('formMessage') || (() => {
+        const node = document.createElement('p');
+        node.id = 'formMessage';
+        node.setAttribute('role', 'status');
+        node.hidden = true;
+        form.prepend(node);
+        return node;
+    })();
 
     const fieldIds = [
         "businessName",
@@ -20,7 +35,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const fields = {};
 
     fieldIds.forEach(function (id) {
-        fields[id] = document.getElementById(id === "businessDescription" ? "description" : id);
+        fields[id] = profileElement(id === "businessDescription" ? "description" : id);
     });
 
     let currentOwner;
@@ -30,9 +45,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // =========================
 
     try {
-        currentOwner = JSON.parse(
-            EventBoxAuth.sessionData.getItem("currentShopOwner")
-        );
+        currentOwner = EventBoxAuth.current();
     } catch (error) {
         showMessage(
             "Unable to read your saved profile. Please log in again.",
@@ -95,6 +108,10 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         fields.businessCategory.value = category;
+        if(currentOwner.role==='ShopOwner'&&(currentOwner.onboardingCompleted||currentOwner.accountApprovalStatus==='Approved')){
+            fields.businessCategory.disabled=true;
+            fields.businessCategory.title='Business activities are fixed by the submitted application. Contact support to request a review.';
+        }
 
         fields.businessDescription.value =
             currentOwner.description ||
@@ -144,35 +161,34 @@ document.addEventListener("DOMContentLoaded", function () {
             .join("")
             .toUpperCase();
 
-        document.getElementById("previewAvatar").textContent =
+        profileElement("previewAvatar").textContent =
             initials || "EB";
 
-        document.getElementById("previewName").textContent =
+        profileElement("previewName").textContent =
             name || "Your Business";
 
-        document.getElementById("previewCategory").textContent =
+        profileElement("previewCategory").textContent =
             fields.businessCategory.value || "Business category";
 
-        document.getElementById("previewDescription").textContent =
+        profileElement("previewDescription").textContent =
             fields.businessDescription.value.trim() ||
             "Your business description will appear here.";
 
-        document.getElementById("previewCity").textContent =
+        profileElement("previewCity").textContent =
             fields.city.value.trim() || "—";
 
-        document.getElementById("previewEmail").textContent =
+        profileElement("previewEmail").textContent =
             fields.businessEmail.value.trim() || "—";
 
-        var pfWebsite = document.getElementById("previewWebsite"); if (pfWebsite && fields.website) pfWebsite.textContent = fields.website.value.trim() || "—"; var pfStatusBox = document.getElementById("providerStatusBox"); if (pfStatusBox) pfStatusBox.dataset.status = String(currentOwner.accountStatus || currentOwner.status || "Draft").toLowerCase();
- document.getElementById("previewPhone").textContent =
+        const status = currentOwner.accountAccessStatus === 'Suspended' ? 'Suspended'
+            : currentOwner.accountApprovalStatus || currentOwner.accountStatus || currentOwner.status || 'Draft';
+        var pfWebsite = profileElement("previewWebsite"); if (pfWebsite && fields.website) pfWebsite.textContent = fields.website.value.trim() || "—"; var pfStatusBox = profileElement("providerStatusBox"); if (pfStatusBox) pfStatusBox.dataset.status = String(status).toLowerCase();
+ profileElement("previewPhone").textContent =
             fields.businessPhone.value.trim() || "—";
 
-        document.getElementById("previewStatus").textContent =
-            currentOwner.accountStatus ||
-            currentOwner.status ||
-            "Draft";
+        profileElement("previewStatus").textContent = status;
 
-        document.getElementById("descriptionCount").textContent =
+        profileElement("descriptionCount").textContent =
             fields.businessDescription.value.length + " / 1000";
     }
 
@@ -301,9 +317,7 @@ document.addEventListener("DOMContentLoaded", function () {
         let latestOwner;
 
         try {
-            latestOwner = JSON.parse(
-                EventBoxAuth.sessionData.getItem("currentShopOwner")
-            );
+            latestOwner = EventBoxAuth.current();
 
             if (!latestOwner || !matchesOwner(latestOwner)) {
                 showMessage(
@@ -352,20 +366,6 @@ document.addEventListener("DOMContentLoaded", function () {
             ...businessChanges
         };
 
-        try {
-            EventBoxAuth.sessionData.setItem(
-                "currentShopOwner",
-                JSON.stringify(updatedOwner)
-            );
-        } catch (error) {
-            showMessage(
-                "Unable to save your changes. Check browser storage and try again.",
-                "error"
-            );
-
-            return;
-        }
-
         // Save to the account record the server keeps (users -> ProviderProfiles table).
         let syncFailed = false;
         try {
@@ -385,22 +385,21 @@ document.addEventListener("DOMContentLoaded", function () {
             syncFailed = true;
         }
 
-        currentOwner = updatedOwner;
+        if (syncFailed) {
+            showMessage('Your changes could not be saved. Please try again.', 'error');
+            return;
+        }
+        currentOwner = EventBoxAuth.current() || updatedOwner;
         updatePreview();
 
-        showMessage(
-            syncFailed
-                ? "Your profile was saved, but some provider records could not be updated."
-                : "Business profile updated successfully.",
-            syncFailed ? "error" : "success"
-        );
+        showMessage("Business profile updated successfully.", "success");
     });
 
     // =========================
     // RESET UNSAVED CHANGES
     // =========================
 
-    document.getElementById("resetBtn")
+    profileElement("resetBtn")
         .addEventListener("click", function () {
             loadDetails();
             message.hidden = true;
@@ -410,7 +409,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // LOG OUT
     // =========================
 
-    document.getElementById("logoutBtn")
+    profileElement("logoutBtn")
         .addEventListener("click", function () {
             try {
                 EventBoxAuth.sessionData.removeItem("currentShopOwner");

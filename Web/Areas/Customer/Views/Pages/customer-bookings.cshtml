@@ -2,7 +2,8 @@
 <html lang="en">
 
 <head>
-<script src="../../js/eventbox-server-bridge.js?v=ns-1-b2"></script>
+<script src="/Share/elora-theme.js?v=midnight-2"></script>
+<script src="../../js/eventbox-server-bridge.js?v=marketplace-guest-6"></script>
     <meta charset="UTF-8">
 
     <meta
@@ -22,9 +23,15 @@
 <link rel="stylesheet" href="../../Share/eventbox-brand.css?v=navcompact-20261202">
     <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="../customer.css/customer-navbar-unified.css?v=unified-20261202"></head>
+<link rel="stylesheet" href="../customer.css/customer-navbar-unified.css?v=unified-20261202"><link rel="stylesheet" href="/Customer/customer.css/customer-home-colors.css?v=20261207-1">
+<link rel="stylesheet" href="/Customer/customer.css/customer-commerce.css?v=marketplace-6">
+<link rel="stylesheet" href="../customer.css/customer-account-glass.css?v=profile-alignment-3">
+<link rel="stylesheet" href="/Customer/customer.css/customer-glass-surfaces.css?v=solid-home-2">
+<link rel="stylesheet" href="/Customer/customer.css/customer-owner-colors.css?v=light-sidebar-2">
+<link rel="stylesheet" href="/Share/elora-dark-theme.css?v=midnight-2">
+</head>
 
-<body>
+<body class="el-customer-glass el-account-glass el-glass-bookings">
 
 @await Html.PartialAsync("~/Areas/Customer/Views/Shared/_CustomerNavbar.cshtml")
 
@@ -53,6 +60,7 @@
                     </div>
                     <a href="customer-coordinators.html" class="explore-btn"><i class="fa-solid fa-compass" aria-hidden="true"></i> Explore Services</a>
                 </div>
+                <div class="bookings-controls">
                 <div class="bookings-tabs" role="group" aria-label="Filter bookings by status">
                     <button type="button" class="bookings-tab active" data-status="all" aria-pressed="true">All Bookings <span data-count="all">(0)</span></button>
                     <button type="button" class="bookings-tab" data-status="pending" aria-pressed="false">Pending <span data-count="pending">(0)</span></button>
@@ -65,6 +73,7 @@
                 <div class="bookings-toolbar">
                     <label class="booking-search-field"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input type="search" id="bookingSearch" placeholder="Search by booking ID, service or coordinator..." aria-label="Search bookings"></label>
                     <p id="bookingsSummary" class="bookings-summary" aria-live="polite"></p>
+                </div>
                 </div>
                 <div class="bookings-state" id="bookingsLoading" role="status"><span class="spinner" aria-hidden="true"></span> Loading your bookings…</div>
                 <div class="bookings-state error" id="bookingsError" role="alert" hidden></div>
@@ -91,11 +100,13 @@
 
 
 
-<script src="../../js/eventbox-core.js?v=billing-1"></script>
-<script src="../../js/eventbox-marketplace.js?v=1-b2"></script>
-<script src="../../js/eventbox-transactions.js?v=booking-2-b2"></script>
+<script src="../../js/eventbox-core.js?v=marketplace-guest-6"></script>
+<script src="/Share/eventbox-categories.js?v=chocolate-3"></script>
+<script src="../../js/eventbox-marketplace.js?v=chocolate-1"></script>
+<script src="../../js/eventbox-transactions.js?v=marketplace-guest-6"></script>
+<script src="/Customer/customer.js/customer-commerce.js?v=chocolate-1"></script>
 <script src="../customer.js/customer-bookings.js?v=account-2-b2"></script>
-<script src="../../js/eventbox-brand.js?v=navcompact-20261202"></script>
+<script src="../../js/eventbox-brand.js?v=midnight-2"></script>
 </body>
 
 </html>

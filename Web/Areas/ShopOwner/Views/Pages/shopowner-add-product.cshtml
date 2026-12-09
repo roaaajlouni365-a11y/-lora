@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html class="elora-owner-theme" lang="en">
 <head>
-<script src="../../js/eventbox-server-bridge.js?v=ns-1-b2"></script>
+<script src="/Share/elora-theme.js?v=midnight-2"></script>
+<script src="../../js/eventbox-server-bridge.js?v=images-10mb-1"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Event Box | Add Product</title>
@@ -13,6 +14,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="../../Share/eventbox-dashboard-theme.css?v=dusty-1-b2">
   <link rel="stylesheet" href="../shopowner.css/shopowner-add-product.css?v=ap-4-b2">
+<script src="/Share/eventbox-categories.js?v=approved-activities-1"></script>
+<link rel="stylesheet" href="/shopOwner/shopowner.css/shopowner-palette.css?v=2"><link rel="stylesheet" href="/Share/elora-dark-theme.css?v=midnight-2">
 </head>
 <body class="shopowner-shell">
   <div class="dashboard-layout">
@@ -72,14 +75,14 @@
                 <input id="productStock" name="productStock" type="number" min="0" max="1000000" step="1" placeholder="0" required>
               </div>
               <div class="form-group full-width">
-                <span class="ap-label">Product Image (optional, up to 2 MB)</span>
+                <span class="ap-label">Product Image (optional, up to 10 MB)</span>
                 <label for="productImage" class="ap-dropzone" id="imageDropzone">
                   <i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i>
                   <strong>Upload Product Image</strong>
                   <span>Drag and drop an image here, or click to browse</span>
-                  <small>JPG, PNG (Max 2 MB)</small>
+                  <small>JPG, JPEG, PNG, WebP · Max 10 MB · Optimized to 1600 px</small>
                 </label>
-                <input id="productImage" name="productImage" type="file" accept="image/*" class="ap-file">
+                <input id="productImage" name="productImage" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" class="ap-file">
               </div>
               <div class="form-group full-width">
                 <label for="productDescription">Description <span class="required-mark">*</span></label>
@@ -107,13 +110,14 @@
     </main>
   </div>
 
-  <script src="../../js/eventbox-core.js?v=billing-1"></script>
-  <script src="../../js/eventbox-marketplace.js?v=1-b2"></script>
+  <script src="../../js/eventbox-core.js?v=shop-service-inquiries-2"></script>
+  <script src="../../js/eventbox-marketplace.js?v=chocolate-1"></script>
   <script src="../../js/eventbox-transactions.js?v=booking-2-b2"></script>
-  <script src="../../Share/eventbox-categories.js?v=1-b2"></script>
-  <script src="../shopowner.js/shopowner-product-repository.js?v=2-b2"></script>
-  <script src="../shopowner.js/shopowner-add-product.js?v=ap-1-b2"></script>
-  <script src="../shopowner.js/shopowner-shell.js?v=mauve-1-b2"></script>
-  <script src="../../js/eventbox-brand.js?v=chat-1"></script>
+  <script src="../shopowner.js/shopowner-product-repository.js?v=approved-activities-1"></script>
+  <link rel="stylesheet" href="/Share/elora-product-images.css?v=1">
+  <script src="/Share/elora-product-images.js?v=1"></script>
+  <script src="../shopowner.js/shopowner-add-product.js?v=approved-activities-1"></script>
+  <script src="../shopowner.js/shopowner-shell.js?v=midnight-2"></script>
+  <script src="../../js/eventbox-brand.js?v=midnight-2"></script>
 </body>
 </html>

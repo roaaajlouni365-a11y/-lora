@@ -63,7 +63,7 @@ public class CustomerSubscription
 }
 
 /// <summary>Payment record. Exactly one of Order / Booking / ProviderSubscription / CustomerSubscription is set.
-/// No real payment gateway is connected; the existing pages only record demo outcomes.</summary>
+/// Stripe payments and authorized cash confirmations are recorded by backend services.</summary>
 public class Payment
 {
     public long Id { get; set; }

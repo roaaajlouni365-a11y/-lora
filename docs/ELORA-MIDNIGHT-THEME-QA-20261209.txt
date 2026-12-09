@@ -1,0 +1,37 @@
+Élora Midnight Navy & Champagne — implementation / QA
+
+Scope: visual theme only. No API, route, auth, DB schema, order, payment or other business-rule changes in this task.
+Reference image: no attachment was available in the request; implemented the specified palette and written design requirements.
+
+Coverage: {"Admin":35,"Coordinator":12,"Customer":40,"ShopOwner":40}; 127 full runtime Razor documents.
+Every full document loads /Share/elora-theme.js early and /Share/elora-dark-theme.css after its page styles. Popup host injects the same theme into generated embedded documents. Existing template source data is not rewritten.
+
+Central implementation:
+Web/wwwroot/Share/elora-dark-theme.css — canonical tokens, legacy token aliases, component/state styling, subtle glass surfaces, status colors, responsive-neutral overrides, calendar and SVG chart styling. All selectors are gated by html.eb-dark.elora-midnight; no light rules rewritten.
+Web/wwwroot/Share/elora-theme.js — one eb-theme visual preference, compatibility with eb.ui.shopTheme, early class application, cross-tab storage updates, presentation-only semantic status annotations in English/Arabic.
+Web/wwwroot/js/eventbox-brand.js — shared floating theme toggle; removed whole-page inverse-filter mode.
+Web/wwwroot/shopOwner/shopowner.js/shopowner-shell.js — existing owner theme buttons use shared controller; sidebar/order functionality untouched.
+Web/wwwroot/Customer/customer.js/customer-login-unified.js — existing login theme button uses shared controller; authentication handlers untouched.
+Web/wwwroot/Admin/admin.js/admin-popup-host.js — shared theme injection into popup documents.
+127 Razor document heads — loader/style references and cache versions only for this task.
+tests/midnight-theme.test.cjs — theme/persistence/coverage/contrast regression checks.
+
+Palette verified in browser:
+Body rgb(13,23,38); navbar rgb(16,28,44); sidebar rgb(23,37,54); card rgb(25,40,59); input rgb(20,33,50); primary rgb(232,201,165) with rgb(24,32,43) text.
+Photos retain their source colours. Root filter:none. Pending uses rgb(59,48,32) with rgb(242,208,145) text. Success/error/info have separate AA contrast pairs.
+
+Verification:
+- Build succeeded; only pre-existing CS0162 / CS0219 warnings.
+- 9 theme tests passed, including all 127 real rendered page responses serving theme assets, early initialization, explicit light preference, legacy migration, toggling, cross-tab persistence, dark-only selector coverage and text/status contrast >=4.5:1.
+- 7 existing order HTTP auth/antiforgery/redirect/payment-confirmation guards also passed (16 tests total).
+- Browser visited all 40 Customer routes. Final surface audit found zero solid light-background blocks among rendered elements >60x30px (photos' actual pixels excluded). This is a targeted CSS consistency check, not an exhaustive accessibility proof.
+- Visually reviewed Customer Orders and unified order page, homepage, registration and login surfaces; inspected real modal/input/button computed colors.
+- Shop Owner and Coordinator public registration forms reviewed; owner input and coordinator footer strip corrected.
+- Mobile actual390px, Arabic RTL, dark state persisted and no horizontal overflow on tested account page. English restored; dark preference intentionally left enabled; temporary viewport reset.
+- Switching to Light restored actual cream background #F6E9E5, card #FAF0EB and button #700B12; dark-only CSS inactive.
+- Final browser console errors: none.
+- Final screenshot: C:/Users/user/Documents/Codex/2026-11-26/new-chat/elora-midnight-final.jpg
+
+Limitations / remaining manual review:
+Authenticated Admin, Shop Owner and Coordinator dashboards could not all be visually exercised: current browser lacks those role sessions and protected pages correctly redirect to login. Their Razor compilation, shared stylesheet loading and role component families were reviewed, but that is not claimed as signed-in visual review of every dashboard state.
+No orders, payments, reviews, messages or account records were created, deleted or changed for theme testing.

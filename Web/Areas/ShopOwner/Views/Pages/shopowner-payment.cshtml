@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html class="elora-owner-theme" lang="en">
 
 <head>
+<script src="/Share/elora-theme.js?v=midnight-2"></script>
 <script src="../../js/eventbox-server-bridge.js?v=ns-1-b2"></script>
 
     <meta charset="UTF-8">
@@ -11,7 +12,7 @@
         content="width=device-width, initial-scale=1.0"
     >
 
-    <title>Event Box | Provider Payment</title>
+    <title>Élora | Subscription Payment</title>
 
     <link
         rel="stylesheet"
@@ -24,20 +25,22 @@
     <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
     <link rel="stylesheet" href="../../Share/eventbox-dashboard-theme.css?v=dusty-1-b2">
+<link rel="stylesheet" href="../shopowner.css/shopowner-payment-polish.css?v=1">
+<link rel="stylesheet" href="/shopOwner/shopowner.css/shopowner-palette.css?v=2"><link rel="stylesheet" href="/Share/elora-dark-theme.css?v=midnight-2">
 </head>
 
-<body class="shopowner-shell">
+<body class="shopowner-shell owner-payment-design">
 <aside class="sidebar">
-  <div class="logo"><h2>Event Box</h2><span>Shop Owner</span></div>
+  <div class="logo"><h2>Élora</h2><span>Shop Owner</span></div>
   <nav class="sidebar-menu sidebar-nav">
-    <a class="nav-item active" href="shopowner-dashboard.html" aria-current="page"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+    <a class="nav-item" href="shopowner-dashboard.html"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
     <a class="nav-item" href="shopowner-products.html"><i class="fa-solid fa-box"></i><span>Products</span></a>
     <a class="nav-item" href="shopowner-inventory.html"><i class="fa-solid fa-warehouse"></i><span>Inventory</span></a>
     <a class="nav-item" href="shopowner-categories.html"><i class="fa-solid fa-layer-group"></i><span>Categories</span></a>
     <a class="nav-item" href="shopowner-orders.html"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span></a>
     <a class="nav-item" href="shopowner-reviews.html"><i class="fa-solid fa-star"></i><span>Reviews</span></a>
     <a class="nav-item" href="shopowner-notifications.html"><i class="fa-solid fa-bell"></i><span>Notifications</span></a>
-    <a class="nav-item" href="shopowner-subscription.html"><i class="fa-solid fa-repeat"></i><span>Subscription</span></a>
+    <a class="nav-item active" href="shopowner-subscription.html" aria-current="page"><i class="fa-solid fa-repeat"></i><span>Subscription</span></a>
     <a class="nav-item" href="shopowner-profile.html"><i class="fa-solid fa-user"></i><span>Profile</span></a>
   </nav>
   <button type="button" id="logoutBtn" class="logout-btn">Logout</button>
@@ -54,14 +57,6 @@
                 class="back-link"
             >
                 ← Back to Subscription
-            </a>
-
-
-            <a
-                href="shopowner-dashboard.html"
-                class="brand"
-            >
-                Event Box
             </a>
 
         </header>
@@ -86,14 +81,16 @@
                 </p>
 
 
-                <form id="paymentForm"><div class="form-group"><label for="demoMethod">Test-only payment method</label><select id="demoMethod" required><option value="Demo wallet">Demo wallet</option><option value="Demo bank">Demo bank transfer</option><option value="Demo test">Demo test payment</option></select></div><div class="form-group"><label for="demoOutcome">Simulated outcome</label><select id="demoOutcome"><option value="success">Success — simulate a successful payment</option><option value="fail">Failure — test retry behavior</option><option value="pending">Pending — do not activate</option></select></div><div class="prototype-note"><strong>Frontend payment simulation</strong><p>No money is charged. Do not enter card numbers, CVV values or real payment credentials.</p></div><p id="paymentFeedback" role="status"></p><button class="primary-btn" type="submit" id="payBtn">Confirm Demo Payment</button></form>
+                <ol class="payment-progress" aria-label="Payment progress"><li aria-current="step"><b>1</b><span>Review Plan</span></li><li><b>2</b><span>Payment</span></li><li><b>3</b><span>Confirmation</span></li></ol>
+<div class="payment-selected"><i class="fa-solid fa-chart-simple" aria-hidden="true"></i><div><h2>Selected Plan: <span id="selectedPlanName">—</span></h2><p id="selectedPlanDescription">Choose the right plan for your business.</p></div></div>
+<form id="paymentForm"><h2>Payment Method</h2><div class="payment-method"><i class="fa-regular fa-circle-dot" aria-hidden="true"></i><i class="fa-regular fa-credit-card" aria-hidden="true"></i><strong>Credit or Debit Card</strong><span>Powered by <b>Stripe</b></span></div><div class="payment-security-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><div><strong>Secure Stripe Checkout</strong><p>You will be redirected to Stripe’s secure payment page. Your subscription activates after payment is confirmed.</p></div></div><p id="paymentFeedback" role="status" aria-live="polite"></p><button class="primary-btn" type="submit" id="payBtn" disabled>Choose a plan first</button></form>
 
             </section>
 
 
             <!-- RIGHT -->
 
-            <aside class="order-summary"><h2>Order summary</h2><div class="summary-row"><span>Plan</span><strong id="paymentPlanName">Select a plan first</strong></div><div class="summary-row"><span>Amount</span><strong id="paymentPlanAmount">—</strong></div><div class="summary-row"><span>Duration</span><strong id="paymentPlanDuration">—</strong></div><p class="summary-note">Subscription access activates only after a successful simulated payment. Pending and failed attempts remain recorded.</p></aside>
+            <div class="payment-side"><aside class="order-summary"><h2><i class="fa-regular fa-file-lines" aria-hidden="true"></i> Order Summary</h2><div class="summary-row"><span>Plan</span><strong id="paymentPlanName">Select a plan first</strong></div><div class="summary-row"><span>Amount</span><strong id="paymentPlanAmount">—</strong></div><div class="summary-row"><span>Duration</span><strong id="paymentPlanDuration">—</strong></div><div class="payment-secure"><i class="fa-solid fa-lock" aria-hidden="true"></i><div><strong>Secure Payment</strong><p>Your payment is processed securely by Stripe.</p></div></div></aside><section class="payment-benefits" id="planBenefitsCard" hidden><h2><i class="fa-regular fa-star" aria-hidden="true"></i> Plan Benefits</h2><ul id="paymentPlanBenefits"></ul></section></div>
 
         </main>
 
@@ -187,12 +184,13 @@
 
 
 
-<script src="../../js/eventbox-core.js?v=billing-1"></script>
-<script src="../../js/eventbox-marketplace.js?v=1-b2"></script>
+<script src="../../js/eventbox-core.js?v=shop-service-inquiries-2"></script>
+<script src="/Share/eventbox-categories.js?v=chocolate-3"></script>
+<script src="../../js/eventbox-marketplace.js?v=chocolate-1"></script>
 <script src="../../js/eventbox-transactions.js?v=booking-2-b2"></script>
-<script src="../shopowner.js/shopowner-payment.js?v=stripe-1"></script>
-<script src="../shopowner.js/shopowner-shell.js?v=mauve-1-b2"></script>
-<script src="../../js/eventbox-brand.js?v=chat-1"></script>
+<script src="../shopowner.js/shopowner-payment.js?v=payment-polish-1"></script>
+<script src="../shopowner.js/shopowner-shell.js?v=midnight-2"></script>
+<script src="../../js/eventbox-brand.js?v=midnight-2"></script>
 </body>
 
 </html>

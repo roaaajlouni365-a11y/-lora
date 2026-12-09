@@ -615,7 +615,7 @@ document.addEventListener(
             document.getElementById(
                 "reviewCategory"
             ).textContent =
-                category.value ||
+                [category.value,...Array.from(document.querySelectorAll('input[name="additionalProductCategory"]:checked:not(:disabled)')).map(input=>input.value)].filter(Boolean).join(', ') ||
                 "—";
 
 
@@ -756,6 +756,7 @@ document.addEventListener(
 
                     businessCategory:
                         category.value,
+                    additionalProductCategories: Array.from(document.querySelectorAll('input[name="additionalProductCategory"]:checked:not(:disabled)')).map(input=>input.value),
 
                     city:
                         city.value.trim(),

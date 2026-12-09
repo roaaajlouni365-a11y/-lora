@@ -34,6 +34,7 @@
   }
   function unreadMessages() { return messageRows().filter(message => String(message.coordinatorId) === String(current().id) && String(message.senderId) !== String(current().id) && !message.readByCoordinator).length; }
   function authPage(app, register) {
+    if(register)return window.EloraCoordinatorRegistration(app);
     // The sign-in page now uses the shared Event Box login layout (same as Admin); its form is in the page itself.
     const staticForm = !register && !app && document.getElementById('authForm');
     if (staticForm) { const toggle = document.getElementById('togglePassword'), pass = document.getElementById('password'); if (toggle && pass) toggle.addEventListener('click', () => { pass.type = pass.type === 'password' ? 'text' : 'password'; toggle.textContent = pass.type === 'password' ? 'Show' : 'Hide'; }); }
@@ -48,24 +49,23 @@
     const status = rejected ? 'Rejected' : 'Pending';
     const title = rejected ? 'Your application needs attention' : 'Your application is under review';
     const description = rejected
-      ? 'The Event Box team could not approve your application yet. Review the note below or contact support for next steps.'
-      : 'Thanks for applying. The Event Box admin team is reviewing your business details before your listing becomes visible to customers.';
+      ? 'The Élora team did not approve this application. Read the decision reason below or contact support.'
+      : 'Your application was submitted successfully and is awaiting admin approval. Sign in anytime to follow its status. Your services remain hidden until approval.';
+    const submitted=user.applicationSubmittedAt||user.createdAt;
+    const submittedLabel=submitted&&Number.isFinite(Date.parse(submitted))?new Intl.DateTimeFormat(document.documentElement.lang==='ar'?'ar-JO':'en-GB',{day:'numeric',month:'short',year:'numeric'}).format(new Date(submitted)):'Not recorded';
     $('#coordinatorApp').innerHTML = `<main class="status-page">
-      <header class="status-header"><a class="brand" href="../../Customer/customer.html/customer-home.html">Event <strong>Box</strong></a><div class="status-header-actions"><div class="status-account"><span class="avatar">${user.profileImage ? `<img src="${safeImage(user.profileImage)}" alt="">` : esc((user.name || 'C').slice(0, 1).toUpperCase())}</span><span><strong>${esc(user.businessName || user.name)}</strong><small>Event Coordinator</small></span></div><button id="logoutBtn" class="btn secondary">Sign out</button></div></header>
-      <section class="status-card" aria-labelledby="applicationStatusTitle">
-        <div class="status-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><rect x="11" y="8" width="26" height="34" rx="4"/><path d="M19 8V5h10v6H19zM17 20h13M17 26h8M17 32h5"/><circle cx="34" cy="33" r="8"/><path d="M34 29v4l3 2"/></svg></div>
+      <header class="status-header"><div class="status-brand-group"><a class="elora-back-button" href="../../Customer/customer.html/customer-home.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i><span>Back</span></a><a class="brand" href="../../Customer/customer.html/customer-home.html">Élora</a></div><div class="status-header-actions"><div class="status-account"><span class="avatar">${user.profileImage ? `<img src="${safeImage(user.profileImage)}" alt="">` : '<i class="fa-regular fa-user" aria-hidden="true"></i>'}</span><span><strong>${esc(user.name||user.businessName)}</strong><small>Event Coordinator</small></span></div><button id="logoutBtn" class="btn elora-auth-button"><i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i> Sign Out</button></div></header>
+      <section class="status-card ${rejected?'status-rejected':''}" aria-labelledby="applicationStatusTitle">
+        <div class="status-icon" aria-hidden="true"><svg viewBox="0 0 150 125" fill="none"><ellipse cx="69" cy="68" rx="59" ry="49" fill="currentColor" opacity=".09"/><g stroke="currentColor" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><path d="M54 18H40a7 7 0 0 0-7 7v78a7 7 0 0 0 7 7h66a7 7 0 0 0 7-7V25a7 7 0 0 0-7-7H91"/><path d="M55 12h10a9 9 0 0 1 18 0h9v14H55z" fill="var(--status-surface)"/><path d="M47 40h12v12H47zM48 44l4 4 8-10M47 61h12v12H47zM48 65l4 4 8-10M47 82h12v12H47zM48 86l4 4 8-10M67 43h31M67 49h21M67 65h25M67 71h15M67 86h13" stroke-width="2"/><circle cx="105" cy="83" r="21" fill="var(--status-surface)"/><path d="m121 99 16 16" stroke-width="8"/><path d="m132 20 8-6M126 8l2-6M138 32l8 1" opacity=".35"/></g></svg></div>
         <span class="eyebrow">APPLICATION STATUS</span><h1 id="applicationStatusTitle">${title}</h1><p class="status-description">${description}</p>
-        <span class="status-pill ${status.toLowerCase()}"><i aria-hidden="true"></i>${status}</span>
-        ${rejected && user.rejectionReason ? `<div class="rejection-note"><strong>Admin note</strong><p dir="auto">${esc(user.rejectionReason)}</p></div>` : ''}
-        <div class="review-steps" aria-label="Review process">
-          <article><span class="step-icon" aria-hidden="true"><i class="fa-regular fa-file-lines"></i></span><div><strong>Review Process</strong><p>We are reviewing your application.</p></div></article>
-          <article><span class="step-icon" aria-hidden="true"><i class="fa-regular fa-bell"></i></span><div><strong>Notification</strong><p>You will be notified once a decision is made.</p></div></article>
-          <article><span class="step-icon" aria-hidden="true"><i class="fa-solid fa-store"></i></span><div><strong>Listing</strong><p>Approved listings become visible to customers.</p></div></article>
-        </div>
-        <footer class="status-actions"><a class="btn" href="../../Customer/customer.html/customer-home.html"><i class="fa-solid fa-house" aria-hidden="true"></i>Return to Event Box</a><a class="btn secondary" href="../../Customer/customer.html/customer-contact.html"><i class="fa-solid fa-headset" aria-hidden="true"></i>Contact Support</a></footer>
+        <span class="status-pill ${status.toLowerCase()}"><i class="fa-regular ${rejected?'fa-circle-xmark':'fa-clock'}" aria-hidden="true"></i>${status}</span>
+        ${rejected && user.rejectionReason ? `<div class="rejection-note"><strong><i class="fa-regular fa-file-lines" aria-hidden="true"></i> Admin Note</strong><p dir="auto">${esc(user.rejectionReason)}</p></div>` : ''}
+        <div class="status-summary"><p class="status-applicant"><i class="fa-regular fa-user" aria-hidden="true"></i><strong>${esc(user.name||user.businessName)}</strong></p><p><i class="fa-regular fa-envelope" aria-hidden="true"></i><span><bdi>${esc(user.email||'')}</bdi>${user.city?' – '+esc(user.city):''}</span></p><p><i class="fa-regular fa-calendar-days" aria-hidden="true"></i><span>Submitted: <bdi>${esc(submittedLabel)}</bdi></span></p></div>
+        <footer class="status-actions"><button type="button" class="btn" id="checkApplicationStatus"><i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i> Check Status</button><a class="btn secondary" href="../../Customer/customer.html/customer-contact.html"><i class="fa-solid fa-headset" aria-hidden="true"></i> Contact Support</a>${rejected?'':'<a class="btn secondary" href="../../Customer/customer.html/customer-home.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Return to Élora</a>'}</footer>
       </section>
     </main>`;
     $('#logoutBtn').addEventListener('click', () => { A().logout(); location.href = 'coordinator-login.html'; });
+    $('#checkApplicationStatus').addEventListener('click',()=>location.reload());
   }
   // Only the 'pending approval' page waits for the approval decision. Registered on every coordinator page, this
   // sent an approved coordinator back to the dashboard whenever the users list changed (another tab, live updates),

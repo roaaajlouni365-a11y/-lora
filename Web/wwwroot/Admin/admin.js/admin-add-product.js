@@ -508,6 +508,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
         clearError();
 
+        if (imageLoading) { window.EloraProductImages.feedback(upload,'Wait for the image to finish processing.'); return; }
+
 
         const error =
             validateProduct(
@@ -808,6 +810,23 @@ document.addEventListener("DOMContentLoaded", function () {
     );
 
 
+    // Keep URL entry supported and offer the same validated file upload as the owner editor.
+    let imageLoading = false;
+    const upload = document.createElement('input');
+    upload.type = 'file'; upload.id = 'adminProductUpload'; upload.className = 'elora-product-upload';
+    upload.accept = '.jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp';
+    upload.setAttribute('aria-label','Upload product image: JPG, JPEG, PNG or WebP, up to 10 MB');
+    imageUrl.insertAdjacentElement('afterend',upload);
+    const uploadHint=document.createElement('small');uploadHint.className='elora-image-hint';uploadHint.textContent='JPG, JPEG, PNG or WebP · Up to 10 MB · Automatically optimized';upload.insertAdjacentElement('afterend',uploadHint);
+    upload.addEventListener('change', async function(){
+        const file=this.files[0];if(!file||imageLoading)return;
+        imageLoading=true;this.disabled=true;
+        window.EloraProductImages.feedback(this,'Preparing image…',false);
+        try{imageUrl.value=await window.EloraProductImages.prepare(file);previewProductImage();window.EloraProductImages.feedback(this,'Image ready. Save the product to apply your changes.',false);}
+        catch(error){window.EloraProductImages.feedback(this,error.message);}
+        finally{imageLoading=false;this.disabled=false;this.value='';}
+    });
+    productForm.addEventListener('submit',function(event){if(imageLoading){event.preventDefault();event.stopImmediatePropagation();window.EloraProductImages.feedback(upload,'Wait for the image to finish processing.');}},true);
     imageUrl.addEventListener(
         "input",
         previewProductImage

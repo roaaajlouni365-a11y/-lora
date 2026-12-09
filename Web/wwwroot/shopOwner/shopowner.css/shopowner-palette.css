@@ -1,0 +1,36 @@
+/* Shop Owner only: shared palette, without layout or behavioral changes. */
+html.elora-owner-theme body:not(.shop-dark):not(.dark-mode):not([data-theme=dark]){
+ --bg-outer:#F6E9E5!important;--bg-main:#F6E9E5!important;--card-bg:#FAF0EB!important;--sidebar-bg:#A65B60!important;--text-primary:#4B0000!important;--text-secondary:#6B6260!important;--border-color:#E5D5CE!important;--primary:#700B12!important;--active-menu:#F2DFDB!important;--active-menu-text:#700B12!important;--eb-main-bg:#F6E9E5!important;--bg:#F6E9E5!important;--powder:#F2DFDB!important;--rose:#DEBAB6!important;--text:#4B0000!important;--muted:#6B6260!important;--accent:#700B12!important;--accent-dark:#700B12!important;--border:#E5D5CE!important;--white:#FAF0EB!important;
+ --eb-primary-pink:#700B12!important;--eb-text-primary:#4B0000!important;--eb-text-secondary:#6B6260!important;--eb-card-bg:#FAF0EB!important;--eb-bg:#F6E9E5!important;--eb-soft-blush:#F2DFDB!important;--eb-soft-gray:#E5D5CE!important;--reg-bg:#F6E9E5!important;--reg-input:#FAF0EB!important;
+ background:#F6E9E5!important;color:#4B0000!important;
+}
+html.elora-owner-theme body:not(.shop-dark):not(.dark-mode):not([data-theme=dark]) aside.sidebar{background:linear-gradient(160deg,#A65B60,#B97C79)!important;border-color:#E5D5CE!important;color:#FFFFFF!important}
+html.elora-owner-theme body:not(.shop-dark):not(.dark-mode):not([data-theme=dark]) aside.sidebar :is(a,span,h2,p,.eb-wordmark,i){color:#FFFFFF!important}
+html.elora-owner-theme body:not(.shop-dark):not(.dark-mode):not([data-theme=dark]) aside.sidebar :is(.nav-item,.sidebar-nav a,.sidebar-menu a){background:transparent!important;box-shadow:none!important;transition:background-color 200ms,color 200ms!important}
+html.elora-owner-theme body:not(.shop-dark):not(.dark-mode):not([data-theme=dark]) aside.sidebar :is(.nav-item,.sidebar-nav a,.sidebar-menu a):hover{background:color-mix(in srgb,#F2DFDB 18%,transparent)!important;transform:none!important}
+html.elora-owner-theme body:not(.shop-dark):not(.dark-mode):not([data-theme=dark]) aside.sidebar :is(.nav-item.active,.sidebar-nav a.active,.sidebar-menu a.active,.nav-item[aria-current=page]){background:#F2DFDB!important;color:#700B12!important}
+html.elora-owner-theme body:not(.shop-dark):not(.dark-mode):not([data-theme=dark]) aside.sidebar :is(a.active,a[aria-current=page]) :is(span,i){color:#700B12!important}
+html.elora-owner-theme body:not(.shop-dark):not(.dark-mode):not([data-theme=dark]) aside.sidebar :is(button,.logout-btn,.theme-toggle){background:transparent!important;color:#FFFFFF!important;border-color:#F2DFDB!important}
+html.elora-owner-theme body:not(.shop-dark):not(.dark-mode):not([data-theme=dark]) aside.sidebar :is(button,.logout-btn,.theme-toggle):hover{background:color-mix(in srgb,#F2DFDB 18%,transparent)!important}
+html.elora-owner-theme body:not(.shop-dark):not(.dark-mode):not([data-theme=dark]) :is(main,.main-content,.dashboard-layout,.main-container){background:#F6E9E5!important}
+html.elora-owner-theme body:not(.shop-dark):not(.dark-mode):not([data-theme=dark]) :is(.form-card,.stat-card,.service-card,.product-card,.products-section,.profile-card,.content-card,.card,.modal-content,.payment-card,.summary-card,.status-card,.auth-card,.business-documents){background:#FAF0EB!important;border-color:#E5D5CE!important;color:#4B0000!important}
+html.elora-owner-theme body:not(.shop-dark):not(.dark-mode):not([data-theme=dark]) :is(h1,h2,h3,h4){color:#4B0000!important}
+html.elora-owner-theme body:not(.shop-dark):not(.dark-mode):not([data-theme=dark]) :is(.muted,.description,.subtitle,.page-description){color:#6B6260!important}
+html.elora-owner-theme body:not(.shop-dark):not(.dark-mode):not([data-theme=dark]) :is(input:not([type=checkbox]):not([type=radio]),select,textarea){background:#FAF0EB!important;color:#4B0000!important;border-color:#E5D5CE!important}
+html.elora-owner-theme body:not(.shop-dark):not(.dark-mode):not([data-theme=dark]) :is(input,textarea)::placeholder{color:#6B6260!important;opacity:1}
+html.elora-owner-theme body :is(.btn:not(.secondary),.primary-btn,.save-btn,.submit-btn,.add-product-btn,.add-service-btn,.pay-btn,.register-btn,button[type=submit]){background:#700B12!important;color:#FFFFFF!important;border-color:#700B12!important;transition:background-color 200ms,border-color 200ms!important}
+html.elora-owner-theme body :is(.btn:not(.secondary),.primary-btn,.save-btn,.submit-btn,.add-product-btn,.add-service-btn,.pay-btn,.register-btn,button[type=submit]):is(:hover,:active){background:color-mix(in srgb,#700B12 90%,#FFFFFF)!important;border-color:#700B12!important;color:#FFFFFF!important}
+html.elora-owner-theme body :is(.btn:not(.secondary),.primary-btn,.save-btn,.submit-btn,.add-product-btn,.add-service-btn,.pay-btn,.register-btn,button[type=submit]) :is(span,i,svg){color:#FFFFFF!important}
+html.elora-owner-theme body:not(.shop-dark):not(.dark-mode):not([data-theme=dark]) :is(.btn.secondary,.secondary-btn,.cancel-btn,.back-btn,.icon-btn,.action-btn){background:#FAF0EB!important;color:#700B12!important;border-color:#E5D5CE!important}
+html.elora-owner-theme body:not(.shop-dark):not(.dark-mode):not([data-theme=dark]) :is(.btn.secondary,.secondary-btn,.cancel-btn,.back-btn,.icon-btn,.action-btn):hover{background:#F2DFDB!important}
+html.elora-owner-theme body :is(button,a,input,select,textarea):focus-visible{outline:2px solid #700B12!important;outline-offset:3px}
+html.elora-owner-theme body:not(.shop-dark):not(.dark-mode):not([data-theme=dark]) aside.sidebar :is(button,a):focus-visible{outline-color:#FFFFFF!important}
+html.elora-owner-theme body button:disabled{opacity:.65;cursor:not-allowed}
+html.elora-owner-theme body:not(.shop-dark):not(.dark-mode):not([data-theme=dark]) :is(.profile-preview,.profile-form,.profile-panel,.panel,.table-container,.settings-card,.notification-item,.subscription-card,.payment-box,.review-card,.summary-box){background:#FAF0EB!important;border-color:#E5D5CE!important;color:#4B0000!important}
+html.elora-owner-theme body:not(.shop-dark):not(.dark-mode):not([data-theme=dark]) :is(.stat-icon,.section-icon,.empty-icon,.upload-icon){color:#DEBAB6!important}
+html.elora-owner-theme body :is(.add-btn,.btn-primary,.primary-button){background:#700B12!important;color:#FFFFFF!important;border-color:#700B12!important}
+html.elora-owner-theme body :is(.add-btn,.btn-primary,.primary-button) :is(i,span){color:#FFFFFF!important}
+html.elora-owner-theme body:not(.shop-dark):not(.dark-mode):not([data-theme=dark]) .checkbox-card:has(input:checked){background:#F2DFDB!important;color:#700B12!important}
+
+/* Brand assets also need contrast on the rose sidebar. */
+html.elora-owner-theme body:not(.shop-dark):not(.dark-mode):not([data-theme=dark]) aside.sidebar .eb-brand-image{filter:brightness(0) invert(1)!important}

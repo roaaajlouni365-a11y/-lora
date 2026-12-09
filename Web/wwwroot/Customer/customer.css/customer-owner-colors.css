@@ -1,0 +1,26 @@
+/* Customer palette matches Shop Owner; presentation only, no layout or behavior changes. */
+:root{--customer-page:#F6E9E5;--customer-card:#FAF0EB;--customer-field:#FAF0EB;--customer-ink:#4B0000;--customer-brand:#700B12;--customer-muted:#6B6260;--customer-border:#E5D5CE;--customer-blush:#DEBAB6}
+html body.el-customer-glass{--bg:#F6E9E5!important;--cream:#F6E9E5!important;--white:#FAF0EB!important;--card:#FAF0EB!important;--card-bg:#FAF0EB!important;--text:#4B0000!important;--muted:#6B6260!important;--border:#E5D5CE!important;--primary:#700B12!important;--accent:#700B12!important;--eb-primary-pink:#700B12!important;--eb-main-bg:#F6E9E5!important;--eb-card-bg:#FAF0EB!important;--eb-text-primary:#4B0000!important;--eb-text-secondary:#6B6260!important;--powder:#F2DFDB!important;--el-glass-surface:#FAF0EB;--account-glass-bg:#FAF0EB;background-color:#F6E9E5!important;color:#4B0000}
+html body.el-customer-glass :is(header.navbar,.checkout-page,.cart-page,.el-shop-page,.account-content){background-color:#F6E9E5!important}
+html body.el-customer-glass :is(.panel,.card,.content-card,.form-card,.stat-card,.summary-card,.profile-card,.settings-card,.notification-item,.payment-box,.review-card,.summary-box,.auth-card,.modal-card,.overview-panel,.overview-stat,.profile-identity,#profileForm){background-color:#FAF0EB!important;border-color:#E5D5CE!important}
+html body.el-customer-glass :is(.primary-btn,.btn-primary,.primary-button,.action-primary,.place-order-btn,.overview-primary,.explore-btn,.edit-btn,.register-btn,.submit-btn,.save-btn,.add-btn,.add-to-cart,.add-cart-btn,.details-btn){background-color:#700B12!important;border-color:#700B12!important;color:#fff!important}
+html body.el-customer-glass :is(.primary-btn,.btn-primary,.primary-button,.action-primary,.place-order-btn,.overview-primary,.explore-btn,.edit-btn,.register-btn,.submit-btn,.save-btn,.add-btn,.add-to-cart,.add-cart-btn,.details-btn) :is(span,i,svg){color:#fff!important}
+html body.el-customer-glass :is(.secondary-btn,.btn.secondary,.action-secondary,.back-btn,.cancel-btn){background-color:#FAF0EB!important;color:#700B12!important;border-color:#E5D5CE!important}
+/* One light account navigation across all Customer account pages. */
+html body.el-customer-glass.el-account-shell .account-sidebar{background:#FAF0EB!important;background-image:none!important;border:1px solid #E5D5CE!important;border-radius:22px!important;color:#700B12!important;filter:none!important;box-shadow:0 6px 18px #4b000008!important}
+html body.el-customer-glass.el-account-shell .account-sidebar :is(a,strong,small,p,button,svg,span,i){color:#700B12!important;-webkit-text-fill-color:currentColor}
+html body.el-customer-glass.el-account-shell .account-sidebar :is(.account-group-label,.account-identity small){color:#6B6260!important}
+html body.el-customer-glass.el-account-shell .account-sidebar nav a{background:transparent!important;box-shadow:none!important;border-radius:10px!important}
+html body.el-customer-glass.el-account-shell .account-sidebar nav a:is(:hover,:active,:focus-visible){background:#F2DFDB!important;color:#700B12!important}
+html body.el-customer-glass.el-account-shell .account-sidebar nav a:is(:hover,:active,:focus-visible) :is(span,i,svg){color:#700B12!important}
+html body.el-customer-glass.el-account-shell .account-sidebar nav a[aria-current=page],html body.el-customer-glass.el-account-shell .account-sidebar nav a[aria-current=page]:is(:hover,:active,:focus-visible){background:#700B12!important;color:#fff!important}
+html body.el-customer-glass.el-account-shell .account-sidebar nav a[aria-current=page] :is(span,i,svg){color:#fff!important}
+html body.el-customer-glass.el-account-shell .account-sidebar .account-initials{background:#700B12!important;color:#fff!important}
+html body.el-customer-glass.el-account-shell .account-signout{background:transparent!important;color:#700B12!important;border-color:#E5D5CE!important}
+html body.el-customer-glass.el-account-shell .account-signout:is(:hover,:focus-visible){background:#F2DFDB!important}
+html body.el-customer-glass.el-account-shell .account-sidebar :is(a,button):focus-visible{outline:2px solid #700B12;outline-offset:2px}
+html.eb-dark body.el-customer-glass.el-account-shell .account-sidebar{background:#2b2021!important;filter:none!important;color:#FAF0EB!important;border-color:#62464a!important}
+html.eb-dark body.el-customer-glass.el-account-shell .account-sidebar :is(a,strong,small,p,button,svg,span,i){color:#FAF0EB!important}
+html.eb-dark body.el-customer-glass.el-account-shell .account-sidebar nav a:is(:hover,:active,:focus-visible){background:#513639!important;color:#fff!important}
+html.eb-dark body.el-customer-glass.el-account-shell .account-sidebar nav a:is(:hover,:active,:focus-visible) :is(span,i,svg){color:#fff!important}
+html.eb-dark body.el-customer-glass.el-account-shell .account-sidebar nav a[aria-current=page]{background:#700B12!important;color:#fff!important}

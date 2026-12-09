@@ -60,6 +60,7 @@
             id:record.id ?? user?.id,
             name:text(user?.businessName,user?.shopName,record.name,record.businessName),
             ownerName:text(user?.name,record.ownerName),
+            image:text(user?.shopImage,user?.businessImage,user?.logo,user?.profileImage),
             email:text(user?.businessEmail,user?.email,record.email),
             businessType:text(user?.businessCategory,user?.category,record.businessType,record.category),
             date:text(user?.applicationSubmittedAt,user?.onboardingCompletedAt,record.date,record.submittedAt),
@@ -81,6 +82,7 @@
             submittedIdentifiers:['id',...identityFields].filter(field=>key(record[field])).map(field=>field+': '+key(record[field])).join('; '),
             adminNote:text(user?.rejectionReason,record.adminNote),
             documents:documents(record,user||{}),
+            productActivities:user?.accountApprovalStatus==='Approved' ? user.approvedProductCategories : user?.requestedProductCategories,
             decisionHistory:history(record,user),
             historyNeedsReview:value.applicationHistory!=null&&!Array.isArray(value.applicationHistory)
         };
@@ -115,6 +117,7 @@
         if(user.applicationHistory!=null&&!Array.isArray(user.applicationHistory))throw Error('Existing application history needs review. It was not overwritten.');
         if(decision==='Reactivated'&&(user.accountAccessStatus!=='Suspended'||user.accountApprovalStatus!=='Approved'))throw Error('Only an approved, suspended shop can be explicitly reactivated.');
         if(decision==='Suspended'&&user.accountAccessStatus==='Suspended'||['Approved','Rejected'].includes(decision)&&user.accountApprovalStatus===decision)throw Error('This decision is already recorded. No duplicate decision was saved.');
+        if(['Approved','Rejected'].includes(decision)&&user.accountApprovalStatus!=='Pending')throw Error('Only pending applications can be approved or rejected. Use store suspension or reactivation after approval.');
         const timestamp=new Date().toISOString(),patch={reviewedAt:timestamp,reviewedBy:admin.id};
         if(decision==='Suspended'||decision==='Reactivated')patch.accountAccessStatus=decision==='Suspended'?'Suspended':'Active';
         else Object.assign(patch,{accountApprovalStatus:decision,rejectionReason:decision==='Rejected'?key(note):null});

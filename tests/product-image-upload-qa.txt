@@ -1,0 +1,64 @@
+Élora product image uploads — 2026-12-07
+
+Implemented
+- Upload limit: 10 MiB per file (10 * 1024 * 1024 bytes); JPG/JPEG, PNG and WebP.
+- Shared browser validation checks extension, MIME, signature, size and actual image decoding.
+- Browser prepares an aspect-preserving preview, never upscales, longest side <=1600, WebP quality 85.
+- Server independently checks decoded bytes, actual codec and declared MIME, rejects malformed/truncated content, resizes and re-encodes to WebP quality 85. EXIF orientation applied and metadata removed. Input safety limit: 40 megapixels, with a clear error on both sides.
+- Existing URLs and unchanged historical product image values are retained. No bulk image conversion.
+- Main image and gallery upload paths use existing authorized product sync and EF Core Product/Image storage. No schema changes or new upload API; original database data untouched.
+- New image values are normalized before both typed image storage and ClientJson persistence; historical image objects retain the existing projector's URL behavior.
+- Shop Owner create/edit: immediate preview, clear inline validation, no save while processing, previous image preserved when upload fails.
+- Admin product edit gallery: shared processing, inline feedback, 8-image limit retained, processing blocks save.
+- Admin create: validated file upload added alongside the existing image URL field and preview. Draft and normal saves both wait for processing.
+- Product API failures propagate to editor inline feedback without browser alerts. Other feature alerts unchanged.
+
+Modified files
+Web/EventBox.Web.csproj — SkiaSharp 3.119.4 (MIT), native image decode/encode.
+Web/Services/Sync/ProductImageProcessor.cs (new)
+Web/Services/Sync/ProductsSync.cs
+Web/wwwroot/Share/elora-product-images.js (new)
+Web/wwwroot/Share/elora-product-images.css (new)
+Web/wwwroot/shopOwner/shopowner.js/shopowner-add-product.js
+Web/wwwroot/shopOwner/shopowner.js/shopowner-product-repository.js
+Web/Areas/ShopOwner/Views/Pages/shopowner-add-product.cshtml
+Web/wwwroot/Admin/admin.js/admin-add-product.js
+Web/wwwroot/Admin/admin.js/admin-product-details.js
+Web/wwwroot/Admin/admin.js/admin-popup-host.js
+Web/Areas/Admin/Views/Pages/admin-product-details.cshtml
+Web/wwwroot/js/eventbox-marketplace.js
+Web/wwwroot/js/eventbox-core.js
+Web/wwwroot/js/eventbox-server-bridge.js
+tests/product-image-tests/ProductImageTests.csproj, Program.cs, browser.html, .gitignore
+tests/product-image-upload-qa.txt
+
+Actual tests
+PASS: dotnet build Web/EventBox.Web.csproj --no-restore -p:UseAppHost=false.
+Two existing unrelated warnings: ClientStore CS0162; unused hiwCelebrationImage CS0219.
+PASS: 16 real native codec checks using the production ProductImageProcessor source:
+JPEG/PNG/WebP decoding and WebP output; 1600x800 landscape and 533x1600 portrait;
+small images not upscaled; alpha preserved; real >2 MiB and <10 MiB PNG accepted and compressed;
+>10 MiB rejected; MIME mismatch rejected; fake data, invalid Base64, truncated PNG and SVG rejected;
+unsafe image URL rejected; existing URL retained; EXIF-rotated JPEG becomes 800x1600.
+Run: dotnet run --project tests/product-image-tests/ProductImageTests.csproj
+PASS: 8 actual browser checks in isolated browser.html with production upload helper:
+real 2–10 MiB PNG processing + live preview; small PNG; WebP portrait;
+oversize, disguised content, corrupt PNG, GIF rejection; accessible single inline feedback region.
+Browser console error log: empty during this run.
+Fixtures generated under ignored tests/product-image-tests/fixtures only; no business records.
+PASS: JavaScript syntax checks for changed upload/editor/bridge modules.
+PASS: 5 existing owner-profile/pending-badge regression checks.
+
+Source verification
+- ProductsSync retains ownership and approved-provider checks.
+- SyncService wraps writes in SQL transaction; image rejection rolls back the request.
+- Product.ImageUrl and ProductImage.Url use existing unbounded string columns; migrations unnecessary.
+
+Not verified / remaining manual steps
+- Authenticated create/edit/save/refresh with a real Shop Owner/Admin session. Requested manual login; no session supplied yet for this task.
+- Verify selecting each supported file format in the real owner form; preview updates before save; save/refresh persists it.
+- Verify Admin gallery and create popup save with actual authorized session.
+- Verify invalid files show inline feedback and preserve previous product images.
+- Verify existing gallery URLs and legacy images display after a metadata-only edit.
+- Verify small mobile viewport, Arabic and dark mode on authenticated product forms. CSS reuses existing variables and uses logical spacing, but those live forms were not visually retested.
+- No new product database records were created, no existing records modified, no payments or messages sent.

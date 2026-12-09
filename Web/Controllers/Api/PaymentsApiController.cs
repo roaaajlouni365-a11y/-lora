@@ -45,7 +45,7 @@ public sealed class PaymentsApiController(AccountService accounts, SyncService s
             try { orderId = await payments.ConfirmSessionAsync(sessionId); }
             catch (Exception) { /* the webhook will still record the result */ }
         }
-        var page = "/Customer/customer.html/" + (orderId == null ? "customer-orders.html" : "customer-order-confirmation.html?id=" + Uri.EscapeDataString(orderId) + "&payment=success");
+        var page = "/Customer/customer.html/" + (orderId == null ? "customer-orders.html" : "customer-order-confirmation.html?id=" + Uri.EscapeDataString(orderId) + (await payments.IsOrderPaidAsync(orderId) ? "&payment=success" : "&payment=pending"));
         return Redirect(page);
     }
 }

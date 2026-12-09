@@ -291,3 +291,4 @@ body footer.coordinator-card-footer { background: transparent !important; }
 }
 /* Logo text and decorative phrases only */
 .logo-text, .brand-script, .lg-brand > span:last-child { font-family: var(--font-script); font-weight: 400; letter-spacing: 0; }
+

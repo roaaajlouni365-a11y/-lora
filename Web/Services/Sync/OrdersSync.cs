@@ -7,6 +7,16 @@ namespace EventBox.Web.Services.Sync;
 /// <summary>Builds the order JSON shape created by createOrder() in js/eventbox-transactions.js.</summary>
 public static class OrderProjector
 {
+    public static string ImageUrl(string? snapshot, string? current = null)
+    {
+        var value = string.IsNullOrWhiteSpace(snapshot) ? current ?? "" : snapshot.Trim();
+        if (value.StartsWith("<", StringComparison.Ordinal)) {
+            var match = System.Text.RegularExpressions.Regex.Match(value, "src\\s*=\\s*[\"']([^\"']+)", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+            value = match.Success ? System.Net.WebUtility.HtmlDecode(match.Groups[1].Value) : current ?? "";
+        }
+        return value;
+    }
+
     public static JsonObject Project(Order o, string? onlyShopOwnerId = null)
     {
         var fulfillments = o.Fulfillments.Where(f => onlyShopOwnerId == null || f.ShopOwnerId == onlyShopOwnerId).ToList();
@@ -21,7 +31,7 @@ public static class OrderProjector
             {
                 ["id"] = i.Product.ClientId, ["productId"] = i.Product.ClientId, ["productSourceKey"] = "shopProducts",
                 ["name"] = i.ProductName, ["description"] = i.Product.Description ?? "", ["category"] = i.CategoryName ?? "",
-                ["sku"] = i.Sku ?? "", ["image"] = i.ImageUrl ?? "", ["images"] = new JsonArray(),
+                ["sku"] = i.Sku ?? "", ["image"] = ImageUrl(i.ImageUrl, i.Product.ImageUrl), ["images"] = new JsonArray(),
                 ["price"] = i.UnitPrice, ["quantity"] = i.Quantity,
                 ["options"] = JsonNode.Parse(i.OptionsJson ?? "{}"), ["customization"] = JsonNode.Parse(i.CustomizationJson ?? "{}"),
                 ["variantId"] = i.Variant?.ClientId, ["providerId"] = providerKey, ["shopOwnerId"] = owner.Id, ["providerRole"] = AppRoles.ShopOwner,
@@ -42,9 +52,12 @@ public static class OrderProjector
         delivery["fullName"] = o.DeliveryName; delivery["phone"] = o.DeliveryPhone; delivery["email"] = o.DeliveryEmail;
         delivery["city"] = o.DeliveryCity; delivery["address"] = o.DeliveryAddress;
 
+        if (delivery["method"] == null && delivery["type"] != null) delivery["method"] = delivery["type"]!.DeepClone();
+        delivery["notes"] = o.DeliveryNotes ?? delivery["notes"]?.GetValue<string>() ?? "";
+
         // A Shop Owner sees only its own part: totals are its own items, and the overall status is its fulfilment's status.
         decimal subtotal = onlyShopOwnerId == null ? o.Subtotal : o.Items.Where(i => shownIds.Contains(i.FulfillmentId)).Sum(i => i.UnitPrice * i.Quantity);
-        var status = onlyShopOwnerId == null ? o.Status : fulfillments.FirstOrDefault()?.Status ?? o.Status;
+        var status = onlyShopOwnerId == null ? (o.Fulfillments.Count > 0 ? OrderService.Aggregate(o) : o.Status) : fulfillments.FirstOrDefault()?.Status ?? o.Status;
         var statusHistory = new JsonArray();
         foreach (var h in o.History.Where(h => h.FulfillmentId == null).OrderBy(h => h.Timestamp).ThenBy(h => h.Id))
             statusHistory.Add(new JsonObject { ["status"] = h.Status, ["timestamp"] = Json.Iso(h.Timestamp), ["actorId"] = h.ActorId, ["reason"] = h.Reason ?? "" });

@@ -81,7 +81,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const cell = document.createElement('td'); cell.textContent = value; row.appendChild(cell);
           }
           const action = document.createElement('td'), link = document.createElement('a');
-          link.className = 'review-btn'; link.href = 'admin-providers.html?view=shop-owners&status=Pending'; link.textContent = 'Review';
+          link.className = 'review-btn'; link.href = 'admin-provider-details.html?id='+encodeURIComponent(record.id); link.textContent = 'Review';
           action.appendChild(link); row.appendChild(action); providerTable.appendChild(row);
         }
         if (!pending.length) providerTable.innerHTML = '<tr class="empty-row"><td colspan="5">No pending shop owner applications.</td></tr>';

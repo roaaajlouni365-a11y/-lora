@@ -1,0 +1,36 @@
+GitHub upload verification — 2026-12-09
+
+Target: https://github.com/roaaajlouni365-a11y/-lora.git
+Branch: main; normal fast-forward commit/push; no reset, force push, history rewrite, DB migration or database export.
+
+Source preservation:
+495 removed root frontend files all exist at their new tests/fixtures/legacy-ui or Web/wwwroot locations. Active MVC views remain under Web/Areas. Historical fixtures are not reimported into the active UI.
+Private App_Data, User Secrets, environment files, database backups, local settings, build output and node_modules are excluded from Git. Secret-pattern scan found no private keys, live Stripe keys or GitHub tokens. Remaining password-like values reviewed as fixture values / UI labels, not deployment credentials.
+
+Validation:
+- dotnet build EventBox.sln --no-restore -p:UseAppHost=false: succeeded, 0 errors.
+- npm ci + npm run build in ui: succeeded.
+- convert-pages --check: 125 legacy inputs checked; 125 customized MVC views preserved, 0 imported, 0 missing.
+- Product image backend checks:16 passed; document validation:18 passed; category approval policies:14 passed; actual read-only customer order/payment tests:66 passed. No real order/payment mutation or schema change.
+- Entire Node suite:192 tests,178 passed,14 failed. A missing querySelector in the current sidebar test harness was corrected without changing runtime behavior.
+
+Outstanding archived UI checks (not represented as passing):
+✖ all 42 Admin sidebars have exactly one Shop Owners entry and no duplicate Providers entry; controls and scripts resolve (17.3958ms)
+✖ actual Inventory lists only owned products and uses canonical quantity (27.2535ms)
+✖ Customer catalogue and checkout-compatible reads still see unchanged legacy and owned products (2.7916ms)
+✖ all matching Owner headers load exactly one shared renderer after page scripts (3.982ms)
+✖ archive removes all catalogue duplicates, prevents stale checkout, restores visibility and preserves metadata (6.317ms)
+✖ actual Dashboard and Orders initialize from same canonical records without samples or storage writes (31.5426ms)
+✖ all four order pages load shared adapters before their controllers, with existing script targets (2.3432ms)
+✖ actual Customer My Orders displays per-store fulfillment and retains full customer totals (5.3202ms)
+✖ completed registration is visible on actual Admin Dashboard even when the legacy mirror failed (8.0512ms)
+✖ products, orders, bookings, notifications and account requests use one shared repository (6.1888ms)
+✖ legacy session storage events cannot replace identity or trigger reload; business changes still emit updates (2.091ms)
+✖ actual Customer/Admin/Owner login forms all use the same isolated session authority (2.0596ms)
+✖ actual Customer registration creates its session through canonical login without replacing other tabs (5.2136ms)
+✖ Customer cancellation restores a multi-shop reservation atomically and never restores twice (1.525ms)
+
+The failures exercise historical browser-storage/HTML fixtures: missing popup DOM mocks, obsolete page counts and paths, omitted categoryApi dependency, numeric vs DOM string assertions and old cancellation interfaces. Runtime/API-specific checks and the MVC build pass; no working API or business rule was reverted to satisfy these old fixtures.
+
+Runtime requirements:
+The repository is source code, not a database/data backup or deployed running service. A new machine needs .NET10, SQL Server and its own User Secrets. Stripe/Ollama/mail features require their configured external/local services. Current local records and private uploaded documents are not published.

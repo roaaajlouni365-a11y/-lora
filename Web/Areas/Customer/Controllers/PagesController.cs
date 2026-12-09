@@ -12,7 +12,16 @@ public sealed class PagesController(ICompositeViewEngine views) : AreaPagesContr
     protected override SiteArea Site => SiteAreas.Customer;
 
     [HttpGet("/Customer/customer.html/{page}.html")]
-    public IActionResult Show(string page) => Page(page);
+    public IActionResult Show(string page)
+    {
+        if (string.Equals(page, "customer-category-products", StringComparison.OrdinalIgnoreCase))
+            return LocalRedirect("/Customer/customer.html/customer-categories.html" + Request.QueryString);
+
+        if (string.Equals(page, "customer-order-details", StringComparison.OrdinalIgnoreCase))
+            return LocalRedirect("/Customer/customer.html/customer-order-tracking.html" + Request.QueryString);
+
+        return Page(page);
+    }
 
     [HttpGet("/Customer/{slug?}")]
     public IActionResult ShortUrl(string? slug) => Short(slug);

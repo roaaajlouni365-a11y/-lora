@@ -18,26 +18,48 @@ public sealed class PaymentService(AppDbContext db, StripeGateway stripe, Notifi
     public async Task<Start> StartOrderCheckoutAsync(ApplicationUser customer, string orderClientId, string baseUrl)
     {
         if (!stripe.Options.Configured) return new(false, "Card payment is not available yet. Please choose Cash on Delivery.");
-        var order = await db.Orders.FirstOrDefaultAsync(o => o.ClientId == orderClientId && o.CustomerId == customer.Id);
+        if (customer.AppRole != AppRoles.Customer || customer.AccountAccessStatus != "Active" || customer.DeletedAt != null) return new(false,"An active Customer account is required.");
+        await using var tx = await db.Database.BeginTransactionAsync();
+        var lockKey="elora-order-payment:"+orderClientId;
+        await db.Database.ExecuteSqlInterpolatedAsync($"DECLARE @r int; EXEC @r=sys.sp_getapplock @Resource={lockKey},@LockMode='Exclusive',@LockOwner='Transaction',@LockTimeout=10000; IF @r<0 THROW 51000,'Payment is busy. Try again.',1;");
+        var order = await db.Orders.Include(o=>o.Fulfillments).FirstOrDefaultAsync(o => o.ClientId == orderClientId && o.CustomerId == customer.Id);
         if (order == null) return new(false, "Order not found.");
         if (order.PaymentMethod != CardMethod) return new(false, "This order is set to be paid on delivery.");
-        if (order.PaymentStatus == "Paid") return new(false, "This order is already paid.");
+        if (order.PaymentStatus is "Paid" or "Refunded") return new(false, "This order is already settled.");
+        if (await db.Payments.AnyAsync(p=>p.OrderId==order.Id && p.Status=="Paid")) return new(false,"A captured payment exists. Contact support before retrying.");
         if (order.Status is "Cancelled" or "Rejected") return new(false, "This order was cancelled and can no longer be paid.");
         if (order.Total <= 0) return new(false, "This order has no amount to pay.");
 
+        var pending = await db.Payments.Where(p=>p.OrderId==order.Id && p.Provider=="Stripe" && p.Status=="Pending").OrderByDescending(p=>p.Id).FirstOrDefaultAsync();
+        if (pending?.TransactionReference is { } existingSession)
+        {
+            try
+            {
+                var existing=await stripe.GetCheckoutAsync(existingSession);
+                if(existing.ClientReferenceId!=order.ClientId || existing.AmountTotal!=stripe.ToMinorUnits(pending.Amount) || !string.Equals(existing.Currency,pending.Currency,StringComparison.OrdinalIgnoreCase)) return new(false,"The existing payment needs administrator review.");
+                if(existing.PaymentStatus=="paid") { pending.Order=order;await MarkPaidAsync(pending,existing.PaymentIntentId);await tx.CommitAsync();return new(false,"This order is already paid. Refresh its details."); }
+                if(existing.Status=="open" && !string.IsNullOrWhiteSpace(existing.Url)) {await tx.CommitAsync();return new(true,null,existing.Url);}
+                if(existing.Status!="expired")return new(false,"Your payment is being verified. Refresh before retrying.");
+                pending.Status="Failed";pending.FailureReason="Checkout session expired.";pending.UpdatedAt=DateTime.UtcNow;await db.SaveChangesAsync();pending=null;
+            }
+            catch(Exception ex){log.LogWarning(ex,"Could not verify the existing payment for {Order}",order.ClientId);return new(false,"Could not verify your existing payment. Please retry later.");}
+        }
         var attempt = await db.Payments.CountAsync(p => p.OrderId == order.Id) + 1;
         // Site prices are in JOD; the card is charged in the Stripe account currency at the configured rate.
         var charge = string.Equals(stripe.Options.Currency, "jod", StringComparison.OrdinalIgnoreCase)
             ? order.Total : Math.Round(order.Total * stripe.Options.JodRate, 2, MidpointRounding.AwayFromZero);
-        var payment = new Payment
+        if(pending!=null && (pending.Amount!=charge || pending.Currency!=stripe.Options.Currency.ToUpperInvariant())) return new(false,"The pending payment currency needs administrator review.");
+        var payment = pending ?? new Payment
         {
             ClientId = Json.NewId("pay"), PayerUserId = customer.Id, OrderId = order.Id, Amount = charge,
             Currency = stripe.Options.Currency.ToUpperInvariant(), Method = CardMethod, Provider = "Stripe", Status = "Pending",
             RequestKey = $"order:{order.Id}:{attempt}"
         };
-        db.Payments.Add(payment);
+        if (pending == null) db.Payments.Add(payment);
         await db.SaveChangesAsync();
 
+        // Persist the idempotency key before contacting Stripe, so a restart cannot lose the attempt.
+        await tx.CommitAsync();
         var back = $"{baseUrl}/Customer/customer.html/customer-order-confirmation.html?id={Uri.EscapeDataString(order.ClientId)}";
         try
         {
@@ -54,7 +76,8 @@ public sealed class PaymentService(AppDbContext db, StripeGateway stripe, Notifi
         }
         catch (Exception ex)
         {
-            payment.Status = "Failed"; payment.FailureReason = Trim(ex.Message, 400); payment.UpdatedAt = DateTime.UtcNow;
+            // A network error may occur after Stripe created the session. Keep the same idempotency key for retry.
+            payment.FailureReason = Trim(ex.Message, 400); payment.UpdatedAt = DateTime.UtcNow;
             await db.SaveChangesAsync();
             log.LogWarning(ex, "Stripe checkout could not start for order {Order}", order.ClientId);
             return new(false, "The payment page could not be opened. Please try again.");
@@ -73,7 +96,7 @@ public sealed class PaymentService(AppDbContext db, StripeGateway stripe, Notifi
         if (target.OrderId != null)
         {
             var orderId = await ConfirmSessionAsync(sessionId);
-            return orderId == null ? null : new("order", orderId, AppRoles.Customer);
+            return orderId == null || !await IsOrderPaidAsync(orderId) ? null : new("order", orderId, AppRoles.Customer);
         }
         return await ConfirmSubscriptionSessionAsync(sessionId);
     }
@@ -82,6 +105,11 @@ public sealed class PaymentService(AppDbContext db, StripeGateway stripe, Notifi
     /// Returns the order id the session belongs to.</summary>
     public async Task<string?> ConfirmSessionAsync(string sessionId)
     {
+        var reference=await db.Payments.AsNoTracking().Where(p=>p.TransactionReference==sessionId && p.Provider=="Stripe").Select(p=>p.Order!.ClientId).SingleOrDefaultAsync();
+        if(reference==null)return null;
+        await using var tx=await db.Database.BeginTransactionAsync();
+        var key="elora-order-payment:"+reference;
+        await db.Database.ExecuteSqlInterpolatedAsync($"DECLARE @r int; EXEC @r=sys.sp_getapplock @Resource={key},@LockMode='Exclusive',@LockOwner='Transaction',@LockTimeout=10000; IF @r<0 THROW 51000,'Payment is busy.',1;");
         var payment = await db.Payments.Include(p => p.Order).ThenInclude(o => o!.Fulfillments)
             .FirstOrDefaultAsync(p => p.TransactionReference == sessionId && p.Provider == "Stripe");
         if (payment?.Order == null) return null;
@@ -98,8 +126,11 @@ public sealed class PaymentService(AppDbContext db, StripeGateway stripe, Notifi
         }
         else if (session.PaymentStatus == "paid" && !amountOk)
             log.LogError("Stripe session {Id} was paid with an unexpected amount; order {Order} left unpaid for review", sessionId, payment.Order.ClientId);
+        await tx.CommitAsync();
         return payment.Order.ClientId;
     }
+
+    public Task<bool> IsOrderPaidAsync(string id) => db.Orders.AnyAsync(o=>o.ClientId==id && o.PaymentStatus=="Paid");
 
     async Task MarkPaidAsync(Payment payment, string? paymentIntentId)
     {

@@ -2,7 +2,8 @@
 <html lang="en">
 
 <head>
-<script src="../../js/eventbox-server-bridge.js?v=ns-1-b2"></script>
+<script src="/Share/elora-theme.js?v=midnight-2"></script>
+<script src="../../js/eventbox-server-bridge.js?v=marketplace-guest-6"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -18,9 +19,14 @@
 <link rel="stylesheet" href="../../Share/eventbox-brand.css?v=navcompact-20261202">
     <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="../customer.css/customer-navbar-unified.css?v=unified-20261202"></head>
+<link rel="stylesheet" href="../customer.css/customer-navbar-unified.css?v=unified-20261202"><link rel="stylesheet" href="/Customer/customer.css/customer-home-colors.css?v=20261207-1">
+<link rel="stylesheet" href="/Customer/customer.css/customer-commerce.css?v=marketplace-6">
+<link rel="stylesheet" href="../customer.css/customer-cart-reference.css?v=1"><link rel="stylesheet" href="/Customer/customer.css/customer-glass-surfaces.css?v=solid-home-2">
+<link rel="stylesheet" href="/Customer/customer.css/customer-owner-colors.css?v=light-sidebar-2">
+<link rel="stylesheet" href="/Share/elora-dark-theme.css?v=midnight-2">
+</head>
 
-<body>
+<body class="el-customer-glass el-cart-reference">
 
 @await Html.PartialAsync("~/Areas/Customer/Views/Shared/_CustomerNavbar.cshtml")
 
@@ -31,21 +37,7 @@
     <main class="cart-page">
 
         <!-- Header -->
-        <section class="cart-header">
-
-            <span class="section-label">
-                YOUR ORDER
-            </span>
-
-            <h1>
-                Your Cart
-            </h1>
-
-            <p>
-                Review your selected items before checkout.
-            </p>
-
-        </section>
+        <section class="cart-header"><h1>Your Cart</h1><p id="cartCountDescription" aria-live="polite">Review your selected items before checkout.</p></section>
 
 
         <section class="cart-container">
@@ -53,17 +45,7 @@
             <!-- Cart Items -->
             <div class="cart-items-section">
 
-                <div class="cart-title">
-
-                    <h2>
-                        Cart Items
-                    </h2>
-
-                    <span id="cartItemCount">
-                        0 Items
-                    </span>
-
-                </div>
+                <div class="cart-title"><h2><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i> Cart Items <span id="cartItemCount">(0)</span></h2><button type="button" id="clearCartBtn" class="clear-cart-btn" disabled><i class="fa-regular fa-trash-can" aria-hidden="true"></i> Clear Cart</button></div><div id="clearCartConfirmation" class="clear-cart-confirmation" role="group" aria-label="Confirm clearing the cart" hidden><p>Remove all items from your cart?</p><button type="button" id="confirmClearCart">Clear Cart</button><button type="button" id="cancelClearCart">Cancel</button></div>
 
 
                 <!-- JavaScript will add products here -->
@@ -102,69 +84,7 @@
 
 
             <!-- Order Summary -->
-            <aside class="order-summary">
-
-                <h2>
-                    Order Summary
-                </h2>
-
-
-                <div class="summary-row">
-
-                    <span>
-                        Subtotal
-                    </span>
-
-                    <strong id="subtotal">
-                        0 JD
-                    </strong>
-
-                </div>
-
-
-                <div class="summary-row">
-
-                    <span>
-                        Delivery
-                    </span>
-
-                    <strong id="delivery">
-                        3 JD
-                    </strong>
-
-                </div>
-
-
-                <div class="summary-divider"></div>
-
-
-                <div class="summary-row total-row">
-
-                    <span>
-                        Total
-                    </span>
-
-                    <strong id="total">
-                        0 JD
-                    </strong>
-
-                </div>
-
-
-                <button
-                    type="button"
-                    id="checkoutBtn"
-                    class="checkout-btn">
-                    Proceed to Checkout
-                </button>
-
-
-                <a href="customer-categories.html"
-                    class="continue-link">
-                    ← Continue Shopping
-                </a>
-
-            </aside>
+            <aside class="order-summary"><h2><i class="fa-regular fa-file-lines" aria-hidden="true"></i> Order Summary</h2><div class="summary-body"><div class="summary-row"><span id="cartSubtotalLabel">Subtotal</span><strong id="subtotal">0.00 JOD</strong></div><div class="summary-row"><span>Delivery</span><strong id="delivery">0.00 JOD</strong></div><div class="summary-row total-row"><span>Total</span><strong id="total">0.00 JOD</strong></div><button type="button" id="checkoutBtn" class="checkout-btn" disabled>Proceed to Checkout</button><a href="customer-categories.html" class="continue-link"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Continue Shopping</a></div></aside>
 
         </section>
 
@@ -176,11 +96,13 @@
 
 
 
-<script src="../../js/eventbox-core.js?v=billing-1"></script>
-<script src="../../js/eventbox-marketplace.js?v=1-b2"></script>
-<script src="../../js/eventbox-transactions.js?v=booking-2-b2"></script>
-<script src="../customer.js/customer-cart.js?v=packages-20261110-b2"></script>
-<script src="../../js/eventbox-brand.js?v=navcompact-20261202"></script>
+<script src="../../js/eventbox-core.js?v=marketplace-guest-6"></script>
+<script src="/Share/eventbox-categories.js?v=chocolate-3"></script>
+<script src="../../js/eventbox-marketplace.js?v=chocolate-1"></script>
+<script src="../../js/eventbox-transactions.js?v=marketplace-guest-6"></script>
+<script src="/Customer/customer.js/customer-commerce.js?v=chocolate-1"></script>
+<script src="../customer.js/customer-cart.js?v=reference-7"></script>
+<script src="../../js/eventbox-brand.js?v=midnight-2"></script>
 </body>
 
 </html>

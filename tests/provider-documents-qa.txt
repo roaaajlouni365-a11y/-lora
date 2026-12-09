@@ -1,0 +1,48 @@
+2026-12-08 — Shop Owner application documents
+
+Implementation
+- Business Operations now supports optional PDF/JPG/JPEG/PNG/WebP documents: max 10 MiB each, 5 per account.
+- Uploads persist immediately to SQL Server ClientRecords. Metadata and Base64 bytes use separate rows under private keys provider.documents/provider.document.content, scoped to authenticated owner. No JSON files, browser business storage, public wwwroot uploads, schema changes or generic ClientStore re-enabling.
+- Metadata survives reload and is fetched by the owner form; owner may download/remove draft files. Removal requires a second explicit click. Submitted application documents are read-only.
+- Existing Admin review modal loads document metadata using canonical Shop Owner user ID and links to authenticated downloads. Failed metadata requests show retry, not a false zero count.
+- API uses existing role-specific authentication and global anti-forgery filter. Only the active owner before submission can upload/delete; only owner or Admin can download. Mutations re-check application status within serializable SQL transactions.
+- Validates extensions, MIME labels, byte size, file signatures; images are decoded and bounded to 40 megapixels. PDF header/end marker checked. Downloads force attachment with nosniff/no-store/CSP sandbox; documents are never executed or exposed by public asset URLs.
+- Frontend prevents submitting during document loading/uploading and provides inline errors/retry. Document files remain optional, preserving existing application approval rules.
+
+Modified files
+Web/Controllers/Api/ProviderDocumentsApiController.cs (new)
+Web/Services/ProviderDocumentFiles.cs (new)
+Web/Areas/ShopOwner/Views/Pages/shopowner-onboarding.cshtml
+Web/wwwroot/shopOwner/shopowner.js/shopowner-documents.js (new)
+Web/wwwroot/shopOwner/shopowner.css/shopowner-documents.css (new)
+Web/wwwroot/Admin/admin.js/admin-shop-review.js
+Web/Areas/Admin/Views/Pages/admin-dashboard.cshtml (script cache version)
+Web/Areas/Admin/Views/Pages/admin-providers.cshtml (script cache version)
+tests/provider-document-tests/{ProviderDocumentTests.csproj,Program.cs,SqlProbe.cs,.gitignore}
+tests/provider-documents-ui.test.cjs
+tests/provider-documents-qa.txt
+
+Tests actually performed
+PASS: 13 production file-validator checks: PDF markers, malformed/disguised content, MIME mismatch, unsupported HTML, empty/oversize upload; real PNG/JPEG/WebP decoding and rejection of truncated versions.
+PASS: real SQL insert/read/delete probe using two uniquely scoped unowned test rows. A fresh AppDbContext confirmed metadata/content persistence. Cleanup verified removal of those rows only; no original user/application data modified.
+PASS: 4 frontend unit tests with isolated response fixtures: metadata loading; failed load prevents submission/offers retry; multipart upload includes anti-forgery token; failed upload adds no row and shows error.
+PASS: actual HTTP GET owner/Admin metadata and download endpoints return 401 anonymously (4 checks).
+PASS: actual HTTP POST/DELETE without anti-forgery token return 400 (2 checks).
+PASS: runtime owner onboarding HTML serves the upload input and new module.
+PASS: build, JS syntax; 13 previous profile/sidebar/product-save/Back regression checks.
+Two pre-existing unrelated compiler warnings: ClientStore CS0162, unused hiwCelebrationImage CS0219.
+
+Remaining unverified
+- Authenticated multipart upload, reload, delete, application submission, Admin review/download end-to-end.
+- Two real Owner accounts to verify attempted cross-owner file access; role guards inspected, anonymous denial tested, cross-account runtime test NOT performed.
+- Authenticated mobile/RTL/dark mode visual testing.
+Manual login requested. No accounts created, no real licenses uploaded, no original records modified, no payments or external messages.
+
+Manual verification
+1. Log in as a Shop Owner with an unfinished application; open Operations.
+2. Upload a clearly identified non-personal test PDF/image; confirm saved row and refresh persistence.
+3. Test bad extension/size and removal before submitting; retain only the test document needed for review.
+4. Complete the application through its normal existing workflow.
+5. Log in as Admin, review that same application, verify document count/name and authorized download.
+6. Verify a different Owner cannot retrieve the file URL; log out and verify download is denied.
+7. Submitted documents should not be removable or replaceable. Do not alter original customer files.

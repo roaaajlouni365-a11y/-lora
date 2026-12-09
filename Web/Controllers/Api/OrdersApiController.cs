@@ -18,15 +18,39 @@ public sealed class TransitionRequest
 
 /// <summary>Checkout and order status changes (server-side prices, stock and ownership checks).</summary>
 [Route("{areaPrefix:regex(^(Customer|shopOwner|EventCoordinator|Admin)$)}/api/orders")]
-public sealed class OrdersApiController(AccountService accounts, SyncService sync, IAntiforgery antiforgery, OrderService orders)
+public sealed class OrdersApiController(AccountService accounts, SyncService sync, IAntiforgery antiforgery, OrderService orders, EventBox.Web.Data.AppDbContext db)
     : AreaApiController(accounts, sync, antiforgery)
 {
     async Task<IActionResult> Reply(ApplicationUser user, OrderService.Result result)
     {
+        if (user.AppRole == AppRoles.Customer && Request.Query["paged"] == "true")
+            return Ok(new JsonObject { ["ok"] = result.Ok, ["message"] = result.Message });
         var keys = await KeysAsync(user, "eb.orders", "shopProducts", "eb.inventoryMovements", "eb.notifications.v1", "eb.cart." + user.Id);
         if (!result.Ok) return Ok(new JsonObject { ["ok"] = false, ["message"] = result.Message, ["keys"] = keys });
         var order = (keys["eb.orders"] as JsonArray)?.OfType<JsonObject>().FirstOrDefault(o => o.Str("id") == result.Order!.ClientId);
         return Ok(new JsonObject { ["ok"] = true, ["alreadySaved"] = result.AlreadySaved, ["order"] = order?.DeepClone(), ["keys"] = keys });
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> List([FromQuery] CustomerOrderQuery query, CancellationToken cancellationToken)
+    {
+        if (Area != SiteAreas.Customer) return NotFound();
+        var user = await CurrentUserAsync();
+        if (user == null || user.AppRole != AppRoles.Customer) return Unauthorized();
+        if ((query.Search?.Length ?? 0) > 200 || query.From > query.To || query.To >= DateTime.MaxValue.Date) return BadRequest(new { ok=false, message="Invalid order filters." });
+        Response.Headers.CacheControl = "no-store";
+        return Ok(await new CustomerOrdersQueryService(db).ListAsync(user.Id, query, cancellationToken));
+    }
+
+    [HttpGet("{id}")]
+    public async Task<IActionResult> Details(string id, CancellationToken cancellationToken)
+    {
+        if (Area != SiteAreas.Customer) return NotFound();
+        var user = await CurrentUserAsync();
+        if (user == null || user.AppRole != AppRoles.Customer) return Unauthorized();
+        Response.Headers.CacheControl = "no-store";
+        var order = await new CustomerOrdersQueryService(db).DetailsAsync(user.Id,id,cancellationToken);
+        return order == null ? NotFound(new {ok=false,message="Order not found."}) : Ok(new JsonObject {["ok"]=true,["order"]=order});
     }
 
     [HttpPost]
@@ -35,7 +59,18 @@ public sealed class OrdersApiController(AccountService accounts, SyncService syn
         if (Area != SiteAreas.Customer) return NotFound();
         var user = await CurrentUserAsync();
         if (user == null) return Ok(new { ok = false, message = "An active Customer session is required." });
+        if (input["requestId"] is not JsonValue token || !token.TryGetValue<string>(out var requestId) || string.IsNullOrWhiteSpace(requestId) || requestId.Length > 100)
+            return BadRequest(new { ok=false,message="A checkout request ID is required. Reload checkout before retrying." });
         return await Reply(user, await orders.CreateAsync(user, input));
+    }
+
+    [HttpPost("{id}/collect-cash")]
+    public async Task<IActionResult> CollectCash(string id,[FromBody] TransitionRequest request)
+    {
+        if(Area!=SiteAreas.Admin)return NotFound();
+        var user=await CurrentUserAsync();
+        if(user==null || user.AppRole!=AppRoles.Admin)return Unauthorized();
+        return await Reply(user,await orders.CollectCashAsync(user,id,request.Reason));
     }
 
     [HttpPost("{id}/transition")]

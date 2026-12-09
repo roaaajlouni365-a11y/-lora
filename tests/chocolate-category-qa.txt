@@ -1,0 +1,175 @@
+Élora Chocolate category — implementation and verification
+Date: 2026-12-07
+
+Implemented
+- Chocolate / الشوكولاتة is in the existing canonical category registry after Cakes and before Flowers.
+- Existing Categories SQL table contains one real Chocolate row. Startup registration is idempotent and serialized; no migration or schema/model-seed changes.
+- Backend ProductProjector accepts Chocolate case-insensitively and the Arabic alias; existing ProductsSync persists the normal Category foreign key.
+- Reuses customer-categories.html?category=Chocolate; canonical category filter and physical product eligibility include Chocolate.
+- Existing generic details, wishlist, cart, checkout, order and inventory paths retained; no separate Chocolate shopping implementation.
+- Shared category selectors populate Shop Owner registration, onboarding, business profile and profile. Existing non-product store types are preserved. Add/edit product uses the same helper.
+- Admin category management reads the actual SQL row; Admin product filter includes it even before products exist. Removed unused generated category fallback records.
+- Ollama options read Chocolate from SQL; Arabic preferences normalize to the same canonical category. Existing database product candidate selection and revalidation unchanged.
+- Existing home product merchandising and cart recommendations now use the shared product category list.
+- Arabic native labels are protected from Google Translate retranslation. No palette/card/layout redesign.
+
+Verified
+PASS build, zero errors (existing CS0162 and CS0219 warnings).
+PASS 12 focused Node tests: category order/English-Arabic normalization/business selector preservation/Arabic submitted value, cart contracts, real anonymous SQL cart HTTP lifecycle including price authority, stock, CSRF and concurrency. Temporary guest cart test records cleared.
+PASS EF SQL: registration twice results in exactly one Chocolate category; total original product count unchanged; Chocolate products=0.
+PASS EF: HasPendingModelChanges=False.
+PASS real AI options API: Chocolate listed; Ollama availability=True.
+PASS actual C# AI preference validation: Arabic category -> Chocolate.
+PASS browser: dropdown order Gifts,Cakes,Chocolate,Flowers; Chocolate route remains selected and displays actual empty results.
+PASS browser: Arabic label, RTL, dark mode and375px without horizontal overflow; English/light mode restored.
+PASS browser: public Shop Owner registration Business Category includes Chocolate; selecting it works. Arabic option displays الشوكولاتة while submitted value remains Chocolate.
+PASS syntax checks of changed JavaScript.
+
+Limits / not verified
+- No real Chocolate products currently exist; none were created or fabricated. Chocolate-specific product creation/editing, wishlist/cart/checkout/order completion and AI product recommendations have NOT been tested end-to-end with a real Chocolate item.
+- Authenticated Add Product browser test was blocked by the existing 'active, approved Shop Owner session required' guard. No bypass or account approval was performed.
+- Authenticated Admin category/product UI test not performed; SQL row and source integration verified.
+- Two pre-existing legacy fixture suite failures were observed (tests/shopowner-products.test.cjs: inventory stub string-vs-number assertion; extracted legacy customer getProducts missing categoryApi closure). That suite reads tests/fixtures/legacy-ui, not the modified runtime.22/24 in that separate suite passed; these2 failures are not counted as successful checks. No unrelated production changes or test masking applied.
+- No account created, terms accepted, payment executed, order placed, message sent, or original product/customer record changed.
+
+Modified source files
+Web/Infrastructure/ProductCategorySeeder.cs (new)
+Web/Program.cs
+Web/Services/Sync/ProductsSync.cs
+Web/Data/Entities/Catalog.cs (documentation only)
+Web/Services/Ai/GiftRecommendationService.cs
+Web/wwwroot/Share/eventbox-categories.js
+Web/wwwroot/js/eventbox-marketplace.js
+Web/wwwroot/js/eventbox-brand.js
+Web/wwwroot/Customer/customer.js/customer-category-shop.js
+Web/wwwroot/Customer/customer.js/customer-commerce.js
+Web/wwwroot/Customer/customer.js/customer-home-clean.js
+Web/wwwroot/Customer/customer.js/customer-home-inspiration.js
+Web/wwwroot/shopOwner/shopowner.js/shopowner-add-product.js
+Web/wwwroot/Admin/admin.js/admin-products.js
+Web/wwwroot/Admin/admin.js/admin-categories.js
+Web/Areas/Customer/Views/Pages/customer-categories.cshtml (category button)
+Shop Owner registration/onboarding/profile/business-profile/add-product Razor views (shared selector initialization).
+Runtime Razor views below: existing category registry loaded before use and changed assets versioned. No authentication, sidebar or dashboard structure changes.
+Web/Areas/Customer/Views/Pages/customer-about.cshtml
+Web/Areas/Customer/Views/Pages/customer-account.cshtml
+Web/Areas/Customer/Views/Pages/customer-ai-recommendation.cshtml
+Web/Areas/Customer/Views/Pages/customer-ai-suggestions.cshtml
+Web/Areas/Customer/Views/Pages/customer-booking-details.cshtml
+Web/Areas/Customer/Views/Pages/customer-bookings.cshtml
+Web/Areas/Customer/Views/Pages/customer-budget-preferences.cshtml
+Web/Areas/Customer/Views/Pages/customer-cart.cshtml
+Web/Areas/Customer/Views/Pages/customer-categories.cshtml
+Web/Areas/Customer/Views/Pages/customer-category-products.cshtml
+Web/Areas/Customer/Views/Pages/customer-checkout.cshtml
+Web/Areas/Customer/Views/Pages/customer-contact.cshtml
+Web/Areas/Customer/Views/Pages/customer-coordinator-details.cshtml
+Web/Areas/Customer/Views/Pages/customer-coordinator-messages.cshtml
+Web/Areas/Customer/Views/Pages/customer-coordinators.cshtml
+Web/Areas/Customer/Views/Pages/customer-feedback.cshtml
+Web/Areas/Customer/Views/Pages/customer-forgot-password.cshtml
+Web/Areas/Customer/Views/Pages/customer-help.cshtml
+Web/Areas/Customer/Views/Pages/customer-home.cshtml
+Web/Areas/Customer/Views/Pages/customer-how-it-works.cshtml
+Web/Areas/Customer/Views/Pages/customer-login.cshtml
+Web/Areas/Customer/Views/Pages/customer-notifications.cshtml
+Web/Areas/Customer/Views/Pages/customer-order-confirmation.cshtml
+Web/Areas/Customer/Views/Pages/customer-order-details.cshtml
+Web/Areas/Customer/Views/Pages/customer-order-tracking.cshtml
+Web/Areas/Customer/Views/Pages/customer-orders.cshtml
+Web/Areas/Customer/Views/Pages/customer-payment-methods.cshtml
+Web/Areas/Customer/Views/Pages/customer-product-details.cshtml
+Web/Areas/Customer/Views/Pages/customer-profile.cshtml
+Web/Areas/Customer/Views/Pages/customer-ready-packages.cshtml
+Web/Areas/Customer/Views/Pages/customer-recipient-details.cshtml
+Web/Areas/Customer/Views/Pages/customer-recipients.cshtml
+Web/Areas/Customer/Views/Pages/customer-refund-cancellation-policy.cshtml
+Web/Areas/Customer/Views/Pages/customer-register.cshtml
+Web/Areas/Customer/Views/Pages/customer-reminders.cshtml
+Web/Areas/Customer/Views/Pages/customer-reviews.cshtml
+Web/Areas/Customer/Views/Pages/customer-search-results.cshtml
+Web/Areas/Customer/Views/Pages/customer-settings.cshtml
+Web/Areas/Customer/Views/Pages/customer-subscription.cshtml
+Web/Areas/Customer/Views/Pages/customer-wishlist.cshtml
+Web/Areas/ShopOwner/Views/Pages/shopowner-add-product.cshtml
+Web/Areas/ShopOwner/Views/Pages/shopowner-analytics.cshtml
+Web/Areas/ShopOwner/Views/Pages/shopowner-availability.cshtml
+Web/Areas/ShopOwner/Views/Pages/shopowner-bookings.cshtml
+Web/Areas/ShopOwner/Views/Pages/shopowner-business-profile.cshtml
+Web/Areas/ShopOwner/Views/Pages/shopowner-calendar.cshtml
+Web/Areas/ShopOwner/Views/Pages/shopowner-categories.cshtml
+Web/Areas/ShopOwner/Views/Pages/shopowner-contact.cshtml
+Web/Areas/ShopOwner/Views/Pages/shopowner-coupons.cshtml
+Web/Areas/ShopOwner/Views/Pages/shopowner-customers.cshtml
+Web/Areas/ShopOwner/Views/Pages/shopowner-dashboard.cshtml
+Web/Areas/ShopOwner/Views/Pages/shopowner-earnings.cshtml
+Web/Areas/ShopOwner/Views/Pages/shopowner-feedback.cshtml
+Web/Areas/ShopOwner/Views/Pages/shopowner-finances.cshtml
+Web/Areas/ShopOwner/Views/Pages/shopowner-help.cshtml
+Web/Areas/ShopOwner/Views/Pages/shopowner-inventory.cshtml
+Web/Areas/ShopOwner/Views/Pages/shopowner-messages.cshtml
+Web/Areas/ShopOwner/Views/Pages/shopowner-notifications.cshtml
+Web/Areas/ShopOwner/Views/Pages/shopowner-onboarding.cshtml
+Web/Areas/ShopOwner/Views/Pages/shopowner-order-tracking.cshtml
+Web/Areas/ShopOwner/Views/Pages/shopowner-orders.cshtml
+Web/Areas/ShopOwner/Views/Pages/shopowner-payment-history.cshtml
+Web/Areas/ShopOwner/Views/Pages/shopowner-payment.cshtml
+Web/Areas/ShopOwner/Views/Pages/shopowner-payouts.cshtml
+Web/Areas/ShopOwner/Views/Pages/shopowner-pending-approval.cshtml
+Web/Areas/ShopOwner/Views/Pages/shopowner-products.cshtml
+Web/Areas/ShopOwner/Views/Pages/shopowner-profile.cshtml
+Web/Areas/ShopOwner/Views/Pages/shopowner-promotions.cshtml
+Web/Areas/ShopOwner/Views/Pages/shopowner-register.cshtml
+Web/Areas/ShopOwner/Views/Pages/shopowner-reports.cshtml
+Web/Areas/ShopOwner/Views/Pages/shopowner-returns-refunds.cshtml
+Web/Areas/ShopOwner/Views/Pages/shopowner-reviews.cshtml
+Web/Areas/ShopOwner/Views/Pages/shopowner-service-packages.cshtml
+Web/Areas/ShopOwner/Views/Pages/shopowner-services.cshtml
+Web/Areas/ShopOwner/Views/Pages/shopowner-settings.cshtml
+Web/Areas/ShopOwner/Views/Pages/shopowner-subscription.cshtml
+Web/Areas/ShopOwner/Views/Pages/shopowner-support.cshtml
+Web/Areas/ShopOwner/Views/Pages/shopowner-verification.cshtml
+Web/Areas/Admin/Views/Pages/admin-analytics.cshtml
+Web/Areas/Admin/Views/Pages/admin-bookings.cshtml
+Web/Areas/Admin/Views/Pages/admin-calendar.cshtml
+Web/Areas/Admin/Views/Pages/admin-categories.cshtml
+Web/Areas/Admin/Views/Pages/admin-complaints.cshtml
+Web/Areas/Admin/Views/Pages/admin-contact-messages.cshtml
+Web/Areas/Admin/Views/Pages/admin-content-management.cshtml
+Web/Areas/Admin/Views/Pages/admin-coordinators.cshtml
+Web/Areas/Admin/Views/Pages/admin-coupons.cshtml
+Web/Areas/Admin/Views/Pages/admin-create-booking.cshtml
+Web/Areas/Admin/Views/Pages/admin-customers.cshtml
+Web/Areas/Admin/Views/Pages/admin-dashboard.cshtml
+Web/Areas/Admin/Views/Pages/admin-feedback.cshtml
+Web/Areas/Admin/Views/Pages/admin-forgot-password.cshtml
+Web/Areas/Admin/Views/Pages/admin-help.cshtml
+Web/Areas/Admin/Views/Pages/admin-login.cshtml
+Web/Areas/Admin/Views/Pages/admin-messages.cshtml
+Web/Areas/Admin/Views/Pages/admin-notifications.cshtml
+Web/Areas/Admin/Views/Pages/admin-order-tracking.cshtml
+Web/Areas/Admin/Views/Pages/admin-orders.cshtml
+Web/Areas/Admin/Views/Pages/admin-payments.cshtml
+Web/Areas/Admin/Views/Pages/admin-payouts.cshtml
+Web/Areas/Admin/Views/Pages/admin-products.cshtml
+Web/Areas/Admin/Views/Pages/admin-profile.cshtml
+Web/Areas/Admin/Views/Pages/admin-promotions.cshtml
+Web/Areas/Admin/Views/Pages/admin-provider-verification.cshtml
+Web/Areas/Admin/Views/Pages/admin-providers.cshtml
+Web/Areas/Admin/Views/Pages/admin-reminders.cshtml
+Web/Areas/Admin/Views/Pages/admin-returns-refunds.cshtml
+Web/Areas/Admin/Views/Pages/admin-reviews.cshtml
+Web/Areas/Admin/Views/Pages/admin-roles-permissions.cshtml
+Web/Areas/Admin/Views/Pages/admin-services.cshtml
+Web/Areas/Admin/Views/Pages/admin-settings.cshtml
+Web/Areas/Admin/Views/Pages/admin-subscriptions.cshtml
+
+tests/chocolate-category.test.cjs (new)
+tests/chocolate-category-qa.txt (this report)
+External existing diagnostic harness: db-audit-probe/Program.cs --check-chocolate.
+
+Screenshots
+C:/Users/user/Documents/Codex/2026-11-26/new-chat/elora-chocolate-category.png
+C:/Users/user/Documents/Codex/2026-11-26/new-chat/elora-chocolate-arabic-mobile.png
+C:/Users/user/Documents/Codex/2026-11-26/new-chat/elora-chocolate-shop-registration.png
+C:/Users/user/Documents/Codex/2026-11-26/new-chat/elora-chocolate-shop-registration-ar.png

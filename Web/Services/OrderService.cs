@@ -19,6 +19,8 @@ public sealed class OrderService(AppDbContext db, NotificationService notificati
 
     public static string Canonical(string? s) => s switch { "Processing" => "Preparing", "Completed" => "Delivered", "Accepted" => "Confirmed", null or "" => "Pending", _ => s };
 
+    public static string[] TrackingStages(bool pickup) => Stages.Where(s => !pickup || s != "Out for Delivery").ToArray();
+
     public static string[] Next(string status, bool pickup) => Canonical(status) switch
     {
         "Pending" => ["Confirmed", "Rejected", "Cancelled"],
@@ -34,6 +36,11 @@ public sealed class OrderService(AppDbContext db, NotificationService notificati
     public async Task<Result> CreateAsync(ApplicationUser customer, JsonObject input)
     {
         if (customer.AppRole != AppRoles.Customer || !SyncHelpers.ActiveApproved(customer)) return new(false, "An active Customer session is required.");
+        var paymentMethod = input.Str("paymentMethod", 40) ?? "Cash on Delivery";
+        if (paymentMethod is not ("Cash on Delivery" or "Card")) return new(false, "Select Cash on Delivery or Card.");
+        await using var tx = await db.Database.BeginTransactionAsync(System.Data.IsolationLevel.Serializable);
+        var lockKey = "elora-checkout:" + customer.Id;
+        await db.Database.ExecuteSqlInterpolatedAsync($"DECLARE @r int; EXEC @r=sys.sp_getapplock @Resource={lockKey},@LockMode='Exclusive',@LockOwner='Transaction',@LockTimeout=10000; IF @r<0 THROW 51000,'Checkout is busy. Try again.',1;");
         var requestId = input.Str("requestId", 100);
         if (requestId != null)
         {
@@ -55,11 +62,10 @@ public sealed class OrderService(AppDbContext db, NotificationService notificati
             return new(false, "Valid delivery name, phone and email are required.");
         if (city == null || address == null) return new(false, "Delivery city and address are required.");
 
-        await using var tx = await db.Database.BeginTransactionAsync(System.Data.IsolationLevel.Serializable);
         var order = new Order
         {
             ClientId = Json.NewId("ord"), RequestId = requestId, CustomerId = customer.Id,
-            PaymentMethod = input.Str("paymentMethod", 40) ?? "Cash on Delivery", PaymentStatus = "Unpaid",
+            PaymentMethod = paymentMethod, PaymentStatus = "Unpaid",
             DeliveryName = fullName, DeliveryPhone = phone, DeliveryEmail = email, DeliveryCity = city, DeliveryAddress = address,
             DeliveryNotes = delivery.FirstStr("notes", "deliveryNotes"), DeliveryJson = delivery.ToJsonString(), DeliveryFee = DeliveryFee
         };
@@ -78,7 +84,7 @@ public sealed class OrderService(AppDbContext db, NotificationService notificati
             var price = product.Price;
             ProductVariant? variant = null;
             var variantId = line.Str("variantId") ?? (line["options"] as JsonObject)?.Str("variantId");
-            if (product.Variants.Count > 0 && product.Variants.Any(v => v.Available))
+            if (product.Variants.Count > 0)
             {
                 if (variantId == null) return new(false, "Select a product variant.");
                 variant = product.Variants.FirstOrDefault(v => v.ClientId == variantId);
@@ -146,6 +152,25 @@ public sealed class OrderService(AppDbContext db, NotificationService notificati
         return new(true, null, order);
     }
 
+    /// <summary>Only an active Admin may confirm actual cash collection after delivery. Repeated confirmations are harmless.</summary>
+    public async Task<Result> CollectCashAsync(ApplicationUser actor, string id, string? reference)
+    {
+        if (actor.AppRole != AppRoles.Admin || actor.AccountAccessStatus != "Active" || actor.DeletedAt != null) return new(false,"Only an active Admin can confirm cash collection.");
+        if (string.IsNullOrWhiteSpace(reference) || reference.Trim().Length > 400) return new(false,"Enter the cash collection confirmation (up to 400 characters).");
+        await using var tx = await db.Database.BeginTransactionAsync();
+        var key = "elora-order-payment:" + id;
+        await db.Database.ExecuteSqlInterpolatedAsync($"DECLARE @r int; EXEC @r=sys.sp_getapplock @Resource={key},@LockMode='Exclusive',@LockOwner='Transaction',@LockTimeout=10000; IF @r<0 THROW 51000,'Payment is busy.',1;");
+        var order = await db.Orders.SingleOrDefaultAsync(o=>o.ClientId==id);
+        if (order == null || order.PaymentMethod != "Cash on Delivery") return new(false,"This is not a cash-on-delivery order.");
+        if (order.PaymentStatus == "Paid") return new(true,null,order,true);
+        if (order.Status != "Delivered" || order.PaymentStatus != "Unpaid") return new(false,"Cash collection can be confirmed only for a delivered, unpaid COD order.");
+        order.PaymentStatus="Paid";order.UpdatedAt=DateTime.UtcNow;
+        db.Payments.Add(new Payment { ClientId=Json.NewId("pay"),Order=order,PayerUserId=order.CustomerId,Amount=order.Total,Currency="JOD",Method="Cash on Delivery",Provider="Cash",Status="Paid",RequestKey="cod:"+order.Id,PaidAt=DateTime.UtcNow,UpdatedAt=DateTime.UtcNow });
+        db.AuditLogs.Add(new AuditLog { Type="COD_COLLECTED",ActorId=actor.Id,EntityType="Order",EntityId=id, DataJson=new JsonObject {["reference"]=reference.Trim(),["amount"]=order.Total}.ToJsonString() });
+        await notifications.NotifyAsync(order.CustomerId,AppRoles.Customer,"PAYMENT_RECEIVED","Cash payment received",order.OrderNumber,id,id+":cash-collected");
+        await db.SaveChangesAsync();await tx.CommitAsync();return new(true,null,order);
+    }
+
     IQueryable<Order> LoadOrders() => db.Orders
         .Include(o => o.Items).ThenInclude(i => i.Product)
         .Include(o => o.Fulfillments).ThenInclude(f => f.History)
@@ -154,6 +179,7 @@ public sealed class OrderService(AppDbContext db, NotificationService notificati
     /// <summary>Status change of one shop's fulfilment (Shop Owner for its own shop, Admin, or Customer cancelling).</summary>
     public async Task<Result> TransitionAsync(ApplicationUser actor, string orderClientId, string? shopOwnerId, string status, string? reason, string? trackingNumber)
     {
+        if ((reason?.Length ?? 0) > 1000 || (trackingNumber?.Trim().Length ?? 0) > 80) return new(false,"The status note or tracking number is too long.");
         if (actor.AccountAccessStatus != "Active" || actor.DeletedAt != null) return new(false, "An active account is required.");
         if (actor.AppRole == AppRoles.ShopOwner && actor.AccountApprovalStatus != "Approved") return new(false, "Order ownership cannot be verified for your store.");
         await using var tx = await db.Database.BeginTransactionAsync(System.Data.IsolationLevel.Serializable);
@@ -188,6 +214,8 @@ public sealed class OrderService(AppDbContext db, NotificationService notificati
     /// <summary>Customer cancels every still-open fulfilment (allowed while Pending or Confirmed).</summary>
     public async Task<Result> CancelAsync(ApplicationUser customer, string orderClientId, string? reason)
     {
+        if(customer.AppRole!=AppRoles.Customer || !SyncHelpers.ActiveApproved(customer)) return new(false,"An active Customer session is required.");
+        if((reason?.Length??0)>1000)return new(false,"Cancellation reason is too long.");
         reason = string.IsNullOrWhiteSpace(reason) ? "Cancelled by Customer" : reason.Trim();
         await using var tx = await db.Database.BeginTransactionAsync(System.Data.IsolationLevel.Serializable);
         var order = await LoadOrders().FirstOrDefaultAsync(o => o.ClientId == orderClientId);
@@ -244,7 +272,7 @@ public sealed class OrderService(AppDbContext db, NotificationService notificati
         }
     }
 
-    static string Aggregate(Order order)
+    public static string Aggregate(Order order)
     {
         var statuses = order.Fulfillments.Select(f => Canonical(f.Status)).ToList();
         var live = statuses.Where(s => s is not ("Rejected" or "Cancelled")).ToList();

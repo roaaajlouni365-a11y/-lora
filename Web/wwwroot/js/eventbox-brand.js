@@ -1,5 +1,7 @@
 
 window.EloraAttachmentMarkup=function(a){if(!a||!/^data:(image\/(png|jpeg|webp|gif)|application\/pdf|text\/(plain|csv));base64,/i.test(a.dataUrl||''))return '';const esc=v=>String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));return '<a download="'+esc(a.name||'Attachment')+'" href="'+esc(a.dataUrl)+'">'+(String(a.type).startsWith('image/')?'<img style="max-width:140px;max-height:120px" alt="Attachment" src="'+esc(a.dataUrl)+'">':'')+esc(a.name||'Download attachment')+'</a>'};
+/* Product references are generated and ownership-validated by MessagingSync. */
+(function(){const files=window.EloraAttachmentMarkup;window.EloraAttachmentMarkup=function(a){if(a?.type!=='product')return files(a);const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const url='/Customer/customer.html/customer-product-details.html?id='+encodeURIComponent(a.id);let image='';try{const u=new URL(a.image,location.href);if(['http:','https:'].includes(u.protocol))image='<img style="width:56px;height:56px;object-fit:cover;border-radius:8px" alt="" src="'+esc(u.href)+'">';}catch(_){}return '<a class="shop-product-reference" href="'+esc(url)+'">'+image+'<span>'+esc(a.name)+' · '+Number(a.price).toFixed(2)+' JD</span></a>';};})();
 /* Applies the approved identity without replacing navigation or account controls. */
 (function(){
  'use strict';
@@ -68,7 +70,7 @@ window.EloraAttachmentMarkup=function(a){if(!a||!/^data:(image\/(png|jpeg|webp|g
      const wrap=el('div','el-nav-drop');
      a.insertAdjacentHTML('beforeend',' <i class="fa-solid fa-chevron-down el-caret" aria-hidden="true"></i>');
      const menu=el('div','el-drop-menu');
-     menu.innerHTML=['Gifts','Cakes','Flowers','Venues','Photography','Events'].map(c=>'<a href="customer-category-products.html?category='+c+'">'+c+'</a>').join('')+'<a href="customer-ready-packages.html">Ready Packages</a>';
+     menu.innerHTML=[...window.EventBoxMarketplace.productCategoryNames(),'Venues','Photography','Events'].map(c=>'<a '+(c==='Chocolate'?'class="notranslate" translate="no" ':'')+'href="customer-categories.html?category='+c+'">'+(c==='Chocolate'&&localStorage.getItem('eb-lang')==='ar'?'الشوكولاتة':c)+'</a>').join('')+'<a href="customer-ready-packages.html">Ready Packages</a>';
      wrap.append(a,menu);nav.appendChild(wrap);
     } else nav.appendChild(a);
    }
@@ -93,11 +95,15 @@ window.EloraAttachmentMarkup=function(a){if(!a||!/^data:(image\/(png|jpeg|webp|g
   function counts(){
    const A=window.EventBoxAuth;let cart=0,wish=0;
    try{if(A&&A.customerLoggedIn&&A.customerLoggedIn()){const u=A.current();cart=(A.getCart(u.id)||[]).reduce((n,i)=>n+(Math.max(1,Math.floor(Number(i.quantity)||1))),0);wish=(A.getWishlist(u.id)||[]).length;}}catch(_){}
+   cart=window.EloraCommerce?.snapshot?.count??cart;
    const set=(id,n,label)=>{const b=document.getElementById(id),s=b&&b.querySelector('.el-badge');if(!s)return;s.hidden=!n;s.textContent=n>99?'99+':String(n);b.setAttribute('aria-label',label+(n?' ('+n+')':''));};
    set('cartBtn',cart,'Cart');set('wishlistBtn',wish,'Wishlist');
   }
   counts();
   window.addEventListener('storage',counts);
+  window.addEventListener('elora:cart-changed',counts);
+  window.addEventListener('eventbox:data-changed',counts);
+  window.addEventListener('eventbox:session-changed',counts);
   document.addEventListener('click',()=>setTimeout(counts,300));
   setInterval(counts,4000);
 
@@ -117,31 +123,16 @@ window.EloraAttachmentMarkup=function(a){if(!a||!/^data:(image\/(png|jpeg|webp|g
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',enhance);else enhance();
 })();
 
-/* Dark mode: one floating toggle on every page; the choice is remembered per browser. */
+/* The shared token theme is loaded in the head; keep the familiar toggle placement. */
 (function(){
- 'use strict';
- const KEY='eb-theme',root=document.documentElement;
- let saved=null;try{saved=localStorage.getItem(KEY);}catch(e){}
- const css='html.eb-dark{filter:invert(.9) hue-rotate(180deg);background:#fff}'+
-  'html.eb-dark img,html.eb-dark video,html.eb-dark picture,html.eb-dark iframe,html.eb-dark canvas,html.eb-dark svg image,html.eb-dark .eb-dark-keep{filter:invert(1) hue-rotate(180deg)}'+
-  'html.eb-dark picture img{filter:none}'+
-  '.eb-theme-toggle{position:fixed;left:18px;bottom:18px;z-index:2147483000;width:46px;height:46px;border-radius:50%;border:1px solid rgba(0,0,0,.12);background:#fff;color:#6b1e2e;box-shadow:0 6px 18px rgba(0,0,0,.18);cursor:pointer;display:grid;place-items:center;font-size:20px;line-height:1;transition:transform .2s}'+
-  '.eb-theme-toggle:hover{transform:scale(1.08)}';
- const style=document.createElement('style');style.textContent=css;document.head.appendChild(style);
- function markBackgrounds(){
-  if(!root.classList.contains('eb-dark'))return;
-  document.querySelectorAll('body *:not(.eb-dark-keep)').forEach(n=>{const b=getComputedStyle(n).backgroundImage;if(b&&b.includes('url(')&&!n.querySelector('img'))n.classList.add('eb-dark-keep');});
+ let button;
+ function mount(){if(window.top!==window.self)return;if(document.querySelector('.eb-theme-toggle'))return;
+ button=document.createElement('button');button.type='button';button.className='eb-theme-toggle';
+ button.addEventListener('click',()=>window.EloraTheme?.toggle());document.body.append(button);
+ const sync=()=>{const dark=window.EloraTheme?.get()==='dark';button.textContent=dark?'☀':'☾';button.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');button.title=button.getAttribute('aria-label');button.setAttribute('aria-pressed',String(dark))};
+ sync();window.addEventListener('elora:theme-changed',sync);
  }
- function apply(dark){root.classList.toggle('eb-dark',dark);if(btn){btn.textContent=dark?'☀':'☾';btn.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');btn.title=btn.getAttribute('aria-label');}markBackgrounds();}
- let btn=null;
- apply(saved==='dark');
- function mount(){
-  if(window.top!==window.self){window.addEventListener('load',markBackgrounds);return;} // embedded pages use the parent page's buttons
-  btn=document.createElement('button');btn.type='button';btn.className='eb-theme-toggle';
-  btn.addEventListener('click',()=>{const dark=!root.classList.contains('eb-dark');try{localStorage.setItem(KEY,dark?'dark':'light');}catch(e){}apply(dark);});
-  document.body.appendChild(btn);apply(root.classList.contains('eb-dark'));
-  window.addEventListener('load',markBackgrounds);
- }
+ const style=document.createElement('style');style.textContent='.eb-theme-toggle{position:fixed;left:18px;bottom:18px;z-index:2147483000;width:46px;height:46px;border-radius:50%;border:1px solid rgba(0,0,0,.12);background:#fff;color:#6b1e2e;box-shadow:0 6px 18px rgba(0,0,0,.18);cursor:pointer;display:grid;place-items:center;font-size:20px;line-height:1;transition:transform .2s}.eb-theme-toggle:hover{transform:scale(1.08)}';document.head.append(style);
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
 })();
 
@@ -207,24 +198,28 @@ window.EloraAttachmentMarkup=function(a){if(!a||!/^data:(image\/(png|jpeg|webp|g
  function open(opts){
   const signedIn=window.EventBoxAuth&&(isCustomer?EventBoxAuth.customerLoggedIn?.():EventBoxAuth.current?.());
   if(!signedIn){location.href=isCustomer?'customer-login.html':'../../Customer/customer.html/customer-login.html';return;}
-  state={key:opts.key||'customerShopMessages',shopId:opts.shopId||null,threadId:opts.threadId||null,shopName:opts.shopName||'Shop',subject:opts.subject||''};
+  state={key:opts.key||'customerShopMessages',shopId:opts.shopId||null,threadId:opts.threadId||null,shopName:opts.shopName||'Shop',subject:opts.subject||'',product:opts.product||null,onClose:opts.onClose||null};
   if(!document.getElementById('eb-chat-css')){const s=document.createElement('style');s.id='eb-chat-css';s.textContent=css;document.head.appendChild(s);}
   panel?.remove();
   panel=document.createElement('section');panel.className='eb-chat';panel.setAttribute('role','dialog');panel.setAttribute('aria-label','Messages with '+state.shopName);
   panel.innerHTML=`<header><b>${esc(state.shopName)}</b><button type="button" aria-label="Close chat">×</button></header><div class="eb-chat-list" aria-live="polite"></div><p class="eb-chat-error" hidden></p><form><label class="shop-chat-attach" aria-label="Attach image or document" title="Attach image or document"><i class="fa-solid fa-paperclip" aria-hidden="true"></i><input type="file" class="shop-chat-file" aria-label="Attach image or document" accept="image/png,image/jpeg,image/webp,image/gif,application/pdf,text/plain,text/csv"></label><span class="shop-chat-preview"></span><textarea maxlength="2000" placeholder="Write a message…" aria-label="Message"></textarea><button type="submit">Send</button></form>`;
   document.body.appendChild(panel);panel.setAttribute('translate','no');if(localStorage.getItem('eb-lang')==='ar'){panel.dir='rtl';panel.querySelector('header b').textContent=state.key==='supportMessages'?'فريق إيلورا':state.shopName;panel.querySelector('header button').setAttribute('aria-label','إغلاق');panel.querySelector('textarea').placeholder='اكتب رسالة…';panel.querySelector('textarea').setAttribute('aria-label','الرسالة');panel.querySelector('[type=submit]').textContent='إرسال'}
-  panel.querySelector('header button').onclick=()=>{panel.remove();panel=null;};
+  const finish=()=>{const callback=state?.onClose;panel?.remove();panel=null;callback?.();};
+  panel.querySelector('header button').onclick=finish;
+  panel.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();finish();}if(e.key==='Tab'){e.stopPropagation();const nodes=[...panel.querySelectorAll('button,input,textarea,a')].filter(n=>!n.disabled&&n.getClientRects().length),first=nodes[0],last=nodes.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}}});
+  if(state.product){const context=document.createElement('div');context.className='eb-chat-product';const picture=document.createElement('img');picture.alt='';picture.style.cssText='width:48px;height:48px;object-fit:cover;border-radius:8px';try{const u=new URL(state.product.image,location.href);if(['http:','https:'].includes(u.protocol))picture.src=u.href;}catch(_){}const caption=document.createElement('a');caption.href='/Customer/customer.html/customer-product-details.html?id='+encodeURIComponent(state.product.id);caption.target='_blank';caption.rel='noopener';caption.textContent=state.product.name+' · '+Number(state.product.price).toFixed(2)+' JD';const remove=document.createElement('button');remove.type='button';remove.textContent='×';remove.setAttribute('aria-label','Remove product attachment');remove.onclick=()=>{state.product=null;context.remove();};context.style.cssText='display:flex;gap:10px;align-items:center;padding:10px;border-bottom:1px solid var(--eb-soft-gray)';context.append(picture,caption,remove);panel.querySelector('form').before(context);}
   const err=panel.querySelector('.eb-chat-error'),input=panel.querySelector('textarea');
+  if(opts.draftText)input.value=String(opts.draftText).slice(0,2000); // Editable draft only; Send remains a customer action.
   const fileInput=panel.querySelector('.shop-chat-file'),preview=panel.querySelector('.shop-chat-preview');fileInput.onchange=()=>{preview.replaceChildren();if(!fileInput.files[0])return;const name=document.createElement('span');name.textContent=fileInput.files[0].name;const remove=document.createElement('button');remove.type='button';remove.textContent='Remove';remove.onclick=()=>{fileInput.value='';preview.replaceChildren()};preview.append(name,remove)};
   let sending=false;panel.querySelector('form').onsubmit=async e=>{
    e.preventDefault();err.hidden=true;
-   const text=input.value.trim(),file=fileInput.files[0];if(sending||(!text&&!file))return;const send=panel.querySelector('[type=submit]');sending=true;if(send)send.disabled=true;let attachment;try{if(file){if(file.size>1024*1024||!['image/png','image/jpeg','image/webp','image/gif','application/pdf','text/plain','text/csv'].includes(file.type))throw Error('Choose an image, PDF, text or CSV under 1 MB.');attachment=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve({name:file.name,type:file.type,size:file.size,dataUrl:reader.result});reader.onerror=()=>reject(Error('Could not read attachment'));reader.readAsDataURL(file)})}}catch(error){err.textContent=error.message;err.hidden=false;sending=false;if(send)send.disabled=false;return;}
+   const draft=input.value.trim(),file=fileInput.files[0];if(sending||(!draft&&!file&&!state.product))return;const context=state.product;const text=[draft,context?'Product: '+context.name+' | '+Number(context.price).toFixed(2)+' JD\n'+new URL('/Customer/customer.html/customer-product-details.html?id='+encodeURIComponent(context.id),location.origin).href:''].filter(Boolean).join('\n\n');if(text.length>2000){err.textContent='Please shorten your message.';err.hidden=false;return;}const send=panel.querySelector('[type=submit]');sending=true;if(send)send.disabled=true;let attachment;try{if(file){if(file.size>1024*1024||!['image/png','image/jpeg','image/webp','image/gif','application/pdf','text/plain','text/csv'].includes(file.type))throw Error('Choose an image, PDF, text or CSV under 1 MB.');attachment=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve({name:file.name,type:file.type,size:file.size,dataUrl:reader.result});reader.onerror=()=>reject(Error('Could not read attachment'));reader.readAsDataURL(file)})}}catch(error){err.textContent=error.message;err.hidden=false;sending=false;if(send)send.disabled=false;return;}
    const l=list();let t=find(l);
-   const msg={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),sender:'customer',text,attachment,date:new Date().toISOString()};
+   const msg={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),sender:'customer',text,attachment,productId:context?.id,date:new Date().toISOString()};
    if(!t){t={id:'chat_'+Date.now().toString(36)+Math.random().toString(36).slice(2,8),shopOwnerId:state.shopId,shopName:state.shopName,subject:state.subject,unread:0,messages:[]};l.unshift(t);}
    t.messages=(t.messages||[]).concat(msg);
    try{if(!save(l))throw Error('Your message could not be sent.');}catch(error){err.textContent=error.message;err.hidden=false;sending=false;if(send)send.disabled=false;return;}
-   state.threadId=t.id;input.value='';fileInput.value='';preview.replaceChildren();sending=false;if(send)send.disabled=false;render();
+   state.threadId=t.id;state.product=null;panel.querySelector('.eb-chat-product')?.remove();input.value='';fileInput.value='';preview.replaceChildren();sending=false;if(send)send.disabled=false;render();
   };
   input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();panel.querySelector('form').requestSubmit();}});
   render();input.focus();

@@ -1,0 +1,21 @@
+Shop Owner profile and Admin pending sidebar counts — 2026-12-07
+
+Root causes
+- shopowner-profile.cshtml IDs differ from the shared business-profile controller's expected IDs. A missing form/message element stopped initialization before loadDetails.
+- Admin shell had bell notifications and application toasts but no pending application sidebar counter.
+
+Changed files
+- Web/wwwroot/shopOwner/shopowner.js/shopowner-business-profile.js: resolve both supported profile markup contracts, use canonical authenticated owner, create accessible feedback container when absent, use authoritative approval state, only confirm successful backend save, preserve values on failure.
+- Web/Areas/ShopOwner/Views/Pages/shopowner-profile.cshtml
+- Web/Areas/ShopOwner/Views/Pages/shopowner-business-profile.cshtml: cache version for shared controller.
+- Web/wwwroot/Admin/admin.js/admin-pending-badges.js: authorized server state refresh; Shop Owners and Coordinators pending badges; drafts excluded; updates on changes, focus, visibility and 15-second polling.
+- Web/wwwroot/Admin/admin.css/admin-shell.css: compact, RTL-compatible badge.
+- Web/Areas/Admin/Views/Pages/*.cshtml: load badge script and updated shared CSS.
+- tests/owner-profile-pending-badges.test.cjs
+
+PASS — five isolated Node regression tests using actual Razor markup: both profile routes load; confirmed save/reset; failed save preserves inputs; pending counts exclude drafts and clear after approval. These use synthetic unit fixtures only, not database records.
+PASS — dotnet build Web/EventBox.Web.csproj --no-restore -p:UseAppHost=false. Two existing unrelated warnings: CS0162 ClientStore, CS0219 unused hiwCelebrationImage.
+PASS — restarted local app; HTTP GET confirms runtime profile serves profile-load-2 and Admin dashboard includes pending-badges script.
+PASS — read-only SQL/EF probe: existing inspected provider onboarding completed, Approved; 3 application events; application notification for Admin and approval notification for ShopOwner; active admin count 1.
+SOURCE VERIFIED — UsersSync.cs projects ProviderProfiles into authenticated owner; bridge saves through authorized sync API and rejects failed persistence. No database schema changes or record edits for this task.
+NOT TESTED — authenticated visual profile, live sidebar badge, browser save/refresh. Chrome was receiving user input so automated interaction was stopped; requested manual Ctrl+F5 checks. SQL probe confirms persistence of existing application events, not a new profile edit.

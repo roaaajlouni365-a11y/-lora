@@ -19,7 +19,7 @@ public sealed class StateApiController(AccountService accounts, SyncService sync
 {
     /// <summary>Everything the current page needs from the database, keyed by the original storage key.</summary>
     [HttpGet("state")]
-    public async Task<IActionResult> State()
+    public async Task<IActionResult> State([FromQuery] bool pagedOrders = false)
     {
         var user = await CurrentUserAsync();
         IssueXsrfToken();
@@ -29,7 +29,7 @@ public sealed class StateApiController(AccountService accounts, SyncService sync
             ["authenticated"] = user != null,
             ["role"] = Area.Role,
             ["user"] = user == null ? null : UserJson(user),
-            ["keys"] = await KeysAsync(user),
+            ["keys"] = await Sync.StateAsync(Area, user, excludedKeys: pagedOrders && Area == EventBox.Web.Infrastructure.SiteAreas.Customer ? new HashSet<string> { "eb.orders" } : null),
             ["managed"] = Json.ToArray(Sync.Handlers.Select(h => new JsonObject { ["key"] = h.Key, ["prefix"] = h.IsPrefix })),
             // Every other key is stored in the database too, except these browser-only ones.
             ["browserOnly"] = new JsonArray(ClientStore.BrowserOnlyKeys.Select(k => (JsonNode?)JsonValue.Create(k)).ToArray()),

@@ -1,12 +1,14 @@
-/* Shared login for Customers, Shop Owners and Event Coordinators (Admins keep their own page).
-   The server checks the password once and signs the account in to its own area. */
+/* Unified login: each selected role uses its existing server authentication boundary. */
 (function () {
-    function token() {
-        const c = document.cookie.split("; ").find(x => x.startsWith("XSRF-TOKEN-Customer="));
+    function selectedRole(){return window.EloraUnifiedLogin?.role()||'Customer'}
+    function selectedArea(){return ({Customer:'Customer',ShopOwner:'shopOwner',EventCoordinator:'EventCoordinator',Admin:'Admin'})[selectedRole()]}
+    function token(role='Customer') {
+        const c = document.cookie.split("; ").find(x => x.startsWith("XSRF-TOKEN-"+role+"="));
         return c ? decodeURIComponent(c.split("=").slice(1).join("=")) : "";
     }
 
-    function customerContinue(user) {
+    async function customerContinue(user) {
+        try{await window.EloraCommerce?.merge();}catch(e){alert(e.message);location.assign('customer-cart.html');return;}
         const pending = EventBoxAuth.read("eb.pendingShopping", null);
         if (pending) {
             if (pending.kind === "cart") {
@@ -23,7 +25,7 @@
         }
         const back = EventBoxAuth.read("eb.pendingCustomerAction", null);
         EventBoxAuth.storageFor("eb.pendingCustomerAction").removeItem("eb.pendingCustomerAction");
-        location.assign(back?.returnUrl || "customer-home.html");
+        const target=new URL(back?.returnUrl||'customer-home.html',location.href);location.assign(target.origin===location.origin&&target.pathname.startsWith('/Customer/')?target.href:'customer-home.html');
     }
 
     /** Full paper reveal after a successful login (never longer than ~3.5 s, never blocks on errors). */
@@ -37,7 +39,7 @@
     }
 
     /* ---------- Fingerprint / Face ID (WebAuthn passkeys) ---------- */
-    const AREA = { Customer: "Customer", ShopOwner: "shopOwner", EventCoordinator: "EventCoordinator" };
+    const AREA = { Customer: "Customer", ShopOwner: "shopOwner", EventCoordinator: "EventCoordinator", Admin: "Admin" };
     const b64 = {
         toBuf: s => { s = s.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; return Uint8Array.from(atob(s), c => c.charCodeAt(0)).buffer; },
         fromBuf: b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "")
@@ -61,8 +63,11 @@
         return JSON.stringify(out);
     }
     async function post(url, body) {
+        const area = url.split('/')[1];
+        const role = Object.keys(AREA).find(key => AREA[key] === area) || selectedRole();
+        await fetch('/'+area+'/api/account/csrf', { credentials: 'same-origin', cache: 'no-store' });
         const r = await fetch(url, { method: "POST", credentials: "same-origin",
-            headers: { "Content-Type": "application/json", Accept: "application/json", "X-XSRF-TOKEN": token() }, body: JSON.stringify(body || {}) });
+            headers: { "Content-Type": "application/json", Accept: "application/json", "X-XSRF-TOKEN": token(role) }, body: JSON.stringify(body || {}) });
         if (r.status === 429) return { ok: false, message: "Too many attempts. Please wait a minute and try again." };
         return r.json().catch(() => ({ ok: false }));
     }
@@ -94,8 +99,13 @@
         form.dataset.bound = "1";
         const toggle = document.getElementById("togglePassword"), pass = document.getElementById("password");
         const errorBox = document.getElementById("loginError"), button = form.querySelector(".login-btn");
-        const showError = msg => { if (errorBox) { errorBox.textContent = msg; errorBox.hidden = false; } else alert(msg); };
-        if (toggle && pass) toggle.addEventListener("click", function () {
+        const setBusy = busy => {
+            button.disabled = busy;
+            form.setAttribute('aria-busy', String(busy));
+            document.querySelectorAll('[name="accountRole"], #language, #passkeyLogin').forEach(el => el.disabled = busy);
+        };
+        const showError = msg => { if(window.EloraUnifiedLogin?.language()==='ar'){const messages={"Enter your email and password.":"أدخل البريد الإلكتروني وكلمة المرور.","Invalid email or password.":"البريد الإلكتروني أو كلمة المرور غير صحيحة.","This account cannot sign in here. Use the sign-in page for its role.":"اختر نوع الحساب الصحيح من الخيارات أدناه.","Too many attempts. Please wait a minute and try again.":"محاولات كثيرة. انتظر دقيقة وحاول مجددًا.","We couldn't reach Élora. Check your connection and try again.":"تعذر الاتصال بإيلورا. تحقق من اتصالك وحاول مجددًا."};msg=messages[msg]||msg;} if (errorBox) { errorBox.textContent = msg; errorBox.hidden = false; } else alert(msg); };
+        if (!window.EloraUnifiedLogin && toggle && pass) toggle.addEventListener("click", function () {
             pass.type = pass.type === "password" ? "text" : "password";
             toggle.textContent = pass.type === "password" ? "Show" : "Hide";
         });
@@ -106,20 +116,23 @@
             const email = (document.getElementById("email") || {}).value || "", password = (pass || {}).value || "";
             if (!email.trim() || !password) { showError("Enter your email and password."); return; }
             if (!window.EventBoxAuth) { showError("The page is still loading. Refresh and try again."); return; }
-            button.disabled = true;
+            if(button.disabled)return;
+            setBusy(true);
             let data = null;
             try {
-                const r = await fetch("/Customer/api/account/login-any", {
+                await fetch('/'+selectedArea()+'/api/account/csrf',{credentials:'same-origin',cache:'no-store'});
+                const r = await fetch('/'+selectedArea()+'/api/account/login', {
                     method: "POST", credentials: "same-origin",
-                    headers: { "Content-Type": "application/json", Accept: "application/json", "X-XSRF-TOKEN": token() },
-                    body: JSON.stringify({ email: email.trim(), password })
+                    headers: { "Content-Type": "application/json", Accept: "application/json", "X-XSRF-TOKEN": token(selectedRole()) },
+                    body: JSON.stringify({ email: email.trim(), password,role:selectedRole(),rememberMe:!!document.getElementById("rememberMe")?.checked })
                 });
                 data = await r.json().catch(() => null);
+                if(data?.ok&&selectedRole()!=='Customer'){const defaults={ShopOwner:'shopowner-dashboard.html',EventCoordinator:'coordinator-dashboard.html',Admin:'admin-dashboard.html'},folders={ShopOwner:'shopowner.html',EventCoordinator:'coordinator.html',Admin:'admin.html'};const next=data.nextPage||defaults[selectedRole()];if(!/^[a-z0-9-]+\.html$/i.test(next))throw Error('Invalid sign-in destination');data.redirect='/'+selectedArea()+'/'+folders[selectedRole()]+'/'+next;data.role=selectedRole()}
                 if (r.status === 429) data = { ok: false, message: "Too many attempts. Please wait a minute and try again." };
             } catch (_) { data = null; }
-            if (!data) { button.disabled = false; showError("We couldn't reach Event Box. Check your connection and try again."); return; }
-            if (!data.ok) { button.disabled = false; showError(data.message || "Invalid email or password."); return; }
-            await offerPasskey(email.trim(), data.role || "Customer");
+            if (!data) { setBusy(false); showError("We couldn't reach Élora. Check your connection and try again."); return; }
+            if (!data.ok) { setBusy(false); showError(data.message || "Invalid email or password."); return; }
+            await offerPasskey(email.trim(), data.role || selectedRole());
             await finishLogin(data);
         });
 
@@ -137,16 +150,17 @@
             passBtn.hidden = false;
             passBtn.addEventListener("click", async function () {
                 if (errorBox) errorBox.hidden = true;
-                passBtn.disabled = button.disabled = true;
+                if (button.disabled) return;
+                setBusy(true);
                 try {
-                    const start = await post("/Customer/api/passkey/login-options");
+                    const start = await post('/'+selectedArea()+'/api/passkey/login-options');
                     if (!start.ok) throw new Error(start.message || "");
                     const cred = await navigator.credentials.get({ publicKey: requestOptions(start.options) });
-                    const data = await post("/Customer/api/passkey/login", { credential: credentialJson(cred), state: start.state });
+                    const data = await post('/'+selectedArea()+'/api/passkey/login', { credential: credentialJson(cred), state: start.state, role:selectedRole() });
                     if (!data.ok) throw new Error(data.message || "");
                     await finishLogin(data);
                 } catch (err) {
-                    passBtn.disabled = button.disabled = false;
+                    setBusy(false);
                     const cancelled = err && (err.name === "NotAllowedError" || err.name === "AbortError");
                     showError(cancelled ? "Fingerprint / Face ID was cancelled. Try again or use your password."
                         : (err && err.message) || "Fingerprint / Face ID isn't set up for this device yet. Log in with your password first.");

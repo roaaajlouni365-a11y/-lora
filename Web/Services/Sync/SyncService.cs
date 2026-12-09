@@ -19,11 +19,11 @@ public sealed class SyncService(AppDbContext db, IEnumerable<ISyncHandler> handl
     public IEnumerable<string> KeysFor(ApplicationUser? user) =>
         handlers.Select(h => h.IsPrefix ? (user == null ? null : h.Key + user.Id) : h.Key).Where(k => k != null)!;
 
-    public async Task<JsonObject> StateAsync(SiteArea area, ApplicationUser? user, IEnumerable<string>? onlyKeys = null)
+    public async Task<JsonObject> StateAsync(SiteArea area, ApplicationUser? user, IEnumerable<string>? onlyKeys = null, IReadOnlySet<string>? excludedKeys = null)
     {
         var ctx = new SyncContext(db, area, user);
         var result = new JsonObject();
-        foreach (var key in onlyKeys ?? KeysFor(user))
+        foreach (var key in (onlyKeys ?? KeysFor(user)).Where(k => excludedKeys == null || !excludedKeys.Contains(k)))
         {
             var handler = Find(key);
             if (handler != null) result[key] = await handler.ProjectAsync(ctx, key);
@@ -34,7 +34,7 @@ public sealed class SyncService(AppDbContext db, IEnumerable<ISyncHandler> handl
             var stored = new JsonObject();
             await store.ProjectAllAsync(ctx, stored);
             foreach (var (k, v) in stored.ToList())
-                if ((wanted == null || wanted.Contains(k)) && Find(k) == null) { stored.Remove(k); result[k] = v; }
+                if ((wanted == null || wanted.Contains(k)) && Find(k) == null && (excludedKeys == null || !excludedKeys.Contains(k))) { stored.Remove(k); result[k] = v; }
             if (wanted != null && user != null) foreach (var k in wanted.Where(k => Find(k) == null && ClientStore.Handles(k) && !result.ContainsKey(k))) result[k] = null;
         }
         return result;

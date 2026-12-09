@@ -91,17 +91,20 @@ document.addEventListener('DOMContentLoaded', () => {
     } catch (_) { return ''; }
   }
 
-  function submittedDocuments(user) {
-    const source = user.submittedDocuments ?? user.documents ?? user.supportingDocuments ?? [];
-    const records = Array.isArray(source) ? source : source ? [source] : [];
-    if (!records.length) return '<div class="documents-empty"><i class="fa-regular fa-folder-open" aria-hidden="true"></i><span>No supporting documents were submitted.</span></div>';
-    return `<div class="document-list">${records.map((record, index) => {
-      const item = typeof record === 'string' ? { name: `Document ${index + 1}`, value: record } : record || {};
-      const name = item.name || item.fileName || item.filename || `Document ${index + 1}`;
-      const raw = item.dataUrl || item.data || item.content || '';
-      const safeData = typeof raw === 'string' && /^data:(?:application\/pdf|image\/(?:png|jpeg|webp|gif));base64,[A-Za-z0-9+/=]+$/i.test(raw) ? raw : '';
-      return `<div class="document-item"><i class="fa-regular fa-file-lines" aria-hidden="true"></i><div><strong dir="auto">${esc(name)}</strong><small>${safeData ? 'Available in this browser session' : 'File preview is not available through the current secure document system.'}</small></div>${safeData ? `<a class="document-download" href="${safeData}" download="${esc(name)}" aria-label="Download ${esc(name)}"><i class="fa-solid fa-download"></i></a>` : '<span class="document-locked" title="Secure document viewer is not configured"><i class="fa-solid fa-lock"></i></span>'}</div>`;
-    }).join('')}</div>`;
+  function submittedDocuments() {
+    return '<div id="coordinatorDocuments" class="document-list" role="status">Loading supporting documents…</div>';
+  }
+  async function loadDocuments(user) {
+    const list=$('coordinatorDocuments');if(!list)return;
+    try {
+      const response=await fetch('/Admin/api/provider-documents?ownerId='+encodeURIComponent(user.id),{credentials:'same-origin',cache:'no-store'});
+      if(!response.ok)throw Error('Supporting documents could not be loaded.');
+      const data=await response.json();
+      if($('coordinatorDocuments')!==list)return;
+      list.replaceChildren();
+      if(!data.documents.length){list.textContent='No supporting documents were submitted.';return;}
+      for(const item of data.documents){const row=document.createElement('div'),name=document.createElement('strong'),link=document.createElement('a');row.className='document-item';name.textContent=item.name;link.textContent='Download document';link.href='/Admin/api/provider-documents/'+encodeURIComponent(item.id);link.target='_blank';link.rel='noopener noreferrer';row.append(name,link);list.append(row);}
+    }catch(error){if($('coordinatorDocuments')!==list)return;list.textContent=error.message+' ';const retry=document.createElement('button');retry.type='button';retry.textContent='Retry';retry.onclick=()=>loadDocuments(user);list.append(retry);}
   }
 
   function fixHeroImage(user) {
@@ -121,12 +124,14 @@ document.addEventListener('DOMContentLoaded', () => {
       : status === 'Pending'
         ? '<button class="modal-action approve-button" type="button" data-action="approve"><i class="fa-solid fa-check"></i>Approve &amp; List</button><button class="modal-action danger-button" type="button" data-action="reject"><i class="fa-solid fa-xmark"></i>Reject</button>'
         : '';
-    return `<div class="application-hero" dir="auto"><div class="hero-image">${image ? `<img src="${esc(image)}" alt="${esc(user.businessName || 'Business image')}">` : `<span class="image-placeholder"><span dir="auto">${esc(user.businessName || user.name || '')}</span><i class="fa-solid fa-leaf" aria-hidden="true"></i></span>`}</div><div class="hero-copy"><span class="eyebrow">EVENT COORDINATOR APPLICATION</span><h3>${esc(user.businessName || user.name || 'Coordinator')}</h3><p>${esc(user.name || 'Name not provided')}</p><div class="hero-badges">${statusBadge(status)}${directoryBadge(user)}</div></div></div>
-      <div class="detail-grid"><section class="detail-section"><h3><i class="fa-regular fa-building" aria-hidden="true"></i> Business Information</h3><dl><div><dt>Business name</dt><dd dir="auto">${esc(user.businessName || 'Not provided')}</dd></div><div><dt>City / location</dt><dd dir="auto">${esc(user.city || user.location || 'Not provided')}</dd></div><div class="detail-wide"><dt>Business description</dt><dd class="description-box" dir="auto">${esc(user.description || 'No business description was supplied.')}</dd></div>${socials.length ? `<div class="detail-wide"><dt>Links</dt><dd class="social-links">${socials.join('')}</dd></div>` : ''}</dl></section>
-      <section class="detail-section"><h3><i class="fa-regular fa-user" aria-hidden="true"></i> Coordinator Information</h3><dl><div><dt>Full name</dt><dd dir="auto">${esc(user.name || 'Not provided')}</dd></div><div><dt>Email</dt><dd><bdi dir="ltr">${user.email ? `<a href="mailto:${esc(user.email)}">${esc(user.email)}</a>` : 'Not provided'}</bdi></dd></div><div><dt>Phone</dt><dd><bdi dir="ltr">${user.phone ? `<a href="tel:${esc(user.phone)}">${esc(user.phone)}</a>` : 'Not provided'}</bdi></dd></div></dl></section>
-      <section class="detail-section portfolio-section"><h3><i class="fa-solid fa-briefcase" aria-hidden="true"></i> Public Profile and Portfolio</h3><p><strong>Specialization:</strong> ${esc(user.specialization || "Not provided")} &nbsp; <strong>Experience:</strong> ${esc(user.experience || "Not provided")}</p><p>${esc(user.description || "No business description")}</p><div class="coordinator-admin-portfolio">${(Array.isArray(user.portfolio)?user.portfolio:[]).map((item,index)=>item.kind === "video" ? `<video controls preload="metadata" src="${esc(item.src)}" aria-label="Portfolio video ${index+1}"></video>` : `<img loading="lazy" src="${safeImage(item.src)}" alt="${esc(item.name || "Coordinator portfolio photo")}">`).join("") || "No portfolio media submitted."}</div></section><section class="detail-section"><h3><i class="fa-solid fa-paperclip" aria-hidden="true"></i> Submitted Documents</h3>${submittedDocuments(user)}</section>
-      <section class="detail-section application-info"><h3><i class="fa-regular fa-calendar" aria-hidden="true"></i> Application Information</h3><dl><div><dt>Submitted</dt><dd><bdi dir="auto">${esc(formatDate(submittedAt(user), true))}</bdi></dd></div><div><dt>Application ID</dt><dd><bdi dir="ltr">${esc(user.providerApplicationId || user.id || 'Not available')}</bdi></dd></div><div><dt>Approval status</dt><dd>${statusBadge(status)}</dd></div><div><dt>Directory status</dt><dd>${user.listingStatus === 'Hidden' ? '<span class="listing-badge unlisted">Unlisted</span>' : status === 'Approved' ? '<span class="listing-badge listed">Listed</span>' : '<span class="listing-badge">Not listed</span>'}</dd></div>${status === 'Rejected' && user.rejectionReason ? `<div class="detail-wide"><dt>Rejection reason</dt><dd class="description-box" dir="auto">${esc(user.rejectionReason)}</dd></div>` : ''}</dl>${history.length ? `<details class="history-details"><summary>Decision history (${history.length})</summary><ol>${history.slice().reverse().map(entry => `<li><strong dir="auto">${esc(entry.type || entry.decision || 'Update')}</strong><span>${esc(formatDate(entry.timestamp, true))}</span>${entry.reason ? `<p dir="auto">${esc(entry.reason)}</p>` : ''}</li>`).join('')}</ol></details>` : ''}</section></div>
-      <div class="modal-feedback" id="modalFeedback" role="status" aria-live="polite" hidden></div><footer class="application-dialog-actions"><button class="modal-action secondary-action" type="button" data-close-modal>Close</button>${listingAction}</footer>`;
+    return `<p id="modalDescription" class="sr-only">Coordinator application information and review actions.</p><div class="application-summary" dir="auto"><div><span>Application For</span><strong>Event Coordinator</strong></div><div><span>Business Name</span><strong>${esc(user.businessName||'Not provided')}</strong></div><div><span>Coordinator</span><b><i class="fa-regular fa-user" aria-hidden="true"></i> ${esc(user.name||'Not provided')}</b></div><div><span>Status</span>${statusBadge(status)}</div><div><span>Submitted</span><b><i class="fa-regular fa-calendar" aria-hidden="true"></i> <bdi>${esc(formatDate(submittedAt(user),true))}</bdi></b></div></div>
+      <div class="detail-grid coordinator-review-grid"><div class="review-column">
+      <section class="detail-section"><h3><i class="fa-solid fa-store" aria-hidden="true"></i> Business Information</h3><dl><div><dt><i class="fa-regular fa-folder" aria-hidden="true"></i> Business Name</dt><dd dir="auto">${esc(user.businessName||'Not provided')}</dd></div><div><dt><i class="fa-solid fa-location-dot" aria-hidden="true"></i> City / Location</dt><dd dir="auto">${esc(user.city||user.location||'Not provided')}</dd></div><div class="detail-wide"><dt><i class="fa-regular fa-file-lines" aria-hidden="true"></i> Business Description</dt><dd class="description-box" dir="auto">${esc(user.description||'No business description was supplied.')}</dd></div>${socials.length?`<div class="detail-wide"><dt>Links</dt><dd class="social-links">${socials.join('')}</dd></div>`:''}</dl></section>
+      <section class="detail-section application-info"><h3><i class="fa-regular fa-clipboard" aria-hidden="true"></i> Application Information</h3><dl><div><dt><i class="fa-regular fa-calendar" aria-hidden="true"></i> Application ID</dt><dd><bdi>${esc(user.providerApplicationId||user.id||'Not available')}</bdi></dd></div><div><dt><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i> Directory Status</dt><dd>${user.listingStatus==='Hidden'?'Not Listed':status==='Approved'?'Listed':'Not Listed'}</dd></div>${status==='Rejected'&&user.rejectionReason?`<div class="detail-wide"><dt>Rejection reason</dt><dd class="description-box" dir="auto">${esc(user.rejectionReason)}</dd></div>`:''}</dl>${history.length?`<details class="history-details"><summary>Decision History (${history.length})</summary><ol>${history.slice().reverse().map(entry=>`<li><strong dir="auto">${esc(entry.type||entry.decision||'Update')}</strong><span>${esc(formatDate(entry.timestamp,true))}</span>${entry.reason?`<p dir="auto">${esc(entry.reason)}</p>`:''}</li>`).join('')}</ol></details>`:''}</section></div>
+      <div class="review-column"><section class="detail-section"><h3><i class="fa-regular fa-user" aria-hidden="true"></i> Coordinator Information</h3><dl><div><dt><i class="fa-regular fa-user" aria-hidden="true"></i> Full Name</dt><dd dir="auto">${esc(user.name||'Not provided')}</dd></div><div><dt><i class="fa-regular fa-envelope" aria-hidden="true"></i> Email</dt><dd><bdi>${user.email?`<a href="mailto:${esc(user.email)}">${esc(user.email)}</a>`:'Not provided'}</bdi></dd></div><div><dt><i class="fa-solid fa-phone" aria-hidden="true"></i> Phone</dt><dd><bdi>${user.phone?`<a href="tel:${esc(user.phone)}">${esc(user.phone)}</a>`:'Not provided'}</bdi></dd></div></dl></section>
+      <section class="detail-section portfolio-section"><h3><i class="fa-regular fa-star" aria-hidden="true"></i> Public Profile &amp; Portfolio</h3><dl><div><dt><i class="fa-regular fa-star" aria-hidden="true"></i> Specialization</dt><dd>${esc(user.specialization||'Not provided')}</dd></div><div><dt><i class="fa-solid fa-award" aria-hidden="true"></i> Experience</dt><dd>${esc(user.experience||'Not provided')}</dd></div><div><dt><i class="fa-regular fa-image" aria-hidden="true"></i> Portfolio</dt><dd class="coordinator-admin-portfolio">${(Array.isArray(user.portfolio)?user.portfolio:[]).map((item,index)=>item.kind==='video'?`<video controls preload="metadata" src="${safeImage(item.src)}" aria-label="Portfolio video ${index+1}"></video>`:`<img loading="lazy" src="${safeImage(item.src)}" alt="${esc(item.name||'Coordinator portfolio photo')}">`).join('')||'No portfolio media submitted.'}</dd></div></dl></section>
+      <section class="detail-section"><h3><i class="fa-solid fa-paperclip" aria-hidden="true"></i> Submitted Documents</h3>${submittedDocuments(user)}</section></div></div>
+      <section class="coordinator-rejection-editor" id="coordinatorRejectionEditor" aria-labelledby="coordinatorRejectionTitle" hidden><h3 id="coordinatorRejectionTitle">Reject application</h3><label for="coordinatorRejectionReason">Rejection reason <span aria-hidden="true">*</span></label><p id="coordinatorRejectionHelp">Explain the reason clearly. It will be shown to the coordinator.</p><textarea id="coordinatorRejectionReason" rows="3" maxlength="1000" required aria-describedby="coordinatorRejectionHelp coordinatorRejectionError"></textarea><p id="coordinatorRejectionError" class="rejection-field-error" role="alert" hidden></p><div class="rejection-editor-actions"><button class="modal-action danger-button" type="button" data-action="confirm-reject">Confirm rejection</button><button class="modal-action secondary-action" type="button" data-action="cancel-reject">Cancel</button></div></section><div class="modal-feedback" id="modalFeedback" role="status" aria-live="polite" hidden></div><footer class="application-dialog-actions"><button class="modal-action secondary-action" type="button" data-close-modal>Close</button>${listingAction}</footer>`;
   }
 
   function openDetails(id, trigger) {
@@ -135,7 +140,10 @@ document.addEventListener('DOMContentLoaded', () => {
     activeApplicationId = matches[0].id;
     if (trigger?.isConnected) returnFocus = trigger;
     else if (!returnFocus?.isConnected) returnFocus = search;
-    modalBody.innerHTML = detailMarkup(matches[0]); fixHeroImage(matches[0]);
+    dialog.querySelector(':scope > .application-dialog-actions')?.remove();
+    modalBody.innerHTML = detailMarkup(matches[0]);
+    dialog.append(modalBody.querySelector('.application-dialog-actions'));
+    fixHeroImage(matches[0]); loadDocuments(matches[0]);
     modal.hidden = false;
     document.body.classList.add('application-modal-open');
     $('closeApplicationModal').focus();
@@ -156,7 +164,14 @@ document.addEventListener('DOMContentLoaded', () => {
     target.hidden = false;
   }
 
-  function performDecision(action, button) {
+  function toggleRejectionEditor(open) {
+    const editor=$('coordinatorRejectionEditor');if(!editor)return;
+    editor.hidden=!open;dialog.querySelector('.application-dialog-actions')?.classList.toggle('rejection-editing',open);
+    $('coordinatorRejectionError').hidden=true;$('coordinatorRejectionReason').removeAttribute('aria-invalid');
+    if(open){$('modalFeedback').hidden=true;$('coordinatorRejectionReason').focus();}
+    else dialog.querySelector('[data-action="reject"]')?.focus();
+  }
+  function performDecision(action, button, submittedReason = null) {
     const activeAdmin = EventBoxAuth.current();
     if (!activeAdmin || activeAdmin.role !== 'Admin' || activeAdmin.accountAccessStatus !== 'Active' || activeAdmin.deletedAt) {
       modalMessage('An active Admin account is required to change coordinator applications.', 'error');
@@ -174,11 +189,9 @@ document.addEventListener('DOMContentLoaded', () => {
     let reason = '';
     if (action === 'approve' && !window.confirm(`Approve ${names} and list this coordinator in the Customer directory?`)) return;
     if (action === 'reject') {
-      if (!window.confirm(`Reject ${names}'s application?`)) return;
-      reason = window.prompt('Enter a rejection reason:', '');
-      if (reason === null) return;
-      reason = reason.trim();
-      if (!reason) { modalMessage('A rejection reason is required.', 'error'); return; }
+      if(submittedReason===null){toggleRejectionEditor(true);return;}
+      reason=String(submittedReason).trim();
+      if(!reason||reason.length>1000){const field=$('coordinatorRejectionReason'),error=$('coordinatorRejectionError');error.textContent=!reason?'A rejection reason is required.':'Use no more than 1,000 characters.';error.hidden=false;field.setAttribute('aria-invalid','true');field.focus();return;}
     }
     if (action === 'unlist' && !window.confirm(`Remove ${names} from the Customer directory? The approval will be preserved.`)) return;
     if (action === 'list' && !window.confirm(`List ${names} in the Customer directory again?`)) return;
@@ -260,7 +273,10 @@ document.addEventListener('DOMContentLoaded', () => {
   modal.addEventListener('click', event => {
     if (event.target.closest('[data-close-modal]')) { closeDetails(); return; }
     const action = event.target.closest('[data-action]');
-    if (action) performDecision(action.dataset.action, action);
+    if (!action || action.disabled) return;
+    if(action.dataset.action==='cancel-reject'){toggleRejectionEditor(false);return;}
+    if(action.dataset.action==='confirm-reject'){performDecision('reject',action,$('coordinatorRejectionReason').value);return;}
+    performDecision(action.dataset.action, action);
   });
   $('closeApplicationModal').addEventListener('click', closeDetails);
   document.addEventListener('keydown', event => {

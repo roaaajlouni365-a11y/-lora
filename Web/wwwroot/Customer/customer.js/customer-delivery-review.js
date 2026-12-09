@@ -73,6 +73,7 @@ function initializeDeliveryReview() {
   }
   trackingButton?.addEventListener('click', () => show(new URLSearchParams(location.search).get('id'), true));
   const refresh = () => { refreshButton(); if (!trackingButton && window.top === window) show(); };
+  window.addEventListener('elora:orders-page', refresh);
   window.addEventListener('focus', refresh);
   window.addEventListener('storage', refresh);
   window.addEventListener('eventbox:data-changed', refresh);

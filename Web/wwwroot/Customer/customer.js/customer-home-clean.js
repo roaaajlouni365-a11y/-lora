@@ -14,7 +14,7 @@ function render(){
  if(!section||!grid||!market)return;
  try{
   const shops=new Set(market.shops(true).map(s=>String(s.id)));
-  const products=market.products().filter(p=>p.id&&!p.isDemo&&['Gifts','Flowers','Cakes'].includes(p.category)&&market.catalogueVisible(p)&&shops.has(String(market.ownerFor(p)?.id))&&Number(p.stock)>0&&Number.isFinite(Number(p.price))&&Number(p.price)>=0).slice(0,4);
+  const products=market.products().filter(p=>p.id&&!p.isDemo&&market.productCategoryNames().includes(p.category)&&market.catalogueVisible(p)&&shops.has(String(market.ownerFor(p)?.id))&&Number(p.stock)>0&&Number.isFinite(Number(p.price))&&Number(p.price)>=0).slice(0,4);
   section.hidden=!products.length; grid.style.setProperty('--picked-count', String(products.length || 1));
   grid.innerHTML=products.map(p=>'<a class="home-picked-card" href="customer-product-details.html?id='+encodeURIComponent(p.id)+'"><div class="home-picked-image"><img src="'+escape(picture(p))+'" alt="'+escape(p.name)+'" loading="lazy"></div><span class="home-picked-category">'+escape(p.category)+'</span><h3>'+escape(p.name)+'</h3><div class="home-picked-bottom"><span>'+escape(Number(p.price).toFixed(2))+' JOD</span><span aria-hidden="true">↗</span></div></a>').join('');
   grid.querySelectorAll('img').forEach(image=>image.addEventListener('error',function(){this.onerror=null;this.src='../../Share/categories/gifts.jpg';},{once:true}));

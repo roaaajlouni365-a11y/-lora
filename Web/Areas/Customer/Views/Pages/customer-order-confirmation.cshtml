@@ -2,7 +2,8 @@
 <html lang="en">
 
 <head>
-<script src="../../js/eventbox-server-bridge.js?v=ns-1-b2"></script>
+<script src="/Share/elora-theme.js?v=midnight-2"></script>
+<script src="../../js/eventbox-server-bridge.js?v=marketplace-guest-6"></script>
 
     <meta charset="UTF-8">
 
@@ -26,9 +27,15 @@
 <link rel="stylesheet" href="../../Share/eventbox-brand.css?v=navcompact-20261202">
     <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="../customer.css/customer-navbar-unified.css?v=unified-20261202"></head>
+<link rel="stylesheet" href="../customer.css/customer-navbar-unified.css?v=unified-20261202"><link rel="stylesheet" href="/Customer/customer.css/customer-home-colors.css?v=20261207-1">
+<link rel="stylesheet" href="/Customer/customer.css/customer-commerce.css?v=marketplace-6">
+<link rel="stylesheet" href="/Customer/customer.css/customer-glass-surfaces.css?v=solid-home-2">
+<link rel="stylesheet" href="/Customer/customer.css/customer-owner-colors.css?v=light-sidebar-2">
+<link rel="stylesheet" href="/Customer/customer.css/customer-confirmation-reference.css?v=1">
+<link rel="stylesheet" href="/Share/elora-dark-theme.css?v=midnight-2">
+</head>
 
-<body>
+<body class="el-customer-glass el-confirmation-reference">
 
 @await Html.PartialAsync("~/Areas/Customer/Views/Shared/_CustomerNavbar.cshtml")
 
@@ -70,72 +77,14 @@
                 </span>
 
                 <strong id="orderNumber">
-                    EV-000000
+                    —
                 </strong>
+<button type="button" id="copyOrderNumber" aria-label="Copy order number" title="Copy order number"><i class="fa-regular fa-copy" aria-hidden="true"></i></button><span id="copyOrderFeedback" role="status" class="copy-feedback"></span>
 
             </div>
 
 
-            <!-- Order Information -->
-            <div class="order-info-grid">
-
-                <div class="order-info-item">
-
-                    <span>
-                        Customer
-                    </span>
-
-                    <strong id="pageCustomerName">
-                        -
-                    </strong>
-
-                </div>
-
-
-                <div class="order-info-item">
-
-                    <span>
-                        Payment Method
-                    </span>
-
-                    <strong id="paymentMethod">
-                        -
-                    </strong>
-
-                </div>
-
-
-                <div class="order-info-item">
-
-                    <span>
-                        Delivery City
-                    </span>
-
-                    <strong id="deliveryCity">
-                        -
-                    </strong>
-
-                </div>
-
-
-                <div class="order-info-item">
-
-                    <span>
-                        Order Status
-                    </span>
-
-                    <strong
-                        id="orderStatus"
-                        class="status"
-                    >
-                        Pending
-                    </strong>
-
-                </div>
-
-            </div>
-
-
+            <div class="confirmation-purchase">
             <!-- Ordered Products -->
             <div class="ordered-products">
 
@@ -199,18 +148,74 @@
             </div>
 
 
+            </div>
             <!-- Delivery Information -->
-            <div class="delivery-info">
-
-                <h2>
-                    Delivery Information
-                </h2>
+            <details class="delivery-info"><summary><i class="fa-solid fa-truck" aria-hidden="true"></i><span><strong>Delivery Information</strong><span id="deliveryPreview"></span></span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary><div class="delivery-expanded">
 
                 <p id="deliveryAddress">
                     -
-                </p>
+                </p></div></details>
+
+
+            <!-- Order Information -->
+            <div class="order-info-grid">
+
+                <div class="order-info-item">
+
+                    <span>
+                        Customer
+                    </span>
+
+                    <strong id="pageCustomerName">
+                        -
+                    </strong>
+
+                </div>
+
+
+                <div class="order-info-item">
+
+                    <span>
+                        Payment Method
+                    </span>
+
+                    <strong id="paymentMethod">
+                        -
+                    </strong>
+
+                </div>
+
+
+                <div class="order-info-item">
+
+                    <span>
+                        Delivery City
+                    </span>
+
+                    <strong id="deliveryCity">
+                        -
+                    </strong>
+
+                </div>
+
+
+                <div class="order-info-item">
+
+                    <span>
+                        Order Status
+                    </span>
+
+                    <strong
+                        id="orderStatus"
+                        class="status"
+                    >
+                        Pending
+                    </strong>
+
+                </div>
 
             </div>
+
 
 
             <!-- Buttons -->
@@ -222,21 +227,21 @@
                     id="trackOrderBtn"
                     hidden
                 >
-                    Track This Order
+                    <i class="fa-solid fa-truck" aria-hidden="true"></i> Track Order
                 </a>
 
                 <a
                     href="customer-home.html"
                     class="home-btn"
                 >
-                    Back to Home
+                    <i class="fa-solid fa-house" aria-hidden="true"></i> Back to Home
                 </a>
 
                 <a
                     href="customer-categories.html"
                     class="shopping-btn"
                 >
-                    Continue Shopping
+                    <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i> Continue Shopping
                 </a>
 
             </div>
@@ -251,11 +256,13 @@
 
 
 
-<script src="../../js/eventbox-core.js?v=billing-1"></script>
-<script src="../../js/eventbox-marketplace.js?v=1-b2"></script>
-<script src="../../js/eventbox-transactions.js?v=booking-2-b2"></script>
-<script src="../customer.js/customer-order-confirmation.js?v=nav-unified-20261202"></script>
-<script src="../../js/eventbox-brand.js?v=navcompact-20261202"></script>
+<script src="../../js/eventbox-core.js?v=marketplace-guest-6"></script>
+<script src="/Share/eventbox-categories.js?v=chocolate-3"></script>
+<script src="../../js/eventbox-marketplace.js?v=chocolate-1"></script>
+<script src="../../js/eventbox-transactions.js?v=marketplace-guest-6"></script>
+<script src="/Customer/customer.js/customer-commerce.js?v=chocolate-1"></script>
+<script src="../customer.js/customer-order-confirmation.js?v=reference-4"></script>
+<script src="../../js/eventbox-brand.js?v=midnight-2"></script>
 </body>
 
 </html>

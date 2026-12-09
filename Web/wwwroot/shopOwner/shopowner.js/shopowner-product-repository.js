@@ -78,6 +78,11 @@
         if ('price' in patch && (patch.price == null || String(patch.price).trim() === '' || !Number.isFinite(Number(patch.price)) || Number(patch.price) < 0)) fail('Enter a valid non-negative price.');
         return {...patch};
     }
+    function allowedCategories(expectedOwner) {
+        const owner = account(expectedOwner);
+        if (!window.EventBoxCategories?.approvedForShop) fail('Category verification is unavailable. Reload before saving.');
+        return window.EventBoxCategories.approvedForShop(owner);
+    }
     function adjustStock(record, amount, owner, reason) {
         const next = {...record}, value = quantity(amount);
         if (record.stockAdjustmentHistory !== undefined && !Array.isArray(record.stockAdjustmentHistory)) fail('Existing stock history needs review. It has not been overwritten.');
@@ -91,15 +96,27 @@
         next.stockAdjustmentHistory = [...(record.stockAdjustmentHistory || []), {previous, quantity:value, reason, actorId:owner.id, timestamp:new Date().toISOString()}];
         return next;
     }
-    function commit(records, expectedOwner) {
+    function commit(records, expectedOwner, change) {
         account(expectedOwner);
         try { localStorage.setItem(KEY, JSON.stringify(records)); }
-        catch (_) { fail('Unable to save products. Browser storage may be full or unavailable. Your saved products have not been intentionally replaced.'); }
-        window.dispatchEvent(new CustomEvent('eventbox:shop-products-changed'));
+        catch (error) { fail(error.message || 'Unable to save this product. Your saved products were preserved.'); }
+        const detail = {ownerId: expectedOwner, ...change};
+        // Each window has its own server-backed in-memory snapshot. A storage event
+        // cannot refresh the list behind an iframe editor.
+        try {
+            const host = window.top;
+            const parentOwner = host !== window && host?.EventBoxAuth?.current();
+            if (parentOwner?.role === 'ShopOwner' && String(parentOwner.id) === String(expectedOwner) && host.EloraServerState?.accept) {
+                host.EloraServerState.accept({[KEY]: read()}); // Re-read the canonical server response, not the submitted draft.
+                host.dispatchEvent(new host.CustomEvent('eventbox:shop-products-changed', {detail}));
+            }
+        } catch (error) { console.warn('The saved product could not refresh its parent list.', error); }
+        window.dispatchEvent(new CustomEvent('eventbox:shop-products-changed', {detail}));
     }
     function create(fields, amount, expectedOwner) {
         const owner = account(expectedOwner), records = read(), patch = validatePatch(fields);
         if (!patch.name || !patch.category || patch.price == null) fail('Name, category and price are required.');
+        if (!allowedCategories(owner.id).includes(patch.category)) fail('Choose one of your approved business activities.');
         const providerId = key(owner.providerId) || key(owner.id);
         const identity = {providerId, shopOwnerId:owner.id};
         if (!belongsTo(identity, owner)) fail('A unique store identity could not be verified. Nothing was saved.');
@@ -109,17 +126,18 @@
         const now = new Date().toISOString();
         const product = adjustStock({...patch, id, ...identity, providerName:owner.businessName || owner.shopName || owner.name, createdAt:now, updatedAt:now}, amount, owner, 'Product created');
         records.push(product);
-        commit(records, owner.id);
+        commit(records, owner.id, {action:'created', productId:id});
         return product;
     }
     function update(id, fields, options, expectedOwner) {
         const owner = account(expectedOwner), records = read(), index = locate(records, id, owner);
         const patch = validatePatch(fields);
+        if (!allowedCategories(owner.id).includes(patch.category ?? records[index].category)) fail('This product category is not approved for your shop. Contact Admin for review.');
         let product = {...records[index], ...patch};
         if (options && Object.prototype.hasOwnProperty.call(options, 'stock')) product = adjustStock(product, options.stock, owner, options.reason || 'Shop Owner stock adjustment');
         product.updatedAt = new Date().toISOString();
         records[index] = product;
-        commit(records, owner.id);
+        commit(records, owner.id, {action:'updated', productId:id});
         return product;
     }
     function archived(product) { return product.archived===true || Boolean(product.archivedAt || product.deletedAt) || ['Archived','Deleted'].includes(product.status); }
@@ -137,5 +155,5 @@
     function view(record) {
         return {...record, id:recordId(record), name:record.name ?? record.productName ?? 'Unnamed Product', category:record.category ?? record.categoryName ?? 'Gifts', price:record.price ?? record.productPrice ?? 0, stock:stock(record), image:record.image ?? record.imageUrl ?? '🎁'};
     }
-    window.EventBoxShopProducts = Object.freeze({account, list, get, create, update, remove, restore, archived, stock, view});
+    window.EventBoxShopProducts = Object.freeze({account, allowedCategories, list, get, create, update, remove, restore, archived, stock, view});
 })(window);

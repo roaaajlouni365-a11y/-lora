@@ -15,7 +15,8 @@ public static class UserProjector
         "subscriptionStatus", "subscriptionExpiresAt", "subscriptionId", "subscriptionPlanId", "deletedAt", "providerId",
         "providerApplicationId", "applicationHistory", "applicationStage", "onboardingCompleted", "onboardingCompletedAt",
         "applicationSubmittedAt", "createdAt", "statusReason", "rejectionReason", "passwordOnboardingStatus",
-        "approvedAt", "approvedBy", "listingStatus", "adminNote", "customerAuthVersion"
+        "approvedAt", "approvedBy", "listingStatus", "adminNote", "customerAuthVersion",
+        "requestedProductCategories", "approvedProductCategories", "additionalProductCategories"
     };
 
     static readonly string[] PublicProfileKeys =
@@ -43,6 +44,11 @@ public static class UserProjector
         if (u.RejectionReason != null) o["rejectionReason"] = u.RejectionReason;
         o["createdAt"] = Json.Iso(u.CreatedAt);
         if (u.ProviderProfile is { } p) Provider(o, p, includePrivate: true);
+        if (u.AppRole == AppRoles.ShopOwner)
+        {
+            o[ProviderProductCategories.ApprovedKey] = new JsonArray(ProviderProductCategories.Approved(u).Select(v => (JsonNode?)JsonValue.Create(v)).ToArray());
+            o[ProviderProductCategories.RequestedKey] = new JsonArray(ProviderProductCategories.Requested(u).Select(v => (JsonNode?)JsonValue.Create(v)).ToArray());
+        }
         if (history != null)
         {
             var list = new JsonArray();
@@ -128,7 +134,12 @@ public static class UserProjector
         if (u.ProviderProfile is { } p)
         {
             if (incoming.FirstStr("businessName", "shopName") is { } bn && bn.Length <= 160) p.BusinessName = bn;
-            if (incoming.ContainsKey("businessCategory") || incoming.ContainsKey("category")) p.BusinessCategory = incoming.FirstStr("businessCategory", "category") ?? p.BusinessCategory;
+            if (incoming.ContainsKey("businessCategory") || incoming.ContainsKey("category"))
+            {
+                var category = incoming.FirstStr("businessCategory", "category") ?? p.BusinessCategory;
+                SyncHelpers.Require(u.AppRole != AppRoles.ShopOwner || !p.OnboardingCompleted && u.AccountApprovalStatus != "Approved" || string.Equals(category, p.BusinessCategory, StringComparison.OrdinalIgnoreCase), "Submitted business activities cannot be changed from your profile. Contact support for review.");
+                p.BusinessCategory = category;
+            }
             if (incoming.ContainsKey("specialization")) p.Specialization = incoming.Str("specialization", 80);
             if (incoming.ContainsKey("city")) p.City = incoming.Str("city", 80);
             if (incoming.ContainsKey("location")) p.Location = incoming.Str("location", 300);
@@ -250,10 +261,12 @@ public sealed class UsersSync(UserManager<ApplicationUser> users, NotificationSe
             if (approval != null && approval != target.AccountApprovalStatus && target.ProviderProfile is { } profile)
             {
                 SyncHelpers.Require(approval is "Approved" or "Rejected" or "Pending", "Invalid approval status.");
+                SyncHelpers.Require(target.AccountApprovalStatus == "Pending" && approval is "Approved" or "Rejected", "Only pending applications can be approved or rejected. Manage an approved store through suspension or reactivation.");
+                SyncHelpers.Require(approval != "Approved" || target.AppRole != AppRoles.ShopOwner || profile.OnboardingCompleted, "The Shop Owner must submit business onboarding before approval.");
                 target.AccountApprovalStatus = approval;
                 target.RejectionReason = approval == "Rejected" ? o.Str("rejectionReason", 1000) : null;
                 profile.ApplicationStage = approval == "Approved" ? "Approved" : approval == "Rejected" ? "Rejected" : profile.ApplicationStage;
-                if (approval == "Approved") { profile.ApprovedAt = DateTime.UtcNow; profile.ApprovedById = ctx.UserId; }
+                if (approval == "Approved") { profile.ApprovedAt = DateTime.UtcNow; profile.ApprovedById = ctx.UserId; if (target.AppRole == AppRoles.ShopOwner) ProviderProductCategories.Approve(target); }
                 var entry = new ProviderApplicationEvent { UserId = target.Id, Type = approval, ActorId = ctx.UserId, Note = target.RejectionReason, ClientId = Json.NewId("application_event") };
                 db.ProviderApplicationEvents.Add(entry);
                 if (approval is "Approved" or "Rejected")

@@ -15,6 +15,6 @@ AI gift recommendations use the existing Ollama integration. Configure the local
 - `Web/`: MVC application, APIs, EF Core models and migrations, and current web assets.
 - `ui/`: frontend component build sources.
 - `tests/` and `docs/`: existing tests and project notes.
-- Role folders at the repository root retain the original frontend source; use the MVC application for backend-backed functionality.
+- `tests/fixtures/legacy-ui/`: historical frontend fixtures used only by legacy tests. The sole active application is `Web/`.
 
 Local accounts, private runtime data, outgoing mail, database files and build artifacts are excluded from version control. SQL Server records are not included in this repository. Some historical notes describe earlier development stages.

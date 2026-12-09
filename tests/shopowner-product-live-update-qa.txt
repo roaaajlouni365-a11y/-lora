@@ -1,0 +1,28 @@
+2026-12-07 — Shop Owner product list refresh after save
+
+Root cause: the server bridge stores business snapshots in each window's memory. The editor iframe received the confirmed SQL response and dispatched its change event locally. The parent product list received neither that snapshot nor the event; no persistent-storage change exists to trigger a storage event.
+
+Implementation:
+- After a successful repository commit, re-read the canonical server response and accept it into the parent window's existing EloraServerState bridge.
+- Dispatch the existing shop-products-changed event to the parent, only when its authenticated account is the same Shop Owner.
+- The existing list renderer updates cards/table, counters, categories and pagination without reload. New additions start on page 1; search/category/status/sort remain selected.
+- Failed commits publish no success event and do not change the parent snapshot.
+- Back/Cancel close behavior preserved; database/API/authentication unchanged.
+
+Modified files:
+Web/wwwroot/shopOwner/shopowner.js/shopowner-product-repository.js
+Web/wwwroot/shopOwner/shopowner.js/shopowner-products.js
+Web/Areas/ShopOwner/Views/Pages/shopowner-products.cshtml
+Web/Areas/ShopOwner/Views/Pages/shopowner-add-product.cshtml
+Web/wwwroot/Admin/admin.js/admin-popup-host.js
+Web/Areas/Admin/Views/Pages/admin-product-details.cshtml
+tests/shopowner-product-live-update.test.cjs
+tests/shopowner-product-live-update-qa.txt
+
+Tests:
+PASS: targeted regression initially reproduced the missing parent update; now all 4 pass: confirmed create, confirmed edit, failed save, different parent account.
+PASS: 4 product dialog Back/Cancel regression tests.
+PASS: dotnet build, 0 errors; existing unrelated CS0162/CS0219 warnings.
+PASS: syntax checks of changed JS.
+NOT TESTED: authenticated product create/edit/save/refresh against SQL Server in this turn. Manual Shop Owner login requested; no test business records created or existing records changed.
+When a search/category/status filter excludes the new product, the filter remains in effect intentionally; the underlying list and total counts still update.

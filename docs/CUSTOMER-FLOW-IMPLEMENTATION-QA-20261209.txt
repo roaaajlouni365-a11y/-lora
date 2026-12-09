@@ -1,0 +1,124 @@
+ELORA — CUSTOMER UI, ORDER MANAGEMENT AND PAYMENT FLOW
+Implementation and QA report — 9 December 2026 (Asia/Amman)
+Project: C:\Users\user\Desktop\EventBox-Final-Merged\EventBox
+
+1. ISSUES AND ROOT CAUSES
+- The shared account sidebar imposed a viewport max-height with overflow:auto. This created an actual nested scrolling region. Spacing and fixed utility buttons also competed with navigation labels.
+- Profile rules from multiple stylesheets applied different padding to disabled and editable fields. A native empty date input exposed browser-dependent placeholder formatting in the read-only profile.
+- My Orders downloaded the whole customer history through the bootstrap state, then filtered/rendered it in JavaScript. Existing status buttons duplicated the dropdown and offered no server paging.
+- The generic history popup used the in-memory order list and omitted parts of delivery/totals. It could synthesize a created/current-status entry instead of limiting the timeline to recorded history.
+- Checkout had a separate delivery calculation instead of using the cart API snapshot. It did not proactively block unavailable snapshot lines. A successful checkout intent remained in sessionStorage and could interfere with a later identical purchase.
+- Order payment-method strings were not allowlisted. An order request ID had a unique DB index but concurrent retries were not serialized before lookup.
+- Repeated Stripe checkout requests created separate pending payment rows/sessions. A return URL could display success when the order was still unpaid, and the confirmation UI trusted the payment query string.
+- COD already existed and began Unpaid. There was no dedicated, audited cash-collection confirmation flow.
+
+2. IMPLEMENTED UI AND SHARED LAYOUT
+- Shared sidebar now has no max-height and overflow:visible. Links and logout remain present. Desktop can scroll naturally when height is insufficient. The mobile drawer retains close, Escape, focus and navigation behavior without an internal scroll container.
+- Compact shared navigation spacing, consistent content gap, and utility-control placement clear of sidebar labels.
+- Profile labels, icons, fields and disabled values use consistent heights and internal padding. Empty DOB displays a localized Not provided value; saved DOB uses Intl formatting for English/Arabic. Editing still uses the original ISO/native date input, validation and saving workflow.
+- My Orders now has search (order ID/product/shop), order status, payment status, from/to dates, sort, reset, real result count and SQL-backed pagination at six orders per page. Page resets on control changes; out-of-range pages clamp after updates.
+- One compact card per order, containing all its products. Order and payment badges remain distinct. Track/cancel/pay actions are driven by server-derived eligibility.
+- Details modal fetches one owned order from the API. It displays actual product quantities/prices, subtotal, delivery fee, final total, delivery details, method/status and recorded order/fulfillment history. It does not invent timeline events or discounts.
+- Loading, empty, no results, API/network failure and retry states included. Cancellation uses an inline required reason and explicit confirmation; opening/dismissing it does not mutate the order.
+- Burgundy/cream palette, solid surfaces, navbar, route names and existing sidebar links preserved. No glass/decorative artwork added.
+
+3. BACKEND / API CHANGES
+- GET /Customer/api/orders
+  Query: search, status, payment, from, to, sort, page. Fixed pageSize=6.
+  Supported sorts: newest (default), oldest, total-low, total-high.
+  Response includes only the selected page plus total/allCount/page/pages and available persisted statuses.
+  SQL applies customer ownership, search, filters and ordering BEFORE Skip/Take.
+- GET /Customer/api/orders/{id}
+  Returns one order only if owned by the active Customer. Includes server-derived canCancel/canPay flags.
+- My Orders bootstrap calls state?pagedOrders=true and excludes eb.orders; its live refresh also excludes that full-history key. Other pages retain their existing bootstrap contracts.
+- Existing cancellation endpoint accepts ?paged=true for a small mutation reply rather than sending the entire history back to this page.
+- POST /Admin/api/orders/{id}/collect-cash
+  Active Admin only, normal antiforgery protection, required confirmation/reference up to 400 characters.
+  Only Delivered, Unpaid, Cash on Delivery orders qualify. Repeated confirmation of an already-paid COD order returns without creating another payment.
+  Records a JOD cash Payment and COD_COLLECTED audit entry; does not change fulfillment/order status.
+- Order creation allowlists Card/Cash on Delivery, starts Unpaid, ignores submitted payment status and computes prices/stock/totals on the backend.
+- Public checkout creation now requires a nonempty requestId (max 100 characters); the existing checkout already supplies one. Direct callers must supply a stable ID for retries.
+- SQL application lock serializes checkout by customer before idempotency lookup; existing unique index and order/inventory transaction retained.
+- Added bounded status-note/tracking/cancellation-reason checks and explicit active-Customer check on cancellation service.
+- Stripe order attempts serialize pending-attempt selection, reuse a valid open session, and persist the idempotency key BEFORE contacting Stripe. Unknown network outcomes retain that same key instead of starting a fresh attempt. Verified expired sessions can be replaced. Paid/refunded/captured orders cannot start another payment.
+- Stripe confirmation serializes order payment updates and still checks provider session reference, amount, currency and paid status. Return/confirmation UI cannot claim success from a query-string value alone.
+- Checkout uses the same cart API totals/fee and blocks unavailable or over-stock selections. Request intent remains on failure and is removed only after a confirmed successful order response, permitting later legitimate identical purchases.
+
+4. BUSINESS RULES / DATABASE
+- No schema changes or migrations. Reused Order, Payment, AuditLog, status history, stock movements and existing unique request-key indexes.
+- No existing order/payment/product was deleted, cancelled or marked paid during QA. The live profile was saved with its current values to verify the save path. Guest-cart lifecycle tests used isolated temporary guest-cart records and cleaned only those records.
+- COD collection is intentionally restricted to Admin AFTER Delivered; Shop Owners retain fulfillment actions and read-only payment information for their own items.
+- Multi-shop scoping and the existing flat delivery rule are retained.
+- There is no persisted order-discount field or implemented automatic order-refund policy in the audited workflow. No fictional discount, automatic refund or new refund permission was introduced. Cancelling an already-paid order preserves its payment record/status; any refund requires a separately authorized financial workflow/policy.
+- Authentication, per-area cookies, customer ownership, role checks and antiforgery protection remain enforced.
+- No commit, push, merge, branch switch or migration was performed.
+
+5. MODIFIED / ADDED FILES (relative to project root)
+Shared/profile:
+ Web/Areas/Customer/Views/Shared/_CustomerNavbar.cshtml (asset cache version only)
+ Web/wwwroot/Customer/customer.js/customer-navbar-unified.js
+ Web/wwwroot/Customer/customer.js/customer-account-shell.js
+ Web/wwwroot/Customer/customer.css/customer-account-shell.css
+ Web/wwwroot/Customer/customer.css/customer-account-glass.css (solid profile styling retained; no glass added)
+ Web/wwwroot/Customer/customer.js/customer-profile.js
+ Web/Areas/Customer/Views/Pages/customer-profile.cshtml
+ Web/Areas/Customer/Views/Pages/customer-bookings.cshtml (shared style cache version)
+Orders:
+ Web/Areas/Customer/Views/Pages/customer-orders.cshtml
+ Web/wwwroot/Customer/customer.js/customer-orders-paged.js (new)
+ Web/wwwroot/Customer/customer.css/customer-orders-paged.css (new)
+ Web/wwwroot/Customer/customer.js/customer-delivery-review.js
+ Web/Services/CustomerOrdersQueryService.cs (new)
+ Web/Controllers/Api/OrdersApiController.cs
+ Web/Controllers/Api/StateApiController.cs
+ Web/Services/Sync/SyncService.cs
+ Web/wwwroot/js/eventbox-server-bridge.js
+Checkout/payments:
+ Web/Services/OrderService.cs
+ Web/Services/Payments/PaymentService.cs
+ Web/Controllers/Api/PaymentsApiController.cs
+ Web/Data/Entities/Billing.cs (corrected stale documentation only)
+ Web/wwwroot/Customer/customer.js/customer-checkout.js
+ Web/Areas/Customer/Views/Pages/customer-checkout.cshtml
+ Web/wwwroot/Customer/customer.js/customer-order-confirmation.js
+ Web/Areas/Customer/Views/Pages/customer-order-confirmation.cshtml
+ Web/wwwroot/Admin/admin.js/admin-cash-collection.js (new)
+ Web/Areas/Admin/Views/Pages/admin-orders.cshtml
+Verification:
+ tests/customer-flow-tests/CustomerFlowTests.csproj (new)
+ tests/customer-flow-tests/Program.cs (new)
+ tests/customer-flow-http.test.cjs (new)
+ tests/checkout-reference.test.cjs (extended)
+
+6. TESTS AND ACTUAL RESULTS
+A. dotnet build Web/EventBox.Web.csproj --no-restore -p:UseAppHost=false
+ PASS, zero errors. Two pre-existing warnings: CS0162 in ClientStore.cs and CS0219 in customer-how-it-works.cshtml.
+B. dotnet run --project tests/customer-flow-tests/CustomerFlowTests.csproj -p:UseAppHost=false
+ PASS: 50 backend assertions. Includes pure policy checks and read-only tests against existing SQL orders: ownership, result counts, six-order bound, order/product/shop search, status/payment/date combinations, SQL sorting, empty results, page clamping, persisted totals/history, role-scoped DTOs, already-paid and COD payment guards, unknown Stripe session, invalid method and unauthorized cash collection. No charge or cash confirmation executed.
+C. node --test tests/checkout-reference.test.cjs tests/customer-cart-regression.test.cjs tests/guest-cart-http.test.cjs tests/customer-flow-http.test.cjs
+ PASS: 23 tests. Unit fixtures test UI locks/validation/payment branches, authoritative cart totals, unavailable lines and failed loading. Real local HTTP tests verify private cart behavior, SQL prices/stock, canonical merging, guest isolation/concurrency, CSRF, anonymous order API rejection, forbidden cash-collection routes, paged bootstrap and unrecognized Stripe return. After the final checkout-intent correction its nine targeted tests were rerun and passed.
+D. Browser checks using the signed-in Customer's real account
+ PASS: sidebar overflow=visible/max-height=none, all 12 navigation links and logout retained; natural page scroll instead of internal sidebar scroll.
+ PASS: search by actual order ID, combined filtering/no results, reset and price sorting. SQL tests separately exercised product/shop search.
+ PASS: details show stored quantities and totals, separate Order/Payment state and recorded timeline. Cancellation form opened and dismissed with Keep order; no real order cancelled.
+ PASS: profile edit/save using the existing values, reload/read-only date placeholder and field padding.
+ PASS: English/Arabic RTL and dark-mode display; Arabic payment filter retains its canonical English value for the API.
+ PASS: responsive Orders/Profile layout at an actually measured 390px viewport, document width 375px (no horizontal overflow); mobile account drawer has no internal overflow/max-height.
+ PASS: API unavailable state and Retry recovery verified by intentionally stopping/restarting the local app. Intentional connection failures were expected during this check.
+ PASS: final fresh Orders browser tab reported no console errors.
+ Checkout retained actual 25 JOD subtotal + 3 JOD delivery = 28 JOD in the reviewed real cart. No payment/order submitted in the live browser.
+
+7. REMAINING MANUAL QA / LIMITATIONS — NOT CLAIMED COMPLETE
+- Largest existing customer account has FOUR orders. SQL paging/Take(6), totals and page clamping were verified, but a real page-two browser journey needs a dedicated QA account with at least seven orders. No fake production orders were inserted to manufacture that case.
+- No end-to-end Stripe charge, live webhook success, provider timeout/restart stress run, real COD order creation/collection or actual paid-order cancellation/refund was executed. These require a dedicated test environment and authorized operator. SQL/policy/unit/authorization checks are not substitutes for those financial end-to-end tests.
+- The new Admin cash-collection control was syntax/build/auth tested; a signed-in Admin collection and financial persistence check remains manual. Owner/Admin payment DTO scoping was read-only tested; their full browser journeys remain manual.
+- Profile save with current values succeeded. Testing changed dates/personal values and cross-browser native date-picker locale should use a dedicated QA profile; the read-only date renderer is explicitly localized by website language.
+- Automatic refunds were absent from the existing order workflow. A business decision and separate gateway/admin implementation are needed if automatic refunds are desired; none was silently invented here.
+- Existing unrelated repository modifications were preserved. No claim is made that every unrelated page/workflow was exhaustively retested.
+
+8. MANUAL QA CHECKLIST
+- Dedicated customer with 7+ orders: assert six unique order cards on page one, remaining items on page two, accurate filtered counts, reset-to-one and clamping after status changes.
+- Stripe test environment: complete one authorized test checkout; verify provider-confirmed Paid only, unchanged JOD total/currency conversion, failure/cancel/retry behavior, session reuse and one inventory reservation per checkout request ID.
+- Dedicated COD order: confirm creation as Unpaid; advancing fulfillment alone must not mark Paid. After actual/test cash collection, authorized Admin confirms with reference. Repeat should not duplicate payment/audit records. Other roles must remain forbidden.
+- Exercise cancellation only on disposable QA orders and verify stock restoration once. Verify paid cancellation does not imply an unimplemented refund.
+- Edit a QA profile's optional DOB/city/gender, save/reload, cancel edits, and check English/Arabic plus native picker behavior in the user's Chrome/OS.

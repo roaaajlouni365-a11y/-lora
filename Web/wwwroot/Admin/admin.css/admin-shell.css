@@ -127,3 +127,7 @@ html body aside.sidebar nav a.nav-item.active i{color:var(--eb-sb-ink)!important
 html body aside.sidebar .logout-btn{height:45px!important;padding:13px!important;border:.8px solid var(--eb-sb-border)!important;border-radius:10px!important;background:var(--eb-sb-hover)!important;color:var(--eb-sb-icon)!important;font:400 14px "DM Sans",Arial,sans-serif!important}
 @media(min-width:901px){html body aside.sidebar .logo span{line-height:1!important}}
 .sidebar .support-unread{min-width:20px;padding:3px 6px;border-radius:20px;text-align:center;font-size:11px;background:var(--eb-soft-blush);color:var(--eb-text-primary)}.sidebar .support-unread[hidden]{display:none!important}
+
+.admin-application-notice{position:relative;display:grid;gap:8px;margin-block:0 20px;max-width:100%;padding:20px 46px 20px 20px;background:var(--eb-card-bg);color:var(--eb-text-primary);border:1px solid var(--eb-soft-gray);border-radius:12px;box-shadow:0 8px 24px color-mix(in srgb,var(--eb-primary-pink) 12%,transparent)}.admin-application-notice[hidden]{display:none}.admin-application-notice a{color:var(--eb-primary-pink);text-decoration:underline}.admin-application-notice button{position:absolute;inset-inline-end:10px;top:8px;border:0;background:transparent;color:inherit;font-size:24px;cursor:pointer}
+
+.sidebar .admin-pending-count{margin-inline-start:auto;flex:none;padding:2px 7px;border-radius:20px;background:var(--admin-home-burgundy,var(--accent));color:var(--admin-home-white,#fff);font-size:11px;line-height:1.5}.sidebar .admin-pending-count[hidden]{display:none!important}

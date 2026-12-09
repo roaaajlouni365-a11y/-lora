@@ -4,7 +4,7 @@
    Frontend Demo
 ========================================== */
 
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", async function () {
 
     const form = document.getElementById("checkoutForm");
     const placeOrderBtn = document.getElementById("placeOrderBtn");
@@ -18,12 +18,50 @@ document.addEventListener("DOMContentLoaded", function () {
     let placingOrder = false;
     const checkoutCustomer = window.EventBoxAuth?.current();
     if (!window.EventBoxAuth?.customerLoggedIn()) { window.location.href = 'customer-login.html'; return; }
-    function checkoutCart() { return EventBoxAuth.getCart(checkoutCustomer.id); }
+    function checkoutCart() { return window.EloraCommerce?.snapshot?.items || EventBoxAuth.getCart(checkoutCustomer.id); }
 
     if (!form || !placeOrderBtn || !checkoutItems) {
         console.error("Checkout HTML elements are missing.");
         return;
     }
+
+    // Use the same server-priced snapshot and fee as Cart before enabling checkout.
+    if (window.EloraCommerce) {
+        form.addEventListener('submit', event => event.preventDefault());
+        placeOrderBtn.disabled = true;
+        placeOrderBtn.textContent = 'Loading cart…';
+        const snapshot = await window.EloraCommerce.ready;
+        if (!snapshot) {
+            checkoutItems.textContent = 'Your cart could not be loaded. Return to Cart or refresh the page.';
+            placeOrderBtn.textContent = 'Place Order';
+            return;
+        }
+        placeOrderBtn.textContent = 'Place Order';
+    }
+    const feedback = document.createElement('p');
+    feedback.id = 'checkoutFeedback';
+    feedback.className = 'checkout-feedback';
+    feedback.setAttribute('role', 'alert');
+    feedback.hidden = true;
+    placeOrderBtn.before(feedback);
+    form.addEventListener('input', event => {
+        event.target.removeAttribute('aria-invalid');
+        feedback.hidden = true;
+    });
+    // Populate only empty fields from the authenticated customer's existing profile.
+    for (const [id, value] of Object.entries({fullName: checkoutCustomer.fullName || checkoutCustomer.name, phone: checkoutCustomer.phone || checkoutCustomer.phoneNumber, email: checkoutCustomer.email})) {
+        const input = document.getElementById(id);
+        if (input && !input.value && value) input.value = value;
+    }
+    function updatePaymentDetails() {
+        form.querySelectorAll('.payment-option').forEach(option => {
+            const input = option.querySelector('input');
+            const note = option.querySelector('span');
+            if (note) note.hidden = !input.checked;
+        });
+    }
+    form.querySelectorAll('input[name="paymentMethod"]').forEach(input => input.addEventListener('change', updatePaymentDetails));
+    updatePaymentDetails();
 
     // Use our custom validation so the button can
     // display clear messages for missing fields.
@@ -48,7 +86,11 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function showError(message, field = null) {
-        alert(message);
+        const feedback = document.getElementById('checkoutFeedback');
+        feedback.textContent = message;
+        feedback.hidden = false;
+        form.querySelectorAll('[aria-invalid="true"]').forEach(el => el.removeAttribute('aria-invalid'));
+        if (field) field.setAttribute('aria-invalid', 'true');
 
         if (field) {
             field.focus();
@@ -72,6 +114,8 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function calculateTotals(cart) {
+        const snapshot = window.EloraCommerce?.snapshot;
+        if (snapshot) return { subtotal: Number(snapshot.subtotal), delivery: Number(snapshot.delivery), total: Number(snapshot.total) };
         let subtotal = 0;
 
         cart.forEach(item => {
@@ -113,7 +157,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
         checkoutItems.innerHTML = "";
 
-        placeOrderBtn.disabled = cart.length === 0;
+        placeOrderBtn.disabled = cart.length === 0 || cart.some(item => item.available === false || (item.stock != null && Number(item.quantity) > Number(item.stock)));
+        if (cart.some(item => item.available === false || (item.stock != null && Number(item.quantity) > Number(item.stock)))) showError("Review unavailable items or quantities in Cart before checkout.");
 
         if (cart.length === 0) {
             checkoutItems.textContent = "Your cart is empty.";
@@ -168,7 +213,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 safePrice(item.price) *
                 safeQuantity(item.quantity);
 
-            price.textContent = itemTotal + " JD";
+            price.textContent = itemTotal.toFixed(2) + " JOD";
 
             itemBox.append(imageBox, info, price);
             checkoutItems.appendChild(itemBox);
@@ -178,17 +223,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (subtotalElement) {
             subtotalElement.textContent =
-                totals.subtotal + " JD";
+                totals.subtotal.toFixed(2) + " JOD";
         }
 
         if (deliveryElement) {
             deliveryElement.textContent =
-                totals.delivery + " JD";
+                totals.delivery.toFixed(2) + " JOD";
         }
 
         if (totalElement) {
             totalElement.textContent =
-                totals.total + " JD";
+                totals.total.toFixed(2) + " JOD";
         }
     }
 
@@ -212,6 +257,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         event.preventDefault();
         if (placingOrder) return;
+        feedback.hidden = true;
         const active = EventBoxAuth.current();
         if (!EventBoxAuth.customerLoggedIn() || String(active?.id) !== String(checkoutCustomer.id)) { showError('Your account session changed. Reload checkout before placing an order.'); return; }
         const cart = checkoutCart();
@@ -221,6 +267,7 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
+        if (cart.some(item => item.available === false || (item.stock != null && Number(item.quantity) > Number(item.stock)))) { showError("Review unavailable items or quantities in Cart before checkout."); return; }
         const requiredFields = [
             ["fullName", "Full Name"],
             ["phone", "Phone Number"],
@@ -338,6 +385,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         placingOrder = true;
         placeOrderBtn.disabled = true;
+        placeOrderBtn.textContent = "Processing…";
         let result;
         try {
             const signature=JSON.stringify(cart);let intent;try{intent=JSON.parse(sessionStorage.getItem('eb.checkoutIntent.v1'));}catch(_){}if(!intent||intent.customerId!==checkoutCustomer.id||intent.signature!==signature){intent={customerId:checkoutCustomer.id,signature,id:EventBoxAuth.id('checkout')};sessionStorage.setItem('eb.checkoutIntent.v1',JSON.stringify(intent));}
@@ -350,15 +398,20 @@ document.addEventListener("DOMContentLoaded", function () {
         } catch (error) {
             placingOrder = false;
             placeOrderBtn.disabled = false;
+            placeOrderBtn.textContent = "Place Order";
             showError('Could not save the order. Your cart has not been intentionally cleared. Please reload and check My Orders before retrying.');
             return;
         }
         if (!result?.ok) {
             placingOrder = false;
             placeOrderBtn.disabled = false;
+            placeOrderBtn.textContent = "Place Order";
             showError(result?.message || 'Could not save the order. Please try again.');
             return;
         }
+        // The backend confirmed this intent. A later, identical purchase needs a new key;
+        // failed/unknown responses retain the key so retries still resolve to the same order.
+        try { sessionStorage.removeItem('eb.checkoutIntent.v1'); } catch (_) {}
         // A confirmation-page convenience pointer; failure here must not create another order.
         try { localStorage.setItem('lastOrder', JSON.stringify(result.order)); } catch (_) {}
         if (order.paymentMethod === "Card") {
@@ -387,6 +440,15 @@ document.addEventListener("DOMContentLoaded", function () {
                 : "Pay securely by card on Stripe's payment page.";
         }
         if (cardInput) cardInput.disabled = !cardPaymentEnabled;
+        updatePaymentDetails();
+    }).catch(function () {
+        const cardInput = form.querySelector('input[name="paymentMethod"][value="Card"]');
+        if (cardInput) {
+            cardInput.disabled = true;
+            const note = cardInput.closest("label").querySelector("span");
+            if (note) note.textContent = "Card payment could not be loaded. Please try again later.";
+        }
+        updatePaymentDetails();
     });
 
     /* ======================================
@@ -399,3 +461,26 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 
+// Keep checkout labels deterministic in RTL, including async Stripe and validation text.
+(function () {
+    if (localStorage.getItem('eb-lang') !== 'ar') return;
+    document.addEventListener('DOMContentLoaded', () => {
+        const main = document.querySelector('.checkout-page');
+        main.dir = 'rtl'; main.lang = 'ar'; main.setAttribute('translate', 'no');
+        const words = {'Loading cart…':'جارٍ تحميل السلة…','Review unavailable items or quantities in Cart before checkout.':'راجع المنتجات غير المتاحة أو الكميات في السلة قبل إتمام الطلب.','Your cart could not be loaded. Return to Cart or refresh the page.':'تعذر تحميل السلة. عد إلى السلة أو أعد تحميل الصفحة.','Checkout':'إتمام الطلب','Review your details and place your order.':'راجع معلوماتك وأكمل طلبك.','Contact Information':'معلومات التواصل','Full Name':'الاسم الكامل','Phone Number':'رقم الهاتف','Email Address':'البريد الإلكتروني','Delivery Information':'معلومات التوصيل','City':'المدينة','Area':'المنطقة','Full Address':'العنوان الكامل','Delivery Notes':'ملاحظات التوصيل','(Optional)':'(اختياري)','Select City':'اختر المدينة','Amman':'عمّان','Irbid':'إربد','Zarqa':'الزرقاء','Other':'أخرى','Payment Method':'طريقة الدفع','Cash on Delivery':'الدفع عند الاستلام','Pay when your order arrives.':'ادفع عند استلام طلبك.','Card Payment (Stripe)':'الدفع بالبطاقة (Stripe)','Order Summary':'ملخص الطلب','Subtotal':'المجموع الفرعي','Delivery':'رسوم التوصيل','Total':'الإجمالي','Place Order':'تأكيد الطلب','Processing…':'جارٍ المعالجة…','← Back to Cart':'العودة إلى السلة →','Your cart is empty.':'سلتك فارغة.','Please enter a valid email address.':'يرجى إدخال بريد إلكتروني صحيح.','Please enter a valid phone number.':'يرجى إدخال رقم هاتف صحيح.','Please select a payment method.':'يرجى اختيار طريقة الدفع.','Card payment is not available yet.':'الدفع بالبطاقة غير متاح حالياً.','Pay securely by card on Stripe\'s payment page.':'ادفع بأمان على صفحة Stripe.','Enter your full name':'أدخل اسمك الكامل','Enter your area':'أدخل المنطقة','Street, building number...':'الشارع ورقم المبنى...','Any additional delivery instructions...':'أي تعليمات إضافية للتوصيل...'};
+        function translate() {
+            const walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);
+            while (walker.nextNode()) {
+                const node = walker.currentNode;
+                if (node.parentElement.closest('script,textarea,.checkout-item-info h3')) continue;
+                const value = node.nodeValue.trim(); let text = words[value];
+                if (!text && value.startsWith('Quantity: ')) text = 'الكمية: ' + value.slice(10);
+                if (!text && value.startsWith('Please complete: ')) text = 'يرجى إكمال: ' + (words[value.slice(17)] || value.slice(17));
+                if (!text && value.startsWith("Pay securely by card on Stripe's page. Charged in ")) text = value.replace("Pay securely by card on Stripe's page. Charged in ", 'ادفع بأمان عبر Stripe. المبلغ بعملة ').replace('(1 JD =', '(1 دينار =');
+                if (text && text !== value) node.nodeValue = node.nodeValue.replace(value, text);
+            }
+            main.querySelectorAll('[placeholder]').forEach(el => {const value=el.getAttribute('placeholder');if(words[value])el.setAttribute('placeholder',words[value]);});
+        }
+        translate(); new MutationObserver(translate).observe(main, {childList:true,characterData:true,subtree:true});
+    });
+})();

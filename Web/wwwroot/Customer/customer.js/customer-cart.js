@@ -1,84 +1,15 @@
-// Canonical customer cart. Package components remain real products for stock and shop fulfillment.
-(function () {
-  const auth = window.EventBoxAuth;
-  const user = auth.customerLoggedIn() ? auth.current() : null;
-  if (!user) { auth.requireCustomer('customer-cart.html'); return; }
-  const $ = id => document.getElementById(id);
-  const container = $('cartItems');
-  const lineKey = item => JSON.stringify([String(item.id), item.variantId || null, item.options || {}, item.customization || {}, item.productSourceKey || null]);
-  const text = (tag, value, className) => { const element = document.createElement(tag); element.textContent = String(value); if (className) element.className = className; return element; };
-  const button = (label, action, item, className) => { const element = text('button', label, className); element.type = 'button'; element.dataset.action = action; element.dataset.line = lineKey(item); return element; };
-  function current() {
-    if (!auth.customerLoggedIn() || String(auth.current()?.id) !== String(user.id)) { alert('Your account changed. Reload the cart.'); return false; }
-    return true;
-  }
-  function render() {
-    if (!current()) return;
-    const cart = auth.getCart(user.id);
-    container.replaceChildren();
-    let count = 0, subtotal = 0;
-    const shownPackages = new Set();
-    for (const item of cart) {
-      const packageId = item.options?.packageId;
-      if (packageId && !shownPackages.has(packageId)) {
-        shownPackages.add(packageId);
-        const heading = document.createElement('div');
-        heading.className = 'cart-package-heading';
-        heading.append(text('strong', item.options.packageName || 'Ready Package'), text('span', 'Your selected products'));
-        container.append(heading);
-        count += Number(item.quantity) || 0;
-      } else if (!packageId) count += Number(item.quantity) || 0;
-      const row = document.createElement('div'); row.className = 'cart-item';
-      if (packageId) row.classList.add('cart-package-item');
-      const box = document.createElement('div'); box.className = 'cart-item-image';
-      if (typeof item.image === 'string') { const image = document.createElement('img'); image.src = item.image; image.alt = item.name || 'Product'; image.style.cssText = 'width:100%;height:100%;object-fit:cover'; box.append(image); }
-      const info = document.createElement('div'); info.className = 'cart-item-info';
-      info.append(text('h3', item.name || 'Product'));
-      if (packageId) info.append(text('small', `${item.options.packagePart || 'Package item'}${item.options.variantName ? ' · ' + item.options.variantName : ''}${item.options.preferredColor ? ' · Preferred color: ' + item.options.preferredColor + ' (request)' : ''}`, 'cart-package-part'));
-      info.append(text('div', Number(item.price).toFixed(2) + ' JD', 'cart-item-price'));
-      const controls = document.createElement('div'); controls.className = 'cart-quantity';
-      controls.append(button('−', 'decrease', item, 'decrease-btn'), text('span', item.quantity), button('+', 'increase', item, 'increase-btn'));
-      info.append(controls);
-      const actions = document.createElement('div'); actions.className = 'cart-item-actions';
-      actions.append(text('strong', (Number(item.price) * Number(item.quantity)).toFixed(2) + ' JD', 'item-total'), button(packageId ? 'Remove package' : 'Remove', 'remove', item, 'remove-btn'));
-      row.append(box, info, actions); container.append(row);
-      subtotal += (Number(item.price) || 0) * (Number(item.quantity) || 0);
-    }
-    $('emptyCart').style.display = cart.length ? 'none' : 'block';
-    $('cartItemCount').textContent = count + (count === 1 ? ' Item' : ' Items');
-    $('checkoutBtn').disabled = !cart.length;
-    const delivery = cart.length ? 3 : 0;
-    $('subtotal').textContent = subtotal.toFixed(2) + ' JD';
-    $('delivery').textContent = delivery.toFixed(2) + ' JD';
-    $('total').textContent = (subtotal + delivery).toFixed(2) + ' JD';
-  }
-  container.addEventListener('click', event => {
-    const control = event.target.closest('button[data-action]');
-    if (!control || !current()) return;
-    const cart = auth.getCart(user.id);
-    const indices = cart.flatMap((item, index) => lineKey(item) === control.dataset.line ? [index] : []);
-    if (indices.length !== 1) { alert('The cart changed. Refresh before editing this line.'); render(); return; }
-    const item = cart[indices[0]];
-    const group = item.options?.packageId ? cart.filter(line => line.options?.packageId === item.options.packageId) : [item];
-    if (control.dataset.action === 'remove') {
-      const remaining = cart.filter(line => !group.includes(line));
-      if (auth.saveCart(user.id, remaining)) render();
-      return;
-    }
-    const next = Number(item.quantity) + (control.dataset.action === 'increase' ? 1 : -1);
-    if (next < 1) return;
-    if (control.dataset.action === 'increase') {
-      const proposed = cart.map(line => group.includes(line) ? { ...line, quantity: next } : line);
-      for (const line of group) {
-        const candidate = proposed[cart.indexOf(line)];
-        const result = EventBoxTransactions.validateCartQuantity(candidate, next, proposed);
-        if (!result.ok) { alert(result.message); return; }
-      }
-    }
-    group.forEach(line => { line.quantity = next; });
-    if (auth.saveCart(user.id, cart)) render();
-  });
-  $('checkoutBtn').addEventListener('click', () => { if (current() && auth.getCart(user.id).length) location.href = 'customer-checkout.html'; });
-  for (const event of ['storage', 'eventbox:data-changed', 'focus']) window.addEventListener(event, render);
-  render();
+/* The cart remains public; checkout stays authenticated and server validated. */
+(function(){'use strict';const C=window.EloraCommerce,$=id=>document.getElementById(id),host=$('cartItems');let busy=false;const ar=document.documentElement.lang==='ar',t=(en,arabic)=>ar?arabic:en;
+const text=(tag,value,cls)=>{const n=document.createElement(tag);n.textContent=value;if(cls)n.className=cls;return n;};
+const pendingGuest=document.createElement('section');pendingGuest.className='cart-pending-guest';host.before(pendingGuest);
+const feedback=document.createElement('p');feedback.setAttribute('role','alert');feedback.className='cart-feedback';host.before(feedback);
+function render(){const data=C.snapshot;if(!data)return;renderPending(data);host.replaceChildren();const shown=new Set();for(const item of data.items){const packageId=item.options?.packageId;if(packageId&&!shown.has(packageId)){shown.add(packageId);const header=text('div',item.options.packageName||'Ready Package','cart-package-heading');host.append(header);}const row=document.createElement('div');row.className='cart-item';const photo=document.createElement('div');photo.className='cart-item-image';const image=document.createElement('img');image.src=item.image||'';image.alt=item.name;image.style.cssText='width:100%;height:100%;object-fit:cover';image.onerror=()=>{photo.textContent='Image unavailable';};photo.append(image);const info=text('div','','cart-item-info');const link=document.createElement('a');link.href='customer-product-details.html?id='+encodeURIComponent(item.id);link.append(text('h3',item.name));info.append(link);if(item.description)info.append(text('p',item.description,'cart-item-description'));const options=Object.entries(item.options||{}).filter(([k,v])=>!['variantId','label','packageId','packageName','packagePart'].includes(k)&&typeof v!=='object').map(([k,v])=>k+': '+v);if(item.variantName)options.unshift(item.variantName);if(item.options?.packagePart)options.unshift(item.options.packagePart);if(options.length)info.append(text('small',options.join(' · ')));info.append(text('div',C.money(item.price),'cart-item-price'));if(!item.available)info.append(text('p','Unavailable — remove this item before checkout.','cart-unavailable'));const quantity=text('div','','cart-quantity');for(const [label,action]of [['−','decrease'],['+','increase']]){const b=text('button',label,action==='decrease'?'decrease-btn':'increase-btn');b.type='button';b.dataset.action=action;b.dataset.key=item.key;b.setAttribute('aria-label',(action==='increase'?t('Increase quantity of','زيادة كمية'):t('Decrease quantity of','تقليل كمية'))+' '+item.name);b.disabled=busy||!item.available||(action==='decrease'&&item.quantity<=1)||(action==='increase'&&item.quantity>=item.stock);if(action==='increase')quantity.append(text('span',item.quantity));quantity.append(b);}const actions=text('div','','cart-item-actions');actions.append(text('strong',C.money(item.price*item.quantity),'item-total'));const remove=text('button',packageId?'Remove package':'Remove','remove-btn');remove.type='button';remove.dataset.action='remove';remove.dataset.key=item.key;remove.disabled=busy;remove.setAttribute('aria-label',(packageId?t('Remove package','إزالة الباقة'):t('Remove','إزالة'))+' '+item.name);remove.title=remove.getAttribute('aria-label');remove.innerHTML='<i class="fa-regular fa-trash-can" aria-hidden="true"></i>';actions.append(remove);row.append(photo,info,quantity,actions);host.append(row);}
+$('emptyCart').style.display=data.items.length?'none':'block';$('cartItemCount').textContent='('+data.count+')';$('cartCountDescription').textContent=t('You have '+data.count+' '+(data.count===1?'item':'items')+' in your cart.','لديك '+data.count+' من المنتجات في سلتك.');$('cartSubtotalLabel').textContent=t('Subtotal ('+data.count+' '+(data.count===1?'item':'items')+')','المجموع الفرعي ('+data.count+')');$('clearCartBtn').disabled=busy||!data.items.length;$('confirmClearCart').disabled=$('cancelClearCart').disabled=busy;$('subtotal').textContent=C.money(data.subtotal);$('delivery').textContent=C.money(data.delivery);$('total').textContent=C.money(data.total);$('checkoutBtn').disabled=busy||!!data.pendingGuest?.items.length||!data.items.length||data.items.some(x=>!x.available||x.quantity>x.stock);const checkout=$('checkoutBtn');checkout.replaceChildren();const icon=text('i','','fa-regular fa-credit-card');icon.setAttribute('aria-hidden','true');const arrow=text('i','','fa-solid fa-arrow-right');arrow.setAttribute('aria-hidden','true');checkout.append(icon,text('span',data.authenticated?t('Proceed to Checkout','إتمام الشراء'):t('Sign in to Checkout','سجّل الدخول لإتمام الشراء')),arrow);}
+function renderPending(data){pendingGuest.replaceChildren();const items=data.pendingGuest?.items||[];pendingGuest.hidden=!items.length;if(!items.length)return;pendingGuest.append(text('h2','Review your guest cart'),text('p','These items are safely saved separately. Adjust any stock conflicts, then merge them into your account cart.'));for(const item of items){const row=text('div','','cart-pending-line');row.append(text('strong',item.name),text('span','Guest quantity: '+item.quantity+' · '+C.money(item.price)));const account=data.items.filter(x=>x.id===item.id).reduce((n,x)=>n+x.quantity,0);if(account+item.quantity>item.stock)row.append(text('small','Stock conflict: '+account+' already in your account cart; '+item.stock+' available in total.'));for(const [label,action] of [['−','decrease'],['+','increase'],['Remove guest item','remove']]){const b=text('button',label);b.type='button';b.dataset.guestAction=action;b.dataset.key=item.key;b.disabled=busy||(action==='decrease'&&item.quantity<=1)||(action==='increase'&&item.quantity>=item.stock);row.append(b);}pendingGuest.append(row);}const merge=text('button',busy?'Saving…':'Merge Guest Cart','btn-primary');merge.type='button';merge.dataset.guestAction='merge';merge.disabled=busy;pendingGuest.append(merge);}
+pendingGuest.addEventListener('click',async e=>{const b=e.target.closest('[data-guest-action]');if(!b||busy)return;const action=b.dataset.guestAction;const item=C.snapshot.pendingGuest?.items.find(x=>x.key===b.dataset.key);busy=true;feedback.textContent='';render();try{if(action==='merge'){await C.merge();C.announce('Guest cart merged successfully.');}else if(item)await C.changeGuest(action==='remove'?'remove':'set',item.key,item.quantity+(action==='increase'?1:-1));}catch(error){feedback.textContent=error.message;}finally{busy=false;render();}});
+host.addEventListener('click',async e=>{const b=e.target.closest('[data-action]');if(!b||busy)return;const line=C.snapshot.items.find(x=>x.key===b.dataset.key);if(!line)return;busy=true;feedback.textContent='';render();try{await C.change(b.dataset.action==='remove'?'remove':'set',line.key,line.quantity+(b.dataset.action==='increase'?1:-1));}catch(error){feedback.textContent=error.message;}finally{busy=false;render();}});
+$('clearCartBtn').addEventListener('click',()=>{if(busy||!C.snapshot?.items.length)return;$('clearCartConfirmation').hidden=false;$('confirmClearCart').focus();});
+$('cancelClearCart').addEventListener('click',()=>{if(busy)return;$('clearCartConfirmation').hidden=true;$('clearCartBtn').focus();});
+$('confirmClearCart').addEventListener('click',async()=>{if(busy||!C.snapshot?.items.length)return;busy=true;feedback.textContent='';render();try{await C.change('clear');$('clearCartConfirmation').hidden=true;C.announce(t('Cart cleared.','تم إفراغ السلة.'));}catch(error){feedback.textContent=error.message;}finally{busy=false;render();}});
+$('checkoutBtn').addEventListener('click',()=>{if(!C.snapshot?.items.length)return;if(!C.requireCustomer('page','/Customer/customer.html/customer-checkout.html'))return;location.assign('customer-checkout.html');});window.addEventListener('elora:cart-changed',render);C.ready.then(render);window.addEventListener('focus',()=>{if(!busy)C.refresh().catch(e=>feedback.textContent=e.message);});
 })();

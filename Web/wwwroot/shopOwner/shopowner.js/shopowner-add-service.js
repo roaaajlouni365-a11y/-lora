@@ -84,6 +84,11 @@ document.addEventListener("DOMContentLoaded", function () {
     let uploadedImage = "";
     let imageLoading=false, saving=false;
     const repo=window.EventBoxShopServices;
+    for(const id of ['advanceBooking','maxBookings'])document.getElementById(id)?.closest('.form-group')?.setAttribute('hidden','');
+    function returnToServices(){
+        try{if(window.top!==window){const close=window.top.document.querySelector('#eventboxPageDialog.is-open .eb-dialog-close');if(close){close.click();return;}}}catch(_){}
+        window.location.href='shopowner-services.html';
+    }
     const editId=new URLSearchParams(location.search).get('id');
     let currentService=null;
     try{repo.owner();if(editId)currentService=repo.get(editId);}catch(error){alert(error.message);serviceForm.querySelectorAll('button').forEach(button=>button.disabled=true);return;}
@@ -596,8 +601,7 @@ document.addEventListener("DOMContentLoaded", function () {
             setTimeout(
                 function () {
 
-                    window.location.href =
-                        "shopowner-services.html";
+                    returnToServices();
 
                 },
                 700
@@ -642,8 +646,7 @@ document.addEventListener("DOMContentLoaded", function () {
             setTimeout(
                 function () {
 
-                    window.location.href =
-                        "shopowner-services.html";
+                    returnToServices();
 
                 },
                 700
@@ -657,12 +660,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function loadOwnerInfo() {
 
-        const currentUser =
-            JSON.parse(
-                EventBoxAuth.sessionData.getItem(
-                    "currentUser"
-                )
-            );
+        const currentUser = EventBoxAuth.current();
 
 
         if (!currentUser) {

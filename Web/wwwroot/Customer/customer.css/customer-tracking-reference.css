@@ -1,0 +1,67 @@
+
+html body.el-customer-glass.el-tracking-reference{background:var(--bg,#F6E9E5);font-family:'DM Sans',Arial,sans-serif}
+html body.el-customer-glass.el-tracking-reference .account-shell{max-width:1680px;width:calc(100% - 64px);margin:20px auto;grid-template-columns:250px minmax(0,1fr);gap:32px}
+html body.el-customer-glass.el-tracking-reference .account-sidebar{background:#FAF0EB!important;color:#700B12!important;border:1px solid #E5D5CE!important;border-radius:22px;padding:20px 14px!important;box-shadow:0 6px 18px #4b000008;background-image:none!important}
+html body.el-customer-glass.el-tracking-reference .account-sidebar nav a{color:#700B12!important;min-height:35px;border-radius:10px}
+html body.el-customer-glass.el-tracking-reference .account-sidebar nav a[aria-current=page]{background:#700B12!important;color:#fff!important}
+html body.el-customer-glass.el-tracking-reference .account-sidebar .account-identity strong,html body.el-customer-glass.el-tracking-reference .account-signout{color:#700B12!important}
+html body.el-customer-glass.el-tracking-reference .account-group-label,html body.el-customer-glass.el-tracking-reference .account-identity small{color:#6B6260!important}
+html body.el-customer-glass.el-tracking-reference .account-shared-back{display:none}
+html body.el-customer-glass.el-tracking-reference main.account-content{padding:0;max-width:none;width:100%;margin:0;min-width:0}
+html body.el-customer-glass.el-tracking-reference .tracking-page-heading{margin:12px 4px 22px}
+html body.el-customer-glass.el-tracking-reference .tracking-page-heading h1{font:700 clamp(28px,3vw,40px) 'Playfair Display',Georgia,serif;margin:18px 0 8px;color:var(--text,#4B0000)}
+html body.el-customer-glass.el-tracking-reference .tracking-page-heading p{margin:0;color:var(--muted,#6B6260)}
+html body.el-customer-glass.el-tracking-reference #trackingContent{display:flex;flex-direction:column;gap:22px;padding:24px;border:1px solid var(--border,#E5D5CE);border-radius:24px;background:var(--card,#FAF0EB);box-shadow:0 8px 24px #4b000008}
+html body.el-customer-glass.el-tracking-reference .tracking-header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0;padding:0 0 20px;border-bottom:1px solid var(--border,#E5D5CE)}
+html body.el-customer-glass.el-tracking-reference #orderTitle{font:700 24px 'Playfair Display',Georgia,serif;margin:0 0 7px;overflow-wrap:anywhere}
+html body.el-customer-glass.el-tracking-reference #orderDate{margin:0;color:var(--muted,#6B6260);font-size:14px}
+html body.el-customer-glass.el-tracking-reference .tracking-card{padding:0;background:transparent;border:0;box-shadow:none}
+html body.el-customer-glass.el-tracking-reference .tracking-card .card-heading{display:none}
+html body.el-customer-glass.el-tracking-reference #timeline{display:flex!important;flex-wrap:wrap;gap:12px;padding:0;margin:0}
+html body.el-customer-glass.el-tracking-reference #timeline>.timeline-step{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0;min-width:90px;gap:8px;border:0}
+html body.el-customer-glass.el-tracking-reference .timeline-step:before,html body.el-customer-glass.el-tracking-reference .timeline-step:after{display:none}
+html body.el-customer-glass.el-tracking-reference .step-marker{position:static;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--powder,#F2DFDB);color:var(--muted,#6B6260);border:1px solid var(--border,#E5D5CE)}
+html body.el-customer-glass.el-tracking-reference .timeline-step:is(.completed,.current) .step-marker{background:#700B12;color:white;border-color:#700B12}
+html body.el-customer-glass.el-tracking-reference .step-content h3{font-size:13px;margin:0 0 5px}
+html body.el-customer-glass.el-tracking-reference .step-date{font-size:10px;color:var(--muted,#6B6260)}
+html body.el-customer-glass.el-tracking-reference #timeline>.step-content{flex-basis:100%;padding:10px;border-top:1px solid var(--border,#E5D5CE);font-size:12px}
+html body.el-customer-glass.el-tracking-reference .tracking-detail-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:20px}
+html body.el-customer-glass.el-tracking-reference .tracking-products,html body.el-customer-glass.el-tracking-reference .info-card{padding:20px;border:1px solid var(--border,#E5D5CE);border-radius:20px;background:transparent;margin:0;box-shadow:none}
+html body.el-customer-glass.el-tracking-reference :is(.tracking-products,.info-card) h2{font:700 23px 'Playfair Display',Georgia,serif;margin:0 0 16px}
+html body.el-customer-glass.el-tracking-reference .tracking-product{display:grid;grid-template-columns:74px minmax(0,1fr) auto;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--border,#E5D5CE)}
+html body.el-customer-glass.el-tracking-reference .tracking-product img{width:74px;height:70px;object-fit:cover;border-radius:12px}
+html body.el-customer-glass.el-tracking-reference .tracking-product h3{font-size:14px;margin:0 0 8px}
+html body.el-customer-glass.el-tracking-reference .tracking-product p{margin:0;font-size:13px;color:var(--muted,#6B6260)}
+html body.el-customer-glass.el-tracking-reference .tracking-product>strong{font-size:14px;white-space:nowrap}
+html body.el-customer-glass.el-tracking-reference .tracking-total{display:flex;justify-content:space-between;font-size:20px;font-weight:700;padding-top:16px}
+html body.el-customer-glass.el-tracking-reference .info-grid{display:grid;grid-template-columns:1fr;gap:0}
+html body.el-customer-glass.el-tracking-reference .info-grid>div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--border,#E5D5CE);background:transparent}
+html body.el-customer-glass.el-tracking-reference .info-grid span{font-size:12px;margin:0}
+html body.el-customer-glass.el-tracking-reference .info-grid strong{font-size:12px;text-align:end;overflow-wrap:anywhere}
+html body.el-customer-glass.el-tracking-reference .tracking-actions{display:flex;gap:12px}
+html body.el-customer-glass.el-tracking-reference .tracking-actions :is(button,a){padding:13px 24px;border-radius:24px;border:1px solid #700B12;font:700 14px 'DM Sans',Arial;text-decoration:none;cursor:pointer;background:transparent;color:var(--text,#700B12)!important}
+html body.el-customer-glass.el-tracking-reference .tracking-actions .tracking-updates{background:#700B12;color:#fff!important}
+html body.el-customer-glass.el-tracking-reference .tracking-additional summary{cursor:pointer;color:var(--muted,#6B6260);font-size:12px}
+html body.el-customer-glass.el-tracking-reference .tracking-additional :is(.estimate-card,.support-card){margin-top:14px;padding:16px}
+html body.el-customer-glass.el-tracking-reference [hidden]{display:none!important}
+html body.el-customer-glass.el-tracking-reference.shop-dark .account-sidebar,html[data-theme=dark] html body.el-customer-glass.el-tracking-reference .account-sidebar,body.dark-mode.el-tracking-reference .account-sidebar{background:var(--card,#2b2021)!important;color:var(--text,#fff)!important}
+@media(max-width:1100px){html body.el-customer-glass.el-tracking-reference .tracking-detail-grid{grid-template-columns:1fr}}
+@media(max-width:1000px){html body.el-customer-glass.el-tracking-reference .account-shell{width:calc(100% - 28px);grid-template-columns:1fr;gap:0}}
+@media(max-width:600px){html body.el-customer-glass.el-tracking-reference #trackingContent{padding:16px;gap:18px}html body.el-customer-glass.el-tracking-reference .tracking-header{align-items:flex-start;flex-direction:column}html body.el-customer-glass.el-tracking-reference .tracking-actions{flex-direction:column}html body.el-customer-glass.el-tracking-reference .tracking-product{grid-template-columns:54px minmax(0,1fr)}html body.el-customer-glass.el-tracking-reference .tracking-product img{width:54px;height:54px}html body.el-customer-glass.el-tracking-reference .tracking-product>strong{grid-column:2}}
+
+/* The light tracking sidebar must override the shared owner-colour white labels in every interaction state. */
+html body.el-customer-glass.el-account-shell.el-tracking-reference .account-sidebar{background:#FAF0EB!important;background-image:none!important;color:#700B12!important;filter:none!important}
+html body.el-customer-glass.el-account-shell.el-tracking-reference .account-sidebar :is(a,strong,small,p,button,svg,span,i){color:#700B12!important;-webkit-text-fill-color:currentColor}
+html body.el-customer-glass.el-account-shell.el-tracking-reference .account-sidebar :is(.account-group-label,.account-identity small){color:#6B6260!important}
+html body.el-customer-glass.el-account-shell.el-tracking-reference .account-sidebar nav a:is(:hover,:focus-visible,:active){background:#F2DFDB!important;color:#700B12!important}
+html body.el-customer-glass.el-account-shell.el-tracking-reference .account-sidebar nav a:is(:hover,:focus-visible,:active) :is(span,i,svg){color:#700B12!important}
+html body.el-customer-glass.el-account-shell.el-tracking-reference .account-sidebar nav a[aria-current=page],html body.el-customer-glass.el-account-shell.el-tracking-reference .account-sidebar nav a[aria-current=page]:is(:hover,:focus-visible,:active){background:#700B12!important;color:#fff!important}
+html body.el-customer-glass.el-account-shell.el-tracking-reference .account-sidebar nav a[aria-current=page] :is(span,i,svg){color:#fff!important}
+html body.el-customer-glass.el-account-shell.el-tracking-reference .account-sidebar .account-initials{background:#700B12!important;color:#fff!important}
+html body.el-customer-glass.el-account-shell.el-tracking-reference .account-signout{color:#700B12!important;background:transparent!important;border-color:#E5D5CE!important}
+html body.el-customer-glass.el-account-shell.el-tracking-reference .account-signout:is(:hover,:focus-visible){background:#F2DFDB!important}
+html body.el-customer-glass.el-account-shell.el-tracking-reference .account-sidebar :is(a,button):focus-visible{outline:2px solid #700B12;outline-offset:2px}
+html.eb-dark body.el-customer-glass.el-account-shell.el-tracking-reference .account-sidebar{background:#2b2021!important;color:#FAF0EB!important;filter:none!important}
+html.eb-dark body.el-customer-glass.el-account-shell.el-tracking-reference .account-sidebar :is(a,strong,small,p,button,svg,span,i){color:#FAF0EB!important}
+html.eb-dark body.el-customer-glass.el-account-shell.el-tracking-reference .account-sidebar nav a:is(:hover,:focus-visible,:active){background:#513639!important;color:#fff!important}
+html.eb-dark body.el-customer-glass.el-account-shell.el-tracking-reference .account-sidebar nav a:is(:hover,:focus-visible,:active) :is(span,i,svg){color:#fff!important}

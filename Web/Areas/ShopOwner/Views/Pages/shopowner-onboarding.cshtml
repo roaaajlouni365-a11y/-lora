@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html class="elora-owner-theme" lang="en">
 
 <head>
+<script src="/Share/elora-theme.js?v=midnight-2"></script>
 <script src="../../js/eventbox-server-bridge.js?v=ns-1-b2"></script>
 
     <meta charset="UTF-8">
@@ -24,6 +25,8 @@
     <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
     <link rel="stylesheet" href="../../Share/eventbox-dashboard-theme.css?v=dusty-1-b2">
+<script src="/Share/eventbox-categories.js?v=shop-only-1"></script>
+<link rel="stylesheet" href="/shopOwner/shopowner.css/shopowner-palette.css?v=2"><link rel="stylesheet" href="/Share/elora-dark-theme.css?v=midnight-2">
 </head>
 
 <body>
@@ -213,26 +216,6 @@
                                         Flowers
                                     </option>
 
-                                    <option value="Venues">
-                                        Venues
-                                    </option>
-
-                                    <option value="Photography">
-                                        Photography
-                                    </option>
-
-                                    <option value="Events">
-                                        Event Planning
-                                    </option>
-
-                                    <option value="Handcraft">
-                                        Handcraft
-                                    </option>
-
-                                    <option value="Other">
-                                        Other
-                                    </option>
-
                                 </select>
 
                                 <small
@@ -262,6 +245,12 @@
                                 ></small>
 
                             </div>
+
+                            <fieldset class="form-group" id="productActivityChoices">
+                                <legend>Product activities for approval</legend>
+                                <p>Your primary product category is included. Select any additional product types your shop sells. Only approved activities will be available when adding products.</p>
+                                <div id="additionalProductActivities"></div>
+                            </fieldset>
 
 
                             <div class="form-group">
@@ -458,7 +447,8 @@
                             </label>
 
                             <p>
-                                Select all options that apply.
+                                Products are sold through the cart. Shop services are displayed for customer inquiries.
+                                Appointment bookings are handled by event coordinators.
                             </p>
 
 
@@ -488,25 +478,11 @@
                                     >
 
                                     <span>
-                                        Services
+                                        Shop services (inquiries)
                                     </span>
 
                                 </label>
 
-
-                                <label class="checkbox-card">
-
-                                    <input
-                                        type="checkbox"
-                                        name="offering"
-                                        value="Bookings"
-                                    >
-
-                                    <span>
-                                        Booking-Based Services
-                                    </span>
-
-                                </label>
 
                             </div>
 
@@ -518,17 +494,21 @@
                         </div>
 
 
-                        <div class="document-note">
+                        <div class="business-documents">
 
-                            <strong>
+                            <label for="businessDocuments">
                                 Business Documents
-                            </strong>
+                            </label>
 
                             <p>
-                                Document upload will be connected to
-                                secure backend storage later. Do not store
-                                business documents in localStorage.
+                                Attach your shop license or supporting documents (optional).
+                                PDF, JPG, JPEG, PNG or WebP · Up to 10 MB each · Maximum 5 files.
+                                Files are saved securely. You can remove them before submitting your application.
                             </p>
+                            <input id="businessDocuments" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.webp" aria-describedby="businessDocumentMessage" disabled>
+                            <ul id="businessDocumentList" aria-label="Uploaded business documents"></ul>
+                            <p id="businessDocumentMessage" role="status" aria-live="polite"></p>
+                            <button id="retryBusinessDocuments" type="button" hidden>Retry loading documents</button>
 
                         </div>
 
@@ -789,11 +769,14 @@
 
 
 
-<script src="../../js/eventbox-core.js?v=billing-1"></script>
-<script src="../../js/eventbox-marketplace.js?v=1-b2"></script>
+<script src="../../js/eventbox-core.js?v=shop-service-inquiries-2"></script>
+<script src="../../js/eventbox-marketplace.js?v=chocolate-1"></script>
 <script src="../../js/eventbox-transactions.js?v=booking-2-b2"></script>
-<script src="../shopowner.js/shopowner-onboarding.js?v=phase-a-20261017-b2"></script>
-<script src="../../js/eventbox-brand.js?v=chat-1"></script>
+<link rel="stylesheet" href="../shopowner.css/shopowner-documents.css?v=offerings-2">
+<script src="../shopowner.js/shopowner-documents.js?v=1"></script>
+<script src="../shopowner.js/shopowner-onboarding.js?v=approved-activities-1"></script>
+<script src="../shopowner.js/shopowner-product-activities.js?v=1"></script>
+<script src="../../js/eventbox-brand.js?v=midnight-2"></script>
 </body>
 
 </html>

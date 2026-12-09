@@ -1,0 +1,49 @@
+2026-12-08 — Approved Shop Owner product categories
+
+Root causes
+- Product category selector used the entire platform registry, regardless of the shop's submitted activity.
+- Product sync checked global categories but not the owner's approved scope.
+- Self-service profile sync allowed changing the business category after approval.
+
+Changes
+- Owner add/edit product selector uses only approvedProductCategories projected by the backend. A single category is selected automatically and the selector is disabled.
+- Older approved shops without a multi-activity snapshot use their stored primary category only. Read-only SQL review verified approved Flowers accounts resolve to Flowers only.
+- New onboarding supports additional physical-product activities using the existing category registry. Primary category is included automatically. The review step and Admin review show requested activities.
+- Requested activities are saved in existing ApplicationUser.ProfileJson in SQL; Admin approval snapshots them into approvedProductCategories. Neither array can be overwritten through registration/profile payloads.
+- All changed product records written by Shop Owners are validated again on the server; client-side checks fail closed as well.
+- Submitted/approved primary business category is read-only in the profile and protected server-side. Existing approved shops do not gain more activities by changing a dropdown.
+- Existing products are not reassigned or archived. Owner writes to historical out-of-scope products are blocked for Admin review; unchanged records in a normal bulk sync are preserved.
+- No schema changes, migrations, approval status edits, existing product changes or fake business records.
+
+Files
+Web/Services/ProviderProductCategories.cs
+Web/Services/AccountService.cs
+Web/Services/Sync/UsersSync.cs
+Web/Services/Sync/ProductsSync.cs
+Web/wwwroot/Share/eventbox-categories.js
+Web/wwwroot/shopOwner/shopowner.js/shopowner-product-repository.js
+Web/wwwroot/shopOwner/shopowner.js/shopowner-add-product.js
+Web/wwwroot/shopOwner/shopowner.js/shopowner-business-profile.js
+Web/wwwroot/shopOwner/shopowner.js/shopowner-onboarding.js
+Web/wwwroot/shopOwner/shopowner.js/shopowner-product-activities.js
+Web/wwwroot/shopOwner/shopowner.css/shopowner-documents.css
+Web/wwwroot/Admin/admin.js/admin-provider-approval.js
+Web/wwwroot/Admin/admin.js/admin-shop-review.js
+Web/wwwroot/Admin/admin.js/admin-popup-host.js
+ShopOwner views: shopowner-products, shopowner-add-product, shopowner-onboarding, shopowner-profile, shopowner-business-profile.
+Admin views referencing changed approval/review/popup scripts: cache versions only.
+tests/approved-categories-tests/*
+tests/approved-shop-categories.test.cjs
+tests/shopowner-product-live-update.test.cjs (fixture loads actual category registry)
+tests/approved-shop-categories-qa.txt
+
+Tests performed
+PASS: 14 backend policy tests: Flowers-only legacy account; reject Chocolate; pending/service-only fail closed; submitted multi-activity snapshot; approval activation; immutable snapshot; invalid/duplicate rejection; primary self-edit blocked; forged arrays ignored; authenticated DTO projection.
+PASS: real SQL read-only verification of approved Flowers accounts using production policy. No records changed.
+PASS: 3 category registry/dropdown tests and 13 prior profile/list/save/navigation regression tests (16 total Node tests).
+PASS: build and changed JS syntax checks.
+
+Not performed
+Authenticated Shop Owner product creation/reclassification and new multi-activity Admin approval through the browser. No approval decisions or products were created/changed for testing.
+Previously stored out-of-scope products were preserved for explicit Admin review, not silently reassigned.
+Existing approved shops need a separately authorized review to expand their scope; this change does not invent a new reapplication/request-changes workflow.

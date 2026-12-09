@@ -1,0 +1,42 @@
+/* Scoped order receipt; shared navigation and transaction logic are unchanged. */
+body.el-confirmation-reference .confirmation-page{padding:24px 20px 32px;min-height:calc(100dvh - 82px);background:var(--bg,#F6E9E5)}
+body.el-confirmation-reference .confirmation-card{max-width:780px;padding:26px 30px;border-radius:24px;background:var(--card,#FAF0EB);border:1px solid var(--border,#E5D5CE);box-shadow:0 8px 24px #4b00000b}
+body.el-confirmation-reference .success-icon{width:58px;height:58px;font-size:32px;margin:0 auto 10px;background:var(--pink-light,#F2DFDB);color:var(--primary,#700B12)}
+body.el-confirmation-reference .section-label{font-size:15px;letter-spacing:0;margin-bottom:8px}
+body.el-confirmation-reference .confirmation-card h1{font-size:clamp(26px,3vw,36px);font-weight:700;margin:0 0 10px}
+body.el-confirmation-reference .confirmation-message{margin:0 auto 20px;font-size:14px;line-height:1.5}
+body.el-confirmation-reference .order-number-box{display:flex;align-items:center;gap:12px;padding:12px 18px;margin-bottom:16px;text-align:start;background:var(--pink-light,#F2DFDB);position:relative}
+body.el-confirmation-reference .order-number-box>span:first-child{margin:0;font-size:14px;color:inherit}
+body.el-confirmation-reference #orderNumber{flex:1;font-size:17px;overflow-wrap:anywhere;text-align:center;user-select:all}
+body.el-confirmation-reference #copyOrderNumber{border:0;background:transparent;color:inherit;padding:8px;font-size:19px;cursor:pointer}
+body.el-confirmation-reference .copy-feedback{position:absolute;inset-inline-end:12px;top:100%;font-size:11px}
+body.el-confirmation-reference .confirmation-purchase{border:1px solid var(--border,#E5D5CE);border-radius:20px;padding:4px 24px 12px;margin-bottom:16px;text-align:start}
+body.el-confirmation-reference .ordered-products{margin:0;text-align:start}
+body.el-confirmation-reference .ordered-products>h2{display:none}
+body.el-confirmation-reference .confirmation-item{grid-template-columns:78px minmax(0,1fr) auto;gap:18px;padding:12px 0}
+body.el-confirmation-reference .confirmation-item-image{width:78px;height:72px}
+body.el-confirmation-reference .confirmation-item-info h3{font-size:16px;line-height:1.4}
+body.el-confirmation-reference .confirmation-item-info span{font-size:13px}
+body.el-confirmation-reference .confirmation-item-price{font-size:17px;white-space:nowrap}
+body.el-confirmation-reference .confirmation-summary{padding:12px 0 0;border:0;border-radius:0;margin:0;background:transparent}
+body.el-confirmation-reference .summary-row{margin-bottom:8px;font-size:14px}
+body.el-confirmation-reference .summary-divider{margin:10px 0}
+body.el-confirmation-reference .total-row{font-size:19px;margin-bottom:2px}
+body.el-confirmation-reference .delivery-info{padding:0;border:1px solid var(--border,#E5D5CE);margin:0 0 14px;text-align:start;background:transparent;border-radius:18px}
+body.el-confirmation-reference .delivery-info summary{display:flex;align-items:center;gap:16px;padding:16px;cursor:pointer;list-style:none}
+body.el-confirmation-reference .delivery-info summary::-webkit-details-marker{display:none}
+body.el-confirmation-reference .delivery-info summary>i:first-child{font-size:23px;background:var(--pink-light,#F2DFDB);padding:12px;border-radius:50%}
+body.el-confirmation-reference .delivery-info summary>span{flex:1}
+body.el-confirmation-reference #deliveryPreview{display:block;font-size:13px;color:var(--muted,#6B6260);margin-top:4px}
+body.el-confirmation-reference .delivery-expanded{padding:0 20px 12px}
+body.el-confirmation-reference .order-info-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin:0 0 18px}
+body.el-confirmation-reference .order-info-item{display:flex;gap:6px;align-items:center;padding:0;background:transparent;border:0;text-align:start}
+body.el-confirmation-reference .order-info-item span{margin:0;font-size:11px}
+body.el-confirmation-reference .order-info-item strong{font-size:11px}
+body.el-confirmation-reference .order-info-item .status{padding:3px 7px}
+body.el-confirmation-reference .confirmation-actions{gap:12px}
+html body.el-confirmation-reference main .confirmation-actions a{flex:1;min-width:0;padding:0 12px!important;border-radius:24px;border:1px solid #700B12;background:transparent;color:var(--text,#700B12)!important;font-size:13px}
+html body.el-confirmation-reference main .confirmation-actions .track-order-btn{background:#700B12;color:white!important}
+body.el-confirmation-reference [hidden]{display:none!important}
+body.el-confirmation-reference button:focus-visible,body.el-confirmation-reference summary:focus-visible{outline:2px solid #A65B60;outline-offset:3px}
+@media(max-width:600px){body.el-confirmation-reference .confirmation-page{padding:16px 12px}body.el-confirmation-reference .confirmation-card{padding:22px 16px}body.el-confirmation-reference .confirmation-purchase{padding:4px 12px 12px}body.el-confirmation-reference .confirmation-item{grid-template-columns:58px minmax(0,1fr);gap:12px}body.el-confirmation-reference .confirmation-item-image{width:58px;height:58px}body.el-confirmation-reference .confirmation-item-price{grid-column:2}body.el-confirmation-reference .order-number-box{flex-wrap:wrap}body.el-confirmation-reference .confirmation-actions{flex-direction:column}html body.el-confirmation-reference main .confirmation-actions a{flex:auto}}

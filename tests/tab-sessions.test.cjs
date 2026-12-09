@@ -1,7 +1,7 @@
 // Multiple browser-like VM contexts: shared localStorage, isolated sessionStorage,
 // queued storage/BroadcastChannel delivery. These are not interactive browser tests.
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
-const root=path.resolve(__dirname,'..'),source=fs.readFileSync(path.join(root,'js/eventbox-core.js'),'utf8');
+const root=path.resolve(__dirname,'fixtures/legacy-ui'),source=fs.readFileSync(path.join(root,'js/eventbox-core.js'),'utf8');
 const copy=x=>JSON.parse(JSON.stringify(x));
 const owner={id:'owner',providerId:'store',name:'Owner',phone:'0791234567',businessName:'Fixture Store',email:'owner@eventbox.demo',password:'FixtureOnly123!',role:'ShopOwner',accountApprovalStatus:'Approved',accountAccessStatus:'Active',passwordOnboardingStatus:'Complete',subscriptionStatus:'Active'};
 const admin={...owner,id:'admin',providerId:undefined,name:'Admin',email:'admin@eventbox.demo',role:'Admin'};

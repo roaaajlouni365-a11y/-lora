@@ -235,6 +235,7 @@ public sealed class BookingsSync(NotificationService notifications) : ISyncHandl
         var service = await db.CoordinatorServices.Include(s => s.Provider).ThenInclude(u => u.ProviderProfile).FirstOrDefaultAsync(s => s.ClientId == serviceId);
         SyncHelpers.Require(service != null && service.ArchivedAt == null && service.Status == "Active" && SyncHelpers.ActiveApproved(service.Provider),
             "This service is unavailable or its identity needs review.");
+        SyncHelpers.Require(service!.Provider.AppRole == AppRoles.EventCoordinator, "Appointment bookings are available only for event coordinator services. Contact the shop for service inquiries.");
         var startAt = o.Date("startAt");
         SyncHelpers.Require(startAt != null && startAt > DateTime.UtcNow.AddMinutes(-5), "Choose an available future date and time.");
         var duplicate = await db.Bookings.AnyAsync(b => b.CustomerId == ctx.UserId && b.ServiceId == service!.Id && b.StartAt == startAt && (b.Status == "Pending" || b.Status == "Confirmed"));

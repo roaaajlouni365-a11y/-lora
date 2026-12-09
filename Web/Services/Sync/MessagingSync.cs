@@ -57,6 +57,12 @@ static class Threads
             var text = Text(m);
             string? attachmentJson=null;
             if(m["attachment"] is JsonObject attachment){var data=attachment.Str("dataUrl");SyncHelpers.Require(data!=null&&data.Length<1_500_000,"Attachment must be under 1 MB.");var comma=data!.IndexOf(',');SyncHelpers.Require(data.StartsWith("data:")&&comma>5&&data[..comma].EndsWith(";base64"),"Invalid attachment.");var mime=data[5..comma].Replace(";base64","");SyncHelpers.Require(new[]{"image/png","image/jpeg","image/webp","image/gif","application/pdf","text/plain","text/csv"}.Contains(mime),"Supported attachments: images, PDF, text and CSV.");byte[] bytes;try{bytes=Convert.FromBase64String(data[(comma+1)..]);}catch{throw new SyncRejectedException("Invalid attachment encoding.");}SyncHelpers.Require(bytes.Length>0&&bytes.Length<=1024*1024,"Attachment must be under 1 MB.");ValidateFile(bytes,mime);attachmentJson=new JsonObject{["dataUrl"]=data,["name"]=attachment.Str("name",160)??"Attachment",["type"]=mime,["size"]=bytes.Length}.ToJsonString();}
+            if (m.Str("productId") is { Length: > 0 } productId)
+            {
+                var product = db.Products.AsNoTracking().SingleOrDefault(p => p.ClientId == productId && p.ShopOwnerId == t.ShopOwnerId);
+                SyncHelpers.Require(product != null, "The product does not belong to this shop.");
+                if (attachmentJson == null) attachmentJson = new JsonObject { ["type"] = "product", ["id"] = product!.ClientId, ["name"] = product.Name, ["price"] = product.Price, ["image"] = product.ImageUrl ?? "", ["url"] = "/Customer/customer.html/customer-product-details.html?id=" + Uri.EscapeDataString(product.ClientId) }.ToJsonString();
+            }
             if (text.Length == 0&&attachmentJson==null) continue;
             SyncHelpers.Require(added < 20, "Too many messages at once.");
             var msg = new ThreadMessage { ClientId = id, SenderId = senderId, Side = side, Body = text, AttachmentJson=attachmentJson, SentAt = DateTime.UtcNow };

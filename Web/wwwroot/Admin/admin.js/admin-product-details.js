@@ -15,9 +15,24 @@ document.addEventListener("DOMContentLoaded", function () {
     const toast = $("toast");
     const toastMessage = $("toastMessage");
 
-    let currentProduct = null,dirty=false,saving=false,imageDraft=[],imagesChanged=false;
+    let currentProduct = null,dirty=false,saving=false,imageDraft=[],imagesChanged=false,imageLoading=false;
     function renderImageDraft(){const gallery=$('editImagePreview');if(!gallery)return;gallery.replaceChildren();imageDraft.forEach((image,index)=>{const box=document.createElement('figure'),img=document.createElement('img'),remove=document.createElement('button'),primary=document.createElement('button');img.src=typeof image==='string'?image:image.url||image.src||'';img.alt='Product image '+(index+1);remove.type=primary.type='button';remove.className=primary.className='action-btn';remove.textContent='Remove';primary.textContent=index?'Use as main':'Main image';remove.addEventListener('click',()=>{imageDraft.splice(index,1);imagesChanged=dirty=true;renderImageDraft();});primary.addEventListener('click',()=>{imageDraft.unshift(imageDraft.splice(index,1)[0]);imagesChanged=dirty=true;renderImageDraft();});box.append(img,primary,remove);gallery.appendChild(box);});}
-    $('editImages')?.addEventListener('change',async function(){const files=Array.from(this.files||[]);if(files.length+imageDraft.length>8){alert('Use at most eight product images.');return;}try{const additions=await Promise.all(files.map(file=>new Promise((resolve,reject)=>{if(!['image/jpeg','image/png','image/webp','image/gif'].includes(file.type)||file.size>2000000){reject(Error('Use PNG, JPEG, WebP or GIF files up to 2 MB.'));return;}const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(Error('Unable to read this image.'));reader.readAsDataURL(file);})));imageDraft.push(...additions);imagesChanged=dirty=true;renderImageDraft();}catch(error){alert(error.message);}this.value='';});
+    const imageInput=$('editImages');
+    if(imageInput){imageInput.accept='.jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp';const hint=document.createElement('small');hint.className='elora-image-hint';hint.textContent='JPG, JPEG, PNG or WebP · Up to 10 MB each · Automatically optimized';imageInput.insertAdjacentElement('afterend',hint);}
+    imageInput?.addEventListener('change',async function(){
+        if(imageLoading)return;
+        const files=Array.from(this.files||[]), uploads=window.EloraProductImages;
+        if(files.length+imageDraft.length>8){uploads.feedback(this,'Use at most eight product images.');this.value='';return;}
+        imageLoading=true;this.disabled=true;
+        uploads.feedback(this,'Preparing images…',false);
+        try{
+            const additions=[];
+            for(const file of files)additions.push(await uploads.prepare(file));
+            imageDraft.push(...additions);imagesChanged=dirty=true;renderImageDraft();
+            uploads.feedback(this,'Images ready. Save the product to apply your changes.',false);
+        }catch(error){uploads.feedback(this,error.message);}
+        finally{imageLoading=false;this.disabled=false;this.value='';}
+    });
     for(const event of ['input','change'])editModal?.addEventListener(event,()=>{dirty=true;});
     window.addEventListener('beforeunload',event=>{if(dirty){event.preventDefault();event.returnValue='';}});
 
@@ -493,6 +508,7 @@ document.addEventListener("DOMContentLoaded", function () {
     ======================================== */
 
     function openEditModal(){
+        if(imageInput)window.EloraProductImages.feedback(imageInput,'');
         if(!currentProduct||!editModal)return;dirty=false;imagesChanged=false;imageDraft=Array.isArray(currentProduct.images)?JSON.parse(JSON.stringify(currentProduct.images)):[];if(currentProduct.image&&!imageDraft.some(v=>(typeof v==='string'?v:v.url||v.src)===currentProduct.image))imageDraft.unshift(currentProduct.image);
         const select=$('editProvider');select.replaceChildren();const unchanged=document.createElement('option');unchanged.value='';unchanged.textContent='Keep current shop: '+currentProduct.providerName;select.appendChild(unchanged);for(const shop of EventBoxMarketplace.shops(true)){const option=document.createElement('option');option.value=String(shop.id);option.textContent=shop.name;select.appendChild(option);}select.value='';
         const values={editName:currentProduct.name||'',editCategory:currentProduct.category||'',editPrice:currentProduct.price??0,editStock:currentProduct.stock??0,editSku:currentProduct.sku||'',editStatus:currentProduct.status||'Active',editDescription:currentProduct.description||''};for(const [id,value]of Object.entries(values))if($(id))$(id).value=value;renderImageDraft();editModal.classList.add('show');
@@ -505,8 +521,9 @@ document.addEventListener("DOMContentLoaded", function () {
     ======================================== */
 
     function saveProductChanges(){
+        if(imageLoading){window.EloraProductImages.feedback(imageInput,'Wait for the images to finish processing.');return;}
         if(!currentProduct||saving)return;const changes={name:$('editName').value.trim(),category:$('editCategory').value.trim(),price:Number($('editPrice').value),stock:Number($('editStock').value),sku:$('editSku').value.trim(),status:$('editStatus').value,description:$('editDescription').value.trim()};if($('editProvider').value)changes.providerId=$('editProvider').value;if(imagesChanged){changes.images=imageDraft;changes.image=imageDraft.length?(typeof imageDraft[0]==='string'?imageDraft[0]:imageDraft[0].url||imageDraft[0].src):'';}
-        saving=true;try{currentProduct=EventBoxMarketplace.updateProduct(currentProduct.id,changes,currentProduct.__source);dirty=false;closeEditModal();renderProduct(currentProduct);showToast('Product updated successfully.');}catch(error){alert(error.message);}finally{saving=false;}
+        saving=true;try{currentProduct=EventBoxMarketplace.updateProduct(currentProduct.id,changes,currentProduct.__source);dirty=false;closeEditModal();renderProduct(currentProduct);showToast('Product updated successfully.');}catch(error){window.EloraProductImages.feedback(imageInput,error.message);}finally{saving=false;}
     }
 
     /* ========================================

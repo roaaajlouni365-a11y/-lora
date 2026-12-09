@@ -76,6 +76,9 @@ builder.Services.AddControllersWithViews(o => o.Filters.Add(new AutoValidateAnti
 builder.Services.AddRateLimiter(o =>
 {
     o.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    o.AddPolicy("cart", ctx => RateLimitPartition.GetFixedWindowLimiter(
+        ctx.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+        _ => new FixedWindowRateLimiterOptions { PermitLimit = 120, Window = TimeSpan.FromMinutes(1) }));
     o.AddPolicy("account", ctx => RateLimitPartition.GetFixedWindowLimiter(
         ctx.Connection.RemoteIpAddress?.ToString() ?? "unknown",
         _ => new FixedWindowRateLimiterOptions { PermitLimit = 20, Window = TimeSpan.FromMinutes(1) }));
@@ -85,6 +88,7 @@ builder.Services.AddScoped<NotificationService>();
 builder.Services.AddHostedService<EventBox.Web.Services.ReminderDeliveryWorker>();
 builder.Services.AddScoped<AccountService>();
 builder.Services.AddScoped<OrderService>();
+builder.Services.AddScoped<MarketplaceCartService>();
 builder.Services.Configure<EventBox.Web.Services.Payments.StripeOptions>(builder.Configuration.GetSection("Stripe"));
 builder.Services.AddHttpClient<EventBox.Web.Services.Payments.StripeGateway>(c => c.Timeout = TimeSpan.FromSeconds(30));
 builder.Services.AddScoped<EventBox.Web.Services.Payments.PaymentService>();
@@ -190,7 +194,7 @@ app.UseStaticFiles();
 // migrated pages. It is never enabled outside Development.
 if (app.Environment.IsDevelopment() && app.Configuration.GetValue<bool>("Compare:ServeOriginal"))
 {
-    var originalRoot = Path.GetFullPath(Path.Combine(app.Environment.ContentRootPath, ".."));
+    var originalRoot = Path.GetFullPath(Path.Combine(app.Environment.ContentRootPath, "..", "tests", "fixtures", "legacy-ui"));
     app.UseStaticFiles(new StaticFileOptions
     {
         FileProvider = new Microsoft.Extensions.FileProviders.PhysicalFileProvider(originalRoot),
@@ -209,5 +213,6 @@ app.MapGet("/Error", () => Results.Problem("Something went wrong. Please try aga
 await BootstrapAdmin.RunAsync(app);
 await LegacyRecordImporter.RunAsync(app);
 await EventBox.Web.Infrastructure.SubscriptionPlanSeeder.RunAsync(app);
+await EventBox.Web.Infrastructure.ProductCategorySeeder.RunAsync(app);
 await EventBox.Web.Infrastructure.ConfigRecordImporter.RunAsync(app);
 app.Run();

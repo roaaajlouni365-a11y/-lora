@@ -1,0 +1,89 @@
+Élora Marketplace / Cart / Product-aware Shop Chat QA — 2026-12-07
+
+ROOT CAUSES
+1. Cart identity used JSON.stringify on unsorted options/customization. Equivalent selections with different key order produced different lines. Variant display metadata also differed between catalogue and wishlist payloads.
+2. CartSync trusted incoming line separation and did not coalesce duplicates, reject invalid variants, or enforce aggregate variant stock. Product-level stock was already checked.
+3. Message Shop called close() on product details, resetting selected product and quantity, before opening chat without product context.
+4. Toast reused its live-region text and had a lower stacking level than chat. Shared navbar counts relied on click timers/polling rather than the existing data-changed event.
+5. customer-product-details.html had no runtime Razor view and returned 404.
+
+IMPLEMENTED
+- Canonical cart identity, including recursively sorted customizations/options and normalized variant metadata, shared with cart controls.
+- SQL-backed CartSync coalesces equivalent lines, keeps distinct options separate, validates variant ownership/availability, and checks product and aggregate variant stock. Existing transaction and ownership boundaries retained.
+- Catalogue/detail add controls guard pending actions, disable/show Adding… while processing, and expose current cart quantities. Cart displays variant names/options.
+- Repeated successful additions reset a single 3.5-second toast; success follows the existing synchronous SQL-backed bridge result. Toast stacking is above product modal and chat. Navbar listens immediately to accepted data changes.
+- Shop chat retains product modal DOM, quantity, search, and body scroll lock; temporarily makes background detail controls inert and restores focus on close. Escape closes chat without closing product details.
+- Composer has removable product image/name/price/detail link, with no auto-send. Sending includes product reference; backend verifies product belongs to thread shop and builds metadata from SQL product columns using existing ThreadMessages.AttachmentJson. Shared Owner renderer supports that reference.
+- Legacy product-details route redirects to canonical category product deep link, opening the existing product modal.
+- Registration, login, Home, database schema, roles and checkout/payment behavior not redesigned by this task.
+
+ACTUAL BROWSER VERIFICATION
+PASS — Authenticated customer session available, existing cart recorded: Red flowers x6, Berry Cake x1, Pastel Pink Bouquet x1; subtotal300/delivery3/total303.
+PASS — Added previously absent Burgundy & Blush Bouquet from product details: cart8→9, one new line.
+PASS — Changed selected quantity to2 and double-clicked: total9→11, one cart line at quantity3, not quantity5.
+PASS — Added same item from card: total11→12, same line quantity4.
+PASS — Cart refresh retained quantity4 and line total80; original three lines remained.
+PASS — Cart totals after quantity3 were subtotal360/delivery3/total363.
+PASS — One visible success toast per action; z-index2147483646, above chat2147483001; dismissal observed.
+PASS — Current-cart indicators rendered on cards and details. Navbar updated immediately on final cleanup.
+PASS — Chat preview displayed correct shop and product, removable reference; closed chat returned same product/selected quantity. Search Burgundy and quantity3 survived open/close.
+PASS — Mobile390x844 chat bounds remained within viewport; body overflow hidden; Escape returned to details with no horizontal overflow.
+PASS — Desktop1440x900 product context inspected.
+PASS — Canonical product deep link opened correct modal. Legacy redirect verified via HTTP200 to canonical URL after fix; an old browser tab retained its previous failed-navigation page and fresh-tab canonical navigation succeeded.
+PASS — No error-level console logs on fresh tested marketplace tab.
+PASS — Removed ONLY newly added test cart product. Restored original quantities8/subtotal300/total303, verified after refresh. No message was sent and no payment made.
+
+UNIT VERIFICATION
+node --test tests/customer-cart-regression.test.cjs — 6/6 PASS.
+Tests execute actual transaction/renderer code with isolated dependencies: option-key order merging; distinct options; unavailable/stock rejection; rejected save does not return success/change accepted cart; escaped product reference/no executable image URL; equivalent variant payload shapes. Two new regression cases were observed failing before their fixes.
+
+ACTUAL EF CORE / SQL SERVER SERVICE VERIFICATION
+Executed db-audit-probe --check-cart-contracts using configured SQL Server and actual CartSync, inside an explicit rolled-back transaction.
+PASS — Same options with different order coalesced to quantity2, different selection retained separate line (2 rows, quantity sum3).
+PASS — Reload projection matched SQL records.
+PASS — Product stock overflow rejected.
+PASS — Invalid variant rejected.
+PASS — Temporary variant linked to actual product, successful variant cart persistence and aggregate variant-stock rejection.
+PASS — Archived/unavailable product rejected.
+PASS — Transaction rolled back; original cart IDs preserved. Temporary variant and status change not committed.
+This is service/database verification, not a substitute for HTTP role-isolation tests.
+
+BUILD / SOURCE
+.NET build PASS. JavaScript syntax checks PASS.
+Existing unrelated warnings: CS0162 ClientStore.cs82 and CS0219 unused hiwCelebrationImage.
+No migration/schema changes. Reuses CartItems, Products, ProductVariants, MessageThreads and ThreadMessages.AttachmentJson. No new business storage, mock production responses or permanent browser business records.
+
+NOT TESTED / BLOCKED
+BLOCKED — Sending product-attached message and receiving it in Owner dashboard. User explicitly declined authorization to send to Test Gift Shop; did not send or request login again. Product attachment persistence/rendering/ownership path is implemented and source-reviewed, but not claimed resolved end-to-end.
+NOT TESTED — Browser product-option selection with a live multi-variant catalogue item (SQL service variant checks passed).
+NOT TESTED — Deliberately interrupted/failed HTTP request in browser (rejected save covered at unit layer; stock/availability covered in SQL service).
+NOT TESTED — Cross-account HTTP ownership attacks, simultaneous multi-tab updates, complete RTL/dark-mode workflow matrix.
+No claim that all workflows are resolved or release-ready while blocked message delivery remains unverified.
+
+MANUAL REMAINING CHECKLIST
+1. Choose a shop expressly authorized for testing, log in as its Customer, open details, select options/quantity, open chat. Confirm reference image/name/SQL price/link, remove/re-add reference, then explicitly Send a marked QA message.
+2. Log in as that shop's Owner; verify correct thread and product attachment, open link, reply, and verify Customer receives reply. Do not use unrelated shops.
+3. For a real multi-variant product, add variantA twice from two entry points and variantB once. Refresh cart; expect one line forA with summed quantity and a distinct line forB, respecting per-variant and product stock.
+4. In browser DevTools block the sync request or go offline temporarily, click Add: expect error, no success toast, unchanged accepted cart; restore network, refresh and retry.
+5. Repeat chat/quantity tests under Arabic RTL and dark mode. Restore/delete only authorized temporary test data.
+
+MODIFIED PROJECT FILES (this task)
+C:\Users\user\Desktop\EventBox-Final-Merged\EventBox/Web/Areas/Customer/Controllers/PagesController.cs
+C:\Users\user\Desktop\EventBox-Final-Merged\EventBox/Web/Areas/Customer/Views/Pages/customer-categories.cshtml
+C:\Users\user\Desktop\EventBox-Final-Merged\EventBox/Web/Areas/Customer/Views/Pages/customer-cart.cshtml
+C:\Users\user\Desktop\EventBox-Final-Merged\EventBox/Web/Areas/ShopOwner/Views/Pages/shopowner-messages.cshtml
+C:\Users\user\Desktop\EventBox-Final-Merged\EventBox/Web/Services/Sync/CustomerSync.cs
+C:\Users\user\Desktop\EventBox-Final-Merged\EventBox/Web/Services/Sync/MessagingSync.cs
+C:\Users\user\Desktop\EventBox-Final-Merged\EventBox/Web/wwwroot/js/eventbox-transactions.js
+C:\Users\user\Desktop\EventBox-Final-Merged\EventBox/Web/wwwroot/js/eventbox-brand.js
+C:\Users\user\Desktop\EventBox-Final-Merged\EventBox/Web/wwwroot/Customer/customer.js/customer-category-shop.js
+C:\Users\user\Desktop\EventBox-Final-Merged\EventBox/Web/wwwroot/Customer/customer.js/customer-cart.js
+C:\Users\user\Desktop\EventBox-Final-Merged\EventBox/Web/wwwroot/Customer/customer.css/customer-flower-catalogue.css
+C:\Users\user\Desktop\EventBox-Final-Merged\EventBox/tests/customer-cart-regression.test.cjs
+
+EXTERNAL SQL VERIFICATION HARNESS
+C:/Users/user/Documents/Codex/2026-11-26/new-chat/db-audit-probe/Program.cs (new command branch)
+C:/Users/user/Documents/Codex/2026-11-26/new-chat/db-audit-probe/CartContractChecks.cs
+
+SCREENSHOT
+C:/Users/user/Documents/Codex/2026-11-26/new-chat/elora-product-shop-context-final.jpg

@@ -15,6 +15,7 @@ public sealed class PagesController(ICompositeViewEngine views, AccountService a
     [HttpGet("/Admin/admin.html/{page}.html")]
     public async Task<IActionResult> Show(string page)
     {
+        if (page == "admin-login") return Redirect("/Customer/customer.html/customer-login.html?role=Admin");
         if (page == "admin-messages" && await accounts.CurrentAsync(HttpContext, SiteAreas.Admin) == null)
             return Redirect(SiteAreas.Admin.PageUrl(SiteAreas.Admin.LoginPage));
         return Page(page);

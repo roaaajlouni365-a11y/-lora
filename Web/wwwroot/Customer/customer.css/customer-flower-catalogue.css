@@ -98,3 +98,5 @@ body.fl-page .fl-price-inputs input,body.fl-page #flQuantity{direction:ltr!impor
 .fl-card-bottom .fl-service-price{font-size:11px!important;font-weight:500;white-space:normal;line-height:1.5;color:#967b73;max-width:125px;}
 .fl-service-provider{display:flex;align-items:center;gap:10px;padding:15px;border:1px solid var(--fl-line);border-radius:12px;margin:20px 0;color:var(--fl-wine);font:600 13px 'DM Sans',Arial,sans-serif;}
 .fl-page .fl-service-cta{display:flex;text-decoration:none;font-size:13px;padding:13px;margin-top:20px;}
+body.fl-page .fl-toast{z-index:2147483646!important;background:var(--eb-primary-pink);color:#fff;pointer-events:none}
+body.fl-page #flDetails[inert]{pointer-events:none}

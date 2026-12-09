@@ -2,12 +2,7 @@ document.addEventListener(
     "DOMContentLoaded",
     function () {
 
-        const currentShopOwner =
-            JSON.parse(
-                EventBoxAuth.sessionData.getItem(
-                    "currentShopOwner"
-                )
-            );
+        const currentShopOwner = EventBoxAuth.current();
 
 
         if (!currentShopOwner) {
@@ -1252,7 +1247,7 @@ document.addEventListener(
         // INITIAL
         // =========================
 
-        for (const event of ['storage', 'focus', 'eventbox:data-changed']) {
+        for (const event of ['storage', 'focus', 'eventbox:data-changed', 'eventbox:shop-services-changed']) {
             window.addEventListener(event, renderServices);
         }
         renderServices();

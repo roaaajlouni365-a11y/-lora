@@ -1,0 +1,56 @@
+body.el-orders-paged .account-page .orders-card{padding:0!important;background:transparent!important;border:0;box-shadow:none;min-width:0}
+body.el-orders-paged .orders-query{display:grid;grid-template-columns:minmax(180px,2fr) repeat(2,minmax(120px,1fr)) repeat(2,minmax(110px,1fr)) minmax(140px,1fr) auto;gap:10px;align-items:end;margin:20px 0 12px}
+body.el-orders-paged .orders-query label{display:grid;gap:6px;min-width:0;font-size:12px;color:var(--customer-muted)}
+body.el-orders-paged .orders-query :is(input,select,button){width:100%;min-width:0;height:42px;padding:8px 10px;border:1px solid var(--customer-border);border-radius:10px;font:inherit;font-size:13px;color:var(--customer-ink);background:var(--customer-card)}
+body.el-orders-paged .orders-head{margin:0 0 18px}
+body.el-orders-paged .orders-head h1{font-size:34px;margin:0 0 6px}
+body.el-orders-paged #ordersSummary{font-size:13px;color:var(--customer-muted);margin:14px 0}
+body.el-orders-paged .orders-list{display:grid;gap:14px}
+body.el-orders-paged .orders-list .order-card{display:block;padding:18px;border:1px solid var(--customer-border);border-radius:16px;background:var(--customer-card);box-shadow:none}
+body.el-orders-paged .order-card>header{display:flex;justify-content:space-between;align-items:start;gap:14px;flex-wrap:wrap;margin:0 0 14px}
+body.el-orders-paged .order-card h2{font-size:18px;margin:0 0 4px;overflow-wrap:anywhere}
+body.el-orders-paged .order-card small{font-size:12px;color:var(--customer-muted)}
+body.el-orders-paged .order-content{display:flex;justify-content:space-between;align-items:center;gap:18px}
+body.el-orders-paged .order-price{display:grid;gap:8px;text-align:end;white-space:nowrap}
+body.el-orders-paged .order-price strong{font-size:19px}
+.order-product-list{list-style:none;padding:0;margin:0;display:grid;gap:10px;min-width:0}
+.order-product-list li{display:flex;align-items:center;gap:12px;min-width:0}
+.order-product-list img{width:54px;height:54px;object-fit:cover;border-radius:9px;flex:none}
+.order-product-list strong{font-size:14px;overflow-wrap:anywhere}
+.order-product-list small{display:block;font-size:12px;color:var(--customer-muted);margin-top:4px}
+.order-badges{display:flex;gap:8px;flex-wrap:wrap}
+.order-badges span{border:1px solid var(--customer-border);border-radius:999px;padding:6px 11px;font-size:12px;color:var(--customer-ink);background:var(--customer-field)}
+body.el-orders-paged .order-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;border-top:1px solid var(--customer-border);padding-top:12px;margin:14px 0 0}
+body.el-orders-paged :is(.order-actions,.orders-pagination,.orders-state) :is(button,a),.orders-details-dialog :is(button,.order-actions a){font:inherit;font-size:13px;padding:9px 12px;border:1px solid var(--customer-border);border-radius:9px;background:var(--customer-card);color:var(--customer-brand);text-decoration:none;cursor:pointer}
+body.el-orders-paged :is(.order-actions,.orders-pagination) button:disabled{opacity:.55;cursor:wait}
+body.el-orders-paged .orders-state{padding:22px;border:1px solid var(--customer-border);border-radius:14px;line-height:1.7;background:var(--customer-card)}
+body.el-orders-paged [hidden]{display:none!important}
+body.el-orders-paged .orders-pagination{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:20px}
+.orders-details-dialog{width:min(860px,calc(100vw - 32px));max-height:90dvh;padding:0;border:1px solid var(--customer-border);border-radius:16px;background:var(--customer-card);color:var(--customer-ink);margin:auto}
+.orders-details-dialog[open]{display:flex;flex-direction:column}
+.orders-details-dialog::backdrop{background:#4b00004d}
+.orders-details-dialog>header,.orders-details-dialog>footer{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 20px;border-bottom:1px solid var(--customer-border);flex-shrink:0}
+.orders-details-dialog>header h2{margin:0;font:600 22px 'Playfair Display',serif;overflow-wrap:anywhere}
+.orders-details-dialog>footer{border-bottom:0;border-top:1px solid var(--customer-border);justify-content:flex-end}
+.orders-modal-body{padding:20px;overflow-y:auto;min-height:0}
+.orders-modal-body h3{font:600 20px 'Playfair Display',serif;margin:24px 0 14px}
+.orders-modal-body .order-product-list li>strong{margin-inline-start:auto;white-space:nowrap}
+.order-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;margin:18px 0}
+.order-detail-grid div{min-width:0;border-bottom:1px solid var(--customer-border);padding-bottom:10px}
+.order-detail-grid dt{font-size:12px;color:var(--customer-muted);margin-bottom:6px}
+.order-detail-grid dd{font-size:14px;margin:0;overflow-wrap:anywhere}
+.order-timeline{padding-inline-start:20px;font-size:13px}
+.order-timeline li{padding:6px 0}
+.order-timeline time{display:block;margin-top:4px;color:var(--customer-muted);font-size:12px}
+.order-timeline p{margin:5px 0}
+.orders-modal-body details{padding:12px 0;border-top:1px solid var(--customer-border)}
+.order-cancel-form{display:grid;gap:10px;margin-top:16px;padding-top:16px;border-top:1px solid var(--customer-border)}
+.order-cancel-form label{display:grid;gap:8px;font-size:14px}
+.order-cancel-form textarea{width:100%;min-height:70px;padding:10px;border:1px solid var(--customer-border);border-radius:8px}
+.order-action-feedback,.order-cancel-form [role=alert]{font-size:13px;line-height:1.5}
+@media(max-width:1200px){body.el-orders-paged .orders-query{grid-template-columns:minmax(170px,2fr) repeat(2,minmax(110px,1fr))}body.el-orders-paged .orders-query button{width:auto}}
+@media(max-width:600px){body.el-orders-paged .orders-query{grid-template-columns:repeat(2,minmax(0,1fr))}body.el-orders-paged .orders-query label:first-child{grid-column:1/-1}body.el-orders-paged .order-content{flex-direction:column;align-items:stretch}body.el-orders-paged .order-price{text-align:start}body.el-orders-paged .order-actions>*{flex:1;text-align:center}.order-detail-grid{grid-template-columns:minmax(0,1fr)}.orders-modal-body{padding:16px}.order-badges{gap:6px}}
+/* Use the shared shell's full content width; avoid a second inset and legacy 90% section width. */
+body.el-orders-paged.el-account-shell main.account-content{padding:0!important}
+body.el-orders-paged .account-page .orders-section{width:100%;margin:0}
+@media(min-width:1201px){body.el-orders-paged .orders-query{grid-template-columns:minmax(160px,1.8fr) minmax(126px,1fr) minmax(126px,1fr) repeat(2,minmax(120px,1fr)) minmax(128px,1fr) auto;gap:8px}body.el-orders-paged .orders-query :is(input[type=date],select){font-size:12px}}

@@ -1,0 +1,22 @@
+/* Customer color contract, sampled from the approved home page.
+   Layout, status colors, media, authentication and home styles remain unchanged. */
+:root{--customer-page:#faf4ee;--customer-card:#faf6f3;--customer-field:#faf0eb;--customer-ink:#4b0000;--customer-brand:#700b12;--customer-muted:#6b6260;--customer-border:#e5d5ce;--customer-blush:#debab6}
+body:not(#elora-home-color-exclusion){
+--eb-main-bg:var(--customer-page)!important;--eb-card-bg:var(--customer-card)!important;--eb-primary-pink:var(--customer-brand)!important;--eb-pink-hover:var(--customer-brand)!important;--eb-soft-gray:var(--customer-border)!important;--eb-soft-blush:var(--customer-blush)!important;--eb-text-primary:var(--customer-ink)!important;--eb-text-secondary:var(--customer-muted)!important;
+--bg:var(--customer-page)!important;--cream:var(--customer-page)!important;--paper:var(--customer-page)!important;--main-bg:var(--customer-page)!important;--bg-main:var(--customer-page)!important;--bg-outer:var(--customer-page)!important;--account-page-bg:var(--customer-page)!important;--login-bg:var(--customer-page)!important;--reg-bg:var(--customer-page)!important;
+--white:var(--customer-card)!important;--card:var(--customer-card)!important;--card-bg:var(--customer-card)!important;--input-bg:var(--customer-field)!important;--login-input:var(--customer-field)!important;--reg-input:var(--customer-field)!important;
+--primary:var(--customer-brand)!important;--accent:var(--customer-brand)!important;--accent-dark:var(--customer-brand)!important;--primary-dark:var(--customer-ink)!important;--primary-hover:var(--customer-brand)!important;
+--text:var(--customer-ink)!important;--ink:var(--customer-ink)!important;--text-primary:var(--customer-ink)!important;--text-secondary:var(--customer-muted)!important;--muted:var(--customer-muted)!important;--text-muted:var(--customer-muted)!important;--border:var(--customer-border)!important;--line:var(--customer-border)!important;--border-color:var(--customer-border)!important;
+background:var(--customer-page)!important;color:var(--customer-ink)
+}
+html:has(body:not(#elora-home-color-exclusion)){background:var(--customer-page)!important}
+body:not(#elora-home-color-exclusion) :is(.account-content,.page-header,.page-head,.orders-hero,.bookings-hero,.recipients-hero,.reminders-hero,.notifications-hero,.wishlist-hero,.profile-hero,.help-hero,.categories-header,.category-header){background:var(--customer-page)!important;color:var(--customer-ink)}
+body:not(#elora-home-color-exclusion) :is(.product-card,.favorite-card,.wishlist-card,.recipient-card,.reminder-card,.order-card,.booking-card,.filter-panel,.el-shop-filters,.modal-content,.modal-dialog-content){background:var(--customer-card)!important;border-color:var(--customer-border)!important}
+body:not(#elora-home-color-exclusion) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=submit]):not([type=button]),select,textarea){background-color:var(--customer-field)!important;color:var(--customer-ink)!important;border-color:var(--customer-border)!important}
+body:not(#elora-home-color-exclusion) :is(input,select,textarea)::placeholder{color:var(--customer-muted);opacity:1}
+body:not(#elora-home-color-exclusion) :is(.primary-btn,.btn-primary,.action-primary,.register-btn,.submit,.add-to-cart,.add-cart-btn){background:var(--customer-brand)!important;color:var(--customer-card)!important;border-color:var(--customer-brand)!important}
+body:not(#elora-home-color-exclusion) :is(.primary-btn,.btn-primary,.action-primary,.register-btn,.submit,.add-to-cart,.add-cart-btn):is(:hover,:active){background:color-mix(in srgb,var(--customer-brand) 88%,var(--customer-card))!important;color:var(--customer-card)!important;filter:none}
+body:not(#elora-home-color-exclusion) :is(.account-sidebar a,.el-shop-categories button,.status-tab,.filter-tab,.category-tab):is(.active,[aria-selected=true],[aria-pressed=true]){background:color-mix(in srgb,var(--customer-brand) 10%,var(--customer-page))!important;color:var(--customer-brand)!important;border-color:var(--customer-brand)!important}
+body:not(#elora-home-color-exclusion) :is(button,a,input,select,textarea):focus-visible{outline:2px solid var(--customer-brand);outline-offset:3px}
+body:not(#elora-home-color-exclusion) :is(button,a){transition:background-color 200ms,color 200ms,border-color 200ms}
+@media(prefers-reduced-motion:reduce){body:not(#elora-home-color-exclusion) :is(button,a){transition:none}}

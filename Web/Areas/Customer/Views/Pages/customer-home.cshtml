@@ -5,7 +5,8 @@
 <html lang="en">
 
 <head>
-<script src="../../js/eventbox-server-bridge.js?v=ns-1-b2"></script>
+<script src="/Share/elora-theme.js?v=midnight-2"></script>
+<script src="../../js/eventbox-server-bridge.js?v=marketplace-guest-6"></script>
 
     <meta charset="UTF-8">
 
@@ -45,9 +46,14 @@
 .el-collections-story .el-collection[href*="category=Flowers"] .el-collection-image img{object-position:center 50%;}
 .el-collections-story .el-collection[href*="category=Cakes"] .el-collection-image img{object-position:center 65%;}
 .el-celebration-services{scroll-margin-top:calc(var(--el-home-nav-height,92px) + 20px);}
-</style></head>
+</style><link rel="stylesheet" href="/Customer/customer.css/customer-commerce.css?v=marketplace-6">
+<link rel="stylesheet" href="../customer.css/customer-home-inspiration.css?v=restored-4">
+<link rel="stylesheet" href="/Customer/customer.css/customer-glass-surfaces.css?v=solid-home-2">
+<link rel="stylesheet" href="/Customer/customer.css/customer-owner-colors.css?v=light-sidebar-2">
+<link rel="stylesheet" href="/Share/elora-dark-theme.css?v=midnight-2">
+</head>
 
-<body>
+<body class="el-customer-glass">
 <!-- ================= NAVBAR ================= -->
 
     @await Html.PartialAsync("~/Areas/Customer/Views/Shared/_CustomerNavbar.cshtml")
@@ -66,6 +72,15 @@
  <div class="el-story-visual"><div class="el-story-video-wrap"><video id="elStoryVideo" autoplay loop muted playsinline preload="metadata" aria-label="Élora animated gift story"><source src="../../Share/hero/elora-gift-story.mp4" type="video/mp4">Your browser does not support video playback. <a href="../../Share/hero/elora-gift-story.mp4">Watch the gift story</a>.</video></div>
  <div class="el-story-caption"><span class="el-story-caption-line" aria-hidden="true"></span><span>A little thought. A lasting feeling.</span><span class="el-story-wordmark">Élora</span></div></div>
 </section>
+<!-- Additive inspiration sections; original homepage chapters are retained below. -->
+<div class="el-home-inspiration" id="elHomeInspiration">
+<section class="el-inspire-moments" aria-labelledby="elMomentsTitle"><div class="el-inspire-heading"><span>A REASON TO MAKE THEM SMILE</span><h2 id="elMomentsTitle">A gift for every moment</h2></div><div class="el-moment-grid"><a href="customer-categories.html?category=All&amp;from=home-inspiration&amp;occasion=Birthday"><span><img src="../../Share/BirthdayGifts.jpg" alt="" loading="lazy"></span><h3>Birthday</h3></a><a href="customer-categories.html?category=All&amp;from=home-inspiration&amp;occasion=Anniversary"><span><img src="../../Share/AnniversaryGifts.jpg" alt="" loading="lazy"></span><h3>Anniversary</h3></a><a href="customer-categories.html?category=All&amp;from=home-inspiration&amp;occasion=Congratulations"><span><img src="../../Share/GraduationGifts.jpg" alt="" loading="lazy"></span><h3>Congratulations</h3></a><a href="customer-categories.html?category=All&amp;from=home-inspiration&amp;occasion=Valentine's%20Day"><span><img src="../../Share/pinterest-flower-bouquet.jpg" alt="" loading="lazy"></span><h3>Say it with love</h3></a><a href="customer-categories.html?category=All&amp;from=home-inspiration&amp;occasion=Other"><span><img src="../../Share/PersonalizedGifts.jpg" alt="" loading="lazy"></span><h3>Just because</h3></a><a href="customer-categories.html?category=All&amp;from=home-inspiration"><span><img src="../../Share/GiftBoxes.jpg" alt="" loading="lazy"></span><h3>All gifts</h3></a></div></section>
+<section class="el-inspire-discover" aria-labelledby="elDiscoverTitle"><div class="el-inspire-heading"><span>SMALL GESTURES. BEAUTIFUL FEELINGS.</span><h2 id="elDiscoverTitle">Discover your next thoughtful gift</h2></div><div class="el-discover-grid"><a class="el-discover-card" href="customer-categories.html?category=Flowers&amp;from=home-inspiration"><img src="../../Share/home-categories/flowers-v2.png" alt="A pastel flower arrangement" loading="lazy"><div><h3>Let flowers do the talking.</h3><span>Discover flowers <b aria-hidden="true">↗</b></span></div></a><a class="el-discover-card" href="customer-categories.html?category=Gifts&amp;from=home-inspiration"><img src="../../Share/home-categories/gifts.png" alt="A carefully wrapped gift" loading="lazy"><div><h3>Something that feels like them.</h3><span>Explore gifts <b aria-hidden="true">↗</b></span></div></a></div><a class="el-sweet-feature" href="customer-categories.html?category=Cakes&amp;from=home-inspiration"><div><span>SHARE A LITTLE SWEETNESS</span><h3>Make their moment a little sweeter.</h3><p>Cakes and little treats for the people you love.</p><b>Explore cakes & desserts <span aria-hidden="true">↗</span></b></div><img src="../../Share/home-categories/cakes-v2.png" alt="A chocolate celebration cake" loading="lazy"></a></section>
+<section class="el-inspire-collections" aria-labelledby="elGiftCollectionTitle"><div class="el-inspire-heading"><span>FIND THEIR KIND OF LOVELY</span><h2 id="elGiftCollectionTitle">The Élora collection</h2></div><div class="el-collection-strip"><a href="customer-categories.html?category=Gifts&amp;from=home-inspiration"><div><img src="../../Share/GiftBoxes.jpg" alt="" loading="lazy"></div><h3>Gifts</h3></a><a href="customer-categories.html?category=Flowers&amp;from=home-inspiration"><div><img src="../../Share/pinterest-flower-bouquet.jpg" alt="" loading="lazy"></div><h3>Flowers</h3></a><a href="customer-categories.html?category=Cakes&amp;from=home-inspiration"><div><img src="../../Share/Birthdaycakes.jpg" alt="" loading="lazy"></div><h3>Cakes & Desserts</h3></a><a href="customer-categories.html?category=Venues&amp;from=home-inspiration"><div><img src="../../Share/venues.png" alt="" loading="lazy"></div><h3>Venues</h3></a><a href="customer-categories.html?category=Photography&amp;from=home-inspiration"><div><img src="../../Share/photography.png" alt="" loading="lazy"></div><h3>Photography</h3></a><a href="customer-categories.html?category=Events&amp;from=home-inspiration"><div><img src="../../Share/events.png" alt="" loading="lazy"></div><h3>Events</h3></a></div></section>
+<section class="el-inspire-arrivals" id="elInspireArrivals" aria-labelledby="elLatestTitle" hidden><div class="el-inspire-heading el-inspire-row"><div><span>JUST WAITING TO BE DISCOVERED</span><h2 id="elLatestTitle">New to the collection</h2></div><a href="customer-categories.html?sort=newest&amp;from=home-inspiration">Explore more <span aria-hidden="true">↗</span></a></div><div class="el-latest-shell"><button type="button" class="el-latest-arrow" data-latest-direction="-1" aria-label="Previous products">‹</button><div class="el-latest-track" id="elLatestProducts" aria-label="Latest available products"></div><button type="button" class="el-latest-arrow" data-latest-direction="1" aria-label="Next products">›</button></div></section>
+<section class="el-inspire-delivery" aria-labelledby="elDeliveryTitle"><div class="el-delivery-copy"><span>MAKE A LITTLE JOY ARRIVE</span><h2 id="elDeliveryTitle">A thoughtful surprise,<br>beautifully delivered.</h2><p>Find a little something for their next special moment. Check delivery details with each shop.</p><a href="customer-categories.html?from=home-inspiration">Explore thoughtful gifts <span aria-hidden="true">↗</span></a></div><div class="el-delivery-image"><img src="../../Share/how-it-works/hero-gifting.png" alt="A beautifully wrapped gift being shared" loading="lazy"></div></section>
+</div>
+
 
 
         <!-- ================= CATEGORIES ================= -->
@@ -274,15 +289,18 @@
 
 
 
-<script src="../../js/eventbox-core.js?v=billing-1"></script>
-<script src="../../js/eventbox-marketplace.js?v=1-b2"></script>
-<script src="../../js/eventbox-transactions.js?v=booking-2-b2"></script>
+<script src="../../js/eventbox-core.js?v=marketplace-guest-6"></script>
+<script src="/Share/eventbox-categories.js?v=chocolate-3"></script>
+<script src="../../js/eventbox-marketplace.js?v=chocolate-1"></script>
+<script src="../../js/eventbox-transactions.js?v=marketplace-guest-6"></script>
+<script src="/Customer/customer.js/customer-commerce.js?v=chocolate-1"></script>
 <script src="../customer.js/customer-home.js?v=ready-packages-20261110-b2"></script>
 <script src="../customer.js/customer-home-showcases.js?v=cleanup-20261202"></script>
 <script src="../customer.js/customer-home-cinematic.js?v=1-b2"></script>
-<script src="../../js/eventbox-brand.js?v=navcompact-20261202"></script>
+<script src="../../js/eventbox-brand.js?v=midnight-2"></script>
 
-<script src="../customer.js/customer-home-clean.js?v=20261202-1"></script></body>
+<script src="../customer.js/customer-home-clean.js?v=chocolate-1"></script><script src="../customer.js/customer-home-inspiration.js?v=chocolate-1"></script>
+</body>
 
 </html>
 
