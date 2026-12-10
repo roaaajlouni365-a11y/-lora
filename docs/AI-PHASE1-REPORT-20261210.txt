@@ -1,0 +1,42 @@
+Élora AI Phase 1 verification — 10 December 2026
+
+Status: backend activation and repairs Passed; full browser acceptance Blocked pending Customer sign-in.
+
+Architecture
+Existing Customer Razor form -> same-origin gift-recommendations API -> GiftRecommendationService -> SQL catalogue candidates -> backend-only OllamaClient -> structured model output -> validated candidate references -> fresh SQL product data -> saved customer-owned GiftRecommendationRun -> suggestions UI. No model SQL execution or new APIs/schema.
+
+Live evidence — Passed
+Ollama 0.40.21 installed and running; installed/configured model gemma3:4b. No model installed or replaced. Backend generated real recommendations from actual SQL candidates. Run gift_mxhbc62feaedxz; source AI, model gemma3:4b. Public product evidence: AI-PHASE1-LIVE-EVIDENCE-20261210.json. Actual SQL IDs, checkout prices, availability, budget, reasons and scores verified. One real recommendation retained. No existing records deleted; no purchases or charges.
+
+Repairs and root causes
+OllamaClient: bounded response size, typed envelope validation, explicit model selection, cancellation and timeout classification, generic errors and safe logging. Previously malformed provider data could leak exceptions and silently replace the configured model.
+GiftRecommendationService: variant eligibility/pricing now follows existing checkout; removed misleading discount pricing, all selected IDs verified against candidates and fresh SQL. Empty catalogue matches and failures explicitly use Database source. Invalid model shapes/IDs/monetary claims rejected. Customer in-flight guard, existing throttle preserved; cancellation propagated. SQL correlated aggregate issue discovered during testing and replaced with ordered price selection.
+GiftRecommendationsApiController: cancellation propagated through options/latest.
+customer-budget-preferences.js: submission guard, language, loading cleanup on errors.
+customer-ai-suggestions.js: inline regeneration errors, submission guard, modern async cart integration; required variants route to product options; unavailable products disabled.
+eventbox-core.js: concurrent recommendation calls share one pending request.
+Added tests/ai-phase1-tests console verification project and public evidence/test logs in docs. No unrelated visual redesign.
+
+Tests
+Passed: 39 AI checks via dotnet run --project tests/ai-phase1-tests. Includes required/missing inputs, invalid budgets/age/interests, malformed model data and unknown references, unavailable stock/variants, checkout price policy, malformed transport envelopes, caller cancellation, bounded timeout, real Ollama/model/backend/SQL generation, cross-customer run access denial, empty matches, actual unreachable endpoint and database fallback with no fake AI scores/internal endpoint leakage. Negative transport inputs are fault fixtures, never fake successful AI responses. Fallback-only SQL runs rolled back.
+Passed: dotnet build EventBox.sln --no-restore; zero errors. git diff --check passed.
+Available Node suites executed; detailed pass/fail output in AI-PHASE1-NODE-TESTS-20261210.txt. Legacy suite failures remain and are not represented as a clean suite.
+
+Limitations
+Blocked: authenticated browser end-to-end form/results/navigation acceptance; Chrome opens a sign-in page. User asked to sign in locally, never to send credentials.
+Not tested: native mobile/RTL/LTR/dark visual acceptance, actual browser duplicate click sequence, purchase/payment execution. No claim of completed browser acceptance.
+Not tested: service-level simultaneous request stress and model-timeout fallback end-to-end; cancellation/timeout transport and unavailable-service fallback were separately tested. Guards reviewed in code.
+Existing restore reported NU1902 warnings for Identity dependencies; no dependency/authentication upgrades performed in this scoped task.
+Prompt injection is treated as untrusted text with constrained candidates/output; model compliance is not a security boundary. Model cannot access SQL or perform actions. Notes can contain personal information supplied by users; avoid entering secrets.
+
+Manual browser acceptance
+1 Sign in as Customer, open customer-budget-preferences.html. Submit missing fields/invalid budgets; confirm inline validation.
+2 Complete occasion, budget, recipient age, relationship, interests and notes. Generate, double-click while loading; confirm one request and unlocked UI afterwards.
+3 Verify AI source label and real cards; compare details prices/images. Variant products must open options. Simple product add must use current server cart.
+4 Open saved customer-ai-suggestions.html?id=gift_mxhbc62feaedxz as the owning account; another account must not retrieve it.
+5 Verify Arabic/English, RTL/LTR, mobile and current dark mode. Regenerate errors must show inline.
+6 Test temporary Ollama unavailability in a controlled session; confirm explicit filter-based source, not AI. Restore service afterwards.
+
+Phase 1 only. No commit, push, merge, branch switch, migrations or Phase 2 work performed.
+
+Verification correction: first Node HTTP run encountered a stopped local web host (ECONNREFUSED). Restarted the existing app on localhost:5050 and reran the complete suite; latest log supersedes that initial run. Full-suite failures require separate triage and are not all established as legacy failures.

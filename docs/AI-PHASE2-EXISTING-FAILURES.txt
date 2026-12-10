@@ -1,0 +1,20 @@
+Read-only HEAD source comparison vs final working tree. No checkout or branch switch.
+Baseline and final: 192 tests, 178 passed, 14 failed.
+New failing names: []
+
+✖ all 42 Admin sidebars have exactly one Shop Owners entry and no duplicate Providers entry; controls and scripts resolve
+✖ actual Inventory lists only owned products and uses canonical quantity
+✖ Customer catalogue and checkout-compatible reads still see unchanged legacy and owned products
+✖ all matching Owner headers load exactly one shared renderer after page scripts
+✖ archive removes all catalogue duplicates, prevents stale checkout, restores visibility and preserves metadata
+✖ actual Dashboard and Orders initialize from same canonical records without samples or storage writes
+✖ all four order pages load shared adapters before their controllers, with existing script targets
+✖ actual Customer My Orders displays per-store fulfillment and retains full customer totals
+✖ completed registration is visible on actual Admin Dashboard even when the legacy mirror failed
+✖ products, orders, bookings, notifications and account requests use one shared repository
+✖ legacy session storage events cannot replace identity or trigger reload; business changes still emit updates
+✖ actual Customer/Admin/Owner login forms all use the same isolated session authority
+✖ actual Customer registration creates its session through canonical login without replacing other tabs
+✖ Customer cancellation restores a multi-shop reservation atomically and never restores twice
+
+These failures reproduce with HEAD versions of modified Web files. They concern legacy frontend account/session/order/inventory contracts, missing categoryApi in extracted VM snippets, DOM count assumptions (32 vs 42 Admin pages), and old header/script assumptions. No new failure names were introduced. This does not establish that every legacy behavior is correct; those failures remain unresolved outside the AI scope.

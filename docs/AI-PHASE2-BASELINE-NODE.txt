@@ -1,0 +1,726 @@
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-ai-suggestions.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-budget-preferences.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-product-details.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Controllers/Api/GiftRecommendationsApiController.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/Ai/GiftRecommendationService.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/Ai/OllamaClient.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/MarketplaceCartService.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-ai-suggestions.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-budget-preferences.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-commerce.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-product-page.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/js/eventbox-core.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-ai-suggestions.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-budget-preferences.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-product-details.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Controllers/Api/GiftRecommendationsApiController.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/Ai/GiftRecommendationService.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/Ai/OllamaClient.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/MarketplaceCartService.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-ai-suggestions.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-budget-preferences.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-commerce.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-product-page.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/js/eventbox-core.js', LF will be replaced by CRLF the next time Git touches it
+✔ pending application offers only approval and rejection (3.6454ms)
+✔ approved store offers only suspension or reactivation (1.8368ms)
+✔ rejected application has no decision action and unsupported request changes is absent (0.9825ms)
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-ai-suggestions.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-budget-preferences.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-product-details.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Controllers/Api/GiftRecommendationsApiController.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/Ai/GiftRecommendationService.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/Ai/OllamaClient.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/MarketplaceCartService.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-ai-suggestions.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-budget-preferences.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-commerce.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-product-page.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/js/eventbox-core.js', LF will be replaced by CRLF the next time Git touches it
+✔ existing notifications seed baseline; only a new request renders a non-overlay banner (5.2533ms)
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-ai-suggestions.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-budget-preferences.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-product-details.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Controllers/Api/GiftRecommendationsApiController.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/Ai/GiftRecommendationService.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/Ai/OllamaClient.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/MarketplaceCartService.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-ai-suggestions.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-budget-preferences.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-commerce.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-product-page.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/js/eventbox-core.js', LF will be replaced by CRLF the next time Git touches it
+✔ application notifications retain Provider category, unread state and correct review links (3.1547ms)
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-ai-suggestions.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-budget-preferences.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-product-details.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Controllers/Api/GiftRecommendationsApiController.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/Ai/GiftRecommendationService.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/Ai/OllamaClient.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/MarketplaceCartService.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-ai-suggestions.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-budget-preferences.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-commerce.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-product-page.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/js/eventbox-core.js', LF will be replaced by CRLF the next time Git touches it
+✔ approved flower shop gets a single Flowers dropdown option (4.141ms)
+✔ only the approved array is used for a multi-activity shop (1.3871ms)
+✔ pending and explicitly empty approvals do not fall back to all categories (1.5771ms)
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-ai-suggestions.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-budget-preferences.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-product-details.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Controllers/Api/GiftRecommendationsApiController.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/Ai/GiftRecommendationService.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/Ai/OllamaClient.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/MarketplaceCartService.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-ai-suggestions.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-budget-preferences.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-commerce.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-product-page.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/js/eventbox-core.js', LF will be replaced by CRLF the next time Git touches it
+✔ prefills account, renders existing prices and quantities, toggles only selected payment details (5.3339ms)
+✔ missing delivery, invalid email and phone report inline without placing an order (2.6425ms)
+✔ unsupported card stays disabled and cannot submit (2.5336ms)
+✔ COD keeps submission lock and waits for confirmed order response (2.848ms)
+✔ Stripe keeps submission lock and waits for confirmed order response (1.896ms)
+✔ failed order stays on checkout, unlocks button and never starts Stripe (1.6704ms)
+✔ checkout waits for and uses server cart totals rather than recomputing delivery (2.2286ms)
+✔ unavailable server cart line blocks checkout without creating an order (1.2733ms)
+✔ failed cart load stays disabled and never enables a fallback purchase (1.5049ms)
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-ai-suggestions.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-budget-preferences.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-product-details.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Controllers/Api/GiftRecommendationsApiController.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/Ai/GiftRecommendationService.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/Ai/OllamaClient.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/MarketplaceCartService.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-ai-suggestions.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-budget-preferences.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-commerce.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-product-page.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/js/eventbox-core.js', LF will be replaced by CRLF the next time Git touches it
+✔ Chocolate is a canonical product category directly between Cakes and Flowers (2.9864ms)
+✔ English and Arabic chocolate selections normalize to the same database name (1.2535ms)
+✔ business selectors include Chocolate without losing other supported store types (2.7039ms)
+✔ Arabic shop selection displays the translation but submits Chocolate (1.3378ms)
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-ai-suggestions.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-budget-preferences.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-product-details.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Controllers/Api/GiftRecommendationsApiController.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/Ai/GiftRecommendationService.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/Ai/OllamaClient.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/MarketplaceCartService.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-ai-suggestions.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-budget-preferences.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-commerce.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-product-page.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/js/eventbox-core.js', LF will be replaced by CRLF the next time Git touches it
+✔ Legacy importer preserves customized MVC views and requires scoped overwrite (470.2303ms)
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-ai-suggestions.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-budget-preferences.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-product-details.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Controllers/Api/GiftRecommendationsApiController.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/Ai/GiftRecommendationService.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/Ai/OllamaClient.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/MarketplaceCartService.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-ai-suggestions.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-budget-preferences.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-commerce.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-product-page.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/js/eventbox-core.js', LF will be replaced by CRLF the next time Git touches it
+✔ Reject opens the inline editor without a browser prompt or saving (3.1557ms)
+✔ Empty or whitespace reason is rejected inline without a save (1.0696ms)
+✔ Cancel closes the editor and restores focus without a save (1.0775ms)
+✔ Confirmed reason is trimmed and sent through the existing decision API (1.2253ms)
+✔ Backend failure preserves the draft and permits retry (0.9251ms)
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-ai-suggestions.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-budget-preferences.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-product-details.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Controllers/Api/GiftRecommendationsApiController.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/Ai/GiftRecommendationService.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/Ai/OllamaClient.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/MarketplaceCartService.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-ai-suggestions.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-budget-preferences.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-commerce.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-product-page.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/js/eventbox-core.js', LF will be replaced by CRLF the next time Git touches it
+✔ same options with different property order merge quantities (4.9046ms)
+✔ different selections remain separate (1.4802ms)
+✔ stock and unavailable items rejected (2.2635ms)
+✔ failed backend save never returns success or changes accepted cart (1.3022ms)
+✔ product references escape text and reject executable image URLs (1.8802ms)
+✔ same variant merges across catalogue and wishlist payload shapes (1.1786ms)
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-ai-suggestions.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-budget-preferences.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-product-details.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Controllers/Api/GiftRecommendationsApiController.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/Ai/GiftRecommendationService.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/Ai/OllamaClient.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/MarketplaceCartService.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-ai-suggestions.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-budget-preferences.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-commerce.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-product-page.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/js/eventbox-core.js', LF will be replaced by CRLF the next time Git touches it
+✔ paged bootstrap never downloads complete order history (1774.7957ms)
+✔ order list and details reject anonymous callers (51.8609ms)
+✔ Customer cannot invoke Admin cash-collection action (409.1217ms)
+✔ Admin cash-collection endpoint requires an authenticated admin (266.7175ms)
+✔ cash confirmation POST rejects missing antiforgery token (11.3599ms)
+✔ unrecognized Stripe return cannot claim payment success (28.3464ms)
+✔ legacy order-details URL redirects to the unified page preserving order ID (2.3346ms)
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-ai-suggestions.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-budget-preferences.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-product-details.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Controllers/Api/GiftRecommendationsApiController.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/Ai/GiftRecommendationService.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/Ai/OllamaClient.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/MarketplaceCartService.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-ai-suggestions.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-budget-preferences.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-commerce.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-product-page.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/js/eventbox-core.js', LF will be replaced by CRLF the next time Git touches it
+✔ anonymous cart endpoint issues private server-backed cart (358.2892ms)
+✔ guest cart lifecycle: SQL prices, canonical merging, concurrency, CSRF, stock, isolation and cleanup (2301.3937ms)
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-ai-suggestions.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-budget-preferences.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-product-details.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Controllers/Api/GiftRecommendationsApiController.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/Ai/GiftRecommendationService.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/Ai/OllamaClient.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/MarketplaceCartService.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-ai-suggestions.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-budget-preferences.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-commerce.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-product-page.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/js/eventbox-core.js', LF will be replaced by CRLF the next time Git touches it
+✔ one persisted preference initializes dark and light without account state (3.9514ms)
+✔ owner legacy preference migrates only when shared preference is absent (1.9799ms)
+✔ toggle persists both compatible preference keys and leaves other storage unchanged (1.0467ms)
+✔ cross-tab preference updates visual state (1.128ms)
+✔ all full Razor pages initialize theme before existing bridge and load dark styles (18.7452ms)
+✔ every dark CSS style rule is scoped, balanced and contains no page inversion (26.9952ms)
+✔ text, controls, and all semantic status pairs meet WCAG AA normal text (0.5958ms)
+✔ popup host and owner/login controls share the central theme (0.731ms)
+✔ all runtime role pages serve shared theme assets (717.7682ms)
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-ai-suggestions.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-budget-preferences.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-product-details.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Controllers/Api/GiftRecommendationsApiController.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/Ai/GiftRecommendationService.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/Ai/OllamaClient.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/MarketplaceCartService.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-ai-suggestions.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-budget-preferences.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-commerce.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-product-page.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/js/eventbox-core.js', LF will be replaced by CRLF the next time Git touches it
+✔ actual profile markup loads canonical owner fields and preview without a session mirror (4.522ms)
+✔ business onboarding profile route retains compatible IDs and loads the same owner (1.6999ms)
+✔ successful save and Reset use the confirmed canonical record (5.0064ms)
+✔ failed save preserves entered values and existing owner (1.8356ms)
+✔ pending sidebar badges ignore notification read state and disappear after approval (1.938ms)
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-ai-suggestions.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-budget-preferences.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-product-details.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Controllers/Api/GiftRecommendationsApiController.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/Ai/GiftRecommendationService.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/Ai/OllamaClient.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/MarketplaceCartService.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-ai-suggestions.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-budget-preferences.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-commerce.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-product-page.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/js/eventbox-core.js', LF will be replaced by CRLF the next time Git touches it
+✔ existing SQL document metadata loads on page entry without browser business storage (40.2593ms)
+✔ failed document loading blocks submission and offers retry (2.1728ms)
+✔ upload uses authenticated multipart and anti-forgery header; only success adds the row (2.8265ms)
+✔ rejected upload leaves no success row and displays inline failure (2.3026ms)
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-ai-suggestions.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-budget-preferences.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-product-details.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Controllers/Api/GiftRecommendationsApiController.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/Ai/GiftRecommendationService.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/Ai/OllamaClient.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/MarketplaceCartService.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-ai-suggestions.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-budget-preferences.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-commerce.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-product-page.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/js/eventbox-core.js', LF will be replaced by CRLF the next time Git touches it
+✔ shop service inquiry opens correct shop chat with a service subject and no booking (2.4014ms)
+✔ guest is asked to sign in before opening service inquiry (0.9777ms)
+✔ owner onboarding no longer offers coordinator appointment bookings (0.6287ms)
+✔ Shop Services navigation appears only for a shop declaring Services; Messages remains accessible (3.9584ms)
+✔ confirmed shop service save refreshes the parent snapshot without reload (1.7703ms)
+✔ failed service save does not update the parent or announce success (1.5782ms)
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-ai-suggestions.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-budget-preferences.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-product-details.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Controllers/Api/GiftRecommendationsApiController.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/Ai/GiftRecommendationService.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/Ai/OllamaClient.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/MarketplaceCartService.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-ai-suggestions.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-budget-preferences.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-commerce.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-product-page.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/js/eventbox-core.js', LF will be replaced by CRLF the next time Git touches it
+✔ real registration and onboarding controllers produce one stable submitted application and one Admin notification (24.0745ms)
+✔ drafts are visible as drafts in Shop Owners, never falsely submitted or approved (6.1554ms)
+✔ onboarding rejects incomplete data, preserves identity and never overwrites an already submitted application (4.4751ms)
+✔ duplicate registration is rejected without creating accounts or applications (2.563ms)
+✔ actual Admin approve/reject/suspend/reactivate controls record canonical history and preserve credential/business data (29.9749ms)
+✔ approval never reactivates suspension; only explicit approved-store reactivation changes access (6.9849ms)
+✔ repeat decisions cannot duplicate history or notifications and previous review evidence is retained (5.5232ms)
+✔ historical unknown/conflicting/duplicate applications stay preserved, flagged and non-actionable (14.6734ms)
+✔ actual document interface reports none unless actual stored references exist (6.5916ms)
+✔ Shop Owners view supports Pending, Approved, Rejected, Suspended and identity review filters without a second collection (7.246ms)
+✔ refresh initialization preserves approval history and all historical providers without migration (6.9321ms)
+✔ failed canonical writes never report submitted or approved; notification failure reports partial outcome honestly (12.3018ms)
+✔ missing/duplicate application identities and malformed prior history are never auto-repaired (7.9815ms)
+✔ compatibility approval endpoint cannot be used by an Owner to approve their own account (5.3817ms)
+✖ all 42 Admin sidebars have exactly one Shop Owners entry and no duplicate Providers entry; controls and scripts resolve (34.4351ms)
+✔ approval and access guards enforce Pending, Approved, Suspended and Reactivated using the current tab session (8.0969ms)
+✔ legacy review evidence is shown read-only without invented dates, actors or history migration (5.0526ms)
+✔ single Shop Owners navigation stays active on its physical route with or without query filters (4.7553ms)
+✔ onboarding never replaces conflicting/corrupt legacy mirrors or their previous decisions (17.2943ms)
+✔ duplicated canonical store aliases are flagged and cannot receive an approval decision (4.132ms)
+✔ general provider creation retains required password onboarding; self-registration alone completes that step (4.1964ms)
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-ai-suggestions.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-budget-preferences.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-product-details.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Controllers/Api/GiftRecommendationsApiController.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/Ai/GiftRecommendationService.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/Ai/OllamaClient.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/MarketplaceCartService.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-ai-suggestions.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-budget-preferences.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-commerce.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-product-page.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/js/eventbox-core.js', LF will be replaced by CRLF the next time Git touches it
+✔ confirmed create immediately updates parent snapshot and notifies its list (6.02ms)
+✔ confirmed edit also updates parent without a page reload (1.9748ms)
+✔ failed backend save does not publish a success or change parent records (1.9885ms)
+✔ different parent account never receives product data (2.1672ms)
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-ai-suggestions.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-budget-preferences.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-product-details.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Controllers/Api/GiftRecommendationsApiController.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/Ai/GiftRecommendationService.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/Ai/OllamaClient.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/MarketplaceCartService.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-ai-suggestions.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-budget-preferences.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-commerce.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-product-page.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/js/eventbox-core.js', LF will be replaced by CRLF the next time Git touches it
+✔ Back to Products closes the editor instead of loading the list in its iframe (4.4351ms)
+✔ Cancel closes the editor instead of loading the list in its iframe (1.3331ms)
+✔ programmatic navigation to the parent product list also closes the dialog (1.2055ms)
+✔ other navigation is not intercepted as a return to products (1.1196ms)
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-ai-suggestions.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-budget-preferences.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-product-details.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Controllers/Api/GiftRecommendationsApiController.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/Ai/GiftRecommendationService.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/Ai/OllamaClient.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/MarketplaceCartService.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-ai-suggestions.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-budget-preferences.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-commerce.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-product-page.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/js/eventbox-core.js', LF will be replaced by CRLF the next time Git touches it
+✔ reading products writes nothing and excludes unknown/conflicting/foreign ownership (9.148ms)
+✔ new product gets canonical account/store identity, unique ID and aligned stock (3.4361ms)
+✔ editing preserves all unknown fields, other records and historical stock discrepancies (2.8034ms)
+✔ stock changes align checkout fields and preserve previous values in history (3.3157ms)
+✔ Owner B cannot edit, delete or adjust stock belonging to A; stale A sessions fail (2.9479ms)
+✔ archive and restore preserve full records and block duplicate actions (3.1088ms)
+✔ duplicate IDs, corrupt data, invalid quantities and invalid history fail without writes (8.066ms)
+✔ quota errors and non-approved accounts cannot rewrite product storage (2.8671ms)
+✔ actual Add/Edit form creates and edits without losing stored metadata or an unchanged image (7.7708ms)
+✔ actual Products/Add forms reject forged foreign edit/delete and write nothing on load (8.2955ms)
+✖ actual Inventory lists only owned products and uses canonical quantity (29.5366ms)
+✖ Customer catalogue and checkout-compatible reads still see unchanged legacy and owned products (3.9666ms)
+✔ actual Product Details edits canonical products and blocks foreign/unknown routes (10.6349ms)
+✔ ambiguous account aliases and changed record ownership are rejected (4.2228ms)
+✔ existing explicit owner aliases remain untouched; nested inventory metadata is preserved (3.9545ms)
+✔ an open editor does not overwrite stock or images changed elsewhere when those fields are untouched (4.6608ms)
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-ai-suggestions.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-budget-preferences.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-product-details.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Controllers/Api/GiftRecommendationsApiController.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/Ai/GiftRecommendationService.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/Ai/OllamaClient.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/MarketplaceCartService.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-ai-suggestions.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-budget-preferences.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-commerce.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-product-page.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/js/eventbox-core.js', LF will be replaced by CRLF the next time Git touches it
+✔ A and B display their own canonical names and stable linked stores; refresh persists (4.9001ms)
+✔ profile updates refresh display without writing storage (1.2599ms)
+✔ missing name and store use clear fallbacks; legacy identity is ignored (0.9618ms)
+✔ conflicting, duplicate and shared provider identities never leak another store (3.5277ms)
+✔ logout, suspended/rejected owners and other roles clear previous identity (1.151ms)
+✔ existing profile image is used with initial fallback on error; unsafe URL rejected (1.7706ms)
+✖ all matching Owner headers load exactly one shared renderer after page scripts (4.6363ms)
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-ai-suggestions.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-budget-preferences.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-product-details.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Controllers/Api/GiftRecommendationsApiController.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/Ai/GiftRecommendationService.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/Ai/OllamaClient.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/MarketplaceCartService.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-ai-suggestions.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-budget-preferences.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-commerce.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-product-page.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/js/eventbox-core.js', LF will be replaced by CRLF the next time Git touches it
+✔ service creation, string-ID lookup, editing and archive share one persistent cycle (12.6593ms)
+✔ legacy service edits and archive preserve original source, ID and unknown metadata (2.0379ms)
+✔ foreign edits and archive fail without changing saved records (1.7938ms)
+✔ corrupt legacy data and storage quota errors leave canonical data unchanged (2.7649ms)
+✔ suspended accounts cannot read or write services (1.4433ms)
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-ai-suggestions.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-budget-preferences.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-product-details.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Controllers/Api/GiftRecommendationsApiController.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/Ai/GiftRecommendationService.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/Ai/OllamaClient.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/MarketplaceCartService.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-ai-suggestions.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-budget-preferences.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-commerce.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-product-page.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/js/eventbox-core.js', LF will be replaced by CRLF the next time Git touches it
+✔ public Customer initialization preserves canonical Owner session; explicit logout clears it (17.1766ms)
+✔ existing suspended demo account is never silently reactivated by initialization (4.2866ms)
+✔ canonical registration creates stable Pending provider, permits onboarding but blocks dashboard (4.8825ms)
+✔ actual registration submit routes to onboarding, preserving Pending approval (4.4952ms)
+✔ registration storage failure does not claim success or switch account (3.5128ms)
+✔ Forgot Password form gives identical unavailable result without lookup, email, token or storage writes (4.5244ms)
+✖ archive removes all catalogue duplicates, prevents stale checkout, restores visibility and preserves metadata (7.4989ms)
+✔ store order projections exclude other vendor items and revenue, reads never write (5.108ms)
+✔ unknown/ambiguous item ownership is preserved and never shown to arbitrary store (4.6034ms)
+✔ per-store transitions preserve other vendor fulfillment/payment/history, aggregate and Customer reads synchronize (7.2864ms)
+✔ stale owner, duplicate/corrupt records and failed writes cannot change orders (3.7358ms)
+✔ missing optional fields are safe and invalid dates never render Invalid Date (4.077ms)
+✖ actual Dashboard and Orders initialize from same canonical records without samples or storage writes (36.6127ms)
+✔ actual Details and Tracking resolve string IDs and update canonical store fulfillment (14.9274ms)
+✖ all four order pages load shared adapters before their controllers, with existing script targets (3.5147ms)
+✔ actual public Home and Product Details scripts do not replace an Owner session (6.5065ms)
+✔ actual business onboarding saves the canonical application and Pending page reads it (6.4546ms)
+✔ Admin reads Pending without automatic approval and saves only the stable matched account (7.4361ms)
+✔ Admin rejection requires a reason and blocks canonical login and protected Owner routes (4.0748ms)
+✔ Admin suspension blocks access; subsequent approval never silently lifts suspension (3.4011ms)
+✔ Admin unmatched, conflicting, duplicate and name-only identities are never guessed (10.0572ms)
+✔ Admin write failures report authoritative outcome without falsely approving an unsaved account (10.1098ms)
+✔ Owner cannot invoke Admin decision adapter and Admin UI buttons use the canonical decision (9.5363ms)
+✖ actual Customer My Orders displays per-store fulfillment and retains full customer totals (9.766ms)
+✔ actual Orders modal presents valid transitions and saves the canonical selected store (5.7042ms)
+✔ approved search/provider archive filters hide archived records without changing data or fallback IDs (3.4905ms)
+✔ new order uses stored product ownership instead of cart claims and notifies only its canonical owner (4.9755ms)
+✔ existing approved demo login works with saved credentials; wrong credentials never reset records (2.867ms)
+✔ Owner login startup does not seed or repair absent/corrupt accounts; role conflicts stay blocked (5.2842ms)
+✔ Pending credentials open status page, while rejected and suspended owners remain blocked (2.8402ms)
+✔ actual Owner login form follows canonical Pending route without granting dashboard access (3.2113ms)
+✖ completed registration is visible on actual Admin Dashboard even when the legacy mirror failed (14.3141ms)
+✔ failed onboarding persistence does not create a submitted application or alter saved account fields (3.7774ms)
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-ai-suggestions.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-budget-preferences.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Areas/Customer/Views/Pages/customer-product-details.cshtml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Controllers/Api/GiftRecommendationsApiController.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/Ai/GiftRecommendationService.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/Ai/OllamaClient.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/Services/MarketplaceCartService.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-ai-suggestions.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-budget-preferences.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-commerce.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/Customer/customer.js/customer-product-page.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Web/wwwroot/js/eventbox-core.js', LF will be replaced by CRLF the next time Git touches it
+✔ three role sessions survive login, switching focus, refresh, navigation and isolated logout (28.4881ms)
+✔ old browser-wide sessions and identity snapshots are ignored and left byte-for-byte intact (4.3483ms)
+✔ fresh tabs do not inherit opener authentication, while reload and same-tab navigation retain it (5.9309ms)
+✔ a duplicated window-name/sessionStorage pair is detected without replacing the original session (3.7517ms)
+✔ normal opener handling and independent sessions also work without BroadcastChannel (4.9207ms)
+✔ Admin approval/rejection/suspension/reactivation is shared while session identities stay isolated (13.5449ms)
+✖ products, orders, bookings, notifications and account requests use one shared repository (7.5752ms)
+✔ role guards and canonical changes reject mismatched, deleted, suspended and ambiguous users (3.2993ms)
+✔ public Customer pages retain Owner login; legacy snapshots cannot authenticate a guest or change role (7.3472ms)
+✔ pending customer login actions are tab-scoped and logout snapshots contain no password (6.1041ms)
+✔ sessionStorage failure cannot silently fall back to shared localStorage authentication (2.361ms)
+✖ legacy session storage events cannot replace identity or trigger reload; business changes still emit updates (2.6566ms)
+✔ real shared order/booking creation remains visible to Customer, Owner and Admin with inventory changes (15.8771ms)
+✖ actual Customer/Admin/Owner login forms all use the same isolated session authority (3.1374ms)
+✔ captured logout closes only its tab session and suppresses duplicate legacy handlers (4.1302ms)
+✔ Customer session expiry is still enforced without changing unrelated tab sessions (4.4155ms)
+✔ all role pages use the canonical session adapter for legacy identity keys (28.848ms)
+✖ actual Customer registration creates its session through canonical login without replacing other tabs (10.1921ms)
+✔ same-tab account iframes share authentication without clearing or duplicating the parent session (10.4145ms)
+✔ Admin Customer list/details share canonical stable string IDs and never expose credentials (2.7775ms)
+✔ Customer profile edits persist canonically and cannot change identity, role or approval state (3.5261ms)
+✔ Owner product creation, Admin edits/images/archive and Owner reads share one metadata-preserving record (5.3518ms)
+✔ Admin product owner selection uses only eligible unique canonical shops and string IDs (2.6447ms)
+✔ ambiguous products are not silently selected and unrelated account data is protected (4.2751ms)
+✔ checkout rolls back products/orders/movements and preserves cart when any persistence step fails (9.7752ms)
+✔ checkout idempotency, cumulative variant quantities and immutable snapshots use actual product data (3.1135ms)
+✔ store rejection restores only its reserved stock once and all three role order views synchronize (8.3353ms)
+✖ Customer cancellation restores a multi-shop reservation atomically and never restores twice (2.6072ms)
+✔ actual Admin data controllers initialize against shared records without missing functions (64.3494ms)
+✔ service creation/booking/confirmation/rejection use real IDs and shared role views (7.5067ms)
+✔ booking conflicts, stale ownership, unavailable services and duplicate submissions are rejected safely (3.0117ms)
+✔ demo payment failure/pending never activate; success is idempotent and visible in Admin (5.5959ms)
+✔ notification updates are recipient-scoped and stale views preserve newer notifications (4.591ms)
+✔ guest cart writes are blocked; string product IDs and variants retain separate quantities (4.3194ms)
+✔ controlled execution clock expires subscriptions and successful renewal restores access (2.4912ms)
+✔ payment save failure rolls back subscription and transaction records (2.2639ms)
+ℹ tests 192
+ℹ suites 0
+ℹ pass 178
+ℹ fail 14
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4027.6439
+
+✖ failing tests:
+
+test at tests\shopowner-approval-flow.test.cjs:93:1
+✖ all 42 Admin sidebars have exactly one Shop Owners entry and no duplicate Providers entry; controls and scripts resolve (34.4351ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  32 !== 42
+  
+      at TestContext.<anonymous> (C:\Users\user\Desktop\EventBox-Final-Merged\EventBox\tests\shopowner-approval-flow.test.cjs:95:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 32,
+    expected: 42,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\shopowner-products.test.cjs:35:1
+✖ actual Inventory lists only owned products and uses canonical quantity (29.5366ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  '1' !== 1
+  
+      at TestContext.<anonymous> (C:\Users\user\Desktop\EventBox-Final-Merged\EventBox\tests\shopowner-products.test.cjs:35:141)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '1',
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\shopowner-products.test.cjs:36:1
+✖ Customer catalogue and checkout-compatible reads still see unchanged legacy and owned products (3.9666ms)
+  evalmachine.<anonymous>:12
+                  category: categoryApi
+                            ^
+  
+  ReferenceError: categoryApi is not defined
+      at evalmachine.<anonymous>:12:27
+      at Array.map (<anonymous>)
+      at getProducts (evalmachine.<anonymous>:8:23)
+      at evalmachine.<anonymous>:26:23
+      at Script.runInContext (node:vm:150:12)
+      at Object.runInContext (node:vm:302:6)
+      at TestContext.<anonymous> (C:\Users\user\Desktop\EventBox-Final-Merged\EventBox\tests\shopowner-products.test.cjs:36:475)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+
+test at tests\shopowner-profile-header.test.cjs:44:1
+✖ all matching Owner headers load exactly one shared renderer after page scripts (4.6363ms)
+  AssertionError [ERR_ASSERTION]: shopowner-inventory.html
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (C:\Users\user\Desktop\EventBox-Final-Merged\EventBox\tests\shopowner-profile-header.test.cjs:46:190)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\shopowner-workflows.test.cjs:23:1
+✖ archive removes all catalogue duplicates, prevents stale checkout, restores visibility and preserves metadata (7.4989ms)
+  evalmachine.<anonymous>:12
+                  category: categoryApi
+                            ^
+  
+  ReferenceError: categoryApi is not defined
+      at evalmachine.<anonymous>:12:27
+      at Array.map (<anonymous>)
+      at getProducts (evalmachine.<anonymous>:8:23)
+      at evalmachine.<anonymous>:26:12
+      at Script.runInContext (node:vm:150:12)
+      at Object.runInContext (node:vm:302:6)
+      at catalogue (C:\Users\user\Desktop\EventBox-Final-Merged\EventBox\tests\shopowner-workflows.test.cjs:23:414)
+      at TestContext.<anonymous> (C:\Users\user\Desktop\EventBox-Final-Merged\EventBox\tests\shopowner-workflows.test.cjs:23:993)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+
+test at tests\shopowner-workflows.test.cjs:29:1
+✖ actual Dashboard and Orders initialize from same canonical records without samples or storage writes (36.6127ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  '1' !== 1
+  
+      at TestContext.<anonymous> (C:\Users\user\Desktop\EventBox-Final-Merged\EventBox\tests\shopowner-workflows.test.cjs:29:375)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '1',
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\shopowner-workflows.test.cjs:31:1
+✖ all four order pages load shared adapters before their controllers, with existing script targets (3.5147ms)
+  Error: ENOENT: no such file or directory, open 'C:\Users\user\Desktop\EventBox-Final-Merged\EventBox\tests\fixtures\legacy-ui\shopOwner\shopowner.html\shopowner-order-details.html'
+      at Object.readFileSync (node:fs:624:20)
+      at fs.readFileSync (C:\Users\user\Desktop\EventBox-Final-Merged\EventBox\tests\ai-baseline-read-hook.cjs:3:155)
+      at TestContext.<anonymous> (C:\Users\user\Desktop\EventBox-Final-Merged\EventBox\tests\shopowner-workflows.test.cjs:31:300)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    errno: -4058,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: 'C:\\Users\\user\\Desktop\\EventBox-Final-Merged\\EventBox\\tests\\fixtures\\legacy-ui\\shopOwner\\shopowner.html\\shopowner-order-details.html'
+  }
+
+test at tests\shopowner-workflows.test.cjs:41:1
+✖ actual Customer My Orders displays per-store fulfillment and retains full customer totals (9.766ms)
+  TypeError [Error]: Cannot set properties of null (setting 'textContent')
+      at Customer/customer.js/customer-orders.js:621:69
+      at Array.forEach (<anonymous>)
+      at renderOrders (Customer/customer.js/customer-orders.js:479:22)
+      at Customer/customer.js/customer-orders.js:700:9
+      at Object.load (C:\Users\user\Desktop\EventBox-Final-Merged\EventBox\tests\shopowner-workflows.test.cjs:13:253)
+      at TestContext.<anonymous> (C:\Users\user\Desktop\EventBox-Final-Merged\EventBox\tests\shopowner-workflows.test.cjs:41:427)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+
+test at tests\shopowner-workflows.test.cjs:51:1
+✖ completed registration is visible on actual Admin Dashboard even when the legacy mirror failed (14.3141ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert(s.e('pendingProvidersTable').children.some(row=>row.children.some(cell=>cell.textContent==='Submitted Store')))
+  
+      at TestContext.<anonymous> (C:\Users\user\Desktop\EventBox-Final-Merged\EventBox\tests\shopowner-workflows.test.cjs:51:858)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\tab-sessions.test.cjs:62:1
+✖ products, orders, bookings, notifications and account requests use one shared repository (7.5752ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'appendChild')
+      at install (eventbox-core.js:565:19)
+      at Object.init (C:\Users\user\Desktop\EventBox-Final-Merged\EventBox\tests\tab-sessions.test.cjs:24:193)
+      at TestContext.<anonymous> (C:\Users\user\Desktop\EventBox-Final-Merged\EventBox\tests\tab-sessions.test.cjs:63:224)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\tab-sessions.test.cjs:83:1
+✖ legacy session storage events cannot replace identity or trigger reload; business changes still emit updates (2.6566ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'appendChild')
+      at install (eventbox-core.js:565:19)
+      at Object.init (C:\Users\user\Desktop\EventBox-Final-Merged\EventBox\tests\tab-sessions.test.cjs:24:193)
+      at TestContext.<anonymous> (C:\Users\user\Desktop\EventBox-Final-Merged\EventBox\tests\tab-sessions.test.cjs:84:47)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\tab-sessions.test.cjs:96:1
+✖ actual Customer/Admin/Owner login forms all use the same isolated session authority (3.1374ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'appendChild')
+      at install (eventbox-core.js:565:19)
+      at Object.init (C:\Users\user\Desktop\EventBox-Final-Merged\EventBox\tests\tab-sessions.test.cjs:24:193)
+      at TestContext.<anonymous> (C:\Users\user\Desktop\EventBox-Final-Merged\EventBox\tests\tab-sessions.test.cjs:102:38)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\tab-sessions.test.cjs:118:1
+✖ actual Customer registration creates its session through canonical login without replacing other tabs (10.1921ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'appendChild')
+      at install (eventbox-core.js:565:19)
+      at Object.init (C:\Users\user\Desktop\EventBox-Final-Merged\EventBox\tests\tab-sessions.test.cjs:24:193)
+      at TestContext.<anonymous> (C:\Users\user\Desktop\EventBox-Final-Merged\EventBox\tests\tab-sessions.test.cjs:123:92)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\tab-sessions.test.cjs:161:1
+✖ Customer cancellation restores a multi-shop reservation atomically and never restores twice (2.6072ms)
+  TypeError [Error]: c.c.EventBoxAuth.cancelOrder is not a function
+      at TestContext.<anonymous> (C:\Users\user\Desktop\EventBox-Final-Merged\EventBox\tests\tab-sessions.test.cjs:162:661)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)

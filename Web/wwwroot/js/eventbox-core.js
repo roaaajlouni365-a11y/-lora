@@ -603,21 +603,25 @@ document.addEventListener('click',function(e){const button=e.target.closest('.na
 // AI gift recommendations. Ollama is called by the server only; this just talks to /Customer/api/ai/gift-recommendations.
 (function(){
   const base='/Customer/api/ai/gift-recommendations';
+  let recommendationRequest=null;
   function token(){ const c=document.cookie.split('; ').find(x=>x.startsWith('XSRF-TOKEN-Customer=')); return c?decodeURIComponent(c.split('=')[1]):''; }
+  const ar=()=>{try{return localStorage.getItem('eb-lang')==='ar';}catch(_){return false;}};
   async function call(url,init){
     try{
       const r=await fetch(url,{credentials:'same-origin',...init,headers:{Accept:'application/json',...(init&&init.headers||{})}});
       let body={};try{body=await r.json();}catch(_){}
-      if(r.status===401) return {ok:false,status:401,message:body.message||'Please sign in to continue.'};
-      if(!r.ok) return {ok:false,status:r.status,message:body.message||'Something went wrong. Please try again.'};
+      if(r.status===401) return {ok:false,status:401,message:body.message||(ar()?'يرجى تسجيل الدخول للمتابعة.':'Please sign in to continue.')};
+      if(!r.ok) return {ok:false,status:r.status,message:body.message||(ar()?'حدث خطأ ما. يرجى المحاولة مرة أخرى.':'Something went wrong. Please try again.')};
       return {...body,ok:body.ok!==false,status:r.status};
-    }catch(_){ return {ok:false,status:0,message:'We could not reach Lamma. Check your connection and try again.'}; }
+    }catch(_){ return {ok:false,status:0,message:ar()?'تعذر الوصول إلى إيلورا. تحقق من اتصالك وحاول مرة أخرى.':'We could not reach Élora. Check your connection and try again.'}; }
   }
   window.EventBoxGiftAI={
     PREFS_KEY:'eb.giftAi.preferences',
     options(){ return call(base+'/options'); },
-    recommend(preferences){ return call(base,{method:'POST',headers:{'Content-Type':'application/json','X-XSRF-TOKEN':token()},body:JSON.stringify(preferences)}); },
-    latest(id){ return call(base+'/latest'+(id?'?id='+encodeURIComponent(id):'')); }
+    recommend(preferences){ if(recommendationRequest)return recommendationRequest;recommendationRequest=call(base,{method:'POST',headers:{'Content-Type':'application/json','X-XSRF-TOKEN':token()},body:JSON.stringify(preferences)}).finally(()=>{recommendationRequest=null});return recommendationRequest; },
+    latest(id){ const q=new URLSearchParams();if(id)q.set('id',id);q.set('lang',ar()?'ar':'en');return call(base+'/latest?'+q.toString()); },
+    /* Reads a free-text request into suggested form values. The server re-checks everything; nothing is saved. */
+    interpret(text,language){ return call(base+'/interpret',{method:'POST',headers:{'Content-Type':'application/json','X-XSRF-TOKEN':token()},body:JSON.stringify({text,language})}); }
   };
 })();
 

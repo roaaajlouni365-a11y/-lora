@@ -1,0 +1,11 @@
+C:\Users\user\Desktop\EventBox-Final-Merged\EventBox\tests\ai-phase2-tests\AiPhase2Tests.csproj : warning NU1902: Package 'Microsoft.AspNetCore.Identity.EntityFrameworkCore' 10.0.15 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-47j5-f64q-w7xc
+C:\Users\user\Desktop\EventBox-Final-Merged\EventBox\tests\ai-phase2-tests\AiPhase2Tests.csproj : warning NU1902: Package 'Microsoft.Extensions.Identity.Core' 10.0.15 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-47j5-f64q-w7xc
+
+Build succeeded.
+
+C:\Users\user\Desktop\EventBox-Final-Merged\EventBox\tests\ai-phase2-tests\AiPhase2Tests.csproj : warning NU1902: Package 'Microsoft.AspNetCore.Identity.EntityFrameworkCore' 10.0.15 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-47j5-f64q-w7xc
+C:\Users\user\Desktop\EventBox-Final-Merged\EventBox\tests\ai-phase2-tests\AiPhase2Tests.csproj : warning NU1902: Package 'Microsoft.Extensions.Identity.Core' 10.0.15 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-47j5-f64q-w7xc
+    2 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.61

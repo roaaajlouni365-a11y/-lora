@@ -1,0 +1,19 @@
+MANUAL BROWSER ACCEPTANCE — NOT YET PASSED
+
+Open http://localhost:5050/Customer/customer.html/customer-budget-preferences.html and sign in as Customer. Hard refresh once. Do not share passwords.
+
+1 At 100% zoom, confirm heading below navbar, four visible step indicators and one form panel. Tab through controls. Arrow keys move occasion chips. Empty Continue must show field error.
+2 Scenario 01: Birthday -> Friend, age group 18–25 and optional exact age 25 -> budget 30 -> Chocolate + Flowers, Surprise Me. Find My Perfect Gift. Confirm loading overlay closes, repeated click sends one request, results show AI source and actual products <=30 JOD.
+3 Open View Details: compare image/name/price to card. Add a simple product to cart and compare current SQL price. Do not place a real order unless you intend to buy. Test Favorites and Cart navigation normally.
+4 Click Edit Preferences on that exact result. Confirm all occasion/relationship/age/budget/interests/categories/notes/exclusions survive. Back and Continue must retain values. Change one value and submit. Reopen old result: Edit must load that old run, not the newest run.
+5 Generate New Recommendations. Confirm budget/exclusions/preferences unchanged, request guarded while pending. Results may repeat when suitable alternatives are scarce; no promise of different products.
+6 Scenario 02: budget 5. Expect empty matches if current catalogue has none; no product above 5. Scenario 03: Graduation, Sister, 50. Scenario 04: chocolate+coffee, note favorite black. An unknown product color must not be claimed black.
+7 Scenario 05: Surprise Me clears category restriction. Scenario 06: Not Sure age with exact age blank must submit. Scenario 07: exclude all current category names (comma-separated) -> empty result.
+8 Variant UI: isolated backend fixture already tested and rolled back. For browser acceptance use an approved non-production fixture with available 25/35 JOD options and a 30 JOD gift run. Confirm options workflow, <=30 accepted, 35 disabled/rejected. Do not edit real shop inventory to create this case.
+9 Scenario 10: controlled environment only, stop Ollama temporarily and submit. Expect Catalogue matches (not AI), no model confidence percentages. Restore Ollama. Do not stop it during another user's generation.
+10 Scenario 11: select Arabic using existing site switch; refresh form. Enter Arabic interests/notes, generate. Confirm Arabic reason, right-to-left alignment, Arabic currency formatting, canonical category selection, Edit and regeneration. Switch English and confirm left-to-right returns.
+11 Test desktop 1920x1080 and 1366x768, mobile 390x844 and 320x740 using browser responsive tools. No clipped controls/overlap; compact forms may scroll on small screens. Test each step/results and keyboard focus. Switch existing Dark Mode, refresh and navigate: text/input/button contrast must remain readable.
+12 Scenario 12: zero/negative/5001 budget rejected; blank required occasion/relationship/interests rejected. Enter literal HTML/prompt instructions in notes: must render as data; no script execution, forged product or zero-price product. Rapid double-submit must not create concurrent requests.
+13 Verify normal categories, product details, favorites, cart, checkout form validation and sign-in still behave as before. Do not submit Stripe charges for UI testing. Record URL, language/theme, viewport, expected/actual result and screenshot for each failure.
+
+Save before/after screenshots locally for form steps, AI results, Arabic RTL, mobile, and Dark Mode. All visual checks above remain Not Tested until you perform them.

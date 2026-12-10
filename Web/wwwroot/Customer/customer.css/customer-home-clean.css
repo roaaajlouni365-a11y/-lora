@@ -103,3 +103,40 @@ html body.el-customer .coordinator-photo{height:270px;min-height:270px;}
 @media(max-width:850px){html body.el-customer .el-collections-story .el-collections-grid{gap:24px;}.el-collections-story .el-service-link{min-height:82px;padding:12px!important;}.el-collections-story .el-service-link img{width:55px!important;height:55px!important;}}
 @media(max-width:650px){html body.el-customer .el-collections-story .el-collections-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:23px 18px;}.el-collections-story .el-collection:nth-child(1){grid-column:1/-1!important;width:72%!important;justify-self:center;}.el-collections-story .el-collection:nth-child(n) h3{font-size:20px!important;}.el-collections-story .el-collection-info{margin-top:15px;}.el-collections-story .el-service-link{min-height:84px;}.el-collections-story .el-service-link img{width:56px!important;height:56px!important;}.el-collections-story .el-service-link h3{font-size:17px;}.el-collections-story .el-service-link p{font-size:12px;}.home-picked-grid{gap:16px;}.home-picked-card h3{font-size:16px;}.home-picked-bottom{font-size:13px;}html body.el-customer .occasions-showcase .occasion-card{width:230px;flex-basis:230px;}.coordinator-marquee-group{grid-template-columns:1fr;}.coordinator-feature-copy h3{font-size:23px;}html body.el-customer .coordinator-photo{height:250px;min-height:250px;}html body.el-customer main>section:not(.el-story)::before{width:94%!important;left:3%!important;}}
 @media(prefers-reduced-motion:reduce){html body.el-customer main>section.home-section-seen:not(.el-story)::before{animation:none!important;}}
+
+/* ===== Customer feedback carousel ===== */
+html body.el-customer main>section.feedback-showcase.feedback-showcase.feedback-showcase{--fb-bg:#fff;--fb-ink:#111;--fb-line:#e3e3e3;display:block!important;min-height:0!important;background:var(--fb-bg)!important;border:0!important;padding:62px 0 64px!important;margin:0!important;overflow:hidden;position:relative;}
+html.eb-dark body.el-customer main>section.feedback-showcase.feedback-showcase.feedback-showcase{--fb-bg:#0d1826;--fb-ink:#f3ede6;--fb-line:#33465c;}
+html body.el-customer main>section.feedback-showcase.feedback-showcase.feedback-showcase.feedback-showcase[hidden]{display:none!important;}
+html body.el-customer main>section.feedback-showcase::before,html body.el-customer main>section.feedback-showcase::after{content:none!important;display:none!important;}
+body .feedback-showcase .fb-title{margin:0 0 46px!important;text-align:center;font:500 13px/1.2 Archivo,"DM Sans",Arial,sans-serif!important;font-stretch:125%!important;letter-spacing:1.2px!important;text-transform:uppercase;color:var(--fb-ink)!important;}
+.fb-carousel{position:relative;}
+body #homeFeedbackCards{display:block!important;max-width:none;margin:0;padding:0 0 0 1.6%;overflow:hidden;touch-action:pan-y;outline-offset:-3px;}
+.fb-track{display:flex;transition:transform .55s cubic-bezier(.4,0,.2,1);will-change:transform;}
+.fb-viewport.is-static .fb-track{justify-content:space-evenly;}
+.fb-card{flex:0 0 33.3%;box-sizing:border-box;padding-right:10.8%;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--fb-ink);user-select:none;}
+.fb-photo{width:152px;height:152px;border-radius:50%;overflow:hidden;background:#f2dfdb;display:grid;place-items:center;margin-bottom:30px;flex:none;}
+.fb-photo img{width:100%;height:100%;object-fit:cover;}
+.fb-photo span{font:400 58px "Instrument Serif",Georgia,serif;color:#700b12;}
+body .feedback-showcase .fb-name{margin:0;font:400 30px/1 "Instrument Serif",Georgia,serif!important;letter-spacing:0!important;text-transform:uppercase;color:var(--fb-ink)!important;}
+.fb-handle{margin:9px 0 7px;font:500 12.5px/1.2 Archivo,"DM Sans",Arial,sans-serif;font-stretch:125%;letter-spacing:.9px;text-transform:uppercase;}
+.fb-quote{margin:0 0 7px;font:400 20px/1.2 "EB Garamond",Georgia,serif;color:inherit;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;}
+.fb-stars{font-size:15px;letter-spacing:2.5px;color:#cbb07a;margin-bottom:34px;}
+.fb-stars i{font-style:normal;color:var(--fb-line);}
+.fb-product{margin-top:auto;width:100%;height:102px;box-sizing:border-box;border:1px solid var(--fb-line);display:grid;grid-template-columns:94px minmax(0,1fr) auto;align-items:center;gap:14px;padding-right:15px;color:inherit;text-decoration:none;text-align:left;transition:border-color .2s;}
+.fb-product:hover{border-color:var(--fb-ink);}
+.fb-product img{width:94px;height:100px;object-fit:cover;}
+.fb-product strong{font:400 27px/1.05 "Instrument Serif",Georgia,serif;text-transform:uppercase;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.fb-product em{font:400 20px "EB Garamond",Georgia,serif;white-space:nowrap;}
+.fb-arrow{position:absolute;z-index:2;top:204px;width:44px;height:44px;border:1px solid var(--fb-line);border-radius:50%;background:var(--fb-bg);color:var(--fb-ink);display:grid;place-items:center;padding:0;cursor:pointer;}
+.fb-arrow[hidden]{display:none;}
+.fb-arrow:hover{border-color:var(--fb-ink);}
+.fb-arrow.is-prev{left:1.2%;}.fb-arrow.is-next{right:1.6%;}
+.fb-arrow svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.3;}
+@media(max-width:1300px){.fb-card{padding-right:5%;}body #homeFeedbackCards{padding:0 1% 0 6%;}.fb-product strong{font-size:22px;}}
+@media(max-width:980px){.fb-card{flex-basis:50%;}}
+@media(max-width:640px){.fb-card{flex-basis:100%;padding:0 22px;}body #homeFeedbackCards{padding:0 34px;}.fb-arrow{top:54px;}.fb-arrow.is-prev{left:12px;}.fb-arrow.is-next{right:12px;}}
+@media(prefers-reduced-motion:reduce){.fb-track{transition:none;}}
+html body.el-customer .feedback-showcase .fb-card{background:transparent!important;box-shadow:none!important;border:0!important;}
+html body.el-customer .feedback-showcase :is(.fb-name,.fb-handle,.fb-quote,.fb-product,.fb-product strong,.fb-product em){color:var(--fb-ink)!important;}
+html body.el-customer .feedback-showcase .fb-viewport{padding-bottom:2px!important;}

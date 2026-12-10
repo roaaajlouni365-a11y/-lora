@@ -1,0 +1,48 @@
+Élora Phase 2 — verification report, 10 December 2026
+
+Overall: Backend and supported automated verification Passed as specified below. Full Phase 2 browser acceptance remains Blocked/Not Tested; do not treat this as fully verified release approval.
+
+Running URL
+http://localhost:5050/Customer/customer.html/customer-budget-preferences.html
+Results: /Customer/customer.html/customer-ai-suggestions.html?id=<owned run ID>
+Routes verified in Web/Areas/Customer/Controllers/PagesController.cs. Existing MVC routes preserved. Web host restarted on 5050; Ollama listener 11434, configured gemma3:4b retained.
+
+Implementation
+Four-step finder with backward navigation, exact age optional, age groups, quick/custom budgets, SQL purchasable category options, Surprise Me, optional category restriction, custom interests, structured exclusions and notes. Drafts remain customer-scoped. Edit Preferences now loads the specific run; results preserve preference draft and regeneration passes the owned prior run ID. Duplicate guards exist in UI, bridge and backend.
+Eligibility is server-enforced: active approved shop, purchasable product/variant, positive stock, actual applicable checkout price <= budget, exclusions, explicit category restrictions. Delivery is excluded from gift budget. Current SQL product data is reread for saved results. Variant links carry owned gift run context. Cart API retains its route and accepts optional giftRunId; service checks ownership, recommendation membership, actual chosen variant, SQL price, stock eligibility and exclusions before normal cart logic. Existing cart quantity/stock validation remains authoritative.
+Evidence labels replace model percentages: distinct documented interest, occasion, category and supported color matches; 0 = Alternative Pick, 1 = Good Match, 2+ = Strong Match. No credit for unavailable evidence, no penalties for optional missing age. Candidate diversity applies within equally relevant groups across categories/shops; prior products deprioritized at equal relevance. Results are not promised to differ. No numeric confidence claims.
+Model still selects real candidates and generates structured output, but displayed explanations are deliberately normalized evidence-based templates. Raw generated summary is stored and Arabic generation verified. This is a conservative limitation relative to fully model-written personalized explanations. Relationship/occasion personalize wording; absent verified recipient/age suitability does not earn evidence credit. No allergy safety certification exists: potential food/gift candidates are conservatively excluded for declared allergies/allergen exclusions. Generic exclusion recognition is bounded English/Arabic lexical matching, not unrestricted semantic interpretation; use explicit exclusions for reliable enforcement. No guarantees of medical/allergen safety.
+UI retains site palette/fonts and existing dark theme; added scoped compact card/finder styles, RTL rules, localized currency, scoped Arabic translation, keyboard chip navigation, honest loading text. No simulated backend progress.
+
+Scenario verification (Backend != browser acceptance)
+01 Passed: actual Gemma standard Birthday/Friend/25/30 JOD with SQL prices/stock/IDs checked; 16 checks.
+02 Passed: 5 JOD correct empty result; 4 checks. Initial incorrect test expected AI source despite zero matches; corrected and rerun.
+03 Passed: Graduation/Sister/50 JOD actual Gemma; 16 checks. Semantic superiority over another occasion is not objectively asserted.
+04 Passed: chocolate/coffee and black preference real generation plus evidence policy checks; 12 checks. No invented color match credited by policy.
+05 Passed: unrestricted Surprise Me real generation; 12 checks.
+06 Passed: unknown age accepted with actual Gemma; 16 checks.
+07 Passed: mandatory exclusions yield real empty state with no invented products; 4 checks.
+08 Passed: 5 checks against an isolated transactional SQL product+variant fixture explicitly authorized by user. Exact budget accepted, over-budget rejected, cart resolves actual variant, unauthorized gift context rejected, fixture rollback confirmed. No existing marketplace products edited/deleted, no real customer cart writes.
+09 Passed: actual Gemma regeneration; specific owned saved preferences read, budget/notes/interests preserved; 18 checks. Initial test incorrectly regenerated the most recent empty-result run; corrected to the standard run. Visual Edit Preferences and backward navigation Not Tested.
+10 Passed: actual unreachable AI endpoint gives clearly identified Database fallback, real products and null model percentages; 28 checks.
+11 Passed: actual Gemma Arabic raw summary contains Arabic; displayed grounded Arabic explanations checked; 22 checks. RTL/mobile/dark visual rendering Not Tested.
+12 Passed: 12 policy/parser/concurrency/cancellation checks; Arabic exclusions across English catalogue, no unsupported flower/color match, unknown-age validation, invalid response/foreign IDs rejected, duplicate 409 and cancellation. General adversarial prompt-injection fuzzing Not Tested; model has no SQL/action tools and output IDs constrained. Phase 1 negative transport/timeout tests were performed previously; full service timeout fallback not rerun here.
+13 Partial: final Node regression 178 Passed, 14 Failed out of 192. Baseline using HEAD versions of changed Web source gives identical failure names/counts; no new failures found in that suite. See AI-PHASE2-EXISTING-FAILURES.txt. Existing HTTP tests cover guest cart SQL price/stock/concurrency, CSRF, order auth, Stripe invalid return and checkout-related contracts. Live financial transactions not performed. Full authenticated Favorites/Checkout browser flow Not Tested.
+
+Build and syntax
+Passed: final test project + referenced Web build; output in AI-PHASE2-FINAL-BUILD.txt. JavaScript syntax checks passed for finder, suggestions, language, product page and commerce bridge. Existing dependency restore NU1902 Identity 10.0.15 warnings remain; no auth package upgrades in AI scope. Full build earlier also identified pre-existing CS0162/CS0219 warnings. A transient build failed while the web executable was running/locked, then succeeded after stopping the owned host; not a source compilation defect.
+
+Browser blocker / screenshots
+Computer Use previously stopped because it could not determine browser URL sufficiently to enforce policy. No bypass or alternate browser-control automation used. No verified before/after screenshots are available. Browser acceptance, responsive sizing, RTL/LTR alignment and visual Dark Mode remain Not Tested. Follow the separate manual checklist; screenshot evidence must be collected during that acceptance run.
+
+Modified files (includes continuing Phase 1 changes)
+Web/Services/Ai/GiftRecommendationService.cs, GiftEvidence.cs, OllamaClient.cs
+Web/Controllers/Api/GiftRecommendationsApiController.cs
+Web/Services/MarketplaceCartService.cs
+Web/Areas/Customer/Views/Pages/customer-budget-preferences.cshtml, customer-ai-suggestions.cshtml, customer-product-details.cshtml
+Web/wwwroot/Customer/customer.js/customer-budget-preferences.js, customer-ai-suggestions.js, customer-ai-language.js, customer-product-page.js, customer-commerce.js
+Web/wwwroot/Customer/customer.css/customer-ai-phase2.css
+Web/wwwroot/js/eventbox-core.js
+Tests: tests/ai-phase2-tests, tests/ai-baseline-read-hook.cjs, existing Phase 1 verifier. Logs and non-secret QA recommendation evidence in docs/ai-phase2-evidence and AI-PHASE2-*.txt.
+
+Database/schema: no migrations or schema changes. Only actual recommendation runs retained plus isolated fixture rolled back. No fake model successes, no purchases/charges. No commit/push/merge/branch switching; no Phase 3.

@@ -18,7 +18,6 @@
         { customerName: "Sami", type: "A just-because gift", rating: 5, comment: "The presentation was beautiful and made it easy to send someone a little happiness.", isDemo: true }
     ];
     let coordinatorMotionSync = () => {};
-    let feedbackMotionSync = () => {};
 
     const escapeHTML = (value) => String(value ?? "").replace(/[&<>"']/g, (character) => ({
         "&": "&amp;",
@@ -235,51 +234,94 @@
     }
     document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", initOccasions) : initOccasions();
 
+    /* Customer feedback: circle photo, name, quote, stars and the reviewed product; arrows loop endlessly. */
+    let feedbackSignature = null, feedbackIndex = 0, feedbackSync = () => {};
+
+    function feedbackItems() {
+        const marketplace = window.EventBoxMarketplace;
+        let products = [];
+        try { products = (marketplace?.products?.() || []).filter(p => !marketplace.catalogueVisible || marketplace.catalogueVisible(p)); } catch (_) { products = []; }
+        return readArray('reviews')
+            .filter(r => r && !r.isDemo && ['Published', 'Approved'].includes(String(r.status || '')) && String(r.comment || '').trim() && Number(r.rating) >= 1 && Number(r.rating) <= 5)
+            .sort((a, b) => (Date.parse(b.createdAt) || 0) - (Date.parse(a.createdAt) || 0)).slice(0, 12)
+            .map(r => ({ r, p: r.productId ? products.find(p => String(p.id) === String(r.productId)) : null }));
+    }
+
+    function feedbackCard({ r, p }) {
+        const rating = Math.max(1, Math.min(5, Math.floor(Number(r.rating))));
+        const name = String(r.customerName || 'Customer');
+        const image = p && (p.imageUrl || p.image || p.mainImage || (Array.isArray(p.images) && (p.images[0]?.url || p.images[0])));
+        const src = image ? escapeHTML(safeImage(image)) : '';
+        return '<article class="fb-card"><div class="fb-photo">' + (src ? '<img src="' + src + '" alt="" loading="lazy" draggable="false">' : '<span aria-hidden="true">' + escapeHTML(name.trim().charAt(0).toUpperCase()) + '</span>') + '</div>'
+            + '<h3 class="fb-name notranslate" dir="auto">' + escapeHTML(name) + '</h3><span class="fb-handle">Élora customer</span>'
+            + '<p class="fb-quote notranslate" dir="auto">“' + escapeHTML(String(r.comment).trim()) + '”</p>'
+            + '<div class="fb-stars" role="img" aria-label="Rated ' + rating + ' out of 5">' + '★'.repeat(rating) + '<i>' + '★'.repeat(5 - rating) + '</i></div>'
+            + (p ? '<a class="fb-product" draggable="false" href="customer-product-details.html?id=' + encodeURIComponent(p.id) + '">' + (src ? '<img src="' + src + '" alt="" loading="lazy" draggable="false">' : '<span></span>') + '<strong class="notranslate" dir="auto">' + escapeHTML(p.name) + '</strong><em class="notranslate" dir="ltr">' + Number(p.price).toFixed(2).replace(/\.00$/, '') + ' JD</em></a>' : '')
+            + '</article>';
+    }
+
     function renderFeedback() {
         const host = document.getElementById('homeFeedbackCards');
         if (!host) return;
-        const reviews = readArray('reviews').filter(r => r && !r.isDemo && ['Published','Approved'].includes(String(r.status || '')) && String(r.comment || '').trim() && Number(r.rating) >= 1 && Number(r.rating) <= 5).sort((a,b) => (Date.parse(b.createdAt)||0)-(Date.parse(a.createdAt)||0)).slice(0,3);
+        if (!document.getElementById('feedbackPrev') || !document.getElementById('feedbackNext')) return;
+        const items = feedbackItems();
         const section = host.closest('section');
-        if (section) section.hidden = !reviews.length;
-        const pause = document.getElementById('feedbackPauseBtn');
-        if (pause) pause.hidden = true;
-        host.innerHTML = reviews.map(r => {
-            const rating = Math.max(1,Math.min(5,Math.floor(Number(r.rating))));
-            return '<article class="home-real-review"><div class="home-real-stars" role="img" aria-label="Rated '+rating+' out of 5">'+'★'.repeat(rating)+'</div><p>“'+escapeHTML(r.comment)+'”</p><strong>'+escapeHTML(r.customerName || 'Customer')+'</strong><span>Customer review</span></article>';
-        }).join('');
-    }
-
-    function setupFeedbackCarousel() {
-        const track = document.getElementById("homeFeedbackCards");
-        const button = document.getElementById("feedbackPauseBtn");
-        if (!track || !button) return;
-
-        let paused = false;
-        feedbackMotionSync = () => {
-            const marquee = track.querySelector(".feedback-marquee-track");
-            const isMoving = Boolean(marquee?.classList.contains("is-moving"));
-            if (marquee) marquee.classList.toggle("is-paused", paused || document.hidden);
-            button.hidden = !isMoving;
-            button.textContent = paused ? "▶ Resume reviews" : "Ⅱ Pause reviews";
-            button.setAttribute("aria-pressed", String(paused));
+        if (section) section.hidden = !items.length;
+        const signature = JSON.stringify(items.map(({ r, p }) => [r.id, r.comment, r.rating, r.customerName, p && [p.id, p.name, p.price, p.imageUrl || p.image]]));
+        if (signature === feedbackSignature) return; // unchanged: don't restart the carousel mid-slide
+        feedbackSignature = signature;
+        feedbackIndex = 0;
+        host.innerHTML = '<div class="fb-track"></div>';
+        const track = host.firstChild, count = items.length;
+        const prev = document.getElementById('feedbackPrev'), next = document.getElementById('feedbackNext');
+        // One copy before and enough after, so a slide never shows an empty edge.
+        const copies = 2 + Math.ceil(4 / Math.max(count, 1));
+        let loops = null;
+        feedbackSync = () => {
+            const visible = innerWidth <= 640 ? 1 : innerWidth <= 980 ? 2 : 3;
+            const loop = count > visible;
+            if (loop !== loops) {
+                loops = loop; feedbackIndex = 0;
+                track.innerHTML = Array.from({ length: loop ? copies : 1 }, () => items.map(feedbackCard).join('')).join('');
+                if (loop) [...track.children].forEach((card, i) => { if (i < count || i >= count * 2) card.setAttribute('aria-hidden', 'true'), card.querySelectorAll('a').forEach(a => { a.tabIndex = -1; }); });
+                host.classList.toggle('is-static', !loop);
+                prev.hidden = next.hidden = !loop;
+            }
+            place(0);
         };
-
-        button.addEventListener("click", () => {
-            paused = !paused;
-            feedbackMotionSync();
-        });
-        document.addEventListener("visibilitychange", feedbackMotionSync);
-        feedbackMotionSync();
+        const place = (drag, animate) => {
+            const step = track.firstElementChild ? track.firstElementChild.getBoundingClientRect().width : 0;
+            track.style.transition = animate ? '' : 'none';
+            track.style.transform = loops ? 'translate3d(' + (-(count + feedbackIndex) * step + drag) + 'px,0,0)' : 'none';
+        };
+        const settle = () => { if (!loops) return; const wrapped = ((feedbackIndex % count) + count) % count; if (wrapped !== feedbackIndex) { feedbackIndex = wrapped; place(0); } };
+        const slide = delta => {
+            if (!loops) return;
+            settle(); void track.offsetWidth;
+            feedbackIndex += delta;
+            place(0, !matchMedia('(prefers-reduced-motion: reduce)').matches);
+        };
+        track.addEventListener('transitionend', event => { if (event.target === track) settle(); });
+        prev.onclick = () => slide(-1);
+        next.onclick = () => slide(1);
+        host.tabIndex = 0;
+        host.onkeydown = event => { if (event.key === 'ArrowLeft') slide(-1); else if (event.key === 'ArrowRight') slide(1); };
+        let start = null, moved = 0;
+        host.onpointerdown = event => { if (loops && event.button === 0) { start = event.clientX; moved = 0; settle(); } };
+        host.onpointermove = event => { if (start === null) return; moved = event.clientX - start; if (Math.abs(moved) > 6) { if (!host.hasPointerCapture(event.pointerId)) host.setPointerCapture(event.pointerId); place(moved); } };
+        host.onpointerup = host.onpointercancel = () => { if (start === null) return; start = null; if (Math.abs(moved) > 50) slide(moved < 0 ? 1 : -1); else place(0, true); };
+        host.addEventListener('click', event => { if (Math.abs(moved) > 6) { event.preventDefault(); moved = 0; } });
+        feedbackSync();
     }
+    window.addEventListener('resize', () => feedbackSync());
 
     function refresh() {
         renderCoordinators();
         renderFeedback();
         coordinatorMotionSync();
-        feedbackMotionSync();
     }
 
-    document.addEventListener("DOMContentLoaded", () => { refresh(); setupCoordinatorCarousel(); setupFeedbackCarousel(); });
+    document.addEventListener("DOMContentLoaded", () => { refresh(); setupCoordinatorCarousel(); });
     window.addEventListener("storage", (event) => {
         if (!event.key || ["reviews", "eb.users.v1", "eb.users", "eventCoordinatorServices", "adminServices", "shopServices", "shopOwnerServices"].includes(event.key)) refresh();
     });

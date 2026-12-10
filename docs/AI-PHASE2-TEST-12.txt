@@ -1,0 +1,13 @@
+Passed: Arabic exclusion matches English evidence
+Passed: notes exclusion enforced
+Passed: unknown allergy safety fails closed
+Passed: unsupported flower match receives no credit
+Passed: unsupported color receives no credit
+Passed: documented color earns evidence
+Passed: unknown age is accepted
+Passed: malformed AI or foreign ID rejected
+Passed: malformed AI or foreign ID rejected
+Passed: malformed AI or foreign ID rejected
+Passed: concurrent customer request rejected
+Passed: cancelled generation releases request guard
+RESULT 12: 12 checks passed

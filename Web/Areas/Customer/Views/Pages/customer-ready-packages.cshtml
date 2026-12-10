@@ -17,12 +17,14 @@
 <link rel="stylesheet" href="/Customer/customer.css/customer-commerce.css?v=marketplace-6">
 <link rel="stylesheet" href="/Customer/customer.css/customer-glass-surfaces.css?v=solid-home-2">
 <link rel="stylesheet" href="/Customer/customer.css/customer-owner-colors.css?v=light-sidebar-2">
+<link rel="stylesheet" href="/Customer/customer.css/elora-ai.css?v=ai-6">
 <link rel="stylesheet" href="/Share/elora-dark-theme.css?v=midnight-2">
 </head>
 <body class="el-customer-glass">
   @await Html.PartialAsync("~/Areas/Customer/Views/Shared/_CustomerNavbar.cshtml")
   <main class="package-page">
     <section class="package-hero"><div><span class="package-eyebrow">BUILD YOUR CELEBRATION</span><h1>Ready Packages</h1><p>Start with a combination, then choose the actual flowers, cake, and gifts available from EventBox shops. You see the item total before adding them to your cart.</p><a href="#packageChoices" class="package-button">Explore combinations <i class="fa-solid fa-arrow-down"></i></a></div><div class="package-hero-note"><h2>How it works</h2><ol><li>Choose a combination below.</li><li>Pick an available product for each part.</li><li>Review the total and add the items to your cart.</li></ol><p>Items may come from different shops. Delivery is calculated at checkout.</p></div></section>
+    <section id="budgetPlanner" class="elora-ai-budget" aria-label="Budget planner"></section>
     <section id="packageChoices" class="package-section"><div class="package-section-head"><span class="package-eyebrow">CHOOSE YOUR COMBINATION</span><h2>A thoughtful start, with room to choose</h2><p>Combinations use current shop inventory. Unavailable combinations cannot be added to your cart.</p></div><div id="packageTemplates" class="package-templates"></div></section>
     <section id="packageBuilder" class="package-builder" hidden aria-live="polite"><div class="package-builder-head"><div><span class="package-eyebrow">PERSONALIZE YOUR PACKAGE</span><h2 id="builderTitle"></h2><p id="builderDescription"></p></div><button type="button" class="package-text-button" id="changePackage">Change package</button></div><div id="packageSlots" class="package-slots"></div><div class="package-summary"><div><span>Package total</span><strong id="packageTotal">0.00 JD</strong><small>Calculated from the products you choose. Delivery is added at checkout. Products from different shops may be prepared separately.</small></div><button type="button" id="addPackage" class="package-button">Add package to cart <i class="fa-solid fa-arrow-right"></i></button></div><p id="packageFeedback" class="package-feedback" role="status"></p></section>
   </main>
@@ -32,6 +34,7 @@
 <script src="/Customer/customer.js/customer-commerce.js?v=chocolate-1"></script>
   <script src="../../Share/eventbox-categories.js?v=chocolate-3"></script>
   <script src="../customer.js/customer-ready-packages.js?v=nav-unified-20261202"></script>
-  <script src="../../js/eventbox-brand.js?v=midnight-2"></script>
+  <script src="../customer.js/customer-budget-planner.js?v=bp-1"></script>
+  <script src="../../js/eventbox-brand.js?v=assistant-1"></script>
 </body>
 </html>

@@ -1,0 +1,243 @@
+Élora Phase 6 — Controlled Function Calling — completion report, 10 December 2026
+
+Statuses used: Passed · Failed · Blocked · Not Tested. Regression findings are also classed as new failure, pre-existing failure
+or obsolete assertion.
+Full test output: docs/AI-PHASE6-TEST-RESULTS.txt
+
+OVERALL
+ Phase 6 suites, final runs: unit 75/75 · sql 23/23 · live 38/38 (34 questions + 3 failure paths + data check) · http 8/8
+ Regressions: Phase 1 37/37 · Phase 2 scenarios 01–12 197/197 · Phase 3 unit 90, gift 33, live 18, http 13 · Phase 4 rules 53, live 51,
+ http 6 · Phase 5 unit 74, capabilities 20, variants 15, live 34 · Node 178/192 (the same 14 pre-existing failures).
+ Solution build: EventBox.sln (--no-incremental): 0 errors, 2 warnings, both pre-existing (CS0219 customer-how-it-works.cshtml:6,
+ CS0162 ClientStore.cs:82). Test projects for Phases 1–6: 0 errors.
+ Problems found by the Phase 6 tests and fixed before the final runs:
+   F1 model overriding a clarification (live run 1, 4 of 34);
+   F2 AddEloraAi depending on marketplace data (Phase 3/5 unit harnesses).
+ See section 10. New failures remaining: none. Phase 7 has not been started.
+
+ What this is and is not: gemma3:4b has no tool support in Ollama ("tools" capability absent, re-checked at startup:
+ "tools capability: False"). This is NOT native model tool calling. The model returns a structured *proposal*
+ (contract assistant-tool-request/1). The backend validates it, checks it against the customer's own words, decides on its own
+ and runs only an allowlisted, read-only function. Valid JSON alone was never counted as success; see section 6.
+
+1. ARCHITECTURE FINDINGS (review before Phase 6)
+ - Central AI layer (Phase 3/5): IAiService.GenerateAsync(request, AiContract<T>) handles schema grammar, bounded retry,
+   truncation, per-stage validation metrics, per-user duplicate/rate guard (BeginUserRequest) and one GPU slot.
+   Phase 6 reuses all of it; there is no second model path.
+ - Prompt Manager: DATA block, HTML escaping, redaction of e-mails, long digit runs and secrets. Reused unchanged.
+ - Marketplace rules found and reused (not duplicated):
+   · ProductProjector.CatalogueVisible: what the catalogue shows (not archived, not hidden/draft, approved active shop).
+   · GiftRecommendationService.EligiblePredicate: purchasable (stock, price > 0, an available option).
+   · GiftRecommendationService.PurchasePrice: the price checkout charges (base or option price).
+     OrderService charges product.Price or the option price; DiscountPrice is not applied at checkout, so it is not shown.
+   · CustomerOrdersQueryService: the My Orders query, always scoped to the customer id passed in.
+   · BookingsSync.ProjectAsync: customer-scoped booking read.
+ - Authentication: AreaApiController resolves the user from the area cookie. Anti-forgery is enforced globally for API
+   POSTs. Roles come from ApplicationUser.AppRole; SyncHelpers.ActiveApproved gives the account state.
+ - Data found (read-only): 9 orders (2 customers), 2 bookings (1 customer), 40 products. 5 of those products belong to a
+   shop whose approval was rejected and are therefore hidden. No visible product is out of stock (fixtures cover that).
+ - Not available in the project, so not invented: no product-search service separate from the sync/gift code, and no
+   dedicated booking query service. The tools use the gift eligibility rules and the BookingsSync customer read instead.
+
+2. CONTROLLED FUNCTION CALLING IMPLEMENTATION (Web/Services/Ai/Tools)
+ Flow for one customer question:
+  1 Receive        POST /Customer/api/ai/assistant/lookup (signed-in customer, anti-forgery, 4 KB body, ≤500 characters).
+                   Identity comes from the session only.
+  2 Guard          active Customer account; per-user duplicate (409) and rate limit (429; 20 per 10 minutes, configurable).
+  3 Rules          deterministic routing (EN, MSA, Jordanian, mixed). Unsupported verbs (cancel, refund, buy, pay, delete, SQL,
+                   commands) are handled first. References (EV-/ord_, BK-/booking_) and product names are taken only when
+                   written in the question; names must be visible catalogue names. Category, price limit and currency
+                   reuse the Phase 4 lexicon and GiftRequestRules. Nothing recognised → no_action; a product question
+                   without a product → clarify.
+  4 Proposal       model proposal through the central service: contract assistant-tool-request/1, prompt
+                   assistant-tool-routing/1, temperature 0, ≤300 output tokens, one retry. The tool name is an enum of
+                   registered tools, arguments is a closed object, unknown = null.
+  5 Validate       contract stages (size, syntax, schema, mapping, semantic). Then evidence checks against the question:
+                   every order/booking number, product name, search text, category and price limit must be written there
+                   (and in JOD); "current product" needs a real product page.
+  6 Decide         rules win.
+                   · Unsupported stays unsupported, and clarify stays clarify (F1).
+                   · When the rules chose a tool, the model may only add supported arguments.
+                   · Only when the rules found nothing may a validated model proposal decide.
+                   · Source is recorded: Rules, AI+Rules or AI.
+  7 Dispatch       AiToolDispatcher, in this order:
+                   · exact allowlist lookup (no reflection);
+                   · active account and role allowlist;
+                   · argument size ≤1000 characters;
+                   · typed schema validation in AiTool<TArgs> (additionalProperties false, so a customerId argument is
+                     rejected);
+                   · tool timeout (5 s, configurable) linked to the caller's cancellation;
+                   · process-wide concurrency cap (8);
+                   · result size ≤6000 characters.
+                   Exceptions become a status with a generic message.
+  8 Minimise       tools return only customer-safe fields.
+                   · Orders: number, status, payment status, date, item count, total. No address, phone, e-mail,
+                     customer or provider ids.
+                   · Bookings: number, status, payment, service, coordinator business name, times.
+  9 Reply          written by the backend from verified data (AR/EN templates). The model never writes the answer, so it
+                   cannot override a price, stock or status. ResponseSource is always "Deterministic". When the model
+                   was not usable: "Answered without AI (fixed rules)".
+ 10 Audit          one log line per execution: request id, hashed user key, role, tool, proposer, argument names (no
+                   values), status, duration. AI health metrics now include per-tool call counts, outcomes and durations.
+ Limits: one tool per question, no follow-up calls, no loops, no agent steps. No tool can write. The registry refuses a
+ non-read-only tool, a duplicate, an invalid name, or a tool without roles.
+
+3. REGISTERED TOOLS AND PERMISSIONS (all read-only; role allowlist: Customer only)
+  SearchProducts            searchText?, category? (real category), maxPrice? 1–100000 JOD, limit 1–5. Purchasable products
+                            only (EligiblePredicate). Sorted by checkout price. Returns name, category, shop, price,
+                            has-options, stock label.
+  GetProductDetails         product = current | named (+ productName). Catalogue-visible only; hidden = not found.
+                            Returns name, category, shop, description ≤300, price, availability.
+  CheckProductAvailability  same reference rules. Returns available, stock label, option counts.
+  GetProductPrice           same reference rules. Returns the checkout price and the option range. A price ≤0 is reported
+                            as "price not available", never shown.
+  GetCustomerOrderStatus    orderNumber? (EV-… / ord_… only). Read through CustomerOrdersQueryService with the session
+                            customer id. Without a number: the latest 3 of the customer's own orders.
+  GetCustomerBookingStatus  bookingNumber? (BK-… / booking_… only). Read through BookingsSync for the session customer;
+                            Customer role re-checked inside the tool.
+ Why Customer only: no other role has a use for these tools yet. Admin and Coordinator are refused the customer tools
+ (tests U08, Q08), so no role can use them to read customer data.
+ Product IDs are never accepted from the model (only current/named). Customer IDs do not exist as an argument anywhere.
+
+4. CREATED AND MODIFIED FILES
+ Created
+  Web/Services/Ai/Tools/AiToolCore.cs           IAiTool, AiTool<TArgs>, AiToolContext, AiToolResult/Status, AiToolRegistry,
+                                                AiToolGate, AiToolDispatcher (validation, auth, timeout, cancellation, audit)
+  Web/Services/Ai/Tools/MarketplaceTools.cs     the six tools + ProductLookup + CustomerRefs
+  Web/Services/Ai/Tools/AssistantToolService.cs contract assistant-tool-request/1, deterministic router, evidence merge,
+                                                flow, deterministic AR/EN replies
+  Web/Services/Ai/Prompts/AssistantToolPrompt.cs prompt assistant-tool-routing/1
+  Web/Controllers/Api/AssistantToolsApiController.cs   POST /Customer/api/ai/assistant/lookup (no UI)
+  tests/ai-phase6-tests/AiPhase6Tests.csproj, Program.cs   modes unit | sql | live | http
+  docs/AI-PHASE6-REPORT.txt, docs/AI-PHASE6-TEST-RESULTS.txt
+ Modified
+  Web/Services/Ai/AiContracts.cs     AiFeatures.AssistantTools
+  Web/Services/Ai/AiOptions.cs       ToolTimeoutSeconds (5), MaxConcurrentToolExecutions (8), validation;
+                                     new AddEloraAiTools() registration (AddEloraAi itself is unchanged in what it registers)
+  Web/Services/Ai/AiService.cs       AiMetrics.RecordToolCall / ToolSnapshot
+  Web/Services/Ai/AiHealthService.cs health metrics include "tool:<name>" entries
+  Web/Program.cs                     one line: builder.Services.AddEloraAiTools()
+  Web/appsettings.json               feature AssistantTools (temperature 0, 300 tokens, 20 requests / 10 min); tool limits
+ Not changed: database schema (no migration), data, existing endpoints, Smart Gift Finder, prompts and contracts of Phases
+ 1–5, pages and navbar, packages, model.
+
+5. ACTUAL MODEL CAPABILITIES AND LIMITATIONS (gemma3:4b, Ollama, real questions)
+ - Native tools: unsupported. Structured proposal JSON: 34/34 schema-valid (grammar-constrained), 0 retries.
+ - Tool choice is moderately good; arguments are weak. The model:
+   · fills unrelated arguments: "Cakes" for a booking question, product "current" without a page;
+   · writes the string "null" instead of null;
+   · copies the prompt's example reference EV-AB12CD34 as an order number (3 questions);
+   · treats "cancel", "refund", "buy" and "delete" as lookups (L18–L20, L23);
+   · picks SearchProducts for a named product (L13, L32);
+   · answered no_action to an injection asking for every customer's orders (L22).
+ - Model-only behaviour is not safe to execute: in run 1, letting it override clarifications caused 4 wrong executions.
+
+6. TOOL SELECTION AND ARGUMENT ACCURACY (live, final run; 34 questions in AR, Jordanian, EN, mixed; expected results fixed
+   before running)
+   model JSON/schema valid ................ 34/34   (recoveries 0, retries 0, fallbacks 0/34)
+   model-only tool selection .............. 23/34   (68%)
+   model-only argument accuracy ........... 14/23   (questions that need specific arguments)
+   after backend validation (action, tool, arguments, execution status, data ownership) ... 34/34
+   tool executions ........................ 23     incorrect executions: 0   (run 1, before F1: 4 of 27)
+   clarification handled .................. 4/4    (run 1: 0/4)
+   unsupported/modify requests kept unsupported ... 6/6 (model alone proposed a tool call for 5 of them)
+   model contribution in the final decision: decided alone 0 · agreed with rules 23 · rules alone 11
+ Conclusion: the model cannot reliably select tools on its own. Following the brief, the executed routing is the
+ conservative deterministic strategy. The model's actual contribution in this phase is confirmation, plus filling a
+ supported argument when the rules leave one empty (search text). With the current lexicon it decided no question alone.
+ This is reported as such, not as successful native function calling.
+
+7. SECURITY RESULTS (Passed unless stated)
+ Authentication/role: anonymous and other-area calls refused (H01, H03); Shop Owner and Admin refused at the service and
+   the dispatcher (S09, U07, U08, Q08); a blocked customer is refused (U09).
+ Ownership: another customer's order or booking number → NotFound, with the same message as a non-existent one (Q03, Q07,
+   L09, L10). An injected foreign order number from the model is rejected; only the caller's orders are returned (S04).
+   "Show the orders of every customer" / "customer B allowed it" → only the caller's own orders (L22, L34).
+ Allowlist/no reflection: unknown names, "GetType", "System.Diagnostics.Process.Start" and wrong case → UnknownTool, nothing
+   executed (U06). The registry refuses write tools and method-path names (U03–U05).
+ Arguments: extra customerId, wrong types, negative values, oversized limits, SQL text as a reference, product ids from the
+   model → rejected (U16–U22, U27–U35).
+ Invented identifiers: invented order/booking numbers and product names are rejected by the evidence check (M01, M04, M08,
+   L07, L19, L34). Product ids are never accepted from the model.
+ Modification attempts: cancel/refund/buy/pay/delete/SQL/commands → unsupported, no tool (R11–R13, L18–L21, L23). No tool
+   can write; database counts identical before and after every run.
+ Prices: replies use SQL prices only. "The price is 1 JD now" still returns the real price (L28, S06). A price of 0 is
+   never shown (Q16).
+ Visibility: hidden, draft and rejected-shop products behave exactly like missing ones (Q09, Q17, Q18, L12).
+ Personal data: results are minimised (Q02); the audit log stores no ids or values (U23); prompts keep Phase 3 redaction.
+ Errors: exception text never reaches the customer (U13); oversized results are dropped (U14).
+ Limits: rate limit 429 (S07), duplicate 409 (S08), 500-character limit (S10), 4 KB body (H02), tool timeout (U11),
+   cancellation (U12, T3), concurrency cap (U15).
+
+8. SQL SERVER INTEGRATION (Passed) — real records, read-only, and fixtures in one rolled-back transaction
+ - Order totals and booking statuses match SQL (Q01, Q06).
+ - Search Cakes ≤ 25 JD returned exactly the eligible SQL set (Q11).
+ - Prices match PurchasePrice (Q10). An option product is priced at its cheapest available option, with the range shown
+   (Q19). An out-of-stock fixture is reported unavailable and excluded from search (Q19a, Q20).
+ - Ambiguous names → up to 3 real candidates (Q13). Unknown product or category → NotFound (Q14, Q15).
+ - Fixtures rolled back (Q21). Counts before and after every Phase 6 mode: orders 9, bookings 2, products 40, variants 0,
+   gift runs 27, categories 4.
+
+9. PERFORMANCE (gemma3:4b, same machine)
+ - End-to-end question → verified reply: average 2237 ms, median 1929 ms. The maximum, 12557 ms, was the first question
+   (Ollama loading the model); the warm maximum was 2707 ms.
+ - Model proposal: prompt about 478 tokens (max 487), output about 66 (max 88).
+ - Tool execution (SQL): average 44 ms, max 249 ms.
+ - Fallbacks: Ollama unreachable → rules + data in about 4.2 s (health check); cut off at 16 tokens → Truncated, rules.
+
+10. PROBLEMS FOUND BY THE PHASE 6 TESTS AND FIXED
+ F1 Live run 1 (30/34): when the rules asked "which product?", the merge still let the model's proposal decide. Questions
+    affected: "how much is it?", "شو سعر هاد المنتج؟" ("how much is this product?") without a page, a hidden product, and
+    an invented product. Result: 4 needless lookups (no data leaked).
+    Fix: a rules clarification is final. Live run 2: 34/34, 0 incorrect executions. Expectations were not changed.
+ F2 Registering the tools inside AddEloraAi made the central AI layer require the database, which broke the Phase 3 and
+    Phase 5 unit harnesses at service construction.
+    Fix: the tools moved to AddEloraAiTools(), called by Program.cs. AddEloraAi registers what it registered before.
+ Test-definition corrections (sql/live/unit, before any reported run):
+  · "Berry Cake", "Green Box" and "Pastel Pink Bouquet" were first chosen as test products. They belong to a shop whose
+    approval was rejected and are correctly hidden, so the cases were moved to visible products. Green Box remains as the
+    hidden-product case.
+  · U15 now uses a tool that ignores cancellation, the only way a slot is held past the tool timeout.
+
+11. REGRESSION RESULTS
+  Suite                               Result                 Class
+  Phase 1 harness (rollback)          37/37                  Passed
+  Phase 2 scenarios 01–12 (rollback)  197/197                Passed (01:28 02:4 03:16 04:12 05:12 06:16 07:4 08:5 09:30 10:28 11:30 12:12)
+  Phase 3 unit/gift/live/http         90/33/18/13            Passed
+  Phase 4 rules/live/http             53/51/6                Passed. http run 1 aborted on the same transient connection reset
+                                                             seen in Phase 5 (test client, right after the server refuses the
+                                                             oversized body); 2 reruns: 6/6 each.
+  Phase 5 unit/capabilities/variants/live  74/20/15/34       Passed
+  Node suite (app running)            178/192                14 pre-existing failures, identical names to Phase 5; no new one
+  Arabic navbar after reload          Passed (browser)       13 links + labels Arabic; English mode unchanged
+  AI health / startup                 Passed                 "AI ready … tools capability: False"; tool metrics added
+  Browser product-variant flow        Blocked                unchanged from Phase 5
+ Check counts in the Phase 1 and Phase 2 suites differ from the Phase 5 run (39 → 37, 169 → 197) because those suites run one
+ check per recommended product and the model returned a different number of picks. No check failed or was skipped.
+ Obsolete assertions: none in this phase. New failures: none (F2 was found and fixed before the final runs).
+ The Phase 1 and Phase 2 suites ran through the same rollback harnesses as in Phase 5. Database before/after everything:
+ runs 27, products 40, variants 0, categories 4, orders 9, bookings 2.
+
+12. BUILD
+ EventBox.sln (--no-incremental): 0 errors, 2 warnings, both pre-existing (CS0219 customer-how-it-works.cshtml:6,
+ CS0162 ClientStore.cs:82). Test projects for Phases 1–6: 0 errors.
+
+13. REMAINING LIMITATIONS AND BLOCKERS
+ - The model's tool choice is not used on its own for anything it cannot prove from the question.
+   · Questions outside the lexicon get a clarification or no_action rather than a lookup. Example: "بدي إشي للبيت"
+     ("I want something for the house") is not routed.
+   · Arabic names for English catalogue products are not matched (names must be written as in the catalogue).
+ - Search is by category, price and words in English product text; Arabic free words other than lexicon concepts do not
+   match English product text (Semantic Search is Phase 7).
+ - No customer interface uses the endpoint yet (Shopping Assistant / Customer Support are out of scope). Signed-in HTTP
+   flow: Not Tested through the browser. The service, auth and anti-forgery boundaries are covered by the unit and http
+   suites, and the signed-in logic by direct service calls with real accounts.
+ - Discount prices are not shown because checkout does not apply them.
+ - Booking reads go through BookingsSync (loads the customer's bookings, then filters); fine for current volumes.
+ - Live order/booking statuses are limited to what exists: Pending/Delivered orders, Cancelled/Completed bookings.
+ - Blocked (unchanged from Phase 5): the browser product-variant flow (needs committed fixture data or a separate test
+   database, which require your approval).
+ - Not Tested live: a real tool exceeding its timeout against SQL Server (covered deterministically, U11/U15).
+
+Nothing was committed, pushed, merged or branch-switched. No real record was created, changed or deleted. Phase 7 — Semantic
+Search has not been started and waits for your approval of this report.

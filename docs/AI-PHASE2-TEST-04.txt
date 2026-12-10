@@ -1,0 +1,13 @@
+Passed: actual source verified
+Passed: real catalogue matches or valid low-budget empty state
+Passed: SQL eligibility and checkout price within budget
+Passed: no arbitrary model confidence percentage
+Passed: explicit exclusions enforced
+Passed: evidence-based explanation exists
+Passed: SQL eligibility and checkout price within budget
+Passed: no arbitrary model confidence percentage
+Passed: explicit exclusions enforced
+Passed: evidence-based explanation exists
+Passed: no duplicate IDs
+Passed: saved preferences are customer scoped
+RESULT 04: 12 checks passed; real run gift_mxhgijb3tqv61h

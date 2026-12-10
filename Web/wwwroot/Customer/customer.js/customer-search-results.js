@@ -432,7 +432,60 @@ document.addEventListener(
         }
 
 
+        // Smart search (hybrid keyword + meaning, server-ranked over purchasable products only).
+        // smartRank: product id -> rank; null until the server answers or when it is unavailable,
+        // in which case the original substring match below is used unchanged.
+        let smartRank = null;
+        let smartMode = null;
+
+        function loadSmartSearch() {
+            const query = searchQuery.trim();
+            if (!query || query.length > 200) return;
+            fetch("/Customer/api/search/products?q=" + encodeURIComponent(query), { credentials: "same-origin", headers: { Accept: "application/json" } })
+                .then(function (r) { return r.ok ? r.json() : null; })
+                .then(function (data) {
+                    if (!data || !data.ok || !Array.isArray(data.results)) return;
+                    smartRank = new Map(data.results.map(function (x, i) { return [String(x.productId), i]; }));
+                    smartMode = data.mode;
+                    renderResults();
+                })
+                .catch(function () { /* keep the substring results */ });
+        }
+
+        function showSmartNote(count) {
+            let note = document.getElementById("smartSearchNote");
+            if (!smartRank || !count) { if (note) note.hidden = true; return; }
+            if (!note) {
+                note = document.createElement("p");
+                note.id = "smartSearchNote";
+                note.className = "elora-ai-note";
+                note.setAttribute("role", "status");
+                const grid = document.getElementById("productsGrid") || document.querySelector("#productsTab");
+                if (grid && grid.parentNode) grid.parentNode.insertBefore(note, grid);
+            }
+            const ar = document.documentElement.lang === "ar" || document.documentElement.dir === "rtl";
+            note.hidden = false;
+            note.textContent = smartMode === "hybrid"
+                ? (ar ? "بحث ذكي: النتائج مرتبة حسب المعنى، من منتجات متاحة فعلاً." : "Smart search: results ranked by meaning, from products you can actually buy.")
+                : (ar ? "بحث بالكلمات (البحث الذكي غير متاح حالياً)." : "Keyword search (smart search is unavailable right now).");
+        }
+
         function getFilteredProducts() {
+
+            if (smartRank) {
+                const ranked = getProducts().filter(function (product) {
+                    return smartRank.has(String(product.id)) || (searchQuery.trim() && matchesQuery([product.name]));
+                });
+                ranked.sort(function (a, b) {
+                    const ra = smartRank.has(String(a.id)) ? smartRank.get(String(a.id)) : 9999;
+                    const rb = smartRank.has(String(b.id)) ? smartRank.get(String(b.id)) : 9999;
+                    return ra - rb;
+                });
+                if (sortSelect.value === "price-low") ranked.sort((a, b) => a.price - b.price);
+                else if (sortSelect.value === "price-high") ranked.sort((a, b) => b.price - a.price);
+                else if (sortSelect.value === "name") ranked.sort((a, b) => a.name.localeCompare(b.name));
+                return ranked;
+            }
 
             let products =
                 getProducts()
@@ -1155,6 +1208,8 @@ document.addEventListener(
                 products
             );
 
+            showSmartNote(products.length);
+
 
             renderProviders(
                 providers
@@ -1291,6 +1346,11 @@ document.addEventListener(
         // =========================
 
         renderResults();
+
+        loadSmartSearch();
+
+        // The product store can arrive after the smart ranking: re-render when it does.
+        window.addEventListener("eventbox:data-changed", function () { if (smartRank) renderResults(); });
 
     }
 );

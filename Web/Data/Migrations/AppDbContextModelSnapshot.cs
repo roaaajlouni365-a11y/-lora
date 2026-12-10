@@ -2002,6 +2002,50 @@ namespace EventBox.Web.Data.Migrations
                         });
                 });
 
+            modelBuilder.Entity("EventBox.Web.Data.Entities.ProductEmbedding", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ContentHash")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
+                    b.Property<int>("Dimensions")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Model")
+                        .IsRequired()
+                        .HasMaxLength(80)
+                        .HasColumnType("nvarchar(80)");
+
+                    b.Property<string>("ModelVersion")
+                        .IsRequired()
+                        .HasMaxLength(80)
+                        .HasColumnType("nvarchar(80)");
+
+                    b.Property<int>("ProductId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<byte[]>("Vector")
+                        .IsRequired()
+                        .HasColumnType("varbinary(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProductId")
+                        .IsUnique();
+
+                    b.ToTable("ProductEmbeddings");
+                });
+
             modelBuilder.Entity("EventBox.Web.Data.Entities.ProductImage", b =>
                 {
                     b.Property<int>("Id")
@@ -3025,13 +3069,14 @@ namespace EventBox.Web.Data.Migrations
 
             modelBuilder.Entity("EventBox.Web.Data.Entities.ThreadMessage", b =>
                 {
-                    b.Property<string>("AttachmentJson").HasColumnType("nvarchar(max)");
-
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("bigint");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("AttachmentJson")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Body")
                         .IsRequired()
@@ -3753,6 +3798,17 @@ namespace EventBox.Web.Data.Migrations
                     b.Navigation("Category");
 
                     b.Navigation("ShopOwner");
+                });
+
+            modelBuilder.Entity("EventBox.Web.Data.Entities.ProductEmbedding", b =>
+                {
+                    b.HasOne("EventBox.Web.Data.Entities.Product", "Product")
+                        .WithOne()
+                        .HasForeignKey("EventBox.Web.Data.Entities.ProductEmbedding", "ProductId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Product");
                 });
 
             modelBuilder.Entity("EventBox.Web.Data.Entities.ProductImage", b =>

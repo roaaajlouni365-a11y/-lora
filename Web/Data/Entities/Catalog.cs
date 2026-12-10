@@ -58,6 +58,26 @@ public class ProductVariant
     public bool Available { get; set; } = true;
 }
 
+/// <summary>Semantic-search vector for one product (one row per product). Derived data only: it is rebuilt from the
+/// product's own text whenever that text (<see cref="ContentHash"/>) or the embedding model/version changes, and it is
+/// removed together with its product. Nothing in the marketplace reads it except semantic search.</summary>
+public class ProductEmbedding
+{
+    public int Id { get; set; }
+    public int ProductId { get; set; }
+    public Product Product { get; set; } = null!;
+    /// <summary>Ollama model name, e.g. "bge-m3".</summary>
+    [MaxLength(80)] public string Model { get; set; } = string.Empty;
+    /// <summary>Model digest/version reported by Ollama, so a changed model triggers regeneration.</summary>
+    [MaxLength(80)] public string ModelVersion { get; set; } = string.Empty;
+    /// <summary>SHA-256 (hex) of the exact text that was embedded.</summary>
+    [MaxLength(64)] public string ContentHash { get; set; } = string.Empty;
+    public int Dimensions { get; set; }
+    /// <summary>Float32 vector, little-endian, L2-normalised.</summary>
+    public byte[] Vector { get; set; } = [];
+    public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
+}
+
 public class ProductImage
 {
     public int Id { get; set; }

@@ -1,0 +1,187 @@
+✔ same options with different property order merge quantities (5.3488ms)
+✔ different selections remain separate (1.4226ms)
+✔ stock and unavailable items rejected (1.6007ms)
+✔ failed backend save never returns success or changes accepted cart (1.1663ms)
+✔ product references escape text and reject executable image URLs (2.3163ms)
+✔ same variant merges across catalogue and wishlist payload shapes (1.1057ms)
+✖ paged bootstrap never downloads complete order history (63.6725ms)
+✖ order list and details reject anonymous callers (3.0647ms)
+✖ Customer cannot invoke Admin cash-collection action (3.2281ms)
+✖ Admin cash-collection endpoint requires an authenticated admin (1.8525ms)
+✖ cash confirmation POST rejects missing antiforgery token (4.8184ms)
+✖ unrecognized Stripe return cannot claim payment success (1.6971ms)
+✖ legacy order-details URL redirects to the unified page preserving order ID (2.4161ms)
+✖ anonymous cart endpoint issues private server-backed cart (59.8079ms)
+✖ guest cart lifecycle: SQL prices, canonical merging, concurrency, CSRF, stock, isolation and cleanup (3.5711ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 6
+ℹ fail 9
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 166.6903
+
+✖ failing tests:
+
+test at tests\customer-flow-http.test.cjs:3:1
+✖ paged bootstrap never downloads complete order history (63.6725ms)
+  [TypeError [Error]: fetch failed] {
+    [cause]: AggregateError [ECONNREFUSED]: 
+        at internalConnectMultiple (node:net:1492:18)
+        at afterConnectMultiple (node:net:2161:7) {
+      code: 'ECONNREFUSED',
+      [errors]: [
+        Error: connect ECONNREFUSED ::1:5050
+            at createConnectionError (node:net:2124:14)
+            at afterConnectMultiple (node:net:2154:16),
+        Error: connect ECONNREFUSED 127.0.0.1:5050
+            at createConnectionError (node:net:2124:14)
+            at afterConnectMultiple (node:net:2154:16)
+      ]
+    }
+  }
+
+test at tests\customer-flow-http.test.cjs:4:1
+✖ order list and details reject anonymous callers (3.0647ms)
+  [TypeError [Error]: fetch failed] {
+    [cause]: AggregateError [ECONNREFUSED]: 
+        at internalConnectMultiple (node:net:1492:18)
+        at afterConnectMultiple (node:net:2161:7) {
+      code: 'ECONNREFUSED',
+      [errors]: [
+        Error: connect ECONNREFUSED ::1:5050
+            at createConnectionError (node:net:2124:14)
+            at afterConnectMultiple (node:net:2154:16),
+        Error: connect ECONNREFUSED 127.0.0.1:5050
+            at createConnectionError (node:net:2124:14)
+            at afterConnectMultiple (node:net:2154:16)
+      ]
+    }
+  }
+
+test at tests\customer-flow-http.test.cjs:5:1
+✖ Customer cannot invoke Admin cash-collection action (3.2281ms)
+  [TypeError [Error]: fetch failed] {
+    [cause]: AggregateError [ECONNREFUSED]: 
+        at internalConnectMultiple (node:net:1492:18)
+        at afterConnectMultiple (node:net:2161:7) {
+      code: 'ECONNREFUSED',
+      [errors]: [
+        Error: connect ECONNREFUSED ::1:5050
+            at createConnectionError (node:net:2124:14)
+            at afterConnectMultiple (node:net:2154:16),
+        Error: connect ECONNREFUSED 127.0.0.1:5050
+            at createConnectionError (node:net:2124:14)
+            at afterConnectMultiple (node:net:2154:16)
+      ]
+    }
+  }
+
+test at tests\customer-flow-http.test.cjs:6:1
+✖ Admin cash-collection endpoint requires an authenticated admin (1.8525ms)
+  [TypeError [Error]: fetch failed] {
+    [cause]: AggregateError [ECONNREFUSED]: 
+        at internalConnectMultiple (node:net:1492:18)
+        at afterConnectMultiple (node:net:2161:7) {
+      code: 'ECONNREFUSED',
+      [errors]: [
+        Error: connect ECONNREFUSED ::1:5050
+            at createConnectionError (node:net:2124:14)
+            at afterConnectMultiple (node:net:2154:16),
+        Error: connect ECONNREFUSED 127.0.0.1:5050
+            at createConnectionError (node:net:2124:14)
+            at afterConnectMultiple (node:net:2154:16)
+      ]
+    }
+  }
+
+test at tests\customer-flow-http.test.cjs:7:1
+✖ cash confirmation POST rejects missing antiforgery token (4.8184ms)
+  [TypeError [Error]: fetch failed] {
+    [cause]: AggregateError [ECONNREFUSED]: 
+        at internalConnectMultiple (node:net:1492:18)
+        at afterConnectMultiple (node:net:2161:7) {
+      code: 'ECONNREFUSED',
+      [errors]: [
+        Error: connect ECONNREFUSED ::1:5050
+            at createConnectionError (node:net:2124:14)
+            at afterConnectMultiple (node:net:2154:16),
+        Error: connect ECONNREFUSED 127.0.0.1:5050
+            at createConnectionError (node:net:2124:14)
+            at afterConnectMultiple (node:net:2154:16)
+      ]
+    }
+  }
+
+test at tests\customer-flow-http.test.cjs:8:1
+✖ unrecognized Stripe return cannot claim payment success (1.6971ms)
+  [TypeError [Error]: fetch failed] {
+    [cause]: AggregateError [ECONNREFUSED]: 
+        at internalConnectMultiple (node:net:1492:18)
+        at afterConnectMultiple (node:net:2161:7) {
+      code: 'ECONNREFUSED',
+      [errors]: [
+        Error: connect ECONNREFUSED ::1:5050
+            at createConnectionError (node:net:2124:14)
+            at afterConnectMultiple (node:net:2154:16),
+        Error: connect ECONNREFUSED 127.0.0.1:5050
+            at createConnectionError (node:net:2124:14)
+            at afterConnectMultiple (node:net:2154:16)
+      ]
+    }
+  }
+
+test at tests\customer-flow-http.test.cjs:10:1
+✖ legacy order-details URL redirects to the unified page preserving order ID (2.4161ms)
+  [TypeError [Error]: fetch failed] {
+    [cause]: AggregateError [ECONNREFUSED]: 
+        at internalConnectMultiple (node:net:1492:18)
+        at afterConnectMultiple (node:net:2161:7) {
+      code: 'ECONNREFUSED',
+      [errors]: [
+        Error: connect ECONNREFUSED ::1:5050
+            at createConnectionError (node:net:2124:14)
+            at afterConnectMultiple (node:net:2154:16),
+        Error: connect ECONNREFUSED 127.0.0.1:5050
+            at createConnectionError (node:net:2124:14)
+            at afterConnectMultiple (node:net:2154:16)
+      ]
+    }
+  }
+
+test at tests\guest-cart-http.test.cjs:2:1
+✖ anonymous cart endpoint issues private server-backed cart (59.8079ms)
+  [TypeError [Error]: fetch failed] {
+    [cause]: AggregateError [ECONNREFUSED]: 
+        at internalConnectMultiple (node:net:1492:18)
+        at afterConnectMultiple (node:net:2161:7) {
+      code: 'ECONNREFUSED',
+      [errors]: [
+        Error: connect ECONNREFUSED ::1:5050
+            at createConnectionError (node:net:2124:14)
+            at afterConnectMultiple (node:net:2154:16),
+        Error: connect ECONNREFUSED 127.0.0.1:5050
+            at createConnectionError (node:net:2124:14)
+            at afterConnectMultiple (node:net:2154:16)
+      ]
+    }
+  }
+
+test at tests\guest-cart-http.test.cjs:4:1
+✖ guest cart lifecycle: SQL prices, canonical merging, concurrency, CSRF, stock, isolation and cleanup (3.5711ms)
+  [TypeError [Error]: fetch failed] {
+    [cause]: AggregateError [ECONNREFUSED]: 
+        at internalConnectMultiple (node:net:1492:18)
+        at afterConnectMultiple (node:net:2161:7) {
+      code: 'ECONNREFUSED',
+      [errors]: [
+        Error: connect ECONNREFUSED ::1:5050
+            at createConnectionError (node:net:2124:14)
+            at afterConnectMultiple (node:net:2154:16),
+        Error: connect ECONNREFUSED 127.0.0.1:5050
+            at createConnectionError (node:net:2124:14)
+            at afterConnectMultiple (node:net:2154:16)
+      ]
+    }
+  }

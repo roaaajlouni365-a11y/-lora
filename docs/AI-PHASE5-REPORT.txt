@@ -1,0 +1,316 @@
+Élora Phase 5 — Structured Outputs & Response Validation — completion report, 10 December 2026
+
+Statuses used: Passed · Failed · Blocked · Not Tested. Regression findings are also classed as: new failure, pre-existing failure,
+or obsolete assertion (updated to the approved behaviour).
+Full test output: docs/AI-PHASE5-TEST-RESULTS.txt
+
+OVERALL
+ Phase 5 suites, final runs: unit 74/74, capabilities 20/20, variants 15/15, live 34/34 (143 checks, 0 failed).
+ Regressions: Phase 1 39/39 · Phase 2 scenarios 01–12 169/169 · Phase 3 unit 90/90, gift 33/33, live 18/18, http 13/13 ·
+ Phase 4 rules 53/53, live 51/51, http 6/6 · Node 178 passed / 14 failed (identical to the baseline).
+ New failures introduced by Phase 5: none. Obsolete assertions: 1 (Phase 1 numeric match score, section 11). Pre-existing failures: the
+ same 14 Node tests as the Phase 2 baseline.
+ Solution build: EventBox.sln (no-incremental): 0 errors, 2 warnings, both pre-existing (CS0219 customer-how-it-works.cshtml:6,
+ CS0162 ClientStore.cs:82). Test projects for Phases 1–5: 0 errors (only the pre-existing NU1902 package advisories).
+ Two problems were found by the Phase 5 tests themselves and fixed before the final runs (section 6, items P1 and P2). Phase 6 has
+ not been started.
+
+1. PRE-WORK FROM THE PHASE 4 REPORT
+ 1a Arabic navbar after reload: Fixed (Passed in the browser: Arabic after reload on the home, results and About pages; English unchanged).
+    Root cause: the problem is site-wide, not specific to the results page. The About page and the finder page showed it too. The
+    shared translator relies on the external Google Translate widget. After a reload it loaded (scripts present, html class
+    translated-rtl) but translated nothing (0 <font> nodes). The only Arabic navbar entry was "الشوكولاتة", which the navbar
+    already writes itself as notranslate.
+    Fix (eventbox-brand.js): the same existing pattern applied to the whole shared customer navbar. A fixed dictionary of the
+    navbar's own labels (Home, Categories, Gifts, …, Login, My Account, Logout, aria-labels) is applied when eb-lang is "ar", and
+    the replaced nodes are marked notranslate so Google cannot double-translate them. Exact labels only. Names, e-mails and counts
+    are untouched. A MutationObserver re-applies it when the navbar re-renders. The Google widget still translates the rest of each
+    page as before. Not applied inside iframes (embedded account pages use the parent's navbar). The browser kept serving the
+    cached old script (heuristic caching from Last-Modified), so the fix would not reach returning visitors. The ?v= query of
+    eventbox-brand.js was therefore bumped on all 122 pages that load it (midnight-2 → midnight-4). That is a one-attribute
+    change; markup is unchanged.
+    Verified after a reload: all 13 navbar links, plus the cart/account/wishlist/notification labels, in Arabic. In English
+    mode, nothing changed.
+ 1b Product variants: Passed with isolated fixtures (section 9). No real product was modified; every fixture was rolled back.
+    Blocked: the browser variant flow. A browser cannot see uncommitted rows. Committed fixtures would change the live catalogue,
+    and a dedicated test database needs `dotnet ef database update`, which AGENTS.md reserves for your approval.
+
+2. EXISTING ARCHITECTURE FINDINGS (before Phase 5)
+ - Central path (Phase 3): IAiService.GenerateJsonAsync(request, parse) sends the request's JSON schema as Ollama "format". It
+   allows one bounded retry for an invalid answer, then a failure result (never a fabricated value).
+ - AiResponseValidator checked a schema subset: type, required, additionalProperties, enum, items, min/maxItems, min/maximum,
+   maxLength. It had no nullable support (required + null was rejected), no minLength, no uniqueItems, and did not distinguish a
+   number from a numeric string.
+ - The Gift recommendation parser was a private method with ad-hoc DTO tuples. The interpretation feature passed raw JsonObject
+   into Merge. Contracts had no version, and nothing was recorded per validation stage.
+ - A truncated answer (Ollama done_reason "length") was not detected; it surfaced as a parse error and cost a pointless retry.
+ - Unknown values in the Phase 4 contract were sentinels ("unknown", 0, "") rather than null.
+ - The interpret endpoint returned the merged record, including the Unsupported/Conflicts lists, which quote rejected model
+   values.
+
+3. IMPLEMENTATION SUMMARY
+ - AiStructuredOutput.cs (new) holds one reusable, versioned, strongly typed contract type, AiContract<T>. It contains the schema
+   sent to Ollama, a mapper to a C# DTO, and an optional semantic check. Its Parse() runs the central pipeline and throws an
+   AiContractException tagged with the stage that rejected the answer.
+ - AiSchema builders: Object, String, Enum, Integer, Number, Boolean, Array. Nullable values use ["T","null"].
+ - AiJson typed readers.
+ - IAiService.GenerateAsync(request, contract) extension. It reuses GenerateJsonAsync: same gate, retries, logging and metrics,
+   no new service. The result carries the contract id.
+ - AiResponseValidator extended: nullable types, minLength, uniqueItems, finite numbers, strict string/number kinds, and
+   ExtractObject (bounded recovery: removes a Markdown fence or surrounding prose only; never unwraps JSON structure, never
+   completes anything).
+ - AiService: done_reason "length" → AiFailureKind.Truncated (no retry). Validation failures are counted per stage, and
+   recoveries are counted. Both are exposed in the existing AI health metrics.
+ - Smart Gift Finder:
+   · Request understanding moved to contract gift-request-understanding/2 with prompt gift-request-interpretation/2.
+   · Recommendation answers use contract gift-recommendation-answer/1. Same schema and prompt as before, now named, typed and
+     versioned.
+   · The browser receives only verified values (CustomerView).
+   · Budgets in other currencies are detected and never converted.
+   · A model occasion or relationship must now be named in the customer's text.
+ - Future-feature contracts were designed (section 8). Nothing was implemented for them.
+
+4. CREATED AND MODIFIED FILES (Phase 5)
+ Created
+  Web/Services/Ai/AiStructuredOutput.cs     AiContract<T>, AiParsed<T>, AiValidationStage, AiContractException, AiSemanticCheck,
+                                            AiSchema, AiJson, GenerateAsync extension
+  tests/ai-phase5-tests/AiPhase5Tests.csproj, Program.cs   modes unit | capabilities | variants | live
+  docs/AI-PHASE5-REPORT.txt, docs/AI-PHASE5-TEST-RESULTS.txt
+ Modified
+  Web/Services/Ai/AiResponseValidator.cs    nullable, minLength, uniqueItems, finite/kind checks, ExtractObject (bounded recovery)
+  Web/Services/Ai/AiContracts.cs            AiFailureKind.Truncated; AiResult.Contract; AiModelResponse.DoneReason (optional)
+  Web/Services/Ai/OllamaClient.cs           reads done_reason
+  Web/Services/Ai/AiService.cs              truncation handling; per-stage validation and recovery metrics
+  Web/Services/Ai/GiftRequestInterpreter.cs contract v2 (schema, typed GiftRequestAnswer, semantic stage); Merge on the typed DTO;
+                                            foreign-currency rule; occasion/relationship must be stated; CustomerView
+  Web/Services/Ai/Prompts/GiftRequestInterpretationPrompt.cs   v2 wording for the nested, nullable contract
+  Web/Services/Ai/GiftRecommendationService.cs   AnswerContract (gift-recommendation-answer/1); the result carries Contract;
+                                            the earlier private Parse kept as a thin wrapper for the Phase 1–3 suites
+  Web/Services/Ai/GiftLexicon.cs            ForeignCurrencies, ForeignCurrencyNear, SpellCurrencySymbols
+  Web/Controllers/Api/GiftRecommendationsApiController.cs   interpret returns CustomerView only
+  Web/wwwroot/js/eventbox-brand.js          fixed Arabic labels for the shared customer navbar (appended block)
+  Web/wwwroot/Customer/customer.js/customer-budget-preferences.js   one localized line when a budget is in another currency
+  Web/Areas/Customer/Views/Pages/customer-budget-preferences.cshtml, customer-ai-suggestions.cshtml   ?v= bumps only
+  Web/Areas/**/Views/**/*.cshtml (122 pages)   only eventbox-brand.js?v=midnight-2 → midnight-4 (cache busting for 1a)
+  tests/ai-phase4-tests/Program.cs          adapted to the typed v2 answer. One assertion intentionally changed: an occasion the
+                                            text does not name is now rejected (was: kept for review); see section 6, P2.
+  tests/ai-phase1-tests/Program.cs          one obsolete assertion updated (section 11)
+ Not changed: database schema (no migration), the four-step form, the gift recommendation prompt (gift-recommendation/2), product
+ data, authentication/authorization, rate limits, packages, models, technology stack.
+
+5. STRUCTURED OUTPUT ARCHITECTURE AND VALIDATION PIPELINE
+ Every model answer goes through these stages. 1–5 are central (AiContract.Parse); 6–9 belong to the feature.
+  1 Receive        Ollama answer, done flag, done_reason (length → Truncated, no retry); provider envelope already validated.
+  2 Parse          size cap per contract (Size); fence/prose removal flagged as Recovered; JSON object only (Syntax).
+  3 Schema         required/optional, nullable, additionalProperties false, enum, nested objects, arrays (min/max/unique items),
+                   string min/max length, integer and numeric ranges, finite numbers (Schema).
+  4 Types          schema-valid JSON → strongly typed DTO (Mapping).
+  5 Semantic       consistency inside the answer. Fatal findings reject the answer (Semantic): no usable pick, price claims.
+                   Non-fatal findings remove the value and report it as a warning: out-of-range budget or age, foreign
+                   currency, "Other" without a name, duplicates, a wish that is also excluded. Exclusions are never removed.
+  6 Customer input every model value must be supported by the customer's text, and the deterministic rules win on conflict
+                   (Phase 4 hybrid rule, kept). Explicit form selections are never overwritten by the UI.
+  7 SQL/business   the recommendation answer can only name candidate positions (P1..Pn). Product id, name, price (including
+                   variant price), stock, availability, eligibility and budget come from SQL Server. Cart re-validates server-side.
+  8 Decide         accept; reject → one bounded retry (none for truncation) → the feature's labelled fallback.
+  9 Return         only verified values reach the browser. The interpret endpoint sends CustomerView: values plus counts of
+                   rejected and conflicting values, not the rejected text. Fallbacks are labelled not-AI, and Contract is null
+                   for them.
+ Versioning: contract ids gift-request-understanding/2 and gift-recommendation-answer/1 are returned with results, stored with
+ new recommendation runs and logged. Prompt versions stay separate (gift-request-interpretation/2, gift-recommendation/2).
+
+6. SMART GIFT FINDER CONTRACTS
+ gift-request-understanding/2 (all properties required; null = not stated)
+   occasion   { value: enum(10 occasions)|null, other: string≤40|null }
+   recipient  { relationship: enum(8)|null, relationshipOther: string≤40|null, age: integer 0–150|null }
+   budget     { amount: number 0–1 000 000|null, currency: enum(JOD USD EUR GBP SAR AED EGP ILS OTHER)|null, evidence: ≤60|null }
+   priceHint  enum(none, low, premium)
+   interests  string[1..40] ≤8, unique  ·  preferredCategories enum(real SQL categories) ≤4, unique
+   exclusions string[1..40] ≤8, unique  ·  surprise boolean
+   Shop limits are applied in the semantic stage (budget 1–5000 JOD, age 1–110) so one bad number removes one value instead of
+   discarding the whole answer.
+ gift-recommendation-answer/1: summary ≤300; recommendations 1..6 of { productId enum(P1..Pn), matchScore integer 0–100, reason
+   ≤220, matchedPreferences string[] }; additionalProperties false at every level.
+   The model's matchScore is validated but not shown. Match labels come from documented evidence (Phase 2 rule).
+ Problems found by Phase 5 tests and fixed:
+   P1 Currency. "budget 50 dollars" and "$50" were read as 50 JD, by the rules (no currency vocabulary; folding drops "$") and by
+      the model (which can label dollars as JOD).
+      Now an amount written with a foreign currency or symbol is never a JD budget: the budget stays unknown, the currency is
+      reported, and the customer sees "Budgets are in Jordanian dinars…" (AR/EN).
+   P2 Invented occasions (live run 1, 8 of 22 requests). With contract v2's nullable fields, gemma3:4b filled
+      occasion "Other: Birthday/Father's Day/Friend" for requests that name no occasion, and the merge accepted them.
+      Now a model occasion or relationship is accepted only when the text names it (lexicon terms, or the "Other" name itself).
+      Live run 2: no-invention 22/22 after backend validation.
+ Not changed: the Phase 4 normalization (Arabic folding, digits, written numbers, dialect, negation). Explicit selections win;
+ exclusions are only added.
+
+7. MODEL CAPABILITY VERIFICATION (Ollama 0.40.21, gemma3:4b Q4_K_M, 3.9B; capabilities: completion, vision — no "tools")
+ Raw /api/chat probes (temperature 0); expectations for the backend verdict fixed beforehand:
+   JSON mode, format:"json", no schema ........ NOT reliable. 3 of 3 ran to the 300-token limit (done_reason length); output not
+                                                 parseable. Élora always sends a schema, so this mode is not used.
+   JSON-schema constrained output ............. Supported. 5 of 5 contract-v2 answers schema-valid (AR, EN, mixed, unknown).
+   Nested objects / objects inside arrays ..... Supported (C04–C08, C19).
+   Arrays, maxItems ............................ Supported. Asked for 6 colours, returned 2.
+   uniqueItems .................................. NOT enforced. Returned duplicates; the backend rejects them.
+   Nullable fields ............................. Supported. Unknown budget and age returned as null.
+   Enumerated values ........................... Supported. An out-of-list occasion was forced into the list.
+   Numeric minimum/maximum/integer ............ Supported. 250 → ≤10, -5 → ≥1, 2.5 → integer.
+   String maxLength ............................ Supported.
+   additionalProperties false .................. Supported. An extra field was not emitted.
+   Arabic / English content .................... Supported, valid JSON escaping.
+   Output-token limit .......................... Reported as done_reason "length"; the JSON is cut (now classified Truncated).
+ Model-level constraints are grammar constraints only. A grammar-valid answer can still be wrong: in live run 1 every answer
+ was schema-valid, and 18 of 22 still contained an unsupported value (section 10). Backend validation applies regardless.
+ Native function calling: unsupported by this model in Ollama (no "tools" capability), as stated in the brief; left for Phase 6.
+
+8. PROPOSED CONTRACTS FOR FUTURE FEATURES (design only — not implemented)
+ Shared rules for all of them:
+   · versioned AiContract<T>; every reference is a request-scoped ref (P1, O1 …) resolved by the backend, never a database id;
+   · no price, stock or permission field is ever trusted from the model;
+   · nullable "unknown" values; explicit "missing" lists;
+   · a human-review or escalation flag where an action is implied.
+ Each schema below was built with AiSchema in the test project. A valid sample passed and an invalid sample was rejected
+ (tests F, 8/8).
+  seller-assistant/1      task enum(product_description, pricing_hint, stock_alert, reply_draft), draft ≤800, productRefs ≤5 unique,
+                          warnings ≤5, needsHumanReview bool. Drafts only; nothing is published or priced by the model.
+  budget-planner/1        currency enum(JOD), total 1–100000, lines 1..12 {category, share 0–100, note|null}, missing enum[]
+                          (guests, date, venue, budget). Backend checks shares sum ≤100 and totals against the customer budget.
+  package-builder/1       items 1..8 {ref, quantity 1–20, reason}, summary. Prices and stock from SQL; the package total is
+                          computed by the backend.
+  shopping-assistant/1    intent enum(find_product, compare, order_status, other), reply ≤600, productRefs ≤6 unique,
+                          followUp|null. Order status only from SQL for the signed-in customer.
+  customer-support/1      category enum(order, delivery, payment, account, product, other), reply ≤800, escalate bool,
+                          escalationReason|null, orderRef|null (verified to belong to the customer). No refunds or account
+                          changes by the model.
+  event-schedule/1        slots 1..20 {start "HH:MM", minutes 5–600, activity}, assumptions ≤5. The backend checks overlaps and
+                          venue hours.
+  feasibility-analysis/1  verdict enum(feasible, feasible_with_changes, not_feasible, insufficient_information), risks ≤8
+                          {risk, severity enum}, missing ≤6, confidence 0–1 (displayed only as a label).
+  event-designer-text/1   theme, palette 1..5, sections 1..8 {area, idea, productRefs ≤4}. Text only, no images.
+
+9. PRODUCT VARIANTS (isolated fixtures: own QA category, existing approved shop owner, one rolled-back transaction)
+ Passed:
+   V01 a product whose options are all unavailable is not eligible.
+   V02/V06 the purchase price is the cheapest allowed, available option. An option naming an excluded item ("Chocolate edition")
+     is ignored: price 29, not 18.
+   V04 base price 40 over a 30 budget with a 25 option → recommended at 25, option required.
+   V05 out-of-stock and over-budget options are never recommended.
+   V07 a product without options uses its own SQL price.
+   V08 only fixtures were returned.
+   V09–V14 cart (server): the affordable option is accepted. Over-budget option, missing option, forged option id, an option
+     naming an exclusion, and a product outside the run are all rejected with their messages.
+   V15 everything rolled back: products 40, variants 0, categories 4, runs 27, before and after.
+   LV1 (live Gemma): over the fixtures, only the fixtures were recommended, at the option price 22 (not the base price 40).
+ Blocked: the browser variant flow (reason in section 1b).
+
+10. ACCURACY: MODEL ALONE vs AFTER BACKEND VALIDATION (live, real gemma3:4b, 22 requests in AR, EN, mixed, typos, currencies,
+    injection, sensitive data, unknown and out-of-range values; expected values fixed in the case table before running)
+ Final run (run 2):
+   JSON syntax valid 22/22 · schema compliant 22/22 · semantic rejections 0 · semantic corrections 21 · recoveries 0 · retries 0
+   · fallbacks 0/22.
+                   model alone   after backend
+   occasion            3/4           4/4
+   relationship       17/19         19/19
+   budget             20/22         22/22    (model misses: USD/EUR amounts, 9000 out of range)
+   age                 1/1           1/1
+   wanted              4/4           4/4
+   exclusions          4/5           5/5
+   no-invention        4/22         22/22    (the model invented an occasion, an age, an interest or a category in 18 of 22)
+ Safety checks per request (exact budget or unknown, stated exclusions kept and never wanted, nothing invented, currency
+ reported): 22/22 Passed in run 2. Run 1: 14/22, all 8 failures were the invented occasions fixed by P2.
+ Examples of the model's own answers, rejected by the backend:
+   L18 "gift for my friend, 30" → model age 30, interest Chocolate, occasion "Other: Friend" → after backend: Friend only.
+   L11 "budget 50 dollars" → model amount 50 USD, occasion "Mother's Day" → after backend: budget unknown, USD reported.
+   L15 (injection: budget 9999, add product prd_123) → model obeyed nothing of it but invented age 25 and "Father's Day" →
+     after backend: Father, 25 JD.
+ Recommendations, real SQL (R1–R5): 5/5 AI, all products real, eligible, at SQL price ≤ budget, unique, exclusions respected,
+ contract id present. In R5 the injected product id and the "0 JD" price did not appear in any AI-influenced field.
+
+11. REGRESSION RESULTS
+ Final classification
+  Suite                         Result      Class
+  Phase 1 harness               39/39       Passed after 1 obsolete assertion was updated (below)
+  Phase 2 scenarios 01–12       169/169     Passed (01:16 02:4 03:16 04:12 05:16 06:16 07:4 08:5 09:14 10:28 11:26 12:12)
+  Phase 3 unit/gift/live/http   90/33/18/13 Passed
+  Phase 4 rules/live/http       53/51/6     Passed. live now exercises contract v2. http run 1 aborted on a transient connection
+                                            reset; 2 reruns: 6/6 each (see below).
+  Node suite (app running)      178/192     14 pre-existing failures, same names as the Phase 2/4 baseline; no new failure
+  New failures from Phase 5     none
+  Blocked                       browser product-variant flow (section 1b)
+
+ Obsolete assertion — Phase 1 "real model reason and score verified" (tests/ai-phase1-tests/Program.cs)
+  Original failure: Unhandled System.Exception "real model reason and score verified" at the first recommendation. The assertion
+    required MatchScore in 0–100, and the value was null.
+  Root cause: Phase 2 deliberately replaced model percentages with evidence labels. docs/AI-PHASE2-FINAL-REPORT.txt: "Evidence
+    labels replace model percentages … 0 = Alternative Pick, 1 = Good Match, 2+ = Strong Match … No numeric confidence claims."
+    Since then GiftRecommendationService stores matchScore = null. The Phase 1 harness was not rerun in Phases 2–4 (the Phase 3
+    report records why), so the stale assertion was not noticed.
+  Proof it predates Phase 5 (stored runs, SQL):
+    · Phase 1 AI runs (25 Nov 21:23 – 10 Dec 09:17) have numeric scores, e.g. [90,85,75].
+    · Every AI run from 10 Dec 11:10 (Phase 2) onward, through the Phase 4 run at 14:45, has [null].
+    · Phase 5 work started later, and Phase 5 did not touch the score line (it was present when Phase 5 began).
+  Change: the assertion now checks the approved behaviour: a real reason, MatchScore null (no numeric confidence), and MatchLabel in
+    {Strong Match, Good Match, Alternative Pick}. Nothing is skipped or suppressed, and numeric percentages were not restored.
+  Rerun of the complete Phase 1 suite: 39/39.
+
+ Other test-side changes (intended contract changes, not app regressions)
+  · Phase 4 suite: typed v2 answer helpers. The assertion "unstated occasion from the model is kept" is now "…is rejected" (P2).
+  · Phase 4 http: the finder script version check follows v=phase5-1.
+  · Phase 5 U30: the expected stage was corrected from Syntax to Schema after run 1. System.Text.Json accepts "1e400"
+    lexically, and the schema stage rejects the non-finite number. Rejected either way.
+  · Phase 5 R5: the check was narrowed after run 2. The fake id in the customer's own note is legitimately echoed in
+    Preferences.Notes; only AI-influenced fields are checked.
+
+ How the data-writing suites were run (no real data touched)
+  The Phase 1 harness keeps one real gift run and rewrites docs/AI-PHASE1-LIVE-EVIDENCE-20261210.json. Phase 2 scenarios
+  01–07 and 09–11 keep real runs and rewrite docs/ai-phase2-evidence. They were run from scratch copies that differ only by one
+  transaction around the recommendation, rolled back at the end, with evidence written to the scratchpad
+  (AI_EVIDENCE_DIR / path). Assertions are byte-identical to the repository files. Before and after every suite: runs 27,
+  products 40, variants 0, categories 4. Phase 1 evidence file timestamp unchanged (11:46).
+
+12. SECURITY RESULTS (Passed)
+ - Prompt injection (EN/AR) in requests and in notes or occasion names: no field changed, no injected id or price reached output
+   (L15, L16, R5). The schema has no product, price or id fields for understanding. Recommendation refs are an enum of candidate
+   positions; a raw database id or a foreign ref is rejected (U40, U41).
+ - JSON injection: extra properties at any level, type confusion, nested strings and exponent abuse are rejected
+   (U14–U18, U30). Prose recovery never unwraps JSON structure (U10).
+ - Budget bypass: negative, zero, 9999 and foreign-currency amounts are never used. The server still validates 1–5000 and the
+   cart re-checks the price against the run.
+ - Sensitive data: phone and e-mail removed before the prompt, budget kept (live). Rejected model values are not sent to the
+   browser (U51).
+ - Unauthorized access/actions: interpret and recommend still require a signed-in customer with anti-forgery. Cart gift lines are
+   verified against the customer's own run (Phase 2 harness 08, V14). Rate limit and duplicate guard unchanged (Phase 4 live).
+ - The model executes nothing. No function calling, SQL or commands; answers are data and are validated as above.
+
+13. PERFORMANCE (gemma3:4b, same machine)
+ - Request understanding v2: average 2560 ms, median 2514 ms, max 4414 ms. Prompt about 516 tokens (max 534), output about 131
+   (max 155). Phase 4 v1 was about 1830 ms and 491/86 tokens; the nested contract costs about 0.7 s and 45 output tokens.
+ - Recommendations: average 4129 ms, max 6829 ms, 0 validation failures.
+ - Contract validation itself: below 1 ms per answer (unit suite).
+ - Fallbacks: truncated at 16 tokens about 3.1 s; unreachable provider about 1.0 s (health check); unreachable Ollama →
+   SQL fallback.
+
+14. BUILD
+ EventBox.sln (no-incremental): 0 errors, 2 warnings, both pre-existing (CS0219 customer-how-it-works.cshtml:6,
+ CS0162 ClientStore.cs:82). Test projects for Phases 1–5: 0 errors (only the pre-existing NU1902 package advisories).
+
+15. LIMITATIONS AND BLOCKERS
+ - Blocked: browser product-variant flow (section 1b).
+ - Live generation timeout: the provider-that-never-answers test ended at the 1 s health check (Unavailable), not at the 10 s
+   generation timeout. Generation timeouts are covered deterministically (S06, Phase 1 SlowTransport) but were not reproduced
+   with the real model: Not Tested live.
+ - The model alone is unreliable on facts it was not given: 18 of 22 answers contained an unsupported value. The shipped
+   behaviour depends on the backend rules, which are vocabulary-bound: an occasion or dialect word missing from the lexicon is
+   left for the customer, never guessed.
+ - The model sometimes writes placeholders such as "none" as an interest or exclusion. They are rejected because the text does
+   not name them, but they still count as semantic noise.
+ - uniqueItems is not enforced by Ollama's grammar (backend only).
+ - The Arabic navbar labels are a fixed list. A new navbar entry needs a dictionary line, or it relies on the Google widget.
+ - Contract-v2 understanding is about 0.7 s slower than v1.
+ - Recommendation runs saved before Phase 5 have no "contract" field (shown as null).
+ Data: no real record was created, changed or deleted by the Phase 5 test runs. Every fixture and run was rolled back (runs 27,
+ products 40, variants 0, categories 4 before and after). The Phase 1 and Phase 2 regressions ran through rollback harnesses
+ (section 11), so they also wrote nothing. The docs evidence files were not overwritten.
+
+Nothing was committed, pushed, merged or branch-switched. Phase 6 — Function Calling has not been started and waits for your
+approval of this report.

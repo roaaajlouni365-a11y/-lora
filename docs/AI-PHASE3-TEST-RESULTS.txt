@@ -1,0 +1,251 @@
+Élora Phase 3 — automated test output, 10 December 2026
+Commands run from EventBox/: dotnet run --project tests/ai-phase3-tests -- <unit|gift|live|http>; node --test tests/*.test.cjs; dotnet run --project tests/ai-phase2-tests -- 12
+
+########## Phase 3 — unit
+== 3. Centralized configuration
+Passed: defaults from appsettings: endpoint and gemma3:4b
+Passed: timeout, context (Ollama default), temperature, output tokens unchanged from Phase 2
+Passed: concurrency and retry policy configured
+Passed: Gift feature enablement, fallback and rate limit configured
+Passed: startup validation accepts the shipped configuration
+Passed: only the Ai section is read (a stale Ollama section cannot silently change the model)
+Passed: Ai values can be overridden by later configuration sources (env vars / user secrets)
+Passed: startup validation rejects relative URL — Ai:BaseUrl must be an absolute http(s) URL such as http://localhost:11434 (current value is not).
+Passed: startup validation rejects URL with credentials — Ai:BaseUrl must not contain credentials, a query string or a fragment.
+Passed: startup validation rejects blank model — Ai:Model is required (for example gemma3:4b). The model is never chosen automatically.
+Passed: startup validation rejects temperature 2 — Ai:Temperature must be between 0 and 1.
+Passed: startup validation rejects timeout 1 s — Ai:TimeoutSeconds must be between 10 and 600.
+Passed: startup validation rejects 0 concurrent — Ai:MaxConcurrentRequests must be between 1 and 8.
+Passed: startup validation rejects feature rate 0 — Ai:Features:GiftRecommendation:RequestsPerWindow must be between 1 and 1000.
+== 4. Dependency Injection
+Passed: IAiService resolves to AiService (scoped)
+Passed: IAiModelClient resolves to OllamaClient via HttpClientFactory
+Passed: AiRequestGate is one process-wide instance
+Passed: AiMetrics is one process-wide instance
+Passed: Gift prompt registered with version
+Passed: GiftRecommendationService and AiHealthService resolve (ValidateOnBuild)
+Passed: Gift feature has no direct Ollama/HTTP dependency
+== Prompt management
+Passed: user message byte-identical to the Phase 2 layout for ordinary data
+Passed: untrusted text cannot close or reopen the DATA block
+Passed: Arabic data sent as readable text (not \u escapes)
+Passed: phones, emails, cards and passwords removed before sending — Call [number removed] or [number removed], mail [email removed], card [number removed], [removed] [removed]
+Passed: ordinary numbers (age, budget, quantity, year) kept
+Passed: ordinary words kept, labelled secrets removed — A secret santa gift; my [removed] [removed]
+Passed: unknown feature prompt refused
+Passed: duplicate prompt registration refused
+Passed: trusted instructions (system) separated from untrusted data (user)
+== 5/6. Structured response handling
+Passed: valid structured answer accepted
+Passed: schema rejects missing required field
+Passed: schema rejects identifier outside the allowed set
+Passed: schema rejects number above maximum
+Passed: schema rejects wrong type
+Passed: schema rejects unexpected property
+Passed: schema rejects too few items
+Passed: schema rejects null required field
+Passed: invalid JSON rejected: ''
+Passed: invalid JSON rejected: 'not-json'
+Passed: invalid JSON rejected: '[1,2]'
+Passed: invalid JSON rejected: '{"id":'
+Passed: invalid JSON rejected: '"text"'
+Passed: monetary claims detected in English and Arabic
+Passed: Gift contract accepts a valid answer
+Passed: Gift contract rejects foreign product ref
+Passed: Gift contract rejects raw database id
+Passed: Gift contract rejects invented price
+Passed: Gift contract rejects missing matchScore/matchedPreferences
+Passed: Gift contract rejects empty recommendations
+== Central service behaviour (simulated transport)
+Passed: success returns value, model, prompt version and token counts
+Passed: request carries schema, configured temperature/output limit, no context override
+Passed: metrics record the success
+Passed: context length and per-feature overrides applied
+Passed: invalid JSON: one bounded retry, then InvalidOutput with no fabricated value
+Passed: invalid answer then valid answer recovers
+Passed: empty response classified (one retry)
+Passed: transient HTTP 500 retried once and recovers
+Passed: network failure: bounded retry (1) then Unavailable
+Passed: model removed from Ollama (404) → ModelUnavailable, not retried
+Passed: provider rejection (400) not retried
+Passed: configured model not installed → ModelUnavailable; never replaced by another model
+Passed: Ollama unreachable → Unavailable without generation
+Passed: feature disabled → no model call at all
+Passed: master switch off → no model call at all
+Passed: oversized prompt refused (not silently truncated)
+== 7. Timeout
+Passed: generation timeout bounded and not retried — 10.0 s
+== 8. Cancellation
+Passed: caller cancellation propagates as OperationCanceledException
+Passed: cancelled request releases its generation slot
+== 11. Concurrent requests
+Passed: limit 1: 4 requests all served, never more than 1 generation(s) at once — max observed 1
+Passed: limit 2: 4 requests all served, never more than 2 generation(s) at once — max observed 2
+Passed: queue wait is bounded → Busy instead of waiting forever
+Passed: first request completes after the busy one gave up
+== 12. Duplicate request prevention and rate limit
+Passed: same user, same feature, in flight → 409
+Passed: another user is not blocked
+Passed: same user in another feature is not blocked
+Passed: lease released after completion (idempotent dispose)
+Passed: third request in window → 429
+Passed: rate limit rejection does not leave a stuck in-flight entry
+== 14. Sensitive data protection (logs and outgoing prompt)
+Passed: one success and one validation failure logged
+Passed: logs contain no customer text, prompt text or raw answers
+Passed: logs carry feature, request id, model, outcome and duration
+Passed: email and phone stripped from the prompt; ordinary text kept
+Passed: metrics count requests, failures and validation failures — { Requests = 2, Successes = 1, Failures = 1, Fallbacks = 0, ValidationFailures = 2, AverageDurationMs = 0, MaxDurationMs = 0, LastDurationMs = 0, LastFailure = InvalidOutput, FailuresByKind = System.Collections.Generic.Dictionary`2[System.String,System.Int64], LastRequestAt = 12/10/2026 2:17:33 PM, LastSuccessAt = 12/10/2026 2:17:33 PM }
+== 10. Health service (simulated transport)
+Passed: healthy: reachable, model installed, probe answered, tools capability reported
+Passed: degraded when configured model missing
+Passed: unhealthy when Ollama unreachable; problem text has no address or exception detail
+Passed: degraded when the generation probe answer is wrong
+Passed: disabled by configuration reported as Disabled
+Passed: health report does not expose the Ollama address
+RESULT unit: 90 passed, 0 failed
+
+########## Phase 3 — gift
+== 10/15/16. Smart Gift Finder on the central service: fallback and labelling (real SQL, simulated transport, rolled back)
+Passed: Ollama unavailable → database fallback, clearly not labelled AI — The AI assistant is unavailable. These suggestions are matched by catalogue filters, not by AI.
+Passed: Ollama unavailable: every item re-verified against SQL (exists, eligible, checkout price ≤ budget, in stock, exclusions, no model percentage) — 6 items
+Passed: Ollama unavailable: no duplicate products
+Passed: model not installed → database fallback, clearly not labelled AI — The AI assistant is unavailable. These suggestions are matched by catalogue filters, not by AI.
+Passed: model not installed: every item re-verified against SQL (exists, eligible, checkout price ≤ budget, in stock, exclusions, no model percentage) — 6 items
+Passed: model not installed: no duplicate products
+Passed: invalid model output → database fallback, clearly not labelled AI — The AI answer could not be verified. These suggestions are matched by our catalogue filters, not by AI.
+Passed: invalid model output: every item re-verified against SQL (exists, eligible, checkout price ≤ budget, in stock, exclusions, no model percentage) — 6 items
+Passed: invalid model output: no duplicate products
+Passed: hallucinated product identifiers → database fallback, clearly not labelled AI — The AI answer could not be verified. These suggestions are matched by our catalogue filters, not by AI.
+Passed: hallucinated product identifiers: every item re-verified against SQL (exists, eligible, checkout price ≤ budget, in stock, exclusions, no model percentage) — 6 items
+Passed: hallucinated product identifiers: no duplicate products
+Passed: timeout → database fallback, clearly not labelled AI — The AI assistant took too long. These suggestions are matched by catalogue filters, not by AI.
+Passed: timeout: every item re-verified against SQL (exists, eligible, checkout price ≤ budget, in stock, exclusions, no model percentage) — 6 items
+Passed: timeout: no duplicate products
+Passed: feature disabled → database fallback, clearly not labelled AI — The AI assistant is unavailable. These suggestions are matched by catalogue filters, not by AI.
+Passed: feature disabled: every item re-verified against SQL (exists, eligible, checkout price ≤ budget, in stock, exclusions, no model percentage) — 6 items
+Passed: feature disabled: no duplicate products
+Passed: disabled feature never contacts Ollama
+Passed: fallback turned off → clear 503, no unlabelled substitute
+Passed: valid structured answer (simulated) is accepted and labelled AI — 2 items
+Passed: AI path: every item re-verified against SQL (exists, eligible, checkout price ≤ budget, in stock, exclusions, no model percentage) — 2 items
+Passed: AI path: no duplicate products
+Passed: best match, evidence-based reason and match label preserved
+Passed: prompt contains no customer id, email or name
+Passed: migrated system prompt and Phase 2 user-message layout sent to the model
+Passed: duplicate customer request rejected with 409 (same message as before)
+Passed: first request completes normally
+Passed: browser disconnect cancels generation (no fallback written)
+Passed: customer can request again after cancellation (guard released)
+Passed: no eligible products → empty database result, model not called
+Passed: every category excluded → empty result, nothing invented, model not called
+Passed: all gift test writes rolled back; no records added or deleted — 25 runs before and after
+RESULT gift: 33 passed, 0 failed
+
+########## Phase 3 — live
+== 1/2. Real Ollama connectivity and gemma3:4b responses
+Passed: real health check with generation probe — tags+probe 9023 ms, probe 6879 ms, capabilities [completion,vision], tools=False
+Passed: real Gemma structured answer in English — 510 ms, tokens 81/20: "A beautiful book and a stylish coffee mug would be a perfect graduation gift!"
+Passed: real Gemma structured answer in Arabic — 424 ms, tokens 91/16: "كوب قهوة فاخر أو كتاب مشهور."
+== Prompt efficiency: Arabic data as text vs \u escapes (same request, real tokenizer)
+Passed: readable Arabic needs fewer prompt tokens than the old escaped form — 57 vs 381 tokens
+== Function calling capability (model capability test, nothing executed)
+Info: native tools request → HTTP 400: {"error":"registry.ollama.ai/library/gemma3:4b does not support tools"}
+Passed: native function-calling capability measured (see Info line); no tool was executed
+== 15/16/17. Smart Gift Finder with real Gemma and real SQL (writes rolled back)
+Passed: saved result readable only by its owner
+Passed: English Birthday/Friend/30 JD: actual Gemma result, labelled AI
+Passed: English Birthday/Friend/30 JD: every product exists in SQL, eligible, checkout price ≤ budget, in stock, exclusions respected — Chocolate Truffle Birthday Cake 29.00 JD [Strong Match], FÊTE Cocoa Dusted Chocolate Bites 16.00 JD [Good Match], Sweet Blush Rose Bouquet 30.00 JD [Good Match]
+Passed: English Birthday/Friend/30 JD: no duplicates, one best match
+Info: English generation 5564 ms; model summary: We’ve selected a delightful chocolate truffle box and a beautiful rose bouquet to celebrate your friend’s birthday. These gifts perfectly capture their love for chocolate and flowers, fitting the occasion beautifully.
+Passed: saved result readable only by its owner
+Passed: Arabic Graduation/Sister/50 JD: actual Gemma result, labelled AI
+Passed: Arabic Graduation/Sister/50 JD: every product exists in SQL, eligible, checkout price ≤ budget, in stock, exclusions respected — FÊTE Cocoa Dusted Chocolate Bites 16.00 JD [مطابقة جيدة], Sweet Blush Rose Bouquet 30.00 JD [مطابقة جيدة]
+Passed: Arabic Graduation/Sister/50 JD: no duplicates, one best match
+Passed: Arabic: model summary and displayed explanations are Arabic — 4433 ms; نقدم لكِ صندوق شوكولاتة فاخر أو باقة ورد أنيقة، مثالية للاحتفال بتخرجكِ.
+== 11. Two customers at once against the real model (one generation slot)
+Passed: saved result readable only by its owner
+Passed: saved result readable only by its owner
+Passed: both concurrent customers receive real AI results — wall 8236 ms; individual 3409 / 8172 ms
+Passed: live gift writes rolled back; no records added or deleted
+Info: metrics {"Phase3Probe":{"Requests":2,"Successes":2,"Failures":0,"Fallbacks":0,"ValidationFailures":0,"AverageDurationMs":467,"MaxDurationMs":510,"LastDurationMs":424,"LastFailure":null,"FailuresByKind":{},"LastRequestAt":"2026-12-10T14:12:13.9331424Z","LastSuccessAt":"2026-12-10T14:12:13.9331429Z"},"GiftRecommendation":{"Requests":4,"Successes":4,"Failures":0,"Fallbacks":0,"ValidationFailures":0,"AverageDurationMs":5221,"MaxDurationMs":8109,"LastDurationMs":8109,"LastFailure":null,"FailuresByKind":{},"LastRequestAt":"2026-12-10T14:12:36.7640045Z","LastSuccessAt":"2026-12-10T14:12:36.764005Z"}}
+RESULT live: 18 passed, 0 failed
+
+########## Phase 3 — http
+== 13. Security and authorization against the running app (http://localhost:5050)
+Passed: anonymous caller cannot read AI health — 401
+Passed: anonymous caller cannot trigger a generation probe — 401
+Passed: no AI health route in the Customer area — 404
+Passed: form options still report AI readiness — {"occasions":["Birthday","Graduation","Wedding","Anniversary","Engagement","Mother's Day","Congratulations","Thank You","Just Because","Other"],"relationships":["Friend","Mother","Father","Sister","Br
+Passed: options response exposes no endpoint or exception detail
+Passed: repeated options calls served from the status cache — 5 calls in 13 ms
+Passed: anonymous recommendation POST refused (anti-forgery / sign-in) — 400
+Passed: anonymous caller cannot read saved recommendations — 401
+Passed: Ollama API not proxied through the site: /api/chat — 404
+Passed: Ollama API not proxied through the site: /api/tags — 404
+Passed: Ollama API not proxied through the site: /Customer/api/chat — 404
+Passed: Ollama API not proxied through the site: /api/generate — 404
+Passed: no browser script references the Ollama port
+RESULT http: 13 passed, 0 failed
+
+########## Phase 2 scenario 12 on refactored code
+Passed: Arabic exclusion matches English evidence
+Passed: notes exclusion enforced
+Passed: unknown allergy safety fails closed
+Passed: unsupported flower match receives no credit
+Passed: unsupported color receives no credit
+Passed: documented color earns evidence
+Passed: unknown age is accepted
+Passed: malformed AI or foreign ID rejected
+Passed: malformed AI or foreign ID rejected
+Passed: malformed AI or foreign ID rejected
+Passed: concurrent customer request rejected
+Passed: cancelled generation releases request guard
+RESULT 12: 12 checks passed
+
+########## Node regression — baseline (before Phase 3, app running)
+ℹ tests 192
+ℹ pass 178
+ℹ fail 14
+✖ Customer cancellation restores a multi-shop reservation atomically and never restores twice
+✖ Customer catalogue and checkout-compatible reads still see unchanged legacy and owned products
+✖ actual Customer My Orders displays per-store fulfillment and retains full customer totals
+✖ actual Customer registration creates its session through canonical login without replacing other tabs
+✖ actual Customer/Admin/Owner login forms all use the same isolated session authority
+✖ actual Dashboard and Orders initialize from same canonical records without samples or storage writes
+✖ actual Inventory lists only owned products and uses canonical quantity
+✖ all 42 Admin sidebars have exactly one Shop Owners entry and no duplicate Providers entry; controls and scripts resolve
+✖ all four order pages load shared adapters before their controllers, with existing script targets
+✖ all matching Owner headers load exactly one shared renderer after page scripts
+✖ archive removes all catalogue duplicates, prevents stale checkout, restores visibility and preserves metadata
+✖ completed registration is visible on actual Admin Dashboard even when the legacy mirror failed
+✖ failing tests:
+✖ legacy session storage events cannot replace identity or trigger reload; business changes still emit updates
+✖ products, orders, bookings, notifications and account requests use one shared repository
+
+########## Node regression — after Phase 3 (app running)
+ℹ tests 192
+ℹ pass 178
+ℹ fail 14
+✖ Customer cancellation restores a multi-shop reservation atomically and never restores twice
+✖ Customer catalogue and checkout-compatible reads still see unchanged legacy and owned products
+✖ actual Customer My Orders displays per-store fulfillment and retains full customer totals
+✖ actual Customer registration creates its session through canonical login without replacing other tabs
+✖ actual Customer/Admin/Owner login forms all use the same isolated session authority
+✖ actual Dashboard and Orders initialize from same canonical records without samples or storage writes
+✖ actual Inventory lists only owned products and uses canonical quantity
+✖ all 42 Admin sidebars have exactly one Shop Owners entry and no duplicate Providers entry; controls and scripts resolve
+✖ all four order pages load shared adapters before their controllers, with existing script targets
+✖ all matching Owner headers load exactly one shared renderer after page scripts
+✖ archive removes all catalogue duplicates, prevents stale checkout, restores visibility and preserves metadata
+✖ completed registration is visible on actual Admin Dashboard even when the legacy mirror failed
+✖ failing tests:
+✖ legacy session storage events cannot replace identity or trigger reload; business changes still emit updates
+✖ products, orders, bookings, notifications and account requests use one shared repository
+New failure names vs baseline: 0
+
+########## Solution build
+    2 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.23

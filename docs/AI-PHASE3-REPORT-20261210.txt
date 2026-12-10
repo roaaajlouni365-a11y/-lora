@@ -1,0 +1,222 @@
+Élora Phase 3 — Central AI Service — completion report, 10 December 2026
+
+Overall: Phase 3 implemented and verified. Every automated check passed (166/166; no failing checks). The Smart Gift Finder runs on
+the central service with no regressions: the Node regression suite gives the same 178 passed / 14 failed as before, with the same
+failing test names. Browser acceptance of the main finder flow was performed in the in-app browser (section 11). Items not
+tested are listed in section 13. Phase 4 has not been started.
+Full test output: docs/AI-PHASE3-TEST-RESULTS.txt
+
+
+1. EXISTING ARCHITECTURE FINDINGS (before Phase 3)
+- One AI feature (Smart Gift Finder). GiftRecommendationService called OllamaClient directly and owned the transport flow, the
+  system prompt, the retry loop, a static one-at-a-time semaphore, the per-customer duplicate guard and the rate limit.
+- Configuration: the "Ollama" section (BaseUrl, Model, TimeoutSeconds). Temperature 0.3 and num_predict 1536 were partly hardcoded
+  in OllamaClient. There was no startup validation, feature switch, retry policy setting, concurrency setting or context setting.
+- Phase 2 baseline confirmed before any change: solution build OK; Node suite 178 passed / 14 failed with the app running, with
+  the same failure names as AI-PHASE2-EXISTING-FAILURES.txt. Without the app running, 10 more HTTP tests fail because they need
+  a server. This is an environment condition, not a code defect.
+
+2. PROBLEMS IDENTIFIED AND ROOT CAUSES
+ P1 Model access was tied to one feature. Concurrency, rate limiting, duplicate protection and retries were static fields inside
+    GiftRecommendationService, so any future feature would have had to duplicate them. That would also create a second, separate
+    semaphore on the GPU.
+ P2 Each anonymous GET to /options called Ollama /api/tags (no caching). Root cause: the readiness check had no cache.
+ P3 Arabic text was sent to Gemma as \uXXXX escapes. Root cause: System.Text.Json's default encoder escapes all non-ASCII. A
+    measured Arabic sample used 381 prompt tokens escaped versus 57 as readable text. That is 6.7 times more tokens, and the model
+    read escape codes instead of Arabic.
+ P4 Error handling was not uniform. An invalid Ollama envelope skipped the retry that an invalid answer received. HTTP 404 (model
+    missing) and 5xx were treated the same way. Network failures were never retried.
+ P5 There was no health check, no metrics and no startup diagnostic. A missing model or a stopped Ollama only showed up as
+    customer fallbacks.
+ P6 Output schema validation relied only on Ollama's format constraint. The server checked productId references but not required
+    fields or types against the schema.
+ P7 Customer free text (notes) was sent to the model as typed, so a phone number or email in the notes would reach the model.
+ Two defects were found by the new Phase 3 tests themselves and fixed before completion:
+ P8 The new schema validator ignored integer-typed limits (minimum/maximum/minItems) when the schema was built in C#. Cause: a
+    JsonValue holding an int does not return true for TryGetValue<double>. Fixed: all numeric representations are now read.
+ P9 The first version of the secret-redaction pattern would have removed ordinary words ("secret santa ..."). Fixed: it now
+    removes only labelled forms ("password: x", "pin is 1234", "token=...").
+ No unresolved critical Phase 2 regressions were found. Phase 2 scenario 12 (policy, parser, concurrency, cancellation) passes on
+ the refactored code.
+
+3. UPDATED AI ARCHITECTURE
+   Feature service (GiftRecommendationService: business rules, SQL candidates, contract Parse, DB fallback)
+        │ IAiService.GenerateJsonAsync(AiRequest{Feature, Instruction, Data(untrusted), Schema}, parse)
+        ▼
+   AiService (scoped) ── AiPromptManager (feature prompt definitions, DATA isolation, redaction)
+        │            ── AiRequestGate (singleton: GPU slots, per-user duplicate guard, rate limit, model cache)
+        │            ── AiMetrics (singleton: per-feature counters + System.Diagnostics.Metrics "Elora.Ai")
+        │            ── AiResponseValidator (JSON parsing, schema validation, monetary-claim check)
+        ▼
+   IAiModelClient → OllamaClient (HttpClientFactory, bounded response size, classified failures)
+   AiHealthService + AdminAiApiController (admin-only) + AiStartupDiagnostics (startup log)
+ Features never reference Ollama or HttpClient (a DI test checks this). Business validation stays in the feature. The model's
+ answer is accepted only after the feature's own Parse succeeds, and every product is then checked again against SQL.
+
+4. CENTRAL AI SERVICE IMPLEMENTATION
+- GenerateJsonAsync<T>: checks the feature switch → builds messages → checks the prompt-size limit → resolves the configured model
+  (cached) → waits for a generation slot (bounded) → calls the model → runs the feature parser → retries within limits.
+- Returns AiResult<T> {Success, Value, Failure kind, Model, PromptVersion, Attempts, DurationMs, Prompt/Output tokens, RequestId}.
+  On failure, Value is always empty: it never contains a substitute answer. The only exception thrown is OperationCanceledException,
+  when the caller cancels.
+- BeginUserRequest(feature, user): per-feature, per-user duplicate guard (409) and rate limit (429). The lease is released when
+  the request finishes, fails or is cancelled.
+- StatusAsync(feature): cached readiness check with no generation.
+- Model selection: the exact configured model, or a bare family name matching an installed tag. The configured model is never
+  replaced by a different model (the old FallbackModels list is no longer used).
+
+5. CREATED AND MODIFIED FILES (Phase 3 only)
+ Created:
+  Web/Services/Ai/AiOptions.cs              options, per-feature options, startup validator, AddEloraAi DI registration
+  Web/Services/Ai/AiContracts.cs            IAiService, IAiModelClient, AiRequest, AiResult<T>, AiFailureKind, transport records
+  Web/Services/Ai/AiService.cs              AiService, AiRequestGate, AiMetrics
+  Web/Services/Ai/AiPromptManager.cs        prompt registry, message building, DATA isolation, redaction
+  Web/Services/Ai/AiResponseValidator.cs    JSON/schema validation, monetary-claim check
+  Web/Services/Ai/AiHealthService.cs        health check, startup diagnostics
+  Web/Services/Ai/Prompts/GiftRecommendationPrompt.cs   migrated prompt, version gift-recommendation/2
+  Web/Controllers/Api/AdminAiApiController.cs           GET /Admin/api/ai/health[?probe=true], admin only
+  tests/ai-phase3-tests/ (AiPhase3Tests.csproj, Program.cs)   Phase 3 automated tests
+  docs/AI-PHASE3-REPORT-20261210.txt, docs/AI-PHASE3-TEST-RESULTS.txt
+ Modified:
+  Web/Services/Ai/OllamaClient.cs           rewritten as IAiModelClient; classified failures; token and duration metrics
+  Web/Services/Ai/GiftRecommendationService.cs   uses IAiService; static gate, throttle and prompt removed; Parse also validates the schema
+  Web/Program.cs                            AddEloraAi(...) replaces the separate Ollama registrations
+  Web/appsettings.json                      "Ollama" section replaced by "Ai" (section 6)
+  tests/ai-phase1-tests/Program.cs, tests/ai-phase2-tests/Program.cs   updated to the new constructors so they still compile.
+     Assertions are unchanged. Phase 2 can now write its evidence to another folder via AI_EVIDENCE_DIR (default unchanged).
+ Not modified: controllers' routes/contracts, GiftEvidence, MarketplaceCartService, every view, JS and CSS file, the database schema.
+ The other modified files shown by git status are earlier Phase 1/2 work and were left as they were.
+
+6. CONFIGURATION CHANGES (appsettings.json "Ai"; all values can be overridden by user secrets or environment variables, e.g. Ai__Model)
+ Enabled true | BaseUrl http://localhost:11434 | Model gemma3:4b | TimeoutSeconds 120 | ContextLength null (= Ollama default,
+ unchanged; context was not increased) | Temperature 0.3 | MaxOutputTokens 1536 | MaxPromptCharacters 32000 |
+ MaxTransientRetries 1 | RetryDelayMilliseconds 500 | MaxInvalidOutputRetries 1 (same as the previous 2 attempts) |
+ MaxConcurrentRequests 1 | QueueTimeoutSeconds 90 | HealthTimeoutSeconds 5 | StatusCacheSeconds 15 |
+ Features:GiftRecommendation {Enabled, AllowFallback, RequestsPerWindow 8, WindowMinutes 10; optional Temperature/MaxOutputTokens}.
+ Startup validation (ValidateOnStart) refuses to start on an invalid value and names the key, e.g. "Ai:BaseUrl must be an absolute
+ http(s) URL…". The old "Ollama" section is no longer read. If it is still present, a startup warning asks for it to be moved to "Ai".
+ Only ConnectionStrings:EventBox exists in user secrets (key names checked only; no values were read), so no override was lost.
+
+7. PROMPT MANAGEMENT STRUCTURE
+- Each feature registers an AiPromptDefinition {Feature, Version, SystemInstructions} in DI. Registration fails if a feature is
+  registered twice or has no version or instructions.
+- Trusted content goes in the system message. Untrusted data goes only in the user message, as JSON inside <DATA>…</DATA>. The
+  characters < > & ' " are escaped, so data cannot close or reopen the block (tested).
+- Redaction before sending: email addresses, digit runs of 9 or more (phone, card and account numbers) and labelled secrets are
+  removed. Ages, budgets, quantities and years are kept (tested).
+- Gift prompt: the system text was moved word for word. For ordinary data, the user-message layout is byte-identical to Phase 2
+  (tested). The one deliberate change is that Arabic and other non-ASCII letters are now sent as readable text instead of \u escapes
+  (P3). Real Arabic and English runs still pass.
+- The version is written into every AI log line (gift-recommendation/2). No prompts were added for future features. The test-only
+  "Phase3Probe" prompt exists only in the test project.
+
+8. ERROR HANDLING AND FALLBACK (all verified, see section 12)
+ Failure            Detection                                    Retry                Gift Finder result
+ Disabled           feature switch or Ai:Enabled=false           none, no HTTP call   DB fallback, "unavailable … not by AI"
+ Unavailable        connection failure, HTTP 5xx/429, tags down  1 retry (network)    DB fallback, "unavailable … not by AI"
+ ModelUnavailable   model not in /api/tags, chat 404             none                 DB fallback, "unavailable … not by AI"
+ ProviderRejected   other HTTP 4xx                               none                 DB fallback, "unavailable … not by AI"
+ Timeout            per-attempt TimeoutSeconds                   none                 DB fallback, "took too long … not by AI"
+ Busy               no slot within QueueTimeoutSeconds           none                 DB fallback, "took too long … not by AI"
+ InvalidResponse    malformed or incomplete Ollama envelope      1 retry              DB fallback, "could not be verified … not by AI"
+ EmptyResponse      blank content                                1 retry              DB fallback, "could not be verified … not by AI"
+ InvalidOutput      bad JSON, schema, foreign IDs, prices        1 retry              DB fallback, "could not be verified … not by AI"
+ PromptTooLarge     > MaxPromptCharacters                        none                 DB fallback, "could not be verified … not by AI"
+ Cancelled          caller token                                 n/a                  OperationCanceledException; slot and guard released
+ Duplicate / rate   same customer in flight / over limit         n/a                  409 / 429 with the same messages as before
+ Fallback results always have Source "Database" and Model null. AllowFallback=false returns a clear 503 instead of fallback
+ results. No simulated AI answers exist anywhere in production code.
+
+9. SECURITY IMPROVEMENTS
+- All Ollama traffic stays on the server. The site does not proxy /api/chat, /api/tags or /api/generate (404), and no browser
+  script references port 11434 (tested).
+- The AI health endpoint requires an Admin session: anonymous → 401, signed-in Customer → 401, Admin → 200 (tested in the browser
+  with dev accounts). The response is no-store and shows problem categories only, without the Ollama address or exception text.
+- The public options endpoint is unchanged in shape. It is now cached, so anonymous traffic cannot drive repeated calls to Ollama.
+- Prompts contain no customer id, email or name (tested). Personal identifiers in free text are redacted (tested).
+- Model output is untrusted: schema validation, then the candidate-reference enum, a monetary-claim check, and SQL re-verification
+  of every product (eligible, checkout price ≤ budget, in stock, exclusions, owner-scoped saved runs). Explanations shown to the
+  customer remain the Phase 2 evidence-based templates.
+- No tool or function execution exists. The model cannot reach SQL, shell commands or application methods. Function calling:
+  Ollama rejects tool requests for gemma3:4b with HTTP 400 "does not support tools" (measured). Its capabilities are
+  [completion, vision]. The health report exposes SupportsTools so a future phase can gate any tool layer on it. Native function
+  calling is therefore blocked by the model, not by this code.
+- Anti-forgery, area cookies and role checks are unchanged. The anonymous recommendation POST still gets 400 (tested).
+
+10. LOGGING AND DIAGNOSTICS
+ One structured line per request, for example (real):
+ "AI GiftRecommendation request 29fe01988fe8 succeeded with gemma3:4b (prompt gift-recommendation/2) in 4068 ms after 1 attempt(s);
+ tokens in/out 1684/169". Failures log the failure kind; validation rejections log attempt and exception type; timeouts and fallbacks
+ are logged. A test checks that logs never contain customer text, prompt text or raw answers. Metrics per feature: requests,
+ successes, failures by kind, fallbacks, validation failures, average/max/last duration, last success. They are also published as
+ the .NET meters elora.ai.requests, elora.ai.fallbacks and elora.ai.duration.
+
+11. PERFORMANCE MEASUREMENTS (RTX 3070 Laptop, gemma3:4b, real runs)
+ Health generation probe: 6879 ms on the first call (model loading), 462 ms when the model was already loaded.
+ Structured answer, short: English 510 ms (81 in / 20 out tokens); Arabic 424 ms (91 / 16).
+ Gift Finder, full request including SQL: English 5564 ms; Arabic 4433 ms. Three browser runs: average 5802 ms, maximum 7462 ms,
+ about 1684 prompt tokens.
+ Two customers at the same moment: 8236 ms in total (3409 ms and 8172 ms). The second request waited for the single slot as designed.
+ /options readiness: 5 calls in 13 ms (status cache).
+ Arabic prompt efficiency: 57 tokens versus 381 for the old escaped encoding, with the same data.
+
+12. TEST RESULTS (Passed / Failed / Blocked / Not Tested)
+ Required item                         Status   Evidence
+  1 Ollama connectivity                 Passed   live: health with probe; unit: unreachable/slow cases
+  2 Actual Gemma 3:4B responses         Passed   live: English + Arabic structured answers; English + Arabic gift runs
+  3 Centralized configuration           Passed   unit: defaults, overrides, 7 invalid configurations rejected at startup
+  4 Dependency Injection                Passed   unit: ValidateOnBuild, lifetimes, gift feature has no Ollama/HTTP dependency
+  5 Structured response handling        Passed   unit: schema accept/reject (7 cases), gift contract accept/reject (5 cases)
+  6 Invalid JSON handling               Passed   unit: 5 malformed inputs; bounded retry; recovery after one bad answer
+  7 Timeout handling                    Passed   unit: about 10 s bounded, not retried; gift: timeout → labelled fallback
+  8 Cancellation handling               Passed   unit + gift: cancellation propagates, slot and guard released
+  9 Ollama unavailable                  Passed   unit + gift; Phase 2 transport cases on the refactored client
+ 10 Fallback behaviour                  Passed   gift: 6 failure modes → Database source, notice says "not by AI", products SQL-verified
+ 11 Concurrent requests                 Passed   unit: limits 1 and 2 never exceeded, bounded queue → Busy; live: 2 real customers
+ 12 Duplicate request prevention        Passed   unit + gift: 409 with the same message, release after completion and after cancellation
+ 13 Security and authorization          Passed   http: 13 checks; browser: Customer 401 / Admin 200 on the health endpoint
+ 14 Sensitive data protection           Passed   unit: redaction, logs free of customer/prompt text; gift: no identity in prompt
+ 15 Smart Gift Finder regression        Passed   gift 33 checks; Phase 2 scenario 12 (12/12); Node suite unchanged; browser flow
+ 16 Real SQL Server product validation  Passed   every returned product re-read from SQL (live, gift)
+ 17 Arabic and English handling         Passed   live Arabic/English; browser Arabic submission with RTL and Arabic explanations
+ 18 Project build                       Passed   EventBox.sln: 0 errors, 2 existing warnings (CS0219, CS0162); 3 AI test projects build
+ Totals: unit 90/90, gift 33/33, live 18/18, http 13/13, Phase 2 scenario 12: 12/12.
+ Node regression with the app running: before 178/14, after 178/14. New failure names: none. The 14 existing failures are the ones
+ listed in AI-PHASE2-EXISTING-FAILURES.txt (legacy frontend contracts, outside the AI scope).
+ Browser acceptance (in-app browser, dev Customer account), Passed: four-step form (step navigation, quick budget, interests) →
+ real AI results (Best Match, Strong/Good Match labels, explanations, Edit Preferences, Generate New, Browse All) → Generate New
+ (new run, previous picks deprioritized) → Edit Preferences (loads the saved run; budget 30 kept) → Arabic submission (RTL, Arabic
+ explanations and labels) → View Details (product page opens with the giftRun context, no console errors).
+
+13. REMAINING LIMITATIONS AND BLOCKERS
+ Not Tested in the browser in Phase 3 (unchanged code; Phase 2 backend tests cover them): Surprise Me, Favorites toggle, Add to
+   Cart with variant selection, checkout. Favorites and cart would write to the dev account's real wishlist and cart. Cart/variant
+   validation (MarketplaceCartService) was not modified.
+ Not Tested: responsive/mobile and dark-mode visuals of the finder (UI files were not modified). Adversarial prompt-injection fuzzing
+   beyond the DATA-escaping and output-validation tests.
+ Not run again: Phase 1 harness (compiles; running it would overwrite Phase 1 evidence and keep a DB run) and the Phase 2 live
+   scenarios that keep DB runs (01–11). The Phase 3 live/gift modes cover the same checks with rolled-back writes.
+ Existing (not changed in Phase 3): some labels on the Arabic results page stay English ("Gifts picked for your birthday",
+   "Up to", "Interests:", relationship/age chips), and the finder subtitle stays English. Candidates for Phase 4 — Arabic
+   Understanding.
+ Design limits: the generation slot is fixed at startup (changing MaxConcurrentRequests needs a restart); the status cache can show
+   "offline" for up to 15 s after Ollama recovers; metrics are in-memory and reset on restart.
+ Data written: the three browser runs saved 3 normal recommendation runs for the dev customer (22 → 25 rows). All test-mode writes
+ were rolled back. No records were deleted, no schema changes or migrations were made, no models were downloaded, and nothing was
+ committed, pushed, merged or switched in Git.
+
+14. MANUAL TESTING INSTRUCTIONS (for the items not tested above)
+ Start: from EventBox/Web, dotnet run --launch-profile http, then sign in as a Customer.
+ a) /Customer/customer.html/customer-budget-preferences.html → choose "Surprise Me" in preferred categories → submit → results
+    show products from several categories, each within budget.
+ b) On a result, toggle ♡ → the item appears in Favorites; toggle again → it is removed.
+ c) For a product with variants, View Details → pick a variant → Add to Cart → the cart shows that variant's price. A variant
+    priced above the run's budget must be refused.
+ d) Repeat a)–c) at mobile width and in dark mode, in English and Arabic.
+ e) Fallback: stop Ollama, then submit → the results notice says the suggestions are "not by AI". Start Ollama again; within 15 s
+    the form shows "AI assistant ready".
+ f) Admin: sign in as Admin, open /Admin/api/ai/health and /Admin/api/ai/health?probe=true → status "Healthy" and generationOk true.
+ Re-run the automated tests: from EventBox/, dotnet run --project tests/ai-phase3-tests -- unit | gift | live | http (http needs
+ the app on port 5050).
+
+Phase 3 stops here. Waiting for explicit approval before Phase 4 — Arabic Understanding.

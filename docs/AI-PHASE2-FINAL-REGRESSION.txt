@@ -1,0 +1,437 @@
+✔ pending application offers only approval and rejection (6.421ms)
+✔ approved store offers only suspension or reactivation (5.1506ms)
+✔ rejected application has no decision action and unsupported request changes is absent (1.1714ms)
+✔ existing notifications seed baseline; only a new request renders a non-overlay banner (9.7002ms)
+✔ application notifications retain Provider category, unread state and correct review links (9.2008ms)
+✔ approved flower shop gets a single Flowers dropdown option (5.2687ms)
+✔ only the approved array is used for a multi-activity shop (2.3374ms)
+✔ pending and explicitly empty approvals do not fall back to all categories (1.4549ms)
+✔ prefills account, renders existing prices and quantities, toggles only selected payment details (7.4462ms)
+✔ missing delivery, invalid email and phone report inline without placing an order (3.206ms)
+✔ unsupported card stays disabled and cannot submit (1.8088ms)
+✔ COD keeps submission lock and waits for confirmed order response (25.4002ms)
+✔ Stripe keeps submission lock and waits for confirmed order response (3.0152ms)
+✔ failed order stays on checkout, unlocks button and never starts Stripe (1.3732ms)
+✔ checkout waits for and uses server cart totals rather than recomputing delivery (1.8454ms)
+✔ unavailable server cart line blocks checkout without creating an order (1.6919ms)
+✔ failed cart load stays disabled and never enables a fallback purchase (1.3235ms)
+✔ Chocolate is a canonical product category directly between Cakes and Flowers (3.3097ms)
+✔ English and Arabic chocolate selections normalize to the same database name (3.1853ms)
+✔ business selectors include Chocolate without losing other supported store types (4.0511ms)
+✔ Arabic shop selection displays the translation but submits Chocolate (1.2941ms)
+✔ Legacy importer preserves customized MVC views and requires scoped overwrite (356.401ms)
+✔ Reject opens the inline editor without a browser prompt or saving (3.4666ms)
+✔ Empty or whitespace reason is rejected inline without a save (2.0671ms)
+✔ Cancel closes the editor and restores focus without a save (0.9898ms)
+✔ Confirmed reason is trimmed and sent through the existing decision API (1.2685ms)
+✔ Backend failure preserves the draft and permits retry (0.9846ms)
+✔ same options with different property order merge quantities (9.3426ms)
+✔ different selections remain separate (1.7043ms)
+✔ stock and unavailable items rejected (1.906ms)
+✔ failed backend save never returns success or changes accepted cart (1.3259ms)
+✔ product references escape text and reject executable image URLs (4.4525ms)
+✔ same variant merges across catalogue and wishlist payload shapes (1.3078ms)
+✔ paged bootstrap never downloads complete order history (1514.6102ms)
+✔ order list and details reject anonymous callers (46.2971ms)
+✔ Customer cannot invoke Admin cash-collection action (282.3258ms)
+✔ Admin cash-collection endpoint requires an authenticated admin (260.6216ms)
+✔ cash confirmation POST rejects missing antiforgery token (9.3073ms)
+✔ unrecognized Stripe return cannot claim payment success (26.388ms)
+✔ legacy order-details URL redirects to the unified page preserving order ID (2.1461ms)
+✔ anonymous cart endpoint issues private server-backed cart (394.2577ms)
+✔ guest cart lifecycle: SQL prices, canonical merging, concurrency, CSRF, stock, isolation and cleanup (1959.6147ms)
+✔ one persisted preference initializes dark and light without account state (6.7787ms)
+✔ owner legacy preference migrates only when shared preference is absent (1.9053ms)
+✔ toggle persists both compatible preference keys and leaves other storage unchanged (1.0569ms)
+✔ cross-tab preference updates visual state (1.4881ms)
+✔ all full Razor pages initialize theme before existing bridge and load dark styles (15.2169ms)
+✔ every dark CSS style rule is scoped, balanced and contains no page inversion (35.1981ms)
+✔ text, controls, and all semantic status pairs meet WCAG AA normal text (1.1676ms)
+✔ popup host and owner/login controls share the central theme (1.1214ms)
+✔ all runtime role pages serve shared theme assets (644.4738ms)
+✔ actual profile markup loads canonical owner fields and preview without a session mirror (6.4507ms)
+✔ business onboarding profile route retains compatible IDs and loads the same owner (1.8309ms)
+✔ successful save and Reset use the confirmed canonical record (5.5554ms)
+✔ failed save preserves entered values and existing owner (2.7129ms)
+✔ pending sidebar badges ignore notification read state and disappear after approval (2.2312ms)
+✔ existing SQL document metadata loads on page entry without browser business storage (64.4831ms)
+✔ failed document loading blocks submission and offers retry (2.0321ms)
+✔ upload uses authenticated multipart and anti-forgery header; only success adds the row (4.9036ms)
+✔ rejected upload leaves no success row and displays inline failure (2.3349ms)
+✔ shop service inquiry opens correct shop chat with a service subject and no booking (2.9388ms)
+✔ guest is asked to sign in before opening service inquiry (1.0168ms)
+✔ owner onboarding no longer offers coordinator appointment bookings (0.6721ms)
+✔ Shop Services navigation appears only for a shop declaring Services; Messages remains accessible (3.6759ms)
+✔ confirmed shop service save refreshes the parent snapshot without reload (3.0255ms)
+✔ failed service save does not update the parent or announce success (1.8555ms)
+✔ real registration and onboarding controllers produce one stable submitted application and one Admin notification (29.9574ms)
+✔ drafts are visible as drafts in Shop Owners, never falsely submitted or approved (5.575ms)
+✔ onboarding rejects incomplete data, preserves identity and never overwrites an already submitted application (4.3746ms)
+✔ duplicate registration is rejected without creating accounts or applications (3.9488ms)
+✔ actual Admin approve/reject/suspend/reactivate controls record canonical history and preserve credential/business data (87.099ms)
+✔ approval never reactivates suspension; only explicit approved-store reactivation changes access (3.9759ms)
+✔ repeat decisions cannot duplicate history or notifications and previous review evidence is retained (4.4094ms)
+✔ historical unknown/conflicting/duplicate applications stay preserved, flagged and non-actionable (10.4442ms)
+✔ actual document interface reports none unless actual stored references exist (4.5159ms)
+✔ Shop Owners view supports Pending, Approved, Rejected, Suspended and identity review filters without a second collection (5.3828ms)
+✔ refresh initialization preserves approval history and all historical providers without migration (5.7884ms)
+✔ failed canonical writes never report submitted or approved; notification failure reports partial outcome honestly (9.0721ms)
+✔ missing/duplicate application identities and malformed prior history are never auto-repaired (4.6433ms)
+✔ compatibility approval endpoint cannot be used by an Owner to approve their own account (4.5307ms)
+✖ all 42 Admin sidebars have exactly one Shop Owners entry and no duplicate Providers entry; controls and scripts resolve (42.1381ms)
+✔ approval and access guards enforce Pending, Approved, Suspended and Reactivated using the current tab session (7.0876ms)
+✔ legacy review evidence is shown read-only without invented dates, actors or history migration (3.9043ms)
+✔ single Shop Owners navigation stays active on its physical route with or without query filters (3.7511ms)
+✔ onboarding never replaces conflicting/corrupt legacy mirrors or their previous decisions (14.6511ms)
+✔ duplicated canonical store aliases are flagged and cannot receive an approval decision (3.2788ms)
+✔ general provider creation retains required password onboarding; self-registration alone completes that step (2.8134ms)
+✔ confirmed create immediately updates parent snapshot and notifies its list (6.6666ms)
+✔ confirmed edit also updates parent without a page reload (3.064ms)
+✔ failed backend save does not publish a success or change parent records (1.966ms)
+✔ different parent account never receives product data (1.124ms)
+✔ Back to Products closes the editor instead of loading the list in its iframe (6.9375ms)
+✔ Cancel closes the editor instead of loading the list in its iframe (1.5296ms)
+✔ programmatic navigation to the parent product list also closes the dialog (1.1594ms)
+✔ other navigation is not intercepted as a return to products (0.9925ms)
+✔ reading products writes nothing and excludes unknown/conflicting/foreign ownership (23.4565ms)
+✔ new product gets canonical account/store identity, unique ID and aligned stock (4.6096ms)
+✔ editing preserves all unknown fields, other records and historical stock discrepancies (3.3487ms)
+✔ stock changes align checkout fields and preserve previous values in history (2.4236ms)
+✔ Owner B cannot edit, delete or adjust stock belonging to A; stale A sessions fail (2.9274ms)
+✔ archive and restore preserve full records and block duplicate actions (3.3855ms)
+✔ duplicate IDs, corrupt data, invalid quantities and invalid history fail without writes (5.9206ms)
+✔ quota errors and non-approved accounts cannot rewrite product storage (2.8658ms)
+✔ actual Add/Edit form creates and edits without losing stored metadata or an unchanged image (8.4169ms)
+✔ actual Products/Add forms reject forged foreign edit/delete and write nothing on load (7.6244ms)
+✖ actual Inventory lists only owned products and uses canonical quantity (35.5897ms)
+✖ Customer catalogue and checkout-compatible reads still see unchanged legacy and owned products (2.3507ms)
+✔ actual Product Details edits canonical products and blocks foreign/unknown routes (7.9093ms)
+✔ ambiguous account aliases and changed record ownership are rejected (3.999ms)
+✔ existing explicit owner aliases remain untouched; nested inventory metadata is preserved (2.2213ms)
+✔ an open editor does not overwrite stock or images changed elsewhere when those fields are untouched (2.1865ms)
+✔ A and B display their own canonical names and stable linked stores; refresh persists (6.365ms)
+✔ profile updates refresh display without writing storage (1.4287ms)
+✔ missing name and store use clear fallbacks; legacy identity is ignored (1.0081ms)
+✔ conflicting, duplicate and shared provider identities never leak another store (2.4286ms)
+✔ logout, suspended/rejected owners and other roles clear previous identity (1.0297ms)
+✔ existing profile image is used with initial fallback on error; unsafe URL rejected (1.5209ms)
+✖ all matching Owner headers load exactly one shared renderer after page scripts (13.0646ms)
+✔ service creation, string-ID lookup, editing and archive share one persistent cycle (17.6989ms)
+✔ legacy service edits and archive preserve original source, ID and unknown metadata (2.4792ms)
+✔ foreign edits and archive fail without changing saved records (1.3168ms)
+✔ corrupt legacy data and storage quota errors leave canonical data unchanged (1.7158ms)
+✔ suspended accounts cannot read or write services (1.3563ms)
+✔ public Customer initialization preserves canonical Owner session; explicit logout clears it (16.7554ms)
+✔ existing suspended demo account is never silently reactivated by initialization (3.5933ms)
+✔ canonical registration creates stable Pending provider, permits onboarding but blocks dashboard (5.0339ms)
+✔ actual registration submit routes to onboarding, preserving Pending approval (4.2637ms)
+✔ registration storage failure does not claim success or switch account (3.5783ms)
+✔ Forgot Password form gives identical unavailable result without lookup, email, token or storage writes (4.5017ms)
+✖ archive removes all catalogue duplicates, prevents stale checkout, restores visibility and preserves metadata (7.2814ms)
+✔ store order projections exclude other vendor items and revenue, reads never write (4.5931ms)
+✔ unknown/ambiguous item ownership is preserved and never shown to arbitrary store (3.8104ms)
+✔ per-store transitions preserve other vendor fulfillment/payment/history, aggregate and Customer reads synchronize (6.2973ms)
+✔ stale owner, duplicate/corrupt records and failed writes cannot change orders (2.7518ms)
+✔ missing optional fields are safe and invalid dates never render Invalid Date (2.6111ms)
+✖ actual Dashboard and Orders initialize from same canonical records without samples or storage writes (24.3346ms)
+✔ actual Details and Tracking resolve string IDs and update canonical store fulfillment (12.9795ms)
+✖ all four order pages load shared adapters before their controllers, with existing script targets (3.9201ms)
+✔ actual public Home and Product Details scripts do not replace an Owner session (7.7403ms)
+✔ actual business onboarding saves the canonical application and Pending page reads it (7.1041ms)
+✔ Admin reads Pending without automatic approval and saves only the stable matched account (6.5515ms)
+✔ Admin rejection requires a reason and blocks canonical login and protected Owner routes (3.4493ms)
+✔ Admin suspension blocks access; subsequent approval never silently lifts suspension (2.8036ms)
+✔ Admin unmatched, conflicting, duplicate and name-only identities are never guessed (10.0791ms)
+✔ Admin write failures report authoritative outcome without falsely approving an unsaved account (6.7673ms)
+✔ Owner cannot invoke Admin decision adapter and Admin UI buttons use the canonical decision (7.8986ms)
+✖ actual Customer My Orders displays per-store fulfillment and retains full customer totals (7.4497ms)
+✔ actual Orders modal presents valid transitions and saves the canonical selected store (6.762ms)
+✔ approved search/provider archive filters hide archived records without changing data or fallback IDs (4.7414ms)
+✔ new order uses stored product ownership instead of cart claims and notifies only its canonical owner (5.5942ms)
+✔ existing approved demo login works with saved credentials; wrong credentials never reset records (2.8919ms)
+✔ Owner login startup does not seed or repair absent/corrupt accounts; role conflicts stay blocked (6.0633ms)
+✔ Pending credentials open status page, while rejected and suspended owners remain blocked (2.5482ms)
+✔ actual Owner login form follows canonical Pending route without granting dashboard access (2.7738ms)
+✖ completed registration is visible on actual Admin Dashboard even when the legacy mirror failed (24.7212ms)
+✔ failed onboarding persistence does not create a submitted application or alter saved account fields (7.1957ms)
+✔ three role sessions survive login, switching focus, refresh, navigation and isolated logout (26.69ms)
+✔ old browser-wide sessions and identity snapshots are ignored and left byte-for-byte intact (2.4799ms)
+✔ fresh tabs do not inherit opener authentication, while reload and same-tab navigation retain it (4.0634ms)
+✔ a duplicated window-name/sessionStorage pair is detected without replacing the original session (4.2642ms)
+✔ normal opener handling and independent sessions also work without BroadcastChannel (3.301ms)
+✔ Admin approval/rejection/suspension/reactivation is shared while session identities stay isolated (11.4995ms)
+✖ products, orders, bookings, notifications and account requests use one shared repository (4.387ms)
+✔ role guards and canonical changes reject mismatched, deleted, suspended and ambiguous users (1.7216ms)
+✔ public Customer pages retain Owner login; legacy snapshots cannot authenticate a guest or change role (4.4192ms)
+✔ pending customer login actions are tab-scoped and logout snapshots contain no password (2.4783ms)
+✔ sessionStorage failure cannot silently fall back to shared localStorage authentication (1.2389ms)
+✖ legacy session storage events cannot replace identity or trigger reload; business changes still emit updates (1.386ms)
+✔ real shared order/booking creation remains visible to Customer, Owner and Admin with inventory changes (9.0748ms)
+✖ actual Customer/Admin/Owner login forms all use the same isolated session authority (2.5951ms)
+✔ captured logout closes only its tab session and suppresses duplicate legacy handlers (4.8285ms)
+✔ Customer session expiry is still enforced without changing unrelated tab sessions (3.8755ms)
+✔ all role pages use the canonical session adapter for legacy identity keys (80.0867ms)
+✖ actual Customer registration creates its session through canonical login without replacing other tabs (7.1167ms)
+✔ same-tab account iframes share authentication without clearing or duplicating the parent session (11.9717ms)
+✔ Admin Customer list/details share canonical stable string IDs and never expose credentials (3.6059ms)
+✔ Customer profile edits persist canonically and cannot change identity, role or approval state (4.3897ms)
+✔ Owner product creation, Admin edits/images/archive and Owner reads share one metadata-preserving record (6.7764ms)
+✔ Admin product owner selection uses only eligible unique canonical shops and string IDs (4.5097ms)
+✔ ambiguous products are not silently selected and unrelated account data is protected (4.8122ms)
+✔ checkout rolls back products/orders/movements and preserves cart when any persistence step fails (18.555ms)
+✔ checkout idempotency, cumulative variant quantities and immutable snapshots use actual product data (3.0501ms)
+✔ store rejection restores only its reserved stock once and all three role order views synchronize (7.3943ms)
+✖ Customer cancellation restores a multi-shop reservation atomically and never restores twice (2.6533ms)
+✔ actual Admin data controllers initialize against shared records without missing functions (71.7729ms)
+✔ service creation/booking/confirmation/rejection use real IDs and shared role views (8.6535ms)
+✔ booking conflicts, stale ownership, unavailable services and duplicate submissions are rejected safely (1.7785ms)
+✔ demo payment failure/pending never activate; success is idempotent and visible in Admin (4.2115ms)
+✔ notification updates are recipient-scoped and stale views preserve newer notifications (2.9654ms)
+✔ guest cart writes are blocked; string product IDs and variants retain separate quantities (2.9424ms)
+✔ controlled execution clock expires subscriptions and successful renewal restores access (2.4902ms)
+✔ payment save failure rolls back subscription and transaction records (1.9708ms)
+ℹ tests 192
+ℹ suites 0
+ℹ pass 178
+ℹ fail 14
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2537.9996
+
+✖ failing tests:
+
+test at tests\shopowner-approval-flow.test.cjs:93:1
+✖ all 42 Admin sidebars have exactly one Shop Owners entry and no duplicate Providers entry; controls and scripts resolve (42.1381ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  32 !== 42
+  
+      at TestContext.<anonymous> (C:\Users\user\Desktop\EventBox-Final-Merged\EventBox\tests\shopowner-approval-flow.test.cjs:95:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 32,
+    expected: 42,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\shopowner-products.test.cjs:35:1
+✖ actual Inventory lists only owned products and uses canonical quantity (35.5897ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  '1' !== 1
+  
+      at TestContext.<anonymous> (C:\Users\user\Desktop\EventBox-Final-Merged\EventBox\tests\shopowner-products.test.cjs:35:141)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '1',
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\shopowner-products.test.cjs:36:1
+✖ Customer catalogue and checkout-compatible reads still see unchanged legacy and owned products (2.3507ms)
+  evalmachine.<anonymous>:12
+                  category: categoryApi
+                            ^
+  
+  ReferenceError: categoryApi is not defined
+      at evalmachine.<anonymous>:12:27
+      at Array.map (<anonymous>)
+      at getProducts (evalmachine.<anonymous>:8:23)
+      at evalmachine.<anonymous>:26:23
+      at Script.runInContext (node:vm:150:12)
+      at Object.runInContext (node:vm:302:6)
+      at TestContext.<anonymous> (C:\Users\user\Desktop\EventBox-Final-Merged\EventBox\tests\shopowner-products.test.cjs:36:475)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+
+test at tests\shopowner-profile-header.test.cjs:44:1
+✖ all matching Owner headers load exactly one shared renderer after page scripts (13.0646ms)
+  AssertionError [ERR_ASSERTION]: shopowner-inventory.html
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (C:\Users\user\Desktop\EventBox-Final-Merged\EventBox\tests\shopowner-profile-header.test.cjs:46:190)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\shopowner-workflows.test.cjs:23:1
+✖ archive removes all catalogue duplicates, prevents stale checkout, restores visibility and preserves metadata (7.2814ms)
+  evalmachine.<anonymous>:12
+                  category: categoryApi
+                            ^
+  
+  ReferenceError: categoryApi is not defined
+      at evalmachine.<anonymous>:12:27
+      at Array.map (<anonymous>)
+      at getProducts (evalmachine.<anonymous>:8:23)
+      at evalmachine.<anonymous>:26:12
+      at Script.runInContext (node:vm:150:12)
+      at Object.runInContext (node:vm:302:6)
+      at catalogue (C:\Users\user\Desktop\EventBox-Final-Merged\EventBox\tests\shopowner-workflows.test.cjs:23:414)
+      at TestContext.<anonymous> (C:\Users\user\Desktop\EventBox-Final-Merged\EventBox\tests\shopowner-workflows.test.cjs:23:993)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+
+test at tests\shopowner-workflows.test.cjs:29:1
+✖ actual Dashboard and Orders initialize from same canonical records without samples or storage writes (24.3346ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  '1' !== 1
+  
+      at TestContext.<anonymous> (C:\Users\user\Desktop\EventBox-Final-Merged\EventBox\tests\shopowner-workflows.test.cjs:29:375)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '1',
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\shopowner-workflows.test.cjs:31:1
+✖ all four order pages load shared adapters before their controllers, with existing script targets (3.9201ms)
+  Error: ENOENT: no such file or directory, open 'C:\Users\user\Desktop\EventBox-Final-Merged\EventBox\tests\fixtures\legacy-ui\shopOwner\shopowner.html\shopowner-order-details.html'
+      at Object.readFileSync (node:fs:624:20)
+      at TestContext.<anonymous> (C:\Users\user\Desktop\EventBox-Final-Merged\EventBox\tests\shopowner-workflows.test.cjs:31:300)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    errno: -4058,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: 'C:\\Users\\user\\Desktop\\EventBox-Final-Merged\\EventBox\\tests\\fixtures\\legacy-ui\\shopOwner\\shopowner.html\\shopowner-order-details.html'
+  }
+
+test at tests\shopowner-workflows.test.cjs:41:1
+✖ actual Customer My Orders displays per-store fulfillment and retains full customer totals (7.4497ms)
+  TypeError [Error]: Cannot set properties of null (setting 'textContent')
+      at Customer/customer.js/customer-orders.js:621:69
+      at Array.forEach (<anonymous>)
+      at renderOrders (Customer/customer.js/customer-orders.js:479:22)
+      at Customer/customer.js/customer-orders.js:700:9
+      at Object.load (C:\Users\user\Desktop\EventBox-Final-Merged\EventBox\tests\shopowner-workflows.test.cjs:13:253)
+      at TestContext.<anonymous> (C:\Users\user\Desktop\EventBox-Final-Merged\EventBox\tests\shopowner-workflows.test.cjs:41:427)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+
+test at tests\shopowner-workflows.test.cjs:51:1
+✖ completed registration is visible on actual Admin Dashboard even when the legacy mirror failed (24.7212ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert(s.e('pendingProvidersTable').children.some(row=>row.children.some(cell=>cell.textContent==='Submitted Store')))
+  
+      at TestContext.<anonymous> (C:\Users\user\Desktop\EventBox-Final-Merged\EventBox\tests\shopowner-workflows.test.cjs:51:858)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\tab-sessions.test.cjs:62:1
+✖ products, orders, bookings, notifications and account requests use one shared repository (4.387ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'appendChild')
+      at install (eventbox-core.js:565:19)
+      at Object.init (C:\Users\user\Desktop\EventBox-Final-Merged\EventBox\tests\tab-sessions.test.cjs:24:193)
+      at TestContext.<anonymous> (C:\Users\user\Desktop\EventBox-Final-Merged\EventBox\tests\tab-sessions.test.cjs:63:224)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\tab-sessions.test.cjs:83:1
+✖ legacy session storage events cannot replace identity or trigger reload; business changes still emit updates (1.386ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'appendChild')
+      at install (eventbox-core.js:565:19)
+      at Object.init (C:\Users\user\Desktop\EventBox-Final-Merged\EventBox\tests\tab-sessions.test.cjs:24:193)
+      at TestContext.<anonymous> (C:\Users\user\Desktop\EventBox-Final-Merged\EventBox\tests\tab-sessions.test.cjs:84:47)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\tab-sessions.test.cjs:96:1
+✖ actual Customer/Admin/Owner login forms all use the same isolated session authority (2.5951ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'appendChild')
+      at install (eventbox-core.js:565:19)
+      at Object.init (C:\Users\user\Desktop\EventBox-Final-Merged\EventBox\tests\tab-sessions.test.cjs:24:193)
+      at TestContext.<anonymous> (C:\Users\user\Desktop\EventBox-Final-Merged\EventBox\tests\tab-sessions.test.cjs:102:38)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\tab-sessions.test.cjs:118:1
+✖ actual Customer registration creates its session through canonical login without replacing other tabs (7.1167ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'appendChild')
+      at install (eventbox-core.js:565:19)
+      at Object.init (C:\Users\user\Desktop\EventBox-Final-Merged\EventBox\tests\tab-sessions.test.cjs:24:193)
+      at TestContext.<anonymous> (C:\Users\user\Desktop\EventBox-Final-Merged\EventBox\tests\tab-sessions.test.cjs:123:92)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\tab-sessions.test.cjs:161:1
+✖ Customer cancellation restores a multi-shop reservation atomically and never restores twice (2.6533ms)
+  TypeError [Error]: c.c.EventBoxAuth.cancelOrder is not a function
+      at TestContext.<anonymous> (C:\Users\user\Desktop\EventBox-Final-Merged\EventBox\tests\tab-sessions.test.cjs:162:661)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)

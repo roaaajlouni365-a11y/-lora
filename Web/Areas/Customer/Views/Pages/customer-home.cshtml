@@ -41,8 +41,9 @@
 
 <link rel="stylesheet" href="../customer.css/customer-home-showcases.css?v=slides-3">
     <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@@125,500&family=EB+Garamond&family=Instrument+Serif&display=swap">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="../customer.css/customer-story-hero.css?v=loop-20261202"><link rel="stylesheet" href="../customer.css/customer-collections-edit.css?v=story-20261202"><link rel="stylesheet" href="../customer.css/customer-home-clean.css?v=20261202-1"><link rel="stylesheet" href="../customer.css/customer-navbar-unified.css?v=unified-20261202"><style>
+<link rel="stylesheet" href="../customer.css/customer-story-hero.css?v=loop-20261202"><link rel="stylesheet" href="../customer.css/customer-collections-edit.css?v=story-20261202"><link rel="stylesheet" href="../customer.css/customer-home-clean.css?v=feedback-1"><link rel="stylesheet" href="../customer.css/customer-navbar-unified.css?v=unified-20261202"><style>
 .el-collections-story .el-collection[href*="category=Flowers"] .el-collection-image img{object-position:center 50%;}
 .el-collections-story .el-collection[href*="category=Cakes"] .el-collection-image img{object-position:center 65%;}
 .el-celebration-services{scroll-margin-top:calc(var(--el-home-nav-height,92px) + 20px);}
@@ -159,19 +160,13 @@
         
 
         <!-- ================= CUSTOMER FEEDBACK ================= -->
-        <section class="home-showcase feedback-showcase" aria-labelledby="homeFeedbackTitle">
-            <div class="showcase-heading feedback-heading">
-                <div>
-                    <span class="section-label">KIND WORDS, REAL MOMENTS</span>
-                    <h2 id="homeFeedbackTitle">A little love from our customers</h2>
-                    <p>Every celebration has a story. Here are a few shared by our EventBox community.</p>
-                </div>
-                <div class="feedback-heading-actions">
-                    <button class="showcase-motion-toggle" id="feedbackPauseBtn" type="button" aria-pressed="false" hidden>Ⅱ Pause reviews</button>
-                    <a class="showcase-link" href="customer-feedback.html">Share your feedback <span aria-hidden="true">↗</span></a>
-                </div>
+        <section class="feedback-showcase" aria-labelledby="homeFeedbackTitle" hidden>
+            <h2 id="homeFeedbackTitle" class="fb-title">Loved by our customers</h2>
+            <div class="fb-carousel" dir="ltr">
+                <button class="fb-arrow is-prev" id="feedbackPrev" type="button" aria-label="Previous review" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m5-5-5 5 5 5"/></svg></button>
+                <div class="fb-viewport" id="homeFeedbackCards" aria-label="Customer reviews"></div>
+                <button class="fb-arrow is-next" id="feedbackNext" type="button" aria-label="Next review" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-5-5 5 5-5 5"/></svg></button>
             </div>
-            <div class="feedback-showcase-grid" id="homeFeedbackCards"></div>
         </section>
 
         <!-- ================= CTA ================= -->
@@ -295,9 +290,9 @@
 <script src="../../js/eventbox-transactions.js?v=marketplace-guest-6"></script>
 <script src="/Customer/customer.js/customer-commerce.js?v=chocolate-1"></script>
 <script src="../customer.js/customer-home.js?v=ready-packages-20261110-b2"></script>
-<script src="../customer.js/customer-home-showcases.js?v=cleanup-20261202"></script>
+<script src="../customer.js/customer-home-showcases.js?v=feedback-1"></script>
 <script src="../customer.js/customer-home-cinematic.js?v=1-b2"></script>
-<script src="../../js/eventbox-brand.js?v=midnight-2"></script>
+<script src="../../js/eventbox-brand.js?v=assistant-1"></script>
 
 <script src="../customer.js/customer-home-clean.js?v=chocolate-1"></script><script src="../customer.js/customer-home-inspiration.js?v=chocolate-1"></script>
 </body>

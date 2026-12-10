@@ -1,0 +1,6 @@
+Passed: real SQL variant at budget accepted
+Passed: canonical cart resolves actual SQL variant without writing a cart
+Passed: real SQL variant above budget rejected on server
+Passed: cart gift context ownership enforced
+Passed: isolated fixture fully rolled back; marketplace products unchanged
+RESULT 08: 5 checks passed; QA-only run rolled back, no existing records deleted

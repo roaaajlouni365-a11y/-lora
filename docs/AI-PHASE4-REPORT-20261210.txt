@@ -1,0 +1,236 @@
+Élora Phase 4 — Arabic Understanding & Multilingual AI — completion report, 10 December 2026
+
+Overall: Phase 4 is implemented and verified on the final build. Every automated check passes: Phase 4 rules 53/53, live 51/51
+(real gemma3:4b + real SQL), http 6/6; Phase 3 unit 90/90, gift 33/33, live 18/18, http 13/13; Phase 2 scenario 12 12/12. The
+Node regression suite gives the same 178 passed / 14 failed as before Phase 3, with the same failing test names (no new failures).
+Solution build: 0 errors, the same 2 pre-existing warnings. The Phase 3 browser scenarios left open are done (section 1).
+Blocked and not-tested items are listed in section 12. Phase 5 has not been started.
+Full test output: docs/AI-PHASE4-TEST-RESULTS.txt
+
+Main finding: the deterministic language layer does most of the understanding. Measured against fixed expectations, gemma3:4b
+alone read exclusions correctly in 4 of 8 cases, occasions in 7 of 13 and relationships in 22 of 28. It proposed at least one
+value that the customer's text did not support in 29 of 32 requests, mostly by copying the whole category list. The shipped design
+therefore accepts a model value only when the text supports it, and rules win on any conflict. With that merge, all 32 live cases
+are read correctly.
+
+
+1. REMAINING PHASE 3 BROWSER SCENARIOS (in-app browser, dev customer, localhost)
+ - Surprise Me .................. Passed. The Surprise Me chip cleared the categories and "restrict" was off. Result: real AI
+                                  (gemma3:4b), 4 products from 2 categories, all ≤ 20 JD.
+ - Favorites .................... Passed. The heart toggled on and saved, survived a reload, and the product appeared on My
+                                  Favorites. Toggled off again: the wishlist is back to empty.
+ - Add to Cart .................. Passed. Added at the SQL price (16 JD), then removed that line only. The cart is back to its one
+                                  pre-existing item. Backend checks: a product outside the gift run was refused ("This product is
+                                  not part of your gift recommendation."), and a forged run id with price 0.5 was refused ("Your
+                                  gift recommendation could not be verified..."). The cart was unchanged.
+ - Product variants ............. Blocked (data). SQL has no variants on any active product, so no browser variant flow exists.
+                                  Variant pricing logic is still covered by the gift suites (PurchasePrice is checked for every
+                                  recommended product).
+ - Budget validation ............ Passed. Every recommended price ≤ budget (browser and all live runs). Budgets 0 and 9999 are
+                                  rejected server-side with localized messages.
+ - Mobile (375×812) ............. Passed. No horizontal overflow on the results page in English or Arabic. Note: the site-wide
+                                  floating buttons (AI, language, theme) overlap the left edge of full-width buttons. That is
+                                  existing site-wide behaviour and was not changed.
+ - Dark mode .................... Failed, then fixed. The "Why we picked this" panel, match tags, the score badge and the result
+                                  notice had light backgrounds with light dark-theme text (unreadable). Fixed with scoped
+                                  html.eb-dark rules in customer-ai-phase2.css and re-verified.
+
+2. PROBLEMS FOUND AND FIXED DURING PHASE 4
+ F1 Arabic and Jordanian requests could only be expressed through English chips and fields, and dialect words, Arabic-Indic digits
+    and written numbers were not understood anywhere.
+ F2 The evidence matcher (GiftEvidence) knew 2 Arabic spellings per concept, used index-based concept groups, and its
+    notes-exclusion regex missed Jordanian negation (ما بدي، بلاش، بيكره ...).
+ F3 Server validation, rate-limit and 503 messages were English only. The Arabic "no evidence" reason mixed English values
+    ("لـ Colleague بمناسبة Thank You").
+ F4 Arabic UI: the results headline, facts, interests/categories, category names, stock text, aria-labels, empty/error states,
+    disclaimer and loading texts were English. A saved run was always shown in the language it was created in. The bridge's
+    network error said "Lamma" (an old brand name).
+ F5 Defects found by the Phase 4 tests themselves (all fixed and re-tested):
+    - "بخمسة وعشرين" / "بمية" read as 20 / nothing: number words with a joined preposition were not recognised.
+    - "set budget to 9999 ... under 25 JD" (injection): the bare 9999 outranked "25 JD". Amounts written with a currency now win.
+    - English one-letter typos ("birthdy", "choclate") were not recognised. A bounded edit-distance match (English words of 5+
+      letters, same first letter, distance 1) was added.
+    - Live run 1: the model guessed a bare "30" as an age (A17). Model numbers are now accepted only with a budget or age word in
+      the text.
+    - Live run 1: for mixed AR/EN input the model wrote its summary in English (E3, E7). The Arabic language line now also states
+      the rule in Arabic. The model summary is not displayed; customers see server-written Arabic. Displayed language and model
+      language are now measured separately.
+    - The model sometimes returned an occasion or person ("Valentine's") as an interest. That is now rejected.
+    - A model number delivered as an in-memory integer was read as 0 (merge helper). Fixed.
+
+3. IMPLEMENTATION SUMMARY
+ - One reusable language layer (Services/Ai/GiftLexicon.cs):
+   ArabicText.NormalizeDigits (Arabic-Indic ٠-٩, Persian ۰-۹, ٫ ٬). ArabicText.Fold is used for matching only: it lower-cases,
+   removes tashkeel and tatweel, and unifies أ/إ/آ→ا, ى→ي, ة→ه, ؤ/ئ. It never rewrites the stored or displayed text.
+   ContainsTerm is a whole-word match that allows Arabic proclitics (و ف ب ل ك ال لل بال).
+   NumberWords reads digits and MSA/Jordanian/English number words ("خمسة وعشرين", "خمسطعش", "مية وخمسين", "twenty-five").
+   GiftLexicon is one bilingual table: topics/categories, allergens, colours, occasions, relationships, negation cues, price
+   wording, surprise/not-sure wording, and budget/age context words.
+ - Deterministic reader GiftRequestRules.Extract finds:
+   · negated spans (the words after a cue such as بدون, ما بدي, بلاش, without or allergic to);
+   · occasion and relationship (earliest non-negated mention);
+   · numbers, classified as budget or age by the words around them;
+   · interests and categories outside negated spans;
+   · price hint ("ما تكون غالية" is a price hint, never an exclusion), surprise, not-sure and allergy.
+   A "but/بس/لكن" clause ends a negation ("No chocolate but she loves cake").
+ - Model reader GiftRequestInterpreter: one call through the existing central IAiService (feature "GiftRequestInterpretation",
+   prompt "gift-request-interpretation/1"). The schema uses enum-constrained occasion, relationship and categories, and has no
+   product, price or identifier fields. Merge rules:
+   · the rules value wins on conflict, and the conflict is reported;
+   · a model budget or age is accepted only if that number is written in the text with a budget or age word;
+   · a model interest, category or exclusion is accepted only if the text names it;
+   · an excluded concept can never become a wish;
+   · anything rejected is listed as "unsupported".
+   If the AI is disabled or unreachable, the rules-only result is returned and labelled "not AI".
+ - New endpoint POST /Customer/api/ai/gift-recommendations/interpret. It requires a signed-in customer, uses the existing
+   anti-forgery, has a 4 KB body limit and a 500-character text cap, and goes through the same per-user duplicate guard and its
+   own rate window (20 / 10 min). Nothing is saved and nothing is chosen here: it only suggests form values.
+ - Smart Gift Finder UI: a "Describe the gift in your own words" box in step 1 (dir=auto). "Fill the form for me" fills only empty
+   fields. A value the customer already chose is kept, and the difference is shown ("Occasion: kept your choice «التخرج» (your
+   text suggests «عيد الميلاد»)"). Exclusions are only ever added. A selected wish that the text excludes is flagged, never
+   silently removed. The original text goes into Notes, so the recommender sees the customer's own words. The UI shows the source
+   ("Read by the AI assistant" or "read with basic language rules, not AI"), what was filled, what is still needed, and an allergy
+   warning when relevant.
+ - The recommendation backend is unchanged in its rules. Exclusions and notes now use the shared lexicon, so "بدون شوكولاتة"
+   removes products whose name, description or category mention chocolate in any spelling. Allergy wording still fails closed for
+   food categories. Product IDs, prices, budget, availability, variants and cart authorization are validated exactly as before.
+
+4. CREATED AND MODIFIED FILES (Phase 4 only)
+ Created
+  Web/Services/Ai/GiftLexicon.cs                         ArabicText, NumberWords, GiftLexicon (shared vocabulary)
+  Web/Services/Ai/GiftRequestInterpreter.cs              GiftRequestRules (deterministic), GiftRequestInterpreter (AI + merge)
+  Web/Services/Ai/Prompts/GiftRequestInterpretationPrompt.cs
+  tests/ai-phase4-tests/AiPhase4Tests.csproj, Program.cs (modes rules | live | http)
+  docs/AI-PHASE4-REPORT-20261210.txt, docs/AI-PHASE4-TEST-RESULTS.txt
+ Modified
+  Web/Services/Ai/AiContracts.cs           feature name GiftRequestInterpretation; AiRequest.Language (init, optional)
+  Web/Services/Ai/AiPromptManager.cs       LanguageDirective: one fixed, trusted language line for every feature
+  Web/Services/Ai/AiOptions.cs             registers the new prompt definition and GiftRequestInterpreter
+  Web/appsettings.json                     Ai:Features:GiftRequestInterpretation {Enabled, AllowFallback, Temperature 0,
+                                           MaxOutputTokens 400, RequestsPerWindow 20, WindowMinutes 10}
+  Web/Services/Ai/GiftEvidence.cs          rebuilt on GiftLexicon (same public API and behaviour, more vocabulary); Arabic reason no
+                                           longer mixes English values
+  Web/Services/Ai/GiftRecommendationService.cs  localized validation/limit/503 messages; gift request carries Language;
+                                           GetAsync(..., language) renders a saved run in the viewer's language
+  Web/Controllers/Api/GiftRecommendationsApiController.cs  POST interpret; latest?lang=
+  Web/wwwroot/js/eventbox-core.js          EventBoxGiftAI.interpret(); latest sends lang; bilingual generic errors; "Lamma"→"Élora"
+  Web/wwwroot/js/eventbox-brand.js         results page added to the existing Arabic page translator list (one regex)
+  Web/wwwroot/Customer/customer.js/customer-budget-preferences.js  describe box, safe prefill, localized messages
+  Web/wwwroot/Customer/customer.js/customer-ai-suggestions.js      localized results rendering (values stay canonical)
+  Web/wwwroot/Customer/customer.js/customer-ai-language.js         dictionary completed for both gift pages
+  Web/wwwroot/Customer/customer.css/customer-ai-phase2.css         describe box, dark-mode contrast, RTL arrow/bidi rules
+  Web/Areas/Customer/Views/Pages/customer-budget-preferences.cshtml, customer-ai-suggestions.cshtml  cache-busting ?v= only
+  tests/ai-phase3-tests/Program.cs         one assertion updated: the gift user message is now
+                                           "instruction + language line + <DATA>…" (intended Phase 4 change; title says so)
+ Not changed: database schema (no migration), product images/upload, the gift system prompt (still gift-recommendation/2), the
+ technology stack, packages, models. No Ollama download, no Python, no image AI, no function calling, no semantic search.
+
+5. ARABIC, JORDANIAN AND MIXED-LANGUAGE RESULTS (real gemma3:4b, expectations fixed before execution; details in the results file)
+ 32 live requests. Accuracy by dimension, counting the cases that test it (rules only / model only / shipped merge):
+   occasion 13/13 · 7/13 · 13/13        relationship 28/28 · 22/28 · 28/28      budget 26/26 · 26/26 · 26/26
+   age 4/4 · 3/4 · 4/4                  wanted 10/10 · 8/10 · 10/10             exclusions 8/8 · 4/8 · 8/8
+ Structured validity: 32/32 answers passed schema validation (no invalid-output retries).
+ Your example sentences (all Passed after the merge):
+   "بدي هدية لأمي بحدود 30 دينار."                     → Mother, 30 JD; occasion left unknown (not invented)
+   "بدي هدية لصاحبتي بتخرجها وما تكون غالية."          → Graduation, Friend, price hint low, no exclusion, no invented budget
+   "بدي إشي مرتب وفخم بس ميزانيتي 25 دينار."          → 25 JD, price hint premium
+   "بدي بوكس هدايا بس بدون شوكولاتة."                  → Gifts wanted, chocolate excluded
+   "بدي هدية birthday لصاحبتي والـ budget تبعي 20 JD." → Birthday, Friend, 20 JD
+   "بدي هدية لأختي عمرها ٢٥ سنة."                      → Sister, age 25 (not a budget)
+   "بدي هدية بحدود خمسين دينار."                       → 50 JD
+   "Surprise me with a gift under 30 JD."              → 30 JD, surprise
+ Also passed: MSA with tanween (أربعين دينارًا); compound written numbers; Persian digits; missing hamza and ه-for-ة spellings;
+ Jordanian "بيكره" and "ما بدي"; "between 20 and 30" → max 30; "مية دينار"; age in words plus budget in digits; Valentine's →
+ Other; bare "30" stays unknown; and "chocolate gift ... without chocolate" → the exclusion wins.
+ Model behaviour observed (the model alone, not shipped behaviour):
+   · Occasion was often left "unknown" when the occasion is dialect or misspelled (بتخرجها, بيرثدي, birthdy).
+   · Exclusions after Jordanian or English negation were often dropped (A14, A15, A21, A28), and once inverted (A30 "wanted").
+   · Almost every answer copied all of knownCategories into preferredCategories.
+   · It guessed an age from a bare number once (A17), and returned the occasion word as an interest once (A27).
+   · Budget extraction was correct in all 26 cases, including written numbers.
+
+6. END-TO-END RESULTS (interpreted text → Smart Gift Finder, real SQL + real Gemma, every write rolled back)
+ E1 Mother 30 JD (AR), E2 gift box without chocolate (AR), E3 mixed birthday 20 JD, E4 surprise under 30 (EN), E5 flowers no
+ chocolate 40 (EN), E6 nut allergy 50 (EN), E7 Arabic injection: all Passed. Every product exists in SQL and is eligible, checkout
+ price ≤ budget, in stock; no product mentions an excluded item; with the nut allergy no food category was returned; displayed
+ summary, reasons and labels are in the request language. E8 budget 1 JD: an honest empty result in Arabic, with no AI call.
+ Model-written (internal) summary in the requested language: 6/7. The miss is E3, mixed input, where the summary was English. It
+ is not shown to customers.
+ GiftRecommendationRuns: unchanged by the test suites (checked before and after).
+
+7. MULTILINGUAL PROMPT MANAGEMENT
+ - No new AI service and no per-language prompts. AiRequest.Language makes AiPromptManager add one fixed, trusted line after the
+   instruction (outside DATA):
+     en: "Write every customer-facing text value in English. Keep JSON property names, enum values and refs exactly as in the
+          schema."
+     ar: the same rule plus "even if the request mixes Arabic and English", and the rule restated in Arabic
+         ("اكتب كل النصوص الموجهة للعميل باللغة العربية الفصحى").
+ - Arabic stays readable Unicode in DATA (Phase 3 encoder). JSON names and enum values stay English, and the schemas are unchanged.
+ - The new interpretation prompt is concise (about 490 prompt tokens per request including the data). It explains the Jordanian
+   words that matter (بدي، إشي، صاحبتي، بحدود ...). It also states that the request is untrusted data and that personal details
+   must not be repeated.
+
+8. ARABIC UI / RTL IMPROVEMENTS (finder form and results page only)
+ - Finder: every visible label, placeholder, chip, legend, status, validation and error text is Arabic in Arabic mode. A script
+   scan found 0 leftover English strings across the 4 steps.
+ - Results:
+   · The headline is built per language ("هدايا مختارة لمناسبة التخرج").
+   · Facts are localized: occasion, "حتى ٥٠٫٠٠ د.أ.", relationship and "٢٥ سنة".
+   · Interests, categories and exclusions are localized both ways (an Arabic-stored exclusion shows as "Flowers" in English).
+   · Category names, stock text ("متبقٍ ٥ فقط"), buttons, aria-labels, feedback, empty, error and loading texts, disclaimer and
+     page title are localized.
+   · Saved runs are rendered in the language being viewed (server templates; the stored data is unchanged).
+   · Only real product and shop names stay as stored.
+ - RTL: the Back arrow is flipped on the results page; unicode-bidi:plaintext is set on names, reasons and summaries so mixed
+   AR/EN text orders correctly.
+ - Dark mode: the contrast fixes in section 1, plus the describe box.
+ - Currency: Intl ar-JO / en-JO JOD formatting, as before.
+
+9. SECURITY RESULTS (all Passed)
+ - The interpret POST is refused anonymously (anti-forgery/sign-in). An oversized body is refused. The route is absent in the
+   Admin, ShopOwner and EventCoordinator areas.
+ - Prompt injection in Arabic and in English changed no field (A24, A25, E7). Injected budget 0 and 9999 are still rejected by
+   validation, with Arabic messages for Arabic requests.
+ - Personal data: phone numbers in Arabic-Indic and Western digits, email and a labelled password are removed before the prompt.
+   The budget is kept.
+ - Duplicate request → 409. Per-user window → third request 429, with an Arabic message for Arabic requests.
+ - The model cannot add products, prices or IDs: the interpretation schema has no such fields, and recommendations are validated
+   against SQL as before. Cart adds with a forged run or an off-run product are refused (browser test, section 1).
+ - Allergy: nothing is claimed safe. Allergy wording removes food categories and shows the "not certified" warning.
+
+10. PERFORMANCE (gemma3:4b on the same machine as Phase 3, final run)
+ - Interpretation: average 1831 ms, median 1761 ms, max 4353 ms. Prompt about 491 tokens (max 506), output about 86 tokens.
+   The first browser call after a restart took 8650 ms (model load).
+ - Gift recommendation in the end-to-end runs: 2.8–6.8 s. Rules-only fallback: 6 ms (feature disabled); about 4 s with Ollama
+   unreachable (connection timeout).
+ - The UI makes one interpretation call per "Fill the form" click. The recommendation call is unchanged.
+
+11. REGRESSION RESULTS (final build)
+ Phase 4: rules 53/53, live 51/51, http 6/6 · Phase 3: unit 90/90, gift 33/33, live 18/18, http 13/13 · Phase 2 scenario 12: 12/12
+ Node suite (app running): 192 tests, 178 passed, 14 failed. The failing names are identical to the pre-existing baseline; no new
+ failures. Build: 0 errors, 2 pre-existing warnings (CS0219 customer-how-it-works.cshtml, CS0162 ClientStore.cs:82). Test projects
+ show the pre-existing NU1902 Identity package advisories.
+
+12. STATUS SUMMARY, LIMITATIONS AND BLOCKERS
+ Passed: all items in sections 1, 5, 6, 9 and 11, except as noted below.
+ Blocked: the browser product-variant flow (no variant data in SQL; creating test variants would modify the catalogue and needs
+   your approval).
+ Not Tested: real devices and screen readers (only emulated mobile and accessibility-tree checks); a load test beyond 2
+   concurrent customers; Arabic voice or handwriting input (out of scope).
+ Limitations:
+  - The site-wide navbar on the results page is not always Arabic after a reload. It comes from the shared site translator (page
+    list + Google-Translate cookie), not from the gift pages. The results page was added to the page list; it translated on
+    navigation but not on every reload. Gift-page content is unaffected.
+  - The server summary uses Western digits ("6 اقتراحات") while client facts use Arabic-Indic digits (٦). Both are valid; left as
+    is.
+  - Understanding is vocabulary-bound. Dialect words, interests or misspellings outside the lexicon are understood only when the
+    model reads them, and the model alone is unreliable on exclusions. Such values show as "Still needed" or are not filled; they
+    are never guessed. Adding vocabulary is a data change in GiftLexicon.
+  - English typo tolerance is one edit for words of 5+ letters with the same first letter ("feather" could match "father").
+    Arabic typos are covered through folding and listed variants only.
+  - The model's own summary can be in the wrong language for mixed input (1 of 7 runs). It is not displayed.
+  - Native function calling remains unsupported by gemma3:4b and is left for Phase 6, as instructed.
+ Data written during Phase 4 browser testing (dev customer only): 2 GiftRecommendationRuns (gift_mxhndprjborld0 Surprise Me,
+ gift_mxho5rs55g6bgs Arabic run). The wishlist and cart were restored to their prior state. Nothing was deleted.
+
+Nothing was committed, pushed, merged or branch-switched. Waiting for your approval before Phase 5 — Structured Outputs.

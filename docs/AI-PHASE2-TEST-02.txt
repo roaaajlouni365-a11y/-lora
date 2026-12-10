@@ -1,0 +1,5 @@
+Passed: actual source verified
+Passed: real catalogue matches or valid low-budget empty state
+Passed: no duplicate IDs
+Passed: saved preferences are customer scoped
+RESULT 02: 4 checks passed; real run gift_mxhgtm8f9kcokd

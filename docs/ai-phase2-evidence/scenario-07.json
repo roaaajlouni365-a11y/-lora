@@ -1,0 +1,32 @@
+{
+  "scenario": "07",
+  "Id": "gift_mxhgjjtxa6zsp5",
+  "Source": "Database",
+  "Model": null,
+  "Preferences": {
+    "Occasion": "Birthday",
+    "Budget": 30,
+    "RecipientAge": 25,
+    "Relationship": "Friend",
+    "Interests": [
+      "Chocolate",
+      "Flowers"
+    ],
+    "Categories": [],
+    "Notes": "",
+    "Language": "en",
+    "AgeGroup": "18\u201325",
+    "Exclusions": [
+      "Cakes",
+      "Chocolate",
+      "Flowers",
+      "Gifts"
+    ],
+    "RestrictCategories": false,
+    "PreviousRunId": ""
+  },
+  "CandidateCount": 0,
+  "Summary": "0 suggestions from available products within your budget. Delivery is excluded.",
+  "Recommendations": [],
+  "passed": 4
+}

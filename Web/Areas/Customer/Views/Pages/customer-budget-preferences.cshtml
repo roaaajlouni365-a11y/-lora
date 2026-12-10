@@ -7,7 +7,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Event Box | Budget & Preferences</title>
+    <title>Élora | Smart Gift Finder</title>
 
     <link
         rel="stylesheet"
@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="/Customer/customer.css/customer-glass-surfaces.css?v=solid-home-2">
 <link rel="stylesheet" href="/Customer/customer.css/customer-owner-colors.css?v=light-sidebar-2">
 <link rel="stylesheet" href="/Share/elora-dark-theme.css?v=midnight-2">
-</head>
+<style>.gift-progress{display:flex;justify-content:center;gap:16px;margin:16px;flex-wrap:wrap}.gift-progress [aria-current]{font-weight:bold;border-bottom:2px solid currentColor}.gift-form [hidden]{display:none!important}.gift-ai-page{padding-top:28px}.gift-step{margin-block:12px}.gift-ai-head{margin-bottom:16px}</style><link rel="stylesheet" href="/Customer/customer.css/customer-ai-phase2.css?v=phase4-3"></head>
 
 <body class="el-customer-glass">
 
@@ -39,11 +39,11 @@
         <section class="gift-ai-head">
             <span class="gift-ai-label"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> AI Gift Assistant</span>
             <h1>Tell us about the person you're celebrating</h1>
-            <p>Our AI reads your answers and picks real gifts from Lamma shops that are in stock and within your budget.</p>
+            <p>Our AI reads your answers and picks real gifts from Élora shops that are in stock and within your budget.</p>
             <p class="gift-ai-status" id="aiStatus" role="status"><span class="dot"></span><span id="aiStatusText">Checking the AI assistant…</span></p>
         </section>
 
-        <form id="giftPreferencesForm" class="gift-form" novalidate>
+        <nav class="gift-progress" aria-label="Gift finder steps"><span>1 Occasion</span><span>2 Recipient</span><span>3 Budget</span><span>4 Preferences</span></nav><form id="giftPreferencesForm" class="gift-form" novalidate>
 
             <fieldset class="gift-step">
                 <legend><span>1</span> The occasion</legend>
@@ -58,11 +58,11 @@
                     <label class="gift-field">
                         <span>Budget (JOD)</span>
                         <div class="input-affix"><input type="number" id="budget" class="gift-input" min="1" max="5000" step="1" placeholder="e.g. 40" inputmode="decimal"><em>JD</em></div>
-                        <small>We only suggest gifts at or under this price.</small>
+                        <small>Product budget excludes delivery fees. Final delivery charges are calculated at checkout.</small>
                         <p class="field-error" data-for="budget"></p>
                     </label>
                     <label class="gift-field">
-                        <span>Recipient's age</span>
+                        <span>Exact age (optional)</span><select id="ageGroup" class="gift-input" aria-label="Age group"><option value="Not Sure">Not Sure</option><option value="Under 12">Under 12</option><option value="12–17">12–17</option><option value="18–25">18–25</option><option value="26–35">26–35</option><option value="36–50">36–50</option><option value="51+">51+</option></select>
                         <input type="number" id="recipientAge" class="gift-input" min="1" max="110" step="1" placeholder="e.g. 28" inputmode="numeric">
                         <p class="field-error" data-for="recipientAge"></p>
                     </label>
@@ -93,7 +93,7 @@
 
             <fieldset class="gift-step">
                 <legend><span>5</span> Anything else? <em>(optional)</em></legend>
-                <textarea id="notes" class="gift-input" rows="3" maxlength="500" placeholder="Favourite colours, things to avoid, allergies…"></textarea>
+                <label class="gift-field">Explicit exclusions (comma-separated)<input id="exclusions" class="gift-input" maxlength="500" placeholder="e.g. coffee, roses"></label><p class="gift-hint">Allergies are not certified by this catalogue. We cannot guarantee allergen safety.</p><label><input type="checkbox" id="restrictCategories"> Only the selected gift categories</label><textarea id="notes" class="gift-input" rows="3" maxlength="500" placeholder="Favourite colours, things to avoid, allergies…"></textarea>
                 <small class="counter"><span id="notesCount">0</span>/500</small>
             </fieldset>
 
@@ -101,7 +101,7 @@
 
             <div class="gift-actions">
                 <button type="button" id="backBtn" class="gift-btn ghost"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back</button>
-                <button type="submit" id="findGiftBtn" class="gift-btn primary"><i class="fa-solid fa-gift" aria-hidden="true"></i> Find My Perfect Gift</button>
+                <button type="button" id="continueGiftBtn" class="gift-btn primary">Continue</button><button type="submit" id="findGiftBtn" class="gift-btn primary"><i class="fa-solid fa-gift" aria-hidden="true"></i> Find My Perfect Gift</button>
             </div>
         </form>
 
@@ -126,14 +126,14 @@
 
 
 
-<script src="../../js/eventbox-core.js?v=marketplace-guest-6"></script>
+<script src="../../js/eventbox-core.js?v=ai-phase4-2"></script>
 <script src="/Share/eventbox-categories.js?v=chocolate-3"></script>
 <script src="../../js/eventbox-marketplace.js?v=chocolate-1"></script>
 <script src="../../js/eventbox-transactions.js?v=marketplace-guest-6"></script>
-<script src="/Customer/customer.js/customer-commerce.js?v=chocolate-1"></script>
-<script src="../customer.js/customer-budget-preferences.js?v=ai-1-b2"></script>
-<script src="../../js/eventbox-brand.js?v=midnight-2"></script>
-</body>
+<script src="/Customer/customer.js/customer-commerce.js?v=ai-phase2-2"></script>
+<script src="../customer.js/customer-budget-preferences.js?v=phase5-1"></script>
+<script src="../../js/eventbox-brand.js?v=assistant-1"></script>
+<script src="/Customer/customer.js/customer-ai-language.js?v=phase4-2"></script></body>
 
 </html>
 

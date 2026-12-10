@@ -3,6 +3,7 @@ using EventBox.Web.Data;
 using EventBox.Web.Data.Entities;
 using EventBox.Web.Infrastructure;
 using EventBox.Web.Services;
+using EventBox.Web.Services.Ai;
 using EventBox.Web.Services.Sync;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -92,8 +93,9 @@ builder.Services.AddScoped<MarketplaceCartService>();
 builder.Services.Configure<EventBox.Web.Services.Payments.StripeOptions>(builder.Configuration.GetSection("Stripe"));
 builder.Services.AddHttpClient<EventBox.Web.Services.Payments.StripeGateway>(c => c.Timeout = TimeSpan.FromSeconds(30));
 builder.Services.AddScoped<EventBox.Web.Services.Payments.PaymentService>();
-builder.Services.Configure<EventBox.Web.Services.Ai.OllamaOptions>(builder.Configuration.GetSection("Ollama"));
-builder.Services.AddHttpClient<EventBox.Web.Services.Ai.OllamaClient>(c => c.Timeout = Timeout.InfiniteTimeSpan);
+// Central AI layer (configuration section "Ai", validated at startup). Features use IAiService, never Ollama directly.
+builder.Services.AddEloraAi(builder.Configuration);
+builder.Services.AddEloraAiTools(builder.Configuration); // Phase 6: read-only tools for controlled function calling (uses the marketplace services below)
 builder.Services.AddScoped<EventBox.Web.Services.Ai.GiftRecommendationService>();
 builder.Services.Configure<EventBox.Web.Services.EmailOptions>(builder.Configuration.GetSection("Email"));
 builder.Services.AddScoped<EventBox.Web.Services.EmailService>();

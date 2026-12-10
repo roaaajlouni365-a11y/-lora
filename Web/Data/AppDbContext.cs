@@ -14,6 +14,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : IdentityDbCo
     public DbSet<Product> Products => Set<Product>();
     public DbSet<ProductVariant> ProductVariants => Set<ProductVariant>();
     public DbSet<ProductImage> ProductImages => Set<ProductImage>();
+    public DbSet<ProductEmbedding> ProductEmbeddings => Set<ProductEmbedding>();
     public DbSet<InventoryMovement> InventoryMovements => Set<InventoryMovement>();
     public DbSet<CartItem> CartItems => Set<CartItem>();
     public DbSet<WishlistItem> WishlistItems => Set<WishlistItem>();
@@ -113,6 +114,13 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : IdentityDbCo
                 t.HasCheckConstraint("CK_Product_Stock", "[StockQuantity] >= 0");
             });
         });
+        b.Entity<ProductEmbedding>(e =>
+        {
+            e.HasIndex(x => x.ProductId).IsUnique();
+            // Restrict, like every FK here (products are archived, never hard-deleted); the embedding service removes rows itself.
+            e.HasOne(x => x.Product).WithOne().HasForeignKey<ProductEmbedding>(x => x.ProductId);
+        });
+
         b.Entity<ProductVariant>(e =>
         {
             e.HasIndex(v => new { v.ProductId, v.ClientId }).IsUnique();
