@@ -217,7 +217,7 @@ export function marbleAisle(scene,renderer,marble){
   lastPose.copy(pose);
   const width=Math.max(1,Math.min(640,Math.round(renderer.domElement.width*.44)));
   rt.setSize(width,Math.min(520,Math.max(1,Math.round(width/camera.aspect))));
-  mirror.position.copy(camera.position);mirror.position.y=.018-camera.position.y;
+  mirror.layers.enable(1);mirror.position.copy(camera.position);mirror.position.y=.018-camera.position.y;
   camera.getWorldDirection(direction);direction.y*=-1;
   mirror.up.set(0,-1,0);mirror.lookAt(direction.add(mirror.position));
   mirror.projectionMatrix.copy(camera.projectionMatrix);mirror.projectionMatrixInverse.copy(camera.projectionMatrixInverse);

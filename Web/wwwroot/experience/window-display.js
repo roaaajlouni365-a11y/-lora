@@ -18,7 +18,7 @@ function geometry(positions,index,{uv,color,normals}={}){
  return g;
 }
 // Surface from a function of two parameters in 0..1.
-function surface(nu,nv,at,color){
+export function surface(nu,nv,at,color){
  const p=[],uv=[],c=[],ix=[];
  for(let i=0;i<=nu;i++)for(let j=0;j<=nv;j++){
   const u=i/nu,v=j/nv;p.push(...at(u,v));uv.push(u,v);if(color)c.push(...color(u,v));
@@ -26,14 +26,14 @@ function surface(nu,nv,at,color){
  }
  return {p,uv,c,ix};
 }
-function join(parts){
+export function join(parts){
  const p=[],uv=[],c=[],ix=[];
  for(const s of parts){const o=p.length/3;for(const v of s.p)p.push(v);for(const v of s.uv)uv.push(v);for(const v of s.c)c.push(v);for(const v of s.ix)ix.push(v+o)}
  return geometry(p,ix,{uv,color:c.length?c:undefined});
 }
 
 // A garden rose: whorls of cupped petals, each overlapping the next, with reflexed rims.
-function rose(rng,open=1){
+export function rose(rng,open=1){
  const whorls=[[3,.11,.66,2.1,0],[4,.2,.68,1.35,0],[5,.31,.67,1.08,.02],[6,.44,.61,.9,.08],[6,.61,.48,.82,.19],[7,.82,.27,.72,.27]];
  const parts=[];
  whorls.slice(0,open?6:3).forEach(([n,r,h,w,curl],k)=>{
@@ -71,14 +71,14 @@ function hydrangea(rng,count=135){
  return join(parts);
 }
 // Leaf along +y with a folded midrib, a drooping tip and a scalloped margin.
-function leaf(width,fold,droop){
+export function leaf(width,fold,droop){
  return join([surface(4,9,(a,b)=>{
   const u=a*2-1,w=width*Math.pow(Math.sin(Math.PI*Math.pow(b,.78)),.86)*(1+.035*Math.sin(b*62));
   return [u*w,b,fold*Math.abs(u)*w-droop*b*b+.025*Math.sin(b*9+u*3)*Math.abs(u)];
  })]);
 }
 
-function leafMap(){
+export function leafMap(){
  const c=document.createElement('canvas');c.width=128;c.height=256;const x=c.getContext('2d');
  const g=x.createLinearGradient(0,0,128,0);g.addColorStop(0,'#d9d9cf');g.addColorStop(.5,'#ffffff');g.addColorStop(1,'#cfd2c4');
  x.fillStyle=g;x.fillRect(0,0,128,256);
@@ -90,7 +90,7 @@ function leafMap(){
  const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t;
 }
 // Fine data texture for brushed metal, board and pile.
-function grainMap(size,value,rx,ry){
+export function grainMap(size,value,rx,ry){
  const d=new Uint8Array(size*size*4);
  for(let y=0;y<size;y++)for(let x=0;x<size;x++){const i=(y*size+x)*4;d[i]=d[i+1]=d[i+2]=255*Math.max(0,Math.min(1,value(x,y)));d[i+3]=255}
  const t=new T.DataTexture(d,size,size);t.wrapS=t.wrapT=T.RepeatWrapping;t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;

@@ -1,7 +1,7 @@
-import {furnish,marbleAisle} from './interior.js?v=5';
+import {furnish,marbleAisle} from './interior.js?v=6';
 import {mountSign,skyLit,limestone,ashlar} from './facade.js?v=display2';
-import {createWindows} from './window-display.js?v=3';
-import {createAtelier} from './atelier.js?v=salon';
+import {createWindows} from './window-display.js?v=4';
+import {createAtelier,GIFT} from './atelier.js?v=gift8';
 import {collections} from './collections.js?v=salon3';
 import * as T from '/Share/vendor/three-0.160.0.module.js';
 window.eloraTourStarted=true;
@@ -41,6 +41,8 @@ try{
 
 renderer=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.shadowMap.enabled=true;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.03;host.append(renderer.domElement);
+// Only the glass refraction pass asks for this size; at half resolution it costs a quarter.
+renderer.getDrawingBufferSize=v=>v.set(renderer.domElement.width/2,renderer.domElement.height/2).floor().max(new T.Vector2(1,1));
 scene=new T.Scene();scene.background=new T.Color(0x73503b);scene.fog=new T.FogExp2(0x73503b,.009);
 camera=new T.PerspectiveCamera(48,1,.05,65);
 const cream=0xe8cfc0, rose=0xc58d91, wine=0x80514f, gold=0xd4af70, wood=0x573022, green=0x536044;
@@ -144,8 +146,9 @@ const {kit,p:products}=collections({scene,walnut,marble});
 const windows=createWindows({scene,kit,marble,stone,masonry,limestone:sandstone,glow});
 const flutedWood=furnish(scene,kit,products,walnut,marble,backWall,glow);
 const reflectFloor=marbleAisle(scene,renderer,marble);
-scene.add(new T.HemisphereLight(0xffe2bf,0x9f6d60,1.4));
+const ambient=new T.HemisphereLight(0xffe2bf,0x9f6d60,1.4);scene.add(ambient);
 let sun=new T.DirectionalLight(0xffead8,2.04);sun.position.set(3.1,9,22);sun.target.position.set(0,2,11);scene.add(sun.target);sun.castShadow=true;sun.shadow.mapSize.setScalar(innerWidth<640?1024:2048);sun.shadow.normalBias=.014;sun.shadow.bias=-.00009;sun.shadow.radius=2;sun.shadow.camera.left=-9;sun.shadow.camera.right=9;sun.shadow.camera.top=9;sun.shadow.camera.bottom=-9;scene.add(sun);
+sun.shadow.autoUpdate=false;let settled=false;
 for(const [x,z] of [[0,-4.8]]){
  const light=new T.PointLight(0xffd6ac,x===0?12:9,4.6);light.position.set(x,3.14,z);scene.add(light);
 }
@@ -177,6 +180,37 @@ for(const y of [1.23,2.01])box(gold,-s*1.84,y,.07,.06,.06,.16,d,.45);
 let glass=new T.Mesh(new T.PlaneGeometry(1.95,3.8),new T.MeshPhysicalMaterial({color:0xe7bb89,transparent:true,opacity:.19,roughness:.14,metalness:.26,envMapIntensity:1.35,depthWrite:false,side:T.DoubleSide}));d.add(glass);glass.position.set(-s,2,0);
 }
 const atelier=createAtelier(scene,walnut,marble,smooth,flutedWood);
+scene.traverse(o=>{if(o.isLight)o.layers.enableAll()});camera.layers.enable(GIFT);
+// Final reveal: the room is drawn to a texture and softened by lens blur, the table stays sharp.
+const daylit=new T.Color(0xfff1e6),bounced=new T.Color(0xc0a497);
+const room=new T.WebGLRenderTarget(2,2,{type:T.HalfFloatType,samples:4,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter});
+const lens=new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:{room:{value:room.texture},blur:{value:0},aspect:{value:1}},
+ vertexShader:'varying vec2 at;void main(){at=uv;gl_Position=vec4(position.xy,0.,1.);}',
+ fragmentShader:`varying vec2 at;uniform sampler2D room;uniform float blur,aspect;
+ void main(){
+  vec3 sum=vec3(0.);float n=0.;
+  for(int i=0;i<24;i++){
+   float t=float(i)*2.39996,r=sqrt(float(i)/24.);
+   vec3 c=textureLod(room,at+vec2(cos(t),sin(t)*aspect)*r*blur*.0085,blur*2.2).rgb;
+   float k=1.+min(3.,dot(c,vec3(.33)));sum+=c*k;n+=k;
+  }
+  gl_FragColor=vec4(sum/n,1.);
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+ }`});
+const lensScene=new T.Scene();const pane=new T.Mesh(new T.PlaneGeometry(2,2),lens);pane.frustumCulled=false;lensScene.add(pane);
+function shoot(blur){
+ if(blur<=0){renderer.render(scene,camera);return}
+ const fresh=renderer.shadowMap.needsUpdate,back=scene.background,{width,height}=renderer.domElement;
+ if(sun.shadow.needsUpdate)renderer.render(scene,camera);
+ room.setSize(width,height);lens.uniforms.blur.value=blur;lens.uniforms.aspect.value=camera.aspect;
+ renderer.shadowMap.needsUpdate=false;camera.layers.disable(GIFT);
+ renderer.setRenderTarget(room);renderer.render(scene,camera);renderer.setRenderTarget(null);
+ renderer.render(lensScene,frontCam);
+ renderer.shadowMap.needsUpdate=fresh;camera.layers.set(GIFT);scene.background=null;renderer.autoClear=false;
+ renderer.render(scene,camera);
+ renderer.autoClear=true;scene.background=back;camera.layers.set(0);camera.layers.enable(GIFT);
+}
 const tableLights=scene.children.filter(o=>o.isPointLight&&o.position.z<0&&Math.abs(o.position.z+5)<2).map(o=>[o,o.intensity]);
 const upAxis=new T.Vector3(0,1,0),pivot=new T.Vector3(0,0,-5);
 // Render the out-of-focus foreground in isolation, only on resize.
@@ -215,15 +249,15 @@ const keys=[
  [.35,-.77,2.62,-1.17,0,1.79,-5],
  [.4,-1.59,3.01,-2.21,0,1.83,-5],
  [.45,-1.07,4.08,-3.13,0,1.6,-5],
- [.496,-.48,4.99,-4.16,0,1.51,-5],
- [.599,-.4,4.94,-4.3,0,1.51,-5],
- [.65,-.48,4.99,-4.16,0,1.51,-5],
- [.699,-.84,4.58,-3.53,0,1.55,-5],
- [.75,-.7,4.85,-3.78,0,1.53,-5],
- [.8,-.77,4.68,-3.65,0,1.53,-5],
- [.85,-1.12,2.99,-1.87,0,1.85,-5],
- [.94,-1.43,2.67,-1.84,0,1.93,-5],
- [1,-1.43,2.67,-1.84,0,1.93,-5]];
+ // Overhead, slightly angled, while the box is dressed; lower once the lid is on.
+ [.496,-.63,4.4,-3.84,.02,1.53,-4.97],
+ [.6,-.58,4.36,-3.88,.02,1.53,-4.97],
+ [.7,-.63,4.4,-3.84,.02,1.53,-4.97],
+ [.752,-.66,4.34,-3.78,.02,1.53,-4.97],
+ [.8,-.92,4.16,-3.1,0,1.62,-5],
+ [.89,-1.72,3.5,-3.02,-.02,1.74,-5],
+ [.945,-2.36,3.2,-3.36,-.04,1.62,-5],
+ [1,-2.36,3.2,-3.36,-.04,1.62,-5]];
 const n=keys.findIndex(k=>k[0]>=p && k[0]>0),a=keys[n-1],b=keys[n];
 // Monotone cubic interpolation keeps velocity continuous without overshooting the doors.
 const span=b[0]-a[0],t=(p-a[0])/span;
@@ -240,12 +274,16 @@ const galleryFov=Math.min(78,T.MathUtils.radToDeg(2*Math.atan(Math.max(.4,.66/ca
 camera.fov=T.MathUtils.lerp(48,galleryFov,gallery);camera.fov+=10*smooth((p-.227)/.033)*(1-smooth((p-.277)/.031));
 const framing=smooth((p-.323)/.077);
 camera.fov+=Math.max(0,Math.min(29,62/camera.aspect-43))*smooth((p-.067)/.029)*(1-smooth((p-.106)/.02));
-camera.fov=T.MathUtils.lerp(camera.fov,Math.max(47-8*smooth((p-.43)/.06)*(1-smooth((p-.69)/.06)),2*T.MathUtils.radToDeg(Math.atan(.41/camera.aspect))),framing);
+camera.fov=T.MathUtils.lerp(camera.fov,Math.max(47-8*smooth((p-.43)/.06)*(1-smooth((p-.69)/.06))-10*smooth((p-.8)/.13),2*T.MathUtils.radToDeg(Math.atan(.41/camera.aspect))),framing);
 camera.updateProjectionMatrix();
 camera.position.set(...v.slice(1,4)).sub(pivot).applyAxisAngle(upAxis,-.51*framing).add(pivot);camera.lookAt(...v.slice(4));
+const portrait=smooth((p-.8)/.12);
+ambient.intensity=1.4*(1-.34*framing)+.35*portrait;ambient.color.set(0xffe2bf).lerp(daylit,portrait*.8);ambient.groundColor.set(0x9f6d60).lerp(bounced,portrait*.8);
 for(const [light,base] of tableLights)light.intensity=base*(1-.88*framing);
 atelier.update(p);
-renderer.shadowMap.needsUpdate=p<.082||p>.34||renderer.shadowMap.needsUpdate;reflectFloor(camera,p);renderer.render(scene,camera);
+// Daylight is still once the doors are open, so only the table lamp redraws its shadows.
+if(renderer.shadowMap.needsUpdate||p<.082)sun.shadow.needsUpdate=true;
+renderer.shadowMap.needsUpdate=p<.082||(p>.34&&p<.9)||renderer.shadowMap.needsUpdate||p>=.9&&!settled;settled=p>=.9;reflectFloor(camera,p);atelier.reflect(renderer,camera,p);shoot(smooth((p-.875)/.06));
 };
 }catch(e){console.error(e);fallback()}
 
@@ -254,7 +292,7 @@ const chapters=[
 [.10,'02 / EXPLORE','The boutique','Discover gifts, flowers and little luxuries.'],
 [.35,'03 / THE WRAPPING TABLE','A gift begins','Every detail has a place.'],
 [.45,'04 / GIFT ASSEMBLY','Made with care','Scroll to place each thoughtful detail.'],
-[.85,'05 / THE REVEAL','Beautifully wrapped','A finished gift, ready for its moment.'],
+[.89,'05 / THE REVEAL','Beautifully wrapped','A finished gift, ready for its moment.'],
 [.95,'ELORA','Every Gift Tells a Story.','Thoughtfully chosen. Beautifully wrapped.']
 ];
 const title=document.querySelector('#headline'),desc=document.querySelector('#description'),chapter=document.querySelector('#chapter'),bar=document.querySelector('.progress'),fill=bar.querySelector('i'),advance=document.querySelector('#advance'),explore=document.querySelector('.explore'),label=document.querySelector('#scroll-label'),count=document.querySelector('#count');
@@ -267,7 +305,7 @@ rendered=p;stage.style.setProperty('--welcome',1-smooth(p/.045));
 if(!stage.classList.contains('is-fallback'))update();
 else stage.querySelector('.fallback').style.backgroundPosition=(50+Math.sin(p*6)*8)+'% center';
 let index=0;chapters.forEach((c,i)=>{if(p>=c[0])index=i});
-const steps=['Tissue Paper','The Candle','Chocolates','The Flowers','A Personal Touch','Beautifully Packed','The Finishing Touch','ELORA Signature'];
+const steps=['The Gift Box','The Foundation','The Fragrance','The Candle','The Flowers','A Personal Touch','Beautifully Packed','ELORA Signature'];
 const step=Math.min(7,Math.floor((p-.45)*20+1e-7));
 const section=p<.112?'The boutique':p<.15?'Personalized gifts':p<.186?'Premium gifts':p<.219?'Fresh flowers':p<.27?'Fine fragrances':p<.302?'Gifts & candles':'Fine chocolates';
 const state=index===3?steps[step]:index===1?section:index;
@@ -276,7 +314,7 @@ fill.style.width=(p*100)+'%';bar.setAttribute('aria-valuenow',String(Math.round(
 }
 if(p!==target&&!raf)raf=requestAnimationFrame(frame);
 }
-advance.addEventListener('click',()=>{const {start,length}=scrollRange();viewport.scrollTo({top:start+([.102,.132,.168,.204,.254,.286,.318,.35,.499,.549,.599,.649,.699,.749,.799,.849,.88,.95,1].find(stop=>stop>target+.002)??1)*length,behavior:motion.matches?'instant':'smooth'});});
+advance.addEventListener('click',()=>{const {start,length}=scrollRange();viewport.scrollTo({top:start+([.102,.132,.168,.204,.254,.286,.318,.35,.499,.549,.599,.649,.699,.749,.799,.845,.889,.945,1].find(stop=>stop>target+.002)??1)*length,behavior:motion.matches?'instant':'smooth'});});
 document.querySelectorAll('[data-exit],.wordmark').forEach(a=>a.addEventListener('click',()=>{document.cookie='elora.intro.seen=1; Path=/; Max-Age=31536000; SameSite=Lax';}));
 viewport.addEventListener('scroll',read,{passive:true});addEventListener('resize',()=>{rendered=-1;read()});read();
 // Keep the still of the storefront until the live scene is textured, then cross-fade.

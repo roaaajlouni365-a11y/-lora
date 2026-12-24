@@ -8,7 +8,7 @@ Visit /experience to replay the introduction. The root redirects first-time visi
 - Boutique shell: replace procedural walls, floor, lighting and doors with a coordinated GLB interior.
 - Shelf merchandise: see "Shelving and collections" below for the models still missing.
 - Preparation table: replace the procedural table with a matching GLB.
-- Gift assembly: replace the box, tissue, candle, chocolates, bouquet, greeting card, lid and ribbon with individually pivoted GLB assets. Preserve the item groups and scroll timing.
+- Gift assembly: see "Gift assembly" below for the models and textures still missing.
 - Add approved ELORA artwork and material textures to the packaging and card.
 
 The prototype uses the locally bundled Three.js module and a normalized native scroll timeline. Reduced motion disables scroll smoothing. Browsers without WebGL use the cupboard still. The facade and interior share one scene.
@@ -45,3 +45,17 @@ All merchandise is modelled in code; no GLB/GLTF product models or scanned produ
 All of it is modelled in code. Still missing for a photographic result: GLB scans of garden roses, hydrangea, eucalyptus and rose foliage; a cloth-simulated satin bow; a draped velvet curtain; and scanned satin, velvet and brushed-brass textures.
 
 `facade-wide.jpg` and `facade-tall.jpg` are stills of the opening view shown while the scene loads. Recapture them, and bump their `?v=`, whenever the storefront changes.
+
+## Gift assembly
+
+`gift-assembly.js` builds the box and everything in it; `atelier.js` keeps the wrapping table, its props and the lamp. One lid and one box serve all eight stages, each .05 of scroll from .45 (the last runs .80 to .89): The Gift Box, The Foundation, The Fragrance, The Candle, The Flowers, A Personal Touch, Beautifully Packed, ELORA Signature. Every pose is a pure function of progress, so scrolling back reverses it.
+
+- The crinkle paper is 748 instanced strands. Each works out at start-up how it yields to the products (nudged aside or pressed flat), so change `rests` whenever a product moves.
+- Everything must stay below the rim (H = .56) or the lid will cut through it.
+- The perfume and candle glass use physical transmission, which redraws the scene once more. `boutique.js` halves the size of that pass, and daylight shadows are frozen once the doors are open.
+- The exterior of the box carries no lettering or symbols.
+- The ribbon is one gesture (`tieRibbon`): two half wraps across, two along, then each end feeds a loop and a tail through the crossing and the knot winds around it. Each piece is a closed strip of cloth with thickness, reshaped in place; nothing is swapped.
+- In the reveal `boutique.js` draws the room to a texture and blurs it, then draws the table sharp on top. The table lives on layer `GIFT`; new lights need every layer enabled, new cameras need `GIFT` enabled.
+- The marble reflects only layer `GIFT`, at reduced size, from .79 onward.
+
+All of it is modelled in code. Still missing for a photographic result: GLB models of a garden rose, baby's breath, a perfume bottle with atomiser and a lidded candle jar; a cloth-simulated satin bow; and scanned textures for rigid cardboard, textured label stock, crinkle paper, brushed champagne brass, satin and candle wax.
