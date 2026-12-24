@@ -187,7 +187,7 @@ foreach(var type in new[]{"coordinator","photographer","activity"}){
     Check((await Apply(type,"eb.bookings",new(new JsonObject {["id"]=id,["bookingAction"]="SendQuote",["quotePrice"]=55,["quoteTerms"]="Fixture scope"}))).ok,type+" sends offer");
     var b=await Booking(id);var quote=b["quote"]!["id"]!.ToString();
     await SetExpiry(type,false);
-    Check(!(await Services(null)).OfType<JsonObject>().Any(s=>s["id"]!.ToString()=="service-"+type),type+" expired service hidden");
+    Check((await Services(null)).OfType<JsonObject>().Any(s=>s["id"]!.ToString()=="service-"+type&&s["bookingAvailable"]!.GetValue<bool>()==false),type+" expired service shown as not bookable");
     Check((await Services(type)).Count>0,type+" owner retains services");
     Check((await Booking(id))["subscriptionPaused"]!.GetValue<bool>(),type+" pending customer sees paused state");
     request["id"]="blocked-"+Guid.NewGuid().ToString("N");

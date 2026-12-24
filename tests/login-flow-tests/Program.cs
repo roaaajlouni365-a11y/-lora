@@ -297,9 +297,11 @@ try {
             logout.Headers.Add("X-XSRF-TOKEN",Uri.UnescapeDataString(fixtureCookies[client].GetCookies(client.BaseAddress!)["XSRF-TOKEN-"+prefix]!.Value));
             Check((await client.SendAsync(logout)).IsSuccessStatusCode,"same browser logout " + id);
         }
-        foreach(var path in new[]{"/EventCoordinator/coordinator.html/coordinator-login.html","/shopOwner/shopowner.html/shopowner-login.html"}) {
-            var response = await client.GetAsync(path);
-            Check(response.Headers.Location?.ToString() == "/Customer/customer.html/customer-login.html", "shared login alias " + path);
+        foreach(var (path,role) in new[]{("/EventCoordinator/coordinator.html/coordinator-login.html","EventCoordinator"),("/shopOwner/shopowner.html/shopowner-login.html","ShopOwner")}) {
+            // The older address redirects to the current one, which opens the shared login for that role.
+            var current = await client.GetAsync(path);
+            var response = await client.GetAsync(current.Headers.Location);
+            Check(response.Headers.Location?.ToString() == "/Customer/customer-login?role=" + role, "shared login alias " + path);
         }
         Console.WriteLine($"RESULT {passes} passed, {failures} failed");
         if(failures>0) Environment.ExitCode=1;
@@ -314,7 +316,7 @@ try {
         Check(headers.Contains("httponly",StringComparison.OrdinalIgnoreCase)&&headers.Contains("samesite=lax",StringComparison.OrdinalIgnoreCase),"authentication cookie flags "+id);
         Check(headers.Contains("expires=",StringComparison.OrdinalIgnoreCase),"remember-me persists cookie "+id);
         var prefix=role=="ShopOwner"?"shopOwner":role;var dashboard=role=="ShopOwner"?"shopowner-dashboard":role=="Admin"?"admin-dashboard":"coordinator-dashboard";var folder=role=="ShopOwner"?"shopowner":role=="Admin"?"admin":"coordinator";
-        var page=await client.GetAsync($"/{prefix}/{folder}.html/{dashboard}.html");
+        var page=await client.GetAsync($"/{prefix}/{dashboard}");
         if(id.StartsWith("pending"))Check(page.StatusCode==HttpStatusCode.Redirect&&page.Headers.Location!.ToString().Contains("pending-approval"),"pending direct URL redirects "+id);
         else if(id=="incomplete-shop")Check(page.StatusCode==HttpStatusCode.Redirect&&page.Headers.Location!.ToString().Contains("onboarding"),"incomplete shop direct URL onboarding");
         else Check(page.IsSuccessStatusCode,"approved dashboard opens "+id);

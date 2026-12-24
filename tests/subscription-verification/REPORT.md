@@ -10,7 +10,7 @@ Verification used a fresh SQL Server catalog named with the EloraSubscriptionTes
 | Photographer booking lifecycle | PASS browser and SQL integration | Same sequence, with expiry inserted after confirmation and completion still succeeding |
 | Activity/workshop booking lifecycle | PASS browser and SQL integration | Participant selection, request, offer, acceptance, start, completion |
 | Expired subscriptions block requests, offers and confirmation | PASS SQL integration for all three subtypes | Actual production sync handlers with transactional database writes and rejected responses |
-| Expired subscriptions hide public services | PASS SQL integration for all three subtypes | Public service projection excludes expired provider while owner projection preserves data |
+| Expired subscriptions stop bookings on public services | PASS SQL integration for all three subtypes | Public service stays listed with bookingAvailable=false while owner projection preserves data |
 | Expired publishing blocked, draft editing permitted | PASS SQL integration for all three subtypes | Inactive to Active transition rejected, Draft edit saved |
 | Confirmed bookings remain executable after expiry | PASS SQL integration all three, browser photographer | Confirmed to In Progress to Completed while subscription was expired |
 | Pending requests paused and preserved | PASS SQL integration all three | Projected subscriptionPaused flag and confirmation rejection, followed by acceptance after renewal |
