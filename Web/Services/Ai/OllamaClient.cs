@@ -68,6 +68,8 @@ public sealed class OllamaClient(HttpClient http, IOptions<AiOptions> options, I
             ["messages"] = new JsonArray(r.Messages.Select(m => (JsonNode)new JsonObject { ["role"] = m.Role, ["content"] = m.Content }).ToArray())
         };
         if (r.Format != null) body["format"] = r.Format.DeepClone();
+        if (r.Model.StartsWith("qwen3", StringComparison.OrdinalIgnoreCase) ||
+            r.Model.StartsWith("elora-qwen", StringComparison.OrdinalIgnoreCase)) body["think"] = false;
         using var limit = CancellationTokenSource.CreateLinkedTokenSource(ct); limit.CancelAfter(r.Timeout);
         try
         {

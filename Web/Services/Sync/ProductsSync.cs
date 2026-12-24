@@ -227,9 +227,17 @@ public sealed class ProductsSync : ISyncHandler
         p.UpdatedAt = DateTime.UtcNow;
 
         // Images (replaceable: they are presentation data, not history).
-        var urls = (r["images"] as JsonArray)?.Select(n => n?.GetValueKind() == System.Text.Json.JsonValueKind.String ? n.GetValue<string>() : (n as JsonObject)?.Str("url", ProductImageProcessor.MaxDataUrlLength + 1) ?? (n as JsonObject)?.Str("src", ProductImageProcessor.MaxDataUrlLength + 1)).Where(u => !string.IsNullOrWhiteSpace(u)).ToList() ?? [];
-        SyncHelpers.Require(urls.Count <= Math.Max(8, p.Images.Count), "Use at most eight product images.");
+        SyncHelpers.Require(!r.ContainsKey("images") || r["images"] is JsonArray, "Product images must be a list.");
+        var urls = r["images"] is JsonArray suppliedImages
+            ? suppliedImages.Select(n => n?.GetValueKind() == System.Text.Json.JsonValueKind.String ? n.GetValue<string>() : (n as JsonObject)?.Str("url", ProductImageProcessor.MaxDataUrlLength + 1) ?? (n as JsonObject)?.Str("src", ProductImageProcessor.MaxDataUrlLength + 1)).Where(u => !string.IsNullOrWhiteSpace(u)).ToList()
+            : p.Images.OrderBy(i => i.SortOrder).Select(i => (string?)i.Url).ToList();
+        // Six distinct photos including the cover. Historical larger galleries remain editable.
+        var previousCount = previousImages.Count;
+        SyncHelpers.Require(urls.Count <= Math.Max(6, p.Images.Count), "Use at most six product images.");
+        SyncHelpers.Require(urls.Append(p.ImageUrl).Where(u => !string.IsNullOrWhiteSpace(u)).Distinct().Count() <= Math.Max(6, previousCount), "Use at most six product images including the main photo.");
         urls = urls.Select(u => NormalizeImage(u)).ToList();
+        urls = urls.Where(u => !string.IsNullOrWhiteSpace(u)).Distinct().ToList();
+        if (string.IsNullOrWhiteSpace(p.ImageUrl) && urls.Count > 0) p.ImageUrl = urls[0];
         if (r.ContainsKey("images")) r["images"] = new JsonArray(urls.Select(u => (JsonNode?)JsonValue.Create(u)).ToArray());
         var currentUrls = p.Images.OrderBy(i => i.SortOrder).Select(i => i.Url).ToList();
         if (!urls.SequenceEqual(currentUrls))

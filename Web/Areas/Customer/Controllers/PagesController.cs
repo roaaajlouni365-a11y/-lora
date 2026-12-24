@@ -14,8 +14,14 @@ public sealed class PagesController(ICompositeViewEngine views) : AreaPagesContr
     [HttpGet("/Customer/customer.html/{page}.html")]
     public IActionResult Show(string page)
     {
+        var serviceCategory = Request.Query["category"].ToString();
+        var services = new[] { "Events", "Photography", "Venues", "Activities" };
+        var serviceLink = services.Contains(serviceCategory, StringComparer.OrdinalIgnoreCase);
         if (string.Equals(page, "customer-category-products", StringComparison.OrdinalIgnoreCase))
-            return LocalRedirect("/Customer/customer.html/customer-categories.html" + Request.QueryString);
+            return LocalRedirect("/Customer/customer.html/" + (serviceLink ? "customer-services.html" : "customer-categories.html") + Request.QueryString);
+
+        if (string.Equals(page, "customer-categories", StringComparison.OrdinalIgnoreCase) && serviceLink)
+            return LocalRedirect("/Customer/customer.html/customer-services.html" + Request.QueryString);
 
         if (string.Equals(page, "customer-order-details", StringComparison.OrdinalIgnoreCase))
             return LocalRedirect("/Customer/customer.html/customer-order-tracking.html" + Request.QueryString);

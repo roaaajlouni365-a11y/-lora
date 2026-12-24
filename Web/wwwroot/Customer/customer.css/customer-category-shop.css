@@ -22,3 +22,11 @@ body.el-category-shop{--fl-wine:#700b12;--fl-ink:#321c1c;--fl-line:#e5d2ca;--fl-
 }
 
 .el-category-icon{width:32px;height:32px;flex:none}.el-category-shop .fl-image-button{display:block}.el-category-shop .fl-image-button img{display:block}@media(max-width:600px){.el-category-icon{width:27px;height:27px}}
+
+/* Keep coordinator CTA readable against shared link/theme overrides. */
+html:not(.eb-dark) body.el-category-shop .fl-detail-copy a.fl-service-cta,
+html:not(.eb-dark) body.el-category-shop .fl-detail-copy a.fl-service-cta span{color:#fff8f0!important;-webkit-text-fill-color:#fff8f0!important}
+html:not(.eb-dark) body.el-category-shop .fl-detail-copy a.fl-service-cta{background:#700b12!important;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600;opacity:1}
+html.eb-dark body.el-category-shop .fl-detail-copy a.fl-service-cta,
+html.eb-dark body.el-category-shop .fl-detail-copy a.fl-service-cta span{color:var(--dark-on-gold,#18202b)!important;-webkit-text-fill-color:var(--dark-on-gold,#18202b)!important}
+html.eb-dark body.el-category-shop .fl-detail-copy a.fl-service-cta{background:var(--dark-gold,#e8c9a5)!important}

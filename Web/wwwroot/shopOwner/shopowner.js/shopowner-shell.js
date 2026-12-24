@@ -2,11 +2,101 @@
 document.addEventListener('DOMContentLoaded', function () {
   const sidebar = document.querySelector('.sidebar');
   if (!sidebar) return;
+  const middle = document.querySelector('.dashboard-middle-grid');
+  const revenue = middle?.querySelector('.revenue-panel');
+  const recent = document.querySelector('.recent-orders-panel');
+  const right = middle?.querySelector('.dashboard-right-stack');
+  const orderStatus = document.querySelector('.order-status-panel');
+  if (middle && revenue && recent && right && orderStatus) {
+    const topProducts = right.querySelector('.top-products-panel');
+    const delivery = right.querySelector('.gauge-panel');
+    const bottom = document.querySelector('.dashboard-bottom-grid');
+    if (topProducts && delivery && bottom) {
+      middle.append(revenue, topProducts); bottom.append(recent, delivery, orderStatus); right.remove();
+      document.querySelector('.shop-dashboard-main')?.classList.add('owner-dashboard-approved');
+      const theme = document.createElement('link'); theme.rel = 'stylesheet';
+      theme.href = '/shopOwner/shopowner.css/shopowner-dashboard-approved.css?v=1'; document.head.append(theme);
+    }
+  }
+  const inbox = document.querySelector('.messages-layout');
+  if (inbox) {
+    const style = document.createElement('link'); style.rel = 'stylesheet';
+    style.href = '/shopOwner/shopowner.css/shopowner-inbox-design.css?v=1'; document.head.append(style);
+    const panel = inbox.querySelector('.conversations-panel');
+    const search = document.getElementById('conversationSearch');
+    const ar = document.documentElement.lang.startsWith('ar');
+    const tools = document.createElement('div'); tools.className = 'owner-inbox-tools';
+    const list = document.createElement('button'); list.type = 'button';
+    list.innerHTML = '<i class="fa-solid fa-list" aria-hidden="true"></i>';
+    list.setAttribute('aria-label', ar ? 'عرض قائمة المحادثات' : 'Toggle conversation list');
+    list.setAttribute('aria-expanded', 'true');
+    const find = document.createElement('button'); find.type = 'button';
+    find.innerHTML = '<i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>';
+    find.setAttribute('aria-label', ar ? 'البحث في المحادثات' : 'Search conversations');
+    const compact = value => {inbox.classList.toggle('owner-inbox-compact', value);list.setAttribute('aria-expanded', String(!value));};
+    list.addEventListener('click', () => compact(!inbox.classList.contains('owner-inbox-compact')));
+    find.addEventListener('click', () => {compact(false);search?.focus();});
+    tools.append(list, find); panel?.prepend(tools);
+    const placeSupport = () => {
+      const support = document.getElementById('eloraTeamMessages');
+      if (!support || !panel) return false;
+      const footer = document.createElement('div'); footer.className = 'owner-inbox-support';
+      panel.append(footer); footer.append(support); return true;
+    };
+    if (!placeSupport()) {
+      const supportObserver = new MutationObserver(() => {if (placeSupport()) supportObserver.disconnect();});
+      supportObserver.observe(document.body, {childList:true,subtree:true});
+    }
+    document.getElementById('conversationList')?.addEventListener('click', event => {
+      if (event.target.closest('.conversation-item') && document.getElementById('chatContent')?.classList.contains('show')) compact(true);
+    });
+    const send = document.getElementById('sendMessageBtn');
+    if (send) {const label = document.createElement('span');label.textContent = ar ? 'إرسال' : 'Send';send.append(label);}
+  }
+  // Keep the dashboard action in the title row, outside the old clipped top bar.
+  const welcome = document.querySelector('.dashboard-welcome');
+  const addProduct = document.querySelector('.dashboard-add-product, .dashboard-topbar .topbar-new');
+  if (welcome && addProduct) {
+    addProduct.classList.remove('topbar-new');
+    addProduct.classList.add('btn', 'add-product-btn', 'dashboard-add-product');
+    addProduct.replaceChildren();
+    const icon = document.createElement('i'); icon.className = 'fa-solid fa-plus'; icon.setAttribute('aria-hidden', 'true');
+    const text = document.createElement('span');
+    text.textContent = document.documentElement.lang.startsWith('ar') ? 'إضافة منتج' : 'Add product';
+    addProduct.append(icon, text); welcome.append(addProduct);
+  }
+
+  // One consistent primary creation action, retaining the original link or button and its listeners.
+  const creationAction = document.querySelector('.products-header .add-product-btn, .dashboard-add-product, .dashboard-topbar .topbar-new, .categories-page-header .add-category-btn, .page-header a[href="shopowner-add-product.html"], #addServiceBtn, #addPackageBtn');
+  if (creationAction && !document.documentElement.classList.contains('eb-in-popup')) {
+    const ar = document.documentElement.lang.startsWith('ar');
+    const kind = creationAction.id === 'addServiceBtn' ? 'service' : creationAction.id === 'addPackageBtn' ? 'package' : 'product';
+    const label = ar ? ({product:'إضافة منتج',service:'إضافة خدمة',package:'إضافة باقة'})[kind] : 'Add ' + kind;
+    creationAction.classList.add('owner-page-add');
+    creationAction.classList.remove('topbar-new', 'products-header-add-icon', 'dashboard-add-product');
+    creationAction.setAttribute('aria-label', label); creationAction.title = label;
+    creationAction.innerHTML = '<i class="fa-solid fa-plus" aria-hidden="true"></i>';
+    const caption = document.createElement('span'); caption.textContent = label;
+    creationAction.append(caption);
+    document.body.append(creationAction);
+    const alignHeader = () => {
+      const profile = document.querySelector('.so-header');
+      if (!profile) return false;
+      const group = document.createElement('div'); group.className = 'owner-header-actions';
+      document.body.append(group); group.append(creationAction, profile);
+      return true;
+    };
+    if (!alignHeader()) {
+      const observer = new MutationObserver(() => {if (alignHeader()) observer.disconnect();});
+      observer.observe(document.body, {childList:true,subtree:true});
+    }
+  }
 
   const nav = sidebar.querySelector('.sidebar-menu, .sidebar-nav, nav');
   if (nav) {
     const items = [
       ['shopowner-dashboard.html', 'Dashboard', 'fa-solid fa-house'],
+      ['shopowner-ai-studio.html', 'AI Studio', 'fa-solid fa-wand-magic-sparkles'],
       ['shopowner-products.html', 'Products', 'fa-solid fa-box'],
       ['shopowner-inventory.html', 'Inventory', 'fa-solid fa-warehouse'],
       ['shopowner-categories.html', 'Categories', 'fa-solid fa-layer-group'],
@@ -19,7 +109,7 @@ document.addEventListener('DOMContentLoaded', function () {
     ];
     const owner=window.EventBoxAuth?.current();
     if(owner?.role==='ShopOwner'&&owner.accountApprovalStatus==='Approved'&&Array.isArray(owner.offerings)&&owner.offerings.includes('Services'))items.splice(4,0,['shopowner-services.html','Shop Services','fa-solid fa-concierge-bell']);
-    const page = new URLSearchParams(location.search).get('page') || location.pathname.split('/').pop().toLowerCase();
+    const page = new URLSearchParams(location.search).get('page') || ((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname).split('/').pop().toLowerCase();
     const activePage = ({
       'shopowner-add-product.html': 'shopowner-products.html',
       'shopowner-product-details.html': 'shopowner-products.html',
@@ -105,6 +195,47 @@ document.addEventListener('DOMContentLoaded', function () {
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape') close();
   });
+});
+
+/* Desktop rail preference stays in the browser, outside server-synced business data. */
+document.addEventListener('DOMContentLoaded', function () {
+  const side = document.querySelector('body.shopowner-shell .sidebar');
+  if (!side || side.querySelector('.owner-collapse-toggle')) return;
+  const nav = side.querySelector('nav');
+  if (!nav) return;
+  nav.id = 'owner-sidebar-navigation';
+  const logout = side.querySelector('.logout-btn');
+  if (logout) {
+    logout.setAttribute('aria-label', document.documentElement.lang.startsWith('ar') ? 'تسجيل الخروج' : 'Log out');
+    if (!logout.querySelector('i')) {
+      const icon = document.createElement('i');
+      icon.className = 'fa-solid fa-arrow-right-from-bracket'; icon.setAttribute('aria-hidden', 'true');
+      logout.prepend(icon);
+    }
+  }
+  const button = document.createElement('button');
+  button.type = 'button'; button.className = 'owner-collapse-toggle';
+  button.setAttribute('aria-controls', nav.id);
+  button.innerHTML = '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
+  side.prepend(button);
+  let collapsed = false;
+  try { collapsed = localStorage.getItem('eb.ui.ownerSidebarCollapsed') === 'true'; } catch (_) {}
+  function apply() {
+    document.body.classList.toggle('owner-sidebar-collapsed', collapsed);
+    button.setAttribute('aria-expanded', String(!collapsed));
+    const ar = document.documentElement.lang.startsWith('ar');
+    const text = ar ? (collapsed ? 'فتح القائمة الجانبية' : 'طي القائمة الجانبية') : (collapsed ? 'Expand sidebar' : 'Collapse sidebar');
+    button.setAttribute('aria-label', text); button.title = text;
+    nav.querySelectorAll('a').forEach(link => {
+      const label = link.querySelector('span')?.textContent.trim();
+      if (label) { link.setAttribute('aria-label', label); link.title = collapsed ? label : ''; }
+    });
+  }
+  button.addEventListener('click', () => {
+    collapsed = !collapsed; apply();
+    try { localStorage.setItem('eb.ui.ownerSidebarCollapsed', String(collapsed)); } catch (_) {}
+  });
+  apply();
 });
 
 /* Light / dark mode for the Shop Owner pages (a display preference kept only in this browser). */

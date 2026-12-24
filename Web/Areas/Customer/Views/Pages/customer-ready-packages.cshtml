@@ -1,40 +1,74 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="/Share/elora-theme.js?v=midnight-2"></script>
-<script src="../../js/eventbox-server-bridge.js?v=marketplace-guest-6"></script>
+<base href="@ViewData["EloraBaseUrl"]">
+<script src="/Share/elora-mvc-navigation.js?v=2"></script>
+<script type="application/json" id="elora-page-state">@Html.Raw(ViewData["EloraPageState"])</script>
+<meta name="elora-page-path" content="@ViewData["EloraLegacyPageUrl"]">
+<script src="/Share/elora-show-more.js?v=1&amp;mvc=1"></script>
+<script src="/Share/elora-theme.js?v=midnight-2&amp;mvc=1"></script>
+<script src="../../js/eventbox-server-bridge.js?v=marketplace-guest-6&amp;mvc=1"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>EventBox | Ready Packages</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <title>Élora | Build Your Package</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" media="print" data-async-stylesheet>
   <link rel="stylesheet" href="../customer.css/customer-home.css?v=b2">
   <link rel="stylesheet" href="../customer.css/customer-navbar-clean.css?v=elora-6">
   <link rel="stylesheet" href="../../Share/eventbox-brand.css?v=navcompact-20261202">
   <link rel="stylesheet" href="../customer.css/customer-ready-packages.css?v=real-packages-20261110-b2">
     <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="../customer.css/customer-navbar-unified.css?v=unified-20261202"><link rel="stylesheet" href="/Customer/customer.css/customer-home-colors.css?v=20261207-1">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" media="print" data-async-stylesheet>
+<link rel="stylesheet" href="../customer.css/customer-navbar-unified.css?v=floating-1"><link rel="stylesheet" href="/Customer/customer.css/customer-home-colors.css?v=coordinator-palette-2">
 <link rel="stylesheet" href="/Customer/customer.css/customer-commerce.css?v=marketplace-6">
 <link rel="stylesheet" href="/Customer/customer.css/customer-glass-surfaces.css?v=solid-home-2">
-<link rel="stylesheet" href="/Customer/customer.css/customer-owner-colors.css?v=light-sidebar-2">
+<link rel="stylesheet" href="/Customer/customer.css/customer-owner-colors.css?v=coordinator-palette-2">
 <link rel="stylesheet" href="/Customer/customer.css/elora-ai.css?v=ai-6">
-<link rel="stylesheet" href="/Share/elora-dark-theme.css?v=midnight-2">
+<link rel="stylesheet" href="/Customer/customer.css/customer-package-builder.css?v=no-inner-scroll-3">
+<link rel="stylesheet" href="/Share/elora-dark-theme.css?v=midnight-3">
+
+<link rel="stylesheet" href="/Share/fonts/elora-fonts.css?v=1">
+<link rel="stylesheet" href="/Share/elora-typography.css?v=6">
 </head>
 <body class="el-customer-glass">
   @await Html.PartialAsync("~/Areas/Customer/Views/Shared/_CustomerNavbar.cshtml")
-  <main class="package-page">
-    <section class="package-hero"><div><span class="package-eyebrow">BUILD YOUR CELEBRATION</span><h1>Ready Packages</h1><p>Start with a combination, then choose the actual flowers, cake, and gifts available from EventBox shops. You see the item total before adding them to your cart.</p><a href="#packageChoices" class="package-button">Explore combinations <i class="fa-solid fa-arrow-down"></i></a></div><div class="package-hero-note"><h2>How it works</h2><ol><li>Choose a combination below.</li><li>Pick an available product for each part.</li><li>Review the total and add the items to your cart.</li></ol><p>Items may come from different shops. Delivery is calculated at checkout.</p></div></section>
-    <section id="budgetPlanner" class="elora-ai-budget" aria-label="Budget planner"></section>
-    <section id="packageChoices" class="package-section"><div class="package-section-head"><span class="package-eyebrow">CHOOSE YOUR COMBINATION</span><h2>A thoughtful start, with room to choose</h2><p>Combinations use current shop inventory. Unavailable combinations cannot be added to your cart.</p></div><div id="packageTemplates" class="package-templates"></div></section>
-    <section id="packageBuilder" class="package-builder" hidden aria-live="polite"><div class="package-builder-head"><div><span class="package-eyebrow">PERSONALIZE YOUR PACKAGE</span><h2 id="builderTitle"></h2><p id="builderDescription"></p></div><button type="button" class="package-text-button" id="changePackage">Change package</button></div><div id="packageSlots" class="package-slots"></div><div class="package-summary"><div><span>Package total</span><strong id="packageTotal">0.00 JD</strong><small>Calculated from the products you choose. Delivery is added at checkout. Products from different shops may be prepared separately.</small></div><button type="button" id="addPackage" class="package-button">Add package to cart <i class="fa-solid fa-arrow-right"></i></button></div><p id="packageFeedback" class="package-feedback" role="status"></p></section>
+  <main class="pb-page notranslate" translate="no">
+    <nav class="pb-breadcrumb" aria-label="Breadcrumb"><a href="/Customer/customer-categories" data-en="Shop" data-ar="المتجر">Shop</a><span aria-hidden="true">/</span><span data-en="Build Your Package" data-ar="صمّم باكجك">Build Your Package</span></nav>
+    <header class="pb-heading"><h1 data-en="Build your gift package" data-ar="صمّم باكج هديتك">Build your gift package</h1><p data-en="Choose your cake, flowers and little extras. Your total updates as you go." data-ar="اختَر الكيك والورد والإضافات. مجموع اختياراتك بيتحدّث أولاً بأول.">Choose your cake, flowers and little extras. Your total updates as you go.</p></header>
+    <div class="pb-layout">
+      <section class="pb-catalogue" aria-label="Choose products">
+        <div id="packageTabs" class="pb-tabs" role="tablist" aria-label="Product categories"></div>
+        <div class="pb-tools"><label class="pb-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="packageSearch" type="search" autocomplete="off" aria-label="Search products"></label><label id="packageColorLabel"><span class="pb-sr" data-en="Color" data-ar="اللون">Color</span><select id="packageColor" aria-label="Color"></select></label><label id="packageStyleLabel"><span class="pb-sr" data-en="Style" data-ar="الشكل">Style</span><select id="packageStyle" aria-label="Style"></select></label></div>
+        <p id="packageResults" class="pb-results" role="status"></p>
+        <div id="packageProducts" class="pb-products" role="tabpanel" tabindex="0"></div>
+        <div id="packageMore"></div>
+      </section>
+      <aside class="pb-summary" aria-labelledby="packageSummaryTitle">
+        <h2 id="packageSummaryTitle" data-en="Your package" data-ar="باكجك">Your package</h2><p id="packageSelectionCount" class="pb-muted" role="status"></p>
+        <div id="packageSelections" class="pb-selections"></div>
+        <button type="button" id="packageAddExtra" class="pb-add-extra" data-en="+ Add another category" data-ar="+ أضف من تصنيف آخر">+ Add another category</button>
+        <label class="pb-message" for="packageMessage"><span data-en="Gift message (optional)" data-ar="رسالة الهدية (اختياري)">Gift message (optional)</span><textarea id="packageMessage" maxlength="500" rows="2"></textarea></label>
+        <div class="pb-total"><span data-en="Items subtotal" data-ar="مجموع المنتجات">Items subtotal</span><strong id="packageTotal">0.00 JOD</strong></div>
+        <p class="pb-muted" data-en="Delivery is calculated at checkout. Products from different shops may be prepared separately." data-ar="تُحسب رسوم التوصيل عند الدفع. قد تُجهّز منتجات المتاجر المختلفة بشكل منفصل.">Delivery is calculated at checkout. Products from different shops may be prepared separately.</p>
+        <p id="packageRequirement" class="pb-muted"></p>
+        <button type="button" id="addPackage" class="pb-primary" disabled><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i><span data-en="Add package to cart" data-ar="أضف الباكج للسلة">Add package to cart</span></button>
+        <p id="packageFeedback" class="pb-feedback" role="status" aria-live="polite"></p>
+      </aside>
+    </div>
+    <details class="pb-budget"><summary data-en="Need help choosing within a budget?" data-ar="بدك مساعدة تختار حسب ميزانيتك؟">Need help choosing within a budget?</summary><section id="budgetPlanner" class="elora-ai-budget" aria-label="Budget planner"></section></details>
+    <dialog id="packageOptionDialog" class="pb-option-dialog" aria-labelledby="packageOptionTitle"><form method="dialog"><button type="submit" class="pb-close" aria-label="Close">×</button></form><h2 id="packageOptionTitle"></h2><p id="packageOptionDescription"></p><label for="packageVariant" data-en="Choose an available option" data-ar="اختَر خياراً متوفراً">Choose an available option</label><select id="packageVariant"></select><p id="packageVariantPrice" role="status"></p><button type="button" id="packageConfirmOption" class="pb-primary" data-en="Confirm selection" data-ar="تأكيد الاختيار">Confirm selection</button></dialog>
   </main>
-  <script src="../../js/eventbox-core.js?v=marketplace-guest-6"></script>
-  <script src="../../js/eventbox-marketplace.js?v=chocolate-1"></script>
-  <script src="../../js/eventbox-transactions.js?v=marketplace-guest-6"></script>
-<script src="/Customer/customer.js/customer-commerce.js?v=chocolate-1"></script>
-  <script src="../../Share/eventbox-categories.js?v=chocolate-3"></script>
-  <script src="../customer.js/customer-ready-packages.js?v=nav-unified-20261202"></script>
-  <script src="../customer.js/customer-budget-planner.js?v=bp-1"></script>
-  <script src="../../js/eventbox-brand.js?v=assistant-1"></script>
+  <script src="../../js/eventbox-core.js?v=marketplace-guest-6&amp;mvc=1"></script>
+  <script src="../../js/eventbox-marketplace.js?v=chocolate-1&amp;mvc=1"></script>
+  <script src="../../js/eventbox-transactions.js?v=marketplace-guest-6&amp;mvc=1"></script>
+<script src="/Customer/customer.js/customer-commerce.js?v=chocolate-1&amp;mvc=1"></script>
+  <script src="../../Share/eventbox-categories.js?v=chocolate-3&amp;mvc=1"></script>
+  <script src="../customer.js/customer-package-builder.js?v=summary-flow-4&amp;mvc=1"></script>
+  <script src="../customer.js/customer-budget-planner.js?v=bp-1&amp;mvc=1"></script>
+  <script src="../../js/eventbox-brand.js?v=custom-package-2&amp;mvc=1"></script>
 </body>
 </html>
+
+
+
+
+

@@ -1,0 +1,42 @@
+/* Support widget only. Other shop conversations retain their existing presentation. */
+html:is(html,#support-theme):is(html,#support-theme):is(html,#support-theme) body .eb-support-chat {
+  width:min(440px,calc(100vw - 24px));height:min(650px,calc(100dvh - 32px));right:20px;bottom:16px;
+  border:1px solid #E7DDD2;border-radius:22px;background:#fff!important;color:#000!important;
+  box-shadow:0 16px 48px rgb(53 48 44 / 16%);font-family:'Jost',Tahoma,Arial,sans-serif;
+  & header {padding:18px!important;flex-shrink:0;background:#fff!important;color:#000!important;border-bottom:1px solid #E7DDD2}
+  & header b {display:block;font:600 27px/1.15 'Cormorant Garamond',Georgia,serif!important;color:#000!important}
+  & .eb-support-identity {display:flex;align-items:center;gap:12px;min-width:0}
+  & .eb-support-icon {width:52px;height:52px;flex:0 0 52px;display:grid;place-items:center;border-radius:50%;background:#F2DFDB;color:#A65B60;font-size:24px}
+  & .eb-support-identity p {margin:4px 0!important;color:#35302C!important;font-size:14px}
+  & .eb-support-identity small {display:flex;align-items:center;gap:6px;color:#555!important;font-size:12px}
+  & .eb-support-identity small::before {content:'';width:7px;height:7px;border-radius:50%;background:#A65B60}
+  & header button {display:grid;place-items:center;width:34px;height:34px;padding:0!important;flex:0 0 34px;border:1px solid #E7DDD2!important;border-radius:10px;background:#fff!important;color:#35302C!important;font:24px/1 Arial!important}
+  & .eb-support-topic {padding:14px 18px;flex-shrink:0;border-bottom:1px solid #E7DDD2}
+  & .eb-support-topic label {display:block;font-size:13px;font-weight:600;color:#000!important;margin-bottom:7px}
+  & .eb-support-threads {width:100%;height:42px;margin:0!important;padding:8px 12px!important;max-width:100%!important;border:1px solid #E7DDD2!important;border-radius:12px;background:#fff!important;color:#000!important;-webkit-text-fill-color:#000!important;font:14px 'Jost',Tahoma,Arial,sans-serif!important}
+  & .eb-support-topic small {display:block;margin-top:7px;color:#555!important;font-size:11px}
+  & .eb-chat-list {min-height:0;flex:1;padding:16px;background:#fff!important;color:#000!important}
+  & .eb-support-empty {margin:auto;text-align:center;max-width:100%;padding:10px 0}
+  & .eb-support-empty-icon {display:grid;place-items:center;width:68px;height:68px;border-radius:50%;margin:0 auto 14px;background:#F2DFDB;color:#A65B60;font-size:28px}
+  & .eb-support-empty h3 {font:600 27px/1.2 'Cormorant Garamond',Georgia,serif!important;margin:0 0 8px;color:#000!important}
+  & .eb-support-empty p {font-size:13px;line-height:1.5;color:#35302C!important;margin:0}
+  & .eb-support-suggestions {display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:20px}
+  & .eb-support-suggestions button {padding:7px 12px;border:1px solid #E7C9C0!important;border-radius:99px;background:#fff!important;color:#700B12!important;font:13px 'Jost',Tahoma,Arial,sans-serif}
+  & .eb-support-suggestions button:hover {background:#F2DFDB!important}
+  & .eb-chat-msg {border:1px solid #E7DDD2!important;background:#fff!important;color:#000!important}
+  & .eb-chat-msg.me {background:#F2DFDB!important;color:#000!important}
+  & .eb-chat-msg small {color:#555!important;opacity:1}
+  & form {flex-shrink:0;padding:12px!important;gap:9px;align-items:center;flex-wrap:wrap;border-top:1px solid #E7DDD2;background:#fff!important}
+  & .shop-chat-attach {position:relative;display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border:1px solid #E7DDD2;border-radius:50%;background:#fff!important;color:#A65B60!important;cursor:pointer;overflow:hidden}
+  & .shop-chat-file {position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+  & textarea {flex:1;min-width:0;height:44px;box-sizing:border-box;border:1px solid #E7DDD2!important;border-radius:12px!important;background:#fff!important;color:#000!important;-webkit-text-fill-color:#000!important;padding:10px!important;font:14px 'Jost',Tahoma,Arial,sans-serif!important}
+  & form button[type=submit] {display:flex;align-items:center;justify-content:center;gap:7px;height:42px;padding:0 14px!important;border-radius:12px;background:#A65B60!important;color:#fff!important;border:1px solid #A65B60!important;font:600 13px 'Jost',Tahoma,Arial,sans-serif}
+  & form button[type=submit] :is(i,span) {color:#fff!important}
+  & form button[type=submit]:hover {background:#700B12!important;border-color:#700B12!important}
+  & form button:disabled {opacity:.55;cursor:wait}
+  & .shop-chat-preview:empty {display:none}
+  & .shop-chat-preview:not(:empty) {order:4;width:100%;font-size:12px;overflow-wrap:anywhere;color:#35302C}
+  & .eb-support-footnote {flex-shrink:0;text-align:center;color:#555!important;background:#fff!important;margin:0;padding:0 12px 12px;font-size:11px}
+  & :is(button,select,textarea,input):focus-visible {outline:2px solid #A65B60!important;outline-offset:3px}
+  @media(max-height:560px) {& header {padding:10px!important}& .eb-support-topic {padding:8px 12px}& .eb-support-empty-icon {display:none}& .eb-support-empty h3 {font-size:22px!important}& .eb-support-suggestions {margin-top:8px}}
+}

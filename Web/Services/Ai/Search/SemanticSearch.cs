@@ -104,10 +104,37 @@ public sealed record EmbeddingSyncResult(int Products, int Embedded, int Unchang
 public sealed class ProductEmbeddingService(AppDbContext db, OllamaEmbeddingClient client, ProductVectorIndex index,
     IOptions<AiEmbeddingOptions> options, ILogger<ProductEmbeddingService> log)
 {
-    public static string IndexText(Product p, string category) =>
-        $"{p.Name.Trim()}. {category}. {Regex(p.Description)} {string.Join(", ", GiftRecommendationService.TagsOf(p.ClientJson))}".Trim();
+    /// <summary>Only what the index text needs. ClientJson and ImageUrl hold base64 images (hundreds of KB per product), so
+    /// the periodic sync must never read them.</summary>
+    sealed record IndexedProduct(int Id, string Name, string? Description, string Category, DateTime? ArchivedAt);
+    sealed record TagProperty(int ProductId, string Name, string Value, int Type);
 
-    static string Regex(string? s) => string.IsNullOrWhiteSpace(s) ? "" : System.Text.RegularExpressions.Regex.Replace(s.Trim(), @"\s+", " ")[..Math.Min(1500, s.Trim().Length)];
+    static string IndexText(IndexedProduct p, string? tagJson) =>
+        $"{p.Name.Trim()}. {p.Category}. {Regex(p.Description)} {string.Join(", ", GiftRecommendationService.TagsOf(tagJson))}".Trim();
+
+    /// <summary>The ClientJson properties read by <see cref="GiftRecommendationService.TagsOf"/>, extracted by SQL Server and
+    /// rebuilt as a small JSON object per product (type 1 = string, 4 = array).</summary>
+    async Task<Dictionary<int, string>> TagJsonAsync(CancellationToken ct)
+    {
+        var rows = await db.Database.SqlQuery<TagProperty>($"""
+            SELECT p.Id AS ProductId, j.[key] AS Name, j.[value] AS Value, CAST(j.[type] AS int) AS Type
+            FROM Products p CROSS APPLY OPENJSON(CASE WHEN ISJSON(p.ClientJson) = 1 THEN p.ClientJson ELSE N'[]' END) j
+            WHERE p.ArchivedAt IS NULL AND j.[type] IN (1, 4)
+              AND j.[key] IN (N'tags', N'occasions', N'occasion', N'keywords', N'subcategory', N'type')
+            """).ToListAsync(ct);
+        return rows.GroupBy(r => r.ProductId).ToDictionary(g => g.Key, g =>
+        {
+            var o = new JsonObject();
+            foreach (var r in g) o[r.Name] = r.Type == 4 ? JsonNode.Parse(r.Value) : JsonValue.Create(r.Value);
+            return o.ToJsonString();
+        });
+    }
+
+    static string Regex(string? s)
+    {
+        var text = System.Text.RegularExpressions.Regex.Replace((s ?? "").Trim(), @"\s+", " ");
+        return text[..Math.Min(1500, text.Length)];
+    }
 
     public static string Hash(string text) => Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(text)));
 
@@ -123,7 +150,8 @@ public sealed class ProductEmbeddingService(AppDbContext db, OllamaEmbeddingClie
     {
         var sw = Stopwatch.StartNew();
         var o = options.Value;
-        var products = await db.Products.AsNoTracking().Include(p => p.Category).ToListAsync(ct);
+        var products = await db.Products.AsNoTracking()
+            .Select(p => new IndexedProduct(p.Id, p.Name, p.Description, p.Category.Name, p.ArchivedAt)).ToListAsync(ct);
         var rows = await db.ProductEmbeddings.ToListAsync(ct);
         var byProduct = rows.ToDictionary(r => r.ProductId);
 
@@ -136,10 +164,11 @@ public sealed class ProductEmbeddingService(AppDbContext db, OllamaEmbeddingClie
         var embedded = 0; var unchanged = 0;
         if (version != null)
         {
-            var pending = new List<(Product P, string Text, string Hash)>();
+            var tags = await TagJsonAsync(ct);
+            var pending = new List<(IndexedProduct P, string Text, string Hash)>();
             foreach (var p in products.Where(p => p.ArchivedAt == null))
             {
-                var text = IndexText(p, p.Category.Name); var hash = Hash(text);
+                var text = IndexText(p, tags.GetValueOrDefault(p.Id)); var hash = Hash(text);
                 if (byProduct.TryGetValue(p.Id, out var e) && e.ContentHash == hash && e.Model == o.Model && e.ModelVersion == version) { unchanged++; continue; }
                 pending.Add((p, text, hash));
             }

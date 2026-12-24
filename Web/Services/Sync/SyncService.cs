@@ -2,6 +2,7 @@ using System.Text.Json.Nodes;
 using EventBox.Web.Data;
 using EventBox.Web.Data.Entities;
 using EventBox.Web.Infrastructure;
+using Microsoft.EntityFrameworkCore;
 
 namespace EventBox.Web.Services.Sync;
 
@@ -26,7 +27,13 @@ public sealed class SyncService(AppDbContext db, IEnumerable<ISyncHandler> handl
         foreach (var key in (onlyKeys ?? KeysFor(user)).Where(k => excludedKeys == null || !excludedKeys.Contains(k)))
         {
             var handler = Find(key);
-            if (handler != null) result[key] = await handler.ProjectAsync(ctx, key);
+            if (handler != null)
+            {
+                var watch = System.Diagnostics.Stopwatch.StartNew();
+                result[key] = await handler.ProjectAsync(ctx, key);
+                if (watch.ElapsedMilliseconds > 100)
+                    log.LogInformation("State projection {Projection} took {ElapsedMs} ms", handler.Key, watch.ElapsedMilliseconds);
+            }
         }
         var wanted = onlyKeys?.ToList();
         if (wanted == null || wanted.Any(k => Find(k) == null && ClientStore.Handles(k)))
@@ -51,19 +58,48 @@ public sealed class SyncService(AppDbContext db, IEnumerable<ISyncHandler> handl
         else if (handler != null && value is not JsonArray) return (false, "Saved data must be a list.");
         var ctx = new SyncContext(db, area, user);
         // Booking writes run one at a time so two requests can't both take the same time slot.
-        var serialize = key == "eb.bookings";
-        if (serialize) await BookingGate.WaitAsync();
+        var gate = key == "eb.bookings" ? BookingGate : key == "reviews" ? ReviewGate : null;
+        if (gate != null) await gate.WaitAsync();
         try
         {
             return await ApplyCoreAsync(ctx, handler, key, value);
         }
         finally
         {
-            if (serialize) BookingGate.Release();
+            gate?.Release();
         }
     }
 
+    public async Task<(bool ok, string? message)> ModerateReviewAsync(SiteArea area, ApplicationUser? user, string id, string decision, string? reason)
+    {
+        var ctx = new SyncContext(db, area, user);
+        if (!ctx.IsAdmin) return (false, "Administrator access is required.");
+        if (string.IsNullOrWhiteSpace(id) || id.Length > 64 || decision is not ("Published" or "Rejected"))
+            return (false, "Invalid review decision.");
+        reason = reason?.Trim();
+        if (decision == "Rejected" && (string.IsNullOrEmpty(reason) || reason.Length > 1000))
+            return (false, "A rejection reason of up to 1000 characters is required.");
+        await ReviewGate.WaitAsync();
+        try
+        {
+            var review = await db.Reviews.AsNoTracking().SingleOrDefaultAsync(r => r.ClientId == id);
+            if (review == null || review.Status != "Pending")
+                return (false, "This review is no longer pending. Refresh the page.");
+            var row = new JsonObject { ["id"] = id, ["status"] = decision };
+            if (decision == "Rejected") row["adminNote"] = reason;
+            return await ApplyCoreAsync(ctx, Find("reviews"), "reviews", new JsonArray(row));
+        }
+        catch (Exception ex)
+        {
+            db.ChangeTracker.Clear();
+            log.LogError(ex, "Review moderation failed for {ReviewId}", id);
+            return (false, "Changes could not be saved. Please try again.");
+        }
+        finally { ReviewGate.Release(); }
+    }
+
     static readonly SemaphoreSlim BookingGate = new(1, 1);
+    static readonly SemaphoreSlim ReviewGate = new(1, 1);
 
     async Task<(bool ok, string? message)> ApplyCoreAsync(SyncContext ctx, ISyncHandler? handler, string key, JsonNode? value)
     {

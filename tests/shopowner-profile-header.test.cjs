@@ -42,7 +42,7 @@ test('existing profile image is used with initial fallback on error; unsafe URL 
     assert.equal(setup({...a,profileImage:'javascript:alert(1)'}).avatar.image,undefined);
 });
 test('all matching Owner headers load exactly one shared renderer after page scripts',()=>{
-    const dir=path.join(root,'shopOwner/shopowner.html');let count=0;
-    for(const file of fs.readdirSync(dir).filter(f=>f.endsWith('.html'))){const html=fs.readFileSync(path.join(dir,file),'utf8');if(!html.includes('id="ownerName"'))continue;count++;assert.equal((html.match(/shopowner-profile-header\.js/g)||[]).length,1,file);assert.ok(html.indexOf('shopowner-profile-header.js')>html.indexOf('eventbox-core.js'),file);}
-    assert.equal(count,23);
+    const dir=path.resolve(__dirname,'../Web/Areas/ShopOwner/Views/Pages');let count=0;
+    for(const file of fs.readdirSync(dir).filter(f=>f.endsWith('.cshtml'))){const html=fs.readFileSync(path.join(dir,file),'utf8');if(!html.includes('id="ownerName"'))continue;count++;assert.equal((html.match(/shopowner-profile-header\.js/g)||[]).length,1,file);assert.ok(html.indexOf('shopowner-profile-header.js')>html.indexOf('eventbox-core.js'),file);}
+    assert.equal(count,19,'current Razor owner headers covered');
 });

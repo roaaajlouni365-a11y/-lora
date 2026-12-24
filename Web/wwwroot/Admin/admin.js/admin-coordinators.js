@@ -51,9 +51,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const status = statusOf(user), image = safeImage(user.businessImage || user.shopImage || user.profileImage);
     return `<article class="application-card" dir="auto">
       <div class="application-image">${image ? `<img src="${esc(image)}" alt="${esc(user.businessName || user.name || 'Coordinator business')}" loading="lazy">` : '<span class="image-placeholder" aria-hidden="true"><i class="fa-regular fa-image"></i></span>'}</div>
-      <div class="application-main"><div class="application-title-row"><div><h3>${esc(user.businessName || user.name || 'Coordinator application')}</h3><p class="coordinator-name"><i class="fa-regular fa-user" aria-hidden="true"></i>${esc(user.name || 'Name not provided')}</p></div><div class="application-card-status">${statusBadge(status)}${directoryBadge(user)}</div></div>
+      <div class="application-main"><div class="application-title-row"><div><h3>${esc(user.businessName || user.name || 'Coordinator application')}</h3><p class="coordinator-name"><i class="fa-regular fa-user" aria-hidden="true"></i>${esc(user.name || 'Name not provided')}</p></div></div>
         <div class="application-meta"><span><i class="fa-solid fa-location-dot" aria-hidden="true"></i>${esc(user.city || user.location || 'Location not provided')}</span><span><i class="fa-regular fa-calendar" aria-hidden="true"></i>Submitted ${esc(formatDate(submittedAt(user)))}</span></div></div>
-      <button class="view-details-button" type="button" data-view-details="${esc(user.id)}"><i class="fa-regular fa-eye" aria-hidden="true"></i>View Details</button>
+      <div class="application-card-actions"><div class="application-card-status">${statusBadge(status)}${directoryBadge(user)}</div><button class="view-details-button" type="button" data-view-details="${esc(user.id)}"><i class="fa-regular fa-eye" aria-hidden="true"></i>View Details</button></div>
     </article>`;
   }
 
@@ -64,8 +64,8 @@ document.addEventListener('DOMContentLoaded', () => {
     $('pendingApplications').textContent = String(all.filter(user => statusOf(user) === 'Pending').length);
     $('approvedApplications').textContent = String(all.filter(user => statusOf(user) === 'Approved').length);
     $('rejectedApplications').textContent = String(all.filter(user => statusOf(user) === 'Rejected').length);
-    const start = (page - 1) * pageSize;
-    const pageRows = filtered.slice(start, start + pageSize);
+    const start = 0;
+    const pageRows = filtered.slice(0, page * pageSize);
     $('applicationCount').textContent = filtered.length
       ? `Showing ${start + 1}–${start + pageRows.length} of ${filtered.length} applications`
       : `Showing 0 of ${filtered.length} applications`;
@@ -237,8 +237,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const records = filteredApplications();
     const pages = Math.max(1, Math.ceil(records.length / pageSize));
     page = Math.max(1, Math.min(page, pages));
-    const start = (page - 1) * pageSize;
-    const visible = records.slice(start, start + pageSize);
+    const start = 0;
+    const visible = records.slice(0, page * pageSize);
     $('totalApplications').textContent = String(applications().length);
     $('pendingApplications').textContent = String(applications().filter(user => statusOf(user) === 'Pending').length);
     $('approvedApplications').textContent = String(applications().filter(user => statusOf(user) === 'Approved').length);
@@ -246,11 +246,8 @@ document.addEventListener('DOMContentLoaded', () => {
     $('applicationCount').textContent = records.length ? `Showing ${start + 1}–${start + visible.length} of ${records.length} applications` : 'Showing 0 of 0 applications';
     host.innerHTML = visible.length ? visible.map(card).join('') : `<div class="coordinator-empty"><i class="fa-regular fa-folder-open" aria-hidden="true"></i><p>${applications().length ? 'No coordinator applications match your search or filter.' : 'No coordinator applications have been submitted yet.'}</p></div>`;
     const pagination = $('coordinatorPagination');
-    if (records.length <= pageSize) pagination.innerHTML = '';
-    else {
-      const first = Math.max(1, Math.min(page - 2, pages - 4)), last = Math.min(pages, first + 4);
-      pagination.innerHTML = `<span>Showing ${start + 1}–${Math.min(start + pageSize, records.length)} of ${records.length}</span><div>${page > 1 ? `<button type="button" data-page="${page - 1}" aria-label="Previous page"><i class="fa-solid fa-chevron-left"></i></button>` : ''}${Array.from({ length: last - first + 1 }, (_, index) => first + index).map(value => `<button type="button" data-page="${value}" class="${value === page ? 'active' : ''}" aria-current="${value === page ? 'page' : 'false'}">${value}</button>`).join('')}${page < pages ? `<button type="button" data-page="${page + 1}" aria-label="Next page"><i class="fa-solid fa-chevron-right"></i></button>` : ''}</div>`;
-    }
+    window.EloraShowMore.render(pagination, visible.length, records.length, () => { page++; render(); });
+
     if (activeApplicationId) {
       const active = applications().find(user => String(user.id) === String(activeApplicationId));
       if (active) { modalBody.innerHTML = detailMarkup(active); fixHeroImage(active); }

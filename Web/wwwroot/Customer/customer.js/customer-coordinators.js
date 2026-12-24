@@ -9,6 +9,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const filterCount = document.getElementById('coordinatorFilterCount');
   const resultCount = document.getElementById('coordinatorResultCount');
   const clearFilters = document.getElementById('clearCoordinatorFilters');
+  const requestedType=new URLSearchParams(location.search).get('type');
+  const type=['Photographer','EventCoordinator','ActivityProvider'].includes(requestedType)?requestedType:null;
+  const directoryAr=localStorage.getItem('eb-lang')==='ar';
+  const directoryName=type==='Photographer'?(directoryAr?'المصورون':'Photographers'):type==='ActivityProvider'?(directoryAr?'مقدمو الأنشطة':'Activity Providers'):(directoryAr?'المنسقون':'Coordinators');
+
   const fallbackImage = '../../Share/events.png';
   const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -26,13 +31,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   let data = [];
+  if(!document.querySelector('link[href*="customer-directory-layout.css"]')){const style=document.createElement('link');style.rel='stylesheet';style.href='/Customer/customer.css/customer-directory-layout.css?v=2';document.head.append(style);}
+  const heading=document.getElementById('directoryTitle');if(heading)heading.textContent=type?directoryName:localStorage.getItem('eb-lang')==='ar'?'اختاري منسّق مناسبتك':'Find your event coordinator';
+  const viewKey='elora.coordinator-directory.view';
+  const ar=localStorage.getItem('eb-lang')==='ar';
+  const switcher=document.createElement('div');switcher.className='directory-view-switch';switcher.setAttribute('role','group');switcher.setAttribute('aria-label',ar?'طريقة العرض':'Display layout');
+  switcher.innerHTML='<button type="button" data-layout="grid" aria-controls="coordinatorDirectory"><i class="fa-solid fa-border-all" aria-hidden="true"></i> '+(ar?'بطاقات':'Grid')+'</button><button type="button" data-layout="list" aria-controls="coordinatorDirectory"><i class="fa-solid fa-list" aria-hidden="true"></i> '+(ar?'قائمة':'List')+'</button>';
+  document.querySelector('.directory-search-row').append(switcher);
+  document.querySelector('.directory-intro p')?.remove();
+  const setLayout=(layout,persist=false)=>{layout=layout==='list'?'list':'grid';host.dataset.layout=layout;switcher.querySelectorAll('button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.layout===layout)));if(persist){try{localStorage.setItem(viewKey,layout);sessionStorage.setItem(viewKey,layout);}catch{}}};
+  switcher.addEventListener('click',event=>{const button=event.target.closest('[data-layout]');if(button)setLayout(button.dataset.layout,true);});
+  let savedLayout='grid';try{savedLayout=sessionStorage.getItem(viewKey)||localStorage.getItem(viewKey)||'grid';}catch{}setLayout(savedLayout);
 
   function refresh() {
     const services = EventBoxMarketplace.services(true);
-    data = EventBoxMarketplace.coordinators().map(person => ({
+    data = EventBoxMarketplace.coordinators().filter(person=>!type||person.providerSubtype===type).map(person => ({
       ...person,
       specialtyName: person.specialization || person.category || 'Event planning',
-      services: services.filter(service => String(service.coordinatorId) === String(person.canonicalOwnerId))
+      services: services.filter(service => String(EventBoxMarketplace.ownerFor(service)?.id) === String(person.canonicalOwnerId))
     }));
 
     const cities = [...new Set(data.map(person => person.city).filter(Boolean))].sort((a, b) => a.localeCompare(b));
@@ -63,10 +79,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const activeFilters = Number(Boolean(city.value)) + Number(Boolean(specialty.value)) + Number(Boolean(query));
     filterCount.textContent = String(activeFilters);
     filterCount.hidden = activeFilters === 0;
-    resultCount.textContent = `${rows.length} ${rows.length === 1 ? 'coordinator' : 'coordinators'}`;
+    resultCount.textContent = type ? rows.length+' '+directoryName : `${rows.length} ${rows.length === 1 ? 'coordinator' : 'coordinators'}`;
 
     if (!rows.length) {
       host.innerHTML = '<section class="directory-empty"><span class="directory-empty-icon"><i class="fa-regular fa-calendar-xmark" aria-hidden="true"></i></span><h2>No coordinators found</h2><p>Try another name, city, or specialty, or clear your filters.</p><button class="clear-empty-filters" type="button">Clear filters</button></section>';
+      if(type)host.querySelector('h2').textContent=directoryAr?'لا توجد نتائج مطابقة':'No '+directoryName.toLowerCase()+' found';
       host.querySelector('.clear-empty-filters').addEventListener('click', resetFilters);
       return;
     }

@@ -13,7 +13,7 @@ public static class UserProjector
     {
         "id", "role", "password", "passwordHash", "email", "accountApprovalStatus", "accountAccessStatus",
         "subscriptionStatus", "subscriptionExpiresAt", "subscriptionId", "subscriptionPlanId", "deletedAt", "providerId",
-        "providerApplicationId", "applicationHistory", "applicationStage", "onboardingCompleted", "onboardingCompletedAt",
+        "providerSubtype", "providerApplicationId", "applicationHistory", "applicationStage", "onboardingCompleted", "onboardingCompletedAt",
         "applicationSubmittedAt", "createdAt", "statusReason", "rejectionReason", "passwordOnboardingStatus",
         "approvedAt", "approvedBy", "listingStatus", "adminNote", "customerAuthVersion",
         "requestedProductCategories", "approvedProductCategories", "additionalProductCategories"
@@ -87,7 +87,8 @@ public static class UserProjector
     {
         o["accountApprovalStatus"] = u.AccountApprovalStatus;
         o["accountAccessStatus"] = u.AccountAccessStatus;
-        o["subscriptionStatus"] = u.SubscriptionStatus;
+        o["subscriptionStatus"] = u.AppRole == AppRoles.EventCoordinator && u.SubscriptionStatus == "Active" && u.SubscriptionExpiresAt <= DateTime.UtcNow ? "Expired" : u.SubscriptionStatus;
+        o["canReceiveBookings"] = ProviderSubscriptionAccess.Active(u, DateTime.UtcNow);
         if (u.SubscriptionExpiresAt != null) o["subscriptionExpiresAt"] = Json.Iso(u.SubscriptionExpiresAt);
         o["passwordOnboardingStatus"] = u.PasswordOnboardingStatus;
         o["deletedAt"] = Json.Iso(u.DeletedAt);
@@ -96,6 +97,7 @@ public static class UserProjector
     static void Provider(JsonObject o, ProviderProfile p, bool includePrivate)
     {
         o["providerId"] = p.ProviderKey;
+        o["providerSubtype"] = p.ProviderType;
         o["businessName"] = p.BusinessName;
         o["shopName"] = p.BusinessName;
         if (p.BusinessCategory != null) { o["businessCategory"] = p.BusinessCategory; o["category"] = p.BusinessCategory; }
@@ -179,13 +181,15 @@ public sealed class UsersSync(UserManager<ApplicationUser> users, NotificationSe
             return Json.ToArray(result.Values);
         }
 
-        var providers = await db.Users.Include(u => u.ProviderProfile).AsNoTracking()
-            .Where(u => (u.AppRole == AppRoles.ShopOwner || u.AppRole == AppRoles.EventCoordinator)
-                        && u.AccountApprovalStatus == "Approved" && u.AccountAccessStatus == "Active" && u.DeletedAt == null)
-            .ToListAsync();
-        // A Shop Owner sees no other shop's listing data in its own area.
+        // Shop owners do not consume other providers' public profiles.
         if (!ctx.Is(AppRoles.ShopOwner))
+        {
+            var providers = await db.Users.Include(u => u.ProviderProfile).AsNoTracking()
+                .Where(u => (u.AppRole == AppRoles.ShopOwner || u.AppRole == AppRoles.EventCoordinator)
+                            && u.AccountApprovalStatus == "Approved" && u.AccountAccessStatus == "Active" && u.DeletedAt == null)
+                .ToListAsync();
             foreach (var p in providers) result[p.Id] = UserProjector.Public(p);
+        }
 
         if (ctx.User is { } me)
         {

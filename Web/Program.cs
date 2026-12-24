@@ -6,16 +6,37 @@ using EventBox.Web.Services;
 using EventBox.Web.Services.Ai;
 using EventBox.Web.Services.Sync;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// An explicit local-inference profile takes precedence over stale global Ai__Provider
+// and Ai__Model environment variables left by other applications on this machine.
+if (builder.Configuration.GetValue<bool>("LocalInference:Enabled"))
+{
+    builder.Configuration.AddInMemoryCollection(new Dictionary<string, string?>
+    {
+        ["Ai:Provider"] = "Ollama",
+        ["Ai:Model"] = builder.Configuration["LocalInference:Model"] ?? "qwen3:8b",
+        ["Ai:BaseUrl"] = builder.Configuration["LocalInference:BaseUrl"] ?? "http://localhost:11434"
+    });
+}
+
+// Console logging also works for local users without Windows Event Log permissions.
+builder.Logging.ClearProviders();
+builder.Logging.AddConsole();
+builder.Logging.AddDebug();
+
 // The connection string lives in User Secrets (Development) or an environment variable, never in source.
-var connectionString = builder.Configuration.GetConnectionString("EventBox")
-    ?? throw new InvalidOperationException(
-        "Connection string 'ConnectionStrings:EventBox' is not set. Run in the Web folder: " +
-        "dotnet user-secrets set \"ConnectionStrings:EventBox\" \"Server=localhost;Database=LammaEventBox_Dev;Trusted_Connection=True;TrustServerCertificate=True\"");
+var connectionString = builder.Configuration.GetConnectionString("EventBox");
+if (string.IsNullOrWhiteSpace(connectionString))
+{
+    Console.Error.WriteLine("EventBox: ConnectionStrings:EventBox is missing. Configure it using .NET User Secrets or an environment variable.");
+    Environment.ExitCode = 1;
+    return;
+}
 
 // No automatic retry strategy: checkout and sync use explicit transactions, which a retrying strategy rejects.
 builder.Services.AddDbContext<AppDbContext>(o => o.UseSqlServer(connectionString));
@@ -55,12 +76,24 @@ foreach (var area in SiteAreas.All)
         o.Cookie.Path = area.CookiePath;
         o.Cookie.HttpOnly = true;
         o.Cookie.SameSite = SameSiteMode.Lax;
-        o.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
+        o.Cookie.SecurePolicy = builder.Environment.IsDevelopment() ? CookieSecurePolicy.SameAsRequest : CookieSecurePolicy.Always;
         o.ExpireTimeSpan = TimeSpan.FromHours(24);
         o.SlidingExpiration = true;
         o.LoginPath = area.PageUrl(area.LoginPage);
         o.Events.OnRedirectToLogin = ctx => { ctx.Response.StatusCode = StatusCodes.Status401Unauthorized; return Task.CompletedTask; };
         o.Events.OnRedirectToAccessDenied = ctx => { ctx.Response.StatusCode = StatusCodes.Status403Forbidden; return Task.CompletedTask; };
+        o.Events.OnValidatePrincipal = async ctx =>
+        {
+            var id = ctx.Principal?.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+            var db = ctx.HttpContext.RequestServices.GetRequiredService<AppDbContext>();
+            var user = id == null ? null : await db.Users.AsNoTracking().FirstOrDefaultAsync(u => u.Id == id);
+            if (user == null || user.AppRole != area.Role || user.AccountAccessStatus != "Active" || user.DeletedAt != null ||
+                ctx.Principal?.FindFirst(AccountService.StampClaim)?.Value != user.SecurityStamp)
+            {
+                ctx.RejectPrincipal();
+                await ctx.HttpContext.SignOutAsync(area.Scheme);
+            }
+        };
     });
 }
 builder.Services.AddAuthorization();
@@ -71,6 +104,7 @@ builder.Services.AddAntiforgery(o =>
     o.Cookie.Name = "eb.af";
     o.Cookie.Path = "/";
     o.Cookie.SameSite = SameSiteMode.Strict;
+    o.Cookie.SecurePolicy = builder.Environment.IsDevelopment() ? CookieSecurePolicy.SameAsRequest : CookieSecurePolicy.Always;
 });
 builder.Services.AddControllersWithViews(o => o.Filters.Add(new AutoValidateAntiforgeryTokenAttribute()));
 
@@ -86,7 +120,9 @@ builder.Services.AddRateLimiter(o =>
 });
 
 builder.Services.AddScoped<NotificationService>();
-builder.Services.AddHostedService<EventBox.Web.Services.ReminderDeliveryWorker>();
+var skipStartupJobs = builder.Environment.IsDevelopment() && builder.Configuration.GetValue<bool>("Testing:SkipStartupJobs");
+if (!skipStartupJobs)
+    builder.Services.AddHostedService<EventBox.Web.Services.ReminderDeliveryWorker>();
 builder.Services.AddScoped<AccountService>();
 builder.Services.AddScoped<OrderService>();
 builder.Services.AddScoped<MarketplaceCartService>();
@@ -97,6 +133,7 @@ builder.Services.AddScoped<EventBox.Web.Services.Payments.PaymentService>();
 builder.Services.AddEloraAi(builder.Configuration);
 builder.Services.AddEloraAiTools(builder.Configuration); // Phase 6: read-only tools for controlled function calling (uses the marketplace services below)
 builder.Services.AddScoped<EventBox.Web.Services.Ai.GiftRecommendationService>();
+builder.Services.AddScoped<EventBox.Web.Services.Ai.Studio.EloraStudioService>();
 builder.Services.Configure<EventBox.Web.Services.EmailOptions>(builder.Configuration.GetSection("Email"));
 builder.Services.AddScoped<EventBox.Web.Services.EmailService>();
 builder.Services.AddScoped<EventBox.Web.Services.PasswordResetService>();
@@ -189,6 +226,36 @@ app.Use(async (ctx, next) =>
     await next();
 });
 
+app.Use(async (ctx, next) =>
+{
+    var area = SiteAreas.FromPath(ctx.Request.Path);
+    var path = ctx.Request.Path.Value ?? "";
+    if (area != null && HttpMethods.IsGet(ctx.Request.Method))
+    {
+        var prefix = area.CookiePath + "/" + area.HtmlFolder + "/";
+        if (path.StartsWith(prefix, StringComparison.OrdinalIgnoreCase) && path.EndsWith(".html", StringComparison.OrdinalIgnoreCase))
+        {
+            var page = path[prefix.Length..^5];
+            if (page.Length is > 0 and <= 80 && page.All(c => char.IsAsciiLetterOrDigit(c) || c == '-'))
+            {
+                ctx.Response.Redirect(area.PageUrl(page.ToLowerInvariant()) + ctx.Request.QueryString);
+                return;
+            }
+        }
+        var leaf = path[(path.LastIndexOf('/') + 1)..];
+        if (path.Count(c => c == '/') == 2 && leaf.EndsWith(".html", StringComparison.OrdinalIgnoreCase))
+        {
+            var page = leaf[..^5];
+            if (page.StartsWith(area.PagePrefix, StringComparison.OrdinalIgnoreCase) && page.All(c => char.IsAsciiLetterOrDigit(c) || c == '-'))
+            {
+                ctx.Response.Redirect(area.PageUrl(page.ToLowerInvariant()) + ctx.Request.QueryString);
+                return;
+            }
+        }
+    }
+    await next();
+});
+
 app.UseStaticFiles();
 
 // Development-only comparison aid: set "Compare:ServeOriginal" to true to open the untouched original
@@ -212,9 +279,20 @@ app.UseAuthorization();
 app.MapControllers();
 app.MapGet("/Error", () => Results.Problem("Something went wrong. Please try again."));
 
-await BootstrapAdmin.RunAsync(app);
-await LegacyRecordImporter.RunAsync(app);
-await EventBox.Web.Infrastructure.SubscriptionPlanSeeder.RunAsync(app);
-await EventBox.Web.Infrastructure.ProductCategorySeeder.RunAsync(app);
-await EventBox.Web.Infrastructure.ConfigRecordImporter.RunAsync(app);
-app.Run();
+try
+{
+    if (!skipStartupJobs)
+    {
+        await BootstrapAdmin.RunAsync(app);
+        await LegacyRecordImporter.RunAsync(app);
+        await EventBox.Web.Infrastructure.SubscriptionPlanSeeder.RunAsync(app);
+        await EventBox.Web.Infrastructure.ProductCategorySeeder.RunAsync(app);
+        await EventBox.Web.Infrastructure.ConfigRecordImporter.RunAsync(app);
+    }
+    await app.RunAsync();
+}
+catch (Exception ex)
+{
+    app.Logger.LogCritical(ex, "EventBox could not start. Check the database connection and application configuration.");
+    Environment.ExitCode = 1;
+}

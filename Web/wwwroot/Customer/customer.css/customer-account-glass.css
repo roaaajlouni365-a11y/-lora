@@ -74,3 +74,13 @@ body.el-account-shell.el-account-glass .profile-date-display{display:block;min-h
 body.el-account-shell.el-account-glass #dateOfBirth{direction:ltr;text-align:start}
 body.el-account-shell.el-account-glass #dateOfBirth[hidden]{display:none!important}
 body.el-account-shell.el-account-glass .profile-date-display[hidden]{display:none!important}
+/* Keep the profile heading beside its actions instead of below a separate back row. */
+body.el-glass-profile .card-heading>div>p{display:none;}
+html body.el-account-shell.el-glass-profile .account-content{padding-block-start:12px!important;position:relative}
+html body.el-account-shell.el-glass-profile .account-shared-back{position:absolute;top:12px;inset-inline-end:24px;margin:0;}
+html body.el-account-shell.el-glass-profile #editProfileBtn{margin-inline-end:90px;}
+html body.el-account-shell.el-glass-profile .card-heading{padding-inline-end:90px!important;margin-top:0!important;margin-bottom:18px;min-height:0;}
+@media(max-width:600px){
+ html body.el-account-shell.el-glass-profile .account-shared-back{inset-inline-end:16px;}
+ html body.el-account-shell.el-glass-profile .card-heading{padding-inline-end:76px!important;gap:12px;}
+}

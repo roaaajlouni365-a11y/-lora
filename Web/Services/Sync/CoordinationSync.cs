@@ -12,15 +12,16 @@ public sealed class ServicesSync(string key, string role) : ISyncHandler
     public ServicesSync() : this("eventCoordinatorServices", AppRoles.EventCoordinator) { }
     public string Key => key;
 
-    JsonObject Project(CoordinatorService s)
+    JsonObject Project(CoordinatorService s, string? providerKey, string? providerName)
     {
         var o = Json.Parse(s.ClientJson);
         o["id"] = s.ClientId; o["name"] = s.Name; if (o.ContainsKey("serviceName")) o["serviceName"] = s.Name;
         o["category"] = s.Category; o["description"] = s.Description ?? ""; o["status"] = s.Status;
         o["priceType"] = s.PriceType; o["price"] = Json.Node(s.Price);
-        o["providerId"] = s.Provider.ProviderProfile?.ProviderKey ?? s.ProviderId; if (role == AppRoles.ShopOwner) o["shopOwnerId"] = s.ProviderId; else o["coordinatorId"] = s.ProviderId;
+        o["durationMinutes"] = Json.Node(s.DurationMinutes); o["city"] = s.City;
+        o["providerId"] = providerKey ?? s.ProviderId; if (role == AppRoles.ShopOwner) o["shopOwnerId"] = s.ProviderId; else o["coordinatorId"] = s.ProviderId;
         o["providerRole"] = role;
-        o["providerName"] = s.Provider.ProviderProfile?.BusinessName ?? s.Provider.Name;
+        o["providerName"] = providerName;
         o["archived"] = s.ArchivedAt != null; o["archivedAt"] = Json.Iso(s.ArchivedAt);
         o["createdAt"] = Json.Iso(s.CreatedAt); o["updatedAt"] = Json.Iso(s.UpdatedAt);
         return o;
@@ -28,14 +29,28 @@ public sealed class ServicesSync(string key, string role) : ISyncHandler
 
     public async Task<JsonNode> ProjectAsync(SyncContext ctx, string key)
     {
-        var q = ctx.Db.CoordinatorServices.AsNoTracking().Include(s => s.Provider).ThenInclude(u => u.ProviderProfile).Where(s => s.Provider.AppRole == role);
+        var q = ctx.Db.CoordinatorServices.AsNoTracking().Where(s => s.Provider.AppRole == role);
         if (ctx.Is(role)) q = q.Where(s => s.ProviderId == ctx.UserId);
         else if (ctx.User != null && !ctx.IsAdmin && ctx.User.AppRole != AppRoles.Customer) return new JsonArray();
         else if (!ctx.IsAdmin)
             q = q.Where(s => s.ArchivedAt == null && s.Status == "Active" && s.Provider.AccountApprovalStatus == "Approved"
                              && s.Provider.AccountAccessStatus == "Active" && s.Provider.DeletedAt == null);
-        var list = await q.OrderBy(s => s.CreatedAt).ToListAsync();
-        return Json.ToArray(list.Select(Project));
+        // Fetch only the provider fields the service cards use. ProfileJson may contain megabytes of photos.
+        var list = await q.OrderBy(s => s.CreatedAt).Select(s => new
+        {
+            Service = s,
+            BookingAvailable = s.Provider.SubscriptionStatus == "Active" && s.Provider.SubscriptionExpiresAt > DateTime.UtcNow,
+            ProviderKey = s.Provider.ProviderProfile == null ? null : s.Provider.ProviderProfile.ProviderKey,
+            ProviderName = s.Provider.ProviderProfile == null ? s.Provider.Name : s.Provider.ProviderProfile.BusinessName ?? s.Provider.Name
+        }).ToListAsync();
+        return Json.ToArray(list.Select(row =>
+        {
+            var result = Project(row.Service, row.ProviderKey, row.ProviderName);
+            if (role == AppRoles.EventCoordinator) result["bookingAvailable"] = row.BookingAvailable;
+            if (!ctx.IsAdmin && !(ctx.Is(role) && role != AppRoles.EventCoordinator)) ServiceGallery.Compact(result, row.Service.ClientId,
+                ctx.Is(role) ? "/EventCoordinator/api/service-images/" : "/Customer/api/service-images/");
+            return result;
+        }));
     }
 
     public async Task ApplyAsync(SyncContext ctx, string key, JsonArray incoming)
@@ -66,12 +81,46 @@ public sealed class ServicesSync(string key, string role) : ISyncHandler
                 db.CoordinatorServices.Add(s);
             }
             var status = o.Str("status", 16) ?? "Active";
+            if (role == AppRoles.EventCoordinator && status == "Active" && (s.Id == 0 || s.Status != "Active"))
+            {
+                var owner = await db.Users.FirstAsync(u => u.Id == s.ProviderId);
+                ProviderSubscriptionAccess.Require(owner);
+            }
             var name = o.FirstStr("name", "serviceName");
             SyncHelpers.Require(name != null && name.Length <= 180, "A service name and category are required.");
             SyncHelpers.Require(o.Str("category") != null || status == "Draft", "A service name and category are required.");
             var priceType = o.Str("priceType", 16) ?? "Custom";
             var price = o.Dec("price");
+            if (role == AppRoles.EventCoordinator)
+            {
+                string[] categories = ["Wedding Planning", "Engagement Planning", "Birthday Planning", "Graduation Planning", "Baby Shower Planning", "Anniversary Planning", "Corporate Events", "Private Events", "Other Events"];
+                var subtype = await db.ProviderProfiles.Where(p => p.UserId == s.ProviderId).Select(p => p.ProviderType).FirstOrDefaultAsync();
+                if (subtype == "Photographer") categories = ["Photography Session", "Event Photography"];
+                if (subtype == "ActivityProvider") categories = ["Activity", "Workshop"];
+                var category = o.Str("category", 80);
+                SyncHelpers.Require(categories.Contains(category) || (s.Id != 0 && category == s.Category), "Choose a valid event category.");
+                if (o.ContainsKey("startingPrice"))
+                {
+                    SyncHelpers.Require(o.Dec("startingPrice") is >= 0 and <= 999999999, "Enter a valid starting price.");
+                    SyncHelpers.Require(o.Str("description", 4000) != null, "A service description is required.");
+                    SyncHelpers.Require(status is "Active" or "Inactive" or "Archived" or "Draft", "Choose a valid service status.");
+                }
+                if (o["maxGuestCapacity"] != null)
+                    SyncHelpers.Require(o.Int("maxGuestCapacity") is >= 1 and <= 100000, "Enter a valid guest capacity.");
+                if (o["durationMinutes"] != null)
+                    SyncHelpers.Require(o.Int("durationMinutes") is >= 15 and <= 1440, "Duration must be between 15 minutes and 24 hours.");
+                if (o.ContainsKey("includedServices"))
+                {
+                    string[] options = ["Event Planning & Coordination", "Venue Coordination", "Floral Arrangements", "Decoration & Styling", "Photography Coordination", "Catering Coordination", "Lighting & Sound Coordination", "On-site Supervision"];
+                    if (subtype == "Photographer") options = ["Photography Coverage", "Photo Editing", "Digital Gallery"];
+                    if (subtype == "ActivityProvider") options = ["Materials", "Instructor", "Equipment"];
+                    SyncHelpers.Require(o["includedServices"] is JsonArray list && list.Count <= options.Length && list.All(x => x is JsonValue value && value.TryGetValue<string>(out var text) && options.Contains(text)), "Choose valid included services.");
+                }
+            }
             SyncHelpers.Require(priceType == "Custom" || price is >= 0, "Enter a valid service price.");
+            ServiceGallery.Resolve(o, Json.Parse(s.ClientJson), id);
+            o["name"] = name;
+            if (o.ContainsKey("serviceName")) o["serviceName"] = name;
             s.Name = name!; s.Category = o.Str("category", 80); s.Description = o.Str("description", 4000); s.Status = status;
             s.PriceType = priceType; s.Price = priceType == "Custom" ? null : price;
             s.DurationMinutes = o.Int("durationMinutes"); s.Location = o.Str("location", 300); s.City = o.Str("city", 80);
@@ -98,9 +147,11 @@ public sealed class BookingsSync(NotificationService notifications) : ISyncHandl
         o["id"] = b.ClientId; o["bookingNumber"] = b.BookingNumber; o["customerId"] = b.CustomerId;
         o["providerId"] = b.Provider.ProviderProfile?.ProviderKey ?? b.ProviderId; o["coordinatorId"] = b.ProviderId;
         o["serviceId"] = b.Service.ClientId; o["status"] = b.Status; o["paymentStatus"] = b.PaymentStatus;
-        if (o.Str("serviceName") == null) o["serviceName"] = b.Service.Name;
+        // Display the current service name while preserving the original booking JSON in storage.
+        o["serviceName"] = b.Service.Name;
         if (o.Str("providerName") == null) o["providerName"] = b.Provider.ProviderProfile?.BusinessName ?? b.Provider.Name;
         o["providerRole"] = AppRoles.EventCoordinator;
+        o["subscriptionPaused"] = b.Status == "Pending" && !ProviderSubscriptionAccess.Active(b.Provider, DateTime.UtcNow);
         o["startAt"] = Json.Iso(b.StartAt);
         if (b.EndAt != null) o["endAt"] = Json.Iso(b.EndAt);
         o["priceType"] = b.PriceType; o["price"] = Json.Node(b.Price);
@@ -139,8 +190,11 @@ public sealed class BookingsSync(NotificationService notifications) : ISyncHandl
     /// (the same rules the booking form shows, enforced again here so they can't be skipped).</summary>
     static async Task ValidateSlotAsync(Data.AppDbContext db, CoordinatorService service, DateTime startAt, DateTime endAt, string? localDate, string? localTime)
     {
+        var owner = await db.Users.FirstAsync(u => u.Id == service.ProviderId);
+        ProviderSubscriptionAccess.Require(owner);
         var minutes = (endAt - startAt).TotalMinutes;
         SyncHelpers.Require(minutes >= 15 && minutes <= 24 * 60, "Choose a valid booking duration.");
+        SyncHelpers.Require(Math.Abs(minutes - (service.DurationMinutes is > 0 ? service.DurationMinutes.Value : 60)) < 0.01, "The booking duration must match the selected service.");
         // Weekly hours are in the coordinator's local time; the booking form sends the local date and time.
         var localStart = localDate is { Length: 10 } && Clock(localTime) is { } startClock && DateTime.TryParse(localDate, out var day)
             ? day.Date.AddMinutes(startClock) : startAt;
@@ -193,6 +247,11 @@ public sealed class BookingsSync(NotificationService notifications) : ISyncHandl
             }
             var mayEdit = ctx.IsAdmin || (ctx.Is(AppRoles.EventCoordinator) && b.ProviderId == ctx.UserId) || (ctx.Is(AppRoles.Customer) && b.CustomerId == ctx.UserId);
             if (!mayEdit) continue;
+            if (o.Str("bookingAction", 32) is { } action)
+            {
+                await ApplyQuoteActionAsync(ctx, b, o, action);
+                continue;
+            }
             var status = o.Str("status", 16);
             if (status != null && status != b.Status)
             {
@@ -203,15 +262,20 @@ public sealed class BookingsSync(NotificationService notifications) : ISyncHandl
                 SyncHelpers.Require(!ctx.Is(AppRoles.Customer) || b.Status is "Pending" or "Confirmed", "This booking can no longer be cancelled.");
                 // A coordinator can't confirm two bookings for the same time.
                 if (status == "Confirmed")
+                {
+                    ProviderSubscriptionAccess.Require(b.Provider);
+                    SyncHelpers.Require(ctx.IsAdmin, "Send a price offer first. The customer must accept it before confirmation.");
                     SyncHelpers.Require(!await OverlapsAsync(ctx.Db, b.ProviderId, b.StartAt, EndOf(b), b.Id, confirmedOnly: true), "Another confirmed booking already uses this time.");
+                }
                 var reason = (o["statusHistory"] as JsonArray)?.OfType<JsonObject>().LastOrDefault()?.Str("reason", 1000) ?? o.Str("statusReason", 1000);
+                SyncHelpers.Require(status is not ("Rejected" or "Cancelled") || !string.IsNullOrWhiteSpace(reason), "A rejection or cancellation reason is required.");
                 b.Status = status;
                 b.History.Add(new BookingStatusHistory { Status = status, ActorId = ctx.UserId, Reason = reason });
                 var other = ctx.Is(AppRoles.Customer) ? b.ProviderId : b.CustomerId;
                 await notifications.NotifyAsync(other, ctx.Is(AppRoles.Customer) ? AppRoles.EventCoordinator : AppRoles.Customer, "BOOKING_" + status.ToUpperInvariant(),
                     "Booking update", $"{b.Service.Name}: {status}", b.ClientId, $"{b.ClientId}:{status}:{other}");
             }
-            if (!ctx.Is(AppRoles.Customer))
+            if (ctx.IsAdmin)
             {
                 // Coordinators quote a price for Custom services.
                 var price = o.Dec("price");
@@ -220,10 +284,97 @@ public sealed class BookingsSync(NotificationService notifications) : ISyncHandl
             }
             if(o["attachment"] is JsonObject attachment){var data=attachment.Str("dataUrl");SyncHelpers.Require(data!=null&&data.Length<1_500_000,"Attachment must be under 1 MB.");var comma=data!.IndexOf(',');SyncHelpers.Require(comma>0&&data[..comma].EndsWith(";base64"),"Invalid attachment encoding.");var mime=data[5..comma].Replace(";base64","");SyncHelpers.Require(new[]{"image/png","image/jpeg","image/webp","image/gif","application/pdf","text/plain","text/csv","application/msword","application/vnd.openxmlformats-officedocument.wordprocessingml.document","application/vnd.ms-excel","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet","application/vnd.ms-powerpoint","application/vnd.openxmlformats-officedocument.presentationml.presentation"}.Contains(mime),"Unsupported attachment type.");byte[] bytes;try{bytes=Convert.FromBase64String(data[(comma+1)..]);}catch{throw new SyncRejectedException("Invalid attachment content.");}SyncHelpers.Require(bytes.Length<=1024*1024,"Attachment must be under 1 MB.");}
             var stored = (JsonObject)o.DeepClone();
+            var prior = Json.Parse(b.ClientJson);
+            stored["quote"] = prior["quote"]?.DeepClone();
+            stored["quoteHistory"] = prior["quoteHistory"]?.DeepClone();
+            stored.Remove("bookingAction");
             foreach (var k in new[] { "customerId", "providerId", "coordinatorId", "serviceId", "shopOwnerId" }) stored.Remove(k);
             b.ClientJson = stored.ToJsonString();
             b.UpdatedAt = DateTime.UtcNow;
         }
+    }
+
+    async Task ApplyQuoteActionAsync(SyncContext ctx, Booking b, JsonObject input, string action)
+    {
+        SyncHelpers.Require(b.Status == "Pending", "Only pending requests can receive or review an offer.");
+        var stored = Json.Parse(b.ClientJson);
+        var quote = stored["quote"] as JsonObject;
+        var isProvider = ctx.Is(AppRoles.EventCoordinator) && b.ProviderId == ctx.UserId;
+        var isCustomer = ctx.Is(AppRoles.Customer) && b.CustomerId == ctx.UserId;
+        string eventType, title, recipient, role;
+        string reason;
+        if (action == "SendQuote")
+        {
+            SyncHelpers.Require(isProvider, "Only the coordinator can send an offer.");
+            var price = input.Dec("quotePrice");
+            var terms = input.Str("quoteTerms", 2000)?.Trim();
+            SyncHelpers.Require(price is > 0 and <= 1000000 && decimal.Round(price.Value, 2) == price, "Enter a valid final price with up to two decimal places.");
+            SyncHelpers.Require(!string.IsNullOrWhiteSpace(terms), "Describe what the final offer includes.");
+            SyncHelpers.Require(b.StartAt > DateTime.UtcNow, "Choose a new future date before sending an offer.");
+            await ValidateSlotAsync(ctx.Db, b.Service, b.StartAt, EndOf(b), stored.Str("bookingDate", 10), stored.Str("bookingTime", 5));
+            quote = new JsonObject { ["id"] = Guid.NewGuid().ToString("N"), ["status"] = "Offered", ["price"] = Json.Node(price), ["terms"] = terms, ["sentAt"] = Json.Iso(DateTime.UtcNow), ["sentBy"] = ctx.UserId, ["startAt"] = Json.Iso(b.StartAt), ["endAt"] = Json.Iso(EndOf(b)) };
+            stored["quote"] = quote;
+            b.Price = null;
+            eventType = "BOOKING_QUOTE"; title = "Price offer received"; recipient = b.CustomerId; role = AppRoles.Customer;
+            reason = $"Final offer: {price:0.00} JOD. {terms}";
+        }
+        else if (action is "AcceptQuote" or "DeclineQuote")
+        {
+            SyncHelpers.Require(isCustomer, "Only the customer can respond to the offer.");
+            SyncHelpers.Require(quote?.Str("status") == "Offered" && quote.Str("id") == input.Str("quoteId", 64), "This offer changed. Refresh and review the latest offer.");
+            if (action == "AcceptQuote")
+            {
+                SyncHelpers.Require(b.StartAt > DateTime.UtcNow, "This time is no longer available. Select another date and resend your request.");
+                await ValidateSlotAsync(ctx.Db, b.Service, b.StartAt, EndOf(b), stored.Str("bookingDate", 10), stored.Str("bookingTime", 5));
+                quote!["status"] = "Accepted";
+                quote["acceptedAt"] = Json.Iso(DateTime.UtcNow);
+                quote["acceptedBy"] = ctx.UserId;
+                b.Price = quote.Dec("price");
+                b.Status = "Confirmed";
+                reason = "Customer accepted the final price and terms; availability rechecked.";
+                eventType = "BOOKING_CONFIRMED"; title = "Offer accepted — booking confirmed";
+            }
+            else
+            {
+                reason = input.Str("quoteResponseReason", 1000)?.Trim() ?? "";
+                SyncHelpers.Require(!string.IsNullOrWhiteSpace(reason), "Explain why you declined the offer.");
+                quote!["status"] = "Declined";
+                quote["declinedAt"] = Json.Iso(DateTime.UtcNow);
+                quote["responseReason"] = reason;
+                b.Status = "Cancelled";
+                b.Price = null;
+                eventType = "BOOKING_QUOTE_DECLINED"; title = "Price offer declined — booking cancelled";
+            }
+            recipient = b.ProviderId; role = AppRoles.EventCoordinator;
+        }
+        else if (action == "RescheduleRequest")
+        {
+            SyncHelpers.Require(isCustomer, "Only the customer can resend this request.");
+            var start = input.Date("startAt");
+            SyncHelpers.Require(start != null && start > DateTime.UtcNow, "Select a future available date.");
+            var end = start!.Value.AddMinutes(b.Service.DurationMinutes is > 0 ? b.Service.DurationMinutes.Value : 60);
+            await ValidateSlotAsync(ctx.Db, b.Service, start.Value, end, input.Str("bookingDate", 10), input.Str("bookingTime", 5));
+            var guests = input.Int("guestCount");
+            var capacity = Json.Parse(b.Service.ClientJson).Int("maxGuestCapacity");
+            SyncHelpers.Require(guests is > 0 && (capacity is not > 0 || guests <= capacity), "Enter a guest count within service capacity.");
+            b.StartAt = start.Value; b.EndAt = end; b.Price = null;
+            b.Location = input.Str("location", 300); b.Notes = input.Str("notes", 2000);
+            stored["bookingDate"] = input.Str("bookingDate", 10); stored["bookingTime"] = input.Str("bookingTime", 5);
+            stored["guestCount"] = guests; stored["location"] = b.Location; stored["notes"] = b.Notes;
+            if (quote != null) quote["status"] = "Superseded";
+            stored["quote"] = null;
+            reason = "Customer selected a new available date and resent the request. A new offer is required.";
+            eventType = "BOOKING_RESUBMITTED"; title = "Booking request resubmitted"; recipient = b.ProviderId; role = AppRoles.EventCoordinator;
+        }
+        else throw new SyncRejectedException("Unknown booking action.");
+
+        var history = stored["quoteHistory"] as JsonArray ?? new JsonArray();
+        history.Add(new JsonObject { ["action"] = action, ["timestamp"] = Json.Iso(DateTime.UtcNow), ["actorId"] = ctx.UserId, ["quote"] = quote?.DeepClone(), ["reason"] = reason });
+        stored["quoteHistory"] = history;
+        b.History.Add(new BookingStatusHistory { Status = b.Status, ActorId = ctx.UserId, Reason = reason });
+        b.UpdatedAt = DateTime.UtcNow;
+        b.ClientJson = stored.ToJsonString();
+        await notifications.NotifyAsync(recipient, role, eventType, title, reason, b.ClientId, $"{b.ClientId}:{action}:{Guid.NewGuid():N}");
     }
 
     async Task CreateAsync(SyncContext ctx, string id, JsonObject o)
@@ -236,6 +387,13 @@ public sealed class BookingsSync(NotificationService notifications) : ISyncHandl
         SyncHelpers.Require(service != null && service.ArchivedAt == null && service.Status == "Active" && SyncHelpers.ActiveApproved(service.Provider),
             "This service is unavailable or its identity needs review.");
         SyncHelpers.Require(service!.Provider.AppRole == AppRoles.EventCoordinator, "Appointment bookings are available only for event coordinator services. Contact the shop for service inquiries.");
+        ProviderSubscriptionAccess.Require(service.Provider);
+        if (o["guestCount"] != null)
+        {
+            var guests = o.Int("guestCount");
+            var capacity = Json.Parse(service.ClientJson).Int("maxGuestCapacity");
+            SyncHelpers.Require(guests is > 0 && (capacity is not > 0 || guests <= capacity), "Enter a guest count within service capacity.");
+        }
         var startAt = o.Date("startAt");
         SyncHelpers.Require(startAt != null && startAt > DateTime.UtcNow.AddMinutes(-5), "Choose an available future date and time.");
         var duplicate = await db.Bookings.AnyAsync(b => b.CustomerId == ctx.UserId && b.ServiceId == service!.Id && b.StartAt == startAt && (b.Status == "Pending" || b.Status == "Confirmed"));
@@ -251,7 +409,7 @@ public sealed class BookingsSync(NotificationService notifications) : ISyncHandl
             Status = "Pending", PaymentStatus = "Unpaid", PriceType = service.PriceType, Price = service.PriceType == "Custom" ? null : service.Price
         };
         var stored = (JsonObject)o.DeepClone();
-        foreach (var k in new[] { "customerId", "providerId", "coordinatorId", "serviceId", "shopOwnerId", "statusHistory" }) stored.Remove(k);
+        foreach (var k in new[] { "customerId", "providerId", "coordinatorId", "serviceId", "shopOwnerId", "statusHistory", "quote", "quoteHistory", "bookingAction" }) stored.Remove(k);
         b.ClientJson = stored.ToJsonString();
         b.History.Add(new BookingStatusHistory { Status = "Pending", ActorId = ctx.UserId });
         db.Bookings.Add(b);

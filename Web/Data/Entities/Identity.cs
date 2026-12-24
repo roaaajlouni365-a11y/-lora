@@ -57,7 +57,7 @@ public class ProviderProfile
     [Key] public string UserId { get; set; } = string.Empty;
     public ApplicationUser User { get; set; } = null!;
 
-    /// <summary>ShopOwner or EventCoordinator.</summary>
+    /// <summary>Business subtype. Appointment providers share the EventCoordinator account role.</summary>
     [MaxLength(24)] public string ProviderType { get; set; } = AppRoles.ShopOwner;
     /// <summary>Front-end providerId ("provider_..." or "coord_...").</summary>
     [MaxLength(64)] public string ProviderKey { get; set; } = string.Empty;

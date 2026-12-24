@@ -6,12 +6,16 @@ window.EloraAttachmentMarkup=function(a){if(!a||!/^data:(image\/(png|jpeg|webp|g
 (function(){
  'use strict';
  const script=document.currentScript;
+ const sidebarScript=document.createElement('script');
+ sidebarScript.src=new URL('eventbox-sidebar-labels.js?v=1',script.src).href;
+ sidebarScript.defer=true;
+ document.head.appendChild(sidebarScript);
  const iconAsset=new URL('../Share/lamma-logo.png',script.src).href;
  if(!document.querySelector('link[rel="icon"]')){const icon=document.createElement('link');icon.rel='icon';icon.type='image/png';icon.href=iconAsset;document.head.appendChild(icon);}
  function ready(){
-  const current=location.pathname.split('/').pop();
+  const current=((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname).split('/').pop();
   const parent=/add-product|product-details/.test(current)?'shopowner-products.html':/add-service|service-details/.test(current)?'shopowner-services.html':current;
-  if(location.pathname.includes('/shopOwner/'))document.querySelectorAll('.sidebar nav a[href]').forEach(link=>{const label=link.textContent.trim();link.title=label;link.setAttribute('aria-label',label);const active=link.getAttribute('href')===parent;link.classList.toggle('active',active);if(active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');});
+  if(((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname).includes('/shopOwner/'))document.querySelectorAll('.sidebar nav a[href]').forEach(link=>{const label=link.textContent.trim();link.title=label;link.setAttribute('aria-label',label);const active=link.getAttribute('href')===parent;link.classList.toggle('active',active);if(active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');});
   document.querySelectorAll('.sidebar .logout-btn').forEach(button=>button.setAttribute('aria-label','Log out'));
   function applyLogo(node){
    if(node.classList.contains('eb-brand'))return;
@@ -42,7 +46,7 @@ window.EloraAttachmentMarkup=function(a){if(!a||!/^data:(image\/(png|jpeg|webp|g
    page keeps its own content and the existing account/search/cart scripts keep their element ids. */
 (function(){
  'use strict';
- if(!/\/Customer\//i.test(location.pathname))return;
+ if(!/\/Customer\//i.test(((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname)))return;
  const BRAND='Élora';
  function el(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
  function enhance(){
@@ -54,9 +58,9 @@ window.EloraAttachmentMarkup=function(a){if(!a||!/^data:(image\/(png|jpeg|webp|g
 
   // 2. Links: order, labels, Categories dropdown, active page
   const nav=header.querySelector('.nav-links');
-  const page=(location.pathname.split('/').pop()||'').toLowerCase();
+  const page=(((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname).split('/').pop()||'').toLowerCase();
   if(nav){
-   const want=[['customer-home.html','Home'],['customer-categories.html','Categories'],['customer-how-it-works.html','How It Works'],['customer-about.html','About Us'],['customer-contact.html','Contact Us']];
+   const want=[['customer-home.html','Home'],['customer-categories.html','Shop'],['customer-services.html','Services & Experiences'],['customer-how-it-works.html','How It Works'],['customer-about.html','About Us'],['customer-contact.html','Contact Us']];
    const links=[...nav.querySelectorAll(':scope > a')];
    const byHref=h=>links.find(a=>(a.getAttribute('href')||'').toLowerCase()===h);
    nav.replaceChildren();
@@ -64,13 +68,14 @@ window.EloraAttachmentMarkup=function(a){if(!a||!/^data:(image\/(png|jpeg|webp|g
    for(const [href,label] of want){
     const a=byHref(href)||el('a');a.setAttribute('href',href);a.classList.remove('active');a.removeAttribute('aria-current');
     a.textContent=label;
-    const active=href==='customer-categories.html'?catPages.test(page):page===href;
+    const active=href==='customer-categories.html'?catPages.test(page):href==='customer-services.html'?/customer-services|customer-coordinator/.test(page):page===href;
     if(active){a.classList.add('active');a.setAttribute('aria-current','page');}
-    if(href==='customer-categories.html'){
+    if(href==='customer-categories.html'||href==='customer-services.html'){
      const wrap=el('div','el-nav-drop');
      a.insertAdjacentHTML('beforeend',' <i class="fa-solid fa-chevron-down el-caret" aria-hidden="true"></i>');
      const menu=el('div','el-drop-menu');
-     menu.innerHTML=[...window.EventBoxMarketplace.productCategoryNames(),'Venues','Photography','Events'].map(c=>'<a '+(c==='Chocolate'?'class="notranslate" translate="no" ':'')+'href="customer-categories.html?category='+c+'">'+(c==='Chocolate'&&localStorage.getItem('eb-lang')==='ar'?'الشوكولاتة':c)+'</a>').join('')+'<a href="customer-ready-packages.html">Ready Packages</a>';
+     const menuCategories=href==='customer-services.html'?['Events','Photography','Venues','Activities']:window.EventBoxMarketplace.productCategoryNames();
+     menu.innerHTML=menuCategories.map(c=>'<a '+(c==='Chocolate'?'class="notranslate" translate="no" ':'')+'href="'+href+'?category='+c+'">'+(c==='Chocolate'&&localStorage.getItem('eb-lang')==='ar'?'الشوكولاتة':c)+'</a>').join('')+(href==='customer-categories.html'?'<a href="customer-ready-packages.html">Build Your Package</a>':'');
      wrap.append(a,menu);nav.appendChild(wrap);
     } else nav.appendChild(a);
    }
@@ -171,8 +176,8 @@ window.EloraAttachmentMarkup=function(a){if(!a||!/^data:(image\/(png|jpeg|webp|g
    Both are saved in the MessageThreads table on the server. */
 (function(){
  'use strict';
- if(/\/Admin\//i.test(location.pathname))return;
- const isCustomer=/\/Customer\//i.test(location.pathname);
+ if(/\/Admin\//i.test(((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname)))return;
+ const isCustomer=/\/Customer\//i.test(((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname));
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const css='.eb-chat{position:fixed;right:18px;bottom:18px;z-index:2147483001;width:min(360px,calc(100vw - 32px));height:min(480px,calc(100vh - 40px));background:#fff;border-radius:16px;box-shadow:0 18px 48px rgba(60,10,20,.28);display:flex;flex-direction:column;overflow:hidden;font-family:inherit}'+
   '.eb-chat header{background:#700B12;color:#fff;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}.eb-chat header b{font-size:15px}.eb-chat header button{background:none;border:0;color:#fff;font-size:20px;cursor:pointer}'+
@@ -187,11 +192,23 @@ window.EloraAttachmentMarkup=function(a){if(!a||!/^data:(image\/(png|jpeg|webp|g
  function render(){
   const t=find(list());
   if(t)state.threadId=t.id;
-  if(state.key==='supportMessages'){let picker=panel.querySelector('.eb-support-threads');if(!picker){picker=document.createElement('select');picker.className='eb-support-threads';picker.setAttribute('aria-label',localStorage.getItem('eb-lang')==='ar'?'محادثات الدعم':'Support conversations');picker.style.cssText='margin:8px 12px;padding:8px;max-width:calc(100% - 24px);border-radius:8px;font:inherit';panel.querySelector('header').after(picker);picker.onchange=()=>{state.threadId=picker.value;render()}}picker.replaceChildren(...list().map(thread=>{const option=document.createElement('option');option.value=thread.id;option.textContent=(thread.subject||'Support')+(thread.unread?' ('+thread.unread+')':'');option.selected=thread.id===state.threadId;return option}))}
+  if(state.key==='supportMessages'){
+   const ar=localStorage.getItem('eb-lang')==='ar',threads=list();
+   let picker=panel.querySelector('.eb-support-threads');
+   if(!picker){const area=document.createElement('div');area.className='eb-support-topic';const label=document.createElement('label');label.htmlFor='eloraSupportTopic';picker=document.createElement('select');picker.id='eloraSupportTopic';picker.className='eb-support-threads';const help=document.createElement('small');area.append(label,picker,help);panel.querySelector('header').after(area);picker.onchange=()=>{if(list().length)state.threadId=picker.value;else state.subject=picker.value;render()};}
+   picker.previousElementSibling.textContent=ar?(threads.length?'محادثات الدعم':'موضوع المحادثة'):(threads.length?'Support conversations':'Conversation topic');
+   picker.nextElementSibling.textContent=ar?'اختر المحادثة أو موضوع الرسالة.':'Choose a conversation or a topic for your message.';
+   picker.replaceChildren(...(threads.length?threads.map(thread=>{const option=document.createElement('option');option.value=thread.id;option.textContent=(thread.subject||(ar?'استفسار عام':'General inquiry'))+(thread.unread?' ('+thread.unread+')':'');option.selected=String(thread.id)===String(state.threadId);return option}):['General inquiry','Orders','Products','Subscription'].map((value,index)=>{const option=document.createElement('option');option.value=value;option.textContent=ar?['استفسار عام','الطلبات','المنتجات','الاشتراك'][index]:value;option.selected=(state.subject||'General inquiry')===value;return option})));
+  }
   const box=panel.querySelector('.eb-chat-list');
   const nearBottom=box.scrollHeight-box.scrollTop-box.clientHeight<80,oldTop=box.scrollTop;
   const msgs=t?.messages||[];
   box.innerHTML=msgs.length?msgs.map(m=>`<div class="eb-chat-msg ${m.sender==='customer'?'me':'them'}">${esc(m.text)}${window.EloraAttachmentMarkup(m.attachment)}<small>${esc(m.date?new Date(m.date).toLocaleString([], {dateStyle:'medium',timeStyle:'short'}):'')}</small></div>`).join(''):'<p class="eb-chat-empty">'+(state.key==='supportMessages'?'Tell us how we can help. The Élora team will reply here.':'Ask the shop about a product, custom order or delivery. They will reply here.')+'</p>';
+  if(state.key==='supportMessages'&&!msgs.length){
+   const ar=localStorage.getItem('eb-lang')==='ar';
+   box.innerHTML='<div class="eb-support-empty"><span class="eb-support-empty-icon"><i class="fa-regular fa-comments" aria-hidden="true"></i></span><h3>'+(ar?'كيف نقدر نساعدك؟':'How can we help?')+'</h3><p>'+(ar?'أرسل رسالتك، وفريق إيلورا سيرد عليك هنا.':'Send us a message. Our team will reply here.')+'</p><div class="eb-support-suggestions"></div></div>';
+   if(!t)['Orders','Products','Subscription'].forEach((topic,index)=>{const button=document.createElement('button');button.type='button';button.textContent=ar?['الطلبات','المنتجات','الاشتراك'][index]:topic;button.onclick=()=>{state.subject=topic;render();panel.querySelector('textarea').focus()};box.querySelector('.eb-support-suggestions').append(button)});
+  }
   box.scrollTop=nearBottom?box.scrollHeight:oldTop;
   if(t&&Number(t.unread)>0){const l=list();const x=find(l);if(x){x.unread=0;save(l);}}
  }
@@ -204,9 +221,21 @@ window.EloraAttachmentMarkup=function(a){if(!a||!/^data:(image\/(png|jpeg|webp|g
   panel=document.createElement('section');panel.className='eb-chat';panel.setAttribute('role','dialog');panel.setAttribute('aria-label','Messages with '+state.shopName);
   panel.innerHTML=`<header><b>${esc(state.shopName)}</b><button type="button" aria-label="Close chat">×</button></header><div class="eb-chat-list" aria-live="polite"></div><p class="eb-chat-error" hidden></p><form><label class="shop-chat-attach" aria-label="Attach image or document" title="Attach image or document"><i class="fa-solid fa-paperclip" aria-hidden="true"></i><input type="file" class="shop-chat-file" aria-label="Attach image or document" accept="image/png,image/jpeg,image/webp,image/gif,application/pdf,text/plain,text/csv"></label><span class="shop-chat-preview"></span><textarea maxlength="2000" placeholder="Write a message…" aria-label="Message"></textarea><button type="submit">Send</button></form>`;
   document.body.appendChild(panel);panel.setAttribute('translate','no');if(localStorage.getItem('eb-lang')==='ar'){panel.dir='rtl';panel.querySelector('header b').textContent=state.key==='supportMessages'?'فريق إيلورا':state.shopName;panel.querySelector('header button').setAttribute('aria-label','إغلاق');panel.querySelector('textarea').placeholder='اكتب رسالة…';panel.querySelector('textarea').setAttribute('aria-label','الرسالة');panel.querySelector('[type=submit]').textContent='إرسال'}
+  if(state.key==='supportMessages'){
+   panel.classList.add('eb-support-chat');
+   if(!document.getElementById('elora-support-design')){const link=document.createElement('link');link.id='elora-support-design';link.rel='stylesheet';link.href='/Share/elora-support-chat.css?v=1';document.head.append(link)}
+   const ar=localStorage.getItem('eb-lang')==='ar',header=panel.querySelector('header'),title=header.querySelector('b');
+   title.textContent=ar?'دعم إيلورا':'Élora Support';
+   const identity=document.createElement('div');identity.className='eb-support-identity';
+   const icon=document.createElement('span');icon.className='eb-support-icon';icon.innerHTML='<i class="fa-solid fa-headset" aria-hidden="true"></i>';
+   const copy=document.createElement('div');const subtitle=document.createElement('p');subtitle.textContent=ar?'نحن هنا لمساعدتك':'We’re here to help';const status=document.createElement('small');status.textContent=ar?'فريق الدعم':'Team support';copy.append(title,subtitle,status);identity.append(icon,copy);header.prepend(identity);
+   const send=panel.querySelector('[type=submit]');send.innerHTML='<i class="fa-regular fa-paper-plane" aria-hidden="true"></i><span>'+(ar?'إرسال':'Send')+'</span>';
+   const footer=document.createElement('p');footer.className='eb-support-footnote';footer.textContent=ar?'يمكنك الرجوع لهذه المحادثة في أي وقت.':'You can return to this conversation anytime.';panel.append(footer);
+   panel.querySelector('.shop-chat-attach').setAttribute('aria-label',ar?'إرفاق صورة أو ملف':'Attach image or document');
+  }
   const finish=()=>{const callback=state?.onClose;panel?.remove();panel=null;callback?.();};
   panel.querySelector('header button').onclick=finish;
-  panel.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();finish();}if(e.key==='Tab'){e.stopPropagation();const nodes=[...panel.querySelectorAll('button,input,textarea,a')].filter(n=>!n.disabled&&n.getClientRects().length),first=nodes[0],last=nodes.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}}});
+  panel.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();finish();}if(e.key==='Tab'){e.stopPropagation();const nodes=[...panel.querySelectorAll('button,input,select,textarea,a')].filter(n=>!n.disabled&&n.getClientRects().length),first=nodes[0],last=nodes.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}}});
   if(state.product){const context=document.createElement('div');context.className='eb-chat-product';const picture=document.createElement('img');picture.alt='';picture.style.cssText='width:48px;height:48px;object-fit:cover;border-radius:8px';try{const u=new URL(state.product.image,location.href);if(['http:','https:'].includes(u.protocol))picture.src=u.href;}catch(_){}const caption=document.createElement('a');caption.href='/Customer/customer.html/customer-product-details.html?id='+encodeURIComponent(state.product.id);caption.target='_blank';caption.rel='noopener';caption.textContent=state.product.name+' · '+Number(state.product.price).toFixed(2)+' JD';const remove=document.createElement('button');remove.type='button';remove.textContent='×';remove.setAttribute('aria-label','Remove product attachment');remove.onclick=()=>{state.product=null;context.remove();};context.style.cssText='display:flex;gap:10px;align-items:center;padding:10px;border-bottom:1px solid var(--eb-soft-gray)';context.append(picture,caption,remove);panel.querySelector('form').before(context);}
   const err=panel.querySelector('.eb-chat-error'),input=panel.querySelector('textarea');
   if(opts.draftText)input.value=String(opts.draftText).slice(0,2000); // Editable draft only; Send remains a customer action.
@@ -216,7 +245,7 @@ window.EloraAttachmentMarkup=function(a){if(!a||!/^data:(image\/(png|jpeg|webp|g
    const draft=input.value.trim(),file=fileInput.files[0];if(sending||(!draft&&!file&&!state.product))return;const context=state.product;const text=[draft,context?'Product: '+context.name+' | '+Number(context.price).toFixed(2)+' JD\n'+new URL('/Customer/customer.html/customer-product-details.html?id='+encodeURIComponent(context.id),location.origin).href:''].filter(Boolean).join('\n\n');if(text.length>2000){err.textContent='Please shorten your message.';err.hidden=false;return;}const send=panel.querySelector('[type=submit]');sending=true;if(send)send.disabled=true;let attachment;try{if(file){if(file.size>1024*1024||!['image/png','image/jpeg','image/webp','image/gif','application/pdf','text/plain','text/csv'].includes(file.type))throw Error('Choose an image, PDF, text or CSV under 1 MB.');attachment=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve({name:file.name,type:file.type,size:file.size,dataUrl:reader.result});reader.onerror=()=>reject(Error('Could not read attachment'));reader.readAsDataURL(file)})}}catch(error){err.textContent=error.message;err.hidden=false;sending=false;if(send)send.disabled=false;return;}
    const l=list();let t=find(l);
    const msg={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),sender:'customer',text,attachment,productId:context?.id,date:new Date().toISOString()};
-   if(!t){t={id:'chat_'+Date.now().toString(36)+Math.random().toString(36).slice(2,8),shopOwnerId:state.shopId,shopName:state.shopName,subject:state.subject,unread:0,messages:[]};l.unshift(t);}
+   if(!t){t={id:'chat_'+Date.now().toString(36)+Math.random().toString(36).slice(2,8),shopOwnerId:state.shopId,shopName:state.shopName,subject:state.subject||(state.key==='supportMessages'?'General inquiry':''),unread:0,messages:[]};l.unshift(t);}
    t.messages=(t.messages||[]).concat(msg);
    try{if(!save(l))throw Error('Your message could not be sent.');}catch(error){err.textContent=error.message;err.hidden=false;sending=false;if(send)send.disabled=false;return;}
    state.threadId=t.id;state.product=null;panel.querySelector('.eb-chat-product')?.remove();input.value='';fileInput.value='';preview.replaceChildren();sending=false;if(send)send.disabled=false;render();
@@ -238,7 +267,7 @@ window.EloraAttachmentMarkup=function(a){if(!a||!/^data:(image\/(png|jpeg|webp|g
 (function(){
  'use strict';
  function compact(){
-  if(!/\/Customer\//i.test(location.pathname))return;
+  if(!/\/Customer\//i.test(((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname)))return;
   const header=document.querySelector('header.navbar');
   const dropdown=document.getElementById('accountDropdown');
   const trigger=document.getElementById('accountMenuBtn');
@@ -262,21 +291,43 @@ window.EloraAttachmentMarkup=function(a){if(!a||!/^data:(image\/(png|jpeg|webp|g
 })();
 
 /* Shared customer AI entry point: the single Élora AI Assistant launcher (shopping + support). The panel script and styles load on first use. */
-(()=>{if(!location.pathname.startsWith('/Customer/')||window.top!==window.self)return;function mount(){if(document.querySelector('.el-ai-toggle'))return;const arabic=localStorage.getItem('eb-lang')==='ar';const a=document.createElement('button');a.type='button';a.className='el-ai-toggle notranslate';a.title=arabic?'مساعد إيلورا الذكي':'Élora AI Assistant';a.setAttribute('aria-label',a.title);a.setAttribute('aria-haspopup','dialog');a.setAttribute('aria-controls','eloraAssistant');a.setAttribute('aria-expanded','false');let loading=null;const load=()=>loading||(loading=new Promise((ok,fail)=>{const css=document.createElement('link');css.rel='stylesheet';css.href='/Customer/customer.css/elora-ai.css?v=ai-6';document.head.append(css);const js=document.createElement('script');js.src='/Customer/customer.js/elora-assistant.js?v=ai-3';js.onload=ok;js.onerror=()=>{loading=null;fail()};document.body.append(js)}));a.addEventListener('click',async()=>{try{await load();window.EloraAssistant.attach(a);window.EloraAssistant.toggle()}catch(_){location.href='customer-ai-recommendation.html'}});a.innerHTML='<svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z"/><path d="M20 2v5m-2.5-2.5h5"/></svg>';document.body.append(a);const style=document.createElement('style');style.textContent='.el-ai-toggle{position:fixed;left:18px;bottom:calc(130px + env(safe-area-inset-bottom,0px));z-index:2147482999;width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background:var(--eb-primary-pink);color:var(--eb-card-bg);border:1px solid var(--eb-soft-gray);box-shadow:var(--shadow);text-decoration:none;transition:background-color 200ms}.el-ai-toggle:hover,.el-ai-toggle:active{background:color-mix(in srgb,var(--eb-primary-pink) 88%,var(--eb-card-bg));color:var(--eb-card-bg)}.el-ai-toggle:focus-visible{outline:2px solid var(--eb-primary-pink);outline-offset:4px}body:has(dialog[open]) .el-ai-toggle,body.fl-drawer-open .el-ai-toggle,.el-ai-toggle[aria-expanded=true]{visibility:hidden}.el-ai-toggle{cursor:pointer;padding:0;font:inherit}';document.head.append(style)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount()})();
+(()=>{if(!((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname).startsWith('/Customer/')||window.top!==window.self)return;function mount(){if(document.querySelector('.el-ai-toggle'))return;const arabic=localStorage.getItem('eb-lang')==='ar';const a=document.createElement('button');a.type='button';a.className='el-ai-toggle notranslate';a.title=arabic?'مساعد إيلورا الذكي':'Élora AI Assistant';a.setAttribute('aria-label',a.title);a.setAttribute('aria-haspopup','dialog');a.setAttribute('aria-controls','eloraAssistant');a.setAttribute('aria-expanded','false');let loading=null;const load=()=>loading||(loading=new Promise((ok,fail)=>{const css=document.createElement('link');css.rel='stylesheet';css.href='/Customer/customer.css/elora-ai.css?v=ai-6';document.head.append(css);const js=document.createElement('script');js.src='/Customer/customer.js/elora-assistant.js?v=ai-3';js.onload=ok;js.onerror=()=>{loading=null;fail()};document.body.append(js)}));a.addEventListener('click',async()=>{try{await load();window.EloraAssistant.attach(a);window.EloraAssistant.toggle()}catch(_){location.href='customer-ai-recommendation.html'}});a.innerHTML='<svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z"/><path d="M20 2v5m-2.5-2.5h5"/></svg>';document.body.append(a);const style=document.createElement('style');style.textContent='.el-ai-toggle{position:fixed;left:18px;bottom:calc(130px + env(safe-area-inset-bottom,0px));z-index:2147482999;width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background:var(--eb-primary-pink);color:var(--eb-card-bg);border:1px solid var(--eb-soft-gray);box-shadow:var(--shadow);text-decoration:none;transition:background-color 200ms}.el-ai-toggle:hover,.el-ai-toggle:active{background:color-mix(in srgb,var(--eb-primary-pink) 88%,var(--eb-card-bg));color:var(--eb-card-bg)}.el-ai-toggle:focus-visible{outline:2px solid var(--eb-primary-pink);outline-offset:4px}body:has(dialog[open]) .el-ai-toggle,body.fl-drawer-open .el-ai-toggle,.el-ai-toggle[aria-expanded=true]{visibility:hidden}.el-ai-toggle{cursor:pointer;padding:0;font:inherit}';document.head.append(style)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount()})();
 
 /* Local translations for targeted interface controls. User-generated names/content are excluded. */
-(()=>{if(!/^\/Customer\/.*customer-(coordinator-details|wishlist|ai-recommendation|budget-preferences|ai-suggestions)\.html$/.test(location.pathname))return;function mount(){if(localStorage.getItem('eb-lang')!=='ar')return;document.documentElement.dir='rtl';const translations={'My Favorites':'مفضلتي','Keep everything you love in one place.':'احتفظ بكل ما تحبه في مكان واحد.','Saved Items':'العناصر المحفوظة','Services & Packages':'الخدمات والباقات','Portfolio':'معرض الأعمال','About':'نبذة','Message Coordinator':'مراسلة المنسق','Check Availability':'عرض المواعيد المتاحة','Request this service':'طلب الخدمة','All':'الكل','Photos':'الصور','Videos':'الفيديو','No portfolio media has been shared yet.':'لم تُضف أعمال إلى المعرض بعد.','View Details':'عرض التفاصيل','Add to Cart':'إضافة إلى السلة','Book Now':'احجز الآن','Close':'إغلاق','Message Shop':'مراسلة المتجر','Remove from favorites':'إزالة من المفضلة','Your favorites are waiting.':'مفضلتك بانتظارك.','Save the products and services you love to find them easily later.':'احفظ المنتجات والخدمات التي تحبها لتجدها بسهولة لاحقًا.','Explore Categories':'تصفح الفئات','Start Recommendation':'ابدأ التوصيات','Tell Us About the Occasion':'أخبرنا عن المناسبة','Choose Occasion':'اختر المناسبة','Set Budget':'حدد الميزانية','Add Preferences':'أضف التفضيلات','Get Suggestions':'احصل على اقتراحات','Occasion':'المناسبة','Budget':'الميزانية','Age':'العمر','Relationship':'صلة القرابة','Interests':'الاهتمامات','Additional notes':'ملاحظات إضافية','All Categories':'كل الفئات','Sort by':'ترتيب حسب','Price: Low to High':'السعر: من الأقل للأعلى','Price: High to Low':'السعر: من الأعلى للأقل','Name':'الاسم','Search favorites…':'ابحث في المفضلة…','Request a Date':'طلب موعد','Location or venue':'الموقع أو القاعة','Event details':'تفاصيل المناسبة','Send booking request':'إرسال طلب الحجز','Available':'متاح','Few spots':'أماكن محدودة','Booked':'محجوز','Closed':'غير متاح'};function translate(){const roots=[document.querySelector('main'),...document.querySelectorAll('dialog')].filter(Boolean);for(const root of roots){const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const nodes=[];while(walker.nextNode()){const node=walker.currentNode;if(node.parentElement.closest('.public-service h3,.public-service p,.coordinator-hero-copy h1,.coordinator-hero-copy p,.coordinator-about p,.favorite-card h3,.favorite-reviews article,textarea,input,script,style'))continue;const text=node.nodeValue.trim();if(translations[text])nodes.push([node,node.nodeValue.replace(text,translations[text])])}nodes.forEach(([node,value])=>node.nodeValue=value);root.querySelectorAll('[placeholder],[aria-label]').forEach(el=>{for(const attr of ['placeholder','aria-label']){const value=el.getAttribute(attr);if(translations[value])el.setAttribute(attr,translations[value])}})}}translate();new MutationObserver(translate).observe(document.body,{childList:true,subtree:true})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount()})();
+(()=>{if(!/^\/Customer\/.*customer-(coordinator-details|wishlist|ai-recommendation|budget-preferences|ai-suggestions)\.html$/.test(((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname)))return;function mount(){if(localStorage.getItem('eb-lang')!=='ar')return;document.documentElement.dir='rtl';const translations={'My Favorites':'مفضلتي','Keep everything you love in one place.':'احتفظ بكل ما تحبه في مكان واحد.','Saved Items':'العناصر المحفوظة','Services & Packages':'الخدمات والباقات','Portfolio':'معرض الأعمال','About':'نبذة','Message Coordinator':'مراسلة المنسق','Check Availability':'عرض المواعيد المتاحة','Request this service':'طلب الخدمة','All':'الكل','Photos':'الصور','Videos':'الفيديو','No portfolio media has been shared yet.':'لم تُضف أعمال إلى المعرض بعد.','View Details':'عرض التفاصيل','Add to Cart':'إضافة إلى السلة','Book Now':'احجز الآن','Close':'إغلاق','Message Shop':'مراسلة المتجر','Remove from favorites':'إزالة من المفضلة','Your favorites are waiting.':'مفضلتك بانتظارك.','Save the products and services you love to find them easily later.':'احفظ المنتجات والخدمات التي تحبها لتجدها بسهولة لاحقًا.','Explore Categories':'تصفح الفئات','Start Recommendation':'ابدأ التوصيات','Tell Us About the Occasion':'أخبرنا عن المناسبة','Choose Occasion':'اختر المناسبة','Set Budget':'حدد الميزانية','Add Preferences':'أضف التفضيلات','Get Suggestions':'احصل على اقتراحات','Occasion':'المناسبة','Budget':'الميزانية','Age':'العمر','Relationship':'صلة القرابة','Interests':'الاهتمامات','Additional notes':'ملاحظات إضافية','All Categories':'كل الفئات','Sort by':'ترتيب حسب','Price: Low to High':'السعر: من الأقل للأعلى','Price: High to Low':'السعر: من الأعلى للأقل','Name':'الاسم','Search favorites…':'ابحث في المفضلة…','Request a Date':'طلب موعد','Location or venue':'الموقع أو القاعة','Event details':'تفاصيل المناسبة','Send booking request':'إرسال طلب الحجز','Available':'متاح','Few spots':'أماكن محدودة','Booked':'محجوز','Closed':'غير متاح'};function translate(){const roots=[document.querySelector('main'),...document.querySelectorAll('dialog')].filter(Boolean);for(const root of roots){const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const nodes=[];while(walker.nextNode()){const node=walker.currentNode;if(node.parentElement.closest('.public-service h3,.public-service p,.coordinator-hero-copy h1,.coordinator-hero-copy p,.coordinator-about p,.favorite-card h3,.favorite-reviews article,textarea,input,script,style'))continue;const text=node.nodeValue.trim();if(translations[text])nodes.push([node,node.nodeValue.replace(text,translations[text])])}nodes.forEach(([node,value])=>node.nodeValue=value);root.querySelectorAll('[placeholder],[aria-label]').forEach(el=>{for(const attr of ['placeholder','aria-label']){const value=el.getAttribute(attr);if(translations[value])el.setAttribute(attr,translations[value])}})}}translate();new MutationObserver(translate).observe(document.body,{childList:true,subtree:true})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount()})();
 
 /* A small entry point on existing role message pages; the same support channel is reused. */
-document.addEventListener('DOMContentLoaded',()=>{if(!/\/(Customer|shopOwner|EventCoordinator)\//.test(location.pathname)||!/(messages|inbox)\.html$/.test(location.pathname)||!window.EventBoxShopChat)return;const host=document.querySelector('main header,main .page-header,main');if(!host||document.getElementById('eloraTeamMessages'))return;const button=document.createElement('button');button.type='button';button.id='eloraTeamMessages';button.className='btn btn-outline';button.textContent=localStorage.getItem('eb-lang')==='ar'?'رسائل فريق إيلورا':'Élora team messages';button.onclick=()=>window.EventBoxShopChat.support();host.append(button)});
+document.addEventListener('DOMContentLoaded',()=>{if(!/\/(Customer|shopOwner|EventCoordinator)\//.test(((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname))||!/(messages|inbox)\.html$/.test(((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname))||!window.EventBoxShopChat)return;const host=document.querySelector('main header,main .page-header,main');if(!host||document.getElementById('eloraTeamMessages'))return;const button=document.createElement('button');button.type='button';button.id='eloraTeamMessages';button.className='btn btn-outline';button.textContent=localStorage.getItem('eb-lang')==='ar'?'رسائل فريق إيلورا':'Élora team messages';button.onclick=()=>window.EventBoxShopChat.support();host.append(button)});
 
 /* Arabic labels for the shared customer navbar. The Google widget above stays the page-wide translator, but it is an external
    service that may translate nothing (observed after reloads), so the navbar's own fixed labels are set here and marked
    notranslate. Only exact, known labels are replaced; names, e-mails and counts are left untouched. */
-(()=>{if(!/^\/Customer\//.test(location.pathname)||window.top!==window.self)return;
- const ar={'Home':'الرئيسية','Categories':'التصنيفات','Gifts':'هدايا','Cakes':'كعكات','Chocolate':'الشوكولاتة','Flowers':'زهور','Venues':'أماكن','Photography':'التصوير الفوتوغرافي','Events':'الأحداث','Ready Packages':'حزم جاهزة','How It Works':'كيف يعمل','About Us':'نبذة عنا','Contact Us':'اتصل بنا','Login':'تسجيل الدخول','YOUR ACCOUNT':'حسابك','Your account':'حسابك','Wishlist':'المفضلة','Notifications':'الإشعارات','My Account':'حسابي','Logout':'تسجيل الخروج','Search':'بحث','Cart':'السلة','Account menu':'قائمة الحساب','Open menu':'فتح القائمة','Élora home':'الصفحة الرئيسية لإيلورا'};
+(()=>{if(!/^\/Customer\//.test(((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname))||window.top!==window.self)return;
+ const ar={'Home':'الرئيسية','Shop':'تسوّق الهدايا','Services & Experiences':'الخدمات والتجارب','Activities':'الورش والأنشطة','Categories':'التصنيفات','Gifts':'هدايا','Cakes':'كعكات','Chocolate':'الشوكولاتة','Flowers':'زهور','Venues':'أماكن','Photography':'التصوير الفوتوغرافي','Events':'الأحداث','Ready Packages':'حزم جاهزة','Build Your Package':'صمّم باكجك','How It Works':'كيف يعمل','About Us':'نبذة عنا','Contact Us':'اتصل بنا','Login':'تسجيل الدخول','YOUR ACCOUNT':'حسابك','Your account':'حسابك','Wishlist':'المفضلة','Notifications':'الإشعارات','My Account':'حسابي','Logout':'تسجيل الخروج','Search':'بحث','Cart':'السلة','Account menu':'قائمة الحساب','Open menu':'فتح القائمة','Élora home':'الصفحة الرئيسية لإيلورا'};
  function apply(nav){const w=document.createTreeWalker(nav,NodeFilter.SHOW_TEXT);const todo=[];while(w.nextNode()){const n=w.currentNode,v=n.nodeValue.trim();if(ar[v])todo.push([n,v]);}
   todo.forEach(([n,v])=>{n.nodeValue=n.nodeValue.replace(v,ar[v]);const el=n.parentElement;if(el&&!el.classList.contains('notranslate')){el.classList.add('notranslate');el.setAttribute('translate','no');}});
   nav.querySelectorAll('[aria-label],[title],[placeholder]').forEach(el=>{for(const a of ['aria-label','title','placeholder']){const v=el.getAttribute(a);if(!v)continue;const m=v.match(/^Cart \((\d+)\)$/),n=v.match(/^(\d+) cart items?$/);if(m)el.setAttribute(a,'السلة ('+m[1]+')');else if(n)el.setAttribute(a,n[1]+' عنصر في السلة');else if(ar[v])el.setAttribute(a,ar[v]);}});}
  function mount(){if(localStorage.getItem('eb-lang')!=='ar')return;const nav=document.querySelector('.navbar');if(!nav)return;let busy=false;const run=()=>{if(busy)return;busy=true;try{apply(nav);}finally{busy=false;}};run();new MutationObserver(run).observe(nav,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['aria-label','title']});}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();
+
+/* Account menu actions are handled before page-specific close/toggle listeners. */
+(function(){
+ if(!((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname).startsWith('/Customer/'))return;
+ window.addEventListener('click',function(event){
+  const panel=document.getElementById('accountDropdown');
+  const action=event.target.closest?.('#accountDropdown a,#accountDropdown button');
+  if(!panel||!action)return;
+  const auth=window.EventBoxAuth;if(!auth)return;
+  const id=action.id;
+  if(id==='logoutBtn'||action.classList.contains('dropdown-logout')){
+   event.preventDefault();event.stopImmediatePropagation();window.EventBoxCustomerSignOut();return;
+  }
+  const destination=id==='wishlistBtn'?'customer-wishlist.html':id==='customerNotificationsLink'?'customer-notifications.html':action.getAttribute('href');
+  if(!destination)return;
+  const url=new URL(destination,location.href);if(url.origin!==location.origin)return;
+  event.preventDefault();event.stopImmediatePropagation();
+  if(!auth.requireCustomer(url.pathname+url.search+url.hash))return;
+  if(url.pathname===((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname)&&url.hash==='#profile')document.querySelector('[data-account-section="profile"]')?.click();
+  else location.assign(url.href);
+ },true);
+})();

@@ -1,0 +1,291 @@
+/* Shared authentication presentation. No dashboard or account state selectors. */
+html.elora-auth:has(>body.elora-auth-page) {background:#fff!important;color-scheme:light;filter:none!important}
+html.elora-auth.eb-dark:has(>body.elora-auth-page) {background:#000!important;color-scheme:dark}
+html.elora-auth body.elora-auth-page {
+  --auth-ink:#000;--auth-primary:#A65B60;--auth-hover:#700B12;--auth-selected:#DEBAB6;
+  --auth-soft:#F2DFDB;--auth-line:#E7DDD2;--auth-success:#C7D2BD;
+  --auth-surface:rgba(255,255,255,.60);--auth-field:rgba(255,255,255,.32);
+  --eb-text-primary:var(--auth-ink);--eb-text-secondary:var(--auth-ink);--eb-primary-pink:var(--auth-primary);
+  --eb-soft-gray:var(--auth-line);--reg-bg:transparent;--reg-input:transparent;
+  box-sizing:border-box;margin:0;min-height:100dvh;height:auto!important;overflow-x:clip;
+  display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:22px;
+  padding:36px 24px;background:transparent!important;color:var(--auth-ink)!important;
+  font-family:'DM Sans',Tahoma,Arial,sans-serif;isolation:isolate;
+}
+/* Reuse the site's text-free flower photograph; only the softly blurred blooms reach the canvas. */
+.elora-auth-page::before {content:'';position:fixed;z-index:-2;pointer-events:none;inset:-30px;
+  background-image:url('/Share/home-product-cutouts/ivory-flowers.png'),url('/Share/home-product-cutouts/ivory-flowers.png');
+  background-repeat:no-repeat;background-size:780px auto,820px auto;
+  background-position:calc(0% - 220px) calc(100% + 440px),calc(100% + 220px) -310px;
+  filter:blur(13px) saturate(.55);opacity:.50;
+}
+.elora-auth-page::after {content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:rgba(255,255,255,.20)}
+.elora-auth-page * {box-sizing:border-box}
+.elora-auth-page [hidden],.elora-auth-page .hidden {display:none!important}
+.elora-auth-page :is(input,select,textarea,button) {font:inherit}
+.elora-auth-page a {color:var(--auth-hover);text-underline-offset:4px}
+.elora-auth-page :is(button,a,input,select,textarea):focus-visible {outline:3px solid var(--auth-hover)!important;outline-offset:4px}
+.elora-auth-page :is(button,a) {touch-action:manipulation}
+.elora-auth-page button {cursor:pointer}
+.elora-auth-page button:disabled {opacity:.60;cursor:wait}
+.elora-auth-page svg {fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.elora-auth-page :is(h1,h2) {font-family:'Playfair Display',Georgia,serif;color:var(--auth-ink)!important;font-weight:500;letter-spacing:-.035em}
+.elora-auth-page h1 {font-size:clamp(30px,3.1vw,42px)!important;line-height:1.15;margin:0 0 10px}
+.elora-auth-page p {line-height:1.65}
+.elora-auth-page :is(.top,.registration-chrome) {position:static!important;width:100%;display:flex!important;flex-direction:column;align-items:center!important;justify-content:center;padding:0!important;gap:0!important;direction:ltr}
+.elora-auth-page .registration-chrome {flex:none;min-height:100px}
+.elora-auth-page .registration-logo {position:static!important;transform:none!important;margin:0!important}
+.elora-auth-page :is(.brand,.registration-logo) {display:flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none!important;color:var(--auth-hover)!important;line-height:1!important;border:0;background:none!important;gap:0}
+.elora-auth-page .brand,.elora-auth-page .registration-logo .eb-wordmark {font:76px/.95 'Great Vibes',cursive!important;color:var(--auth-hover)!important}
+.elora-auth-page :is(.brand-bow,.auth-logo-bow) {width:60px!important;height:25px!important;margin-bottom:4px;stroke-width:2}
+.elora-auth-page :is(.top-actions,.auth-controls) {position:fixed;z-index:20;top:22px;right:26px;display:flex;gap:10px;direction:ltr}
+.elora-auth-page :is(.language,.auth-control,.eb-theme-toggle,.eb-lang-toggle) {width:auto;min-width:42px;height:40px;padding:0 13px;border-radius:50px;border:1px solid var(--auth-line)!important;background:var(--auth-surface)!important;color:var(--auth-hover)!important;box-shadow:none!important;font-size:13px;display:inline-flex;align-items:center;justify-content:center;backdrop-filter:blur(12px)}
+.elora-auth-page .eb-lang-toggle {position:fixed!important;top:22px!important;bottom:auto!important;right:26px!important;left:auto!important;width:86px!important;font-size:13px!important}
+.elora-auth-page .eb-lang-toggle::after {content:none!important}
+.elora-auth-page .eb-theme-toggle {position:fixed!important;top:22px!important;bottom:auto!important;right:122px!important;left:auto!important;width:40px!important;font-size:18px!important}
+.elora-auth-page .registration-back {position:absolute!important;top:24px;left:26px;min-width:86px;height:40px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 14px;border:1px solid var(--auth-line)!important;border-radius:50px;background:var(--auth-surface)!important;color:var(--auth-hover)!important;font-size:13px;font-weight:600;text-decoration:none}
+.elora-auth-page .registration-back svg {width:17px;height:17px}
+.elora-auth-page:dir(rtl) .registration-back svg {transform:scaleX(-1)}
+.elora-auth-page :is(.login-layout,.reg-frame,.forgot-page,.forgot-container) {width:min(100%,580px);min-height:0!important;height:auto!important;display:block!important;margin:0 auto!important;padding:0!important;direction:inherit}
+.elora-auth-page :is(.login-card,.register-card,.owner-register-layout,.co-registration,.forgot-card,.forgot-box) {
+  width:100%!important;max-width:none!important;min-width:0;min-height:0!important;height:auto!important;margin:0!important;
+  padding:32px!important;border:1px solid rgba(255,255,255,.85)!important;border-radius:28px!important;
+  background:var(--auth-surface)!important;box-shadow:0 12px 45px rgba(0,0,0,.065)!important;
+  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);color:var(--auth-ink)!important;direction:inherit;
+}
+.elora-auth-page .card-head {margin:0 0 26px;text-align:center}
+.elora-auth-page :is(.card-head .emblem,.registration-emblem,.owner-emblem,.co-heading-icon,.reg-emblem,.section-label) {display:none!important}
+.elora-auth-page :is(.description,#createIntro,.reg-intro p,.co-heading p) {font-size:14px!important;color:var(--auth-ink)!important;margin:0!important;opacity:.72;white-space:normal!important}
+.elora-auth-page :is(.field,.form-group) {margin:0;min-width:0}
+.elora-auth-page :is(.field,.form-group)>label {display:block!important;margin-bottom:7px;font-size:13px!important;font-weight:500;color:var(--auth-ink)!important}
+.elora-auth-page .field+.field {margin-top:18px}
+.elora-auth-page :is(.input-wrap,.input-field,.password-field,.owner-input,.reg-input,.co-control) {width:100%;height:50px!important;min-height:50px;display:flex;align-items:center;gap:11px;padding:0 15px!important;border:1px solid var(--auth-line)!important;border-radius:14px!important;background:var(--auth-field)!important;color:var(--auth-hover)!important;box-shadow:none!important}
+.elora-auth-page :is(.input-wrap,.input-field,.password-field,.owner-input,.reg-input,.co-control):focus-within {border-color:var(--auth-hover)!important;box-shadow:0 0 0 3px rgba(166,91,96,.12)!important}
+.elora-auth-page :is(.input-wrap,.input-field,.password-field,.owner-input,.reg-input,.co-control)>svg {width:21px;height:21px}
+.elora-auth-page :is(.input-wrap,.input-field,.password-field,.owner-input,.reg-input,.co-control) :is(input,select,textarea) {width:100%!important;min-width:0;height:100%!important;border:0!important;outline:0!important;padding:0!important;background:transparent!important;box-shadow:none!important;color:var(--auth-ink)!important;font-size:14px!important}
+.elora-auth-page :is(input,select,textarea) {font-weight:400!important}
+.elora-auth-page input::placeholder,.elora-auth-page textarea::placeholder {color:var(--auth-ink)!important;opacity:.60}
+.elora-auth-page :is(input[type=email],input[type=tel]) {direction:ltr;text-align:start}
+.elora-auth-page input:is(:autofill,:-webkit-autofill) {-webkit-text-fill-color:var(--auth-ink)!important;transition:background-color 99999s}
+.elora-auth-page :is(.show,.password-toggle,.reg-password-toggle,.co-control button) {flex:none;min-width:40px;min-height:40px;border:0!important;background:transparent!important;color:var(--auth-hover)!important;padding:5px!important;font-size:12px!important;box-shadow:none!important}
+.elora-auth-page .options {display:flex;justify-content:space-between;align-items:center;gap:12px;margin:20px 0 24px;font-size:13px}
+.elora-auth-page .remember {display:flex;align-items:center;gap:9px;color:var(--auth-ink)!important}
+.elora-auth-page :is(input[type=checkbox],input[type=radio]) {width:18px!important;height:18px!important;flex:none;accent-color:var(--auth-hover)}
+.elora-auth-page .text-button {padding:0;border:0;background:none;color:var(--auth-hover)!important;font-weight:600;font-size:13px}
+.elora-auth-page :is(.submit,.register-btn,.primary-btn,.reset-btn,.co-actions button[type=submit],#authForm>.btn) {display:flex!important;align-items:center;justify-content:center;gap:12px;width:100%;min-height:50px;height:auto!important;padding:13px 18px!important;margin:0;border:1px solid var(--auth-primary)!important;border-radius:14px!important;background:var(--auth-primary)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font-size:15px!important;font-weight:600;box-shadow:none!important;line-height:1.4}
+.elora-auth-page :is(.submit,.register-btn,.primary-btn,.reset-btn,.co-actions button[type=submit],#authForm>.btn):hover {background:var(--auth-hover)!important;border-color:var(--auth-hover)!important}
+.elora-auth-page :is(.submit,.register-btn,.primary-btn,.reset-btn) :is(span,svg,i) {color:#fff!important;-webkit-text-fill-color:#fff!important}
+.elora-auth-page .submit svg {width:21px;height:21px}
+.elora-auth-page .passkey-login {display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:50px;margin-top:12px;padding:12px;border-radius:14px;border:1px solid var(--auth-primary)!important;background:transparent!important;color:var(--auth-hover)!important;font-size:13px;font-weight:500;line-height:1.5}
+.elora-auth-page .passkey-login svg {width:24px;height:24px}
+.elora-auth-page :is(.signup,.login-link,.auth-foot,.back-login) {margin:24px 0 0!important;padding:20px 0 0!important;border-top:1px solid var(--auth-line);text-align:center;font-size:13px;color:var(--auth-ink)!important}
+.elora-auth-page :is(.signup,.login-link,.auth-foot) :is(a,button) {color:var(--auth-hover)!important;font-weight:600}
+.elora-auth-page :is(.status,.form-alert,.error-message,.co-error,.form-message,.form-error) {font-size:12px;line-height:1.6;color:var(--auth-hover)!important;overflow-wrap:anywhere}
+.elora-auth-page :is(.status,.form-alert,.co-error,.form-message,.form-error):not(:empty) {padding:10px 12px;border:1px solid var(--auth-selected);border-radius:10px;background:var(--auth-soft)!important}
+.elora-auth-page :is(.error-message,.form-alert):empty {display:none!important}
+.elora-auth-page :is(.form-alert.success,.success-box,.co-receipt) {background:var(--auth-success)!important;color:#000!important;border-color:var(--auth-success)!important}
+.elora-auth-page .co-receipt {width:100%;padding:32px;border-radius:24px}
+.elora-auth-page .co-documents {border:1px solid var(--auth-line);background:var(--auth-field);border-radius:14px;padding:18px}
+/* Account choices preserve native radios and the existing destinations. */
+.elora-auth-page #createTitle,.elora-auth-page #createIntro {text-align:center}
+.elora-auth-page #choiceLegend {font-size:13px}
+.elora-auth-page #accountChoices {display:grid;gap:12px;margin-top:12px}
+.elora-auth-page .account-choice {position:relative;display:flex;align-items:center;gap:14px;padding:17px;border:1px solid var(--auth-line);border-radius:16px;background:var(--auth-field);cursor:pointer;text-align:start;min-height:88px}
+.elora-auth-page .account-choice:has(input:checked) {border-color:var(--auth-primary)!important;background:var(--auth-selected)!important;box-shadow:inset 0 0 0 1px var(--auth-primary)}
+.elora-auth-page .account-choice svg {width:27px;height:27px;color:var(--auth-hover)}
+.elora-auth-page .account-choice strong {display:block;font-size:14px;font-weight:600}
+.elora-auth-page .account-choice small {display:block;font-size:12px;margin-top:4px;color:var(--auth-ink)!important;line-height:1.5}
+/* A single glass surface, with balanced registration fields. */
+.elora-auth-page.auth-register {justify-content:flex-start;padding-top:32px}
+.elora-auth-page.auth-register .reg-frame {width:min(100%,900px)!important}
+.elora-auth-page .reg-layout {display:block!important;max-width:900px!important;height:auto!important}
+.elora-auth-page :is(.reg-intro,.brand-section) {border:0!important;padding:0 0 24px!important;margin:0;text-align:center;display:block!important;background:transparent!important}
+.elora-auth-page .reg-intro h1 {font-size:30px!important;margin:0 0 10px}
+.elora-auth-page .reg-intro h1 br {display:none}
+.elora-auth-page .reg-intro p {max-width:600px;margin:0 auto!important}
+.elora-auth-page.auth-register .register-header p {display:block!important}
+.elora-auth-page .reg-intro .benefits {list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin:12px 0 0;padding:0;font-size:11px;opacity:.70}
+.elora-auth-page .reg-panel {width:100%;max-width:none!important;height:auto!important;min-height:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;overflow:visible!important}
+.elora-auth-page :is(#registerForm,#shopOwnerRegisterForm,#authForm) {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 22px;margin:0}
+.elora-auth-page :is(.form-row,.form-grid) {display:contents!important}
+.elora-auth-page :is(.password-requirements,.password-checklist,.terms-check,.consent,#termsError,.form-alert,.form-message,.register-btn,.login-link,#authForm>.btn) {grid-column:1/-1}
+.elora-auth-page :is(.password-requirements,.password-checklist) {padding:0!important;margin:0!important;border:0;background:none!important;font-size:12px;color:var(--auth-ink)!important;line-height:1.6}
+.elora-auth-page :is(.password-requirements,.password-checklist) ul {display:flex;flex-wrap:wrap;gap:5px 18px;list-style:none;padding:0;margin:5px 0 0}
+.elora-auth-page :is(.password-requirements,.password-checklist) li {display:flex;align-items:center;gap:6px}
+.elora-auth-page :is(.password-requirements,.password-checklist) li::before {content:'○'}
+.elora-auth-page :is(.password-requirements,.password-checklist) li.valid::before {content:'✓';background:var(--auth-success);border-radius:50%;color:#000;width:16px;text-align:center}
+.elora-auth-page :is(.terms-check,.consent) {display:flex;align-items:flex-start;gap:10px;font-size:12px;line-height:1.6;margin:0!important}
+.elora-auth-page .terms-check input {margin-top:2px}
+.elora-auth-page .owner-form-head {text-align:center;margin:0 0 24px}
+.elora-auth-page .owner-form-head h2 {font-size:25px!important;margin:0 0 6px}
+/* Coordinator's existing Account → Business profile → Review state machine. */
+.elora-auth-page #coordinatorApp {width:min(100%,840px);height:auto!important;min-height:0!important;padding:0!important;overflow:visible!important}
+.elora-auth-page #coordinatorApp::before,.elora-auth-page #coordinatorApp::after {display:none!important}
+.elora-auth-page .co-heading {display:block;text-align:center;margin:0 0 24px!important}
+.elora-auth-page .co-heading h1 {font-size:30px!important}
+.elora-auth-page .co-heading p {margin:0 auto!important;max-width:600px}
+.elora-auth-page .co-progress {counter-reset:auth-step;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;gap:8px;padding:0!important;margin:0 0 24px!important;background:none!important;border:0!important}
+.elora-auth-page .co-progress li {counter-increment:auth-step;display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;padding:12px 8px!important;border:1px solid var(--auth-line)!important;border-radius:12px!important;background:var(--auth-field)!important;color:var(--auth-ink)!important;font-size:12px!important;font-weight:500}
+.elora-auth-page .co-progress li::before {content:counter(auth-step)!important;position:static!important;display:grid;place-items:center;width:23px!important;height:23px!important;flex:none;border:0!important;border-radius:50%;background:var(--auth-line)!important;color:#000!important;font-size:11px}
+.elora-auth-page .co-progress li::after {display:none!important}
+.elora-auth-page .co-progress li[aria-current=step] {background:var(--auth-soft)!important;border-color:var(--auth-primary)!important}
+.elora-auth-page .co-progress li[aria-current=step]::before {background:var(--auth-primary)!important;color:#fff!important}
+.elora-auth-page .co-progress li:has(~li[aria-current=step])::before {content:'✓'!important;background:var(--auth-success)!important}
+.elora-auth-page .co-registration form {display:block!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+.elora-auth-page .co-registration form::before {display:none!important}
+.elora-auth-page .co-registration section {padding:0!important;border:0!important;background:transparent!important;min-height:0!important}
+.elora-auth-page .co-registration [data-step] h2 {font-size:24px!important;margin:0 0 8px;padding:0!important;min-height:0}
+.elora-auth-page .co-registration [data-step] h2::before {display:none!important}
+.elora-auth-page .co-section-description {font-size:13px;opacity:.72;margin:0 0 20px;padding:0!important}
+.elora-auth-page .co-control {margin:0!important}
+.elora-auth-page .co-control>i {position:static!important;width:20px;flex:none;font-size:17px!important}
+.elora-auth-page .co-control>button {position:static!important;flex:none;margin:0}
+.elora-auth-page .co-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 22px;margin:18px 0}
+.elora-auth-page .co-fields label {grid-column:auto!important;margin:0;min-width:0;font-size:13px!important;display:grid;gap:7px;color:var(--auth-ink)!important}
+.elora-auth-page .co-fields label>span:first-child {color:var(--auth-ink)!important}
+.elora-auth-page .co-registration :is(select,textarea,input[type=file]) {width:100%;min-height:50px;padding:12px 14px;background:var(--auth-field)!important;border:1px solid var(--auth-line)!important;border-radius:14px;color:var(--auth-ink)!important}
+.elora-auth-page .co-registration textarea {min-height:110px;max-height:280px;resize:vertical;font-size:14px}
+.elora-auth-page .co-registration :is(small,section>p) {font-size:12px;line-height:1.6}
+.elora-auth-page .co-actions {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 0 0;margin:20px 0 0;border-top:1px solid var(--auth-line)}
+.elora-auth-page .co-actions button {min-width:110px;min-height:46px;border-radius:12px;padding:12px 18px;border:1px solid var(--auth-line);background:var(--auth-field);color:var(--auth-hover);font-weight:600}
+.elora-auth-page .co-actions button[type=submit] {width:auto;min-width:150px;margin-inline-start:auto}
+.elora-auth-page .co-actions #co-next {width:auto!important;max-width:100%;min-width:150px}
+.elora-auth-page #co-review {display:grid;grid-template-columns:minmax(100px,.5fr) 1fr;margin:18px 0;gap:12px;font-size:13px;overflow-wrap:anywhere}
+.elora-auth-page #co-review dt {font-weight:600}
+.elora-auth-page #co-review dd {margin:0}
+.elora-auth-page #co-review .co-review-item {grid-column:1/-1;display:grid;grid-template-columns:minmax(100px,.5fr) 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--auth-line)}
+.elora-auth-page .co-registration>p:last-child {text-align:center;font-size:13px;margin:22px 0 0}
+/* Recovery and reset use the same existing document and IDs. */
+.elora-auth-page.auth-recovery>header:not(.registration-chrome) {display:none!important}
+.elora-auth-page.auth-recovery .forgot-card>.brand {display:none!important}
+.elora-auth-page.auth-recovery .forgot-card {text-align:start}
+.elora-auth-page.auth-recovery .forgot-card h1 {font-size:32px!important}
+.elora-auth-page.auth-recovery .forgot-card .form-group {margin:20px 0}
+.elora-auth-page.auth-recovery .forgot-card .form-group>input {width:100%;height:50px;padding:0 14px;border:1px solid var(--auth-line);border-radius:14px;background:var(--auth-field);color:var(--auth-ink)}
+.elora-auth-page.auth-recovery .back-home,.elora-auth-page.auth-recovery .navbar {display:none!important}
+html.elora-auth body.elora-auth-page.auth-recovery header.navbar.el-nav-unified {display:none!important}
+.elora-auth-page .el-ai-toggle {display:none!important}
+.elora-auth-page.auth-recovery .auth-page {width:min(100%,580px);min-height:0;height:auto;display:block;background:transparent}
+.elora-auth-page.auth-recovery .brand-side {display:none}
+.elora-auth-page.auth-recovery .form-side {display:block;padding:0;background:transparent;min-height:0}
+.elora-auth-page.auth-recovery .form-wrapper {width:100%;max-width:none;padding:32px;border:1px solid rgba(255,255,255,.85);border-radius:28px;background:var(--auth-surface);box-shadow:0 12px 45px rgba(0,0,0,.065);backdrop-filter:blur(22px)}
+.elora-auth-page.auth-recovery .form-icon {display:none}
+.elora-auth-page.auth-recovery .input-box {display:flex;align-items:center;gap:10px;height:50px;padding:0 14px;border:1px solid var(--auth-line);border-radius:14px;background:var(--auth-field)}
+.elora-auth-page.auth-recovery .input-box input {width:100%;height:100%;background:transparent;border:0;color:var(--auth-ink);padding:0}
+/* Same approved palette in dark mode: white text over a neutral black glass surface. */
+html.elora-auth.eb-dark body.elora-auth-page {--auth-ink:#fff;--auth-hover:#DEBAB6;--auth-surface:rgba(0,0,0,.66);--auth-field:rgba(0,0,0,.25);--auth-line:rgba(231,221,210,.36);--auth-selected:rgba(166,91,96,.30);--auth-soft:rgba(166,91,96,.16);color:#fff!important}
+html.elora-auth.eb-dark .elora-auth-page::before {opacity:.22}
+html.elora-auth.eb-dark .elora-auth-page::after {background:rgba(0,0,0,.12)}
+html.elora-auth.eb-dark .elora-auth-page :is(.login-card,.register-card,.owner-register-layout,.co-registration,.forgot-card,.forgot-box) {border-color:rgba(231,221,210,.35)!important}
+html.elora-auth.eb-dark .elora-auth-page :is(.submit,.register-btn,.primary-btn,.reset-btn,.co-actions button[type=submit]):hover {background:#700B12!important}
+html.elora-auth.eb-dark .elora-auth-page option {background:#000;color:#fff}
+html.elora-auth.eb-dark body.elora-auth-page span.eb-wordmark.eb-wordmark.eb-wordmark.eb-wordmark {color:#DEBAB6!important}
+@supports not (backdrop-filter:blur(1px)) {.elora-auth-page {--auth-surface:rgba(255,255,255,.95)!important}html.elora-auth.eb-dark .elora-auth-page {--auth-surface:rgba(0,0,0,.95)!important}}
+@media(max-width:720px) {
+  html.elora-auth body.elora-auth-page {padding:86px 18px 28px;gap:20px;justify-content:flex-start}
+  .elora-auth-page :is(.top-actions,.auth-controls) {top:18px;right:18px;gap:8px}
+  .elora-auth-page .registration-back {top:18px;left:18px}
+  .elora-auth-page .eb-lang-toggle {top:18px!important;right:18px!important}
+  .elora-auth-page .eb-theme-toggle {top:18px!important;right:112px!important}
+  .elora-auth-page .brand,.elora-auth-page .registration-logo .eb-wordmark {font-size:64px!important}
+  .elora-auth-page :is(.login-card,.register-card,.owner-register-layout,.co-registration,.forgot-card,.forgot-box) {padding:26px 22px!important;border-radius:24px!important}
+  .elora-auth-page :is(#registerForm,#shopOwnerRegisterForm,#authForm,.co-fields) {grid-template-columns:minmax(0,1fr)!important;gap:17px}
+  .elora-auth-page .co-progress {gap:6px}
+  .elora-auth-page .co-progress li {flex-direction:column;gap:6px;font-size:11px!important;padding:10px 4px!important;text-align:center}
+  .elora-auth-page .co-heading h1,.elora-auth-page .reg-intro h1 {font-size:27px!important}
+  .elora-auth-page .co-registration .co-fields label {grid-column:1!important}
+  .elora-auth-page .options {font-size:12px;flex-wrap:wrap}
+  .elora-auth-page .text-button {font-size:12px}
+  .elora-auth-page::before {opacity:.30;background-size:570px auto,570px auto;background-position:-340px calc(100% + 260px),calc(100% + 340px) -160px}
+}
+/* Fit coordinator steps on laptop/desktop screens by reducing spacing, never clipping fields. */
+@media(min-width:901px) {
+  html.elora-auth body.elora-auth-page.el-coordinator-register {padding:16px 24px!important;gap:10px;justify-content:flex-start}
+  .elora-auth-page.el-coordinator-register .registration-chrome {min-height:66px}
+  .elora-auth-page.el-coordinator-register .registration-logo .eb-wordmark {font-size:54px!important}
+  .elora-auth-page.el-coordinator-register .auth-logo-bow {width:44px!important;height:18px!important;margin-bottom:0}
+  .elora-auth-page.el-coordinator-register #coordinatorApp {width:min(100%,920px)}
+  .elora-auth-page.el-coordinator-register .co-registration {padding:22px 30px!important}
+  .elora-auth-page.el-coordinator-register .co-heading {margin-bottom:14px!important}
+  .elora-auth-page.el-coordinator-register .co-heading h1 {font-size:28px!important;margin-bottom:6px}
+  .elora-auth-page.el-coordinator-register .co-heading p {font-size:12px!important}
+  .elora-auth-page.el-coordinator-register .co-progress {margin:0 0 16px!important}
+  .elora-auth-page.el-coordinator-register .co-progress li {padding:9px 8px!important}
+  .elora-auth-page.el-coordinator-register [data-step] h2 {font-size:22px!important;margin-bottom:6px}
+  .elora-auth-page.el-coordinator-register .co-section-description {margin:0 0 12px!important;font-size:12px}
+  .elora-auth-page.el-coordinator-register .co-fields {gap:12px 22px;margin:12px 0}
+  .elora-auth-page.el-coordinator-register .co-fields label {gap:5px;font-size:12px!important}
+  .elora-auth-page.el-coordinator-register .co-fields:has(#co-confirmPassword) label:has(#co-email) {grid-column:1/-1!important}
+  .elora-auth-page.el-coordinator-register .co-control {height:42px!important;min-height:42px!important}
+  .elora-auth-page.el-coordinator-register .co-actions {padding-top:12px;margin:12px 0 0}
+  .elora-auth-page.el-coordinator-register .co-actions :is(button,#co-next) {min-height:42px;height:42px!important;padding:8px 18px!important;font-size:14px!important}
+  .elora-auth-page.el-coordinator-register .co-registration>p:last-child {display:flex;justify-content:center;align-items:center;gap:8px;border:0!important;background:none!important;border-radius:0!important;padding:0!important;margin:14px 0 0;font-size:12px}
+  .elora-auth-page.el-coordinator-register .co-registration>p:last-child a {min-height:34px;padding:6px 14px!important;font-size:12px!important}
+  .elora-auth-page.el-coordinator-register .co-documents {padding:12px}
+  .elora-auth-page.el-coordinator-register #co-review {grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px 12px;margin:10px 0}
+  .elora-auth-page.el-coordinator-register #co-review .co-review-item {grid-column:auto;display:block;padding:7px 10px}
+  .elora-auth-page.el-coordinator-register #co-review .co-review-item dt {margin:0 0 3px;font-size:11px;line-height:1.3}
+  .elora-auth-page.el-coordinator-register #co-review .co-review-item dd {font-size:13px;line-height:1.4}
+  .elora-auth-page.el-coordinator-register #co-review .co-review-item[data-field=description] {grid-column:span 2}
+  .elora-auth-page.el-coordinator-register [data-step='3']>p {margin:8px 0 0;font-size:12px;line-height:1.5}
+  .elora-auth-page.el-coordinator-register .co-error:not([hidden]) {margin:10px 0 0;padding:8px 10px;font-size:12px;line-height:1.4}
+}
+@media(min-width:901px) and (max-height:760px) {
+  html.elora-auth body.elora-auth-page.el-coordinator-register {padding-block:10px!important;gap:8px}
+  .elora-auth-page.el-coordinator-register .registration-chrome {min-height:52px}
+  .elora-auth-page.el-coordinator-register .registration-logo .eb-wordmark {font-size:44px!important}
+  .elora-auth-page.el-coordinator-register .auth-logo-bow {height:14px!important}
+  .elora-auth-page.el-coordinator-register .co-registration {padding:18px 26px!important}
+  .elora-auth-page.el-coordinator-register .co-heading {margin-bottom:10px!important}
+  .elora-auth-page.el-coordinator-register .co-heading h1 {font-size:25px!important}
+  .elora-auth-page.el-coordinator-register .co-fields {gap:10px 20px;margin-block:10px}
+  .elora-auth-page.el-coordinator-register .co-registration>p:last-child {margin-top:10px}
+}
+/* Keep the shop-owner form and its actions within a desktop viewport. */
+@media(min-width:901px) {
+  html.elora-auth body.elora-auth-page.el-owner-register {padding:16px 24px!important;gap:10px;justify-content:flex-start}
+  .elora-auth-page.el-owner-register .registration-chrome {min-height:66px}
+  .elora-auth-page.el-owner-register .registration-logo .eb-wordmark {font-size:54px!important}
+  .elora-auth-page.el-owner-register .auth-logo-bow {width:44px!important;height:18px!important;margin-bottom:0}
+  .elora-auth-page.el-owner-register .owner-register-layout {padding:22px 30px!important}
+  .elora-auth-page.el-owner-register .owner-form-head {margin-bottom:16px}
+  .elora-auth-page.el-owner-register .owner-form-head h2 {font-size:26px!important}
+  .elora-auth-page.el-owner-register .owner-form-head .description {font-size:12px!important}
+  .elora-auth-page.el-owner-register #shopOwnerRegisterForm {gap:12px 22px}
+  .elora-auth-page.el-owner-register .form-group>label {font-size:12px!important;margin-bottom:5px}
+  .elora-auth-page.el-owner-register :is(.owner-input,.password-field) {height:42px!important;min-height:42px!important}
+  .elora-auth-page.el-owner-register .password-checklist {font-size:11px;gap:6px 14px}
+  .elora-auth-page.el-owner-register .consent {font-size:12px;line-height:1.5}
+  .elora-auth-page.el-owner-register .register-btn {min-height:44px;padding:10px 18px!important;font-size:14px!important}
+  .elora-auth-page.el-owner-register .login-link {margin-top:14px!important;padding-top:12px!important;font-size:12px}
+}
+@media(min-width:901px) and (max-height:760px) {
+  html.elora-auth body.elora-auth-page.el-owner-register {padding-block:10px!important;gap:8px}
+  .elora-auth-page.el-owner-register .registration-chrome {min-height:52px}
+  .elora-auth-page.el-owner-register .registration-logo .eb-wordmark {font-size:44px!important}
+  .elora-auth-page.el-owner-register .auth-logo-bow {height:14px!important}
+  .elora-auth-page.el-owner-register .owner-register-layout {padding:18px 26px!important}
+  .elora-auth-page.el-owner-register #shopOwnerRegisterForm {gap:10px 20px}
+}
+@media(min-width:901px) {
+  html.elora-auth body.elora-auth-page.auth-choice {padding:18px 24px!important;gap:12px;justify-content:center}
+  .elora-auth-page.auth-choice .top {min-height:68px!important;flex:none}
+  .elora-auth-page.auth-choice .brand {font-size:54px!important}
+  .elora-auth-page.auth-choice .brand-bow {width:44px!important;height:18px!important;margin-bottom:0}
+  .elora-auth-page.auth-choice .login-card {padding:24px 30px!important}
+  .elora-auth-page.auth-choice #createTitle {font-size:32px!important;margin-bottom:8px}
+  .elora-auth-page.auth-choice #accountChoice fieldset {margin:18px 0!important}
+  .elora-auth-page.auth-choice #accountChoices {gap:10px;margin-top:10px}
+  .elora-auth-page.auth-choice .account-choice {min-height:70px;padding:12px 16px}
+  .elora-auth-page.auth-choice #choiceNext {min-height:44px;padding:10px 18px!important}
+  .elora-auth-page.auth-choice .signup {margin-top:16px!important;padding-top:14px!important}
+}
+@media(min-width:901px) and (max-height:700px) {
+  html.elora-auth body.elora-auth-page.auth-choice {padding-block:10px!important;gap:8px}
+  .elora-auth-page.auth-choice .top {min-height:54px!important}
+  .elora-auth-page.auth-choice .brand {font-size:44px!important}
+  .elora-auth-page.auth-choice .brand-bow {height:14px!important}
+  .elora-auth-page.auth-choice .login-card {padding:20px 26px!important}
+  .elora-auth-page.auth-choice .account-choice {min-height:64px;padding:10px 14px}
+}
+@media(prefers-reduced-motion:reduce) {.elora-auth-page * {animation:none!important;scroll-behavior:auto!important;transition:none!important}}

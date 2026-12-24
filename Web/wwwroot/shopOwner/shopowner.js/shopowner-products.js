@@ -219,37 +219,7 @@ document.addEventListener('DOMContentLoaded', function () {
     pager.className = 'products-pager';
     tableView.after(pager);
     function renderPager(total) {
-        pager.replaceChildren();
-        pager.hidden = total === 0;
-        const pages = Math.max(1, Math.ceil(total / pageSize));
-        const from = total ? (page - 1) * pageSize + 1 : 0;
-        const summary = document.createElement('p');
-        summary.textContent = 'Showing ' + from + '–' + Math.min(page * pageSize, total) + ' of ' + total + ' products';
-        const nav = document.createElement('div');
-        nav.className = 'products-pager-nav';
-        const add = (label, target, icon, current) => {
-            const button = document.createElement('button');
-            button.type = 'button';
-            button.disabled = target < 1 || target > pages || (target === page && !current);
-            if (current) { button.className = 'is-current'; button.setAttribute('aria-current', 'page'); }
-            if (icon) { button.innerHTML = '<i class="fa-solid ' + icon + '" aria-hidden="true"></i>'; button.setAttribute('aria-label', label); }
-            else button.textContent = label;
-            button.addEventListener('click', () => { page = target; render(); });
-            nav.appendChild(button);
-        };
-        add('First page', 1, 'fa-angles-left');
-        add('Previous page', page - 1, 'fa-angle-left');
-        for (let n = 1; n <= pages; n++) add(String(n), n, null, n === page);
-        add('Next page', page + 1, 'fa-angle-right');
-        add('Last page', pages, 'fa-angles-right');
-        const size = document.createElement('label');
-        size.className = 'products-pager-size';
-        size.append('Items per page: ');
-        const select = document.createElement('select');
-        [6, 12, 24].forEach(n => select.add(new Option(String(n), String(n), false, n === pageSize)));
-        select.addEventListener('change', () => { pageSize = Number(select.value); page = 1; render(); });
-        size.appendChild(select);
-        pager.append(summary, nav, size);
+        window.EloraShowMore.render(pager, Math.min(page * pageSize, total), total, () => { page++; render(); });
     }
 
     function applyView(view, persist = true) {
@@ -279,7 +249,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const visible = getVisibleProducts();
             const pages = Math.max(1, Math.ceil(visible.length / pageSize));
             if (page > pages) page = pages;
-            const shown = visible.slice((page - 1) * pageSize, page * pageSize);
+            const shown = visible.slice(0, page * pageSize);
             renderTable(shown);
             renderGrid(shown);
             renderPager(visible.length);

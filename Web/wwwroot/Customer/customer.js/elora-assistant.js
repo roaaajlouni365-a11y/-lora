@@ -17,7 +17,7 @@
     function token() { const c = document.cookie.split("; ").find(x => x.startsWith("XSRF-TOKEN-Customer=")); return c ? decodeURIComponent(c.split("=")[1]) : ""; }
     function el(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
     function currentProductId() {
-        if (!/customer-product-details\.html$/.test(location.pathname)) return null;
+        if (!/customer-product-details\.html$/.test(((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname))) return null;
         const id = new URLSearchParams(location.search).get("id");
         return id && /^prd_[A-Za-z0-9-]{3,64}$/.test(id) ? id : null;
     }

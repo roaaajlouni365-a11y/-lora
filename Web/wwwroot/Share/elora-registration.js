@@ -83,7 +83,7 @@
                 let suitable = false;
                 try {
                     const previous = new URL(document.referrer);
-                    suitable = previous.origin === location.origin && previous.pathname !== location.pathname &&
+                    suitable = previous.origin === location.origin && previous.pathname !== ((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname) &&
                         !/(customer|shopowner|coordinator)-register\.html$/i.test(previous.pathname);
                 } catch (_) {}
                 if (suitable && history.length > 1) { event.preventDefault(); history.back(); }

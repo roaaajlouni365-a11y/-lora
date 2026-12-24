@@ -1,9 +1,14 @@
 <!DOCTYPE html>
-<html class="elora-owner-theme" lang="en">
+<html class="elora-owner-theme tulip-provider tulip-owner" lang="en">
 
 <head>
-<script src="/Share/elora-theme.js?v=midnight-2"></script>
-<script src="../../js/eventbox-server-bridge.js?v=ns-1-b2"></script>
+<base href="@ViewData["EloraBaseUrl"]">
+<script src="/Share/elora-mvc-navigation.js?v=2"></script>
+<script type="application/json" id="elora-page-state">@Html.Raw(ViewData["EloraPageState"])</script>
+<meta name="elora-page-path" content="@ViewData["EloraLegacyPageUrl"]">
+<script defer src="/Share/elora-show-more.js?v=1&amp;mvc=1"></script>
+<script src="/Share/elora-theme.js?v=midnight-2&amp;mvc=1"></script>
+<script defer src="../../js/eventbox-server-bridge.js?v=ns-1-b2&amp;mvc=1"></script>
 
     <meta charset="UTF-8">
 
@@ -18,15 +23,23 @@
         rel="stylesheet"
         href="../shopowner.css/shopowner-pending-approval.css?v=b2"
     >
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" media="print" data-async-stylesheet>
 <link rel="stylesheet" href="../shopowner.css/shopowner-sidebar-unified.css?v=hdr-3-b2">
 <link rel="stylesheet" href="../../Share/eventbox-brand.css?v=elora-1">
 <link rel="stylesheet" href="../shopowner.css/shopowner-studio.css?v=1-b2">
     <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" media="print" data-async-stylesheet>
     <link rel="stylesheet" href="../../Share/eventbox-dashboard-theme.css?v=dusty-1-b2">
 <link rel="stylesheet" href="../shopowner.css/shopowner-approval-polish.css?v=1">
-<link rel="stylesheet" href="/shopOwner/shopowner.css/shopowner-palette.css?v=2"><link rel="stylesheet" href="/Share/elora-dark-theme.css?v=midnight-2">
+<link rel="stylesheet" href="/shopOwner/shopowner.css/shopowner-palette.css?v=2"><link rel="stylesheet" href="/Share/elora-dark-theme.css?v=midnight-3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Jost:wght@400;500;600;700&display=swap" media="print" data-async-stylesheet>
+<link rel="stylesheet" href="/EventCoordinator/coordinator.css/tulip-provider-theme.css?v=dark-2" asp-append-version="true">
+<link rel="stylesheet" href="/shopOwner/shopowner.css/shopowner-approved-theme.css" asp-append-version="true">
+
+<link rel="stylesheet" href="/Share/fonts/elora-fonts.css?v=1">
+<link rel="stylesheet" href="/Share/elora-typography.css?v=6">
 </head>
 
 <body class="owner-approval-design"><header class="approval-nav"><a class="approval-wordmark" href="../../Customer/customer.html/customer-home.html">Élora</a><nav aria-label="Main navigation"><a href="../../Customer/customer.html/customer-home.html">Home</a><a href="../../Customer/customer.html/customer-categories.html">Marketplace</a><a href="#applicationProgress">My Application</a><a href="../../Customer/customer.html/customer-about.html">About</a></nav><button type="button" id="logoutBtn">Log Out <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i></button></header>
@@ -34,11 +47,11 @@
 <section class="application-progress" id="applicationProgress"><h2><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Application Progress</h2><ol><li class="process-item completed" id="submittedStep"><b class="process-number">✓</b><strong>Submitted</strong><span>Completed</span></li><li class="process-item active" id="reviewStep" aria-current="step"><b class="process-number">2</b><strong>Under Review</strong><span>Current Step</span></li><li class="process-item" id="approvalStep"><b class="process-number">3</b><strong>Approved</strong><span>Pending</span></li><li class="process-item" id="activationStep"><b class="process-number">4</b><strong>Store Activation</strong><span>Pending</span></li></ol></section>
 <div class="approval-details"><section class="business-card"><h2><i class="fa-solid fa-store" aria-hidden="true"></i> Your Business</h2><div class="business-profile"><div id="businessPhoto" class="business-photo" aria-hidden="true"></div><div class="business-info"><h3 id="businessName">—</h3><p><i class="fa-solid fa-tag" aria-hidden="true"></i> <span id="businessCategory">—</span></p><dl><div><dt><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Location</dt><dd id="businessCity">—</dd></div><div><dt><i class="fa-regular fa-calendar" aria-hidden="true"></i> Applied On</dt><dd id="submittedDate">—</dd></div><div><dt><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Status</dt><dd id="summaryStatus">Pending Approval</dd></div></dl><small id="businessEmail"></small></div></div></section>
 <section class="next-card"><h2><i class="fa-regular fa-clipboard" aria-hidden="true"></i> What’s Next?</h2><ul><li><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><p>Our team will review your business information and application.</p></li><li><i class="fa-regular fa-bell" aria-hidden="true"></i><p>You will be notified once a decision has been made.</p></li><li><i class="fa-solid fa-circle-info" aria-hidden="true"></i><p id="nextActionMessage"><strong>No further action is required right now.</strong></p></li></ul></section></div>
-<section id="rejectionCard" class="application-update" hidden><h2>Application Requires Attention</h2><p id="rejectionReason"></p><button type="button" data-support-chat="Application review">Contact Support</button></section><section id="approvedCard" class="application-update" hidden><h2>Your Business Has Been Approved</h2><p>Continue to subscription to activate your store.</p><a href="shopowner-subscription.html">Continue to Subscription</a></section>
-<div class="approval-actions"><button type="button" class="approval-primary" id="checkStatusBtn"><i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i> Check Status</button><button type="button" data-support-chat="Shop Owner application"><i class="fa-solid fa-headset" aria-hidden="true"></i> Contact Support</button></div><p id="lastChecked" role="status" aria-live="polite"></p></main><div id="toast" class="toast" role="status"></div><script src="../../js/eventbox-core.js?v=shop-service-inquiries-2"></script>
-<script src="/Share/eventbox-categories.js?v=chocolate-3"></script>
-<script src="../../js/eventbox-marketplace.js?v=chocolate-1"></script>
-<script src="../../js/eventbox-transactions.js?v=booking-2-b2"></script>
-<script src="../shopowner.js/shopowner-pending-approval.js?v=approval-polish-1"></script>
-<script src="../../js/eventbox-brand.js?v=assistant-1"></script>
+<section id="rejectionCard" class="application-update" hidden><h2>Application Requires Attention</h2><p id="rejectionReason"></p><button type="button" data-support-chat="Application review">Contact Support</button></section><section id="approvedCard" class="application-update" hidden><h2>Your Business Has Been Approved</h2><p>Continue to subscription to activate your store.</p><a href="/shopOwner/shopowner-subscription">Continue to Subscription</a></section>
+<div class="approval-actions"><button type="button" class="approval-primary" id="checkStatusBtn"><i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i> Check Status</button><button type="button" data-support-chat="Shop Owner application"><i class="fa-solid fa-headset" aria-hidden="true"></i> Contact Support</button></div><p id="lastChecked" role="status" aria-live="polite"></p></main><div id="toast" class="toast" role="status"></div><script defer src="../../js/eventbox-core.js?v=shop-service-inquiries-2&amp;mvc=1"></script>
+<script defer src="/Share/eventbox-categories.js?v=chocolate-3&amp;mvc=1"></script>
+<script defer src="../../js/eventbox-marketplace.js?v=chocolate-1&amp;mvc=1"></script>
+<script defer src="../../js/eventbox-transactions.js?v=booking-2-b2&amp;mvc=1"></script>
+<script defer src="../shopowner.js/shopowner-pending-approval.js?v=approval-polish-1&amp;mvc=1"></script>
+<script defer src="../../js/eventbox-brand.js?v=assistant-1&amp;mvc=1"></script>
 </body></html>

@@ -37,7 +37,7 @@ public sealed partial class AccountService(AppDbContext db, UserManager<Applicat
         email = email?.Trim();
         if (string.IsNullOrEmpty(email) || string.IsNullOrEmpty(password)) return new(false, "Enter your email and password.", Code: "INVALID_CREDENTIALS");
         var user = await users.FindByEmailAsync(email);
-        if (user != null && await users.IsLockedOutAsync(user)) return new(false, "Too many failed attempts. Try again in a few minutes.", Code: "LOCKED_OUT");
+        if (user != null && await users.IsLockedOutAsync(user)) return new(false, "Invalid email or password.", Code: "INVALID_CREDENTIALS");
         if (user == null || !await users.CheckPasswordAsync(user, password))
         {
             if (user != null) await users.AccessFailedAsync(user);
@@ -61,8 +61,7 @@ public sealed partial class AccountService(AppDbContext db, UserManager<Applicat
         {
             if (user.AccountApprovalStatus == "Rejected") return new(false, "This provider application was rejected." + (user.RejectionReason is { } r ? " " + r : ""), Code: "REJECTED");
             if (user.AccountApprovalStatus is not ("Approved" or "Pending" or "PendingAdminApproval")) return new(false, "The saved approval state needs Admin review.", Code: "APPROVAL_REVIEW");
-            // Same page order as loginOwner() in eventbox-core.js. Subscriptions are not enforced by the server
-            // because no payment gateway is connected yet (see docs/MIGRATION-REPORT.md).
+            // Login remains available without a subscription; publishing and new bookings enforce it separately.
             next = user.AccountApprovalStatus != "Approved"
                 ? (user.ProviderProfile?.ApplicationStage == "BusinessOnboarding" ? "shopowner-onboarding.html" : "shopowner-pending-approval.html")
                 : user.PasswordOnboardingStatus != "Complete" ? "shopowner-onboarding.html" : "shopowner-dashboard.html";
@@ -214,6 +213,9 @@ public sealed partial class AccountService(AppDbContext db, UserManager<Applicat
         catch (SyncRejectedException error) { return new(false, error.Message); }
         var email = data.Str("email", 254)?.ToLowerInvariant();
         var password = data["password"]?.GetValueKind() == System.Text.Json.JsonValueKind.String ? data["password"]!.GetValue<string>() : null;
+        var subtype = data["providerSubtype"] is null ? AppRoles.EventCoordinator : data.Str("providerSubtype");
+        if (subtype is not (AppRoles.EventCoordinator or "Photographer" or "ActivityProvider"))
+            return new(false, "Choose a valid service provider type.");
         var name = data.Str("name", 160); var businessName = data.Str("businessName", 160); var phone = data.Str("phone", 32);
         var city = data.Str("city", 80); var description = data.Str("description", 2000) ?? "";
         if (name == null || businessName == null || phone == null || city == null || description.Length < 30 || !ValidEmail(email) || password == null || password.Length < 8)
@@ -224,8 +226,8 @@ public sealed partial class AccountService(AppDbContext db, UserManager<Applicat
             AccountApprovalStatus = "Pending", ProfileJson = ExtraProfile(data),
             ProviderProfile = new ProviderProfile
             {
-                ProviderType = AppRoles.EventCoordinator, ProviderKey = Json.NewId("coord"), BusinessName = businessName, City = city,
-                BusinessPhone = phone, Description = description, BusinessCategory = "Event Planning", Specialization = data.Str("specialization", 80),
+                ProviderType = subtype, ProviderKey = Json.NewId("coord"), BusinessName = businessName, City = city,
+                BusinessPhone = phone, Description = description, BusinessCategory = subtype switch { "Photographer" => "Photography", "ActivityProvider" => "Activities & Workshops", _ => "Event Planning" }, Specialization = data.Str("specialization", 80),
                 ApplicationStage = "PendingApproval", OnboardingCompleted = true, ApplicationSubmittedAt = DateTime.UtcNow
             }
         };

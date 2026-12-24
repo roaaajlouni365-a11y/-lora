@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="elora-auth">
+<head>
+<base href="@ViewData["EloraBaseUrl"]">
+<script src="/Share/elora-mvc-navigation.js?v=2"></script>
+<script type="application/json" id="elora-page-state">@Html.Raw(ViewData["EloraPageState"])</script>
+<meta name="elora-page-path" content="@ViewData["EloraLegacyPageUrl"]">
+<script src="/Share/elora-show-more.js?v=1&amp;mvc=1"></script>
+<script src="/Share/elora-theme.js?v=midnight-2&amp;mvc=1"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Élora | Create an account</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@@400;500;600;700&family=Playfair+Display:ital,wght@@0,500;0,600;1,500&family=Great+Vibes&display=swap" media="print" data-async-stylesheet>
+<link rel="stylesheet" href="/Share/eventbox-palette.css">
+<link rel="stylesheet" href="/Customer/customer.css/customer-login-unified.css?v=20261207-no-video">
+<style>#accountChoices{display:grid;gap:12px;margin-top:12px}.account-choice{display:flex;align-items:center;gap:14px;border:1px solid var(--dark-border,#e5d5ce);border-radius:14px;padding:18px;cursor:pointer;text-align:start}.account-choice:has(input:checked){border-color:#a65b60;background:var(--dark-hover,#f2dfdb)}.account-choice input{accent-color:#700b12}.account-choice strong,.account-choice small{display:block}.account-choice small{margin-top:6px;color:var(--dark-text-secondary,#6b6260)}.account-choice:focus-within{outline:2px solid #a65b60}#createTitle{font-size:36px;margin-bottom:12px}#choiceNext{width:100%}</style>@await Html.PartialAsync("~/Views/Shared/_AuthTheme.cshtml")
+
+<link rel="stylesheet" href="/Share/elora-dark-theme.css?v=midnight-3">
+<link rel="stylesheet" href="/Share/fonts/elora-fonts.css?v=1">
+<link rel="stylesheet" href="/Share/elora-typography.css?v=6">
+</head>
+<body class="elora-auth-page auth-choice el-customer-glass el-unified-login login-without-video">
+<header class="top">
+<a class="brand" href="/Customer/customer.html/customer-home.html" aria-label="Élora home"><svg class="brand-bow" viewBox="0 0 100 36" aria-hidden="true"><path d="M47 17C20-5 10 0 12 12c2 11 26 8 35 5Zm6 0C80-5 90 0 88 12c-2 11-26 8-35 5ZM46 12h8v11h-8zM47 22l-9 12 10-4 2-8m3 0 10 12-10-4-2-8"/></svg><span>Élora</span></a>
+<div class="top-actions">
+<button class="language" id="theme" type="button" aria-label="Switch color theme">☾</button>
+<button class="language" id="language" type="button">العربية</button>
+</div>
+</header>
+<main class="login-layout">
+<section class="login-card" aria-labelledby="createTitle"><h1 id="createTitle">Create an account</h1><p id="createIntro">Choose how you would like to join Élora.</p><form id="accountChoice"><fieldset style="border:0;padding:0;margin:24px 0"><legend id="choiceLegend">What kind of account do you need?</legend><div id="accountChoices"></div></fieldset><button type="submit" class="submit login-btn" id="choiceNext">Continue</button></form><p class="signup"><span id="alreadyRegistered">Already registered?</span> <a href="/Customer/customer-login" id="returnLogin">Log in</a></p></section>
+</main>
+<script src="/Customer/customer.js/customer-create-account.js?v=glass-auth-2&amp;mvc=1"></script></body></html>

@@ -1,7 +1,7 @@
 /* Unified login: each selected role uses its existing server authentication boundary. */
 (function () {
     function selectedRole(){return window.EloraUnifiedLogin?.role()||'Customer'}
-    function selectedArea(){return ({Customer:'Customer',ShopOwner:'shopOwner',EventCoordinator:'EventCoordinator',Admin:'Admin'})[selectedRole()]}
+    function selectedArea(){return selectedRole()==='Admin'?'Admin':'Customer'}
     function token(role='Customer') {
         const c = document.cookie.split("; ").find(x => x.startsWith("XSRF-TOKEN-"+role+"="));
         return c ? decodeURIComponent(c.split("=").slice(1).join("=")) : "";
@@ -10,6 +10,8 @@
     async function customerContinue(user) {
         try{await window.EloraCommerce?.merge();}catch(e){alert(e.message);location.assign('customer-cart.html');return;}
         const pending = EventBoxAuth.read("eb.pendingShopping", null);
+        // Only a deferred shopping action needs catalogue/wishlist state on the sign-in page.
+        if (pending && pending.kind !== "page") await EventBoxAuth.restoreServerSessionAsync?.();
         if (pending) {
             if (pending.kind === "cart") {
                 const added = EventBoxTransactions.addToCart(pending.item);
@@ -26,16 +28,6 @@
         const back = EventBoxAuth.read("eb.pendingCustomerAction", null);
         EventBoxAuth.storageFor("eb.pendingCustomerAction").removeItem("eb.pendingCustomerAction");
         const target=new URL(back?.returnUrl||'customer-home.html',location.href);location.assign(target.origin===location.origin&&target.pathname.startsWith('/Customer/')?target.href:'customer-home.html');
-    }
-
-    /** Full paper reveal after a successful login (never longer than ~3.5 s, never blocks on errors). */
-    async function celebrate() {
-        const page = document.querySelector(".lr-page");
-        if (!page) return;
-        page.classList.add("is-success");
-        try { await (window.LammaReveal ? window.LammaReveal.finish() : Promise.resolve()); } catch (_) {}
-        page.classList.add("is-leaving");
-        await new Promise(r => setTimeout(r, 650));
     }
 
     /* ---------- Fingerprint / Face ID (WebAuthn passkeys) ---------- */
@@ -121,28 +113,28 @@
             let data = null;
             try {
                 await fetch('/'+selectedArea()+'/api/account/csrf',{credentials:'same-origin',cache:'no-store'});
-                const r = await fetch('/'+selectedArea()+'/api/account/login', {
+                const r = await fetch('/'+selectedArea()+'/api/account/'+(selectedRole()==='Admin'?'login':'login-any'), {
                     method: "POST", credentials: "same-origin",
-                    headers: { "Content-Type": "application/json", Accept: "application/json", "X-XSRF-TOKEN": token(selectedRole()) },
-                    body: JSON.stringify({ email: email.trim(), password,role:selectedRole(),rememberMe:!!document.getElementById("rememberMe")?.checked })
+                    headers: { "Content-Type": "application/json", Accept: "application/json", "X-XSRF-TOKEN": token(selectedRole()==='Admin'?'Admin':'Customer') },
+                    body: JSON.stringify({ email: email.trim(), password,role:selectedRole(),rememberMe:!!document.getElementById("rememberMe")?.checked,includeKeys:false })
                 });
                 data = await r.json().catch(() => null);
-                if(data?.ok&&selectedRole()!=='Customer'){const defaults={ShopOwner:'shopowner-dashboard.html',EventCoordinator:'coordinator-dashboard.html',Admin:'admin-dashboard.html'},folders={ShopOwner:'shopowner.html',EventCoordinator:'coordinator.html',Admin:'admin.html'};const next=data.nextPage||defaults[selectedRole()];if(!/^[a-z0-9-]+\.html$/i.test(next))throw Error('Invalid sign-in destination');data.redirect='/'+selectedArea()+'/'+folders[selectedRole()]+'/'+next;data.role=selectedRole()}
+                if(data?.ok&&selectedRole()==='Admin'){const next=data.nextPage||'admin-dashboard.html';if(!/^[a-z0-9-]+\.html$/i.test(next))throw Error('Invalid sign-in destination');data.redirect='/Admin/admin.html/'+next;data.role='Admin'}
                 if (r.status === 429) data = { ok: false, message: "Too many attempts. Please wait a minute and try again." };
             } catch (_) { data = null; }
             if (!data) { setBusy(false); showError("We couldn't reach Élora. Check your connection and try again."); return; }
             if (!data.ok) { setBusy(false); showError(data.message || "Invalid email or password."); return; }
-            await offerPasskey(email.trim(), data.role || selectedRole());
             await finishLogin(data);
         });
 
-        // Signed in: the session already exists on the server. Play the final reveal, then leave.
+        // The server has already authenticated the user. Keep the page and video unchanged.
         async function finishLogin(data) {
-            const customerReady = !data.redirect && EventBoxAuth.restoreServerSession && EventBoxAuth.restoreServerSession();
-            await celebrate();
-            if (data.redirect) { location.assign(data.redirect); return; }  // Shop Owner or Coordinator
+            if (data.redirect) { location.assign(data.redirect); return; }
+            await window.catalogueStateReady;
+            const customerReady = EventBoxAuth.acceptServerLogin?.(data) ||
+                await EventBoxAuth.restoreServerSessionAsync?.();
             if (!customerReady) { location.assign("customer-home.html"); return; }
-            customerContinue(EventBoxAuth.current());
+            await customerContinue(EventBoxAuth.current());
         }
 
         const passBtn = document.getElementById("passkeyLogin");
@@ -156,7 +148,7 @@
                     const start = await post('/'+selectedArea()+'/api/passkey/login-options');
                     if (!start.ok) throw new Error(start.message || "");
                     const cred = await navigator.credentials.get({ publicKey: requestOptions(start.options) });
-                    const data = await post('/'+selectedArea()+'/api/passkey/login', { credential: credentialJson(cred), state: start.state, role:selectedRole() });
+                    const data = await post('/'+selectedArea()+'/api/passkey/login', { credential: credentialJson(cred), state: start.state, role:selectedRole()==='Admin'?'Admin':null });
                     if (!data.ok) throw new Error(data.message || "");
                     await finishLogin(data);
                 } catch (err) {

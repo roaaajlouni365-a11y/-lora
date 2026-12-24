@@ -2,8 +2,13 @@
 <html lang="en">
 
 <head>
-<script src="/Share/elora-theme.js?v=midnight-2"></script>
-<script src="../../js/eventbox-server-bridge.js?v=marketplace-guest-6"></script>
+<base href="@ViewData["EloraBaseUrl"]">
+<script src="/Share/elora-mvc-navigation.js?v=2"></script>
+<script type="application/json" id="elora-page-state">@Html.Raw(ViewData["EloraPageState"])</script>
+<meta name="elora-page-path" content="@ViewData["EloraLegacyPageUrl"]">
+<script src="/Share/elora-show-more.js?v=1&amp;mvc=1"></script>
+<script src="/Share/elora-theme.js?v=midnight-2&amp;mvc=1"></script>
+<script src="../../js/eventbox-server-bridge.js?v=marketplace-guest-6&amp;mvc=1"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -15,17 +20,20 @@
     >
 
 <link rel="stylesheet" href="../customer.css/customer-navbar-clean.css?v=elora-6">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" media="print" data-async-stylesheet>
   <link rel="stylesheet" href="../../Share/eventbox-brand.css?v=navcompact-20261202">
     <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" media="print" data-async-stylesheet>
     <link rel="stylesheet" href="../customer.css/customer-ai-gifts.css?v=3-b2">
-<link rel="stylesheet" href="../customer.css/customer-navbar-unified.css?v=unified-20261202"><link rel="stylesheet" href="/Customer/customer.css/customer-home-colors.css?v=20261207-1">
+<link rel="stylesheet" href="../customer.css/customer-navbar-unified.css?v=floating-1"><link rel="stylesheet" href="/Customer/customer.css/customer-home-colors.css?v=coordinator-palette-2">
 <link rel="stylesheet" href="/Customer/customer.css/customer-commerce.css?v=marketplace-6">
 <link rel="stylesheet" href="/Customer/customer.css/customer-glass-surfaces.css?v=solid-home-2">
-<link rel="stylesheet" href="/Customer/customer.css/customer-owner-colors.css?v=light-sidebar-2">
-<link rel="stylesheet" href="/Share/elora-dark-theme.css?v=midnight-2">
-<link rel="stylesheet" href="/Customer/customer.css/customer-ai-phase2.css?v=phase4-3"></head>
+<link rel="stylesheet" href="/Customer/customer.css/customer-owner-colors.css?v=coordinator-palette-2">
+<link rel="stylesheet" href="/Share/elora-dark-theme.css?v=midnight-3">
+<link rel="stylesheet" href="/Customer/customer.css/customer-ai-phase2.css?v=phase4-3">
+<link rel="stylesheet" href="/Share/fonts/elora-fonts.css?v=1">
+<link rel="stylesheet" href="/Share/elora-typography.css?v=6">
+</head>
 
 <body class="el-customer-glass">
 
@@ -43,7 +51,7 @@
             <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
             <h2 id="resultsErrorTitle">We couldn't load your recommendations</h2>
             <p id="resultsErrorText"></p>
-            <a class="gift-btn primary" href="customer-budget-preferences.html">Start a recommendation</a>
+            <a class="gift-btn primary" href="/Customer/customer-budget-preferences">Start a recommendation</a>
         </div>
 
         <div id="resultsContent" hidden>
@@ -61,9 +69,9 @@
                 <p class="result-interests" id="factInterests"></p>
                 <div class="result-actions">
                     <button type="button" class="gift-btn ghost" id="resultsBackBtn"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back</button>
-                    <a class="gift-btn ghost" href="customer-budget-preferences.html?edit=1"><i class="fa-solid fa-sliders" aria-hidden="true"></i> Edit Preferences</a>
+                    <a class="gift-btn ghost" href="/Customer/customer-budget-preferences?edit=1"><i class="fa-solid fa-sliders" aria-hidden="true"></i> Edit Preferences</a>
                     <button type="button" class="gift-btn ghost" id="regenerateBtn"><i class="fa-solid fa-rotate" aria-hidden="true"></i> Generate New Recommendations</button>
-                    <a class="gift-btn ghost" href="customer-categories.html"><i class="fa-solid fa-store" aria-hidden="true"></i> Browse All Gifts</a>
+                    <a class="gift-btn ghost" href="/Customer/customer-categories"><i class="fa-solid fa-store" aria-hidden="true"></i> Browse All Gifts</a>
                 </div>
             </section>
 
@@ -73,7 +81,7 @@
                 <i class="fa-regular fa-face-smile" aria-hidden="true"></i>
                 <h2>No matching gifts right now</h2>
                 <p id="resultsEmptyText">Try a higher budget, other categories or fewer interests.</p>
-                <a class="gift-btn primary" href="customer-budget-preferences.html?edit=1">Adjust my preferences</a>
+                <a class="gift-btn primary" href="/Customer/customer-budget-preferences?edit=1">Adjust my preferences</a>
             </section>
 
             <p class="result-disclaimer">Match labels reflect documented interests, occasion and category matches. They are not statistical confidence or a satisfaction guarantee. Unsupported preferences earn no match credit. Prices and stock are checked again when you add to cart and at checkout.</p>
@@ -100,16 +108,17 @@
 
 
 
-<script src="../../js/eventbox-core.js?v=ai-phase4-2"></script>
-<script src="/Share/eventbox-categories.js?v=chocolate-3"></script>
-<script src="../../js/eventbox-marketplace.js?v=chocolate-1"></script>
-<script src="../../js/eventbox-transactions.js?v=marketplace-guest-6"></script>
-<script src="/Customer/customer.js/customer-commerce.js?v=ai-phase2-2"></script>
-<script src="../customer.js/customer-ai-suggestions.js?v=phase4-2"></script>
-  <script src="../../js/eventbox-brand.js?v=assistant-1"></script>
-<script src="/Customer/customer.js/customer-ai-language.js?v=phase4-2"></script></body>
+<script src="../../js/eventbox-core.js?v=ai-phase4-2&amp;mvc=1"></script>
+<script src="/Share/eventbox-categories.js?v=chocolate-3&amp;mvc=1"></script>
+<script src="../../js/eventbox-marketplace.js?v=chocolate-1&amp;mvc=1"></script>
+<script src="../../js/eventbox-transactions.js?v=marketplace-guest-6&amp;mvc=1"></script>
+<script src="/Customer/customer.js/customer-commerce.js?v=ai-phase2-2&amp;mvc=1"></script>
+<script src="../customer.js/customer-ai-suggestions.js?v=phase4-2&amp;mvc=1"></script>
+  <script src="../../js/eventbox-brand.js?v=custom-package-2&amp;mvc=1"></script>
+<script src="/Customer/customer.js/customer-ai-language.js?v=phase4-2&amp;mvc=1"></script></body>
 
 </html>
+
 
 
 

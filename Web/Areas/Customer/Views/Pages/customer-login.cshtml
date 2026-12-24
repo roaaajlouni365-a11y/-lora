@@ -1,22 +1,27 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" class="elora-auth">
 <head>
-<script src="/Share/elora-theme.js?v=midnight-2"></script>
+<base href="@ViewData["EloraBaseUrl"]">
+<script src="/Share/elora-mvc-navigation.js?v=2"></script>
+<script type="application/json" id="elora-page-state">@Html.Raw(ViewData["EloraPageState"])</script>
+<meta name="elora-page-path" content="@ViewData["EloraLegacyPageUrl"]">
+<script src="/Share/elora-show-more.js?v=1&amp;mvc=1"></script>
+<script src="/Share/elora-theme.js?v=midnight-2&amp;mvc=1"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Élora | Sign In</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@@400;500;600;700&family=Playfair+Display:ital,wght@@0,500;0,600;1,500&family=Great+Vibes&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@@400;500;600;700&family=Playfair+Display:ital,wght@@0,500;0,600;1,500&family=Great+Vibes&display=swap" media="print" data-async-stylesheet>
 <link rel="stylesheet" href="/Share/eventbox-palette.css">
 <link rel="stylesheet" href="/Customer/customer.css/customer-login-unified.css?v=20261207-no-video">
-<link rel="stylesheet" href="/Customer/customer.css/customer-home-colors.css?v=20261207-1">
-<link rel="stylesheet" href="/Customer/customer.css/customer-commerce.css?v=marketplace-6">
-<link rel="stylesheet" href="/Customer/customer.css/customer-glass-surfaces.css?v=solid-home-2">
-<link rel="stylesheet" href="/Customer/customer.css/customer-owner-colors.css?v=light-sidebar-2">
-<link rel="stylesheet" href="/Share/elora-dark-theme.css?v=midnight-2">
+@await Html.PartialAsync("~/Views/Shared/_AuthTheme.cshtml")
+
+<link rel="stylesheet" href="/Share/elora-dark-theme.css?v=midnight-3">
+<link rel="stylesheet" href="/Share/fonts/elora-fonts.css?v=1">
+<link rel="stylesheet" href="/Share/elora-typography.css?v=6">
 </head>
-<body class="el-customer-glass el-unified-login login-without-video">
+<body class="elora-auth-page auth-login el-customer-glass el-unified-login login-without-video">
 <header class="top">
 <a class="brand" href="/Customer/customer.html/customer-home.html" aria-label="Élora home"><svg class="brand-bow" viewBox="0 0 100 36" aria-hidden="true"><path d="M47 17C20-5 10 0 12 12c2 11 26 8 35 5Zm6 0C80-5 90 0 88 12c-2 11-26 8-35 5ZM46 12h8v11h-8zM47 22l-9 12 10-4 2-8m3 0 10 12-10-4-2-8"/></svg><span>Élora</span></a>
 <div class="top-actions">
@@ -70,8 +75,8 @@
 <path d="M4 12h15m-5-5 5 5-5 5"/>
 </svg>
 </button>
-<button type="button" class="passkey-login" id="passkeyLogin" hidden data-copy="passkey">Sign in with fingerprint / Face ID</button>
-<fieldset>
+<button type="button" class="passkey-login" id="passkeyLogin" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10a7 7 0 0 1 14 0M8 10a4 4 0 0 1 8 0v4c0 3-1 5-2 7M11 21c2-3 2-6 2-10a1 1 0 0 0-2 0c0 4 0 6-2 9M5 13c0 3-1 5-2 6M8 13c0 3-1 5-2 7M19 13c0 3 0 5-1 7"/></svg><span data-copy="passkey">Sign in with fingerprint / Face ID</span></button>
+<fieldset hidden>
 <legend class="sr-only" data-copy="roleLegend">Choose your account type</legend>
 <div class="role-label" aria-hidden="true" data-copy="continue">Sign in as</div>
 <div class="roles" id="roles">
@@ -84,19 +89,19 @@
 </form>
 </section>
 </main>
-<script src="/js/eventbox-server-bridge.js?v=marketplace-guest-6">
+<script src="/js/eventbox-server-bridge.js?v=login-lightweight-8&amp;mvc=1">
 </script>
-<script src="/js/eventbox-core.js?v=marketplace-guest-6">
+<script src="/js/eventbox-core.js?v=marketplace-guest-6&amp;mvc=1">
 </script>
-<script src="/Share/eventbox-categories.js?v=chocolate-3"></script>
-<script src="/js/eventbox-marketplace.js?v=chocolate-1">
+<script src="/Share/eventbox-categories.js?v=chocolate-3&amp;mvc=1"></script>
+<script src="/js/eventbox-marketplace.js?v=chocolate-1&amp;mvc=1">
 </script>
-<script src="/js/eventbox-transactions.js?v=marketplace-guest-6">
+<script src="/js/eventbox-transactions.js?v=marketplace-guest-6&amp;mvc=1">
 </script>
-<script src="/Customer/customer.js/customer-commerce.js?v=chocolate-1"></script>
-<script src="/Customer/customer.js/customer-login-unified.js?v=midnight-2">
+<script src="/Customer/customer.js/customer-commerce.js?v=chocolate-1&amp;mvc=1"></script>
+<script src="/Customer/customer.js/customer-login-unified.js?v=glass-auth-3&amp;mvc=1">
 </script>
-<script src="/Customer/customer.js/customer-login.js?v=marketplace-guest-6">
+<script src="/Customer/customer.js/customer-login.js?v=shared-signin-9&amp;mvc=1">
 </script>
 </body>
 </html>

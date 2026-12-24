@@ -1,0 +1,36 @@
+.admin-review-queue {display:grid;gap:24px;color:#501522}
+.admin-review-queue *,.ar-dialog * {box-sizing:border-box}
+.ar-stats {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ar-stats article,.ar-panel,.ar-card {border:1px solid #dec0bf;border-radius:16px;background:#fbf3ee}
+.ar-stats article {display:flex;align-items:center;gap:18px;padding:20px;background:#f7e7e5}
+.ar-stat-icon,.ar-avatar {display:grid;place-items:center;flex:none;border-radius:50%;background:#efd4d3;color:#780e2a}
+.ar-stat-icon {width:48px;height:48px;font-size:1.6rem}
+.ar-stats strong {display:block;font:600 2.4rem 'Playfair Display',Georgia,serif;color:#700b27}
+.ar-panel {padding:clamp(16px,2vw,28px)}
+.ar-panel h2,.ar-card h3,.ar-dialog h2 {font-family:'Playfair Display',Georgia,serif;color:#700b27;margin:0}
+.ar-panel h2 {font-size:2rem;margin-bottom:18px}
+.ar-filters {display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:20px}
+.ar-filters input {flex:1;min-width:180px}
+.ar-filters :is(input,select),.ar-dialog textarea {border:1px solid #cda7ad;border-radius:9px;background:#fff8f3;color:#501522;padding:11px;font:inherit}
+.ar-list {display:grid;gap:16px}
+.ar-card {display:flex;gap:18px;padding:20px;background:#fff8f3}
+.ar-avatar {width:48px;height:48px;font:600 1.25rem Georgia,serif}
+.ar-card-body {flex:1;min-width:0;border-inline-start:1px solid #e2c5c4;padding-inline-start:18px;display:grid;gap:10px}
+.ar-card-head,.ar-card-foot,.ar-meta,.ar-card-foot>div,.ar-dialog-actions {display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.ar-card-head {justify-content:space-between}
+.ar-status {border-radius:99px;padding:6px 12px;background:#fae4cc;color:#71370b;font-size:.85rem}
+.ar-status[data-status="Published"] {background:#e0ede1;color:#285335}
+.ar-status[data-status="Rejected"] {background:#f5d8d7;color:#80202a}
+.ar-stars {color:#c68a26;font-size:1.5rem}
+.ar-meta {color:#68434b}
+.ar-card p {margin:0;overflow-wrap:anywhere}
+.ar-card-foot {justify-content:space-between}
+.ar-card button,.ar-dialog button {border:1px solid #8b2940;background:transparent;color:#700b27;border-radius:9px;padding:9px 15px;font:inherit;cursor:pointer}
+.ar-card button.ar-primary,.ar-dialog button.ar-primary {background:#790d2a;color:white}
+.ar-dialog {width:min(460px,calc(100vw - 32px));border:1px solid #d8b6b6;border-radius:16px;background:#fff8f3;color:#501522;padding:24px}
+.ar-dialog::backdrop {background:#32111c80}
+.ar-dialog form,.ar-dialog label {display:grid;gap:12px}
+.ar-dialog-actions {justify-content:flex-end}
+.ar-empty {padding:24px;text-align:center}
+.admin-review-queue :focus-visible,.ar-dialog :focus-visible {outline:2px solid #9a3650;outline-offset:2px}
+@media(max-width:700px){.ar-stats{grid-template-columns:1fr}.ar-card{padding:14px;gap:10px}.ar-avatar{width:36px;height:36px}.ar-card-body{padding-inline-start:10px}.ar-filters label{width:100%}}

@@ -1,0 +1,20 @@
+/* Keep the results area present until the service catalogue is ready. */
+body.catalogue-pending .footer { display: none !important; }
+body.catalogue-pending .products-section { min-height: 65vh; }
+.catalogue-loading { padding: 18px 0 32px; }
+.catalogue-loading-label { display: block; margin-bottom: 18px; color: var(--fl-ink, #50302f); font: 600 15px/1.5 'DM Sans', sans-serif; }
+.catalogue-skeletons { display: grid; grid-template-columns: repeat(3, minmax(0, 320px)); gap: 18px; }
+.catalogue-skeleton { padding: 10px; border: 1px solid #e5d2ca; border-radius: 14px; background: #faf0eb; }
+.catalogue-skeleton span { display: block; border-radius: 7px; background: #e9d5ce; animation: catalogue-pulse 1.5s ease-in-out infinite alternate; }
+.catalogue-skeleton span:first-child { height: 210px; margin-bottom: 16px; border-radius: 10px; }
+.catalogue-skeleton span:nth-child(2) { width: 72%; height: 18px; margin-bottom: 10px; }
+.catalogue-skeleton span:last-child { width: 45%; height: 13px; margin-bottom: 8px; }
+.catalogue-load-error { padding: 24px; border: 1px solid #e5d2ca; border-radius: 14px; background: #faf0eb; color: #700b12; }
+.catalogue-load-error button { padding: 10px 18px; border: 0; border-radius: 10px; background: #700b12; color: white; cursor: pointer; }
+html.eb-dark .catalogue-skeleton, html.eb-dark .catalogue-load-error { background: #302326; color: #f5dfd7; border-color: #65494b; }
+html.eb-dark .catalogue-loading-label { color: #f5dfd7; }
+html.eb-dark .catalogue-skeleton span { background: #54383e; }
+@keyframes catalogue-pulse { to { opacity: .48; } }
+@media (max-width: 800px) { .catalogue-skeletons { grid-template-columns: repeat(2, minmax(0, 1fr)); } .catalogue-skeleton:last-child { display: none; } }
+@media (max-width: 480px) { .catalogue-skeletons { grid-template-columns: 1fr; } .catalogue-skeleton:nth-child(2) { display: none; } }
+@media (prefers-reduced-motion: reduce) { .catalogue-skeleton span { animation: none; } }

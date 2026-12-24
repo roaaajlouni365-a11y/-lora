@@ -104,3 +104,11 @@ body.application-modal-open{overflow:hidden}
 #applicationModal .review-column{gap:12px}#applicationModal .detail-section{padding-bottom:10px!important}#applicationModal .detail-section h3{font-size:19px!important;padding-block:6px!important;margin-bottom:5px!important;gap:10px}#applicationModal .detail-section h3 i{height:22px;font-size:20px}#applicationModal .detail-section dl>div{padding-block:5px;gap:8px}#applicationModal .detail-section dt,#applicationModal .detail-section dd{font-size:13px}#applicationModal .detail-section .description-box{padding:8px 10px!important;font-size:13px;line-height:1.5}#applicationModal .portfolio-section dl>div.detail-wide{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)!important}#applicationModal #coordinatorDocuments{margin-top:10px;padding:10px;font-size:13px}#applicationModal .history-details{padding:7px 10px;margin-top:7px}#applicationModal .application-dialog-actions{padding:12px 20px!important}#applicationModal .application-dialog-actions .modal-action{min-height:40px;font-size:14px;padding-block:8px}
 }
 @media(min-width:1001px) and (max-height:800px){#applicationModal .application-dialog-body{padding-bottom:10px!important}}
+
+/* A single surface and focus border for the application search. */
+.coordinator-toolbar .search-field{background:var(--white,#fffaf6);color:var(--text,#700b12);transition:border-color .2s,box-shadow .2s}
+.coordinator-toolbar .search-field:focus-within{outline:none!important;border-color:#8b2635!important;box-shadow:0 0 0 2px rgba(139,38,53,.12)!important}
+.coordinator-toolbar .search-field #coordinatorSearch,.coordinator-toolbar .search-field #coordinatorSearch:focus{flex:1;min-width:0;width:100%;height:100%;margin:0;padding:0;border:0!important;border-radius:0;background:transparent!important;color:inherit!important;outline:none!important;box-shadow:none!important}
+.coordinator-toolbar .search-field #coordinatorSearch::placeholder{color:var(--muted,#776a67);opacity:1}
+html.eb-dark .coordinator-toolbar .search-field{background:var(--dark-input,#142132);border-color:var(--dark-border,#34465c);color:var(--dark-text,#f5f0e8)}
+html.eb-dark .coordinator-toolbar .search-field:focus-within{border-color:var(--dark-gold,#e8c9a5)!important;box-shadow:0 0 0 2px rgba(232,201,165,.15)!important}

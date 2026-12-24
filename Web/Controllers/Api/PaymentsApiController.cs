@@ -22,7 +22,7 @@ public sealed class PaymentsApiController(AccountService accounts, SyncService s
 
     /// <summary>Whether the card option can be offered (never exposes the secret key).</summary>
     [HttpGet("config")]
-    public IActionResult Config() => Ok(new { cardEnabled = payments.CardEnabled, currency = payments.ChargeCurrency, jodRate = payments.JodRate });
+    public IActionResult Config() => Ok(new { cardEnabled = payments.CardEnabled, testMode = payments.TestMode, currency = payments.ChargeCurrency, jodRate = payments.JodRate });
 
     /// <summary>Opens a Stripe Checkout session for an unpaid card order of the signed-in customer.</summary>
     [HttpPost("checkout")]
@@ -64,7 +64,7 @@ public sealed class SubscriptionPaymentsApiController(AccountService accounts, S
     string SubscriptionPage => Area.PageUrl(Area.PagePrefix + "subscription");
 
     [HttpGet("subscription-config")]
-    public IActionResult Config() => Ok(new { cardEnabled = payments.CardEnabled, currency = payments.ChargeCurrency, jodRate = payments.JodRate });
+    public IActionResult Config() => Ok(new { cardEnabled = payments.CardEnabled, testMode = payments.TestMode, currency = payments.ChargeCurrency, jodRate = payments.JodRate });
 
     /// <summary>Opens Stripe Checkout for one plan. The plan, price and eligibility come from the database.</summary>
     [HttpPost("subscription-checkout")]

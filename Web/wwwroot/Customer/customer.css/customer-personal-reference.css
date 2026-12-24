@@ -1,0 +1,86 @@
+/* Account pages, following the recipient and reminder reference layouts. */
+body.el-personal-reference .account-content { --personal-border:#e4d5cc; --personal-rose:#a65b60; --personal-brand:#700b12; }
+body.el-personal-reference .account-content :is(.recipients-hero,.reminders-hero) {
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+    margin:0 0 28px!important; padding:0!important; border:0; min-height:0;
+}
+body.el-personal-reference .account-content :is(.recipients-hero,.reminders-hero) h1 { margin:0!important; font-size:40px!important; }
+body.el-personal-reference .recipients-hero .section-label { display:block!important; margin:0 0 8px; font:700 12px/1.4 'DM Sans',sans-serif; letter-spacing:1.5px; color:var(--personal-brand); }
+body.el-personal-reference :is(.recipient-back,.account-shared-back,.recipients-hero p,.reminders-hero p) { display:none!important; }
+body.el-personal-reference .account-content :is(#addRecipientBtn,#addReminderBtn) { background:var(--personal-brand)!important; color:white!important; border:0; padding:13px 22px; border-radius:12px; white-space:nowrap; width:auto; }
+body.el-personal-reference .account-content :is(#addRecipientBtn,#addReminderBtn):hover { background:var(--personal-rose)!important; }
+body.el-personal-reference .recipients-section .toolbar { margin:0 0 26px!important; }
+body.el-personal-reference .account-content .filters { display:flex; align-items:center; flex-wrap:wrap; gap:12px; }
+body.el-personal-reference .account-content .filters :is(input,select) { border:1px solid var(--personal-border); border-radius:10px; background:transparent; min-height:46px; }
+body.el-personal-reference #recipientSearch { width:min(380px,100%); }
+body.el-personal-reference .recipients-grid { display:grid; grid-template-columns:1fr!important; gap:16px; }
+body.el-personal-reference .recipient-card, body.el-personal-reference .reminder-card { background:transparent!important; border:1px solid var(--personal-border)!important; border-radius:16px!important; box-shadow:none!important; }
+body.el-personal-reference .recipient-card { padding:24px!important; display:flex; flex-direction:column; gap:20px; }
+body.el-personal-reference .recipient-detail-row { display:grid; grid-template-columns:minmax(190px,1fr) minmax(180px,1fr) minmax(220px,1.5fr) auto; align-items:center; gap:22px; }
+body.el-personal-reference .person-heading { display:flex; align-items:center; gap:16px; padding:0; }
+body.el-personal-reference .recipient-avatar { width:74px; height:74px; margin:0; border-radius:50%; background:var(--personal-rose); color:white; font:500 34px 'Playfair Display',serif; flex-shrink:0; }
+body.el-personal-reference .person-heading h3 { font:600 28px 'Playfair Display',serif; margin:0 0 4px; }
+body.el-personal-reference .recipient-info,body.el-personal-reference .recipient-preferences { border-inline-start:1px solid var(--personal-border); padding-inline-start:22px; }
+body.el-personal-reference .recipient-info { display:flex; flex-direction:column; align-items:flex-start; gap:10px; margin:0; }
+body.el-personal-reference .recipient-info>div { display:flex; align-items:center; gap:7px; }
+body.el-personal-reference .recipient-reminder-status,body.el-personal-reference .reminder-card .status-active { background:#dce9d9; color:#285c35; border-radius:20px; padding:5px 11px; font:600 13px 'DM Sans',sans-serif; }
+body.el-personal-reference .recipient-preferences h4 { font:600 20px 'Playfair Display',serif; margin:0 0 12px; }
+body.el-personal-reference .recipient-preferences .interests { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin:0; }
+body.el-personal-reference .recipient-preferences .interests>span { border-radius:20px; background:#f2e3dc; padding:6px 12px; color:#452c2c; }
+body.el-personal-reference .personal-actions-menu { position:relative; inset:auto; background:transparent; padding:0; align-self:start; z-index:2; }
+body.el-personal-reference .personal-actions-menu summary { list-style:none; cursor:pointer; border:1px solid var(--personal-border); border-radius:10px; min-width:38px; min-height:38px; display:grid; place-items:center; color:var(--personal-brand); }
+body.el-personal-reference .personal-actions-menu[open] { box-shadow:none; }
+body.el-personal-reference .personal-actions-menu button { display:block; white-space:nowrap; width:100%; padding:8px 12px; border:0; background:transparent; color:inherit; text-align:start; cursor:pointer; }
+body.el-personal-reference .personal-actions-menu[open] { background:var(--white,#fff); border-radius:10px; box-shadow:0 4px 18px #0002; }
+body.el-personal-reference .recipient-card .card-actions { display:grid; grid-template-columns:1fr 1.15fr 1fr .8fr; gap:12px; border-top:1px solid var(--personal-border); padding-top:18px; margin:0; }
+body.el-personal-reference .recipient-card .card-actions .card-btn,body.el-personal-reference .reminder-card .ai-btn { border:1px solid var(--personal-border); color:var(--personal-brand); background:transparent; border-radius:10px; min-height:44px; padding:10px 12px; font:600 14px 'DM Sans',sans-serif; display:inline-flex; align-items:center; justify-content:center; gap:8px; text-decoration:none; }
+body.el-personal-reference .recipient-card .card-actions :is(.recipient-find,.recipient-ai),body.el-personal-reference .reminder-card .ai-btn { background:var(--personal-brand)!important; color:#fff!important; border-color:var(--personal-brand); }
+body.el-personal-reference .recipient-card .card-actions .recipient-ai { background:transparent!important; color:var(--personal-brand)!important; }
+body.el-personal-reference .planner-layout { display:block!important; }
+body.el-personal-reference .reminder-controls { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; margin:0 0 24px; }
+body.el-personal-reference .reminder-controls .occasion-view-controls { display:flex; gap:8px; }
+body.el-personal-reference .reminder-controls .occasion-view-controls button { border:1px solid var(--personal-border); border-radius:10px; background:transparent; padding:10px 16px; color:inherit; }
+body.el-personal-reference .reminder-controls .occasion-view-controls button[aria-pressed=true] { background:var(--personal-brand); color:white; }
+body.el-personal-reference .reminder-controls .occasion-view-controls button:last-child:not([aria-pressed]) { display:none; }
+body.el-personal-reference #reminderFilter[hidden] { display:none!important; }
+body.el-personal-reference #reminderSearch { width:min(300px,100%); }
+body.el-personal-reference .reminders-section .toolbar { display:none!important; }
+body.el-personal-reference .reminders-grid { display:grid; grid-template-columns:1fr!important; gap:14px; }
+body.el-personal-reference .reminder-card { display:grid; grid-template-columns:90px minmax(130px,1fr) minmax(200px,1.3fr) auto; align-items:center; gap:20px; padding:20px!important; }
+body.el-personal-reference .reminder-card.occasion-filtered { display:none!important; }
+body.el-personal-reference .reminder-card .date-box { margin:0; padding:12px 6px; display:flex; flex-direction:column; align-items:center; background:#f3e7e0; border:0; border-radius:10px; color:var(--personal-brand); }
+body.el-personal-reference .reminder-card .date-box strong { font:600 32px/1.1 'Playfair Display',serif; }
+body.el-personal-reference .reminder-card .date-box span { font:500 13px 'DM Sans',sans-serif; color:#514343; }
+body.el-personal-reference .reminder-card .reminder-top { display:block; margin:0; padding-inline-start:16px; border-inline-start:1px solid var(--personal-border); }
+body.el-personal-reference .reminder-card .reminder-top h3 { font:600 25px 'Playfair Display',serif; margin:0 0 6px; }
+body.el-personal-reference .reminder-card .reminder-meta { display:flex; flex-direction:column; gap:6px; margin:0; padding-inline-start:16px; border-inline-start:1px solid var(--personal-border); }
+body.el-personal-reference .reminder-card .reminder-meta>div { display:flex; align-items:baseline; gap:6px; font:400 14px 'DM Sans',sans-serif; }
+body.el-personal-reference .reminder-meta i { color:var(--personal-brand); width:16px; }
+body.el-personal-reference .reminder-card-actions,body.el-personal-reference .reminder-actions { display:flex; align-items:center; gap:10px; margin:0; }
+body.el-personal-reference .reminder-actions { border:0; padding:0; flex-wrap:wrap; }
+body.el-personal-reference .reminder-card .status-paused { background:#ece1dc; color:#694a45; border-radius:20px; padding:5px 11px; }
+body.el-personal-reference .reminder-card .saved-gift { grid-column:1/-1; }
+@media(max-width:1100px) {
+ body.el-personal-reference .recipient-detail-row { grid-template-columns:1fr 1fr auto; }
+ body.el-personal-reference .recipient-preferences { grid-column:1/3; grid-row:2; border:0; padding:0; }
+ body.el-personal-reference .recipient-detail-row .personal-actions-menu { grid-column:3; grid-row:1; }
+ body.el-personal-reference .reminder-card { grid-template-columns:80px 1fr 1.2fr; }
+ body.el-personal-reference .reminder-card-actions { grid-column:2/-1; justify-content:flex-end; }
+}
+@media(max-width:650px) {
+ body.el-personal-reference .account-content :is(.recipients-hero,.reminders-hero) { align-items:flex-start; flex-wrap:wrap; }
+ body.el-personal-reference .account-content :is(.recipients-hero,.reminders-hero) h1 { font-size:32px!important; }
+ body.el-personal-reference .recipient-detail-row { grid-template-columns:1fr auto; gap:14px; }
+ body.el-personal-reference .recipient-info,body.el-personal-reference .recipient-preferences { grid-column:1/-1; grid-row:auto; border:0; padding:0; }
+ body.el-personal-reference .recipient-detail-row .personal-actions-menu { grid-column:2; }
+ body.el-personal-reference .recipient-card .card-actions { grid-template-columns:1fr 1fr; }
+ body.el-personal-reference .reminder-card { grid-template-columns:75px 1fr; gap:12px; }
+ body.el-personal-reference .reminder-card .reminder-meta,body.el-personal-reference .reminder-card-actions { grid-column:1/-1; }
+ body.el-personal-reference .reminder-card .reminder-meta { border:0; padding:0; }
+ body.el-personal-reference .reminder-controls .filters { width:100%; }
+}
+body.eb-dark.el-personal-reference :is(.recipient-preferences .interests>span,.reminder-card .date-box) { background:#3b2c2e; color:#f5e6df; }
+
+body.el-personal-reference [hidden]{display:none!important}
+body.el-personal-reference .account-content .filters{flex-direction:row!important;width:auto;align-items:center}
+@media(max-width:650px){body.el-personal-reference .account-content .filters{width:100%}}

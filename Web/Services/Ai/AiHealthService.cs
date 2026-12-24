@@ -32,9 +32,9 @@ public sealed class AiHealthService(IAiModelClient client, AiRequestGate gate, A
                 caps = models.First(m => m.Name == model).Capabilities;
                 tools = caps.Count == 0 ? null : caps.Contains("tools", StringComparer.OrdinalIgnoreCase);
             }
-            else problem = "The configured model is not installed in Ollama.";
+            else problem = "The configured model is unavailable from the selected AI provider.";
         }
-        catch (AiProviderException ex) { problem = ex.Kind == AiFailureKind.Timeout ? "Ollama did not answer in time." : "Ollama is not reachable."; }
+        catch (AiProviderException ex) { problem = ex.Kind == AiFailureKind.Timeout ? "The AI provider did not answer in time." : "The AI provider is unavailable. Check the server API key and provider configuration."; }
 
         if (probeGeneration && installed)
         {
@@ -46,7 +46,9 @@ public sealed class AiHealthService(IAiModelClient client, AiRequestGate gate, A
                 try
                 {
                     var schema = new JsonObject { ["type"] = "object", ["properties"] = new JsonObject { ["ok"] = new JsonObject { ["type"] = "boolean" } }, ["required"] = new JsonArray("ok") };
-                    var answer = await client.ChatAsync(new AiModelRequest(model!, [new("user", "Health check. Answer with JSON {\"ok\": true}.")], schema, 0, 16, o.ContextLength, TimeSpan.FromSeconds(Math.Min(o.TimeoutSeconds, 60))), ct);
+                    // Cloud models may include framing/thinking tokens; 16 truncates an otherwise healthy response.
+                    var probeTokens = o.Provider == "Gemini" ? 256 : 16;
+                    var answer = await client.ChatAsync(new AiModelRequest(model!, [new("user", "Health check. Answer with JSON {\"ok\": true}.")], schema, 0, probeTokens, o.ContextLength, TimeSpan.FromSeconds(Math.Min(o.TimeoutSeconds, 60))), ct);
                     generationOk = AiResponseValidator.ParseObject(answer.Content, schema)["ok"]?.GetValue<bool>() == true;
                     if (generationOk != true) problem = "The model answered, but not with the expected content.";
                 }
@@ -89,3 +91,4 @@ public sealed class AiStartupDiagnostics(IServiceScopeFactory scopes, IOptions<A
         catch (OperationCanceledException) { }
     }
 }
+

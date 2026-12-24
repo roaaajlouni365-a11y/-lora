@@ -1,0 +1,84 @@
+/* Public provider profile. Service detail and booking dialogs retain their existing styles. */
+body[data-page="customer-coordinator-profile"] .coordinator-profile-page {
+  max-width: 1440px; padding: 26px clamp(18px, 5vw, 76px) 60px; margin-inline: auto;
+}
+body.coordinator-refined #coordinatorProfile:not(.event-service-view) > .coordinator-back {
+  display: inline-flex; align-items: center; margin: 0 0 20px; color: #700b12;
+  font: 600 17px/1.4 'DM Sans', sans-serif; text-decoration: none;
+}
+body.coordinator-refined #coordinatorProfile:not(.event-service-view) > .coordinator-public-hero {
+  display: block !important; min-height: 0; background: var(--white, #faf6f0);
+  border: 1px solid var(--border, #e5d5ce); border-radius: 20px; overflow: hidden;
+}
+body.coordinator-refined #coordinatorProfile:not(.event-service-view) .coordinator-cover { display: none !important; }
+body.coordinator-refined #coordinatorProfile:not(.event-service-view) .coordinator-hero-content {
+  display: grid; grid-template-columns: clamp(140px, 23vw, 340px) minmax(0,1fr);
+  align-items: center; gap: 12px clamp(24px, 4vw, 64px);
+  padding: clamp(22px, 3.5vw, 52px); position: relative; z-index: 1;
+}
+body.coordinator-refined #coordinatorProfile:not(.event-service-view) .coordinator-avatar {
+  grid-column: 1; grid-row: 1 / 3; width: 100%; height: auto; aspect-ratio: 1;
+  min-width: 0; border-radius: 50%; object-fit: cover; border: 3px solid var(--border, #e5d5ce);
+}
+body.coordinator-refined #coordinatorProfile:not(.event-service-view) .coordinator-initials {
+  display: grid; place-items: center; font-size: clamp(34px, 5vw, 72px);
+}
+body.coordinator-refined #coordinatorProfile:not(.event-service-view) .coordinator-hero-copy {
+  grid-column: 2; grid-row: 1; min-width: 0; align-self: end;
+}
+body.coordinator-refined #coordinatorProfile:not(.event-service-view) .coordinator-hero-copy h1 {
+  font: 600 clamp(27px, 3.1vw, 48px)/1.16 'Playfair Display', Georgia, serif; overflow-wrap: anywhere;
+}
+body.coordinator-refined #coordinatorProfile .coordinator-public-meta {
+  flex-direction: column; align-items: flex-start; gap: 7px; font-size: 16px; margin-block: 12px;
+}
+body.coordinator-refined #coordinatorProfile .coordinator-specialties span { font-size: 14px; border-radius: 9px; padding: 6px 12px; }
+body.coordinator-refined #coordinatorProfile .coordinator-hero-copy p { font-size: 16px; line-height: 1.6; margin-block: 14px 0; }
+body.coordinator-refined #coordinatorProfile:not(.event-service-view) .coordinator-hero-actions {
+  grid-column: 2; grid-row: 2; display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 12px; align-self: start;
+}
+body.coordinator-refined #coordinatorProfile .coordinator-hero-actions .btn {
+  min-height: 46px; padding: 10px 20px; font-size: 15px; display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+}
+body.coordinator-refined #coordinatorProfile .coordinator-profile-tabs {
+  display: flex; justify-content: center; gap: clamp(14px, 4vw, 60px);
+  border-bottom: 1px solid var(--border, #e5d5ce); margin-block: 18px 24px !important;
+}
+body.coordinator-refined #coordinatorProfile .coordinator-profile-tabs a {
+  padding: 12px 8px; font: 600 clamp(15px, 1.6vw, 23px)/1.4 'Playfair Display', Georgia, serif;
+}
+body.coordinator-refined #coordinatorProfile .coordinator-public-reviews {
+  padding: clamp(20px, 2.5vw, 38px); border-radius: 18px; background: var(--white, #faf6f0);
+}
+body.coordinator-refined #coordinatorProfile .coordinator-public-reviews h2 {
+  font: 600 clamp(24px, 2.4vw, 36px)/1.25 'Playfair Display', Georgia, serif; margin: 0 0 18px;
+}
+body.coordinator-refined #coordinatorProfile .coordinator-review {
+  display: grid; grid-template-columns: minmax(140px, 22%) minmax(0, 1fr); gap: 24px;
+  padding: 20px 0; border-top: 1px solid var(--border, #e5d5ce); border-radius: 0;
+}
+.review-author { display: flex; flex-direction: column; gap: 5px; border-inline-end: 1px solid var(--border, #e5d5ce); padding-inline-end: 16px; }
+.review-author strong { font: 600 19px/1.35 'Playfair Display', Georgia, serif; }
+.review-author time { color: var(--muted, #6b6260); font-size: 14px; }
+.review-stars { color: #d79a20; font-size: 25px; letter-spacing: 2px; direction: ltr; text-align: start; }
+.review-stars span { color: #d8c9bf; }
+.review-service { display: inline-block; border: 1px solid var(--border, #e5d5ce); border-radius: 8px; padding: 5px 10px; font-size: 14px; color: #700b12; }
+.review-content p { line-height: 1.65; overflow-wrap: anywhere; }
+html.eb-dark .review-service, html.eb-dark body.coordinator-refined #coordinatorProfile > .coordinator-back { color: var(--dark-gold); }
+#coordinatorProfile [hidden] { display: none !important; }
+@media (max-width: 760px) {
+  body.coordinator-refined #coordinatorProfile:not(.event-service-view) .coordinator-hero-content { grid-template-columns: 110px minmax(0,1fr); gap: 12px 18px; }
+  body.coordinator-refined #coordinatorProfile:not(.event-service-view) .coordinator-avatar { grid-row: 1; }
+  body.coordinator-refined #coordinatorProfile:not(.event-service-view) .coordinator-hero-copy { align-self: center; }
+  body.coordinator-refined #coordinatorProfile:not(.event-service-view) .coordinator-hero-actions { grid-column: 1 / -1; grid-row: 2; }
+  body.coordinator-refined #coordinatorProfile .coordinator-public-meta { font-size: 14px; }
+}
+@media (max-width: 480px) {
+  body.coordinator-refined #coordinatorProfile:not(.event-service-view) .coordinator-hero-content { grid-template-columns: 1fr; }
+  body.coordinator-refined #coordinatorProfile:not(.event-service-view) .coordinator-avatar { width: 120px; grid-column: 1; grid-row: 1; }
+  body.coordinator-refined #coordinatorProfile:not(.event-service-view) .coordinator-hero-copy { grid-column: 1; grid-row: 2; }
+  body.coordinator-refined #coordinatorProfile:not(.event-service-view) .coordinator-hero-actions { grid-row: 3; }
+  body.coordinator-refined #coordinatorProfile .coordinator-hero-actions .btn { flex: 1 1 100%; }
+  body.coordinator-refined #coordinatorProfile .coordinator-review { grid-template-columns: 1fr; gap: 12px; }
+  .review-author { border: 0; padding: 0; }
+}

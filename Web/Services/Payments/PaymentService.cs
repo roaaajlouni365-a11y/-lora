@@ -12,6 +12,7 @@ public sealed class PaymentService(AppDbContext db, StripeGateway stripe, Notifi
     public sealed record Start(bool Ok, string? Message, string? Url = null);
 
     public bool CardEnabled => stripe.Options.Configured;
+    public bool TestMode => stripe.Options.TestMode;
     public string ChargeCurrency => stripe.Options.Currency.ToUpperInvariant();
     public decimal JodRate => stripe.Options.JodRate;
 
@@ -221,6 +222,9 @@ public sealed class PaymentService(AppDbContext db, StripeGateway stripe, Notifi
 
     async Task<Confirmed?> ConfirmSubscriptionSessionAsync(string sessionId)
     {
+        await using var transaction = await db.Database.BeginTransactionAsync();
+        var resource = "elora-subscription-payment:" + sessionId;
+        await db.Database.ExecuteSqlInterpolatedAsync($"DECLARE @r int; EXEC @r=sys.sp_getapplock @Resource={resource},@LockMode='Exclusive',@LockOwner='Transaction',@LockTimeout=10000; IF @r<0 THROW 51000,'Payment is busy. Try again.',1;");
         var payment = await db.Payments
             .Include(p => p.ProviderSubscription).ThenInclude(s => s!.Plan)
             .Include(p => p.CustomerSubscription).ThenInclude(s => s!.Plan)
@@ -229,16 +233,20 @@ public sealed class PaymentService(AppDbContext db, StripeGateway stripe, Notifi
         if (payment == null) return null;
         var subId = payment.ProviderSubscription?.ClientId ?? payment.CustomerSubscription?.ClientId;
         if (subId == null) return null;
+        var ownerResource = "elora-subscription-owner:" + payment.PayerUserId;
+        await db.Database.ExecuteSqlInterpolatedAsync($"DECLARE @r int; EXEC @r=sys.sp_getapplock @Resource={ownerResource},@LockMode='Exclusive',@LockOwner='Transaction',@LockTimeout=10000; IF @r<0 THROW 51000,'Payment is busy. Try again.',1;");
+        await db.Entry(payment.PayerUser).ReloadAsync();
         var role = payment.PayerUser.AppRole;
         var session = await stripe.GetCheckoutAsync(sessionId);
-        if (session.ClientReferenceId != subId) { log.LogWarning("Stripe session {Id} does not match its subscription", sessionId); return new("subscription", subId, role); }
+        if (session.ClientReferenceId != subId) { log.LogWarning("Stripe session {Id} does not match its subscription", sessionId); return null; }
 
         var amountOk = session.AmountTotal == stripe.ToMinorUnits(payment.Amount) && string.Equals(session.Currency, payment.Currency, StringComparison.OrdinalIgnoreCase);
         if (session.PaymentStatus == "paid" && amountOk) await ActivateAsync(payment, session.PaymentIntentId);
         else if (session.Status == "expired" && payment.Status == "Pending") await FailSubscriptionAsync(payment, "Checkout session expired.");
         else if (session.PaymentStatus == "paid" && !amountOk)
             log.LogError("Stripe session {Id} was paid with an unexpected amount; subscription {Sub} left inactive for review", sessionId, subId);
-        return new("subscription", subId, role);
+        await transaction.CommitAsync();
+        return payment.Status == "Paid" ? new("subscription", subId, role) : null;
     }
 
     async Task ActivateAsync(Payment payment, string? paymentIntentId)

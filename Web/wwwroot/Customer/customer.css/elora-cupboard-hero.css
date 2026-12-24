@@ -1,0 +1,205 @@
+/* Homepage brand film */
+html body main>section.el-story.el-video-hero{
+ position:relative!important;display:block!important;width:100%!important;max-width:none!important;
+ height:100svh!important;min-height:0!important;margin:0!important;padding:0!important;
+ overflow:hidden!important;isolation:isolate;background:#f2e3dc!important;
+}
+html body main>section.el-story.el-video-hero::before,html body main>section.el-story.el-video-hero::after{display:none!important}
+.el-video-hero .el-hero-film{position:absolute;inset:0;display:block;width:100%!important;height:100%!important;object-fit:cover;object-position:center;pointer-events:none;border:0}
+.el-video-hero .el-hero-playback{position:absolute;z-index:3;bottom:24px;right:24px;display:grid;place-items:center;width:40px;height:40px;border:1px solid #ffffffa0;border-radius:50%;background:#4b000099;color:white;font:600 16px system-ui;cursor:pointer}
+.el-video-hero .el-hero-playback:focus-visible{outline:3px solid white;outline-offset:3px}
+.el-video-hero .el-hero-playback[hidden]{display:none}
+@media(max-width:700px){.el-video-hero .el-hero-film{object-position:center}.el-video-hero .el-hero-playback{right:14px;bottom:14px}}
+
+/* Film palette for the sections beneath the homepage hero */
+html:not(.eb-dark) body#elora-home-scroll {
+ --film-paper:#f8f4ed; --film-surface:#fffaf2; --film-line:#dfd0bc;
+ --film-ink:#38291f; --film-muted:#705d4b; --film-gold:#805d38;
+ --film-sage:#65745b;
+}
+html:not(.eb-dark) body#elora-home-scroll .el-home-inspiration,
+html:not(.eb-dark) body#elora-home-scroll main :is(.el-inspire-arrivals,.el-collections,.home-picked,.home-showcase,.feedback-showcase) {
+ background:var(--film-paper)!important; color:var(--film-ink)!important;
+}
+html:not(.eb-dark) body#elora-home-scroll main :is(.el-cat-band,.el-inspire-arrivals,.el-collections,.home-picked,.home-showcase,.feedback-showcase) :is(h2,h3,h4) {
+ color:var(--film-ink)!important;
+}
+html:not(.eb-dark) body#elora-home-scroll main :is(.el-cat-band,.el-inspire-arrivals,.el-collections,.home-picked,.home-showcase,.feedback-showcase) :is(p,.section-label,.el-collections-eyebrow) {
+ color:var(--film-muted)!important;
+}
+html:not(.eb-dark) body#elora-home-scroll main :is(.el-cat-pill,.el-collection,.el-new-grid > *, .home-picked-grid > *, .home-showcase .card,.feedback-showcase .card) {
+ background-color:var(--film-surface)!important;
+ border-color:var(--film-line)!important;
+ color:var(--film-ink)!important;
+ box-shadow:0 8px 24px #694b2810!important;
+}
+html:not(.eb-dark) body#elora-home-scroll main :is(.el-cat-pill,.el-cat-badge,.el-collection-arrow) {
+ color:var(--film-gold)!important;
+ border-color:var(--film-line)!important;
+}
+html:not(.eb-dark) body#elora-home-scroll main :is(.el-cat-pill:hover,.el-collection:hover) {
+ border-color:#bb9a70!important;
+ background-color:#f3e8d8!important;
+}
+html:not(.eb-dark) body#elora-home-scroll main :is(.el-new-all,.el-collections-all) {
+ background:#795735!important; color:#fffaf2!important;
+ border-color:#795735!important;
+}
+html:not(.eb-dark) body#elora-home-scroll main :is(.el-new-all,.el-collections-all):hover {
+ background:#604326!important; border-color:#604326!important;
+}
+html:not(.eb-dark) body#elora-home-scroll footer.footer {
+ background:#e9ddcb!important; color:var(--film-ink)!important;
+ border-top:1px solid var(--film-line)!important;
+}
+html:not(.eb-dark) body#elora-home-scroll footer.footer :is(h3,h4,a,p) {
+ color:var(--film-ink)!important;
+}
+
+/* Homepage collection gallery, using the coordinator palette. Hero remains untouched. */
+html:not(.eb-dark) body#elora-home-scroll {
+ --home-ivory:#fff; --home-blush:#F2DFDB; --home-rose:#A65B60;
+ --home-wine:#700B12; --home-sage:#C7D2BD; --home-deep-sage:#67765A;
+ --home-border:#E7DDD2;
+}
+html:not(.eb-dark) body#elora-home-scroll main :is(.el-home-inspiration,.el-cat-band,.el-collections,.home-picked,.home-showcase,.feedback-showcase) {
+ background:var(--home-ivory)!important; color:#000!important;
+}
+html:not(.eb-dark) body#elora-home-scroll main .el-collections::before,
+html:not(.eb-dark) body#elora-home-scroll main .el-collections::after {display:none!important}
+html:not(.eb-dark) body#elora-home-scroll main .el-collections h2 em {color:var(--home-rose)!important}
+html:not(.eb-dark) body#elora-home-scroll main .el-collections .el-collections-eyebrow {
+ color:var(--home-wine)!important; background:var(--home-blush)!important;
+ border-color:var(--home-border)!important;
+}
+html:not(.eb-dark) body#elora-home-scroll main .el-collections:not(.el-celebration-services) .el-collections-grid {
+ display:grid!important; grid-template-columns:repeat(4,minmax(0,1fr))!important; gap:18px!important;
+}
+html:not(.eb-dark) body#elora-home-scroll main .el-collections:not(.el-celebration-services) .el-collection {
+ position:relative!important; padding:0!important; overflow:hidden!important;
+ border:1px solid var(--home-border)!important; border-radius:18px!important;
+ background:var(--home-blush)!important; box-shadow:0 8px 22px #49322912!important;
+}
+html:not(.eb-dark) body#elora-home-scroll main .el-collections:not(.el-celebration-services) .el-collection-image {
+ height:clamp(220px,23vw,390px)!important; border-radius:17px!important;
+}
+html:not(.eb-dark) body#elora-home-scroll main .el-collections:not(.el-celebration-services) .el-collection-info {
+ position:absolute!important; inset:auto 0 0!important; min-height:0!important;
+ padding:32px 20px 19px!important; border:0!important; border-radius:0!important;
+ background:linear-gradient(transparent,#251810a8)!important;
+ backdrop-filter:none!important; box-shadow:none!important;
+}
+html:not(.eb-dark) body#elora-home-scroll main .el-collections:not(.el-celebration-services) .el-collection-info :is(h3,p,.el-collection-arrow) {
+ color:#fff!important;
+}
+html:not(.eb-dark) body#elora-home-scroll main .el-collections:not(.el-celebration-services) .el-collection-info h3 {
+ font:500 clamp(22px,2.2vw,34px)/1.15 'Playfair Display',Georgia,serif!important; margin:0!important;
+}
+html:not(.eb-dark) body#elora-home-scroll main .el-collections:not(.el-celebration-services) .el-collection-info p,
+html:not(.eb-dark) body#elora-home-scroll main .el-collections:not(.el-celebration-services) .el-collection-number {display:none!important}
+html:not(.eb-dark) body#elora-home-scroll main :is(.el-collections-all,.el-new-all) {
+ background:var(--home-rose)!important; color:#fff!important; border-color:var(--home-rose)!important;
+}
+html:not(.eb-dark) body#elora-home-scroll main .el-cat-box {
+ background:var(--home-blush)!important;
+}
+html:not(.eb-dark) body#elora-home-scroll main .el-cat-pill {
+ background:#fff!important; color:var(--home-wine)!important; border-color:var(--home-border)!important;
+}
+html:not(.eb-dark) body#elora-home-scroll main .el-cat-pill:hover {
+ background:var(--home-sage)!important;
+}
+@media(max-width:900px){
+ html:not(.eb-dark) body#elora-home-scroll main .el-collections:not(.el-celebration-services) .el-collections-grid {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:480px){
+ html:not(.eb-dark) body#elora-home-scroll main .el-collections:not(.el-celebration-services) .el-collections-grid {gap:10px!important}
+ html:not(.eb-dark) body#elora-home-scroll main .el-collections:not(.el-celebration-services) .el-collection-image {height:170px!important}
+}
+
+
+/* Explore the collection: homepage gallery */
+body#elora-home-scroll main > .home-explore-gallery {
+  display:block!important; width:100%; box-sizing:border-box;
+  padding:clamp(25px,3.2vw,52px) clamp(20px,4.4vw,76px) clamp(30px,3.4vw,56px);
+  background:#f4ece1!important; color:#493622!important;
+}
+body#elora-home-scroll .home-explore-heading {
+  display:flex; align-items:center; justify-content:center; gap:clamp(16px,3vw,48px);
+  max-width:1000px; margin:0 auto clamp(22px,2.3vw,38px);
+}
+body#elora-home-scroll .home-explore-heading::before,
+body#elora-home-scroll .home-explore-heading::after {
+  content:""; height:1px; flex:1; background:#b9a78e;
+}
+body#elora-home-scroll .home-explore-heading h2 {
+  font:500 clamp(27px,3.1vw,48px)/1.15 'Playfair Display',Georgia,serif!important;
+  color:#493622!important; margin:0!important; text-align:center; letter-spacing:normal!important;
+}
+body#elora-home-scroll .home-explore-grid {
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(10px,1vw,18px);
+  max-width:1600px; margin:auto;
+}
+body#elora-home-scroll .home-explore-tile {
+  position:relative; display:block; overflow:hidden; isolation:isolate; aspect-ratio:1.45;
+  border-radius:9px; background:#cbb69e; color:white!important; text-decoration:none!important;
+}
+body#elora-home-scroll .home-explore-tile img {
+  display:block; width:100%; height:100%; object-fit:cover; transition:transform .35s ease;
+}
+body#elora-home-scroll .home-explore-tile::after {
+  content:""; position:absolute; inset:45% 0 0; z-index:1; pointer-events:none;
+  background:linear-gradient(transparent,rgba(38,24,12,.62));
+}
+body#elora-home-scroll .home-explore-label {
+  position:absolute; z-index:2; inset:auto 0 0; display:flex; align-items:center; justify-content:space-between;
+  padding:12px clamp(14px,1.6vw,26px); color:#fff!important;
+  font:500 clamp(20px,2.1vw,34px)/1.2 'Playfair Display',Georgia,serif;
+}
+body#elora-home-scroll .home-explore-tile:hover img {transform:scale(1.035)}
+body#elora-home-scroll .home-explore-tile:focus-visible {outline:3px solid #700b12;outline-offset:3px}
+html.eb-dark body#elora-home-scroll main > .home-explore-gallery {background:var(--dark-bg,#29231f)!important}
+html.eb-dark body#elora-home-scroll .home-explore-heading h2 {color:var(--dark-text,#fff)!important}
+@media(max-width:850px) {
+ body#elora-home-scroll .home-explore-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce) {
+ body#elora-home-scroll .home-explore-tile img {transition:none}
+}
+
+/* Space between the hero and the collection heading */
+body#elora-home-scroll main > .home-explore-gallery {
+  padding-top:clamp(48px,6vw,100px);
+}
+
+/* Compact collection section in the coordinator palette */
+html:not(.eb-dark) body#elora-home-scroll main > .home-explore-gallery {
+  min-height:0!important; height:auto!important; margin:0!important;
+  padding:clamp(28px,3vw,48px) clamp(20px,4.4vw,76px) clamp(20px,2vw,32px)!important;
+  background:#fff!important; color:#000!important;
+}
+body#elora-home-scroll main > .home-explore-gallery::before,
+body#elora-home-scroll main > .home-explore-gallery::after {display:none!important}
+html:not(.eb-dark) body#elora-home-scroll .home-explore-heading h2 {color:#700b12!important}
+html:not(.eb-dark) body#elora-home-scroll .home-explore-heading::before,
+html:not(.eb-dark) body#elora-home-scroll .home-explore-heading::after {background:#c7d2bd}
+html:not(.eb-dark) body#elora-home-scroll .home-explore-tile {
+  background:#f2dfdb; outline:1px solid #e7ddd2; outline-offset:-1px;
+}
+
+/* Keep the next visible chapter close to the collection */
+html:not(.eb-dark) body#elora-home-scroll main > .coordinators-showcase {
+  min-height:0!important; justify-content:flex-start!important;
+  margin:0!important; padding-top:clamp(24px,2.5vw,40px)!important;
+  padding-bottom:clamp(28px,3vw,48px)!important;
+  background:#fff!important;
+}
+
+/* Product rows on the homepage */
+html body#elora-home-scroll main > .home-picked:not([hidden]) {
+  min-height:0!important; justify-content:flex-start!important;
+  background:#fff!important; padding-block:clamp(28px,3vw,48px)!important;
+}
+body#elora-home-scroll .home-picked-rows {width:100%}
+body#elora-home-scroll .home-picked-row {margin:clamp(32px,4vw,64px) auto 0}
+body#elora-home-scroll .home-picked-row .home-clean-heading h2 {margin:0}

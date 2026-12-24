@@ -80,11 +80,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const heart=document.getElementById('productWishlistBtn');
   const refreshHeart=()=>{const u=EventBoxAuth.current();const saved=u&&EventBoxAuth.getWishlist(u.id).some(x=>String(x.id)===String(item().id));heart.classList.toggle('active',!!saved);heart.setAttribute('aria-pressed',String(!!saved));heart.textContent=saved?'♥':'♡';};
-  function act(kind,value){if(!EventBoxAuth.customerLoggedIn()){EventBoxAuth.write('eb.pendingShopping',{kind,item:value,returnUrl:location.pathname+location.search});location.href='customer-login.html';return;}const u=EventBoxAuth.current();if(kind==='cart'){if(!available){say('This product is not available right now.','error');return;}const button=$('addToCartBtn');button.disabled=true;const result=EventBoxTransactions.addToCart(value);button.disabled=false;say(result.ok?'Added to cart.':(result.message||'This product could not be added to your cart.'),result.ok?'success':'error');}else{let list=EventBoxAuth.getWishlist(u.id);if(list.some(x=>String(x.id)===String(value.id)))list=list.filter(x=>String(x.id)!==String(value.id));else list.push(value);EventBoxAuth.saveWishlist(u.id,list);refreshHeart();}}
+  function act(kind,value){if(!EventBoxAuth.customerLoggedIn()){EventBoxAuth.write('eb.pendingShopping',{kind,item:value,returnUrl:((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname)+location.search});location.href='customer-login.html';return;}const u=EventBoxAuth.current();if(kind==='cart'){if(!available){say('This product is not available right now.','error');return;}const button=$('addToCartBtn');button.disabled=true;const result=EventBoxTransactions.addToCart(value);button.disabled=false;say(result.ok?'Added to cart.':(result.message||'This product could not be added to your cart.'),result.ok?'success':'error');}else{let list=EventBoxAuth.getWishlist(u.id);if(list.some(x=>String(x.id)===String(value.id)))list=list.filter(x=>String(x.id)!==String(value.id));else list.push(value);EventBoxAuth.saveWishlist(u.id,list);refreshHeart();}}
   $('addToCartBtn').addEventListener('click',function(event){
     event.preventDefault();
     if (!window.EventBoxAuth || !EventBoxAuth.customerLoggedIn()) {
-      if(window.EventBoxAuth) EventBoxAuth.write('eb.pendingShopping',{kind:'cart',item:item(),returnUrl:location.pathname+location.search});
+      if(window.EventBoxAuth) EventBoxAuth.write('eb.pendingShopping',{kind:'cart',item:item(),returnUrl:((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname)+location.search});
       location.assign('customer-login.html');
       return;
     }

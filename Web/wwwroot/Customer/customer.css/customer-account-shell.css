@@ -1,5 +1,15 @@
 
 /* Account shell inherits the shared homepage brand tokens. */
+/* Compact Favorites and Notifications, using the entire account content column. */
+html body.el-account-shell:has(.wishlist-hero,.notifications-hero) main.account-content{padding-block-start:0!important;position:relative;}
+html body.el-account-shell:has(.wishlist-hero,.notifications-hero) .account-shared-back{position:absolute;top:0;inset-inline-end:24px;margin:0;z-index:1;}
+html body.el-account-shell .account-content :is(.wishlist-hero,.notifications-hero){display:block!important;text-align:start!important;padding:0 90px 18px 0!important;margin:0!important;min-height:0!important;width:100%!important;max-width:none!important;}
+html body.el-account-shell .account-content :is(.wishlist-hero,.notifications-hero) :is(p,.section-label){display:none!important;}
+html body.el-account-shell .account-content :is(.wishlist-hero,.notifications-hero) h1{margin:0!important;text-align:start!important;}
+html body.el-account-shell .account-content :is(.wishlist-section,.notifications-section){width:100%!important;max-width:none!important;margin:0!important;padding:0!important;}
+html body.el-account-shell .account-content .notifications-hero{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px;flex-wrap:wrap;}
+html body.el-account-shell .wishlist-toolbar{justify-content:space-between;width:100%;}
+@media(max-width:600px){html body.el-account-shell .account-content :is(.wishlist-hero,.notifications-hero){padding-inline-end:76px!important;}html body.el-account-shell:has(.wishlist-hero,.notifications-hero) .account-shared-back{inset-inline-end:16px;}}
 body.el-account-shell{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--cream)}.account-shell{display:grid;grid-template-columns:240px minmax(0,1fr);gap:32px;max-width:1600px;margin:28px auto 56px;padding:0 32px;align-items:start}body.el-account-shell .account-content{width:100%;max-width:none;margin:0;padding:0;min-width:0;height:auto;overflow:visible;display:block}.account-sidebar{position:sticky;top:108px;padding:20px 16px;background:var(--white);border:1px solid var(--border);border-radius:14px;max-height:calc(100dvh - 124px);overflow:auto}.account-identity{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:10px;align-items:center;margin-bottom:22px}.account-initials{grid-row:span 2;border-radius:50%;background:var(--eb-primary-pink);color:var(--white);width:40px;height:40px;display:grid;place-items:center}.account-identity strong{overflow-wrap:anywhere;font-size:14px}.account-identity small{color:var(--muted)}.account-group-label{font-size:9px;letter-spacing:1.4px;color:var(--muted);margin:20px 12px 6px}.account-sidebar nav{display:grid;gap:3px}.account-sidebar nav a{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;padding:9px 12px;font-size:13px;border-radius:8px;min-height:38px}.account-sidebar nav svg{width:18px;height:18px;flex-shrink:0}.account-sidebar nav a:hover{background:var(--bg)}.account-sidebar nav a[aria-current]{background:color-mix(in srgb,var(--eb-primary-pink) 9%,var(--white));color:var(--eb-primary-pink);box-shadow:inset 3px 0 var(--eb-primary-pink)}.account-signout{margin-top:22px;padding:12px;width:100%;border:0;border-top:1px solid var(--border);background:transparent;color:var(--text);cursor:pointer;text-align:start}.account-menu-toggle,.account-drawer-close{display:none}.account-content h1{font-family:'Playfair Display',serif;font-size:36px;margin:0 0 10px}.account-content .account-intro{color:var(--muted);margin-bottom:28px}.account-overview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.account-overview-panel{padding:24px!important;margin:0!important;border:1px solid var(--border);border-radius:14px;background:var(--white)}.account-overview-panel h2{font:500 25px 'Playfair Display',serif;margin:0 0 14px}.account-overview-panel a{color:var(--eb-primary-pink);display:inline-block;font-size:13px;margin:8px 16px 8px 0}.account-overview-panel p{font-size:14px;line-height:1.7;color:var(--muted)}.account-preview-row{display:grid;gap:5px;padding:13px 0;border-bottom:1px solid var(--border);font-size:14px}.account-preview-row span{font-size:12px;color:var(--muted)}.account-order-image{width:80px;height:80px;object-fit:cover;border-radius:10px;display:block}.el-account-shell .profile-layout{display:block}.el-account-shell .account-content>section[class$='-hero']{padding:0 0 24px;margin:0 0 24px;min-height:0;background:none}.el-account-shell .account-content .stats-grid{display:none!important}.el-account-shell .account-content .recipients-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.el-account-shell .modal-overlay{z-index:3000;position:fixed;inset:0;box-sizing:border-box;padding:16px}.el-account-shell .modal-overlay>.modal-card,.el-account-shell .modal-overlay>.modal{max-height:90dvh;overflow-y:auto}.el-account-shell:has(.modal-overlay.show){overflow:hidden}.el-account-shell:has(.modal-overlay.show) :is(.eb-theme-toggle,.eb-lang-toggle){visibility:hidden}.el-account-shell :focus-visible{outline:2px solid var(--eb-primary-pink);outline-offset:3px}@media(max-width:1200px){.account-shell{gap:22px;padding:0 24px}.el-account-shell .account-content .recipients-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:1000px){.account-shell{display:block;margin-top:18px}.account-menu-toggle{display:block;margin:18px 24px 0;padding:12px 18px;border:1px solid var(--border);border-radius:8px;background:var(--white);color:var(--text)}.account-sidebar{position:fixed;inset-block:0;inset-inline-start:0;top:0;width:270px;max-width:85vw;max-height:100dvh;z-index:2500;border-radius:0;display:none}.account-drawer-open .account-sidebar{display:block}.account-drawer-close{display:block;border:0;background:transparent;color:var(--text);margin:0 0 22px;padding:10px;cursor:pointer}.account-drawer-shade:not([hidden]){position:fixed;inset:0;z-index:2499;background:color-mix(in srgb,var(--text) 35%,transparent)}body.account-drawer-open{overflow:hidden}}@media(max-width:650px){.account-shell{padding:0 18px}.account-overview-grid{grid-template-columns:1fr}.account-content h1{font-size:30px}.el-account-shell .account-content .recipients-grid{grid-template-columns:1fr}.account-overview-panel{padding:20px!important}}
 
 /* These forms already provide a dedicated scrolling body and fixed actions. */
@@ -59,3 +69,68 @@ body.el-account-shell .account-signout{margin-top:14px;padding:10px}
 /* Keep fixed utility controls clear of navigation labels and modal actions. */
 body.el-account-shell :is(.eb-lang-toggle,.eb-theme-toggle,.el-ai-toggle){left:auto!important;right:auto!important;inset-inline-end:18px!important}
 body.el-account-shell:has(dialog[open]) :is(.eb-lang-toggle,.eb-theme-toggle,.el-ai-toggle){visibility:hidden}
+
+/* Compact customer account navigation, shared by every account section. */
+.el-account-shell .account-signout{display:flex;align-items:center;gap:10px}
+.el-account-shell .account-signout svg{width:20px;height:20px;flex-shrink:0}
+@media(min-width:1001px){html body.el-account-shell .account-sidebar nav a{box-sizing:border-box;height:36px;min-height:36px;padding:7px}.el-account-shell .account-sidebar nav{margin-block:2px}.el-account-shell .account-signout{box-sizing:border-box;height:40px;margin-top:10px}}
+
+/* Unread counts remain visible when navigation labels are collapsed. */
+.el-account-shell .account-sidebar nav a{position:relative}
+html body.el-account-shell .account-sidebar .account-nav-count{position:absolute;inset-inline-end:2px;top:0;display:grid;place-items:center;min-width:17px;height:17px;padding:0 3px;box-sizing:border-box;border-radius:10px;background:#a65b60!important;color:#fff!important;font:600 10px/1 'DM Sans',sans-serif;border:1px solid var(--customer-card,#fff9f5);pointer-events:none}
+html body.el-account-shell .account-sidebar .account-nav-count[hidden]{display:none!important}
+
+/* Fixed labels remain visible outside the scrolling compact sidebar. */
+.account-nav-tooltip[hidden]{display:none!important}
+.account-nav-tooltip{
+  position:fixed; z-index:4000; pointer-events:none; max-width:min(240px,80vw);
+  padding:9px 14px; border-radius:9px; background:#700b12; color:#fff;
+  border:1px solid #9b454a; box-shadow:0 4px 14px #42080e30;
+  font:600 14px/1.4 'DM Sans',Arial,sans-serif; white-space:nowrap;
+}
+
+/* Explicit desktop account navigation preference. */
+.account-nav-collapse { display:none; }
+@media(min-width:1001px) {
+  html body.el-account-shell .account-shell {grid-template-columns:240px minmax(0,1fr);gap:20px;max-width:1800px;padding-inline:24px;margin-top:20px}
+  html body.el-account-shell .account-sidebar {padding:16px 14px;border-radius:20px}
+  body.el-account-shell .account-nav-collapse {display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:36px;margin:0 0 14px;padding:7px 10px;border:1px solid var(--border,#dfcfc5);border-radius:9px;background:transparent;color:var(--text,#6e161d);font:600 13px 'DM Sans',sans-serif;cursor:pointer}
+  .account-nav-collapse svg {width:19px;height:19px;flex-shrink:0}
+  .account-nav-collapse:focus-visible {outline:2px solid #8c3039;outline-offset:3px}
+  html body.el-account-shell.account-nav-collapsed .account-shell {grid-template-columns:78px minmax(0,1fr)}
+  html body.el-account-shell.account-nav-collapsed .account-sidebar {padding:12px 8px}
+  .el-account-shell.account-nav-collapsed .account-identity {display:flex;justify-content:center;margin:0 0 16px}
+  .el-account-shell.account-nav-collapsed .account-identity>:is(strong,small),
+  .el-account-shell.account-nav-collapsed .account-group-label,
+  .el-account-shell.account-nav-collapsed .account-nav-label,
+  .el-account-shell.account-nav-collapsed .account-nav-collapse-label {display:none}
+  .el-account-shell.account-nav-collapsed .account-nav-collapse {justify-content:center;padding:7px}
+  html body.el-account-shell.account-nav-collapsed .account-sidebar nav a {justify-content:center;padding:7px;border-radius:12px}
+  .el-account-shell.account-nav-collapsed .account-signout {justify-content:center}
+}
+/* Keep the account navigation consistent across all customer screens. */
+@media(min-width:1001px) {
+  html body.el-account-shell .account-shell {
+    grid-template-columns: 270px minmax(0, 1fr);
+  }
+  html body.el-account-shell .account-sidebar nav a,
+  html body.el-account-shell .account-signout {
+    display:flex; align-items:center; gap:10px; min-width:0;
+    font-family:system-ui, "Segoe UI", Arial, sans-serif;
+    font-size:14px; line-height:1.35; white-space:nowrap;
+    overflow-wrap:normal; word-break:normal;
+  }
+  html body.el-account-shell .account-nav-label {
+    display:block; min-width:0; white-space:nowrap;
+  }
+  html body.el-account-shell .account-sidebar nav a svg,
+  html body.el-account-shell .account-signout svg {
+    width:20px; height:20px; flex:0 0 20px;
+  }
+  html body.el-account-shell.account-nav-collapsed .account-shell {
+    grid-template-columns:78px minmax(0, 1fr);
+  }
+  html body.el-account-shell.account-nav-collapsed :is(.account-nav-label,.account-group-label,.account-nav-collapse-label,.account-identity>strong,.account-identity>small) {
+    display:none!important;
+  }
+}

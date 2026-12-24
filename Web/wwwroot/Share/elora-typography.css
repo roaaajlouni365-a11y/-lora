@@ -1,0 +1,500 @@
+/* Shared dark-mode typography. Local fonts keep text stable when the network is slow. */
+html.eb-dark.elora-midnight:is(#elora-dark-scope,html):is(#elora-dark-scope,html):is(#elora-dark-scope,html):is(#elora-dark-scope,html) body
+  :is(.top-products-empty,.conversation-list-empty,.chat-empty,.empty-state p,.empty-message,.stat-caption) {
+  color: var(--dark-muted) !important;
+  -webkit-text-fill-color: var(--dark-muted) !important;
+}
+
+/* Layout rules shared by both appearances. */
+html.elora-midnight:is(#elora-dark-scope,html):is(#elora-dark-scope,html):is(#elora-dark-scope,html):is(#elora-dark-scope,html) body {
+  & .ap-main .profile-layout {
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr) !important;
+  }
+  & .ap-main :is(.profile-content,.content-card,.account-item) {
+    min-width: 0 !important;
+  }
+  & .account-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)) !important;
+  }
+  & .ap-layout {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, .8fr) !important;
+  }
+  & .ap-file {
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip-path: inset(50%) !important;
+  }
+  & .availability-exceptions {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)) !important;
+  }
+  & :is(.av-off,.av-busy,.availability-add-row) {
+    min-width: 0 !important;
+  }
+  & .availability-add-row {
+    flex-wrap: wrap !important;
+  }
+  & .availability-add-row input {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  & .cr-summary {
+    display: grid !important;
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.3fr) minmax(0, .55fr) !important;
+    gap: clamp(12px, 2vw, 24px) !important;
+    padding: clamp(16px, 2vw, 26px) !important;
+    align-items: center;
+  }
+  & .cr-summary > * {
+    min-width: 0 !important;
+  }
+  @media (max-width: 760px) {
+    & .cr-summary {
+      grid-template-columns: minmax(0, 1fr) !important;
+    }
+  }
+  @media (max-width: 1100px) {
+    & .ap-main .profile-layout, & .ap-layout {
+      grid-template-columns: minmax(0, 1fr) !important;
+    }
+  }
+}
+
+html.elora-midnight:not(.eb-dark):is(#elora-dark-scope,html):is(#elora-dark-scope,html):is(#elora-dark-scope,html):is(#elora-dark-scope,html) body {
+  & :is(.add-btn,.create-btn,.view-all-btn,.send-btn,.primary-link,.primary-btn,.btn-primary,.gift-btn.primary,.contact-btn,.payout-btn,.login-btn,.metric-action,.cat-card-view,.sb-banner-btn,.bookings-tab.active,.policy-link.active) {
+    background: #713c46 !important;
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+    border-color: #713c46 !important;
+  }
+  & :is(.add-btn,.create-btn,.view-all-btn,.send-btn,.primary-link,.primary-btn,.btn-primary,.gift-btn.primary,.contact-btn,.payout-btn,.login-btn,.metric-action,.cat-card-view,.sb-banner-btn,.bookings-tab.active,.policy-link.active) :is(span,i,strong,svg) {
+    color: inherit !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+  & :is(.type-badge,.verification-badge,.nt-count,.recommended,.day-closed,.status-badge,.metric-chip) {
+    background: #f1e5e5 !important;
+    color: #60313b !important;
+    -webkit-text-fill-color: #60313b !important;
+    border-color: #ddc6c8 !important;
+  }
+  & :is(.back-btn,.cancel-btn,.review-btn,.clear-filters) {
+    color: #713c46 !important;
+    -webkit-text-fill-color: #713c46 !important;
+  }
+  & :is(.stat-caption,.ap-sub,.muted,.stat-label,.metric-caption,.conversation-list-empty) {
+    color: #4e5663 !important;
+    -webkit-text-fill-color: #4e5663 !important;
+  }
+  & .calendar-grid > div:not(.calendar-weekday) {
+    background: #fff !important;
+    color: #263446 !important;
+    outline: none !important;
+    border-color: #ddd8d5 !important;
+  }
+  & .calendar-grid > div.outside-month {
+    background: #f0eeeb !important;
+    color: #536172 !important;
+    opacity: 1 !important;
+  }
+  & .calendar-grid > div.selected-day {
+    background: #f1e5e5 !important;
+    color: #60313b !important;
+    box-shadow: inset 0 0 0 2px #713c46 !important;
+  }
+  & .calendar-grid > div:not(.calendar-weekday) :is(a,.cal-num) {
+    background: transparent !important;
+    color: inherit !important;
+    -webkit-text-fill-color: currentColor !important;
+    outline: none !important;
+  }
+  & :is(.not-found a,.empty-state .primary-link) {
+    background: #713c46 !important;
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+  }
+  & .home-explore-label {
+    background: rgb(20 29 40 / .82) !important;
+    color: #fff !important;
+  }
+  & .home-explore-label span {
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+  }
+  & .cr-summary {
+    background: #fff !important;
+    color: #263446 !important;
+    border-color: #ddd8d5 !important;
+  }
+  & .cr-track {
+    background: #e9dddd !important;
+  }
+  & .cr-track > span {
+    background: #713c46 !important;
+  }
+}
+/* Provider styles also use these tokens for shared layout and controls. */
+html.eb-dark.elora-midnight:is(#elora-dark-scope,html):is(#elora-dark-scope,html):is(#elora-dark-scope,html):is(#elora-dark-scope,html) {
+  --dark-bg: #0b1422 !important;
+  --dark-nav: #101c2c !important;
+  --dark-sidebar: #152235 !important;
+  --dark-card: #19283b !important;
+  --dark-input: #111e30 !important;
+  --dark-text: #f4f2ee !important;
+  --dark-muted: #b7c4d5 !important;
+  --dark-border: #344760 !important;
+  --dark-hover: #24374e !important;
+  --dark-gold: #e8c9a5 !important;
+  --dark-on-gold: #172132 !important;
+  --tulip-cream: var(--dark-bg) !important;
+  --tulip-cream-2: var(--dark-input) !important;
+  --tulip-white: var(--dark-card) !important;
+  --tulip-ink: var(--dark-text) !important;
+  --tulip-text: var(--dark-text) !important;
+  --tulip-muted: var(--dark-muted) !important;
+  --tulip-red: var(--dark-gold) !important;
+  --tulip-deep-red: #f4d9ba !important;
+  --tulip-blush: var(--dark-hover) !important;
+  --tulip-soft-blush: var(--dark-hover) !important;
+  --tulip-deep-blush: var(--dark-hover) !important;
+  --tulip-line: var(--dark-border) !important;
+}
+html.eb-dark.elora-midnight:is(#elora-dark-scope,html):is(#elora-dark-scope,html) {
+  --elora-body-font: "Elora Sans", "Elora Arabic", "Segoe UI", Arial, sans-serif;
+  --elora-heading-font: "Elora Display", "Elora Arabic", Georgia, serif;
+  --dark-bg: #0b1422;
+  --dark-nav: #101c2c;
+  --dark-sidebar: #152235;
+  --dark-card: #19283b;
+  --dark-input: #111e30;
+  --dark-text: #f4f2ee;
+  --dark-muted: #b7c4d5;
+  --dark-border: #344760;
+  --dark-hover: #24374e;
+  --dark-gold: #e8c9a5;
+  --dark-on-gold: #172132;
+  --dark-shadow: 0 6px 20px rgb(0 0 0 / .15);
+}
+html.eb-dark.elora-midnight:is(#elora-dark-scope,html):is(#elora-dark-scope,html) body {
+  font-family: var(--elora-body-font) !important;
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+html.eb-dark.elora-midnight:is(#elora-dark-scope,html):is(#elora-dark-scope,html) body
+  :is(p,li,button,input,select,textarea,label,legend,td,th,summary,.account-nav-label,.sidebar a,.account-sidebar a) {
+  font-family: var(--elora-body-font) !important;
+  line-height: 1.5;
+}
+html.eb-dark.elora-midnight:is(#elora-dark-scope,html):is(#elora-dark-scope,html) body :is(h1,h2) {
+  font-family: var(--elora-heading-font) !important;
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -.025em;
+}
+html.eb-dark.elora-midnight:is(#elora-dark-scope,html):is(#elora-dark-scope,html) body :is(h3,h4,h5,h6) {
+  font-family: var(--elora-body-font) !important;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -.015em;
+}
+html.eb-dark.elora-midnight:is(#elora-dark-scope,html):is(#elora-dark-scope,html):lang(ar) {
+  --elora-body-font: "Elora Arabic", "Segoe UI", Tahoma, sans-serif;
+  --elora-heading-font: "Elora Arabic", Tahoma, sans-serif;
+}
+html.eb-dark.elora-midnight:lang(ar) body :is(h1,h2,h3,h4,h5,h6) {
+  letter-spacing: normal;
+  line-height: 1.5;
+}
+html.eb-dark.elora-midnight:is(#elora-dark-scope,html):is(#elora-dark-scope,html) body
+  :is(.primary-btn,.btn-primary,.btn.primary,.details-btn,.save-btn,.submit-btn) {
+  background: var(--dark-gold) !important;
+  color: var(--dark-on-gold) !important;
+  border-color: var(--dark-gold) !important;
+  font-weight: 700;
+}
+html.eb-dark.elora-midnight:is(#elora-dark-scope,html):is(#elora-dark-scope,html) body
+  :is(.primary-btn,.btn-primary,.btn.primary,.details-btn,.save-btn,.submit-btn):hover {
+  background: #f4d9ba !important;
+  color: var(--dark-on-gold) !important;
+}
+html.eb-dark.elora-midnight:is(#elora-dark-scope,html):is(#elora-dark-scope,html) body
+  :is(table,.stat-value,.stat-number,.amount,.total,.account-nav-count) {
+  font-variant-numeric: tabular-nums;
+}
+html.eb-dark.elora-midnight:is(#elora-dark-scope,html):is(#elora-dark-scope,html) body
+  :is(input,textarea)::placeholder {
+  color: var(--dark-muted) !important;
+  opacity: .85;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.eb-dark.elora-midnight body :is(button,a,input,select,textarea) {
+    scroll-behavior: auto;
+    transition-duration: .01ms !important;
+  }
+}
+
+html.eb-dark.elora-midnight:is(#elora-dark-scope,html):is(#elora-dark-scope,html):is(#elora-dark-scope,html):is(#elora-dark-scope,html) body
+  :is(.operations-strip > a,.notification,.notification-button,.notification-btn,.icon-link) {
+  background: var(--dark-card) !important;
+  color: var(--dark-text) !important;
+  border-color: var(--dark-border) !important;
+}
+html.eb-dark.elora-midnight:is(#elora-dark-scope,html):is(#elora-dark-scope,html):is(#elora-dark-scope,html):is(#elora-dark-scope,html) body
+  :is(.operations-strip > a,.notification,.notification-button,.notification-btn,.icon-link) :is(i,span,strong,svg) {
+  color: inherit !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+html.eb-dark.elora-midnight:is(#elora-dark-scope,html):is(#elora-dark-scope,html):is(#elora-dark-scope,html):is(#elora-dark-scope,html) body
+  :is(.owner-page-add,.products-header-add-icon,.owner-page-add:hover),
+html.eb-dark.elora-midnight:is(#elora-dark-scope,html):is(#elora-dark-scope,html):is(#elora-dark-scope,html):is(#elora-dark-scope,html) body
+  :is(.owner-page-add,.products-header-add-icon) :is(i,span,svg) {
+  background-color: var(--dark-gold) !important;
+  color: var(--dark-on-gold) !important;
+  -webkit-text-fill-color: var(--dark-on-gold) !important;
+}
+html.eb-dark.elora-midnight:is(#elora-dark-scope,html):is(#elora-dark-scope,html):is(#elora-dark-scope,html):is(#elora-dark-scope,html) body
+  :is(.owner-page-add,.products-header-add-icon) :is(i,span,svg) {
+  background-color: transparent !important;
+}
+
+html.eb-dark.elora-midnight:is(#elora-dark-scope,html):is(#elora-dark-scope,html) body
+  :is(.field-icon,.account-field-icon,.profile-field-icon) {
+  color: var(--dark-gold) !important;
+}
+html.eb-dark.elora-midnight:is(#elora-dark-scope,html):is(#elora-dark-scope,html) body
+  :is(.profile-avatar,.identity-avatar) {
+  background: var(--dark-gold) !important;
+  color: var(--dark-on-gold) !important;
+}
+html.eb-dark.elora-midnight:is(#elora-dark-scope,html):is(#elora-dark-scope,html) body
+  :is(.profile-avatar,.identity-avatar) > span {
+  color: inherit !important;
+}
+
+/* Keep legacy page palettes consistent across all four account areas. */
+html.eb-dark.elora-midnight:is(#elora-dark-scope,html):is(#elora-dark-scope,html):is(#elora-dark-scope,html):is(#elora-dark-scope,html) {
+  --dark-error: #ffc49e !important;
+  --dark-error-bg: #392a24 !important;
+  & body {
+    & :is(p,small,.hiw-eyebrow,.stat-caption,.ap-sub,.ap-tagline,.conversation-list-empty,.top-products-empty) {
+      color: var(--dark-muted) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+    & :is(h1,h2,h3,h4,h5,h6,label,legend,.ap-password summary,#conversationCount,.panel-header h2) {
+      color: var(--dark-text) !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+    & :is(.ap-password,.ap-password summary,.ap-preview-card,.ap-preview-category,.conversations-panel,.panel-header,.profile-detail,.password-wrapper) {
+      background-color: var(--dark-card) !important;
+      border-color: var(--dark-border) !important;
+    }
+    & :is(.ap-password form,.ap-password .form-group,.status-box,.pf-cover,.messages-empty,.empty-chat,.summary-row,.conversation-list > div[style]) {
+      background-color: var(--dark-card) !important;
+      color: var(--dark-text) !important;
+    }
+    & :is(.cr-summary,.review-summary,.rating-summary,.ratings-summary,.order-summary > h2,.cart-title) {
+      background: var(--dark-card) !important;
+      background-image: none !important;
+      color: var(--dark-text) !important;
+      border-color: var(--dark-border) !important;
+    }
+    & :is(.cr-track,.rating-track,.rating-bar) {
+      background: var(--dark-border) !important;
+      border-color: var(--dark-border) !important;
+    }
+    & :is(.cr-track,.rating-track,.rating-bar) > span {
+      background: var(--dark-gold) !important;
+    }
+    & :is(.cr-stars,.cr-distribution,.cr-average,.cr-total,.cart-title,.order-summary > h2) :is(i,b,strong) {
+      color: var(--dark-gold) !important;
+    }
+    & .cr-stars .off {
+      color: var(--dark-muted) !important;
+    }
+    & :is(.summary-row span,.status-box span,.owner-copy span,.pf-cover-empty,.messages-empty p,.empty-chat p,.conversation-list > div[style]) {
+      color: var(--dark-muted) !important;
+      -webkit-text-fill-color: var(--dark-muted) !important;
+    }
+    & .status-box strong {
+      background: var(--dark-hover) !important;
+      color: var(--dark-text) !important;
+      -webkit-text-fill-color: var(--dark-text) !important;
+    }
+    & .status-box strong[data-theme-status=success] {
+      background: var(--dark-success-bg) !important;
+      color: var(--dark-success) !important;
+      -webkit-text-fill-color: var(--dark-success) !important;
+    }
+    & .status-box strong[data-theme-status=error] {
+      background: var(--dark-error-bg) !important;
+      color: var(--dark-error) !important;
+      -webkit-text-fill-color: var(--dark-error) !important;
+    }
+    & .pf-empty-add {
+      background: var(--dark-gold) !important;
+      color: var(--dark-on-gold) !important;
+      -webkit-text-fill-color: var(--dark-on-gold) !important;
+    }
+    & .pf-empty-add i {
+      color: inherit !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+    & :is(.primary-link,.about-action,.contact-action,.preview-button,.review-btn,.cat-card-view,.sb-banner-btn,.btn-primary,.primary-btn,button.active,.tab-btn.active,.filter-btn.active) {
+      background: var(--dark-gold) !important;
+      color: var(--dark-on-gold) !important;
+      -webkit-text-fill-color: var(--dark-on-gold) !important;
+      border-color: var(--dark-gold) !important;
+    }
+    & :is(.primary-link,.about-action,.contact-action,.preview-button,.review-btn,.cat-card-view,.sb-banner-btn,.btn-primary,.primary-btn,button.active,.tab-btn.active,.filter-btn.active) :is(span,i,strong,svg) {
+      color: inherit !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+    & :is(.status-badge,.provider-status,.type-badge,.cat-card-badge,.approved-badge,.brand-tag,.role-chip) {
+      background: var(--dark-hover) !important;
+      color: var(--dark-text) !important;
+      -webkit-text-fill-color: currentColor !important;
+      border-color: var(--dark-border) !important;
+    }
+    & :is(.status-active,.status-approved,.status-published,.approved-badge,[data-theme-status=success]) {
+      background: var(--dark-success-bg) !important;
+      color: var(--dark-success) !important;
+      -webkit-text-fill-color: var(--dark-success) !important;
+    }
+    & :is(.status-pending,.status-warning,[data-theme-status=warning]) {
+      background: var(--dark-warning-bg) !important;
+      color: var(--dark-warning) !important;
+      -webkit-text-fill-color: var(--dark-warning) !important;
+    }
+    & :is(.status-rejected,.status-failed,.status-cancelled,[data-theme-status=error]) {
+      background: var(--dark-error-bg) !important;
+      color: var(--dark-error) !important;
+      -webkit-text-fill-color: var(--dark-error) !important;
+    }
+    & :is(.day-closed,.outside-month) {
+      color: var(--dark-muted) !important;
+    }
+    & :is(.calendar-layout,.calendar-layout > *, .product-form,.ap-preview,.ap-card) {
+      min-width: 0 !important;
+    }
+    & .calendar-grid > * {
+      min-width: 0 !important;
+      overflow-wrap: anywhere;
+    }
+    & .calendar-grid > div:not(.calendar-weekday) {
+      background: var(--dark-input) !important;
+      color: var(--dark-text) !important;
+      border-color: var(--dark-border) !important;
+      box-shadow: none !important;
+      outline: none !important;
+    }
+    & .calendar-grid > div.outside-month {
+      background: var(--dark-bg) !important;
+      color: var(--dark-muted) !important;
+      opacity: 1 !important;
+    }
+    & .calendar-grid > div.selected-day {
+      background: var(--dark-hover) !important;
+      color: var(--dark-gold) !important;
+      box-shadow: inset 0 0 0 2px var(--dark-gold) !important;
+      outline: none !important;
+    }
+    & .calendar-grid > div:is(.is-day-off,.day-off) {
+      background: var(--dark-warning-bg) !important;
+      color: var(--dark-warning) !important;
+    }
+    & .calendar-grid > div:is(.has-booking,.has-busy-time,.is-busy) {
+      background: var(--dark-info-bg) !important;
+      color: var(--dark-info) !important;
+    }
+    & .calendar-grid > div:not(.calendar-weekday) :is(a,.cal-num) {
+      background: transparent !important;
+      color: inherit !important;
+      -webkit-text-fill-color: currentColor !important;
+      border-color: transparent !important;
+      box-shadow: none !important;
+    }
+    & .calendar-grid > div:not(.calendar-weekday) a:hover {
+      background: var(--dark-hover) !important;
+      color: var(--dark-gold) !important;
+    }
+    & .calendar-controls a {
+      background: var(--dark-hover) !important;
+      color: var(--dark-gold) !important;
+      -webkit-text-fill-color: var(--dark-gold) !important;
+      border-color: var(--dark-border) !important;
+    }
+    & .calendar-key span {
+      background: transparent !important;
+      color: var(--dark-muted) !important;
+      -webkit-text-fill-color: var(--dark-muted) !important;
+    }
+    & .calendar-key .key-busy::before {
+      background: var(--dark-info) !important;
+      border-color: var(--dark-info) !important;
+    }
+    & .calendar-key .key-off::before {
+      background: var(--dark-warning) !important;
+      border-color: var(--dark-warning) !important;
+    }
+    & .calendar-key .key-free::before {
+      background: var(--dark-success) !important;
+      border-color: var(--dark-success) !important;
+    }
+    & .calendar-key .key-selected::before {
+      background: var(--dark-hover) !important;
+      border-color: var(--dark-gold) !important;
+    }
+    & .availability-exceptions {
+      display: grid !important;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)) !important;
+      gap: 16px !important;
+      min-width: 0 !important;
+    }
+    & :is(.av-off,.av-busy) {
+      min-width: 0 !important;
+      max-width: 100% !important;
+      box-sizing: border-box;
+      background: var(--dark-card) !important;
+      color: var(--dark-text) !important;
+      border: 1px solid var(--dark-border) !important;
+    }
+    & :is(.av-card-head,.availability-add-row,.availability-chips) {
+      min-width: 0 !important;
+      background: transparent !important;
+    }
+    & .av-card-head :is(h3,p) {
+      color: var(--dark-text) !important;
+    }
+    & .av-card-head p {
+      color: var(--dark-muted) !important;
+    }
+    & .av-icon {
+      background: var(--dark-hover) !important;
+      color: var(--dark-gold) !important;
+    }
+    & .availability-add-row {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      align-items: center;
+      gap: 8px !important;
+    }
+    & .availability-add-row input {
+      min-width: 0 !important;
+      max-width: 100% !important;
+      flex: 1 1 130px !important;
+      background: var(--dark-input) !important;
+      color: var(--dark-text) !important;
+      border-color: var(--dark-border) !important;
+      color-scheme: dark;
+    }
+    & .day-closed {
+      background: var(--dark-input) !important;
+      color: var(--dark-muted) !important;
+      border-color: var(--dark-border) !important;
+    }
+  }
+}
+

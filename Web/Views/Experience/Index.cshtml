@@ -1,0 +1,43 @@
+@addTagHelper Microsoft.AspNetCore.Mvc.TagHelpers.LinkTagHelper, Microsoft.AspNetCore.Mvc.TagHelpers
+@addTagHelper Microsoft.AspNetCore.Mvc.TagHelpers.ScriptTagHelper, Microsoft.AspNetCore.Mvc.TagHelpers
+@{ Layout = null; }
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ELORA | The Boutique Experience</title>
+<script>/* Before first paint: inside the homepage hero, only the parent page scrolls. */if(window.frameElement&&window.frameElement.closest("#boutique-hero"))document.documentElement.classList.add("home-tour");</script>
+<link rel="stylesheet" href="/Share/fonts/elora-fonts.css">
+<link rel="stylesheet" href="/experience/boutique.css" asp-append-version="true">
+</head>
+<body>
+<main id="journey" aria-label="ELORA boutique experience">
+  <div class="stage" data-chapter="0">
+    <picture class="loading" id="loading" aria-hidden="true"><source media="(max-aspect-ratio: 1/1)" srcset="/experience/facade-tall.jpg?v=2"><img src="/experience/facade-wide.jpg?v=2" alt="" fetchpriority="high"></picture>
+<div id="scene" aria-hidden="true"></div>
+    <div class="fallback" aria-hidden="true"></div>
+    <div class="shade" aria-hidden="true"></div>
+    <header class="chrome">
+      <a class="wordmark" href="/Customer/customer-home" aria-label="ELORA home"><span class="bow">∞</span> ELORA</a>
+      <a class="skip" href="/Customer/customer-home" data-exit>Skip Experience <span aria-hidden="true">↗</span></a>
+    </header>
+    <section class="copy" aria-live="polite">
+      <p class="eyebrow" id="chapter">01 / THE BOUTIQUE</p>
+      <h1 id="headline">Welcome to ELORA</h1>
+      <p id="description">A world of thoughtful gifts awaits.</p>
+      <a class="explore" href="/Customer/customer-home" data-exit hidden>Explore ELORA <span aria-hidden="true">↗</span></a>
+    </section>
+    <footer class="controls">
+      <button id="advance" type="button"><span class="scroll-icon" aria-hidden="true">↓</span> <span id="scroll-label">Scroll to explore</span></button>
+      <div class="progress" role="progressbar" aria-label="Experience progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+      <span id="count">01 / 06</span>
+    </footer>
+  </div>
+</main>
+<script>window.addEventListener("load",function(){if(!window.eloraTourStarted){document.querySelector(".stage").classList.add("is-fallback");document.getElementById("loading").hidden=true}});</script>
+<script type="module" src="/experience/boutique.js" asp-append-version="true"></script>
+</body>
+</html>
+
+

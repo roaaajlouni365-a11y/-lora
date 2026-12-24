@@ -1,0 +1,100 @@
+@{
+    var shop = (string?)ViewData["StudioRole"] == "ShopOwner";
+    var home = shop ? "/shopOwner/shopowner-dashboard" : "/Customer/customer-home";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Élora | AI Studio</title>
+<script src="/Share/elora-theme.js"></script>
+<link rel="stylesheet" href="/Share/elora-dark-theme.css" />
+<link rel="stylesheet" href="/Share/elora-studio.css" />
+<script defer src="/Share/elora-studio.js"></script>
+</head>
+<body>
+<div class="studio" data-role="@(shop ? "ShopOwner" : "Customer")">
+<header class="studio-header">
+<a href="@home" class="studio-brand">Élora</a>
+<div class="studio-tools"><a href="@home" data-en="Back to dashboard" data-ar="العودة للوحة التحكم">Back to dashboard</a>
+<button type="button" id="studio-theme" data-en="Toggle theme" data-ar="تبديل المظهر">Toggle theme</button>
+<button type="button" id="studio-lang">العربية</button></div>
+</header>
+<main>
+<section class="studio-intro"><span class="studio-eyebrow">ÉLORA · AI STUDIO</span>
+<h1 data-en="@(shop ? "Store Copilot" : "Celebration Studio")" data-ar="@(shop ? "مساعد المتجر" : "استوديو المناسبات")">@(shop ? "Store Copilot" : "Celebration Studio")</h1>
+<p data-en="@(shop ? "Explore your sales and create product drafts." : "Plan an occasion, discover gifts and keep track of special dates.")" data-ar="@(shop ? "حلّل مبيعاتك وأنشئ مسودات للمنتجات." : "خطط لمناسبتك واكتشف الهدايا وتابع تواريخك المهمة.")">@(shop ? "Explore your sales and create product drafts." : "Plan an occasion, discover gifts and keep track of special dates.")</p>
+</section>
+@if (shop)
+{
+<section class="studio-panel"><h2 data-en="Product assistant" data-ar="مساعد المنتجات">Product assistant</h2>
+<label><span data-en="Product" data-ar="المنتج">Product</span><select id="shop-product"></select></label>
+<p id="shop-stats"></p>
+<button class="primary" id="make-copy" data-en="Generate draft" data-ar="إنشاء مسودة">Generate draft</button>
+<label><span data-en="Editable draft" data-ar="مسودة قابلة للتعديل">Editable draft</span><textarea id="copy-result" rows="7"></textarea></label>
+<label><span data-en="Promotion idea" data-ar="فكرة عرض ترويجي">Promotion idea</span><textarea id="promotion-result" rows="4"></textarea></label>
+<button id="copy-text" data-en="Copy draft" data-ar="نسخ المسودة">Copy draft</button>
+</section>
+}
+else
+{
+<nav class="studio-tabs" aria-label="Studio sections">
+<button data-tab="planner" aria-selected="true" data-en="Planner &amp; moodboard" data-ar="المخطط ولوحة الألوان">Planner &amp; moodboard</button>
+<button data-tab="dna" aria-selected="false" data-en="Gift DNA" data-ar="ذوق الهدايا">Gift DNA</button>
+<button data-tab="calendar" aria-selected="false" data-en="Occasion calendar" data-ar="تقويم المناسبات">Occasion calendar</button>
+</nav>
+<section class="studio-panel" id="planner">
+<form id="plan-form">
+<div class="studio-grid">
+<label><span data-en="Occasion" data-ar="المناسبة">Occasion</span><input name="occasion" required maxlength="100" placeholder="Engagement" /></label>
+<label><span data-en="City" data-ar="المدينة">City</span><input name="city" maxlength="80" placeholder="Amman" /></label>
+<label><span data-en="Budget (JD)" data-ar="الميزانية (دينار)">Budget (JD)</span><input name="budget" type="number" min="5" max="20000" step="0.01" required /></label>
+<label><span data-en="Date (optional)" data-ar="التاريخ (اختياري)">Date (optional)</span><input name="date" type="date" /></label>
+<label><span data-en="Time in Amman (optional)" data-ar="الوقت بتوقيت عمّان (اختياري)">Time in Amman (optional)</span><input name="time" type="time" /></label>
+<label><span data-en="Style" data-ar="الطابع">Style</span><input name="style" maxlength="160" placeholder="Champagne, lavender, sage" /></label>
+<label><span data-en="Coordinator reserve (JD)" data-ar="مبلغ مخصص للمنسق (دينار)">Coordinator reserve (JD)</span><input name="reserve" type="number" min="0" step=".01" value="0" /></label>
+</div>
+<details><summary data-en="Budget categories and priorities" data-ar="فئات الميزانية والأولويات">Budget categories and priorities</summary>
+<p data-en="Choose categories to include. Leave all unchecked to include every category." data-ar="اختر الفئات المطلوبة. اتركها دون تحديد لاختيار كل الفئات.">Choose categories to include. Leave all unchecked to include every category.</p>
+<div id="category-options" class="studio-grid"></div>
+</details>
+<button class="primary" data-en="Build my plan" data-ar="أنشئ خطتي">Build my plan</button>
+<button type="button" id="save-plan" data-en="Save settings" data-ar="احفظ الإعدادات">Save settings</button>
+<button type="button" id="load-plan" data-en="Load saved settings" data-ar="حمّل الإعدادات المحفوظة" disabled>Load saved settings</button>
+<button type="button" id="remove-plan" data-en="Remove saved settings" data-ar="احذف الإعدادات المحفوظة" disabled>Remove saved settings</button>
+</form>
+<div id="plan-result" aria-live="polite"></div>
+</section>
+<section class="studio-panel" id="dna" hidden>
+<h2 data-en="Personal gift profiles" data-ar="ملفات ذوق الهدايا">Personal gift profiles</h2>
+<label><span data-en="Recipient" data-ar="المستلم">Recipient</span><select id="dna-recipient"></select></label>
+<label><span data-en="Interests, separated by commas" data-ar="الاهتمامات مفصولة بفواصل">Interests, separated by commas</span><input id="dna-interests" maxlength="300" /></label>
+<label><span data-en="Avoid, separated by commas" data-ar="أشياء لتجنبها، مفصولة بفواصل">Avoid, separated by commas</span><input id="dna-avoid" maxlength="300" /></label>
+<label><span data-en="Gift occasion" data-ar="مناسبة الهدية">Gift occasion</span><select id="dna-occasion">
+@foreach (var occasion in EventBox.Web.Services.Ai.GiftRecommendationService.Occasions.Where(o => o != "Other"))
+{
+    <option value="@occasion">@occasion</option>
+}
+</select></label>
+<label class="studio-check"><input id="dna-consent" type="checkbox" /><span data-en="Save these interests and use my past purchases to avoid repeats." data-ar="أوافق على حفظ الاهتمامات واستخدام مشترياتي السابقة لتجنب التكرار.">Save these interests and use my past purchases to avoid repeats.</span></label>
+<button id="save-dna" class="primary" data-en="Save profile" data-ar="احفظ الملف">Save profile</button>
+<button id="remove-dna" data-en="Remove profile" data-ar="احذف الملف">Remove profile</button>
+<label><span data-en="Gift budget (JD)" data-ar="ميزانية الهدية (دينار)">Gift budget (JD)</span><input id="gift-budget" type="number" min="1" max="5000" step=".01" /></label>
+<button id="gift-find" class="primary" data-en="Find gifts" data-ar="اقترح هدايا">Find gifts</button>
+<div id="gift-result" aria-live="polite"></div>
+</section>
+<section class="studio-panel" id="calendar" hidden>
+<h2 data-en="Upcoming occasions" data-ar="المناسبات القادمة">Upcoming occasions</h2>
+<label class="studio-check"><input id="calendar-consent" type="checkbox" /><span data-en="Use my saved reminders to suggest plans for the next 90 days." data-ar="أوافق على استخدام تذكيراتي المحفوظة لاقتراح خطط للتسعين يومًا القادمة.">Use my saved reminders to suggest plans for the next 90 days.</span></label>
+<button id="save-calendar" class="primary" data-en="Save preference" data-ar="احفظ التفضيل">Save preference</button>
+<a href="/Customer/customer-reminders" data-en="Manage reminders" data-ar="إدارة التذكيرات">Manage reminders</a>
+<div id="calendar-result"></div>
+</section>
+}
+<p id="studio-status" role="status" aria-live="polite"></p>
+</main>
+</div>
+</body>
+</html>
+

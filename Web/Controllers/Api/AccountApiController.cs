@@ -18,6 +18,7 @@ public sealed class LoginRequest
     public string? Password { get; set; }
     public string? Role { get; set; }
     public bool RememberMe { get; set; }
+    public bool IncludeKeys { get; set; } = true;
 }
 
 /// <summary>Sign-in, sign-out and registration (ASP.NET Core Identity).</summary>
@@ -33,7 +34,7 @@ public sealed class AccountApiController(AccountService accounts, SyncService sy
         IssueXsrfToken();
         return Ok(new { ok = true });
     }
-    async Task<IActionResult> Reply(AccountService.Result result, bool signedIn)
+    async Task<IActionResult> Reply(AccountService.Result result, bool signedIn, bool includeKeys = true)
     {
         if (signedIn) IssueXsrfToken();
         if (!result.Ok) return Ok(new JsonObject { ["ok"] = false, ["message"] = result.Message, ["code"] = result.Code });
@@ -42,7 +43,7 @@ public sealed class AccountApiController(AccountService accounts, SyncService sy
         {
             ["ok"] = true, ["message"] = result.Message, ["nextPage"] = result.NextPage,
             ["user"] = result.User == null ? null : UserProjector.Full(result.User),
-            ["keys"] = await KeysAsync(current)
+            ["keys"] = includeKeys ? await KeysAsync(current) : null
         });
     }
 
@@ -54,7 +55,7 @@ public sealed class AccountApiController(AccountService accounts, SyncService sy
         var result = await Accounts.LoginAsync(HttpContext, Area, request.Email, request.Password, request.RememberMe);
         if (result.Ok && Area.Role == AppRoles.EventCoordinator && result.User!.AccountApprovalStatus != "Approved")
             result = result with { NextPage = "coordinator-pending-approval.html" };
-        return await Reply(result, result.Ok);
+        return await Reply(result, result.Ok, request.IncludeKeys);
     }
 
     /// <summary>The shared sign-in page (Customer, Shop Owner, Coordinator; Admin keeps its own page). The password is
@@ -64,13 +65,13 @@ public sealed class AccountApiController(AccountService accounts, SyncService sy
     {
         if (Area.Role != AppRoles.Customer) return NotFound();
         var target = await Accounts.SharedLoginAreaAsync(request.Email);
-        var result = await Accounts.LoginAsync(HttpContext, target, request.Email, request.Password);
+        var result = await Accounts.LoginAsync(HttpContext, target, request.Email, request.Password, request.RememberMe);
         if (!result.Ok)
         {
             var message = result.Code == "ROLE_MISMATCH" ? "Admins sign in from the Admin login page." : result.Message;
             return Ok(new { ok = false, message, code = result.Code });
         }
-        if (target.Role == AppRoles.Customer) return await Reply(result, true);
+        if (target.Role == AppRoles.Customer) return await Reply(result, true, request.IncludeKeys);
         if (target.Role == AppRoles.EventCoordinator && result.User!.AccountApprovalStatus != "Approved") result = result with { NextPage = "coordinator-pending-approval.html" };
         var next = target.PageUrl((result.NextPage ?? target.HomePage + ".html").Replace(".html", ""));
         return Ok(new { ok = true, role = target.Role, redirect = next });
@@ -135,7 +136,7 @@ public sealed class AccountApiController(AccountService accounts, SyncService sy
         using var stream = new MemoryStream();
         await request.Document.CopyToAsync(stream);
         var data = new JsonObject { ["name"] = request.Name, ["email"] = request.Email, ["password"] = request.Password,
-            ["phone"] = request.Phone, ["businessName"] = request.BusinessName, ["city"] = request.City, ["description"] = request.Description };
+            ["providerSubtype"] = request.ProviderSubtype, ["phone"] = request.Phone, ["businessName"] = request.BusinessName, ["city"] = request.City, ["description"] = request.Description };
         return await Reply(await Accounts.RegisterCoordinatorAsync(data, request.Document.FileName, request.Document.ContentType, stream.ToArray()), false);
     }
 }
@@ -149,5 +150,6 @@ public sealed class CoordinatorApplicationRequest
     public string? BusinessName { get; set; }
     public string? City { get; set; }
     public string? Description { get; set; }
+    public string? ProviderSubtype { get; set; }
     public IFormFile? Document { get; set; }
 }

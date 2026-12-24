@@ -879,9 +879,7 @@ document.addEventListener("DOMContentLoaded", function () {
             "click",
             function () {
 
-                showToast(
-                    "Attachment feature will be connected later."
-                );
+                ownerAttachment.click();
 
             }
         );

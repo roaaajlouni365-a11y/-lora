@@ -2033,7 +2033,7 @@ document.addEventListener(
                 showToast("This recipient is not available in your account.");
             }
 
-            window.history.replaceState(null, "", window.location.pathname);
+            window.history.replaceState(null, "", ((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname));
         }
 
     }

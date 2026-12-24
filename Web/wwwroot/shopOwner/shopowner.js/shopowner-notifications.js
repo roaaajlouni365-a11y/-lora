@@ -477,7 +477,7 @@ document.addEventListener(
             emptyState.style.display = "none";
             const pages = Math.max(1, Math.ceil(filtered.length / notifPageSize));
             if (notifPage > pages) notifPage = pages;
-            const shown = filtered.slice((notifPage - 1) * notifPageSize, notifPage * notifPageSize);
+            const shown = filtered.slice(0, notifPage * notifPageSize);
             const icons = { order: "fa-cart-shopping", booking: "fa-regular fa-calendar", review: "fa-regular fa-star", subscription: "fa-check", account: "fa-regular fa-user" };
             shown.forEach(function (notification) {
                 const kind = String(notification.type || "Account").toLowerCase();
@@ -602,34 +602,7 @@ document.addEventListener(
         notifPager.className = "nt-pager";
         emptyState.after(notifPager);
         function renderNotifPager(total, pages) {
-            notifPager.replaceChildren();
-            notifPager.hidden = total === 0;
-            const from = total ? (notifPage - 1) * notifPageSize + 1 : 0;
-            const summary = document.createElement("p");
-            summary.textContent = "Showing " + from + "–" + Math.min(notifPage * notifPageSize, total) + " of " + total + " notifications";
-            const nav = document.createElement("div");
-            nav.className = "nt-pager-nav";
-            const add = function (label, target, icon, current) {
-                const button = document.createElement("button");
-                button.type = "button";
-                button.disabled = !current && (target < 1 || target > pages || target === notifPage);
-                if (current) { button.className = "is-current"; button.setAttribute("aria-current", "page"); }
-                if (icon) { button.innerHTML = '<i class="fa-solid ' + icon + '" aria-hidden="true"></i>'; button.setAttribute("aria-label", label); }
-                else button.textContent = label;
-                button.addEventListener("click", function () { notifPage = target; renderNotifications(); });
-                nav.appendChild(button);
-            };
-            add("Previous page", notifPage - 1, "fa-angle-left");
-            for (let n = 1; n <= pages; n++) add(String(n), n, null, n === notifPage);
-            add("Next page", notifPage + 1, "fa-angle-right");
-            const size = document.createElement("label");
-            size.className = "nt-pager-size";
-            size.append("Items per page: ");
-            const select = document.createElement("select");
-            [5, 10, 20].forEach(function (n) { select.add(new Option(String(n), String(n), false, n === notifPageSize)); });
-            select.addEventListener("change", function () { notifPageSize = Number(select.value); notifPage = 1; renderNotifications(); });
-            size.appendChild(select);
-            notifPager.append(summary, nav, size);
+            window.EloraShowMore.render(notifPager, Math.min(notifPage * notifPageSize, total), total, () => { notifPage++; renderNotifications(); });
         }
         [notificationSearch, typeFilter, statusFilter].forEach(function (control) {
             control.addEventListener("input", function () { notifPage = 1; }, true);

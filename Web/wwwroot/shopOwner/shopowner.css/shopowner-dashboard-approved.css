@@ -1,0 +1,58 @@
+/* Approved dashboard composition. Existing widgets, IDs, data and handlers are retained. */
+html.tulip-owner:is(html,#tulip-theme):is(html,#tulip-theme):is(html,#tulip-theme) {
+  & body .owner-dashboard-approved {display:flex!important;flex-direction:column!important;gap:18px!important;min-width:0}
+  & body .owner-dashboard-approved .dashboard-topbar {min-height:0!important}
+  & body .owner-dashboard-approved .dashboard-welcome {min-height:54px!important;margin:0!important;padding-inline-end:490px!important}
+  & body .owner-dashboard-approved .dashboard-welcome h1 {font-size:clamp(28px,2.6vw,40px)!important}
+  & body .owner-dashboard-approved .dashboard-stats {display:grid!important;grid-template-columns:1.25fr 1fr 1fr 1fr!important;gap:18px!important}
+  & body .owner-dashboard-approved .dashboard-stats>article {grid-column:auto!important;min-height:150px!important;box-sizing:border-box;padding:18px 22px!important;border:1px solid var(--tulip-line)!important;border-radius:18px!important;box-shadow:var(--shadow)!important}
+  & body .owner-dashboard-approved .sales-feature-card {background:var(--tulip-soft-blush)!important;background-image:none!important;color:var(--tulip-ink)!important}
+  & body .owner-dashboard-approved .sales-feature-card::before,& body .owner-dashboard-approved .sales-feature-card::after {display:none!important}
+  & body .owner-dashboard-approved .sales-feature-card :is(strong,span,i) {color:var(--tulip-ink)!important}
+  & body .owner-dashboard-approved .sales-feature-card #totalSales {color:var(--tulip-deep-red)!important;font:700 34px/1.2 var(--font-heading)!important}
+  & body .owner-dashboard-approved .dashboard-middle-grid {display:grid!important;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)!important;align-items:stretch!important;gap:18px!important}
+  & body .owner-dashboard-approved .dashboard-bottom-grid {display:grid!important;grid-template-columns:minmax(0,1.8fr) minmax(0,.8fr) minmax(0,1fr)!important;align-items:stretch!important;gap:18px!important}
+  & body .owner-dashboard-approved .dashboard-panel {width:100%!important;min-width:0!important;min-height:0!important;height:auto!important;align-self:stretch!important;box-sizing:border-box!important;margin:0!important;padding:18px!important;border-radius:18px!important}
+  & body .owner-dashboard-approved .dashboard-panel-header {margin-bottom:12px!important;gap:12px!important;flex-wrap:wrap}
+  & body .owner-dashboard-approved .panel-title h2 {font-size:24px!important;margin:0!important}
+  & body .owner-dashboard-approved .panel-title p {font-size:12px!important;margin:4px 0 0!important}
+  & body .owner-dashboard-approved .revenue-panel {min-height:275px!important}
+  & body .owner-dashboard-approved .revenue-total {margin:8px 0 8px!important}
+  & body .owner-dashboard-approved .revenue-total strong {font:700 32px/1.1 var(--font-heading)!important;color:var(--tulip-deep-red)!important}
+  & body .owner-dashboard-approved .revenue-chart {height:175px!important;min-height:175px!important;width:100%!important}
+  & body .owner-dashboard-approved .revenue-chart svg {width:100%!important;height:175px!important}
+  & body .owner-dashboard-approved .revenue-tabs {margin:0!important;padding:3px!important;background:var(--tulip-soft-blush)!important;border-radius:99px}
+  & body .owner-dashboard-approved .revenue-tabs button {min-width:64px!important;padding:8px 12px!important;border-radius:99px!important;background:transparent!important;color:var(--tulip-deep-red)!important;border-color:transparent!important}
+  & body .owner-dashboard-approved .revenue-tabs button:is(.active,[aria-pressed=true]) {background:var(--tulip-red)!important;color:#fff!important}
+  & body .owner-dashboard-approved .top-products-list {margin:0!important;padding:0!important}
+  & body .owner-dashboard-approved .top-products-empty {display:flex;align-items:center;justify-content:center;min-height:190px!important;padding:20px!important;text-align:center;color:#555!important}
+  & body .owner-dashboard-approved .recent-orders-panel .orders-table-wrapper {max-width:100%;overflow:auto}
+  & body .owner-dashboard-approved .orders-table {width:100%;min-width:420px;font-size:12px}
+  & body .owner-dashboard-approved .orders-table .empty-row td {padding:28px 12px!important;text-align:center}
+  & body .owner-dashboard-approved .delivery-gauge {max-width:190px!important;margin:8px auto 0!important}
+  & body .owner-dashboard-approved .delivery-gauge svg {height:110px!important;max-width:100%!important}
+  & body .owner-dashboard-approved .order-status-donut {width:100px!important;height:100px!important;flex:0 0 100px!important;margin:0!important}
+  & body .owner-dashboard-approved .order-status-panel {display:grid!important;grid-template-columns:100px minmax(0,1fr)!important;gap:12px!important;align-content:start;align-items:center}
+  & body .owner-dashboard-approved .order-status-panel>.dashboard-panel-header {grid-column:1/-1}
+  & body .owner-dashboard-approved .order-status-list {padding:0!important;margin:0!important;min-width:0!important;gap:10px!important}
+  & body .owner-dashboard-approved .order-status-list li {font-size:11px!important;gap:6px!important;min-width:0}
+  & body .owner-dashboard-approved .quick-actions {grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px!important}
+  & body .owner-dashboard-approved .quick-action {min-height:76px!important;padding:12px!important;gap:7px!important;box-sizing:border-box}
+  & body .owner-dashboard-approved .quick-action>span {width:34px!important;height:34px!important;background:var(--tulip-soft-blush)!important;color:var(--tulip-red)!important}
+  & body .owner-dashboard-approved .quick-action strong {font-size:12px!important;color:var(--tulip-deep-red)!important}
+  @media(max-width:1250px) {
+    & body .owner-dashboard-approved .dashboard-bottom-grid {grid-template-columns:1fr 1fr!important}
+    & body .owner-dashboard-approved .recent-orders-panel {grid-column:1/-1}
+  }
+  @media(max-width:900px) {
+    & body .owner-dashboard-approved .dashboard-welcome {padding-inline-end:0!important}
+    & body .owner-dashboard-approved .dashboard-stats {grid-template-columns:1fr 1fr!important}
+    & body .owner-dashboard-approved .dashboard-middle-grid {grid-template-columns:1fr!important}
+  }
+  @media(max-width:600px) {
+    & body .owner-dashboard-approved .dashboard-bottom-grid {grid-template-columns:1fr!important}
+    & body .owner-dashboard-approved .dashboard-stats>article {padding:14px!important;min-height:130px!important}
+    & body .owner-dashboard-approved .quick-actions {grid-template-columns:1fr 1fr!important}
+    & body .owner-dashboard-approved .revenue-tabs {width:100%}
+  }
+}

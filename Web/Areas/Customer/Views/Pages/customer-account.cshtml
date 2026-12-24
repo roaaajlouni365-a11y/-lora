@@ -2,8 +2,14 @@
 <html lang="en">
 
 <head>
-<script src="/Share/elora-theme.js?v=midnight-2"></script>
-<script src="../../js/eventbox-server-bridge.js?v=marketplace-guest-6"></script>
+<link rel="stylesheet" href="/Customer/customer.css/customer-account-shell.css?v=stable-nav-1">
+<base href="@ViewData["EloraBaseUrl"]">
+<script src="/Share/elora-mvc-navigation.js?v=2"></script>
+<script type="application/json" id="elora-page-state">@Html.Raw(ViewData["EloraPageState"])</script>
+<meta name="elora-page-path" content="@ViewData["EloraLegacyPageUrl"]">
+<script src="/Share/elora-show-more.js?v=1&amp;mvc=1"></script>
+<script src="/Share/elora-theme.js?v=midnight-2&amp;mvc=1"></script>
+<script src="../../js/eventbox-server-bridge.js?v=marketplace-guest-6&amp;mvc=1"></script>
     <meta charset="UTF-8">
 
     <meta
@@ -19,17 +25,20 @@
     >
 
 <link rel="stylesheet" href="../customer.css/customer-navbar-clean.css?v=elora-6">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" media="print" data-async-stylesheet>
 <link rel="stylesheet" href="../customer.css/customer-account-dashboard.css?v=2-b2">
 <link rel="stylesheet" href="../../Share/eventbox-brand.css?v=navcompact-20261202">
     <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="../customer.css/customer-navbar-unified.css?v=unified-20261202"><link rel="stylesheet" href="/Customer/customer.css/customer-home-colors.css?v=20261207-1">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" media="print" data-async-stylesheet>
+<link rel="stylesheet" href="../customer.css/customer-navbar-unified.css?v=floating-1"><link rel="stylesheet" href="/Customer/customer.css/customer-home-colors.css?v=coordinator-palette-2">
 <link rel="stylesheet" href="/Customer/customer.css/customer-commerce.css?v=marketplace-6">
 <link rel="stylesheet" href="/Customer/customer.css/customer-glass-surfaces.css?v=solid-home-2">
 <link rel="stylesheet" href="../customer.css/customer-account-overview.css?v=1">
-<link rel="stylesheet" href="/Customer/customer.css/customer-owner-colors.css?v=light-sidebar-2">
-<link rel="stylesheet" href="/Share/elora-dark-theme.css?v=midnight-2">
+<link rel="stylesheet" href="/Customer/customer.css/customer-owner-colors.css?v=coordinator-palette-2">
+<link rel="stylesheet" href="/Share/elora-dark-theme.css?v=midnight-3">
+
+<link rel="stylesheet" href="/Share/fonts/elora-fonts.css?v=1">
+<link rel="stylesheet" href="/Share/elora-typography.css?v=6">
 </head>
 
 <body class="el-customer-glass">
@@ -39,7 +48,7 @@
     
 
 
-    <main class="customer-account-dashboard"><aside class="account-navigation"><h1>My Account</h1><nav aria-label="Account sections"><a href="customer-profile.html" data-account-section="profile"><i class="fa-solid fa-user" aria-hidden="true"></i><span>My Profile</span></a><a href="customer-orders.html" data-account-section="orders"><i class="fa-solid fa-box" aria-hidden="true"></i><span>My Orders</span></a><a href="customer-bookings.html" data-account-section="bookings"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i><span>My Bookings</span></a><a href="customer-coordinator-messages.html" data-account-section="messages"><i class="fa-solid fa-comments" aria-hidden="true"></i><span>Messages</span></a><a href="customer-reminders.html" data-account-section="reminders"><i class="fa-solid fa-clock" aria-hidden="true"></i><span>Reminders</span></a><a href="customer-recipients.html" data-account-section="recipients"><i class="fa-solid fa-users" aria-hidden="true"></i><span>Recipients</span></a><a href="customer-subscription.html" data-account-section="subscription"><i class="fa-solid fa-repeat" aria-hidden="true"></i><span>Subscription</span></a><a href="customer-payment-methods.html" data-account-section="payment-methods"><i class="fa-solid fa-credit-card" aria-hidden="true"></i><span>Payment Methods</span></a><a href="customer-settings.html" data-account-section="settings"><i class="fa-solid fa-gear" aria-hidden="true"></i><span>Settings</span></a></nav></aside><section class="account-main" id="accountMain" aria-label="Account content"><section id="accountProfile"><h2>My Profile</h2><p class="account-intro">Your personal account information.</p><dl id="accountProfileDetails"></dl><a class="account-edit" href="customer-profile.html" id="accountEditProfile">Edit Profile</a></section><p id="accountSectionError" hidden>This section could not load. <a id="accountSectionFallback">Open the page directly</a></p></section></main>
+    <main class="customer-account-dashboard"><aside class="account-navigation"><h1>My Account</h1><nav aria-label="Account sections"><a href="/Customer/customer-profile" data-account-section="profile"><i class="fa-solid fa-user" aria-hidden="true"></i><span>My Profile</span></a><a href="/Customer/customer-orders" data-account-section="orders"><i class="fa-solid fa-box" aria-hidden="true"></i><span>My Orders</span></a><a href="/Customer/customer-bookings" data-account-section="bookings"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i><span>My Bookings</span></a><a href="/Customer/customer-coordinator-messages" data-account-section="messages"><i class="fa-solid fa-comments" aria-hidden="true"></i><span>Messages</span></a><a href="/Customer/customer-reminders" data-account-section="reminders"><i class="fa-solid fa-clock" aria-hidden="true"></i><span>Reminders</span></a><a href="/Customer/customer-recipients" data-account-section="recipients"><i class="fa-solid fa-users" aria-hidden="true"></i><span>Recipients</span></a><a href="/Customer/customer-subscription" data-account-section="subscription"><i class="fa-solid fa-repeat" aria-hidden="true"></i><span>Subscription</span></a><a href="/Customer/customer-payment-methods" data-account-section="payment-methods"><i class="fa-solid fa-credit-card" aria-hidden="true"></i><span>Payment Methods</span></a><a href="/Customer/customer-settings" data-account-section="settings"><i class="fa-solid fa-gear" aria-hidden="true"></i><span>Settings</span></a></nav></aside><section class="account-main" id="accountMain" aria-label="Account content"><section id="accountProfile"><h2>My Profile</h2><p class="account-intro">Your personal account information.</p><dl id="accountProfileDetails"></dl><a class="account-edit" href="/Customer/customer-profile" id="accountEditProfile">Edit Profile</a></section><p id="accountSectionError" hidden>This section could not load. <a id="accountSectionFallback">Open the page directly</a></p></section></main>
 
 
     <!-- LOGOUT CONFIRMATION -->
@@ -88,16 +97,17 @@
 
 
 
-<script src="../../js/eventbox-core.js?v=marketplace-guest-6"></script>
-<script src="/Share/eventbox-categories.js?v=chocolate-3"></script>
-<script src="../../js/eventbox-marketplace.js?v=chocolate-1"></script>
-<script src="../../js/eventbox-transactions.js?v=marketplace-guest-6"></script>
-<script src="/Customer/customer.js/customer-commerce.js?v=chocolate-1"></script>
-<script src="../customer.js/customer-account.js?v=6-b2"></script>
-<script src="../../js/eventbox-brand.js?v=assistant-1"></script>
+<script src="../../js/eventbox-core.js?v=marketplace-guest-6&amp;mvc=1"></script>
+<script src="/Share/eventbox-categories.js?v=chocolate-3&amp;mvc=1"></script>
+<script src="../../js/eventbox-marketplace.js?v=chocolate-1&amp;mvc=1"></script>
+<script src="../../js/eventbox-transactions.js?v=marketplace-guest-6&amp;mvc=1"></script>
+<script src="/Customer/customer.js/customer-commerce.js?v=chocolate-1&amp;mvc=1"></script>
+<script src="../customer.js/customer-account.js?v=6-b2&amp;mvc=1"></script>
+<script src="../../js/eventbox-brand.js?v=custom-package-2&amp;mvc=1"></script>
 </body>
 
 </html>
+
 
 
 

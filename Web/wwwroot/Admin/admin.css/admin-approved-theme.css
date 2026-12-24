@@ -1,0 +1,104 @@
+/* Admin adaptations of the approved provider theme. Presentation only. */
+html.tulip-admin:is(html,#tulip-theme):is(html,#tulip-theme):is(html,#tulip-theme) {
+  --pink:var(--tulip-deep-blush);--pink-main:var(--tulip-red);--pink-light:var(--tulip-soft-blush);
+  --pink-dark:var(--tulip-deep-red);--sidebar:var(--tulip-white);--card:var(--tulip-white);
+  --border:var(--tulip-line);--text-dark:var(--tulip-ink);--text-light:var(--tulip-text);
+  --bg-light:var(--tulip-white);--accent:var(--tulip-red);--accent-dark:var(--tulip-deep-red);
+  & body .application-card-actions {display:flex;align-items:center;justify-content:flex-end;gap:16px}
+  & body .application-card-actions .application-card-status {justify-content:flex-end}
+  & body .application-card-actions .view-details-button {margin:0;flex-shrink:0;align-self:center}
+  @media(max-width:760px) {
+    & body .application-card-actions {grid-column:1/-1;flex-wrap:wrap;justify-content:space-between;gap:12px}
+  }
+  & body .header-admin .notification {
+    position:relative!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+    flex:0 0 42px!important;width:42px!important;height:42px!important;padding:0!important;
+    overflow:visible!important;line-height:1!important;
+  }
+  & body .header-admin .notification>span:not([hidden]) {
+    position:absolute!important;inset:auto!important;inset-block-start:-7px!important;inset-inline-end:-7px!important;
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;
+    width:auto!important;min-width:22px!important;height:22px!important;box-sizing:border-box!important;
+    padding:0 5px!important;margin:0!important;border:2px solid var(--tulip-white)!important;border-radius:999px!important;
+    background:var(--tulip-red)!important;color:var(--tulip-white)!important;
+    font:600 11px/1 var(--font-body)!important;white-space:nowrap!important;
+    text-indent:0!important;overflow:visible!important;transform:none!important;
+    writing-mode:horizontal-tb!important;direction:ltr!important;z-index:1;
+  }
+  & body .header-admin .notification>span[hidden] {display:none!important}
+  & body :is(.dashboard-layout,.dashboard-main,.main-content,.admin-shell,.admin-main,.page-content,.login-page,.login-container) {
+    background:var(--tulip-white)!important;background-image:none!important;color:var(--tulip-ink)!important;
+  }
+  & body .sidebar {
+    background:var(--tulip-white)!important;background-image:none!important;color:var(--tulip-ink)!important;
+    border-color:var(--tulip-line)!important;box-shadow:var(--shadow)!important;
+  }
+  & body .sidebar :is(.logo,.sidebar-logo,h2) {color:var(--tulip-deep-red)!important}
+  & body .sidebar :is(.logo span,.sidebar-logo span) {color:var(--tulip-ink)!important}
+  & body .sidebar :is(.nav-item,nav a) {background:transparent!important;color:var(--tulip-ink)!important;box-shadow:none!important}
+  & body .sidebar :is(.nav-item,nav a) i {color:var(--tulip-deep-red)!important}
+  & body .sidebar :is(.nav-item,nav a)>span {color:inherit!important}
+  & body .sidebar :is(.admin-pending-count,.nav-count,.support-unread) {
+    background:var(--tulip-red)!important;color:var(--tulip-white)!important;
+  }
+  & body :is(a,button):is(.primary-btn,.btn-primary,.save-btn,.submit-btn,.add-btn,.add-product-btn,.add-provider-btn,.add-service-btn,.send-btn,.send-notification-btn,.create-btn,.confirm-btn,.update-btn,.policy-save-btn,.shop-review-save,.approve-btn,.approve-button,.view-all-btn,.action-button,.sv-first-btn,.btn.primary) {
+    background:var(--tulip-red)!important;color:var(--tulip-white)!important;border-color:var(--tulip-red)!important;
+  }
+  & body :is(a,button):is(.primary-btn,.btn-primary,.save-btn,.submit-btn,.add-btn,.add-product-btn,.add-provider-btn,.add-service-btn,.send-btn,.send-notification-btn,.create-btn,.confirm-btn,.update-btn,.policy-save-btn,.shop-review-save,.approve-btn,.approve-button,.view-all-btn,.action-button,.sv-first-btn,.btn.primary):hover {
+    background:var(--tulip-deep-red)!important;color:var(--tulip-white)!important;border-color:var(--tulip-deep-red)!important;
+  }
+  & body :is(a,button):is(.primary-btn,.btn-primary,.view-all-btn,.action-button,.btn.primary) :is(span,i) {color:inherit!important}
+  & body .sidebar :is(.nav-item,nav a):hover {background:var(--tulip-soft-blush)!important;color:var(--tulip-deep-red)!important}
+  & body .sidebar :is(.nav-item.active,nav a.active) {background:var(--tulip-deep-blush)!important;color:var(--tulip-deep-red)!important}
+  & body :is(.logout-btn,.btn-secondary,.btn-outline,.secondary-btn,.icon-btn,.action-btn,.close-btn,.modal-close,.filter-btn,.tab-btn,.pagination button,.pagination a) {
+    background:var(--tulip-white)!important;background-image:none!important;color:var(--tulip-deep-red)!important;border-color:var(--tulip-line)!important;
+  }
+  & body :is(.logout-btn,.btn-secondary,.btn-outline,.secondary-btn,.icon-btn,.action-btn,.close-btn,.modal-close,.filter-btn,.tab-btn,.pagination button,.pagination a):hover {
+    background:var(--tulip-soft-blush)!important;color:var(--tulip-deep-red)!important;border-color:var(--tulip-deep-blush)!important;
+  }
+  & body :is(.filter-btn.active,.tab-btn.active,.pagination .active,.tabs .active,[aria-selected=true]) {background:var(--tulip-deep-blush)!important;color:var(--tulip-deep-red)!important;border-color:var(--tulip-deep-blush)!important}
+  & body :is(.card,.stat-card,.table-card,.chart-card,.dashboard-card,.content-card,.summary-card,.detail-card,.profile-card,.settings-card,.section-card,.form-card,.plan-card,.subscription-card,.modal-content,.modal-dialog,.login-card,.auth-container,.panel,.filters,.filters-bar,.toolbar,[class$="-panel"]) {
+    background:var(--tulip-white)!important;background-image:none!important;color:var(--tulip-ink)!important;
+    border-color:var(--tulip-line)!important;border-radius:18px!important;box-shadow:var(--shadow)!important;
+  }
+  & body :is(.card-header,.modal-header,.modal-footer,.section-header,.table-header,thead,th,td,.topbar,.divider,.tabs,.detail-row) {border-color:var(--tulip-line)!important;color:var(--tulip-ink)!important}
+  & body :is(thead,th,.table-header,.card-header) {background:var(--tulip-white)!important;background-image:none!important}
+  & body :is(.stat-card strong,.stat-number,.stat-value,.amount,.price) {color:var(--tulip-ink)!important;font-family:var(--font-heading)!important}
+  & body :is(.stat-icon,.card-icon,.notification-icon,.activity-icon,.quick-action-icon,.avatar,.user-avatar,.badge-icon) {
+    background:var(--tulip-soft-blush)!important;color:var(--tulip-red)!important;background-image:none!important;
+  }
+  & body :is(.stat-icon,.card-icon,.notification-icon,.activity-icon,.quick-action-icon) i {color:inherit!important}
+  & body :is(.badge-count,.notification-count,.nav-badge,.menu-badge,.notification-badge,.unread-badge) {background:var(--tulip-red)!important;color:var(--tulip-white)!important}
+  & body .approval-tab span {background:var(--tulip-white)!important;color:var(--tulip-ink)!important}
+  & body :is(.status-pending,.status-unpaid,.status-badge.pending) {background:var(--tulip-soft-blush)!important;color:var(--tulip-ink)!important}
+  & body :is(.status-approved,.status-active,.status-completed,.status-paid) {background:var(--tulip-soft-sage)!important;color:var(--tulip-ink)!important}
+  & body :is(.status-rejected,.status-cancelled,.status-failed,.error-message,.alert-danger) {background:var(--tulip-blush)!important;color:var(--tulip-deep-red)!important}
+  & body :is(.notice,.alert,.alert-info,.alert-warning,.info-box,.notice-banner,.empty-state) {background:var(--tulip-soft-blush)!important;color:var(--tulip-ink)!important;border-color:var(--tulip-deep-blush)!important}
+  & body :is(.chat-container,.chat-header,.chat-body,.chat-footer,.messages-list,.conversation-list,.message-input-container) {background:var(--tulip-white)!important;color:var(--tulip-ink)!important;border-color:var(--tulip-line)!important}
+  & body :is(.message-bubble,.message.sent,.message.outgoing,.chat-message.sent) {background:var(--tulip-soft-blush)!important;color:var(--tulip-ink)!important;border-color:var(--tulip-deep-blush)!important}
+  & body :is(.calendar-day,.calendar-cell,.day-cell,.fc-daygrid-day,.fc-scrollgrid,.fc-col-header-cell) {background:var(--tulip-white)!important;color:var(--tulip-ink)!important;border-color:var(--tulip-line)!important}
+  & body :is(.calendar-day.selected,.calendar-cell.selected,.fc-day-today) {background:var(--tulip-soft-blush)!important;border-color:var(--tulip-red)!important}
+  & body :is(.fc-event,.progress-bar,.progress-fill) {background:var(--tulip-red)!important;border-color:var(--tulip-red)!important;color:var(--tulip-white)!important}
+  & body :is(.modal-overlay,.modal-backdrop) {background:rgb(0 0 0 / 35%)!important}
+  & body .customers-section {
+    background:var(--tulip-white)!important;background-image:none!important;
+    border-color:var(--tulip-deep-blush)!important;color:var(--tulip-ink)!important;
+  }
+  & body .customers-section .table-wrapper {
+    background:var(--tulip-white)!important;border:1px solid var(--tulip-deep-blush)!important;
+    border-radius:14px;overflow:auto;
+  }
+  & body .customers-section :is(table,tbody,tr,td) {background:var(--tulip-white)!important;color:var(--tulip-ink)!important}
+  & body .customers-section :is(thead,th) {background:var(--tulip-deep-blush)!important;color:var(--tulip-ink)!important}
+  & body .customers-section tbody tr:is(:hover,:active,:focus-within,.selected,.active),
+  & body .customers-section tbody tr:is(:hover,:active,:focus-within,.selected,.active)>td {background:var(--tulip-white)!important}
+  /* All admin content surfaces and tables stay white, including pointer states. */
+  & body :is(main,.main-content,.dashboard-main) :is(section,.table-wrapper,.table-container,.table-responsive,.table-card,.modal-box,.shop-review,.shop-review>header,[class$="-section"]) {
+    background:var(--tulip-white)!important;background-image:none!important;color:var(--tulip-ink)!important;
+  }
+  & body :is(table,thead,tbody,tfoot,tr,th,td),
+  & body table tr:is(:hover,:active,:focus-within,.selected,.active),
+  & body table tr:is(:hover,:active,:focus-within,.selected,.active)>:is(td,th) {
+    background:var(--tulip-white)!important;background-image:none!important;color:var(--tulip-ink)!important;
+  }
+}

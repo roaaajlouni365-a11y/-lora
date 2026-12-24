@@ -88,7 +88,7 @@
         select.value = selected;
     }
     if (typeof document !== 'undefined') {
-        const mount = () => document.querySelectorAll('select#businessCategory').forEach(select => populateSelect(select, !/\/shopOwner\//i.test(location.pathname)));
+        const mount = () => document.querySelectorAll('select#businessCategory').forEach(select => populateSelect(select, !/\/shopOwner\//i.test(((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname))));
         if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
     }
 

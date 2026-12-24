@@ -12,7 +12,8 @@ public sealed record SiteArea(string Name, string UrlPrefix, string HtmlFolder, 
     public string Scheme => "eb." + Role;
     public string CookieName => "eb.auth." + Role.ToLowerInvariant();
     public string CookiePath => "/" + UrlPrefix;
-    public string PageUrl(string page) => $"/{UrlPrefix}/{HtmlFolder}/{page}.html";
+    public string PageUrl(string page) => $"/{UrlPrefix}/{page}";
+    public string LegacyPageUrl(string page) => $"/{UrlPrefix}/{HtmlFolder}/{page}.html";
 }
 
 public static class SiteAreas

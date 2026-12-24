@@ -5,7 +5,7 @@
     'use strict';
     const KEY = 'shopProducts';
     const ownershipFields = ['providerId', 'shopOwnerId', 'ownerId', 'storeId'];
-    const editableFields = new Set(['name', 'category', 'price', 'description', 'image', 'sku', 'status']);
+    const editableFields = new Set(['name', 'category', 'price', 'description', 'image', 'images', 'sku', 'status']);
     const key = value => (typeof value === 'string' || typeof value === 'number') && String(value).trim() !== '' ? String(value).trim() : null;
     function fail(message) { throw new Error(message); }
     function account(expectedOwner) {

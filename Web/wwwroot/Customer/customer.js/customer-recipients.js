@@ -404,8 +404,8 @@ document.addEventListener(
                 "none";
 
 
-            let pager=document.getElementById('recipientPagination');if(!pager){pager=document.createElement('nav');pager.id='recipientPagination';pager.setAttribute('aria-label','Recipient pages');recipientsGrid.after(pager)}pager.replaceChildren();recipientPage=Math.min(recipientPage,Math.max(1,Math.ceil(filtered.length/6)));for(let n=1;n<=Math.ceil(filtered.length/6);n++){const button=document.createElement('button');button.type='button';button.textContent=n;if(n===recipientPage)button.setAttribute('aria-current','page');button.onclick=()=>{recipientPage=n;renderRecipients()};pager.append(button)}
-            filtered.slice((recipientPage-1)*6,recipientPage*6).forEach(
+            let pager=document.getElementById('recipientPagination');if(!pager){pager=document.createElement('nav');pager.id='recipientPagination';pager.setAttribute('aria-label','Recipient pages');recipientsGrid.after(pager)}pager.replaceChildren();recipientPage=Math.min(recipientPage,Math.max(1,Math.ceil(filtered.length/6)));window.EloraShowMore.render(pager,Math.min(recipientPage*6,filtered.length),filtered.length,()=>{recipientPage++;renderRecipients()})
+            filtered.slice(0,recipientPage*6).forEach(
                 function (recipient) {
 
                     const name =
@@ -1102,13 +1102,13 @@ document.addEventListener(
 
         recipientSearch.addEventListener(
             "input",
-            renderRecipients
+            () => { recipientPage = 1; renderRecipients(); }
         );
 
 
         relationshipFilter.addEventListener(
             "change",
-            renderRecipients
+            () => { recipientPage = 1; renderRecipients(); }
         );
 
 

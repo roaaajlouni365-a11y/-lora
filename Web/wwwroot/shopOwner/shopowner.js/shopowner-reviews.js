@@ -462,7 +462,7 @@ document.addEventListener(
             emptyState.style.display = "none";
             const pages = Math.max(1, Math.ceil(visible.length / rvPageSize));
             if (rvPage > pages) rvPage = pages;
-            visible.slice((rvPage - 1) * rvPageSize, rvPage * rvPageSize).forEach(function (review) {
+            visible.slice(0, rvPage * rvPageSize).forEach(function (review) {
                 const rating = Math.max(0, Math.min(5, Number(review.rating) || 0));
                 const row = document.createElement("article");
                 row.className = "review-card rv-row";
@@ -523,33 +523,7 @@ document.addEventListener(
         rvPager.className = "rv-pager";
         emptyState.after(rvPager);
         function rvRenderPager(total, pages) {
-            rvPager.replaceChildren();
-            rvPager.hidden = false;
-            const summary = document.createElement("p");
-            summary.textContent = "Showing " + ((rvPage - 1) * rvPageSize + 1) + "–" + Math.min(rvPage * rvPageSize, total) + " of " + total + " reviews";
-            const nav = document.createElement("div");
-            nav.className = "rv-pager-nav";
-            const add = function (label, target, icon, current) {
-                const button = document.createElement("button");
-                button.type = "button";
-                button.disabled = !current && (target < 1 || target > pages || target === rvPage);
-                if (current) { button.className = "is-current"; button.setAttribute("aria-current", "page"); }
-                if (icon) { button.innerHTML = '<i class="fa-solid ' + icon + '" aria-hidden="true"></i>'; button.setAttribute("aria-label", label); }
-                else button.textContent = label;
-                button.addEventListener("click", function () { rvPage = target; renderReviews(); });
-                nav.appendChild(button);
-            };
-            add("Previous page", rvPage - 1, "fa-angle-left");
-            for (let n = 1; n <= pages; n++) add(String(n), n, null, n === rvPage);
-            add("Next page", rvPage + 1, "fa-angle-right");
-            const size = document.createElement("label");
-            size.className = "rv-pager-size";
-            size.append("Items per page: ");
-            const select = document.createElement("select");
-            [5, 10, 20].forEach(function (n) { select.add(new Option(String(n), String(n), false, n === rvPageSize)); });
-            select.addEventListener("change", function () { rvPageSize = Number(select.value); rvPage = 1; renderReviews(); });
-            size.appendChild(select);
-            rvPager.append(summary, nav, size);
+            window.EloraShowMore.render(rvPager, Math.min(rvPage * rvPageSize, total), total, () => { rvPage++; renderReviews(); });
         }
         function rvRenderSummary(reviews) {
             const total = reviews.length;

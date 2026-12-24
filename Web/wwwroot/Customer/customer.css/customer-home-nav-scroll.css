@@ -1,0 +1,52 @@
+/* Only the homepage loads this layer. Removing the top-state attribute restores the original theme rules. */
+html body#elora-home-scroll header.navbar.el-nav-unified{position:fixed!important;top:0!important;inset-inline:0!important;transition:background-color 350ms ease,color 350ms ease,border-color 350ms ease,box-shadow 350ms ease!important;isolation:isolate}
+html body#elora-home-scroll header.navbar::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(16,12,15,.68),rgba(16,12,15,.36) 70%,transparent);opacity:0;transition:opacity 350ms ease}
+html body#elora-home-scroll header.navbar :is(a,button,.eb-wordmark,i,svg){transition:color 350ms ease,background-color 350ms ease,border-color 350ms ease,fill 350ms ease!important}
+html body#elora-home-scroll#elora-home-scroll#elora-home-scroll[data-home-nav-top] header.navbar.el-nav-unified{background:transparent!important;background-image:none!important;border-color:transparent!important;box-shadow:none!important;color:#fffaf0!important}
+html body#elora-home-scroll[data-home-nav-top] header.navbar::before{opacity:1}
+html body#elora-home-scroll#elora-home-scroll#elora-home-scroll[data-home-nav-top] header.navbar :is(.eb-wordmark,.logo,.nav-links>a,.el-nav-drop>a,.nav-actions>.icon-btn,.account-trigger,.el-menu-btn,.login-btn),html body#elora-home-scroll#elora-home-scroll#elora-home-scroll[data-home-nav-top] header.navbar :is(.logo,.nav-links>a,.el-nav-drop>a,.nav-actions>.icon-btn,.account-trigger,.el-menu-btn,.login-btn)>:is(i,span,svg){color:#fffaf0!important;-webkit-text-fill-color:#fffaf0!important}
+html body#elora-home-scroll#elora-home-scroll#elora-home-scroll[data-home-nav-top] header.navbar .login-btn{background:rgba(255,250,240,.1)!important;box-shadow:inset 0 0 0 1px rgba(255,250,240,.7)!important}
+html body#elora-home-scroll[data-home-nav-top] header.navbar .nav-links>a.active{border-bottom-color:#fffaf0!important}
+html body#elora-home-scroll[data-home-nav-top] header.navbar :is(.icon-btn,.account-trigger,.el-menu-btn):hover{background:rgba(255,250,240,.16)!important}
+/* Dropdown descendants intentionally retain their existing opaque surfaces and text. */
+@media(max-width:960px){html body#elora-home-scroll#elora-home-scroll#elora-home-scroll[data-home-nav-top] header.navbar .nav-links>a,html body#elora-home-scroll#elora-home-scroll#elora-home-scroll[data-home-nav-top] header.navbar .el-nav-drop>a{color:#4b0000!important;-webkit-text-fill-color:#4b0000!important}html.eb-dark body#elora-home-scroll#elora-home-scroll#elora-home-scroll[data-home-nav-top] header.navbar .nav-links>a,html.eb-dark body#elora-home-scroll#elora-home-scroll#elora-home-scroll[data-home-nav-top] header.navbar .el-nav-drop>a{color:var(--dark-text,#f5f0e8)!important;-webkit-text-fill-color:var(--dark-text,#f5f0e8)!important}}
+@media(prefers-reduced-motion:reduce){html body#elora-home-scroll header.navbar,html body#elora-home-scroll header.navbar::before,html body#elora-home-scroll header.navbar :is(a,button,.eb-wordmark,i,svg){transition:none!important}}
+@media(max-width:960px){html body#elora-home-scroll#elora-home-scroll#elora-home-scroll[data-home-nav-top] header.navbar .nav-links :is(a)>:is(i,span,svg){color:inherit!important;-webkit-text-fill-color:inherit!important}}
+/* Open mobile panel must use its own opaque-surface foreground, including links affected by desktop top-state specificity. */
+@media(max-width:960px){html body#elora-home-scroll#elora-home-scroll#elora-home-scroll#elora-home-scroll[data-home-nav-top] header.navbar.el-nav-unified .nav-links :is(a,i,span){color:#4b0000!important;-webkit-text-fill-color:#4b0000!important}html.eb-dark body#elora-home-scroll#elora-home-scroll#elora-home-scroll#elora-home-scroll[data-home-nav-top] header.navbar.el-nav-unified .nav-links :is(a,i,span){color:var(--dark-text,#f5f0e8)!important;-webkit-text-fill-color:var(--dark-text,#f5f0e8)!important}}
+@media(max-width:960px){html.eb-dark body#elora-home-scroll#elora-home-scroll#elora-home-scroll header.navbar.el-nav-unified .nav-links{background:var(--dark-nav,#101c2c)!important;border-color:var(--dark-border,#34465c)!important}}
+/* Reserve the fixed header's space so it cannot obscure the first video frame. */
+html body#elora-home-scroll{--home-header-clearance:92px}
+html body#elora-home-scroll>main{padding-block-start:var(--home-header-clearance)!important}
+@media(max-width:960px){html body#elora-home-scroll{--home-header-clearance:76px}}
+/* At the top, transparency means no tint or blur; keep the existing scroll-state surface. */
+html body#elora-home-scroll#elora-home-scroll#elora-home-scroll[data-home-nav-top] header.navbar.el-nav-unified{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:transparent!important}
+html body#elora-home-scroll#elora-home-scroll#elora-home-scroll[data-home-nav-top] header.navbar::before{opacity:0!important;background:none!important}
+/* Full-bleed video under the transparent header; preserve the source's upper frame. */
+html body#elora-home-scroll>main{padding-block-start:0!important}
+html body#elora-home-scroll main>section.el-story{min-height:max(100svh,56.25vw)!important}
+html body#elora-home-scroll .el-story-video-wrap video{object-position:center top!important}
+
+/* Keep the home navigation floating above the hero in both scroll states. */
+html body#elora-home-scroll#elora-home-scroll#elora-home-scroll header.navbar.el-nav-unified,
+html body#elora-home-scroll#elora-home-scroll#elora-home-scroll[data-home-nav-top] header.navbar.el-nav-unified{
+  position:fixed!important;top:16px!important;inset-inline:0!important;
+  width:calc(100% - clamp(24px,5vw,80px))!important;
+  margin:0 auto!important;background:#fffaf6!important;
+  border:1px solid #e5d7ce!important;box-shadow:0 5px 20px #4b000012!important;
+}
+html body#elora-home-scroll#elora-home-scroll#elora-home-scroll[data-home-nav-top] header.navbar.el-nav-unified::before{display:none!important}
+html body#elora-home-scroll#elora-home-scroll#elora-home-scroll[data-home-nav-top] header.navbar.el-nav-unified :is(.nav-links>a,.el-nav-drop>a,.icon-btn,.account-trigger,.eb-wordmark,.el-menu-btn){
+  color:#4b0000!important;-webkit-text-fill-color:#4b0000!important;
+}
+html.eb-dark body#elora-home-scroll#elora-home-scroll#elora-home-scroll header.navbar.el-nav-unified{background:var(--dark-nav,#101c2c)!important;border-color:var(--dark-border,#34465c)!important}
+html.eb-dark body#elora-home-scroll#elora-home-scroll#elora-home-scroll[data-home-nav-top] header.navbar.el-nav-unified :is(.nav-links>a,.el-nav-drop>a,.icon-btn,.account-trigger,.eb-wordmark,.el-menu-btn){color:var(--dark-text,#f5f0e8)!important;-webkit-text-fill-color:var(--dark-text,#f5f0e8)!important}
+
+/* The floating bar has an opaque light surface over the paper hero. */
+html body#elora-home-scroll#elora-home-scroll#elora-home-scroll[data-home-nav-top] header.navbar.el-nav-unified .nav-actions :is(.icon-btn,.account-trigger,.el-menu-btn) > i,
+html body#elora-home-scroll#elora-home-scroll#elora-home-scroll[data-home-nav-top] header.navbar.el-nav-unified .nav-actions :is(.icon-btn,.account-trigger,.el-menu-btn) > svg{
+  color:#4b0000!important;-webkit-text-fill-color:#4b0000!important;fill:currentColor!important;
+}
+html.eb-dark body#elora-home-scroll#elora-home-scroll#elora-home-scroll[data-home-nav-top] header.navbar.el-nav-unified .nav-actions :is(.icon-btn,.account-trigger,.el-menu-btn) > :is(i,svg){
+  color:var(--dark-text,#f5f0e8)!important;-webkit-text-fill-color:var(--dark-text,#f5f0e8)!important;
+}

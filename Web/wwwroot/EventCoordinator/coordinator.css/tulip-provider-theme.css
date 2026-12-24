@@ -1,0 +1,143 @@
+/* Tulip visual palette for the provider area only. No business state or layout hooks. */
+html.tulip-provider {
+  --tulip-red:#A65B60; --tulip-deep-red:#700B12;
+  --tulip-cream:#FFFFFF; --tulip-cream-2:#FFFFFF;
+  --tulip-blush:#F2DFDB; --tulip-soft-blush:#F2DFDB; --tulip-deep-blush:#DEBAB6;
+  --tulip-sage:#9DAF8F; --tulip-soft-sage:#C7D2BD; --tulip-deep-sage:#67765A;
+  --tulip-ink:#000000; --tulip-text:#000000; --tulip-muted:#000000;
+  --tulip-line:#E7DDD2; --tulip-white:#FFFFFF;
+  --font-heading:'Cormorant Garamond',Georgia,serif;
+  --font-body:'Jost',Tahoma,Arial,sans-serif;
+  --ink:var(--tulip-ink); --muted:var(--tulip-text); --rose:var(--tulip-red);
+  --rose-dark:var(--tulip-deep-red); --rose-soft:var(--tulip-soft-blush);
+  --cream:var(--tulip-cream); --line:var(--tulip-line); --green:var(--tulip-deep-sage);
+  --white:var(--tulip-white); --text:var(--tulip-ink); --bg:var(--tulip-cream);
+  --bg-outer:var(--tulip-cream-2); --bg-main:var(--tulip-cream);
+  --sidebar-bg:var(--tulip-white); --card-bg:var(--tulip-white);
+  --primary:var(--tulip-red); --primary-light:var(--tulip-red);
+  --primary-soft:var(--tulip-soft-blush); --active-menu:var(--tulip-soft-blush);
+  --primary-gradient:var(--tulip-red);
+  --text-primary:var(--tulip-ink); --text-secondary:var(--tulip-text); --border-color:var(--tulip-line);
+  --eb-sidebar-bg:var(--tulip-white); --eb-sidebar-surface-bg:var(--tulip-soft-blush);
+  --eb-main-bg:var(--tulip-cream); --eb-bg:var(--tulip-cream); --eb-card-bg:var(--tulip-white);
+  --eb-soft-blush:var(--tulip-soft-blush); --eb-primary-pink:var(--tulip-red); --eb-pink-hover:var(--tulip-deep-red);
+  --eb-soft-gray:var(--tulip-line); --eb-border:var(--tulip-line);
+  --eb-text-primary:var(--tulip-ink); --eb-text-secondary:var(--tulip-text);
+  --eb-sb-bg:var(--tulip-white); --eb-sb-border:var(--tulip-line);
+  --eb-sb-text:var(--tulip-text); --eb-sb-icon:var(--tulip-deep-red); --eb-sb-ink:var(--tulip-deep-red);
+  --eb-sb-hover:var(--tulip-cream-2); --eb-sb-active:var(--tulip-soft-blush);
+  --reg-bg:var(--tulip-cream); --co-ink:var(--tulip-ink); --co-brand:var(--tulip-red);
+  --co-line:var(--tulip-line); --co-soft:var(--tulip-soft-blush);
+  --shadow:0 6px 24px rgb(53 48 44 / 5%); --dash-shadow:var(--shadow); --eb-sb-shadow:var(--shadow);
+}
+/* Beat the legacy shared theme's specificity without changing its other areas. */
+html.tulip-provider:not(.eb-dark.elora-midnight):is(html,#tulip-theme):is(html,#tulip-theme):is(html,#tulip-theme) {
+  color-scheme:light!important; background:var(--tulip-cream)!important;
+  /* A saved site-wide dark preference must not reintroduce the former palette here. */
+  --dark-bg:var(--tulip-cream); --dark-bg-deep:var(--tulip-cream-2);
+  --dark-card:var(--tulip-white); --dark-card-alt:var(--tulip-soft-blush);
+  --dark-surface:var(--tulip-white); --dark-surface-alt:var(--tulip-cream-2);
+  --dark-input:var(--tulip-white); --dark-hover:var(--tulip-soft-blush);
+  --dark-text:var(--tulip-ink); --dark-muted:var(--tulip-text);
+  --dark-border:var(--tulip-line); --dark-gold:var(--tulip-red); --dark-gold-hover:var(--tulip-deep-red);
+  --dark-on-gold:var(--tulip-white); --dark-shadow:var(--shadow);
+  --dark-nav:var(--tulip-white); --dark-sidebar:var(--tulip-white); --dark-glass:var(--tulip-white);
+  --dark-success:var(--tulip-deep-sage); --dark-success-bg:var(--tulip-soft-sage);
+  --dark-warning:var(--tulip-text); --dark-warning-bg:var(--tulip-cream-2);
+  --dark-error:var(--tulip-deep-red); --dark-error-bg:var(--tulip-blush);
+  --dark-info:var(--tulip-text); --dark-info-bg:var(--tulip-cream-2);
+
+  & body {
+    --bg:var(--tulip-cream)!important;--cream:var(--tulip-cream)!important;--paper:var(--tulip-cream)!important;
+    --main-bg:var(--tulip-cream)!important;--bg-main:var(--tulip-cream)!important;--bg-outer:var(--tulip-cream-2)!important;
+    --white:var(--tulip-white)!important;--card:var(--tulip-white)!important;--card-bg:var(--tulip-white)!important;
+    --primary:var(--tulip-red)!important;--text:var(--tulip-ink)!important;--muted:var(--tulip-text)!important;
+    --inbox-card:var(--tulip-white);--inbox-field:var(--tulip-soft-blush);--inbox-border:var(--tulip-line);--inbox-text:var(--tulip-ink);
+    background:var(--tulip-cream)!important;color:var(--tulip-ink)!important;font-family:var(--font-body)!important;
+  }
+  & body :is(.main,.coordinator-shell,#coordinatorApp,.auth-page,.auth-main,.co-registration,.status-page) {
+    background:var(--tulip-cream)!important;color:var(--tulip-ink)!important;background-image:none!important;
+  }
+  & body :is(h1,h2,h3,h4,.stat-value,.subscription-price,.cr-average strong,.cr-total strong) {
+    font-family:var(--font-heading)!important;color:var(--tulip-ink)!important;letter-spacing:normal!important;
+  }
+  & body :is(button,input,select,textarea,label,nav a,.btn,.badge,.bubble) {font-family:var(--font-body)!important}
+  & body :is(p,small,.muted,.side-label,.stat-label,.service-description,.cr-caption,.cr-meta,.cr-comment,.coordinator-reviews-intro) {color:var(--tulip-text)!important}
+  & body :is(a,.text-link) {color:var(--tulip-red)!important}
+  & body :is(.panel,.stat,.service-row,.service-card,.review-card,.cr-card,.cr-summary,.auth-card,.pf-card,.coordinator-plan-card,.coordinator-subscription-status,.notification-card,.notification-item,.co-registration form,.co-registration-footer,.status-card,.table-wrap,dialog,.service-dialog,.booking-dialog,.zoom-meeting-dialog,.zoom-meeting-card) {
+    background:var(--tulip-white)!important;background-image:none!important;color:var(--tulip-ink)!important;
+    border-color:var(--tulip-line)!important;border-radius:18px!important;box-shadow:var(--shadow)!important;
+  }
+  & body :is(.side,.auth-aside,.status-header) {background:var(--tulip-white)!important;background-image:none!important;color:var(--tulip-ink)!important;border-color:var(--tulip-line)!important}
+  & body .side :is(.brand,.brand strong) {color:var(--tulip-red)!important}
+  & body .side nav a {background:transparent!important;color:var(--tulip-text)!important}
+  & body .side nav a i {color:var(--tulip-deep-red)!important}
+  & body .side nav a:hover {background:var(--tulip-cream-2)!important;color:var(--tulip-red)!important}
+  & body .side nav a.active {background:var(--tulip-deep-blush)!important;color:var(--tulip-deep-red)!important;box-shadow:none!important}
+  & body :is(button,.btn) {
+    background:var(--tulip-red)!important;background-image:none!important;color:var(--tulip-white)!important;
+    border-color:var(--tulip-red)!important;box-shadow:none!important;
+  }
+  & body :is(button,.btn):hover:not(:disabled) {background:var(--tulip-deep-red)!important;border-color:var(--tulip-deep-red)!important;color:var(--tulip-white)!important}
+  & body :is(button,.btn) :is(i,span) {color:inherit!important}
+  & body :is(.btn.secondary,.logout,.icon-link,.provider-sidebar-toggle,.chat-action-button,.chat-attach,.provider-inbox-tools button,.service-dialog-close,.zoom-dialog-close,.pf-edit,.pf-upload,.pf-undo,.pf-x,.pf-lb-prev,.pf-lb-next,.calendar-nav button,.filter-btn,.tab-btn) {
+    background:var(--tulip-white)!important;color:var(--tulip-red)!important;border-color:var(--tulip-line)!important;
+  }
+  & body :is(.btn.secondary,.logout,.icon-link,.provider-sidebar-toggle,.chat-action-button,.chat-attach,.provider-inbox-tools button):hover {
+    background:var(--tulip-soft-blush)!important;color:var(--tulip-deep-red)!important;border-color:var(--tulip-deep-blush)!important;
+  }
+  & body :is(button,.btn):disabled {opacity:.55;cursor:not-allowed}
+  & body :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),select,textarea,[contenteditable=true],.search-box,.input-wrap,.StripeElement) {
+    background:var(--tulip-white)!important;background-image:none!important;color:var(--tulip-ink)!important;
+    -webkit-text-fill-color:var(--tulip-ink)!important;border-color:var(--tulip-line)!important;border-radius:14px!important;box-shadow:none!important;
+  }
+  & body :is(input,textarea)::placeholder {color:var(--tulip-muted)!important;-webkit-text-fill-color:var(--tulip-muted)!important;opacity:1}
+  & body :is(input,select,textarea):disabled {background:var(--tulip-cream-2)!important;color:var(--tulip-text)!important}
+  & body :is(input[type=checkbox],input[type=radio],input[type=range]) {accent-color:var(--tulip-red)!important}
+  & body :is(button,a,input,textarea,select):focus-visible {outline:2px solid var(--tulip-red)!important;outline-offset:3px!important}
+  & body :is(fieldset,th,td,hr,.topbar,.panel-head,.service-dialog-head,.chat-thread-head,.chat-compose,.conversation-panel,.cr-distribution,.service-inclusions) {border-color:var(--tulip-line)!important}
+  & body :is(th,.week-head,.calendar-weekdays,.cr-summary,.subscription-note,.subscription-access-notice,.profile-setup-note,.pf-note) {background:var(--tulip-cream-2)!important;color:var(--tulip-text)!important;background-image:none!important}
+  & body tbody tr:hover {background:var(--tulip-cream)!important}
+  & body :is(.nav-count,.notification-dot,.services-count) {background:var(--tulip-red)!important;color:var(--tulip-white)!important;border-color:var(--tulip-red)!important}
+  & body :is(.avatar,.chat-avatar,.stat-icon,.action-icon,.subscription-plan-icon,.service-category,.pf-step-number) {background:var(--tulip-soft-blush)!important;color:var(--tulip-red)!important}
+  & body :is(.badge,.status-badge,[data-theme-status]) {background:var(--tulip-cream-2)!important;color:var(--tulip-text)!important;border-color:var(--tulip-line)!important}
+  & body :is(.badge.confirmed,.badge.completed,.badge.approved,.badge.active,[data-theme-status=success]) {background:var(--tulip-soft-sage)!important;color:var(--tulip-ink)!important}
+  & body :is(.badge.rejected,.badge.cancelled,[data-theme-status=error]) {background:var(--tulip-blush)!important;color:var(--tulip-deep-red)!important}
+  & body :is(.field-error,.error,.pf-upload-error,.zoom-dialog-error) {color:var(--tulip-deep-red)!important}
+  & body :is(.coordinator-plan-card.selected,.coordinator-plan-card.featured,.pf-dropzone,.pf-upload,.service-gallery-item) {border-color:var(--tulip-deep-blush)!important}
+  & body .coordinator-plan-card.selected {border-color:var(--tulip-red)!important}
+  & body :is(.messages-workspace,.chat-layout,.conversation-panel,.chat-window,.chat-messages,.chat-thread-head,.chat-compose,.conversation-title,.provider-inbox-tools) {
+    --inbox-card:var(--tulip-white);--inbox-field:var(--tulip-soft-blush);--inbox-border:var(--tulip-line);--inbox-text:var(--tulip-ink);
+    background:var(--tulip-white)!important;color:var(--tulip-ink)!important;border-color:var(--tulip-line)!important;
+  }
+  & body :is(.bubble,.bubble.theirs) {background:var(--tulip-cream)!important;color:var(--tulip-ink)!important;border-color:var(--tulip-line)!important;box-shadow:none!important}
+  & body .bubble.mine {background:var(--tulip-soft-blush)!important;color:var(--tulip-ink)!important;border-color:var(--tulip-deep-blush)!important}
+  & body :is(.conversation-row,.chat-person) {color:var(--tulip-ink)!important;background:var(--tulip-white)!important;border-color:var(--tulip-line)!important}
+  & body :is(.conversation-row.active,.chat-person.active,.conversation-row:hover,.chat-person:hover,.notification-item.unread) {background:var(--tulip-soft-blush)!important;border-inline-start-color:var(--tulip-red)!important}
+  & body :is(.cr-stars,.rating,.cr-distribution b) {color:var(--tulip-deep-sage)!important}
+  & body .cr-stars .off {color:var(--tulip-line)!important}
+  & body .cr-track {background:var(--tulip-cream-2)!important}
+  & body .cr-track>span {background:var(--tulip-sage)!important}
+  & body :is(.calendar-day,.day-cell,.flatpickr-calendar,.flatpickr-day,.flatpickr-months,.flatpickr-weekdays) {background:var(--tulip-white)!important;color:var(--tulip-ink)!important;border-color:var(--tulip-line)!important}
+  & body :is(.calendar-day.selected,.day-cell.selected,.selected-day,.flatpickr-day.selected) {background:var(--tulip-soft-blush)!important;color:var(--tulip-deep-red)!important;border-color:var(--tulip-red)!important}
+  & body :is(.calendar-day.day-off,.day-cell.day-off) {background:var(--tulip-blush)!important}
+  & body :is(.calendar-day.busy,.day-cell.busy) {background:var(--tulip-cream-2)!important;border-color:var(--tulip-deep-blush)!important}
+  & body .calendar-grid>div:not(.calendar-weekday) {background:var(--tulip-white)!important;color:var(--tulip-ink)!important;border-color:var(--tulip-line)!important;box-shadow:none!important}
+  & body .calendar-grid>div.is-busy {background:var(--tulip-soft-sage)!important;color:var(--tulip-ink)!important;box-shadow:inset 3px 0 var(--tulip-deep-sage)!important}
+  & body .calendar-grid>div.is-day-off {background:var(--tulip-blush)!important;color:var(--tulip-ink)!important;box-shadow:inset 3px 0 var(--tulip-deep-blush)!important}
+  & body .calendar-grid>div.selected {outline-color:var(--tulip-red)!important;border-color:var(--tulip-red)!important}
+  & body :is(.calendar-weekday,.cal-tag,.cal-tag-busy,.cal-tag-off) {background:var(--tulip-cream-2)!important;color:var(--tulip-text)!important}
+  & body :is(.nt-icon,.status-icon,.pf-portfolio,.pf-extra,.pf-dropzone,.pf-cover-empty,.calendar-agenda-item,.availability-empty,.calendar-empty) {background:var(--tulip-soft-blush)!important;color:var(--tulip-ink)!important;border-color:var(--tulip-line)!important;background-image:none!important}
+  & body :is(.nt-count,.nt-unread,.subscription-kicker,.eyebrow,.pf-req,.pf-marked) {color:var(--tulip-red)!important}
+  & body :is(.nt-toolbar,.nt-filters,.nt-filter,.cr-filters,.pf-savebar) {background:var(--tulip-white)!important;border-color:var(--tulip-line)!important;color:var(--tulip-text)!important}
+  & body :is(.nt-filter.active,.cr-filter.active,.tab.active,.filter-btn.active) {background:var(--tulip-soft-blush)!important;border-color:var(--tulip-red)!important;color:var(--tulip-red)!important}
+  & body :is(.working-hours-toggle,.availability-switch,.day-switch,.switch) {accent-color:var(--tulip-red)!important}
+  & body .romantic-accent {font-family:'Great Vibes',cursive!important;color:var(--tulip-red)!important}
+  & body .co-progress li[aria-current] {background:var(--tulip-soft-blush)!important}
+  & body .co-progress li[aria-current]::before {background:var(--tulip-red)!important;color:var(--tulip-white)!important;border-color:var(--tulip-red)!important}
+  & body :is(.co-registration form::before,.co-registration form::after,#coordinatorApp::before,#coordinatorApp::after) {background:var(--tulip-soft-blush)!important}
+  & body :is(dialog::backdrop,.service-dialog::backdrop) {background:rgb(53 48 44 / 35%)!important}
+  & body[data-page=profile] :is(.pf-portfolio,.pf-portfolio-head,.pf-gallery,.pf-cover,.pf-cover-empty,.pf-dropzone,.pf-upload,.pf-add,.pf-tile-add) {
+    background:var(--tulip-white)!important;background-image:none!important;border-color:var(--tulip-line)!important;
+  }
+}

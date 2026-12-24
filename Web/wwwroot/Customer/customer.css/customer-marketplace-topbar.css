@@ -1,6 +1,6 @@
 /* Marketplace category strip and toolbar reference. Product cards/workflows stay unchanged. */
 body.el-category-shop .el-shop-page{max-width:1800px;padding:28px 32px 60px!important}
-body.el-category-shop .el-shop-categories{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:12px;margin:0 0 30px}
+body.el-category-shop .el-shop-categories{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0 0 30px}
 body.el-category-shop .el-shop-categories button{min-height:90px;padding:12px 6px;gap:9px;border:1px solid #E5D5CE!important;border-radius:20px;background:transparent!important;color:#700B12!important;font:600 14px 'DM Sans',sans-serif;box-shadow:none!important;transform:none}
 body.el-category-shop .el-shop-categories button i{font-size:28px;color:inherit}
 body.el-category-shop .el-shop-categories button[aria-pressed=true]{background:#F2DFDB!important;color:#700B12!important;border-color:#DEBAB6!important}
@@ -19,3 +19,39 @@ body.el-category-shop .fl-view button[aria-pressed=true]{background:#700B12!impo
 body.el-category-shop .fl-view button i{color:inherit!important}
 @media(max-width:1100px){body.el-category-shop .fl-toolbar{grid-template-columns:auto minmax(0,1fr) 170px 110px;gap:12px!important}body.el-category-shop #flResults{grid-column:2}body.el-category-shop #flSort{grid-column:3}body.el-category-shop .fl-view{grid-column:4;width:110px}body.el-category-shop .fl-search{grid-column:1/-1;grid-row:2}body.el-category-shop .el-shop-categories{display:flex;overflow-x:auto;gap:10px;padding-bottom:5px;scrollbar-width:thin}body.el-category-shop .el-shop-categories button{flex:0 0 128px;min-height:84px;border-radius:17px;font-size:13px}}
 @media(max-width:600px){body.el-category-shop .el-shop-page{padding:18px 16px 40px!important}body.el-category-shop .el-shop-categories{margin-bottom:20px}body.el-category-shop .el-shop-categories button{flex-basis:108px;min-height:78px;font-size:12px}body.el-category-shop .el-shop-categories button i{font-size:25px}body.el-category-shop .fl-toolbar{grid-template-columns:auto minmax(0,1fr) auto;gap:10px!important;margin-bottom:22px!important}body.el-category-shop #flOpenFilters{padding-inline:14px!important;min-height:46px;font-size:14px}body.el-category-shop #flResults{grid-column:2;grid-row:3;justify-self:start;font-size:13px!important}body.el-category-shop #flSort{grid-column:2;grid-row:1;min-height:46px;font-size:12px}body.el-category-shop .fl-view{grid-column:3;grid-row:1;width:88px;border-radius:16px!important}body.el-category-shop .fl-view button{height:38px!important;font-size:17px;border-radius:12px!important}body.el-category-shop .fl-search{min-height:46px;grid-column:1/-1;grid-row:2;padding-inline:14px!important}body.el-category-shop #flSearch{height:44px;font-size:14px}}
+/* Reference arrangement only: category strip + filters, then heading + search/tools. */
+body.el-shop-reference-layout .el-shop-category-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px;margin-bottom:24px}
+body.el-shop-reference-layout .el-shop-categories{margin:0;gap:10px;min-width:0}
+body.el-shop-reference-layout .el-shop-category-row #flOpenFilters{grid-column:auto;grid-row:auto;width:auto;min-width:118px;min-height:50px;order:0}
+html body.el-category-shop.el-shop-reference-layout .fl-toolbar{grid-template-columns:minmax(200px,1fr) minmax(240px,380px) 165px 110px;gap:16px!important;align-items:end}
+body.el-shop-reference-layout .el-shop-results-heading{grid-column:1;grid-row:1;min-width:0}
+body.el-shop-reference-layout .el-shop-results-heading h1{font-size:28px;line-height:1.2;margin:0 0 8px}
+body.el-shop-reference-layout .el-shop-results-heading #flResults{text-align:start;font-size:15px!important;font-weight:400!important;white-space:normal}
+body.el-shop-reference-layout .fl-search{grid-column:2;grid-row:1}
+body.el-shop-reference-layout #flSort{grid-column:3;grid-row:1}
+body.el-shop-reference-layout .fl-view{grid-column:4;grid-row:1;width:110px}
+@media(max-width:1100px){body.el-shop-reference-layout .el-shop-category-row{gap:16px}html body.el-category-shop.el-shop-reference-layout .fl-toolbar{grid-template-columns:minmax(0,1fr) 170px 110px}body.el-shop-reference-layout .el-shop-results-heading{grid-column:1;grid-row:1}body.el-shop-reference-layout .fl-search{grid-column:1/-1;grid-row:2}body.el-shop-reference-layout #flSort{grid-column:2;grid-row:1}body.el-shop-reference-layout .fl-view{grid-column:3;grid-row:1}}
+@media(max-width:600px){body.el-shop-reference-layout .el-shop-category-row{gap:12px;grid-template-columns:minmax(0,1fr) auto;margin-bottom:22px}body.el-shop-reference-layout .el-shop-category-row #flOpenFilters{min-width:88px;padding-inline:12px!important;font-size:13px}body.el-shop-reference-layout .el-shop-categories button{flex-basis:100px}html body.el-category-shop.el-shop-reference-layout .fl-toolbar{grid-template-columns:minmax(0,1fr) 88px}body.el-shop-reference-layout .el-shop-results-heading{grid-column:1/-1;grid-row:1}body.el-shop-reference-layout .el-shop-results-heading h1{font-size:25px}body.el-shop-reference-layout .fl-search{grid-column:1/-1;grid-row:2}body.el-shop-reference-layout #flSort{grid-column:1;grid-row:3}body.el-shop-reference-layout .fl-view{grid-column:2;grid-row:3;width:88px}}
+/* Categories: keep only search beneath the category/filter row. */
+body.el-shop-reference-layout .el-shop-results-heading,
+body.el-shop-reference-layout #flSort,
+body.el-shop-reference-layout .fl-view{display:none!important}
+html body.el-category-shop.el-shop-reference-layout .fl-toolbar{display:flex!important;justify-content:flex-start;align-items:center;margin-bottom:24px!important}
+body.el-shop-reference-layout .fl-search{width:min(100%,560px);max-width:560px;flex:0 1 560px;margin:0}
+@media(max-width:600px){body.el-shop-reference-layout .fl-search{width:100%;max-width:none;flex-basis:100%}}
+/* Search-only row should blend into the page, without a full-width panel. */
+html body.el-category-shop.el-shop-reference-layout .fl-toolbar{background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important;padding:0!important}
+html body.el-category-shop.el-shop-reference-layout .fl-toolbar::before,
+html body.el-category-shop.el-shop-reference-layout .fl-toolbar::after{display:none!important}
+body.el-shop-reference-layout .fl-search{box-sizing:border-box;min-height:48px;align-items:center;border-radius:999px!important;background:var(--customer-card,#FAF6F0)!important;border:1px solid var(--customer-border,#E5D5CE)!important;padding-inline:18px!important}
+body.el-shop-reference-layout #flSearch{height:46px;line-height:normal;background:transparent!important}
+
+/* Full-width search with a single rounded focus indicator. */
+html body.el-category-shop.el-shop-reference-layout .fl-search{width:100%!important;max-width:none!important;flex:1 1 100%!important;min-width:0}
+html body.el-category-shop.el-shop-reference-layout #flSearch,
+html body.el-category-shop.el-shop-reference-layout #flSearch:focus,
+html body.el-category-shop.el-shop-reference-layout #flSearch:focus-visible{outline:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;background:transparent!important}
+html body.el-category-shop.el-shop-reference-layout .fl-search:focus-within{border-color:var(--customer-brand,#700B12)!important;outline:2px solid var(--customer-brand,#700B12);outline-offset:2px}
+
+body.el-category-shop .el-build-package-link{display:block;width:fit-content;margin:0 0 14px auto;color:var(--customer-brand,#700B12);font:600 14px 'DM Sans',sans-serif;text-decoration:underline;text-underline-offset:4px}
+html[dir=rtl] body.el-category-shop .el-build-package-link{margin-inline-start:auto;margin-inline-end:0}

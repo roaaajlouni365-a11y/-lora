@@ -1,12 +1,12 @@
 <header class="navbar el-nav-unified">
 
-     <a href="customer-home.html" class="logo eb-brand" aria-label="Élora home">
+     <a href="/Customer/customer-home" class="logo eb-brand" aria-label="Élora home">
         <span class="eb-wordmark" lang="fr">&Eacute;lora</span>
      </a>
 
         <nav class="nav-links">
 
-            <a href="customer-home.html"
+            <a href="/Customer/customer-home"
 
                class="active">
 
@@ -14,25 +14,19 @@
 
             </a>
 
-            <a href="customer-categories.html">
+            <a href="/Customer/customer-categories">
 
-                Categories
-
-            </a>
-
-            <a href="customer-how-it-works.html">
-
-                How It Works
+                Shop
 
             </a>
 
-            <a href="customer-about.html">
+            <a href="/Customer/customer-services">Services &amp; Experiences</a>
 
-                About Us
+            
 
-            </a>
+            
 
-            <a href="customer-contact.html">
+            <a href="/Customer/customer-contact">
 
                 Contact
 
@@ -95,13 +89,13 @@
 
             <!-- Cart stays visible -->
 
-            <a href="customer-notifications.html" class="icon-btn" id="customerNotificationsLink" aria-label="Notifications" title="Notifications"><i class="fa-regular fa-bell" aria-hidden="true"></i><span id="customerNotificationBadge" hidden></span></a>
+            <a href="/Customer/customer-notifications" class="icon-btn" id="customerNotificationsLink" aria-label="Notifications" title="Notifications"><i class="fa-regular fa-bell" aria-hidden="true"></i><span id="customerNotificationBadge" hidden></span></a>
 
             <!-- Guest -->
 
             <a
 
-                href="customer-login.html"
+                href="/Customer/customer-login"
 
                 id="loginBtn"
 
@@ -153,7 +147,7 @@
 
         >
 
-            <a href="customer-account.html">
+            <a href="/Customer/customer-account">
 
                 <i class="fa-regular fa-user"></i>
 
@@ -161,7 +155,7 @@
 
             </a>
 
-            <a href="customer-orders.html">
+            <a href="/Customer/customer-orders">
 
                 <i class="fa-solid fa-box"></i>
 
@@ -169,7 +163,7 @@
 
             </a>
 
-            <a href="customer-bookings.html">
+            <a href="/Customer/customer-bookings">
 
                 <i class="fa-regular fa-calendar-check"></i>
 
@@ -204,6 +198,13 @@
         </div>
 
     </header>
-<script src="../customer.js/customer-navbar-unified.js?v=customer-flow-5" defer></script>
+<script src="../customer.js/customer-navbar-unified.js?v=customer-flow-7" defer></script>
+@{
+    var accountPage = ViewData["EloraPageName"]?.ToString()?.Replace("customer-", "");
+    var accountPages = new[] { "notifications", "account", "profile", "orders", "bookings", "wishlist", "coordinator-messages", "reminders", "recipients", "subscription", "payment-methods", "reviews", "settings", "order-details", "order-tracking", "booking-details", "recipient-details" };
+}
+@if (accountPages.Contains(accountPage)) {
+    <script src="/Customer/customer.js/customer-account-shell.js?v=studio-nav-1" defer></script>
+}
 
 

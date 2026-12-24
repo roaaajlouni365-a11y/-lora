@@ -771,3 +771,138 @@ html body .pf-gallery{display:grid!important;grid-template-columns:repeat(auto-f
 .pf-empty strong{color:#4B0000;font-size:15.5px}
 .pf-empty p{margin:0 0 10px!important;color:#6B6260;font-size:13.5px}
 html body .pf-empty .pf-empty-add{background:#700B12!important;border-color:#700B12!important;color:#fff!important}
+
+/* Availability time popup: isolate spinner fields from dashboard input sizing. */
+html body .eb-ar-picker.noCalendar.hasTime{width:272px!important;padding:10px!important;border-radius:14px!important;box-sizing:border-box;background:#faf6f0!important}
+html body .eb-ar-picker.noCalendar .flatpickr-time{display:flex!important;align-items:center;gap:6px;height:48px!important;max-height:none!important;line-height:48px!important;border:0!important;background:transparent!important;overflow:visible!important;direction:ltr}
+html body .eb-ar-picker.noCalendar .flatpickr-time .numInputWrapper{flex:1 1 0!important;width:0!important;min-width:0!important;height:48px!important;border:1px solid #e5d5ce;border-radius:9px;background:#fff}
+html body .eb-ar-picker.noCalendar .flatpickr-time .numInputWrapper input{display:block!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;height:46px!important;min-height:0!important;margin:0!important;padding:0 18px 0 6px!important;border:0!important;border-radius:9px!important;background:transparent!important;color:#700b12!important;-webkit-text-fill-color:#700b12!important;box-shadow:none!important;font:600 18px/46px 'DM Sans',sans-serif!important;text-align:center!important;direction:ltr}
+html body .eb-ar-picker.noCalendar .flatpickr-time .flatpickr-time-separator{flex:none;width:8px!important;color:#700b12;line-height:48px}
+html body .eb-ar-picker.noCalendar .flatpickr-time .flatpickr-am-pm{flex:0 0 56px!important;width:56px!important;height:48px!important;line-height:48px!important;border-radius:9px;background:#f6e9e5!important;color:#700b12!important;font:600 15px/48px 'DM Sans',sans-serif!important;text-align:center;cursor:pointer}
+html body .eb-ar-picker.noCalendar .numInputWrapper span{width:15px!important;right:0!important;border:0!important}
+html.eb-dark body .eb-ar-picker.noCalendar.hasTime{background:var(--dark-card,#19283b)!important;border-color:var(--dark-border,#34465c)!important}
+html.eb-dark body .eb-ar-picker.noCalendar .flatpickr-time .numInputWrapper,html.eb-dark body .eb-ar-picker.noCalendar .flatpickr-time .flatpickr-am-pm{background:var(--dark-input,#142132)!important;border-color:var(--dark-border,#34465c)!important;color:var(--dark-text,#f5f0e8)!important}
+html.eb-dark body .eb-ar-picker.noCalendar .flatpickr-time .numInputWrapper input{color:var(--dark-text,#f5f0e8)!important;-webkit-text-fill-color:var(--dark-text,#f5f0e8)!important}
+
+/* Unified profile layout. The existing workspace shell retains its own positioning. */
+body.co-profile-review .topbar h1{font-size:18px!important;line-height:1.4!important}body.co-profile-review .profile-setup-note{display:none!important}
+body.co-profile-review .pf-form.pf-review-layout{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;width:100%;min-width:0;align-items:start;box-sizing:border-box}
+.pf-review-layout>*{min-width:0;box-sizing:border-box}.pf-review-intro,.pf-review-extra,.pf-review-layout .pf-savebar{grid-column:1/-1}
+.pf-review-intro h2{font:600 36px/1.2 'Playfair Display',serif!important;margin:0 0 8px!important}.pf-review-intro p{margin:0 0 20px;color:var(--muted)}
+.pf-review-intro ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;list-style:none;padding:0;margin:0 0 4px}.pf-review-intro li{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--border);min-width:0}.pf-review-intro li:first-child{border-bottom:3px solid #770b18;font-weight:700}.pf-step-number{display:grid;place-items:center;flex:0 0 30px;height:30px;border:1px solid var(--border);border-radius:50%}.pf-review-intro li:first-child .pf-step-number{background:#770b18;color:white}
+body.co-profile-review .pf-review-layout>.pf-card{padding:22px!important;margin:0!important;box-shadow:none!important;border-radius:14px;background:var(--white,#fcf7f1)}body.co-profile-review .pf-review-layout .pf-head{margin:0 0 18px;padding:0}.pf-review-layout .pf-head>.pf-icon,.pf-review-layout .pf-head .muted{display:none}.pf-review-layout .pf-head h2{font:600 26px/1.3 'Playfair Display',serif!important}
+.pf-review-identity{display:grid;grid-template-columns:112px minmax(0,1fr);gap:8px 18px;align-items:start;padding:0;margin:0 0 16px;min-width:0}.pf-review-identity .pf-photo-row{position:static!important;grid-column:1;grid-row:1/4;display:flex!important;flex-direction:column!important;align-items:center;gap:8px;width:112px;margin:0!important;padding:0!important;border:0!important;background:none!important}.pf-review-identity .pf-photo-row>div{display:none}.pf-review-identity .pf-avatar{width:90px!important;height:90px!important;flex:none!important;display:grid!important;place-items:center;border-radius:50%;overflow:hidden}.pf-review-identity .pf-avatar img{width:100%;height:100%;object-fit:cover}.pf-review-identity .pf-photo-row .pf-btn{width:112px;white-space:normal;justify-content:center;font-size:12px;padding:7px;box-sizing:border-box}
+.pf-review-identity>h3,.pf-review-identity>p{grid-column:2;margin:0!important;overflow-wrap:anywhere}.pf-review-identity>h3{font:600 24px/1.3 'Playfair Display',serif;padding-top:8px}.pf-review-contacts{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:12px 0 0;padding:14px 0;border-block:1px solid var(--border)}.pf-review-contacts>*{min-width:0;overflow-wrap:anywhere;font-size:14px!important;margin:0!important}.pf-review-contacts p{direction:ltr}.pf-review-edit{grid-column:2;margin:0!important}.pf-review-edit summary,.pf-review-extra>summary{cursor:pointer;font-size:13px;padding:8px 0}.pf-review-edit[open]{grid-column:1/-1}.pf-review-edit .pf-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px}.pf-review-saved{padding:12px;background:var(--panel,#f3e7df);border-radius:8px;font-size:13px;margin:12px 0 18px}
+.pf-review-layout .pf-content{display:block!important}.pf-review-layout .pf-cover{height:200px!important;min-height:0!important}.pf-review-layout .pf-content>.field>label:first-child{display:none}.pf-review-layout .pf-textarea textarea{height:120px!important;min-height:120px!important}.pf-review-layout .pf-portfolio{margin-top:14px}.pf-review-layout .pf-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}.pf-review-layout .pf-empty{padding:16px!important;min-height:100px!important}.pf-review-layout .pf-empty-icon,.pf-review-layout .pf-empty p{display:none}.pf-review-layout .pf-note{font-size:11px}.pf-review-layout .pf-savebar{position:static!important;display:flex;flex-wrap:wrap;gap:12px;padding:16px 0!important;margin:0!important;background:transparent!important;box-shadow:none!important;border-top:1px solid var(--border)}.pf-review-layout .pf-savebar-status{flex:1}.co-profile-review .pf-approval{display:none!important}
+@media(max-width:1100px){body.co-profile-review .pf-form.pf-review-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.pf-review-intro h2{font-size:28px!important}.pf-review-intro ol{gap:8px}.pf-review-intro li{font-size:11px;gap:5px}.pf-step-number{flex-basis:24px;height:24px}.pf-review-contacts{grid-template-columns:minmax(0,1fr)}.pf-review-edit .pf-grid{grid-template-columns:minmax(0,1fr)}}
+html body.co-profile-review .coordinator-shell .main .topbar h1{font-size:18px!important;line-height:1.4!important;margin:0!important}
+@media(max-width:1000px){html body.co-profile-review .side nav{display:flex!important;flex-wrap:wrap!important;overflow:visible!important;gap:6px!important}html body.co-profile-review .side nav a{flex:0 1 auto!important;padding:8px!important;font-size:12px!important}html body.co-profile-review .main .topbar{flex-wrap:wrap;gap:12px}}
+
+/* Profile reference proportions; colors come from the existing shared theme. */
+html body.co-profile-review .pf-review-intro h2{font-size:38px!important}html body.co-profile-review .pf-review-intro ol{padding:12px 16px;margin-top:26px;gap:22px;border-radius:20px;}html body.co-profile-review .pf-review-intro li{font-size:15px;padding:0 0 12px;gap:15px}html body.co-profile-review .pf-step-number{flex-basis:42px;height:42px;font-size:19px;}
+html body.co-profile-review .pf-review-layout>.pf-card{border-radius:22px!important;padding:24px!important;}html body.co-profile-review .pf-review-layout .pf-head h2{font-size:27px!important;}html body.co-profile-review .pf-review-identity{grid-template-columns:130px minmax(0,1fr);gap:10px 20px}html body.co-profile-review .pf-review-identity .pf-photo-row{width:130px}html body.co-profile-review .pf-review-identity .pf-avatar{width:120px!important;height:120px!important;}html body.co-profile-review .pf-review-identity>h3{font-size:27px!important}html body.co-profile-review .pf-review-contacts{gap:14px;padding-top:10px}html body.co-profile-review .pf-review-contacts>*{border-radius:16px;padding:10px!important;}
+html body.co-profile-review .pf-review-saved{border-radius:16px;font-size:14px}html body.co-profile-review .pf-review-about>label{font:600 22px/1.3 'Playfair Display',serif!important}html body.co-profile-review .pf-textarea{border-radius:16px!important;}html body.co-profile-review .pf-review-layout .pf-textarea textarea{height:150px!important;min-height:150px!important}html body.co-profile-review .pf-review-layout .pf-cover{height:230px!important;border-radius:16px!important}html body.co-profile-review .pf-gallery{gap:12px!important}html body.co-profile-review .pf-gallery figure{border-radius:18px!important;overflow:hidden}html body.co-profile-review .pf-portfolio-head .pf-btn,html body.co-profile-review .pf-save{border-radius:999px!important}
+@media(max-width:600px){html body.co-profile-review .pf-review-intro h2{font-size:28px!important}html body.co-profile-review .pf-review-intro ol{padding:10px;gap:8px}html body.co-profile-review .pf-step-number{flex-basis:26px;height:26px;font-size:14px}html body.co-profile-review .pf-review-intro li{font-size:10px;gap:4px}html body.co-profile-review .pf-review-identity{grid-template-columns:90px minmax(0,1fr);gap:8px 12px}html body.co-profile-review .pf-review-identity .pf-photo-row{width:90px}html body.co-profile-review .pf-review-identity .pf-avatar{width:82px!important;height:82px!important}}
+
+/* Portfolio counts belong in the heading, unlike the bio counter. */
+html body.co-profile-review #pfPhotoCount{position:static!important;inset:auto!important;flex:none;margin:0;padding:2px 8px}
+html body.co-profile-review .pf-portfolio-head h3{flex-wrap:wrap;gap:6px}
+html body.co-profile-review .pf-review-identity{grid-template-rows:auto auto auto auto;align-content:start;row-gap:8px}
+html body.co-profile-review .pf-review-identity>p:empty{display:none}
+html body.co-profile-review .pf-review-identity>h3{grid-row:1}
+html body.co-profile-review .pf-review-identity>p:not(:empty){grid-row:2}
+html body.co-profile-review .pf-review-identity .pf-photo-row{grid-row:1/4}
+html body.co-profile-review .pf-review-edit{grid-row:3;align-self:start}
+html body.co-profile-review .pf-review-contacts{grid-row:4}
+html body.co-profile-review .pf-review-identity .pf-photo-row .pf-btn{display:flex!important;align-items:center;justify-content:center;min-height:34px;line-height:1.2;text-align:center}
+html body.co-profile-review .pf-review-edit[open]{grid-row:auto}
+
+
+html.eb-dark body.co-profile-review .pf-add,html.eb-dark body.co-profile-review .pf-empty{background:#24364c!important;border-color:#53667e!important;color:#f5f0e8!important}
+html.eb-dark body.co-profile-review .pf-add strong,html.eb-dark body.co-profile-review .pf-add small,html.eb-dark body.co-profile-review .pf-add i{color:#e8c9a5!important}
+html.eb-dark body.co-profile-review .pf-cover{color:#b8c2d0!important}
+
+/* Reference composition, using the site's existing theme colors. */
+body.co-profile-review .pf-review-layout{align-items:stretch!important;gap:24px!important}
+body.co-profile-review .pf-review-intro{position:relative;padding-top:10px;isolation:isolate}
+body.co-profile-review .pf-review-intro h2{font-size:clamp(32px,3.5vw,48px)!important;max-width:75%}
+body.co-profile-review .pf-review-intro ol{padding:18px 0 0;margin-top:28px;gap:20px;border-radius:0}
+body.co-profile-review .pf-review-layout>.pf-card{padding:28px!important;border-radius:26px!important}
+body.co-profile-review .pf-review-layout .pf-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+body.co-profile-review .pf-card-caption{margin:0 0 24px;font-size:14px}
+body.co-profile-review .pf-edit-trigger,body.co-profile-review .pf-header-upload{flex:none;border-radius:999px!important;padding:9px 16px!important;font-size:13px;white-space:nowrap}
+body.co-profile-review .pf-review-identity{grid-template-rows:auto auto;align-items:center;gap:20px;grid-template-columns:130px minmax(0,1fr)}
+body.co-profile-review .pf-business-info{grid-column:2;grid-row:1;align-self:center;min-width:0}
+body.co-profile-review .pf-business-info h3{font:700 26px/1.3 'DM Sans',sans-serif;margin:0 0 10px;overflow-wrap:anywhere}
+body.co-profile-review .pf-business-info p{margin:5px 0;color:var(--muted)}
+body.co-profile-review .pf-business-info p:empty{display:none}
+body.co-profile-review .pf-review-identity .pf-photo-row{grid-row:1;grid-column:1}
+body.co-profile-review .pf-review-contacts{grid-row:2;grid-column:1/-1;padding:16px 0;margin:0}
+body.co-profile-review .pf-review-edit{grid-column:1/-1;grid-row:3;width:100%}
+body.co-profile-review .pf-review-edit:not([open]){display:none}
+body.co-profile-review .pf-review-edit>summary{display:none}
+body.co-profile-review .pf-review-layout .pf-cover{height:190px!important;border-style:dashed!important}
+body.co-profile-review .pf-review-layout .pf-portfolio{margin-top:24px}
+body.co-profile-review .pf-review-saved{margin:16px 0}
+@media(max-width:650px){body.co-profile-review .pf-review-layout>.pf-card{padding:18px!important}body.co-profile-review .pf-review-layout .pf-head{flex-wrap:wrap}body.co-profile-review .pf-review-intro h2{max-width:100%}body.co-profile-review .pf-review-identity{grid-template-columns:90px minmax(0,1fr)}body.co-profile-review .pf-business-info h3{font-size:21px}}
+/* Service editor: scroll the form, never underneath the dialog heading. */
+body[data-page="services"] .service-dialog[open]{display:flex;flex-direction:column;overflow:hidden}
+body[data-page="services"] .service-dialog-head{position:relative;top:auto;flex:0 0 auto;z-index:1}
+body[data-page="services"] .service-dialog #serviceForm{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+
+/* Welcome profile dashboard: reuse the existing editing/upload form. */
+.co-welcome-profile .pf-welcome-stats{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.co-welcome-profile .pf-welcome-stats>a{display:flex;align-items:center;gap:16px;padding:22px;border-radius:22px;text-decoration:none;color:inherit;margin:0}
+.pf-welcome-stats>a>i:first-child{font-size:24px;padding:16px;border-radius:50%;background:var(--rose-soft);color:var(--ink)}
+.pf-welcome-stats strong{display:block;font-size:28px;line-height:1.2}.pf-welcome-stats small{display:block;margin-top:6px;color:var(--muted);font-size:14px}.pf-welcome-stats>a>i:last-child{margin-inline-start:auto;font-size:13px}
+.co-welcome-profile .pf-welcome-cta{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 28px;border-radius:22px;background:var(--rose-soft)}
+.pf-welcome-cta h2{font:600 27px 'Playfair Display',serif;margin:0 0 6px}.pf-welcome-cta p{margin:0;color:var(--muted)}.pf-welcome-cta .btn{flex-shrink:0}
+.co-welcome-profile .pf-review-intro{padding-block:12px}.co-welcome-profile .pf-completion{padding:12px 16px;border-radius:14px;background:var(--cream);margin:12px 0}
+.co-welcome-profile .pf-bio-details{margin-top:16px}.pf-bio-details summary{cursor:pointer;padding:8px 0;font-weight:600}
+.co-welcome-profile .pf-savebar{padding-block:8px!important}.co-welcome-profile .pf-review-layout .pf-cover{height:130px!important}.co-welcome-profile .pf-card-caption{margin-bottom:18px}
+.co-welcome-profile .pf-review-layout .pf-note{line-height:1.5}
+html.eb-dark .co-welcome-profile .pf-welcome-cta{background:#24364c}
+@media(max-width:800px){.co-welcome-profile .pf-welcome-stats{grid-template-columns:1fr}.co-welcome-profile .pf-welcome-cta{flex-direction:column;align-items:stretch}}
+/* Compact welcome screen: keep account actions, remove redundant headings. */
+html body.co-welcome-profile .coordinator-shell .main .topbar>div:first-child{display:none!important}
+html body.co-welcome-profile .coordinator-shell .main .topbar{justify-content:flex-end!important;margin-bottom:10px!important;padding:0 0 10px!important;border-bottom:0;min-height:0!important}
+html body.co-welcome-profile .pf-review-intro>p{display:none!important}
+html body.co-welcome-profile .pf-review-intro{padding:0!important;margin:0!important}
+html body.co-welcome-profile .pf-review-intro h2{margin:0!important;font-size:clamp(28px,2.8vw,38px)!important;max-width:100%}
+html body.co-welcome-profile .pf-form.pf-review-layout{gap:16px!important}
+html body.co-welcome-profile .coordinator-shell .main{padding-top:18px!important;padding-bottom:24px!important}
+html body.co-welcome-profile .pf-welcome-stats{gap:16px}
+html body.co-welcome-profile .pf-welcome-stats>a{padding:16px 20px!important;gap:12px;min-height:0!important}
+html body.co-welcome-profile .pf-welcome-stats>a>i:first-child{padding:12px;font-size:21px}
+html body.co-welcome-profile .pf-welcome-stats strong{font-size:24px}
+html body.co-welcome-profile .pf-review-layout>.pf-card{padding:22px!important}
+html body.co-welcome-profile .pf-card-caption{margin-bottom:14px}
+html body.co-welcome-profile .pf-review-identity{gap:12px 18px}
+html body.co-welcome-profile .pf-review-layout .pf-cover{height:150px!important}
+html body.co-welcome-profile .pf-review-layout .pf-empty{min-height:80px!important;padding:12px!important}
+html body.co-welcome-profile .pf-welcome-cta{padding:18px 22px}
+@media(max-width:650px){html body.co-welcome-profile .coordinator-shell .main{padding-inline:16px!important}html body.co-welcome-profile .pf-review-layout>.pf-card{padding:18px!important}}
+/* Service editor follows the existing Elora workspace palette. */
+body[data-page="services"] #serviceDialog{background:var(--status-surface,#fff9f5)!important;color:var(--ink,#700b12)!important;border-color:var(--line,#e5d5ce)!important}
+body[data-page="services"] #serviceDialog .service-dialog-head{background:var(--status-surface,#fff9f5)!important;border-color:var(--line,#e5d5ce)!important}
+body[data-page="services"] #serviceDialog #serviceForm{background:transparent!important;outline:0!important}
+body[data-page="services"] #serviceDialog :is(input:not([type="checkbox"]),textarea,select){background:#faf4ee!important;color:var(--ink,#700b12)!important;border:1px solid var(--line,#e5d5ce)!important;box-shadow:none!important}
+body[data-page="services"] #serviceDialog :is(input,textarea,select):focus-visible{outline:2px solid var(--rose,#a65b60)!important;outline-offset:2px}
+body[data-page="services"] #serviceDialog .service-form-actions button[type="submit"]{background:var(--ink,#700b12)!important;border-color:var(--ink,#700b12)!important;color:#fff9f5!important}
+body[data-page="services"] #serviceDialog #clearServiceImage{justify-self:start;background:transparent!important;color:var(--ink,#700b12)!important;border:1px solid var(--line,#e5d5ce)!important;padding:7px 12px}
+body[data-page="services"] #serviceDialog input[type="checkbox"]{accent-color:var(--ink,#700b12)}
+html.eb-dark body[data-page="services"] #serviceDialog,html.eb-dark body[data-page="services"] #serviceDialog .service-dialog-head{background:#19283b!important;color:#f5f0e8!important;border-color:#34465c!important}
+html.eb-dark body[data-page="services"] #serviceDialog :is(input:not([type="checkbox"]),textarea,select){background:#142132!important;color:#f5f0e8!important;border-color:#34465c!important}
+html.eb-dark body[data-page="services"] #serviceDialog .service-form-actions button[type="submit"]{background:#e8c9a5!important;color:#18202b!important;border-color:#e8c9a5!important}
+html.eb-dark body[data-page="services"] #serviceDialog #clearServiceImage{color:#e8c9a5!important;border-color:#34465c!important}
+body[data-page="calendar"] #availability{margin-bottom:24px}
+body[data-page="calendar"] #availability>.panel-head p{max-width:800px;line-height:1.6}
+body[data-page="calendar"] #availability .week-grid .day-row{min-height:52px}
+body[data-page="calendar"] #availability .av-actions{display:flex;justify-content:flex-end;margin-top:14px}
+body[data-page="calendar"] #availability .av-actions .btn{background:var(--ink,#700b12);color:#fff9f5}
+/* Calendar: a single page title and concise section headings. */
+body[data-page="calendar"] .topbar>div:first-child>p,
+body[data-page="calendar"] #availability>.panel-head,
+body[data-page="calendar"] #availability .av-week .av-card-head p{display:none!important}
+body[data-page="calendar"] #availability .av-week .av-card-head{margin-top:0}

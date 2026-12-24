@@ -3,15 +3,20 @@
 <html lang="en">
 
 <head>
-<script src="/Share/elora-theme.js?v=midnight-2"></script>
-<script src="../../js/eventbox-server-bridge.js?v=marketplace-guest-6"></script>
+<base href="@ViewData["EloraBaseUrl"]">
+<script src="/Share/elora-mvc-navigation.js?v=2"></script>
+<script type="application/json" id="elora-page-state">@Html.Raw(ViewData["EloraPageState"])</script>
+<meta name="elora-page-path" content="@ViewData["EloraLegacyPageUrl"]">
+<script src="/Share/elora-show-more.js?v=1&amp;mvc=1"></script>
+<script src="/Share/elora-theme.js?v=midnight-2&amp;mvc=1"></script>
+<script src="../../js/eventbox-server-bridge.js?v=marketplace-guest-6&amp;mvc=1"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Élora | Product Details</title>
 
     <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" media="print" data-async-stylesheet>
 
     <link rel="stylesheet"
           href="../customer.css/customer-categories.css?v=elora-1">
@@ -19,13 +24,18 @@
 <link rel="stylesheet" href="../customer.css/customer-navbar-clean.css?v=elora-6">
 <link rel="stylesheet" href="../../Share/eventbox-brand.css?v=navcompact-20261202">
     <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="../customer.css/customer-flower-catalogue.css?v=all-categories-20261202"><link rel="stylesheet" href="../customer.css/customer-category-shop.css?v=nav-unified-20261202"><link rel="stylesheet" href="../customer.css/customer-catalogue-compact.css?v=compact-1"><link rel="stylesheet" href="../customer.css/customer-navbar-unified.css?v=unified-20261202"><link rel="stylesheet" href="/Customer/customer.css/customer-home-colors.css?v=20261207-1">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" media="print" data-async-stylesheet>
+<link rel="stylesheet" href="../customer.css/customer-flower-catalogue.css?v=all-categories-20261202"><link rel="stylesheet" href="../customer.css/customer-category-shop.css?v=nav-unified-20261202"><link rel="stylesheet" href="../customer.css/customer-catalogue-compact.css?v=compact-1"><link rel="stylesheet" href="../customer.css/customer-navbar-unified.css?v=floating-1"><link rel="stylesheet" href="/Customer/customer.css/customer-home-colors.css?v=coordinator-palette-2">
 <link rel="stylesheet" href="/Customer/customer.css/customer-commerce.css?v=marketplace-6">
 <link rel="stylesheet" href="/Customer/customer.css/customer-product-page.css?v=marketplace-6">
 <link rel="stylesheet" href="/Customer/customer.css/customer-glass-surfaces.css?v=solid-home-2">
-<link rel="stylesheet" href="/Customer/customer.css/customer-owner-colors.css?v=light-sidebar-2">
-<link rel="stylesheet" href="/Share/elora-dark-theme.css?v=midnight-2">
+<link rel="stylesheet" href="/Customer/customer.css/customer-owner-colors.css?v=coordinator-palette-2">
+<link rel="stylesheet" href="/Share/elora-dark-theme.css?v=midnight-3">
+<link rel="stylesheet" href="/Share/elora-product-gallery.css?v=1">
+<script defer src="/Share/elora-product-gallery.js?v=1&amp;mvc=1"></script>
+
+<link rel="stylesheet" href="/Share/fonts/elora-fonts.css?v=1">
+<link rel="stylesheet" href="/Share/elora-typography.css?v=6">
 </head>
 
 <body class="el-customer-glass el-product-page">
@@ -57,30 +67,30 @@
 
             <div class="footer-column">
                 <h3>Quick Links</h3>
-                <a href="customer-home.html">Home</a>
-                <a href="customer-categories.html">Categories</a>
-                <a href="customer-how-it-works.html">How It Works</a>
-                <a href="customer-about.html">About Us</a>
+                <a href="/Customer/customer-home">Home</a>
+                <a href="/Customer/customer-categories">Categories</a>
+                <a href="/Customer/customer-how-it-works">How It Works</a>
+                <a href="/Customer/customer-about">About Us</a>
             </div>
 
             <div class="footer-column">
                 <h3>Customer Support</h3>
-                <a href="customer-contact.html">Contact Us</a>
-                <a href="customer-help.html">Help Center</a>
-                <a href="customer-refund-cancellation-policy.html">
+                <a href="/Customer/customer-contact">Contact Us</a>
+                <a href="/Customer/customer-help">Help Center</a>
+                <a href="/Customer/customer-refund-cancellation-policy">
                     Refund & Cancellation
                 </a>
             </div>
 
             <div class="footer-column">
                 <h3>Explore</h3>
-                <a href="customer-ai-recommendation.html">
+                <a href="/Customer/customer-ai-recommendation">
                     AI Gift Suggestions
                 </a>
-                <a href="customer-reminders.html">
+                <a href="/Customer/customer-reminders">
                     Occasion Reminders
                 </a>
-                <a href="customer-subscription.html">
+                <a href="/Customer/customer-subscription">
                     Subscriptions
                 </a>
             </div>
@@ -100,17 +110,18 @@
 
 
 
-<script src="../../js/eventbox-core.js?v=marketplace-guest-6"></script>
-<script src="../../js/eventbox-marketplace.js?v=chocolate-1"></script>
-<script src="../../js/eventbox-transactions.js?v=marketplace-guest-6"></script>
-<script src="/Customer/customer.js/customer-commerce.js?v=ai-phase2-2"></script>
-<script src="../../Share/eventbox-categories.js?v=chocolate-3"></script>
+<script src="../../js/eventbox-core.js?v=marketplace-guest-6&amp;mvc=1"></script>
+<script src="../../js/eventbox-marketplace.js?v=chocolate-1&amp;mvc=1"></script>
+<script src="../../js/eventbox-transactions.js?v=marketplace-guest-6&amp;mvc=1"></script>
+<script src="/Customer/customer.js/customer-commerce.js?v=ai-phase2-2&amp;mvc=1"></script>
+<script src="../../Share/eventbox-categories.js?v=chocolate-3&amp;mvc=1"></script>
 
 
-<script src="../../js/eventbox-brand.js?v=assistant-1"></script>
-<script src="/Customer/customer.js/customer-product-page.js?v=ai-phase2-2"></script>
+<script src="../../js/eventbox-brand.js?v=custom-package-2&amp;mvc=1"></script>
+<script src="/Customer/customer.js/customer-product-page.js?v=ai-phase2-2&amp;mvc=1"></script>
 </body>
 </html>
+
 
 
 

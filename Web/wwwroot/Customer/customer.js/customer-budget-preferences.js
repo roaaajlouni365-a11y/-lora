@@ -6,7 +6,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!form || !window.EventBoxGiftAI) return;
 
     if (!window.EventBoxAuth || !EventBoxAuth.customerLoggedIn()) {
-        try { EventBoxAuth.write("eb.pendingShopping", { kind: "page", returnUrl: location.pathname + location.search }); } catch (_) {}
+        try { EventBoxAuth.write("eb.pendingShopping", { kind: "page", returnUrl: ((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname) + location.search }); } catch (_) {}
         location.href = "customer-login.html";
         return;
     }

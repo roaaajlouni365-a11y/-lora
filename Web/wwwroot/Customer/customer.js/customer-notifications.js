@@ -47,6 +47,52 @@ document.addEventListener(
 
 
         let deletingId = null;
+        document.body.classList.add('el-notifications-designed');
+        const notificationArabic = localStorage.getItem('eb-lang') === 'ar';
+        const nt = (en, ar) => notificationArabic ? ar : en;
+        const overview = document.createElement('section');
+        overview.className = 'notification-overview';
+        overview.setAttribute('aria-label', nt('Notification summary','ملخص الإشعارات'));
+        const notificationGroups = [
+            ['all', nt('All Notifications','كل الإشعارات'), 'bell'],
+            ['Bookings', nt('Bookings','الحجوزات'), 'calendar-days'],
+            ['Orders', nt('Orders','الطلبات'), 'bag-shopping'],
+            ['Reminders', nt('Reminders','التذكيرات'), 'star'],
+            ['Updates', nt('Updates','التحديثات'), 'bullhorn']
+        ];
+        overview.innerHTML = notificationGroups.map(([key,label,icon]) => `<button type="button" data-notification-category="${key}" aria-pressed="${key==='all'}"><i class="fa-solid fa-${icon}" aria-hidden="true"></i><span><strong data-category-count="${key}">0</strong><span>${label}</span></span></button>`).join('');
+        document.querySelector('.notifications-hero').after(overview);
+        const toolbar = document.querySelector('.notifications-section .toolbar');
+        const tabs = document.createElement('div');
+        tabs.className = 'notification-category-tabs';
+        tabs.setAttribute('role','group');
+        tabs.setAttribute('aria-label',nt('Notification categories','فئات الإشعارات'));
+        tabs.innerHTML = notificationGroups.map(([key,label]) => `<button type="button" data-notification-category="${key}" aria-pressed="${key==='all'}">${key==='all'?nt('All','الكل'):label}</button>`).join('');
+        toolbar.prepend(tabs);
+        const searchLabel = document.createElement('label');
+        searchLabel.className = 'notification-search';
+        const searchIcon = document.createElement('i');
+        searchIcon.className = 'fa-solid fa-magnifying-glass';
+        searchIcon.setAttribute('aria-hidden','true');
+        const searchInput = document.createElement('input');
+        searchInput.type = 'search';
+        searchInput.placeholder = nt('Search in notifications…','ابحث في الإشعارات…');
+        searchInput.setAttribute('aria-label',nt('Search notifications','البحث في الإشعارات'));
+        searchLabel.append(searchIcon,searchInput);
+        toolbar.querySelector('.filters').prepend(searchLabel);
+        typeFilter.add(new Option(nt('Updates','التحديثات'),'Updates'));
+        readFilter.options[0].textContent = nt('All Statuses','كل الحالات');
+        document.querySelectorAll('[data-notification-category]').forEach(button => button.addEventListener('click',() => {
+            typeFilter.value = button.dataset.notificationCategory;
+            renderNotifications();
+        }));
+        searchInput.addEventListener('input',renderNotifications);
+        const heroTitle = document.querySelector('.notifications-hero h1');
+        heroTitle.insertAdjacentHTML('beforebegin','<span class="notification-heading-icon" aria-hidden="true"><i class="fa-regular fa-bell"></i></span>');
+        const heroDescription = document.querySelector('.notifications-hero p');
+        heroDescription.textContent = nt('Stay updated with your orders, bookings, and more.','تابع آخر أخبار طلباتك وحجوزاتك والمزيد.');
+        heroDescription.className = 'notification-description';
+        document.getElementById('markAllReadBtn').innerHTML = '<i class="fa-solid fa-check" aria-hidden="true"></i> '+nt('Mark All as Read','تعليم الكل كمقروء');
 
 
         // =========================
@@ -318,10 +364,17 @@ document.addEventListener(
                     .filter(
                         belongsToCustomer
                     );
+            const groupFor = n => categoryOf(n.eventType || n.type);
+            const isUpdate = n => !['Bookings','Orders','Reminders'].includes(groupFor(n));
+            document.querySelectorAll('[data-category-count]').forEach(counter => {
+                const key = counter.dataset.categoryCount;
+                counter.textContent = allNotifications.filter(n => key==='all'||(key==='Updates'?isUpdate(n):groupFor(n)===key)).length;
+            });
+            document.querySelectorAll('[data-notification-category]').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.notificationCategory===typeFilter.value)));
 
 
             updateStats(allNotifications);
-            const selected=typeFilter.value;const categories=[...new Set(allNotifications.map(n=>categoryOf(n.eventType||n.type)))];typeFilter.replaceChildren();for(const label of ['All Categories',...categories]){const option=document.createElement('option');option.value=label==='All Categories'?'all':label;option.textContent=label;typeFilter.append(option)}typeFilter.value=categories.includes(selected)?selected:'all';
+            const selected=typeFilter.value;const categories=[...new Set([...allNotifications.map(n=>categoryOf(n.eventType||n.type)),'Updates'])];typeFilter.replaceChildren();for(const label of ['All Categories',...categories]){const option=document.createElement('option');option.value=label==='All Categories'?'all':label;option.textContent=label;typeFilter.append(option)}typeFilter.value=categories.includes(selected)?selected:'all';
 
 
             const readValue =
@@ -369,12 +422,13 @@ document.addEventListener(
                             }
 
 
-                            const typeMatch = typeValue==='all'||categoryOf(notification.eventType||notification.type)===typeValue;
+                            const typeMatch = typeValue==='all'||(typeValue==='Updates'?isUpdate(notification):groupFor(notification)===typeValue);
+                            const searchMatch = `${notification.title||''} ${notification.message||''}`.toLocaleLowerCase().includes(searchInput.value.trim().toLocaleLowerCase());
 
 
                             return (
                                 readMatch &&
-                                typeMatch
+                                typeMatch && searchMatch
                             );
 
                         }
@@ -445,6 +499,7 @@ document.addEventListener(
 
                     card.className =
                         "notification-card";
+                    card.dataset.category = categoryOf(notification.eventType || notification.type);
 
 
                     if (
@@ -513,7 +568,7 @@ document.addEventListener(
                                             class="action-btn"
                                             data-read="${notification.id}"
                                         >
-                                            Mark Read
+                                            ${nt('Mark as Read','تعليم كمقروء')}
                                         </button>
                                     `
                                     : ""
@@ -533,13 +588,13 @@ document.addEventListener(
                                     : ""
                             }
 
-                            <button
+                            <details class="notification-more"><summary aria-label="${nt('More actions','المزيد من الإجراءات')}">•••</summary><button
                                 type="button"
                                 class="action-btn delete-btn"
                                 data-delete="${notification.id}"
                             >
-                                Delete
-                            </button>
+                                ${nt('Delete','حذف')}
+                            </button></details>
 
                         </div>
                     `;

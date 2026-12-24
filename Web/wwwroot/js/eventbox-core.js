@@ -4,7 +4,7 @@
   // Authentication screens must always own the browser tab, even if a stale or
   // manually constructed link opens one inside an in-page details dialog.
   try {
-    if (window.top !== window && /(?:login|register|forgot-password)\.html$/i.test(window.location.pathname)) {
+    if (window.top !== window && /(?:login|register|forgot-password)\.html$/i.test(((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname))) {
       window.top.location.replace(window.location.href);
       return;
     }
@@ -89,11 +89,21 @@
   function users() { const value=read(KEYS.users,[]); return Array.isArray(value)?value:[]; }
   function saveUsers(value) { try{const raw=localStorage.getItem(KEYS.users);if(raw!==null&&!Array.isArray(JSON.parse(raw)))return false;}catch(_){alert('Saved account data needs review. No account was overwritten.');return false;}return write(KEYS.users,value); }
   function seed() { /* No browser-created demo accounts. */ }
+  let cachedAccountList, cachedAccountId, cachedAccount;
   function current() {
-    const s = read(KEYS.session, null), list = users();
-    if (!tabId || !s || s.sessionVersion !== 2 || s.tabId !== tabId || !s.userId || !Array.isArray(list)) return null;
-    const matches = list.filter(u => u && u.id === s.userId);
-    return matches.length === 1 && matches[0].role === s.role ? matches[0] : null;
+    const s = read(KEYS.session, null);
+    if (!tabId || !s || s.sessionVersion !== 2 || s.tabId !== tabId || !s.userId) return null;
+    try {
+      const raw = storageFor(KEYS.users).getItem(KEYS.users);
+      if (raw !== cachedAccountList || s.userId !== cachedAccountId) {
+        const list = JSON.parse(raw);
+        const matches = Array.isArray(list) ? list.filter(u => u && u.id === s.userId) : [];
+        cachedAccount = matches.length === 1 ? matches[0] : null;
+        cachedAccountId = s.userId;
+        cachedAccountList = raw;
+      }
+      return cachedAccount?.role === s.role ? structuredClone(cachedAccount) : null;
+    } catch (_) { return null; }
   }
   function customerLoggedIn() {
     const session=read(KEYS.session,null), user=current();
@@ -102,7 +112,7 @@
       Date.now()-Date.parse(session.issuedAt)<24*60*60*1000 && user &&
       user.role==='Customer' && user.accountAccessStatus==='Active' && !user.deletedAt);
   }
-  function requireCustomer(returnUrl) { if(customerLoggedIn()) return true; if(window.EventBoxAuth?.restoreServerSession?.() && customerLoggedIn()) return true; write("eb.pendingCustomerAction", {returnUrl:returnUrl || location.pathname + location.search, createdAt:now()}); location.href="customer-login.html"; return false; }
+  function requireCustomer(returnUrl) { if(customerLoggedIn()) return true; if(window.EventBoxAuth?.restoreServerSession?.() && customerLoggedIn()) return true; write("eb.pendingCustomerAction", {returnUrl:returnUrl || ((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname) + location.search, createdAt:now()}); location.href="customer-login.html"; return false; }
   function wishlistKey(customerId) { return "eb.wishlist." + customerId; }
   function getWishlist(customerId) { return read(wishlistKey(customerId), []); }
   function saveWishlist(customerId, items) { return write(wishlistKey(customerId), items); }
@@ -156,6 +166,12 @@
     return {ok:true,user:safe,nextPage};
   }
   function logout() { clearTabIdentity(); window.dispatchEvent(new CustomEvent('eventbox:session-changed')); if(tabWindow!==window)tabWindow.dispatchEvent(new tabWindow.CustomEvent('eventbox:session-changed')); }
+  window.EventBoxCustomerSignOut = function () {
+    try {
+      window.EventBoxAuth.logout();
+      tabWindow.location.replace(new URL('/Customer/customer.html/customer-home.html', window.location.origin).href);
+    } catch (error) { window.alert(error.message || 'Could not sign out. Please try again.'); }
+  };
   function requireRole(role) {
     let user = current();
     if (!user || (role === 'Customer' && !customerLoggedIn())) {
@@ -166,19 +182,23 @@
     const homePage = account => account.role === "Admin" ? "../../Admin/admin.html/admin-dashboard.html" : account.role === "ShopOwner" ? "../../shopOwner/shopowner.html/shopowner-dashboard.html" : account.role === "EventCoordinator" ? "../../EventCoordinator/coordinator.html/coordinator-dashboard.html" : "../../Customer/customer.html/customer-home.html";
     if (!user) { window.location.href = loginPage; return null; }
     if (user.role !== role) { window.location.href = homePage(user); return null; }
-    // Service management and event bookings belong to Event Coordinators.
+    // Approved shops offering services use their own service management pages.
+    // Event appointments and coordinator calendars remain outside the shop area.
     // Popup pages run inside a shared host, so check their requested target too.
-    let requestedPath = location.pathname, popupTarget = new URLSearchParams(location.search).get("ebTarget");
+    let requestedPath = ((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname), popupTarget = new URLSearchParams(location.search).get("ebTarget");
     if (popupTarget) { try { const target = new URL(popupTarget, location.href); if (target.origin === location.origin) requestedPath = target.pathname; } catch (_) {} }
-    if (role === "ShopOwner" && /\/shopowner\.html\/shopowner-(?:services|service-packages|service-details|add-service|bookings|booking-details|calendar|availability)\.html$/i.test(requestedPath)) {
+    const shopServicePage = /\/shopowner\.html\/shopowner-(?:services|service-packages|service-details|add-service)\.html$/i.test(requestedPath);
+    const shopAppointmentPage = /\/shopowner\.html\/shopowner-(?:bookings|booking-details|calendar|availability)\.html$/i.test(requestedPath);
+    const shopOffersServices = user.accountApprovalStatus === 'Approved' && Array.isArray(user.offerings) && user.offerings.includes('Services');
+    if (role === "ShopOwner" && (shopAppointmentPage || (shopServicePage && !shopOffersServices))) {
       window.location.replace(popupTarget ? "../../shopOwner/shopowner.html/shopowner-dashboard.html" : "shopowner-dashboard.html");
       return null;
     }
     if (user.accountAccessStatus !== "Active" || user.deletedAt) { logout(); alert("Your account is no longer active."); window.location.href=loginPage; return null; }
     if (role === 'Customer' && !customerLoggedIn()) { logout(); window.location.href='customer-login.html'; return null; }
-    if (role === "ShopOwner" && user.accountApprovalStatus !== "Approved" && !/shopowner-(onboarding|pending-approval)\.html$/.test(location.pathname)) { window.location.href = "shopowner-pending-approval.html"; return null; }
-    if (role === "EventCoordinator" && user.accountApprovalStatus !== "Approved" && !/coordinator-pending-approval\.html$/.test(location.pathname)) { window.location.href = "coordinator-pending-approval.html"; return null; }
-    if(role==='ShopOwner'&&user.subscriptionId&&!/shopowner-(subscription|payment|payment-history|profile|settings|notifications|onboarding|pending-approval)\.html$/.test(location.pathname)&&!subscriptionValid(user)){location.href='shopowner-subscription.html';return null;}
+    if (role === "ShopOwner" && user.accountApprovalStatus !== "Approved" && !/shopowner-(onboarding|pending-approval)\.html$/.test(((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname))) { window.location.href = "shopowner-pending-approval.html"; return null; }
+    if (role === "EventCoordinator" && user.accountApprovalStatus !== "Approved" && !/coordinator-pending-approval\.html$/.test(((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname))) { window.location.href = "coordinator-pending-approval.html"; return null; }
+    if(role==='ShopOwner'&&user.subscriptionId&&!/shopowner-(subscription|payment|payment-history|profile|settings|notifications|onboarding|pending-approval)\.html$/.test(((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname))&&!subscriptionValid(user)){location.href='shopowner-subscription.html';return null;}
     return user;
   }
   function registerCustomer(data) { seed(); const list = users(); const email = String(data.email || "").trim().toLowerCase(); if (!email || !data.password || !data.name) return { ok:false, message:"Name, email and password are required." }; if (list.some(u => String(u.email).toLowerCase() === email && !u.deletedAt)) return { ok:false, message:"An active account already uses this email." }; const user = normalize(Object.assign({}, data, { id:id("usr"), email, role:"Customer", accountApprovalStatus:"Approved", accountAccessStatus:"Active", subscriptionStatus:"NotRequired", passwordOnboardingStatus:"Complete" })); list.push(user); if(!saveUsers(list))return {ok:false,message:"The account could not be saved. Existing records were preserved."}; return { ok:true, user }; }
@@ -296,7 +316,7 @@
   runCustomerReminders();window.addEventListener('pageshow',runCustomerReminders);window.addEventListener('focus',runCustomerReminders);window.addEventListener('eventbox:data-changed',event=>{if(event.detail==='customerReminders')runCustomerReminders();});
   function protectedPageRole() {
     const popupRole=new URLSearchParams(location.search).get('ebRole');if(['Admin','Customer','ShopOwner','EventCoordinator'].includes(popupRole))return popupRole;
-    const path=location.pathname.toLowerCase();
+    const path=((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname).toLowerCase();
     if (/(?:login|register|forgot-password)\.html$/.test(path)) return null;
     if (path.includes('/admin.html/')) return 'Admin';
     if (path.includes('/shopowner.html/')) return 'ShopOwner';
@@ -320,9 +340,10 @@
     const button=event.target.closest?.('#logoutBtn, .logout-btn, .dropdown-logout');
     if (!button) return;
     event.preventDefault(); event.stopImmediatePropagation();
+    if (((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname).toLowerCase().includes('/customer.html/')) { window.EventBoxCustomerSignOut(); return; }
     // Use the public logout: on server pages it also ends the server session (the bridge patches it).
     (window.EventBoxAuth && typeof window.EventBoxAuth.logout === 'function' ? window.EventBoxAuth.logout : logout)();
-    const path=location.pathname.toLowerCase();
+    const path=((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname).toLowerCase();
     tabWindow.location.href=path.includes('/admin.html/')?'admin-login.html':path.includes('/shopowner.html/')?'shopowner-login.html':path.includes('/coordinator.html/')?'coordinator-login.html':'customer-home.html';
   },true);
   for (const type of ['click','submit']) document.addEventListener(type,event=>{
@@ -361,18 +382,18 @@
       if (key !== KEYS.session && !legacyIdentityKeys.includes(key)) channel.postMessage({type:'data-changed',key});
     };
   }
-  if(!/shopowner-login\.html$/i.test(location.pathname))seed();
+  if(!/shopowner-login\.html$/i.test(((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname)))seed();
   document.addEventListener("DOMContentLoaded", function () {
-    const path = location.pathname.toLowerCase();
-    if (path.includes("/shopowner.html/") || path.includes("/coordinator.html/")) { document.querySelectorAll(".sidebar a").forEach(function(link){ link.classList.toggle("active", link.getAttribute("href") === location.pathname.split("/").pop()); }); }
+    const path = ((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname).toLowerCase();
+    if (path.includes("/shopowner.html/") || path.includes("/coordinator.html/")) { document.querySelectorAll(".sidebar a").forEach(function(link){ link.classList.toggle("active", link.getAttribute("href") === ((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname).split("/").pop()); }); }
     if (path.includes("/admin.html/")) {
-      document.querySelectorAll(".sidebar a, .sidebar-menu a, .sidebar-nav a").forEach(function(link) { const href=link.getAttribute("href")||""; const navUrl=new URL(href,location.href);link.classList.toggle("active",navUrl.pathname===location.pathname); });
+      document.querySelectorAll(".sidebar a, .sidebar-menu a, .sidebar-nav a").forEach(function(link) { const href=link.getAttribute("href")||""; const navUrl=new URL(href,location.href);link.classList.toggle("active",navUrl.pathname===((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname)); });
     }
     if (path.includes("/shopowner.html/") || path.includes("/coordinator.html/")) {
-      document.querySelectorAll(".sidebar a, .sidebar-menu a, .sidebar-nav a").forEach(function(link) { const href=link.getAttribute("href")||""; link.classList.toggle("active", href === location.pathname.split("/").pop()); });
+      document.querySelectorAll(".sidebar a, .sidebar-menu a, .sidebar-nav a").forEach(function(link) { const href=link.getAttribute("href")||""; link.classList.toggle("active", href === ((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname).split("/").pop()); });
     }
     if (path.endsWith("login.html") || path.endsWith("register.html") || path.endsWith("shopowner-forgot-password.html")) return;
-    if (path.includes("/customer.html/") && /customer-(checkout|wishlist)\.html$/.test(path)) { if (!requireCustomer(location.pathname + location.search)) return; }
+    if (path.includes("/customer.html/") && /customer-(checkout|wishlist)\.html$/.test(path)) { if (!requireCustomer(((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname) + location.search)) return; }
     else { const role=protectedPageRole(); if(role&&!requireRole(role))return; }
     document.querySelectorAll('a[href="#"]').forEach(function(link) { const label=(link.textContent||"").trim().toLowerCase(); const routes={reviews:"shopowner-reviews.html",settings:"shopowner-settings.html",forgot:"shopowner-forgot-password.html","forgot password":"shopowner-forgot-password.html",cart:"../Customer/customer.html/customer-cart.html",wishlist:"../Customer/customer.html/customer-wishlist.html"}; const key=Object.keys(routes).find(function(k){return label.indexOf(k)>=0;}); if(key) link.href=routes[key]; else link.addEventListener("click",function(e){e.preventDefault();}); });
     document.querySelectorAll('button[id]').forEach(function(button) { const buttonId=button.id.toLowerCase(); const routes=path.includes("/customer.html/") ? {cartbtn:"customer-cart.html",wishlistbtn:"customer-wishlist.html",navsearchbtn:"customer-search-results.html"} : {cartbtn:"../Customer/customer.html/customer-cart.html",wishlistbtn:"../Customer/customer.html/customer-wishlist.html",navsearchbtn:"../Customer/customer.html/customer-search-results.html"}; if(routes[buttonId]) button.addEventListener("click",function(){location.href=routes[buttonId];}); });
@@ -421,21 +442,21 @@
 
 
 (function(){
- if(!location.pathname.toLowerCase().includes('/customer.html/'))return;
- document.addEventListener('click',function(e){const target=e.target.closest('#logoutBtn,.dropdown-logout');if(!target)return;e.preventDefault();e.stopImmediatePropagation();EventBoxAuth.logout();location.assign('customer-home.html');},true);
+ if(!((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname).toLowerCase().includes('/customer.html/'))return;
+ document.addEventListener('click',function(e){const target=e.target.closest('#logoutBtn,.dropdown-logout');if(!target)return;e.preventDefault();e.stopImmediatePropagation();window.EventBoxCustomerSignOut();},true);
  document.addEventListener('DOMContentLoaded',function(){
  const heart=document.querySelector('.navbar #wishlistBtn');if(heart)heart.style.setProperty('display','inline-flex','important');
  document.querySelectorAll('.navbar .logged-only').forEach(el=>{if(el.id==='wishlistBtn')el.style.setProperty('display','inline-flex','important');});
- const nav=document.querySelector('.navbar .nav-links');if(nav){['customer-home.html','customer-about.html','customer-how-it-works.html','customer-categories.html','customer-contact.html'].forEach(href=>{const link=Array.from(nav.querySelectorAll('a')).find(a=>a.getAttribute('href')===href);if(link){if(href==='customer-contact.html')link.textContent='Contact Us';link.classList.toggle('active',href===location.pathname.split('/').pop());nav.appendChild(link);}});}
+ const nav=document.querySelector('.navbar .nav-links');if(nav){['customer-home.html','customer-about.html','customer-how-it-works.html','customer-categories.html','customer-contact.html'].forEach(href=>{const link=Array.from(nav.querySelectorAll('a')).find(a=>a.getAttribute('href')===href);if(link){if(href==='customer-contact.html')link.textContent='Contact Us';link.classList.toggle('active',href===((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname).split('/').pop());nav.appendChild(link);}});}
  },{once:true});
 })();
 
 // Customer navbar interactions; capture prevents legacy page handlers from navigating twice.
-(function(){if(!location.pathname.toLowerCase().includes('/customer.html/'))return;
+(function(){if(!((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname).toLowerCase().includes('/customer.html/'))return;
 document.addEventListener('click',function(e){const button=e.target.closest('.navbar button');if(!button)return;const routes={wishlistBtn:'customer-wishlist.html',cartBtn:'customer-cart.html',navSearchBtn:'customer-search-results.html'};if(routes[button.id]){e.preventDefault();e.stopImmediatePropagation();const dest=routes[button.id];if(button.id==='navSearchBtn'||button.id==='cartBtn'||EventBoxAuth.requireCustomer(dest))location.assign(dest);return;}if(button.id==='accountMenuBtn'){e.preventDefault();e.stopImmediatePropagation();const panel=document.getElementById('accountDropdown');if(panel){panel.hidden=!panel.hidden;button.setAttribute('aria-expanded',String(!panel.hidden));}}},true);
 })();
 
-(function(){if(!location.pathname.toLowerCase().includes('/customer.html/'))return;
+(function(){if(!((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname).toLowerCase().includes('/customer.html/'))return;
  function syncCustomerIdentity(){const logged=EventBoxAuth.customerLoggedIn(),user=logged?EventBoxAuth.current():null;
  const login=document.getElementById('loginBtn'),area=document.getElementById('customerArea'),name=document.getElementById('customerName');
  if(login)login.style.setProperty('display',logged?'none':'inline-flex','important');
@@ -448,29 +469,28 @@ document.addEventListener('click',function(e){const button=e.target.closest('.na
 })();
 
 // Account notification shortcut consumes existing recipient-specific records only.
-(function(){if(!location.pathname.toLowerCase().includes('/customer.html/'))return;
+(function(){if(!((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname).toLowerCase().includes('/customer.html/'))return;
  function badge(){const badge=document.getElementById('customerNotificationBadge');if(!badge)return;let unread=0;try{unread=window.EventBoxMarketplace?.notifications().filter(n=>!n.read).length||0;}catch(_){}badge.hidden=!unread;badge.textContent=unread?String(unread):'';}
  document.addEventListener('DOMContentLoaded',badge);window.addEventListener('storage',badge);window.addEventListener('eventbox:session-changed',badge);window.addEventListener('eventbox:data-changed',badge);
  document.addEventListener('click',e=>{if(!e.target.closest('#customerNotificationsLink'))return;e.preventDefault();if(EventBoxAuth.requireCustomer('customer-notifications.html'))location.assign('customer-notifications.html');});
 })();
 
 // Close Customer account menus without replacing existing navigation or actions.
-(function(){if(!location.pathname.toLowerCase().includes('/customer.html/'))return;
+(function(){if(!((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname).toLowerCase().includes('/customer.html/'))return;
  function close(){const panel=document.getElementById('accountDropdown'),trigger=document.getElementById('accountMenuBtn');if(panel)panel.hidden=true;if(trigger)trigger.setAttribute('aria-expanded','false');}
- document.addEventListener('click',function(e){const link=e.target.closest('#accountDropdown a');if(link){close();if(new URL(link.href,location.href).pathname.endsWith('/customer-account.html')&&location.pathname.endsWith('/customer-account.html')){e.preventDefault();document.querySelector('[data-account-section="profile"]')?.click();}return;}if(!e.target.closest('.account-menu'))close();},true);
+ document.addEventListener('click',function(e){const link=e.target.closest('#accountDropdown a');if(link){const destination=new URL(link.href,location.href);if(destination.origin!==location.origin)return;e.preventDefault();close();if(EventBoxAuth.requireCustomer(destination.pathname+destination.search+destination.hash)){location.assign(destination.href);}return;}if(!e.target.closest('.account-menu'))close();},true);
  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
 })();
 
 // Customer dropdown presentation only; authentication and action handlers are unchanged.
 (function () {
-    if (!location.pathname.toLowerCase().includes('/customer.html/')) return;
+    if (!((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname).toLowerCase().includes('/customer.html/')) return;
     function syncAccountMenu() {
         const panel = document.getElementById('accountDropdown');
         if (!panel) return;
         panel.querySelectorAll('a').forEach(link => {
             const path = new URL(link.href, location.href).pathname;
             if (/\/customer-(orders|bookings)\.html$/.test(path)) link.remove();
-            if (path.endsWith('/customer-account.html')) link.hash = 'profile';
         });
         let info = panel.querySelector('.account-menu-info');
         if (!info) {
@@ -496,7 +516,7 @@ document.addEventListener('click',function(e){const button=e.target.closest('.na
 
 // Customer transaction read adapter. Canonical records win; owned legacy history is preserved.
 (function () {
-    if (!location.pathname.toLowerCase().includes('/customer.html/')) return;
+    if (!((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname).toLowerCase().includes('/customer.html/')) return;
     function read(key) { const data = EventBoxAuth.read(key, []); return Array.isArray(data) ? data : []; }
     function owns(record, user) {
         if (!user || user.role !== 'Customer') return false;
@@ -539,7 +559,7 @@ document.addEventListener('click',function(e){const button=e.target.closest('.na
 })();
 
 // Shared quantity badge, derived only from this tab's authenticated Customer cart.
-(function(){if(!location.pathname.toLowerCase().includes('/customer.html/'))return;function refresh(){const button=document.getElementById('cartBtn');if(!button)return;let badge=button.querySelector('.cart-count');if(!badge){badge=document.createElement('span');badge.className='cart-count';badge.id='cartCount';button.appendChild(badge);}const user=EventBoxAuth.customerLoggedIn()?EventBoxAuth.current():null,count=window.EloraCommerce?.snapshot?.count??(user?EventBoxAuth.getCart(user.id).reduce((n,item)=>n+(Number(item.quantity)||0),0):0);badge.textContent=count?String(count):'';badge.style.display=count?'inline-flex':'none';badge.setAttribute('aria-label',count+' cart items');}document.addEventListener('DOMContentLoaded',()=>queueMicrotask(refresh));for(const event of ['storage','eventbox:data-changed','eventbox:session-changed','elora:cart-changed','pageshow'])window.addEventListener(event,refresh);})();
+(function(){if(!((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname).toLowerCase().includes('/customer.html/'))return;function refresh(){const button=document.getElementById('cartBtn');if(!button)return;let badge=button.querySelector('.cart-count');if(!badge){badge=document.createElement('span');badge.className='cart-count';badge.id='cartCount';button.appendChild(badge);}const user=EventBoxAuth.customerLoggedIn()?EventBoxAuth.current():null,count=window.EloraCommerce?.snapshot?.count??(user?EventBoxAuth.getCart(user.id).reduce((n,item)=>n+(Number(item.quantity)||0),0):0);badge.textContent=count?String(count):'';badge.style.display=count?'inline-flex':'none';badge.setAttribute('aria-label',count+' cart items');}document.addEventListener('DOMContentLoaded',()=>queueMicrotask(refresh));for(const event of ['storage','eventbox:data-changed','eventbox:session-changed','elora:cart-changed','pageshow'])window.addEventListener(event,refresh);})();
 
 // Open existing record/detail and short create workflows in an in-page dialog.
 (function(){
@@ -563,7 +583,7 @@ document.addEventListener('click',function(e){const button=e.target.closest('.na
     function close(){if(!layer.classList.contains('is-open')||closing)return;closing=true;frame.src='about:blank';}
     // Returning to the list already behind the product editor closes the dialog.
     // Never load a second copy of that list into its iframe.
-    function returnsToOwnerList(target){return /\/shopowner-(products|services)\.html$/i.test(location.pathname)&&target.origin===location.origin&&target.pathname===location.pathname;}
+    function returnsToOwnerList(target){return /\/shopowner-(products|services)\.html$/i.test(((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname))&&target.origin===location.origin&&target.pathname===((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname);}
     function open(url,link){trail=[];backButton.hidden=true;opener=link;storageChanged=false;title.textContent=(link?.textContent||'').trim()||'Event Box';frame.src=popupUrl(url);layer.classList.add('is-open');document.body.classList.add('eb-dialog-open');closeButton.focus();}
     openTopLevelPopup=open;
     closeButton.addEventListener('click',close);backButton.addEventListener('click',()=>{if(trail.length<2)return;trail.pop();const previous=trail.pop();backButton.hidden=true;frame.src=previous;});layer.addEventListener('click',e=>{if(e.target===layer)close();});document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});window.addEventListener('storage',()=>{if(layer.classList.contains('is-open'))storageChanged=true;});
@@ -575,14 +595,14 @@ document.addEventListener('click',function(e){const button=e.target.closest('.na
 
 // Card payments (Stripe Checkout). The server creates the session and confirms the result; this only opens it.
 (function(){
-  function base(){ return location.pathname.toLowerCase().includes('/customer.html/') ? '../api/payments/' : '/Customer/api/payments/'; }
+  function base(){ return ((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname).toLowerCase().includes('/customer.html/') ? '../api/payments/' : '/Customer/api/payments/'; }
   function token(){ const c=document.cookie.split('; ').find(x=>x.startsWith('XSRF-TOKEN-Customer=')); return c?decodeURIComponent(c.split('=')[1]):''; }
   let cached=null;
   window.EventBoxPayments={
     config(){ if(!cached) cached=fetch(base()+'config',{credentials:'same-origin',headers:{Accept:'application/json'}}).then(r=>r.ok?r.json():{cardEnabled:false}).catch(()=>({cardEnabled:false})); return cached; },
     /** Opens Stripe Checkout for a subscription plan (Customer, Shop Owner or Coordinator). */
     async startSubscriptionCheckout(planId){
-      const m=location.pathname.match(/^\/(Customer|shopOwner|EventCoordinator)\//i);
+      const m=((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname).match(/^\/(Customer|shopOwner|EventCoordinator)\//i);
       const prefix=m?m[1]:'Customer';
       const role=/^shopowner$/i.test(prefix)?'ShopOwner':/^eventcoordinator$/i.test(prefix)?'EventCoordinator':'Customer';
       const c=document.cookie.split('; ').find(x=>x.startsWith('XSRF-TOKEN-'+role+'=')),xsrf=c?decodeURIComponent(c.split('=').slice(1).join('=')):'';
@@ -627,12 +647,12 @@ document.addEventListener('click',function(e){const button=e.target.closest('.na
 
 // Message after returning from Stripe on a subscription page (?payment=success|pending|cancelled).
 (function(){
-  if(!/-subscription\.html$/i.test(location.pathname))return;
+  if(!/-subscription\.html$/i.test(((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname)))return;
   const state=new URLSearchParams(location.search).get('payment'); if(!state)return;
   const text={success:'Payment received. Your plan is now active.',pending:'We are confirming your payment. Your plan will activate as soon as Stripe confirms it.',cancelled:'Payment cancelled. Your plan was not changed.'}[state];
   if(!text)return;
   function show(){const box=document.createElement('div');box.setAttribute('role','status');box.textContent=text;
     box.style.cssText='position:fixed;left:50%;top:24px;transform:translateX(-50%);z-index:3000;max-width:min(560px,calc(100% - 32px));padding:14px 20px;border-radius:12px;font:600 15px/1.4 "DM Sans",system-ui,sans-serif;box-shadow:0 14px 30px -14px rgba(80,11,19,.45);'+(state==='success'?'background:#E7F3EC;color:#2F6B4B;border:1px solid #BFDCC9':state==='cancelled'?'background:#FBEDED;color:#A62C35;border:1px solid #F0D0D0':'background:#FBF3E8;color:#7A4E15;border:1px solid #EFD9BC');
-    document.body.appendChild(box);setTimeout(()=>box.remove(),7000);history.replaceState(null,'',location.pathname);}
+    document.body.appendChild(box);setTimeout(()=>box.remove(),7000);history.replaceState(null,'',((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname));}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',show);else show();
 })();

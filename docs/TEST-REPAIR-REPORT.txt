@@ -1,0 +1,14 @@
+Test repairs — 11 December 2026
+
+Scope: resolve all 14 reproducible Node suite failures without changing application business logic.
+Final verification: node --test tests/*.test.cjs => 192 tests, 192 passed, 0 failed, 0 skipped. Full output: TEST-REPAIR-FINAL.txt. Build output: TEST-REPAIR-BUILD.txt.
+
+Root causes and changes
+1 shopowner-products.test.cjs: missing categoryApi lexical dependency in an extracted legacy catalogue function. Explicitly supplied its optional undefined value. Inventory mock now initializes stock filter to the actual default all; test locates the stock form recursively in the current card/stepper structure. String text counters asserted correctly, retaining ownership and stale-session rejection assertions.
+2 shopowner-workflows.test.cjs: missing categoryApi dependency, incomplete querySelector/closest DOM mocks, string order-count presentation. Current card queries now have elements to receive text. Admin dashboard mock closest method stops the legacy rendering path from throwing and wiping the pending-applications table. Order script/link coverage reads actual Razor views, checking real static script files and details-dialog registration rather than opening removed historical HTML detail pages. Cancellation and fulfillment assertions retained.
+3 tab-sessions.test.cjs: missing document head/body/documentElement and query-capable created nodes caused popup infrastructure initialization to throw before session tests could execute. Completed DOM mocks. Cancellation test now invokes EventBoxTransactions.cancelOrder, the module that actually exports it, retaining multi-shop stock restoration and second-cancellation rejection checks.
+4 shopowner-profile-header.test.cjs: static HTML inventory was obsolete. Header inclusion/order assertions now inspect all 19 current Razor pages with ownerName and enforce exactly one renderer after core.
+5 shopowner-approval-flow.test.cjs: hardcoded count and historical details-page controls no longer matched current UI. Tests inspect current Razor sidebars with single Shop Owners navigation, resolve root-relative and relative script URLs against wwwroot, and verify the current shop-review dialog document/history/identity/decision/note contracts. Existing approval authorization/transition tests unchanged.
+
+No tests deleted, skipped or marked expected-to-fail. No runtime files, DB records, permissions, APIs or routes changed. These fixes repair the harness/contracts, not hidden runtime failures. Many original tests intentionally exercise historical frontend fixtures and must not be confused with comprehensive live MVC browser acceptance. Current HTTP/other regression tests also ran as part of the same 192-test suite.
+No commit or push performed for this repair; changes remain local for review.

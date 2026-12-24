@@ -41,7 +41,10 @@ var logs = new ConcurrentQueue<string>();
 
 ServiceProvider Provider(Dictionary<string, string?>? overrides = null, Fake? fake = null, bool withDb = false, IEnumerable<AiPromptDefinition>? extraPrompts = null)
 {
-    var config = new ConfigurationBuilder().AddConfiguration(appConfig).AddInMemoryCollection(overrides ?? []).Build();
+    var builder = new ConfigurationBuilder().AddConfiguration(appConfig);
+    // These legacy transport fixtures exercise Ollama independently of the deployed provider.
+    if (mode == "unit") builder.AddInMemoryCollection(new Dictionary<string, string?> { ["Ai:Provider"] = "Ollama", ["Ai:Model"] = "gemma3:4b", ["Ai:BaseUrl"] = "http://localhost:11434" });
+    var config = builder.AddInMemoryCollection(overrides ?? []).Build();
     var services = new ServiceCollection();
     services.AddSingleton<IConfiguration>(config);
     services.AddLogging(b => b.SetMinimumLevel(LogLevel.Debug).AddProvider(new CaptureProvider(logs)));
@@ -258,9 +261,9 @@ async Task Unit()
     var h1 = await Health(new Fake(Fake.Ok("{\"ok\":true}")), true);
     Check(h1.Status == "Healthy" && h1.Reachable && h1.ModelInstalled && h1.GenerationOk == true && h1.SupportsTools == false && h1.ConfiguredModel == "gemma3:4b", "healthy: reachable, model installed, probe answered, tools capability reported");
     var h2 = await Health(new Fake(tags: "{\"models\":[]}"));
-    Check(h2.Status == "Degraded" && h2.Reachable && !h2.ModelInstalled && h2.Problem!.Contains("not installed"), "degraded when configured model missing");
+    Check(h2.Status == "Degraded" && h2.Reachable && !h2.ModelInstalled && h2.Problem == "The configured model is unavailable from the selected AI provider.", "degraded when configured model missing");
     var h3 = await Health(new Fake(tagsRefused: true));
-    Check(h3.Status == "Unhealthy" && !h3.Reachable && h3.Problem == "Ollama is not reachable.", "unhealthy when Ollama unreachable; problem text has no address or exception detail");
+    Check(h3.Status == "Unhealthy" && !h3.Reachable && h3.Problem == "The AI provider is unavailable. Check the server API key and provider configuration.", "unhealthy when provider unreachable; problem text has no address or exception detail");
     var h4 = await Health(new Fake(Fake.Ok("{\"ok\":false}")), true);
     Check(h4.Status == "Degraded" && h4.GenerationOk == false, "degraded when the generation probe answer is wrong");
     var h5 = await Health(new Fake(tags: null), cfg: new() { ["Ai:Enabled"] = "false" });

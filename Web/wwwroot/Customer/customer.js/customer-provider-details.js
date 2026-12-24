@@ -11,7 +11,7 @@ document.addEventListener(
         const bookingError = document.getElementById('serviceBookingError');
         const bookingSubmit = document.getElementById('serviceBookingSubmit');
         function openServiceBooking(service) {
-            if (!EventBoxAuth.requireCustomer(location.pathname.split('/').pop() + location.search)) return;
+            if (!EventBoxAuth.requireCustomer(((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname).split('/').pop() + location.search)) return;
             const user = EventBoxAuth.current();
             submittingBooking = false;
             bookingSubmit.disabled = false;
@@ -716,7 +716,7 @@ document.addEventListener(
                     button.addEventListener(
                         "click",
                         function () {
-                            if (!EventBoxAuth.requireCustomer(location.pathname.split('/').pop() + location.search)) return;
+                            if (!EventBoxAuth.requireCustomer(((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname).split('/').pop() + location.search)) return;
                             if (window.EventBoxShopChat) {
                                 EventBoxShopChat.open({shopId:provider.shopOwnerId || provider.userId || provider.id,shopName:provider.businessName || provider.name || 'Shop',subject:'Service inquiry: '+serviceName,draftText:'I would like to ask about: '+serviceName+'.'});
                             }

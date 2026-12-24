@@ -1,0 +1,45 @@
+#bookingDetails .coord-request-history {
+  border: 1px solid #ddc4bb; border-radius: 16px; padding: clamp(16px,2vw,28px);
+  margin-block-start: 20px; background: #faf4ef; color: #4b0000; text-align: start;
+}
+#bookingDetails .coord-request-history h3 {
+  font: 600 clamp(1.7rem,2.7vw,2.8rem)/1.15 'Playfair Display',Georgia,serif;
+  color: #700b12; margin: 0;
+}
+#bookingDetails .coord-history-intro { color: #67504d; margin: 8px 0 20px; }
+#bookingDetails .coord-request-history ol {
+  list-style: none; margin: 0; padding: 20px 0 0; border-block-start: 1px solid #ddc4bb;
+}
+#bookingDetails .coord-request-history li {
+  position: relative; display: grid; grid-template-columns: 42px minmax(0,1fr); gap: 15px;
+}
+#bookingDetails .coord-request-history li:not(:last-child)::before {
+  content: ''; position: absolute; inset-inline-start: 20px; top: 36px; bottom: -4px;
+  width: 2px; background: #800b2a;
+}
+#bookingDetails .coord-history-icon {
+  position: relative; display: grid; place-items: center; width: 42px; height: 42px;
+  border-radius: 50%; background: #800b2a; color: white; font-size: 18px;
+}
+#bookingDetails .coord-history-entry {
+  min-width: 0; margin-block-end: 16px; padding-block-end: 16px; border-block-end: 1px solid #e4ceca;
+}
+#bookingDetails .coord-history-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+#bookingDetails .coord-history-heading h4 {
+  color: #700b12; font: 600 clamp(1.25rem,2vw,1.8rem)/1.25 'Playfair Display',Georgia,serif; margin: 0;
+}
+#bookingDetails .coord-history-entry time, #bookingDetails .coord-history-entry p { display: block; color: #67504d; margin: 5px 0 0; }
+#bookingDetails .coord-history-status { border-radius: 999px; background: #efd6c9; color: #700b12; padding: 5px 12px; font-size: .85rem; }
+#bookingDetails .coord-history-offer {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 10px 18px;
+  background: #f2dfdb; border-radius: 10px; padding: 12px 16px; margin-block-start: 12px;
+}
+#bookingDetails .coord-history-offer strong { color: #700b12; font: 600 1.6rem 'Playfair Display',Georgia,serif; }
+#bookingDetails .coord-history-offer span { border-inline-start: 1px solid #a65b60; padding-inline-start: 14px; color: #59403d; }
+html[data-theme="dark"] #bookingDetails .coord-request-history { background: #302126; color: #f6e9e5; }
+html[data-theme="dark"] #bookingDetails .coord-request-history :is(h3,h4,time,p) { color: #f6e9e5; }
+@media(max-width: 480px) {
+  #bookingDetails .coord-request-history li { grid-template-columns: 32px minmax(0,1fr); gap: 9px; }
+  #bookingDetails .coord-history-icon { width: 32px; height: 32px; font-size: 14px; }
+  #bookingDetails .coord-request-history li:not(:last-child)::before { inset-inline-start: 15px; top: 28px; }
+}

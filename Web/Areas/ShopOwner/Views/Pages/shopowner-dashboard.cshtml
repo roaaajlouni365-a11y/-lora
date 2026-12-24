@@ -1,9 +1,14 @@
 <!DOCTYPE html>
-<html class="elora-owner-theme" lang="en">
+<html class="elora-owner-theme tulip-provider tulip-owner" lang="en">
 
 <head>
-<script src="/Share/elora-theme.js?v=midnight-2"></script>
-<script src="../../js/eventbox-server-bridge.js?v=ns-1-b2"></script>
+<base href="@ViewData["EloraBaseUrl"]">
+<script src="/Share/elora-mvc-navigation.js?v=2"></script>
+<script type="application/json" id="elora-page-state">@Html.Raw(ViewData["EloraPageState"])</script>
+<meta name="elora-page-path" content="@ViewData["EloraLegacyPageUrl"]">
+<script defer src="/Share/elora-show-more.js?v=1&amp;mvc=1"></script>
+<script src="/Share/elora-theme.js?v=midnight-2&amp;mvc=1"></script>
+<script defer src="../../js/eventbox-server-bridge.js?v=ns-1-b2&amp;mvc=1"></script>
 
     <meta charset="UTF-8">
 
@@ -20,15 +25,23 @@
         rel="stylesheet"
         href="../shopowner.css/shopowner-dashboard.css?v=b2"
     >
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" media="print" data-async-stylesheet>
 <link rel="stylesheet" href="../shopowner.css/shopowner-sidebar-unified.css?v=hdr-3-b2">
 <link rel="stylesheet" href="../../Share/eventbox-brand.css?v=elora-1">
 <link rel="stylesheet" href="../shopowner.css/shopowner-studio.css?v=1-b2">
     <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" media="print" data-async-stylesheet>
     <link rel="stylesheet" href="../../Share/eventbox-dashboard-theme.css?v=dusty-1-b2">
     <link rel="stylesheet" href="../shopowner.css/shopowner-dashboard-refresh.css?v=reference-layout-3-b2">
-<link rel="stylesheet" href="/shopOwner/shopowner.css/shopowner-palette.css?v=2"><link rel="stylesheet" href="/Share/elora-dark-theme.css?v=midnight-2">
+<link rel="stylesheet" href="/shopOwner/shopowner.css/shopowner-palette.css?v=2"><link rel="stylesheet" href="/Share/elora-dark-theme.css?v=midnight-3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Jost:wght@400;500;600;700&display=swap" media="print" data-async-stylesheet>
+<link rel="stylesheet" href="/EventCoordinator/coordinator.css/tulip-provider-theme.css?v=dark-2" asp-append-version="true">
+<link rel="stylesheet" href="/shopOwner/shopowner.css/shopowner-approved-theme.css" asp-append-version="true">
+
+<link rel="stylesheet" href="/Share/fonts/elora-fonts.css?v=1">
+<link rel="stylesheet" href="/Share/elora-typography.css?v=6">
 </head>
 
 <body class="shopowner-shell">
@@ -39,15 +52,15 @@
         <aside class="sidebar">
   <div class="logo"><h2>Event Box</h2><span>Shop Owner</span></div>
   <nav class="sidebar-menu sidebar-nav">
-    <a class="nav-item active" href="shopowner-dashboard.html" aria-current="page"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
-    <a class="nav-item" href="shopowner-products.html"><i class="fa-solid fa-box"></i><span>Products</span></a>
-    <a class="nav-item" href="shopowner-inventory.html"><i class="fa-solid fa-warehouse"></i><span>Inventory</span></a>
-    <a class="nav-item" href="shopowner-categories.html"><i class="fa-solid fa-layer-group"></i><span>Categories</span></a>
-    <a class="nav-item" href="shopowner-orders.html"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span></a>
-    <a class="nav-item" href="shopowner-reviews.html"><i class="fa-solid fa-star"></i><span>Reviews</span></a>
-    <a class="nav-item" href="shopowner-notifications.html"><i class="fa-solid fa-bell"></i><span>Notifications</span></a>
-    <a class="nav-item" href="shopowner-subscription.html"><i class="fa-solid fa-repeat"></i><span>Subscription</span></a>
-    <a class="nav-item" href="shopowner-profile.html"><i class="fa-solid fa-user"></i><span>Profile</span></a>
+    <a class="nav-item active" href="/shopOwner/shopowner-dashboard" aria-current="page"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+    <a class="nav-item" href="/shopOwner/shopowner-products"><i class="fa-solid fa-box"></i><span>Products</span></a>
+    <a class="nav-item" href="/shopOwner/shopowner-inventory"><i class="fa-solid fa-warehouse"></i><span>Inventory</span></a>
+    <a class="nav-item" href="/shopOwner/shopowner-categories"><i class="fa-solid fa-layer-group"></i><span>Categories</span></a>
+    <a class="nav-item" href="/shopOwner/shopowner-orders"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span></a>
+    <a class="nav-item" href="/shopOwner/shopowner-reviews"><i class="fa-solid fa-star"></i><span>Reviews</span></a>
+    <a class="nav-item" href="/shopOwner/shopowner-notifications"><i class="fa-solid fa-bell"></i><span>Notifications</span></a>
+    <a class="nav-item" href="/shopOwner/shopowner-subscription"><i class="fa-solid fa-repeat"></i><span>Subscription</span></a>
+    <a class="nav-item" href="/shopOwner/shopowner-profile"><i class="fa-solid fa-user"></i><span>Profile</span></a>
   </nav>
   <button type="button" id="logoutBtn" class="logout-btn">Logout</button>
 </aside>
@@ -56,9 +69,8 @@
         <!-- Main Content -->
         <main class="dashboard-main shop-dashboard-main">
             <header class="dashboard-topbar">
-                <a class="topbar-new" href="shopowner-add-product.html"><i class="fa-solid fa-plus" aria-hidden="true"></i> New</a>
                 <div class="owner-profile">
-                    <a href="shopowner-notifications.html" class="notification" aria-label="Notifications" title="Notifications">
+                    <a href="/shopOwner/shopowner-notifications" class="notification" aria-label="Notifications" title="Notifications">
                         <i class="fa-regular fa-bell" aria-hidden="true"></i><span hidden></span>
                     </a>
                     <div class="owner-avatar" aria-hidden="true">S</div>
@@ -76,6 +88,7 @@
                     <h1>Shop Dashboard</h1>
                     <p class="welcome-subtitle">Manage your products, orders, and sales all in one place.</p>
                 </div>
+                <a class="btn add-product-btn dashboard-add-product" href="/shopOwner/shopowner-add-product"><i class="fa-solid fa-plus" aria-hidden="true"></i><span>Add product</span></a>
             </section>
 
             <section class="dashboard-stats" aria-label="Shop summary">
@@ -103,7 +116,7 @@
                 <article class="stat-card dashboard-stat-card small-stat-card pending-stat-card">
                     <div class="small-stat-heading"><span class="stat-icon"><i class="fa-solid fa-box" aria-hidden="true"></i></span><span>Pending Orders</span></div>
                     <strong id="pendingOrders">—</strong>
-                    <a href="shopowner-orders.html" class="metric-chip metric-action">Review orders <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                    <a href="/shopOwner/shopowner-orders" class="metric-chip metric-action">Review orders <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                 </article>
             </section>
 
@@ -141,7 +154,7 @@
                 <article class="dashboard-panel recent-orders-panel">
                     <div class="dashboard-panel-header">
                         <div class="panel-title"><span class="panel-symbol"><i class="fa-regular fa-clock" aria-hidden="true"></i></span><div><h2>Recent Orders</h2><p>Your latest customer orders</p></div></div>
-                        <a href="shopowner-orders.html" class="view-all-link">View All <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                        <a href="/shopOwner/shopowner-orders" class="view-all-link">View All <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                     </div>
                     <div class="orders-table-wrapper">
                         <table class="orders-table">
@@ -163,10 +176,10 @@
                 <article class="dashboard-panel quick-actions-panel">
                     <div class="dashboard-panel-header"><div class="panel-title"><span class="panel-symbol"><i class="fa-solid fa-bolt" aria-hidden="true"></i></span><div><h2>Quick Actions</h2><p>Common shop tasks</p></div></div></div>
                     <div class="quick-actions">
-                        <a class="quick-action" href="shopowner-add-product.html"><span><i class="fa-solid fa-plus" aria-hidden="true"></i></span><strong>Add Product</strong></a>
-                        <a class="quick-action" href="shopowner-products.html"><span><i class="fa-solid fa-box" aria-hidden="true"></i></span><strong>Manage Products</strong></a>
-                        <a class="quick-action" href="shopowner-orders.html"><span><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i></span><strong>View Orders</strong></a>
-                        <a class="quick-action" href="shopowner-categories.html"><span><i class="fa-solid fa-border-all" aria-hidden="true"></i></span><strong>Categories</strong></a>
+                        <a class="quick-action" href="/shopOwner/shopowner-add-product"><span><i class="fa-solid fa-plus" aria-hidden="true"></i></span><strong>Add Product</strong></a>
+                        <a class="quick-action" href="/shopOwner/shopowner-products"><span><i class="fa-solid fa-box" aria-hidden="true"></i></span><strong>Manage Products</strong></a>
+                        <a class="quick-action" href="/shopOwner/shopowner-orders"><span><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i></span><strong>View Orders</strong></a>
+                        <a class="quick-action" href="/shopOwner/shopowner-categories"><span><i class="fa-solid fa-border-all" aria-hidden="true"></i></span><strong>Categories</strong></a>
                     </div>
                 </article>
             </section>
@@ -185,16 +198,16 @@
 
 
 
-<script src="../../js/eventbox-core.js?v=shop-service-inquiries-2"></script>
-<script src="/Share/eventbox-categories.js?v=chocolate-3"></script>
-<script src="../../js/eventbox-marketplace.js?v=chocolate-1"></script>
-<script src="../../js/eventbox-transactions.js?v=booking-2-b2"></script>
-<script src="../shopowner.js/shopowner-product-repository.js?v=2-b2"></script>
-<script src="../shopowner.js/shopowner-order-repository.js?v=1-b2"></script>
-<script src="../shopowner.js/shopowner-dashboard.js?v=dusty-1-b2"></script>
-<script src="../shopowner.js/shopowner-profile-header.js?v=hdr-4-b2"></script>
-<script src="../shopowner.js/shopowner-shell.js?v=midnight-2"></script>
-<script src="../../js/eventbox-brand.js?v=assistant-1"></script>
+<script defer src="../../js/eventbox-core.js?v=shop-service-inquiries-2&amp;mvc=1"></script>
+<script defer src="/Share/eventbox-categories.js?v=chocolate-3&amp;mvc=1"></script>
+<script defer src="../../js/eventbox-marketplace.js?v=chocolate-1&amp;mvc=1"></script>
+<script defer src="../../js/eventbox-transactions.js?v=booking-2-b2&amp;mvc=1"></script>
+<script defer src="../shopowner.js/shopowner-product-repository.js?v=2-b2&amp;mvc=1"></script>
+<script defer src="../shopowner.js/shopowner-order-repository.js?v=1-b2&amp;mvc=1"></script>
+<script defer src="../shopowner.js/shopowner-dashboard.js?v=dusty-1-b2&amp;mvc=1"></script>
+<script defer src="../shopowner.js/shopowner-profile-header.js?v=hdr-4-b2&amp;mvc=1"></script>
+<script defer src="../shopowner.js/shopowner-shell.js?v=studio-nav-1&amp;mvc=1"></script>
+<script defer src="../../js/eventbox-brand.js?v=assistant-1&amp;mvc=1"></script>
 </body>
 
 </html>

@@ -2,8 +2,14 @@
 <html lang="en">
 
 <head>
-<script src="/Share/elora-theme.js?v=midnight-2"></script>
-<script src="../../js/eventbox-server-bridge.js?v=marketplace-guest-6"></script>
+<link rel="stylesheet" href="/Customer/customer.css/customer-account-shell.css?v=stable-nav-1">
+<base href="@ViewData["EloraBaseUrl"]">
+<script src="/Share/elora-mvc-navigation.js?v=2"></script>
+<script type="application/json" id="elora-page-state">@Html.Raw(ViewData["EloraPageState"])</script>
+<meta name="elora-page-path" content="@ViewData["EloraLegacyPageUrl"]">
+<script src="/Share/elora-show-more.js?v=1&amp;mvc=1"></script>
+<script src="/Share/elora-theme.js?v=midnight-2&amp;mvc=1"></script>
+<script src="../../js/eventbox-server-bridge.js?v=marketplace-guest-6&amp;mvc=1"></script>
 
     <meta charset="UTF-8">
 
@@ -21,15 +27,18 @@
 
 
 <link rel="stylesheet" href="../customer.css/customer-navbar-clean.css?v=elora-6">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" media="print" data-async-stylesheet>
 <link rel="stylesheet" href="../../Share/eventbox-brand.css?v=navcompact-20261202">
     <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="../customer.css/customer-navbar-unified.css?v=unified-20261202"><link rel="stylesheet" href="/Customer/customer.css/customer-home-colors.css?v=20261207-1">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" media="print" data-async-stylesheet>
+<link rel="stylesheet" href="../customer.css/customer-navbar-unified.css?v=floating-1"><link rel="stylesheet" href="/Customer/customer.css/customer-home-colors.css?v=coordinator-palette-2">
 <link rel="stylesheet" href="/Customer/customer.css/customer-commerce.css?v=marketplace-6">
 <link rel="stylesheet" href="/Customer/customer.css/customer-glass-surfaces.css?v=solid-home-2">
-<link rel="stylesheet" href="/Customer/customer.css/customer-owner-colors.css?v=light-sidebar-2">
-<link rel="stylesheet" href="/Share/elora-dark-theme.css?v=midnight-2">
+<link rel="stylesheet" href="/Customer/customer.css/customer-owner-colors.css?v=coordinator-palette-2">
+<link rel="stylesheet" href="/Share/elora-dark-theme.css?v=midnight-3">
+
+<link rel="stylesheet" href="/Share/fonts/elora-fonts.css?v=1">
+<link rel="stylesheet" href="/Share/elora-typography.css?v=6">
 </head>
 
 <body class="el-customer-glass">
@@ -49,7 +58,7 @@
             <div>
 
                 <a
-                    href="customer-recipients.html"
+                    href="/Customer/customer-recipients"
                     class="back-link"
                 >
                     ← Back to Recipients
@@ -372,11 +381,11 @@
                         Manage Recipient
                     </h3>
 
-                    <a href="customer-recipients.html">
+                    <a href="/Customer/customer-recipients">
                         View All Recipients
                     </a>
 
-                    <a href="customer-reminders.html">
+                    <a href="/Customer/customer-reminders">
                         View All Reminders
                     </a>
 
@@ -403,7 +412,7 @@
             </p>
 
             <a
-                href="customer-recipients.html"
+                href="/Customer/customer-recipients"
                 class="primary-link"
             >
                 Back to Recipients
@@ -627,16 +636,17 @@
 
 
 
-<script src="../../js/eventbox-core.js?v=marketplace-guest-6"></script>
-<script src="/Share/eventbox-categories.js?v=chocolate-3"></script>
-<script src="../../js/eventbox-marketplace.js?v=chocolate-1"></script>
-<script src="../../js/eventbox-transactions.js?v=marketplace-guest-6"></script>
-<script src="/Customer/customer.js/customer-commerce.js?v=chocolate-1"></script>
-<script src="../customer.js/customer-recipient-details.js?v=no-recipient-budget-20261119-b2"></script>
-<script src="../../js/eventbox-brand.js?v=assistant-1"></script>
+<script src="../../js/eventbox-core.js?v=marketplace-guest-6&amp;mvc=1"></script>
+<script src="/Share/eventbox-categories.js?v=chocolate-3&amp;mvc=1"></script>
+<script src="../../js/eventbox-marketplace.js?v=chocolate-1&amp;mvc=1"></script>
+<script src="../../js/eventbox-transactions.js?v=marketplace-guest-6&amp;mvc=1"></script>
+<script src="/Customer/customer.js/customer-commerce.js?v=chocolate-1&amp;mvc=1"></script>
+<script src="../customer.js/customer-recipient-details.js?v=no-recipient-budget-20261119-b2&amp;mvc=1"></script>
+<script src="../../js/eventbox-brand.js?v=custom-package-2&amp;mvc=1"></script>
 </body>
 
 </html>
+
 
 
 

@@ -812,3 +812,67 @@ select {
 .el-account-shell .notifications-hero{padding:0 0 24px;margin:0;background:none;min-height:0}.el-account-shell .notifications-hero h1{font-size:34px}.el-account-shell .stats-grid{display:none!important}.el-account-shell .notifications-section{padding:0;margin:0;max-width:none}.el-account-shell .notification-card{padding:18px;border:1px solid var(--border);border-radius:12px;background:var(--white);box-shadow:none;margin-bottom:12px}.el-account-shell .notification-card.unread{background:color-mix(in srgb,var(--eb-primary-pink) 5%,var(--white))}.el-account-shell .notification-card:hover{background:color-mix(in srgb,var(--eb-primary-pink) 7%,var(--white))}.el-account-shell .notifications-section .toolbar{flex-wrap:wrap;gap:16px}
 
 .notification-day-heading{font:500 20px 'Playfair Display',serif;margin:16px 0 8px;color:var(--text)}.el-account-shell .notification-actions{display:flex;flex-wrap:wrap;gap:8px}.el-account-shell .notification-card{min-width:0;overflow-wrap:anywhere}.el-account-shell .notification-content{min-width:0}@media(max-width:600px){.el-account-shell .notification-card{display:flex;flex-wrap:wrap}.el-account-shell .notification-actions{width:100%}}
+
+/* Notifications workspace: real counts and existing account actions. */
+html body.el-notifications-designed.el-account-shell .account-content .notifications-hero p.notification-description{display:block!important;}
+.notification-more{position:relative;align-self:center}
+.notification-more summary{display:grid;place-items:center;list-style:none;min-width:42px;min-height:42px;border:1px solid #E7DDD2;border-radius:12px;cursor:pointer;color:#700B12;background:#fff;font-weight:700;letter-spacing:2px}
+.notification-more summary::-webkit-details-marker{display:none}
+.notification-more[open] .delete-btn{position:absolute;inset-inline-end:0;top:calc(100% + 4px);z-index:4;box-shadow:0 6px 18px #0002;min-width:100px}
+.notification-more summary:focus-visible{outline:2px solid #700B12;outline-offset:3px}
+html body.el-notifications-designed .account-content .notifications-hero{display:flex!important;align-items:center!important;padding:0 0 22px!important;gap:16px;justify-content:space-between!important}
+html body.el-notifications-designed .account-content .notifications-hero>div{display:grid;grid-template-columns:56px 1fr;column-gap:16px;align-items:center}
+html body.el-notifications-designed .account-content .notifications-hero h1{font-size:36px!important;font-weight:600;line-height:1.2}
+html body.el-notifications-designed .account-content .notifications-hero p{display:block!important;grid-column:2;font-size:14px!important;color:#555!important;margin:5px 0 0!important}
+.notification-heading-icon{grid-row:span 2;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#F2DFDB;color:#700B12;font-size:30px}
+html body.el-notifications-designed .account-shared-back{display:none!important}
+html body.el-notifications-designed #markAllReadBtn{background:#A65B60!important;border-color:#A65B60!important;color:#fff!important;display:inline-flex;gap:10px;align-items:center;padding:12px 18px;min-height:44px}
+html body.el-notifications-designed #markAllReadBtn:disabled{opacity:.55;cursor:default}
+.notification-overview{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin:6px 0 20px;padding:0 0 20px;border-bottom:1px solid #E7DDD2}
+.notification-overview button{display:flex;align-items:center;gap:16px;text-align:start;min-width:0;padding:18px;border:1px solid #E7DDD2;border-radius:17px;background:#fff;color:#000;cursor:pointer;font:400 14px 'DM Sans',sans-serif}
+.notification-overview button>span{display:grid;gap:4px;min-width:0}
+.notification-overview strong{font-size:25px;line-height:1.1}
+.notification-overview i{color:#700B12;font-size:28px;width:40px;text-align:center;flex:none}
+.notification-overview button[aria-pressed=true]{background:#F2DFDB;border-color:#DEBAB6}
+html body.el-notifications-designed .notifications-section .toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 16px;flex-wrap:wrap}
+html body.el-notifications-designed .notifications-section .toolbar>div:not(.filters):not(.notification-category-tabs){display:none}
+.notification-category-tabs{display:flex;flex-wrap:wrap;gap:0;border:1px solid #E7DDD2;border-radius:14px;overflow:hidden}
+.notification-category-tabs button{background:#fff;border:0;border-inline-end:1px solid #E7DDD2;border-radius:0;color:#000;padding:12px 17px;min-height:44px;font:500 13px 'DM Sans',sans-serif;cursor:pointer}
+.notification-category-tabs button:last-child{border-inline-end:0}
+.notification-category-tabs button[aria-pressed=true]{background:#A65B60;color:#fff}
+html body.el-notifications-designed .notifications-section .filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.notification-search{display:flex;align-items:center;gap:10px;padding:0 12px;background:#fff;border:1px solid #E7DDD2;border-radius:12px;color:#700B12;min-height:44px}
+html body.el-notifications-designed .notification-search input{border:0!important;min-height:42px!important;outline-offset:0;width:190px;padding:8px 0;background:transparent!important;color:#000}
+html body.el-notifications-designed .notifications-section .filters select{min-height:44px;border:1px solid #E7DDD2;border-radius:12px;padding:9px 12px;background:#fff;color:#000}
+html body.el-notifications-designed .notification-card{display:flex;align-items:center;gap:18px;padding:18px 20px!important;margin:0;border:1px solid #E7DDD2;border-radius:17px;box-shadow:none;background:#fff!important}
+html:not(.eb-dark) body.el-notifications-designed .notification-card.unread{background:#FCF5F3!important;border-color:#DEBAB6!important}
+html body.el-notifications-designed .notification-card::before{display:none!important}
+html body.el-notifications-designed .notification-card.unread::before{content:'';display:block!important;position:static;width:9px;height:9px;min-width:9px;border-radius:50%;background:#A65B60}
+html body.el-notifications-designed .notification-icon{width:56px;height:56px;flex:0 0 56px;border-radius:18px;background:#F2DFDB!important;color:#700B12!important;font:600 15px 'DM Sans',sans-serif}
+html body.el-notifications-designed .notification-content{flex:1}
+html body.el-notifications-designed .notification-content h3{font:600 17px/1.3 'DM Sans',sans-serif!important;color:#000!important;margin:0 0 4px!important}
+html body.el-notifications-designed .notification-content p{font-size:14px;line-height:1.5;color:#000;margin:0 0 8px}
+html body.el-notifications-designed .notification-meta{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:#555;align-items:center}
+html body.el-notifications-designed .type-badge{padding:4px 9px;border-radius:9px;background:#F2DFDB;color:#700B12;font-size:12px}
+html body.el-notifications-designed [data-category=Orders] .type-badge{background:#C7D2BD;color:#263E24}
+html body.el-notifications-designed .notification-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:9px;flex:none}
+html body.el-notifications-designed .notification-actions .action-btn{padding:10px 15px;min-height:42px;border:1px solid #DEBAB6;border-radius:12px;background:#fff;color:#700B12;font:600 12px 'DM Sans',sans-serif}
+html body.el-notifications-designed .notification-actions .open-btn{background:#A65B60!important;color:#fff!important;border-color:#A65B60}
+html body.el-notifications-designed .notification-actions .action-btn:hover,html body.el-notifications-designed #markAllReadBtn:hover{background:#700B12!important;color:#fff!important}
+html body.el-notifications-designed .notifications-list{gap:10px}
+html body.el-notifications-designed .notification-day-heading{font-size:22px;color:#000;margin:12px 0 0}
+.el-notifications-designed :is(.notification-overview,.notification-category-tabs) button:focus-visible{outline:2px solid #700B12;outline-offset:-3px}
+@media(min-width:1200px){
+ html body.el-notifications-designed.el-account-shell .account-shell{grid-template-columns:228px minmax(0,1fr);gap:28px;padding-inline:14px;max-width:1900px}
+ html body.el-notifications-designed.el-account-shell .account-sidebar{padding:18px 14px}
+ html body.el-notifications-designed .account-identity{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 10px;justify-content:start;border-bottom:1px solid #E7DDD2;padding-bottom:18px}
+ html body.el-notifications-designed .account-identity>:is(strong,small){display:block!important;font-size:13px}
+ html body.el-notifications-designed .account-initials{width:44px;height:44px}
+ html body.el-notifications-designed .account-nav-label{display:block!important}
+ html body.el-notifications-designed.el-account-shell .account-sidebar nav a{justify-content:flex-start;gap:12px;min-height:40px;padding:9px 12px;font-size:14px}
+ html body.el-notifications-designed .account-nav-count{position:static!important;margin-inline-start:auto}
+ html body.el-notifications-designed .account-signout{justify-content:flex-start}
+}
+@media(max-width:1250px){.notification-overview{gap:10px}.notification-overview button{padding:14px;gap:8px}.notification-overview i{font-size:22px;width:28px}.notification-overview button>span>span{font-size:12px}}
+@media(max-width:800px){.notification-overview{grid-template-columns:repeat(2,minmax(0,1fr))}.notification-overview button:first-child{grid-column:1/-1}html body.el-notifications-designed .notification-card{flex-wrap:wrap}html body.el-notifications-designed .notification-actions{width:100%;justify-content:flex-end}.notification-search{flex:1}.notification-search input{width:100%!important}html body.el-notifications-designed .account-content .notifications-hero h1{font-size:30px!important}}
+@media(prefers-reduced-motion:reduce){.el-notifications-designed *{scroll-behavior:auto}}

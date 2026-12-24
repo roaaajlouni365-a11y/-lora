@@ -30,7 +30,7 @@ public sealed record AssistantChatResponse(string Kind, string Reply, List<Assis
     List<AssistantLink> Links, bool Verified, bool AiUsed, string? Notice, string? Tool, string SelectedBy, AssistantChatContext Context, string RequestId, long DurationMs);
 
 public sealed partial class EloraAssistantService(AssistantToolService tools, AiToolDispatcher dispatcher, SupportKnowledge support,
-    SemanticProductSearch search, AppDbContext db, IAiService ai, ILogger<EloraAssistantService> log)
+    SemanticProductSearch search, AppDbContext db, IAiService ai, SiteKnowledgeService knowledge, ILogger<EloraAssistantService> log)
 {
     public const int MaxContextProducts = 6;
 
@@ -63,8 +63,9 @@ public sealed partial class EloraAssistantService(AssistantToolService tools, Ai
         if (HasArabic(text)) language = "ar"; else if (text.Any(char.IsAsciiLetter)) language = "en";
         ar = language == "ar";
         var f = ArabicText.Fold(text);
-        var ctxProducts = await ContextProductsAsync(context?.Products, ct);
-        var current = await tools.CurrentProductAsync(productId, ct);
+        var overview = ServicesQuestions.Any(q => ArabicText.Fold(q) == f);
+        var ctxProducts = overview ? [] : await ContextProductsAsync(context?.Products, ct);
+        var current = overview ? null : await tools.CurrentProductAsync(productId, ct);
         R Make(string kind, string reply, bool verified, string selectedBy = "Rules") => new(kind, reply, verified, selectedBy);
         R result;
 
@@ -72,7 +73,11 @@ public sealed partial class EloraAssistantService(AssistantToolService tools, Ai
         var refundOrCancel = Has(RefundTerms) || Has(CancelTerms);
         var compare = Has(CompareTerms);
 
-        if (IsGreeting(f)) result = Menu(ar);
+        if (overview) result = ServicesOverview(ar);
+        else if (IsGreeting(f)) result = Menu(ar);
+        else if (GiftLexicon.AnyTerm(f, ["ai studio", "gift dna", "moodboard", "celebration planner", "استوديو المناسبات", "لوحة الألوان", "مخطط المناسبات", "ذوق الهدايا"]) &&
+                 await knowledge.AnswerAsync(text, language, ct, useModel) is { } studioAnswer)
+            result = KnowledgeReply(studioAnswer, ar);
         else if (refundOrCancel || (Has(SupportTerms) && !compare && !Has(ShoppingTerms))) result = Support(text, f, ar, refundOrCancel);
         else if (compare) result = await CompareAsync(user, text, f, language, ctxProducts, rid, ct);
         else if (ctxProducts.Count > 0 && Pick(f, ctxProducts) is { } picked) result = await ProductQuestionAsync(user, f, language, picked, rid, ct);
@@ -81,7 +86,10 @@ public sealed partial class EloraAssistantService(AssistantToolService tools, Ai
             var categories = await db.Categories.AsNoTracking().Select(c => c.Name).OrderBy(n => n).ToListAsync(ct);
             var names = await tools.VisibleProductNamesAsync(ct);
             var rules = AssistantToolService.Route(text, language, categories, names, current != null);
-            if (rules.Action == "call_tool" && rules.Tool == SearchProductsTool.ToolName || rules.Action == "no_action")
+            if (rules.Action == "no_action" && !Has(ShoppingTerms) &&
+                await knowledge.AnswerAsync(text, language, ct, useModel) is { } siteAnswer)
+                result = KnowledgeReply(siteAnswer, ar);
+            else if (rules.Action == "call_tool" && rules.Tool == SearchProductsTool.ToolName || rules.Action == "no_action")
                 result = await DiscoverAsync(user, text, f, language, rules, rid, ct);
             else
             {
@@ -105,7 +113,28 @@ public sealed partial class EloraAssistantService(AssistantToolService tools, Ai
         public string? Notice, Tool;
     }
 
+    static R KnowledgeReply(SiteAnswer answer, bool ar)
+    {
+        var r = new R("support", answer.Text, !answer.AiUsed, answer.AiUsed ? "SiteKnowledgeAI" : "SiteKnowledge");
+        r.AiUsed = answer.AiUsed;
+        foreach (var source in answer.Sources)
+            r.Links.Add(new(ar ? "المصدر: " + source.Title : "Source: " + source.Title, source.Url));
+        return r;
+    }
+
     // ---------- menu ----------
+
+    static readonly string[] ServicesQuestions = ["شو خدمات إيلورا", "شو خدمات ايلورا", "شو خدمات الورا", "شو خدماتكم", "ما هي خدمات إيلورا", "شو بقدم موقع إيلورا", "what services does elora offer", "what are elora services", "what services do you offer", "what is elora"];
+
+    static R ServicesOverview(bool ar)
+    {
+        var r = new R("support", ar
+            ? "إيلورا تجمع التسوّق وخدمات المناسبات بمكان واحد:\n• شراء الورود والهدايا والكيك والشوكولاتة.\n• حجز خدمات تنسيق المناسبات والتصوير والأنشطة وورش العمل.\n• التواصل مع المتاجر ومقدّمي الخدمات، ومتابعة طلباتك وحجوزاتك وتقييمها.\nتصفّحي الصفحات التالية لمعرفة الخيارات والأسعار والتوفّر الحالي."
+            : "Élora brings shopping and event services together:\n• Shop for flowers, gifts, cakes and chocolate.\n• Book event coordination, photography, activities and workshops.\n• Message shops and providers, track your orders and bookings, and leave reviews.\nBrowse the pages below for current options, prices and availability.", true);
+        r.Links.Add(new(ar ? "تصفّح المنتجات" : "Browse products", "customer-categories.html"));
+        r.Links.Add(new(ar ? "تصفّح خدمات المناسبات" : "Browse event providers", "customer-coordinators.html"));
+        return r;
+    }
 
     static R Menu(bool ar)
     {

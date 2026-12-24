@@ -32,3 +32,31 @@ html body.el-customer header.navbar.el-nav-unified .login-btn{height:40px!import
 html body.el-customer header.navbar.el-nav-unified .el-drop-menu{position:static!important;inset:auto!important;transform:none!important;box-shadow:none!important;border:0!important;background:transparent!important;padding-inline-start:14px!important}
 }
 @media(max-width:600px){html body.el-customer header.navbar.el-nav-unified .eb-brand .eb-wordmark{font-size:36px!important}html body.el-customer header.navbar.el-nav-unified .nav-actions{gap:5px!important}html body.el-customer header.navbar.el-nav-unified .nav-actions>.icon-btn,html body.el-customer header.navbar.el-nav-unified .account-trigger{width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;flex-basis:36px!important;font-size:17px!important}html body.el-customer header.navbar.el-nav-unified{padding-inline:16px!important}html body.el-customer header.navbar.el-nav-unified .login-btn{padding:0 14px!important}}
+
+/* Floating customer navigation */
+html body.el-customer header.navbar.el-nav-unified{
+  top:12px!important;inset-inline:auto!important;
+  width:calc(100% - clamp(24px,5vw,80px))!important;
+  max-width:none!important;height:60px!important;min-height:60px!important;
+  margin:12px auto!important;padding:0 clamp(16px,2.2vw,36px)!important;
+  gap:18px!important;border:1px solid #e5d7ce!important;border-radius:999px!important;
+  background:#fffaf6!important;box-shadow:0 5px 20px #4b000012!important;
+}
+html body.el-customer header.navbar.el-nav-unified .nav-links,
+html body.el-customer header.navbar.el-nav-unified .nav-links>a,
+html body.el-customer header.navbar.el-nav-unified .el-nav-drop>a{height:56px!important}
+html body.el-customer header.navbar.el-nav-unified .eb-brand .eb-wordmark{font-size:42px!important}
+html body.el-customer header.navbar.el-nav-unified .nav-links>a.active,
+html body.el-customer header.navbar.el-nav-unified .el-nav-drop>a.active{border-bottom:0!important;padding-bottom:0!important;color:#700b12!important}
+html body.el-customer header.navbar.el-nav-unified .nav-links>a::after{display:none!important}
+html body.el-customer header.navbar.el-nav-unified .el-drop-menu{top:calc(100% + 5px)!important}
+html.eb-dark body.el-customer header.navbar.el-nav-unified{background:var(--dark-nav,#101c2c)!important;border-color:var(--dark-border,#34465c)!important}
+@media(max-width:960px){
+  html body.el-customer header.navbar.el-nav-unified{height:56px!important;min-height:56px!important;padding:0 14px!important;gap:8px!important}
+  html body.el-customer header.navbar.el-nav-unified .nav-links{height:auto!important;top:calc(100% + 8px)!important;border:1px solid #e5d7ce!important;border-radius:20px!important}
+  html body.el-customer header.navbar.el-nav-unified .nav-links>a,
+  html body.el-customer header.navbar.el-nav-unified .el-nav-drop>a{height:44px!important}
+}
+@media(max-width:600px){
+  html body.el-customer header.navbar.el-nav-unified .eb-brand .eb-wordmark{font-size:32px!important}
+}

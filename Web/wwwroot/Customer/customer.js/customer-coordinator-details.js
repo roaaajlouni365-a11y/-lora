@@ -4,6 +4,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const params = new URLSearchParams(location.search);
   const coordinatorId = params.get("id");
+  const rescheduleId=params.get('reschedule');
+  const rescheduleBooking=rescheduleId?(EventBoxAuth.read('eb.bookings',[])||[]).find(b=>String(b.id)===rescheduleId&&String(b.customerId)===String(EventBoxAuth.current()?.id)&&b.status==='Pending'):null;
   const person = EventBoxMarketplace.coordinators().find(
     coordinator => String(coordinator.id) === String(coordinatorId)
   );
@@ -39,8 +41,9 @@ document.addEventListener("DOMContentLoaded", () => {
     return;
   }
 
+  const canBook = EventBoxAuth.users().find(u=>String(u.id)===String(person.canonicalOwnerId))?.canReceiveBookings === true;
   const services = EventBoxMarketplace.services(true).filter(
-    service => String(service.coordinatorId) === String(person.canonicalOwnerId)
+    service => String(EventBoxMarketplace.ownerFor(service)?.id) === String(person.canonicalOwnerId)
   );
   const portfolio = Array.isArray(person.portfolio) ? person.portfolio : [];
   const businessName = escapeHtml(person.businessName);
@@ -53,54 +56,64 @@ document.addEventListener("DOMContentLoaded", () => {
     ).join("")
     : `<p class="muted portfolio-empty">No portfolio media has been shared yet.</p>`;
 
-  const servicesMarkup = services.length
-    ? services.map(service => `
-      <article class="public-service">
-        <img src="${mediaUrl(service.image)}" alt="${escapeHtml(service.name)}" loading="lazy">
-        <div class="public-service-body">
-          <span class="eyebrow">${escapeHtml(service.category || "EVENT PLANNING")}</span>
-          <h3>${escapeHtml(service.name)}</h3>
-          <p>${escapeHtml(service.description || "Discuss your requirements with the coordinator.")}</p>
-          <footer>
-            <strong>${Number(service.price)>0?Number(service.price).toFixed(2)+" JD":"Request a Quote"}</strong>
-            <button class="btn small" type="button" data-select-service="${escapeHtml(service.id)}">Request this service</button>
-          </footer>
-        </div>
-      </article>`).join("")
-    : `<div class="panel service-empty"><p class="muted">This coordinator has not published services yet. Send a message to discuss your event.</p></div>`;
+  const serviceAr=localStorage.getItem('eb-lang')==='ar';
+  const serviceLabel=(en,ar)=>serviceAr?ar:en;
+  const presentation=window.EloraCoordinatorPublicData.presentation(person.providerSubtype,serviceAr);
+  host.dataset.providerType=presentation.type;
+  document.title=person.businessName+" | Élora";
+  const inclusionLabels={'Photography Coverage':'تغطية تصوير','Photo Editing':'تعديل الصور','Digital Gallery':'معرض رقمي','Materials':'المواد','Instructor':'المدرّب','Equipment':'المعدات','Event Planning & Coordination':'تخطيط وتنسيق المناسبة','Venue Coordination':'تنسيق المكان','Floral Arrangements':'تنسيق الزهور','Decoration & Styling':'الديكور والتصميم','Photography Coordination':'تنسيق التصوير','Catering Coordination':'تنسيق الطعام والضيافة','Lighting & Sound Coordination':'تنسيق الإضاءة والصوت','On-site Supervision':'الإشراف في الموقع'};
+  const stats=window.EloraCoordinatorPublicData.summarize(person,services,EventBoxMarketplace.read('reviews'));
+  const description=String(person.description||'').trim(),shortDescription=description.length>190?description.slice(0,190).trim()+'…':description;
+  const reviewsMarkup=stats.reviews.length?stats.reviews.map(r=>{
+    const rating=Number(r.rating),date=new Date(r.createdAt);
+    const dateLabel=Number.isNaN(date.getTime())?'':date.toLocaleDateString(serviceAr?'ar-JO':'en-US',{year:'numeric',month:'short',day:'numeric'});
+    const serviceName=r.targetName||r.serviceName||services.find(s=>String(s.id)===String(r.serviceId))?.name||'';
+    return `<article class="coordinator-review">
+      <div class="review-author"><div class="review-stars" role="img" aria-label="${rating} / 5">${'★'.repeat(rating)}<span>${'★'.repeat(5-rating)}</span></div>
+      <strong>${escapeHtml(r.customerName||serviceLabel('Customer','عميل'))}</strong><time>${escapeHtml(dateLabel)}</time></div>
+      <div class="review-content">${serviceName?'<span class="review-service">'+escapeHtml(serviceLabel('Service: ','الخدمة: ')+serviceName)+'</span>':''}
+      ${r.title&&r.title!==serviceName?'<h3>'+escapeHtml(r.title)+'</h3>':''}<p>${escapeHtml(r.comment||'')}</p>
+      ${r.providerReply?'<div class="coordinator-review-reply"><strong>'+serviceLabel('Provider reply','رد مقدم الخدمة')+'</strong><p>'+escapeHtml(r.providerReply)+'</p></div>':''}</div>
+    </article>`;
+  }).join(''):`<div class="coordinator-review-empty"><h3>${serviceLabel('No reviews yet','لا توجد تقييمات بعد')}</h3><p>${serviceLabel('Published customer reviews will appear here.','ستظهر هنا تقييمات العملاء المنشورة.')}</p></div>`;
+  const priceLabel=service=>service.startingPrice!=null?serviceLabel('Starting at ','يبدأ من ')+Number(service.startingPrice).toFixed(2)+' JOD':Number(service.price)>0?Number(service.price).toFixed(2)+' JOD':serviceLabel('Request a quote','طلب عرض سعر');
+  const serviceFacts=service=>`<div class="event-service-facts"><span><i class="fa-solid fa-coins" aria-hidden="true"></i><strong>${escapeHtml(priceLabel(service))}</strong></span>${Number(service.durationMinutes)>0?'<span><i class="fa-regular fa-clock" aria-hidden="true"></i>'+escapeHtml(service.durationMinutes/60)+' '+serviceLabel('hours','ساعات')+'</span>':''}${Number(service.maxGuestCapacity)>0?'<span><i class="fa-solid fa-users" aria-hidden="true"></i>'+serviceLabel('Up to ','حتى ')+escapeHtml(service.maxGuestCapacity)+' '+serviceLabel('guests','ضيف')+'</span>':''}</div>`;
+  const servicesMarkup=services.length?services.map(service=>`<article class="public-service"><img src="${escapeHtml(mediaUrl(service.image))}" alt="${escapeHtml(service.name)}" loading="lazy"><div class="public-service-body"><h3>${escapeHtml(service.name)}</h3><p class="event-service-summary">${escapeHtml(service.description||'')}</p>${serviceFacts(service)}</div><a class="btn event-view-service" href="customer-coordinator-details.html?id=${encodeURIComponent(person.id)}&amp;service=${encodeURIComponent(service.id)}">${serviceLabel('View Service →','عرض الخدمة ←')}</a></article>`).join(''):`<div class="panel service-empty">${serviceLabel('No active services published yet.','لم يتم نشر خدمات فعّالة بعد.')}</div>`;
 
   const serviceOptions = services.map(service => `
     <option value="${escapeHtml(service.id)}">${escapeHtml(service.name)}</option>`
   ).join("");
 
   host.innerHTML = `
-    <section class="coordinator-public-hero" aria-labelledby="coordinatorName">
-      ${person.coverImage?`<img class="coordinator-cover" src="${escapeHtml(mediaUrl(person.coverImage))}" alt="">`:""}
+    <section class="coordinator-public-hero notranslate" translate="no" aria-labelledby="coordinatorName">
+      ${mediaUrl(person.coverImage)?`<img class="coordinator-cover" src="${escapeHtml(mediaUrl(person.coverImage))}" alt="" fetchpriority="high">`:''}
       <div class="coordinator-hero-content">
-        <img class="coordinator-avatar" src="${portrait}" alt="${businessName}">
+        <img class="coordinator-avatar" src="${escapeHtml(portrait)}" alt="${businessName}">
         <div class="coordinator-hero-copy">
-          <span class="eyebrow">APPROVED EVENT COORDINATOR · ${escapeHtml(person.city)}</span>
-          <h1 id="coordinatorName">${businessName}</h1>
-          <p>${escapeHtml(person.description || "Event planning tailored to your celebration.")}</p>
-          ${person.phone ? `<a class="coordinator-phone" href="tel:${escapeHtml(person.phone)}"><i class="fa-solid fa-phone" aria-hidden="true"></i> ${escapeHtml(person.phone)}</a>` : ""}
+          <div class="coordinator-name-row"><h1 id="coordinatorName">${businessName}</h1><span class="coordinator-verified" title="${serviceLabel('Approved coordinator','منسّق معتمد')}"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> ${serviceLabel('Verified','معتمد')}</span></div>
+          <div class="coordinator-public-meta"><span><i class="fa-solid fa-location-dot" aria-hidden="true"></i> ${escapeHtml(person.city||serviceLabel('Location not provided','الموقع غير محدد'))}</span><span>${stats.rating==null?serviceLabel('No reviews yet','لا توجد تقييمات بعد'):'★ '+stats.rating.toFixed(1)+' / 5 · '+stats.reviewCount+' '+serviceLabel(stats.reviewCount===1?'review':'reviews','تقييمات')}</span><span>${stats.serviceCount} ${serviceLabel(stats.serviceCount===1?'active service':'active services',stats.serviceCount===1?'خدمة فعّالة':'خدمات فعّالة')}</span></div>
+          ${'<div class="coordinator-specialties"><span><i class="fa-solid '+presentation.icon+'" aria-hidden="true"></i> '+escapeHtml(window.EloraCoordinatorPublicData.categoryLabel(person,serviceAr))+'</span></div>'}
+          ${description?'<p id="coordinatorShortBio">'+escapeHtml(shortDescription)+'</p>':''}
+          ${description.length>190?'<button class="coordinator-read-more" type="button" aria-expanded="false" aria-controls="coordinatorShortBio">'+serviceLabel('Read more','قراءة المزيد')+'</button>':''}
         </div>
         <div class="coordinator-hero-actions">
-          <button type="button" class="btn secondary coordinator-message-btn" data-open-dialog="contactDialog"><i class="fa-regular fa-comment-dots" aria-hidden="true"></i> Message Coordinator</button>
-          <button type="button" class="btn coordinator-availability-btn" data-open-dialog="bookingDialog" aria-label="Check Availability" title="Check Availability"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> Check Availability</button>
+          <a class="btn secondary coordinator-message-btn" href="customer-coordinator-messages.html?coordinator=${encodeURIComponent(person.canonicalOwnerId)}"><i class="fa-regular fa-comment-dots" aria-hidden="true"></i> ${escapeHtml(presentation.message)}</a>
+          <button type="button" class="btn coordinator-availability-btn" data-open-dialog="bookingDialog" ${canBook?'':'disabled'}><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> ${canBook?serviceLabel('Check Availability','التحقق من التوفر'):serviceLabel('Booking unavailable','الحجز غير متاح')}</button>
         </div>
       </div>
     </section>
 
-    <nav class="coordinator-profile-tabs" aria-label="Coordinator profile sections">
-      <a href="#services">Services &amp; Packages</a>
-      <a href="#portfolio">Portfolio</a>
-      <a href="#overview">About</a>
+    <nav class="coordinator-profile-tabs notranslate" translate="no" aria-label="Coordinator profile sections">
+      <a href="#services">${serviceLabel("Services","الخدمات")}</a>
+      <a href="#overview">${serviceLabel("About","نبذة")}</a>
+      <a href="#reviews">${serviceLabel("Reviews","التقييمات")} (${stats.reviewCount})</a>
     </nav>
 
+    <section id="reviews" class="panel coordinator-public-reviews notranslate" translate="no"><h2>${serviceLabel("Customer reviews","تقييمات العملاء")}</h2>${reviewsMarkup}</section>
     <section id="overview" class="panel coordinator-about">
       <div>
-        <span class="eyebrow">GET TO KNOW THE COORDINATOR</span>
-        <h2>About</h2>
+        <span class="eyebrow">${serviceLabel("GET TO KNOW THE PROVIDER","تعرّف على مقدم الخدمة")}</span>
+        <h2>${serviceLabel("About","نبذة")}</h2>
         <p>${escapeHtml(person.description || "Tell us about your event and the coordinator will help you plan the next steps.")}</p>
       </div>
       <div class="coordinator-about-meta">
@@ -115,8 +128,8 @@ document.addEventListener("DOMContentLoaded", () => {
     <section id="portfolio" class="panel coordinator-portfolio">
       <div class="section-heading">
         <div>
-          <span class="eyebrow">REAL WORK</span>
-          <h2>Portfolio</h2>
+          <span class="eyebrow">${serviceLabel("REAL WORK","أعمال سابقة")}</span>
+          <h2>${serviceLabel("Portfolio","معرض الأعمال")}</h2>
           <p class="muted">${portfolio.length ? `${portfolio.length} ${portfolio.length === 1 ? "item" : "items"} from previous events shared by this coordinator.` : "Photos and videos shared by this coordinator."}</p>
         </div>
         <div class="portfolio-filters" role="group" aria-label="Filter portfolio media">
@@ -130,7 +143,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     <section id="services" class="coordinator-services-section">
       <div class="section-heading services-heading">
-        <div><span class="eyebrow">SERVICES &amp; PACKAGES</span><h2>Services &amp; Packages</h2></div>
+        <div><span class="eyebrow">${serviceLabel("SERVICES & PACKAGES","الخدمات والباقات")}</span><h2>${serviceLabel("Services & Packages","الخدمات والباقات")}</h2></div>
       </div>
       <div class="public-services">${servicesMarkup}</div>
     </section>
@@ -145,44 +158,108 @@ document.addEventListener("DOMContentLoaded", () => {
       </form>
     </dialog>
 
-    <dialog class="coordinator-dialog" id="bookingDialog" aria-labelledby="bookingDialogTitle">
-      <div class="coordinator-dialog-head"><div><span class="eyebrow">BOOKING INQUIRY</span><h2 id="bookingDialogTitle">Request a Date</h2></div><button type="button" class="dialog-close" data-close-dialog aria-label="Close booking form">&times;</button></div>
-      <p class="muted">Choose a service to see this coordinator’s available dates and times. Your request is confirmed only after the coordinator responds.</p>
+    <dialog class="coordinator-dialog notranslate" translate="no" dir="${serviceAr?'rtl':'ltr'}" id="bookingDialog" aria-labelledby="bookingDialogTitle">
+      <div class="coordinator-dialog-head"><div><h2 id="bookingDialogTitle">${serviceLabel("Check Availability","التحقق من التوفر")}</h2></div><button type="button" class="dialog-close" data-close-dialog aria-label="${serviceLabel('Close booking form','إغلاق طلب الحجز')}">&times;</button></div>
+      <p class="muted">${serviceLabel("Choose a day and time that work for you.","حددي اليوم والوقت المناسبين.")}</p>
       <form id="bookingForm">
-        <div class="field"><label for="serviceId">Service <span aria-hidden="true">*</span></label><select name="serviceId" id="serviceId" required><option value="">Choose a service</option>${serviceOptions}</select></div>
+        <div class="field"><label for="serviceId">${serviceLabel("Service","الخدمة")} <span aria-hidden="true">*</span></label><select name="serviceId" id="serviceId" required><option value="">${serviceLabel("Choose a service","اختاري الخدمة")}</option>${serviceOptions}</select></div>
         <section class="booking-availability" aria-label="Choose an available booking date and time">
           <div class="booking-calendar-head">
             <div><h3 id="bookingMonthLabel">Choose a date</h3><p id="bookingAvailabilityHint" class="muted" aria-live="polite">Select a service to view the schedule.</p></div>
-            <div class="booking-calendar-nav"><button type="button" id="bookingPrevMonth" aria-label="Previous month"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button><button type="button" id="bookingNextMonth" aria-label="Next month"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button></div>
+            <div class="booking-calendar-nav"><button type="button" id="bookingPrevMonth" aria-label="${serviceLabel('Previous month','الشهر السابق')}"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button><button type="button" id="bookingNextMonth" aria-label="${serviceLabel('Next month','الشهر التالي')}"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button></div>
           </div>
-          <div class="booking-calendar-legend" aria-label="Calendar key"><span><i class="available-dot"></i> Available</span><span><i class="limited-dot"></i> Few spots</span><span><i class="unavailable-dot"></i> Booked</span><span><i class="closed-dot"></i> Closed</span></div>
-          <div class="booking-calendar-weekdays" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+          <div class="booking-calendar-legend"><span><i class="available-dot" aria-hidden="true"></i>${serviceLabel('Available','متاح')}</span><span><i class="closed-dot" aria-hidden="true"></i>${serviceLabel('Unavailable','غير متاح')}</span></div>
+          <div class="booking-calendar-weekdays" aria-hidden="true">${(serviceAr?['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت']:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']).map(d=>'<span>'+d+'</span>').join('')}</div>
           <div id="bookingCalendarDays" class="booking-calendar-days" role="group" aria-label="Available dates"></div>
           <input id="bookingDate" name="bookingDate" type="hidden">
-          <div class="booking-time-section"><div class="booking-time-heading"><strong id="bookingTimeLabel">Available times</strong><span id="bookingSelectedDate" class="muted"></span></div><div id="bookingTimeSlots" class="booking-time-slots" role="group" aria-label="Available start times"><p class="muted">Choose an available date first.</p></div></div>
+          <div class="booking-time-section"><div class="booking-time-heading"><strong id="bookingTimeLabel">${serviceLabel("Available times","الأوقات المتاحة")}</strong><span id="bookingSelectedDate" class="muted"></span></div><div id="bookingTimeSlots" class="booking-time-slots" role="group" aria-label="Available start times"><p class="muted">Choose an available date first.</p></div></div>
           <input id="bookingTime" name="bookingTime" type="hidden">
         </section>
-        <div class="field"><label for="bookingLocation">Location or venue</label><input id="bookingLocation" name="location" maxlength="300" placeholder="City or venue"></div>
-        <div class="field"><label for="bookingNotes">Event details <span aria-hidden="true">*</span></label><textarea id="bookingNotes" name="notes" maxlength="2000" required placeholder="Occasion, guest count, style, and anything else the coordinator should know."></textarea></div>
+        <div class="field"><label for="bookingLocation">${serviceLabel("Location or venue","الموقع أو القاعة")}</label><input id="bookingLocation" name="location" maxlength="300" placeholder="${serviceLabel('City or venue','المدينة أو القاعة')}"></div>
+        <div class="field"><label for="bookingNotes">${serviceLabel("Additional requirements (optional)","متطلبات إضافية (اختياري)")}</label><textarea id="bookingNotes" name="notes" maxlength="2000" placeholder="${serviceLabel('Anything the coordinator should know.','أي تفاصيل تحتاجين إخبار المنسّق بها.')}"></textarea></div>
+        <div id="bookingSelectionSummary" class="booking-selection-summary" aria-live="polite" hidden></div>
         <p id="bookingError" class="form-error" role="alert"></p>
-        <div class="dialog-actions"><button class="btn" type="submit"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> Send booking request</button></div>
+        <div class="dialog-actions"><button class="btn" type="submit"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> ${serviceLabel("Send booking request","إرسال طلب الحجز")}</button></div><p class="booking-confirmation-note">${serviceLabel("Your booking is confirmed only after provider approval.","يتم تأكيد الحجز بعد موافقة مقدم الخدمة.")}</p>
       </form>
     </dialog>`;
 
+  const selectedServiceId=params.get('service');
+  const detailedService=services.find(service=>String(service.id)===String(selectedServiceId));
+  if(selectedServiceId){
+    host.classList.add('event-service-view');
+    if(!detailedService){host.insertAdjacentHTML('afterbegin',`<section class="event-service-detail"><h1>${serviceLabel('Service unavailable','الخدمة غير متاحة')}</h1><a href="customer-coordinator-details.html?id=${encodeURIComponent(person.id)}">${serviceLabel('Back to coordinator','العودة إلى المنسّق')}</a></section>`);}
+    else{
+      const gallery=[...new Set([detailedService.image,...(Array.isArray(detailedService.images)?detailedService.images.map(i=>typeof i==='string'?i:i?.src||i?.url||i?.image):[])].map(mediaUrl).filter(Boolean))];
+      host.insertAdjacentHTML('afterbegin',`<article class="event-service-detail notranslate" translate="no"><a class="event-service-back" href="customer-coordinator-details.html?id=${encodeURIComponent(person.id)}">${serviceLabel('← Back to ','العودة إلى ')}${businessName}</a><div class="event-service-top"><div class="event-service-media">${gallery.length?'<img class="event-service-main-image" src="'+escapeHtml(gallery[0])+'" alt="'+escapeHtml(detailedService.name)+'">':'<div class="event-service-no-image">'+serviceLabel('No service image','لا توجد صورة للخدمة')+'</div>'}${gallery.length>1?'<div class="event-service-gallery">'+gallery.map((src,i)=>'<button type="button" data-service-image="'+escapeHtml(src)+'" aria-label="'+serviceLabel('View image ','عرض الصورة ')+(i+1)+'" aria-pressed="'+(i===0)+'"><img src="'+escapeHtml(src)+'" alt=""></button>').join('')+'</div>':''}</div><div class="event-service-intro"><h1>${escapeHtml(detailedService.name)}</h1><a class="event-service-coordinator" href="customer-coordinator-details.html?id=${encodeURIComponent(person.id)}">${businessName} <i class="fa-solid fa-circle-check" aria-label="${serviceLabel('Verified','معتمد')}"></i></a>${serviceFacts(detailedService)}<div class="event-service-actions"><button type="button" class="btn secondary" data-open-dialog="contactDialog">${serviceLabel('Message','مراسلة المنسّق')}</button><button type="button" class="btn" data-select-service="${escapeHtml(detailedService.id)}" ${canBook && detailedService.bookingAvailable!==false?'':'disabled'}>${canBook && detailedService.bookingAvailable!==false?serviceLabel('Check Availability & Book','التوفر وطلب الحجز'):serviceLabel('Booking unavailable','الحجز غير متاح')}</button></div><small>${serviceLabel('Requests are confirmed after coordinator approval.','يتم تأكيد الطلب بعد موافقة المنسّق.')}</small></div></div><div class="event-service-sections"><section><h2>${serviceLabel('Service Details','تفاصيل الخدمة')}</h2><p>${escapeHtml(detailedService.description||serviceLabel('Contact the coordinator for details.','تواصلي مع المنسّق للتفاصيل.'))}</p>${detailedService.city?'<p>'+serviceLabel('City: ','المدينة: ')+escapeHtml(detailedService.city)+'</p>':''}</section>${Array.isArray(detailedService.includedServices)&&detailedService.includedServices.length?'<section><h2>'+serviceLabel('Included Services','الخدمات المشمولة')+'</h2><ul>'+detailedService.includedServices.map(v=>'<li>'+escapeHtml(serviceAr?(inclusionLabels[v]||v):v)+'</li>').join('')+'</ul></section>':''}</div></article>`);
+      const media=host.querySelector('.event-service-media'), main=media.querySelector('.event-service-main-image');
+      if(main){
+        const stage=document.createElement('div');stage.className='service-gallery-stage';main.before(stage);stage.append(main);
+        const label=(en,ar)=>serviceLabel(en,ar);
+        const makeButton=(text,cls,action)=>{const button=document.createElement('button');button.type='button';button.className=cls;button.textContent=text;button.addEventListener('click',action);return button;};
+        let index=0;
+        const count=document.createElement('span');count.className='service-gallery-count';stage.append(count);
+        const dialog=document.createElement('dialog');dialog.className='service-gallery-dialog';dialog.setAttribute('aria-label',label('Photo gallery','معرض الصور'));
+        const full=document.createElement('img');full.alt=label('Service photo','صورة الخدمة');
+        const thumbs=Array.from(media.querySelectorAll('[data-service-image]'));
+        const update=n=>{index=(n+gallery.length)%gallery.length;main.src=gallery[index];full.src=gallery[index];count.textContent=(index+1)+' / '+gallery.length;thumbs.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));};
+        if(gallery.length>1){
+          const prev=makeButton('‹','service-gallery-prev',()=>update(index-1));prev.setAttribute('aria-label',label('Previous photo','الصورة السابقة'));
+          const next=makeButton('›','service-gallery-next',()=>update(index+1));next.setAttribute('aria-label',label('Next photo','الصورة التالية'));stage.append(prev,next);
+          thumbs.forEach((button,i)=>button.addEventListener('click',()=>update(i)));
+        }
+        const open=makeButton(label('View full screen','عرض بملء الشاشة'),'service-gallery-expand',()=>{update(index);dialog.showModal();});
+        stage.append(open);
+        const close=makeButton('×','service-gallery-close',()=>dialog.close());close.setAttribute('aria-label',label('Close gallery','إغلاق المعرض'));
+        dialog.append(close,full);
+        if(gallery.length>1){
+          const controls=document.createElement('div');controls.className='service-gallery-dialog-controls';
+          const prev=makeButton('‹','',()=>update(index-1));prev.setAttribute('aria-label',label('Previous photo','الصورة السابقة'));
+          const next=makeButton('›','',()=>update(index+1));next.setAttribute('aria-label',label('Next photo','الصورة التالية'));controls.append(prev,next);dialog.append(controls);
+        }
+        const keys=event=>{if(gallery.length<2)return;if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();update(index+(event.key==='ArrowRight'?1:-1));}};
+        stage.addEventListener('keydown',keys);dialog.addEventListener('keydown',keys);
+        dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close();});
+        dialog.addEventListener('close',()=>open.focus());media.append(dialog);update(0);
+      }
+    }
+  }
   const openDialog = dialogId => {
     const dialog = host.querySelector(`#${dialogId}`);
-    if (dialogId === "bookingDialog") refreshBookingAvailability();
+    if (dialogId === "bookingDialog") { setBookingStep(1); loadBusyTimes(); }
     if (dialog && !dialog.open) dialog.showModal();
   };
 
   const bookingForm = host.querySelector("#bookingForm");
   const serviceSelect = host.querySelector("#serviceId");
-  if (services.length === 1) serviceSelect.value = String(services[0].id);
+  if (detailedService) serviceSelect.value=String(detailedService.id);
+  else if (services.length === 1) serviceSelect.value = String(services[0].id);
   const dateInput = host.querySelector("#bookingDate");
   const timeInput = host.querySelector("#bookingTime");
   const calendarDays = host.querySelector("#bookingCalendarDays");
   const timeSlots = host.querySelector("#bookingTimeSlots");
   const bookingDialog = host.querySelector("#bookingDialog");
+  bookingDialog.classList.add('booking-wizard');
+  const progress=document.createElement('div');progress.className='booking-wizard-progress';progress.innerHTML='<span data-step-label="1">1. '+serviceLabel('Date & time','التاريخ والوقت')+'</span><span data-step-label="2">2. '+serviceLabel('Event details & review','تفاصيل المناسبة والمراجعة')+'</span>';bookingForm.before(progress);
+  const stepOne=document.createElement('div');stepOne.className='booking-step-one';bookingForm.prepend(stepOne);
+  const calendarPanel=host.querySelector('.booking-availability');stepOne.append(calendarPanel);stepOne.before(serviceSelect.closest('.field'));
+  const timesPanel=host.querySelector('.booking-time-section');stepOne.append(timesPanel);
+  const summaryPanel=document.createElement('aside');summaryPanel.className='booking-service-summary';stepOne.append(summaryPanel);
+  const stepTwo=document.createElement('div');stepTwo.className='booking-step-two';stepOne.after(stepTwo);
+  [host.querySelector('#bookingLocation').closest('.field'),host.querySelector('#bookingNotes').closest('.field')].forEach(field=>stepTwo.append(field));
+  const guestField=document.createElement('div');guestField.className='field';guestField.innerHTML='<label for="bookingGuests">'+(person.providerSubtype==='ActivityProvider'?serviceLabel('Participants','عدد المشاركين'):serviceLabel('Guest count','عدد الضيوف'))+' *</label><input id="bookingGuests" name="guestCount" type="number" min="1" step="1" required>';stepTwo.prepend(guestField);
+  stepTwo.append(host.querySelector('#bookingSelectionSummary'));host.querySelector('#bookingNotes').required=false;
+  const footer=host.querySelector('#bookingForm .dialog-actions'),send=footer.querySelector('[type=submit]');
+  const cancel=document.createElement('button');cancel.type='button';cancel.className='btn secondary';cancel.textContent=serviceLabel('Cancel','إلغاء');cancel.onclick=()=>bookingDialog.close();
+  const back=document.createElement('button');back.type='button';back.className='btn secondary';back.textContent=serviceLabel('Back','رجوع');back.onclick=()=>setBookingStep(1);
+  const next=document.createElement('button');next.type='button';next.className='btn';next.textContent=serviceLabel('Continue to event details →','متابعة إلى تفاصيل المناسبة ←');next.onclick=()=>{refreshBookingAvailability();if(!next.disabled)setBookingStep(2);};footer.prepend(cancel,back,next);
+  let wizardStep=1;
+  const validSelection=()=>{const service=activeService(),date=dateInput.value?new Date(dateInput.value+'T12:00:00'):null,{records,settings}=coordinatorSettings();return !!(service&&date&&timeInput.value&&records.length===1&&slotsForDate(service,settings,date).some(slot=>slot.value===timeInput.value));};
+  const syncWizard=()=>{const service=activeService();next.disabled=!validSelection();const guests=host.querySelector('#bookingGuests');if(service?.maxGuestCapacity)guests.max=service.maxGuestCapacity;else guests.removeAttribute('max');summaryPanel.innerHTML=service?'<img src="'+escapeHtml(mediaUrl(service.image))+'" alt=""><h3>'+escapeHtml(service.name)+'</h3>'+serviceFacts(service):'<p>'+serviceLabel('Select a service','اختاري الخدمة')+'</p>';const summary=host.querySelector('#bookingSelectionSummary');if(summary&&!summary.hidden&&service)summary.textContent=service.name+' · '+summary.textContent;};
+  function setBookingStep(step){wizardStep=step;serviceSelect.closest('.field').hidden=step!==1;stepOne.hidden=step!==1;stepTwo.hidden=step!==2;next.hidden=step!==1;send.hidden=step!==2;back.hidden=step!==2;cancel.hidden=step!==1;host.querySelector('#bookingGuests').disabled=step!==2;host.querySelector('#bookingLocation').disabled=step!==2;host.querySelector('#bookingNotes').disabled=step!==2;progress.querySelectorAll('[data-step-label]').forEach(label=>{label.classList.toggle('is-active',Number(label.dataset.stepLabel)===step);label.setAttribute('aria-current',Number(label.dataset.stepLabel)===step?'step':'false');});if(step===2)host.querySelector('#bookingGuests').focus();}
+  setBookingStep(1);
+  bookingDialog.addEventListener('close',()=>setBookingStep(1));
+  if(rescheduleBooking){serviceSelect.value=rescheduleBooking.serviceId;serviceSelect.disabled=true;host.querySelector('#bookingGuests').value=rescheduleBooking.guestCount||'';host.querySelector('#bookingLocation').value=rescheduleBooking.location||'';host.querySelector('#bookingNotes').value=rescheduleBooking.notes||'';}
+  host.querySelector('.coordinator-read-more')?.addEventListener('click',event=>{const button=event.currentTarget,open=button.getAttribute('aria-expanded')!=='true';button.setAttribute('aria-expanded',String(open));host.querySelector('#coordinatorShortBio').textContent=open?description:shortDescription;button.textContent=open?serviceLabel('Read less','عرض أقل'):serviceLabel('Read more','قراءة المزيد');});
   const availabilityHint = host.querySelector("#bookingAvailabilityHint");
   const monthLabel = host.querySelector("#bookingMonthLabel");
   const selectedDateLabel = host.querySelector("#bookingSelectedDate");
@@ -210,10 +287,28 @@ document.addEventListener("DOMContentLoaded", () => {
     const records = EventBoxAuth.read("eventCoordinatorAvailability", []).filter(belongsToCoordinator);
     return { records, settings: records[0] || null };
   };
-  const coordinatorBookings = () => EventBoxAuth.read("eb.bookings", []).filter(booking =>
-    ["pending", "confirmed"].includes(String(booking.status || "").toLowerCase()) &&
-    belongsToCoordinator(booking)
-  );
+  let busyIntervals=[], busyState='idle', busyRequest=0;
+  async function loadBusyTimes(){
+    const service=activeService(),request=++busyRequest;
+    busyIntervals=[];busyState='loading';refreshBookingAvailability();
+    if(!service){busyState='error';refreshBookingAvailability();return false;}
+    const first=new Date(visibleMonth.getFullYear(),visibleMonth.getMonth(),1);
+    const from=new Date(first.getFullYear(),first.getMonth(),1-first.getDay());
+    const to=new Date(from.getFullYear(),from.getMonth(),from.getDate()+42);
+    const query=new URLSearchParams({from:from.toISOString(),to:to.toISOString()});
+    try{
+      const response=await fetch('/Customer/api/service-availability/'+encodeURIComponent(service.id)+'?'+query,{cache:'no-store'});
+      if(!response.ok)throw Error('Availability unavailable');
+      const rows=await response.json();
+      if(!Array.isArray(rows))throw Error('Invalid availability');
+      if(request!==busyRequest)return false;
+      busyIntervals=rows.map(row=>({start:Date.parse(row.start),end:Date.parse(row.end)})).filter(row=>Number.isFinite(row.start)&&Number.isFinite(row.end)&&row.end>row.start);
+      busyState='ready';refreshBookingAvailability();return true;
+    }catch{
+      if(request!==busyRequest)return false;
+      busyState='error';refreshBookingAvailability();return false;
+    }
+  }
   const slotOptionsForDate = (service, settings, date, ignoreBookings = false) => {
     const dayName = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"][date.getDay()];
     const schedule = settings?.weeklySchedule?.find(item => String(item.day).toLowerCase() === dayName);
@@ -223,8 +318,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const key = dateKey(date);
     if ((settings.blockedDates || []).some(item => String(item.date || item) === key)) return [];
 
-    const bookings = ignoreBookings ? [] : coordinatorBookings();
-    const capacity = Math.max(1, Number(service.maxBookings) || 1);
+    if (!ignoreBookings && busyState !== "ready") return [];
     const now = Date.now();
     const firstSlot = Math.ceil(startMinute / 30) * 30;
     const slots = [];
@@ -233,13 +327,9 @@ document.addEventListener("DOMContentLoaded", () => {
       const end = new Date(start.getTime() + duration * 60000);
       if (start.getTime() <= now || end.getDate() !== start.getDate()) continue;
       const manuallyBlocked = (settings.blockedSlots || []).some(block => block.date === key && minute < parseClock(block.end) && minute + duration > parseClock(block.start));
-      const overlaps = bookings.filter(booking => {
-        const otherStart = Date.parse(booking.startAt || (booking.bookingDate && booking.bookingTime && `${booking.bookingDate}T${booking.bookingTime}`));
-        const otherEnd = Date.parse(booking.endAt) || otherStart + (Number(booking.durationMinutes) || 60) * 60000;
-        return Number.isFinite(otherStart) && start.getTime() < otherEnd && end.getTime() > otherStart;
-      });
-      const conflict = overlaps.some(booking => String(booking.serviceId) !== String(service.id));
-      const booked = manuallyBlocked || conflict || overlaps.length >= capacity;
+      const overlaps = ignoreBookings ? [] : busyIntervals.filter(interval =>
+        start.getTime() < interval.end && end.getTime() > interval.start);
+      const booked = manuallyBlocked || overlaps.length > 0;
       slots.push({
         value: `${String(start.getHours()).padStart(2, "0")}:${String(start.getMinutes()).padStart(2, "0")}`,
         booked,
@@ -250,25 +340,33 @@ document.addEventListener("DOMContentLoaded", () => {
     return slots;
   };
   const slotsForDate = (service, settings, date) => slotOptionsForDate(service, settings, date).filter(slot => !slot.booked);
+  const bookingLocale=serviceAr?'ar-JO':'en-US';
+  const updateBookingSummary=()=>{const summary=host.querySelector('#bookingSelectionSummary');summary.hidden=!(dateInput.value&&timeInput.value);summary.textContent=summary.hidden?'':new Date(dateInput.value+'T'+timeInput.value).toLocaleString(bookingLocale,{weekday:'long',day:'numeric',month:'long',year:'numeric',hour:'numeric',minute:'2-digit'});};
   const emptySlots = message => { timeSlots.innerHTML = `<p class="muted">${escapeHtml(message)}</p>`; };
   const renderTimeSlots = () => {
+    updateBookingSummary();
     const service = activeService();
     const date = dateInput.value ? new Date(`${dateInput.value}T12:00:00`) : null;
-    if (!service || !date) { selectedDateLabel.textContent = ""; emptySlots("Choose an available date first."); return; }
+    if (!service || !date) { selectedDateLabel.textContent = ""; emptySlots(serviceLabel("Choose an available date first.","اختاري يوماً متاحاً أولاً.")); return; }
     selectedDateLabel.textContent = date.toLocaleDateString(localStorage.getItem("eb-lang")==="ar"?"ar-JO":"en-US", { weekday: "short", month: "short", day: "numeric" });
+    if(busyState!=='ready'){
+      emptySlots(busyState==='error'?serviceLabel('Could not load availability. Close and reopen to retry.','تعذر تحميل التوفر. أغلقي النافذة وافتحيها للمحاولة مجدداً.'):serviceLabel('Loading available times…','جار تحميل الأوقات المتاحة…'));return;
+    }
     const { records, settings } = coordinatorSettings();
-    if (records.length !== 1) { emptySlots(records.length ? "Availability needs to be reviewed by the coordinator." : "The coordinator has not published availability yet."); return; }
+    if (records.length !== 1) { emptySlots(records.length ? serviceLabel("Availability needs to be reviewed by the coordinator.","يحتاج جدول التوفر إلى مراجعة المنسّق.") : serviceLabel("The coordinator has not published availability yet.","لم ينشر المنسّق مواعيده المتاحة بعد.")); return; }
     const slots = slotOptionsForDate(service, settings, date);
-    if (!slots.length) { emptySlots("No remaining times on this date. Choose another day."); return; }
+    if (!slots.length) { emptySlots(serviceLabel("No remaining times on this date. Choose another day.","لا توجد أوقات متبقية في هذا اليوم. اختاري يوماً آخر.")); return; }
     const hasSelection = slots.some(slot => slot.value === timeInput.value && !slot.booked);
     if (timeInput.value && !hasSelection) {
       timeInput.value = "";
-      host.querySelector("#bookingError").textContent = "That time was just booked. Please choose another available time.";
+      host.querySelector("#bookingError").textContent = serviceLabel("That time was just booked. Please choose another available time.","تم حجز هذا الوقت. اختاري وقتاً آخر.");
     }
-    timeSlots.innerHTML = slots.map(slot => {
-      const label = new Date(`2000-01-01T${slot.value}`).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
-      const status = slot.busy ? " · Busy" : slot.booked ? " · Booked" : slot.limited ? " · Few spots" : "";
-      return `<button type="button" class="booking-time-slot${slot.booked ? " is-booked" : slot.limited ? " is-limited" : ""}" data-time-slot="${slot.value}" ${slot.booked ? "disabled aria-label=\"" + escapeHtml(`${label}, ${slot.busy ? 'busy' : 'booked'}`) + `\" title=\"${slot.busy ? 'Busy' : 'Booked'}\"` : `aria-pressed="${timeInput.value === slot.value}"`}>${label}${status}</button>`;
+    updateBookingSummary();
+    timeSlots.innerHTML = slots.filter(slot=>!slot.booked).map(slot => {
+      const label = new Date(`2000-01-01T${slot.value}`).toLocaleTimeString(bookingLocale, { hour: "numeric", minute: "2-digit" });
+      const status = slot.busy ? " · Busy" : slot.booked ? " · Booked" : slot.limited ? serviceLabel(" · Few spots"," · أماكن محدودة") : "";
+      const endLabel=new Date(new Date('2000-01-01T'+slot.value).getTime()+serviceDuration(service)*60000).toLocaleTimeString(bookingLocale,{hour:'numeric',minute:'2-digit'});
+      return `<button type="button" class="booking-time-slot${slot.booked ? " is-booked" : slot.limited ? " is-limited" : ""}" data-time-slot="${slot.value}" ${slot.booked ? "disabled aria-label=\"" + escapeHtml(`${label}, ${slot.busy ? 'busy' : 'booked'}`) + `\" title=\"${slot.busy ? 'Busy' : 'Booked'}\"` : `aria-pressed="${timeInput.value === slot.value}"`}><span class="slot-radio" aria-hidden="true"></span>${label} – ${endLabel}${status}</button>`;
     }).join("");
   };
   const refreshBookingAvailability = () => {
@@ -276,24 +374,26 @@ document.addEventListener("DOMContentLoaded", () => {
     const { records, settings } = coordinatorSettings();
     const now = new Date();
     if (visibleMonth < new Date(now.getFullYear(), now.getMonth(), 1)) visibleMonth = new Date(now.getFullYear(), now.getMonth(), 1);
-    monthLabel.textContent = visibleMonth.toLocaleDateString(undefined, { month: "long", year: "numeric" });
+    monthLabel.textContent = visibleMonth.toLocaleDateString(bookingLocale, { month: "long", year: "numeric" });
     host.querySelector("#bookingPrevMonth").disabled = visibleMonth.getFullYear() === now.getFullYear() && visibleMonth.getMonth() === now.getMonth();
     if (!service) {
-      availabilityHint.textContent = "Choose a service above first. Its available dates will appear here.";
+      availabilityHint.textContent = serviceLabel("Choose a service above first. Its available dates will appear here.","اختاري الخدمة أولاً لعرض الأيام المتاحة.");
     } else if (records.length > 1) {
-      availabilityHint.textContent = "The coordinator’s availability needs review. Booking times are temporarily unavailable.";
-    } else if (!settings || settings.acceptBookings === false || !Array.isArray(settings.weeklySchedule) || !settings.weeklySchedule.some(day => day.enabled)) {
-      availabilityHint.textContent = "The coordinator has not published available times yet.";
+      availabilityHint.textContent = serviceLabel("The coordinator’s availability needs review. Booking times are temporarily unavailable.","يحتاج جدول المنسّق للمراجعة. المواعيد غير متاحة مؤقتاً.");
+    } else if (settings?.acceptBookings === false) {
+      availabilityHint.textContent = serviceLabel('This coordinator has paused new booking requests. Message the coordinator for assistance.','المنسّق أوقف استقبال طلبات الحجز الجديدة مؤقتاً. تواصلي معه للمساعدة.');
+    } else if (!settings || !Array.isArray(settings.weeklySchedule) || !settings.weeklySchedule.some(day => day.enabled)) {
+      availabilityHint.textContent = serviceLabel("The coordinator has not published available times yet.","لم ينشر المنسّق مواعيده المتاحة بعد.");
     } else if (!settings.weeklySchedule.some(day => day.enabled && parseClock(day.end) - parseClock(day.start) >= serviceDuration(service))) {
-      availabilityHint.textContent = "This service takes longer than the coordinator’s working hours on any day. Message the coordinator to arrange a time.";
+      availabilityHint.textContent = serviceLabel("This service takes longer than the coordinator’s working hours on any day. Message the coordinator to arrange a time.","مدة الخدمة أطول من ساعات العمل المتاحة. تواصلي مع المنسّق لترتيب موعد.");
     } else {
-      availabilityHint.textContent = "Choose a day to see its open times. Booked times are marked and cannot be selected.";
+      availabilityHint.textContent = serviceLabel("Choose a day to see its open times. Booked times are marked and cannot be selected.","اختاري يوماً متاحاً لعرض أوقاته.");
     }
 
     const firstDay = new Date(visibleMonth.getFullYear(), visibleMonth.getMonth(), 1);
     const gridStart = new Date(firstDay.getFullYear(), firstDay.getMonth(), 1 - firstDay.getDay());
     const cells = [];
-    for (let i = 0; i < 42; i++) {
+    for (let i = 0; i < Math.ceil((firstDay.getDay()+new Date(firstDay.getFullYear(),firstDay.getMonth()+1,0).getDate())/7)*7; i++) {
       const date = new Date(gridStart.getFullYear(), gridStart.getMonth(), gridStart.getDate() + i);
       const inMonth = date.getMonth() === visibleMonth.getMonth();
       const isPast = dateKey(date) < dateKey(now);
@@ -307,30 +407,31 @@ document.addEventListener("DOMContentLoaded", () => {
       const isBlocked = (settings?.blockedDates || []).some(item => String(item.date || item) === dateKey(date));
       const isClosed = !schedule || schedule.enabled === false || settings?.acceptBookings === false || isBlocked;
       const isBooked = !isPast && !isClosed && scheduledSlots.length > 0 && slots.length === 0 && bookedSlots > 0;
-      const disabled = !inMonth || isPast || isClosed || !scheduledSlots.length;
+      const disabled = !inMonth || isPast || isClosed || !scheduledSlots.length || !slots.length;
       const selected = dateKey(date) === dateInput.value;
       const limited = slots.length > 0 && slots.every(slot => slot.limited);
       const state = slots.length ? (bookedSlots ? `${bookedSlots} times unavailable, ${slots.length} available` : limited ? "Few spots left" : "Available") : isPast ? "Past date" : isBlocked ? "Unavailable" : isBooked ? busySlots ? "Busy" : "Fully booked" : isClosed ? "Closed" : canReadSchedule ? "No remaining times" : "Select a service";
+      const stateText=serviceAr?(slots.length?('متاح — '+slots.length+' أوقات متاحة'):isPast?'تاريخ سابق':isBlocked?'غير متاح':isBooked?'محجوز':isClosed?'مغلق':'لا توجد أوقات متبقية'):state;
       const stateClass = slots.length ? "is-available" : isBooked ? "is-booked" : isBlocked ? "is-blocked" : isPast ? "is-past" : "is-closed";
-      cells.push(`<button type="button" class="booking-day${inMonth ? "" : " is-outside"} ${stateClass}${limited ? " is-limited" : ""}${bookedSlots && slots.length ? " is-part-booked" : ""}${selected ? " is-selected" : ""}${dateKey(date) === dateKey(now) ? " is-today" : ""}" data-booking-day="${dateKey(date)}" ${disabled ? "disabled" : ""} aria-pressed="${selected}" aria-label="${date.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric", year: "numeric" })}: ${state}${slots.length ? `, ${slots.length} available times` : ""}" title="${state}"><span>${date.getDate()}</span><i aria-hidden="true"></i></button>`);
+      cells.push(`<button type="button" class="booking-day${inMonth ? "" : " is-outside"} ${stateClass}${limited ? " is-limited" : ""}${bookedSlots && slots.length ? " is-part-booked" : ""}${selected ? " is-selected" : ""}${dateKey(date) === dateKey(now) ? " is-today" : ""}" data-booking-day="${dateKey(date)}" ${disabled ? "disabled" : ""} aria-pressed="${selected}" aria-label="${date.toLocaleDateString(bookingLocale, { weekday: "long", month: "long", day: "numeric", year: "numeric" })}: ${stateText}" title="${stateText}"><span>${date.getDate()}</span><i aria-hidden="true"></i></button>`);
     }
     calendarDays.innerHTML = cells.join("");
-    renderTimeSlots();
+    renderTimeSlots(); syncWizard();
   };
 
   serviceSelect.addEventListener("change", () => {
     dateInput.value = "";
     timeInput.value = "";
     host.querySelector("#bookingError").textContent = "";
-    refreshBookingAvailability();
+    loadBusyTimes();
   });
   host.querySelector("#bookingPrevMonth").addEventListener("click", () => {
     visibleMonth = new Date(visibleMonth.getFullYear(), visibleMonth.getMonth() - 1, 1);
-    refreshBookingAvailability();
+    loadBusyTimes();
   });
   host.querySelector("#bookingNextMonth").addEventListener("click", () => {
     visibleMonth = new Date(visibleMonth.getFullYear(), visibleMonth.getMonth() + 1, 1);
-    refreshBookingAvailability();
+    loadBusyTimes();
   });
   bookingForm.addEventListener("change", event => {
     if (event.target.matches("#bookingDate, #bookingTime")) refreshBookingAvailability();
@@ -338,10 +439,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const refreshOpenBookingDialog = key => {
     if (!bookingDialog?.open) return;
-    if (!key || ["eb.bookings", "eventCoordinatorAvailability", "shopAvailability"].includes(key)) refreshBookingAvailability();
+    if (!key || key === "eb.bookings") loadBusyTimes();
+    else if (["eventCoordinatorAvailability", "shopAvailability"].includes(key)) refreshBookingAvailability();
   };
   window.addEventListener("eventbox:data-changed", event => refreshOpenBookingDialog(event.detail));
   window.addEventListener("storage", event => refreshOpenBookingDialog(event.key));
+  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&bookingDialog.open)loadBusyTimes();});
 
   host.addEventListener("click", event => {
     const dayButton = event.target.closest("[data-booking-day]");
@@ -356,6 +459,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const slotButton = event.target.closest("[data-time-slot]");
     if (slotButton && !slotButton.disabled) {
       timeInput.value = slotButton.dataset.timeSlot;
+      updateBookingSummary(); syncWizard();
       host.querySelectorAll("[data-time-slot]").forEach(button => button.setAttribute("aria-pressed", String(button === slotButton)));
       host.querySelector("#bookingError").textContent = "";
       return;
@@ -363,6 +467,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const openButton = event.target.closest("[data-open-dialog]");
     if (openButton) {
+      if (openButton.disabled || openButton.dataset.openDialog === "bookingDialog" && !canBook) return;
       openDialog(openButton.dataset.openDialog);
       return;
     }
@@ -387,6 +492,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const serviceButton = event.target.closest("[data-select-service]");
     if (serviceButton) {
+      if (!canBook || serviceButton.disabled) return;
       host.querySelector("#serviceId").value = serviceButton.dataset.selectService;
       openDialog("bookingDialog");
       return;
@@ -418,7 +524,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   function sendMessage(body) {
-    if (!EventBoxAuth.requireCustomer(location.pathname.split("/").pop() + location.search)) return false;
+    if (!EventBoxAuth.requireCustomer(((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname).split("/").pop() + location.search)) return false;
     const text = String(body || "").trim();
     if (!text) {
       host.querySelector("#contactError").textContent = "Write a message before sending.";
@@ -451,18 +557,22 @@ document.addEventListener("DOMContentLoaded", () => {
     location.href = `customer-coordinator-messages.html?coordinator=${encodeURIComponent(person.canonicalOwnerId)}`;
   });
 
-  host.querySelector("#bookingForm").addEventListener("submit", event => {
+  host.querySelector("#bookingForm").addEventListener("submit", async event => {
     event.preventDefault();
-    if (!EventBoxAuth.requireCustomer(location.pathname.split("/").pop() + location.search)) return;
+    if(bookingForm.dataset.submitting==='true')return;
+    if(wizardStep!==2){next.click();return;}
+    if(!bookingForm.reportValidity())return;
+    if (!EventBoxAuth.requireCustomer(((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname).split("/").pop() + location.search)) return;
 
     const data = Object.fromEntries(new FormData(event.currentTarget));
-    const service = services.find(item => String(item.id) === String(data.serviceId));
+    const service = services.find(item => String(item.id) === String(rescheduleBooking?rescheduleBooking.serviceId:data.serviceId));
     const error = host.querySelector("#bookingError");
     if (!service) {
       error.textContent = "Choose one of this coordinator’s available services.";
       return;
     }
 
+    const guestCount=Number(data.guestCount);if(!Number.isInteger(guestCount)||guestCount<1||(Number(service.maxGuestCapacity)>0&&guestCount>Number(service.maxGuestCapacity))){error.textContent=serviceLabel('Enter a guest count within service capacity.','أدخلي عدد ضيوف ضمن سعة الخدمة.');return;}
     const start = new Date(`${data.bookingDate}T${data.bookingTime}`);
     if (!Number.isFinite(start.getTime()) || start.getTime() <= Date.now()) {
       error.textContent = "Choose a future date and time.";
@@ -470,25 +580,31 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     const { records, settings } = coordinatorSettings();
+    bookingForm.dataset.submitting="true";send.disabled=true;
+    if (!await loadBusyTimes()) { delete bookingForm.dataset.submitting;send.disabled=false;host.querySelector("#bookingError").textContent = serviceLabel("Could not verify availability. Please try again.","تعذر التحقق من التوفر. حاولي مجدداً."); return; }
     const currentSlots = records.length === 1 && settings ? slotsForDate(service, settings, start) : [];
     if (!currentSlots.some(slot => slot.value === data.bookingTime)) {
-      error.textContent = "That time is no longer available. Please choose another date or time.";
+      delete bookingForm.dataset.submitting;send.disabled=false;
+      error.textContent = serviceLabel("That time is no longer available. Please choose another date or time.","هذا الوقت لم يعد متاحاً. اختاري موعداً آخر.");
       dateInput.value = "";
       timeInput.value = "";
       refreshBookingAvailability();
       return;
     }
 
-    const result = EventBoxAuth.createBooking({
+    const bookingInput = {
       providerId: person.id,
       serviceId: service.id,
       bookingDate: data.bookingDate,
       bookingTime: data.bookingTime,
       startAt: start.toISOString(),
+      guestCount,
       notes: data.notes,
       location: data.location
-    });
+    };
+    const result=rescheduleId?(!rescheduleBooking||String(service.id)!==String(rescheduleBooking.serviceId)?{ok:false,message:serviceLabel("This request cannot be rescheduled.","لا يمكن تغيير موعد هذا الطلب.")}:window.EventBoxTransactions.bookingAction(rescheduleId,"RescheduleRequest",bookingInput)):EventBoxAuth.createBooking(bookingInput);
     if (!result.ok) {
+      delete bookingForm.dataset.submitting;send.disabled=false;
       error.textContent = result.message;
       return;
     }
@@ -496,8 +612,12 @@ document.addEventListener("DOMContentLoaded", () => {
     alert(result.alreadySaved
       ? "You already have this request recorded."
       : "Request sent. It will show as pending until the coordinator confirms it.");
-    location.href = "customer-bookings.html";
+    location.href = rescheduleBooking?"customer-booking-details.html?id="+encodeURIComponent(rescheduleBooking.id):"customer-bookings.html";
   });
+  if(rescheduleBooking){serviceSelect.value=rescheduleBooking.serviceId;const submit=bookingForm.querySelector('[type=submit]');if(submit)submit.textContent=serviceLabel('Resend booking request','إعادة إرسال طلب الحجز');openDialog('bookingDialog');}
+
 });
 
-;document.addEventListener('DOMContentLoaded',()=>{const host=document.getElementById('coordinatorProfile');if(!host?.querySelector('.coordinator-public-hero'))return;document.body.classList.add('coordinator-refined');const services=host.querySelector('#services');host.querySelector('.coordinator-profile-tabs').after(services);const back=document.createElement('a');back.href='customer-coordinators.html';back.className='coordinator-back';back.textContent=localStorage.getItem('eb-lang')==='ar'?'العودة إلى المنسقين':'← Back to Coordinators';host.prepend(back);host.querySelectorAll('img').forEach(img=>{if(!img.getAttribute('src')){img.hidden=true;if(img.classList.contains('coordinator-avatar')){const initials=document.createElement('span');initials.className='coordinator-avatar coordinator-initials';initials.textContent=host.querySelector('h1').textContent.trim().split(/\s+/).slice(0,2).map(p=>p[0]).join('');img.after(initials)}}else img.onerror=()=>{img.hidden=true}});const links=[...host.querySelectorAll('.coordinator-profile-tabs a')];const observer=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){links.forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+entry.target.id))}},{rootMargin:'-110px 0px -50% 0px'});for(const id of ['services','portfolio','overview']){const section=host.querySelector('#'+id);if(section)observer.observe(section)}document.documentElement.dir=localStorage.getItem('eb-lang')==='ar'?'rtl':'ltr';});
+;document.addEventListener('DOMContentLoaded',()=>{const host=document.getElementById('coordinatorProfile');if(!host?.querySelector('.coordinator-public-hero'))return;document.body.classList.add('coordinator-refined');const services=host.querySelector('#services');host.querySelector('.coordinator-profile-tabs').after(services);const portfolio=host.querySelector('#portfolio');if(portfolio)host.querySelector('#overview').append(portfolio);const back=document.createElement('a');const labels=window.EloraCoordinatorPublicData.presentation(host.dataset.providerType,localStorage.getItem('eb-lang')==='ar');back.href='customer-coordinators.html?type='+encodeURIComponent(labels.type);back.className='coordinator-back';back.textContent=(localStorage.getItem('eb-lang')==='ar'?'→ ':'← ')+labels.back;host.prepend(back);host.querySelectorAll('img').forEach(img=>{if(!img.getAttribute('src')){img.hidden=true;if(img.classList.contains('coordinator-avatar')){const initials=document.createElement('span');initials.className='coordinator-avatar coordinator-initials';initials.textContent=host.querySelector('h1').textContent.trim().split(/\s+/).slice(0,2).map(p=>p[0]).join('');img.after(initials)}}else img.onerror=()=>{img.hidden=true;if(img.classList.contains('coordinator-avatar')){const initials=document.createElement('span');initials.className='coordinator-avatar coordinator-initials';initials.textContent=host.querySelector('h1').textContent.trim().split(/\s+/).slice(0,2).map(p=>p[0]).join('');img.after(initials)}}});const links=[...host.querySelectorAll('.coordinator-profile-tabs a')];const tablist=host.querySelector('.coordinator-profile-tabs');tablist.setAttribute('role','tablist');
+const activate=(id,updateUrl=false)=>{if(!['services','reviews','overview'].includes(id))id='services';links.forEach((link,index)=>{const selected=link.hash==='#'+id,panel=host.querySelector(link.hash);link.id='coordinator-tab-'+index;link.setAttribute('role','tab');link.setAttribute('aria-controls',panel.id);link.setAttribute('aria-selected',String(selected));link.tabIndex=selected?0:-1;link.toggleAttribute('aria-current',selected);panel.setAttribute('role','tabpanel');panel.setAttribute('aria-labelledby',link.id);panel.hidden=!selected;if(!selected)panel.querySelectorAll('video').forEach(video=>video.pause());});if(updateUrl)history.replaceState(null,'',((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname)+location.search+'#'+id);};
+links.forEach((link,index)=>{link.addEventListener('click',event=>{event.preventDefault();activate(link.hash.slice(1),true);});link.addEventListener('keydown',event=>{const rtl=document.documentElement.dir==='rtl';let next;if(event.key==='Home')next=0;else if(event.key==='End')next=links.length-1;else if(event.key==='ArrowRight')next=(index+(rtl?-1:1)+links.length)%links.length;else if(event.key==='ArrowLeft')next=(index+(rtl?1:-1)+links.length)%links.length;else return;event.preventDefault();activate(links[next].hash.slice(1),true);links[next].focus();});});activate(location.hash.slice(1));window.addEventListener('hashchange',()=>activate(location.hash.slice(1)));document.documentElement.dir=localStorage.getItem('eb-lang')==='ar'?'rtl':'ltr';});

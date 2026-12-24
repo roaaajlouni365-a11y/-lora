@@ -1,0 +1,19 @@
+.eb-sidebar-tooltip {
+  position: fixed; z-index: 2147483000; pointer-events: none;
+  padding: .45rem .75rem; border-radius: 8px; background: #4b0000; color: #fff;
+  box-shadow: 0 4px 14px #0003; font: 600 13px/1.4 Arial, sans-serif;
+  max-width: min(240px, 90vw);
+}
+.eb-sidebar-tooltip[hidden], .eb-sidebar-label-panel[hidden] { display: none !important; }
+.sidebar nav a:focus-visible, .account-side a:focus-visible { outline: 2px solid #a65b60; outline-offset: 2px; }
+.sidebar nav a[aria-current="page"], .account-side a[aria-current="page"] {
+  box-shadow: inset 3px 0 #a65b60; background-color: #f2dfdb !important; color: #700b12 !important;
+}
+[dir="rtl"] .sidebar nav a[aria-current="page"], [dir="rtl"] .account-side a[aria-current="page"] { box-shadow: inset -3px 0 #a65b60; }
+.eb-sidebar-label-toggle { display: none; }
+.eb-sidebar-label-panel { padding: .5rem; background: #fff6f2; border: 1px solid #d9b4ad; border-radius: 10px; }
+.eb-sidebar-label-panel a { display: block; padding: .65rem; color: #700b12; text-decoration: none; }
+.eb-sidebar-label-panel a[aria-current="page"] { font-weight: 700; text-decoration: underline; }
+@media (hover: none), (pointer: coarse) {
+  .eb-sidebar-label-toggle { display: inline-block; padding: .5rem; margin: .25rem; border: 1px solid #a65b60; border-radius: 8px; background: #fff6f2; color: #700b12; cursor: pointer; }
+}

@@ -28,26 +28,30 @@ public sealed class ReviewsSync : ISyncHandler
 
     IQueryable<Review> Query(AppDbContext db) => db.Reviews
         .Include(r => r.Customer).Include(r => r.Provider).ThenInclude(p => p!.ProviderProfile)
-        .Include(r => r.Product).Include(r => r.Service).Include(r => r.Order).Include(r => r.Booking);
+        .Include(r => r.Product).Include(r => r.Service).Include(r => r.Order)
+        .Include(r => r.Booking).ThenInclude(b => b!.Provider).ThenInclude(p => p.ProviderProfile)
+        .Include(r => r.Booking).ThenInclude(b => b!.Service);
 
     JsonObject Project(Review r, SyncContext ctx)
     {
         var mine = r.CustomerId == ctx.UserId;
+        var provider = r.Booking?.Provider ?? r.Provider;
+        var service = r.Booking?.Service ?? r.Service;
         var o = new JsonObject
         {
             ["id"] = r.ClientId, ["customerId"] = r.CustomerId, ["customerName"] = r.Customer.Name,
             ["type"] = r.TargetType, ["targetType"] = r.TargetType,
-            ["targetId"] = r.Product?.ClientId ?? r.Service?.ClientId ?? Lookup.ProviderKey(r.Provider),
-            ["targetName"] = r.TargetName ?? r.Product?.Name ?? r.Service?.Name ?? Lookup.ProviderName(r.Provider),
-            ["providerId"] = r.Provider == null ? null : Lookup.ProviderKey(r.Provider),
-            ["providerName"] = Lookup.ProviderName(r.Provider),
+            ["targetId"] = r.Booking != null ? service?.ClientId : r.Product?.ClientId ?? service?.ClientId ?? Lookup.ProviderKey(provider),
+            ["targetName"] = r.Booking != null ? service?.Name : r.TargetName ?? r.Product?.Name ?? service?.Name ?? Lookup.ProviderName(provider),
+            ["providerId"] = provider == null ? null : Lookup.ProviderKey(provider),
+            ["providerName"] = Lookup.ProviderName(provider),
             ["rating"] = r.Rating, ["title"] = r.Title, ["comment"] = r.Comment ?? "", ["status"] = r.Status,
             ["providerReply"] = r.ProviderReply, ["createdAt"] = Json.Iso(r.CreatedAt), ["updatedAt"] = Json.Iso(r.UpdatedAt)
         };
         if (r.Product != null) { o["productId"] = r.Product.ClientId; o["productSourceKey"] = "shopProducts"; }
-        if (r.Service != null) o["serviceId"] = r.Service.ClientId;
+        if (service != null) o["serviceId"] = service.ClientId;
         if (r.Order != null) o["orderId"] = r.Order.ClientId;
-        if (r.Booking != null) o["bookingId"] = r.Booking.ClientId;
+        if (r.Booking != null) { o["bookingId"] = r.Booking.ClientId; o["bookingReference"] = r.Booking.BookingNumber; }
         if (ctx.IsAdmin || mine) o["customerEmail"] = r.Customer.Email;
         if (ctx.IsAdmin) o["adminNote"] = r.AdminNote ?? "";
         return o;
@@ -55,14 +59,54 @@ public sealed class ReviewsSync : ISyncHandler
 
     public async Task<JsonNode> ProjectAsync(SyncContext ctx, string key)
     {
-        var q = Query(ctx.Db).AsNoTracking().AsSplitQuery().Where(r => r.Status != "Removed");
+        var q = ctx.Db.Reviews.AsNoTracking().Where(r => r.Status != "Removed");
         if (!ctx.IsAdmin)
         {
             var uid = ctx.UserId;
-            q = q.Where(r => Public.Contains(r.Status) || (uid != null && (r.CustomerId == uid || r.ProviderId == uid)));
+            q = q.Where(r => Public.Contains(r.Status) || (uid != null && (r.CustomerId == uid ||
+                (r.Booking != null ? r.Booking.ProviderId == uid : r.ProviderId == uid))));
         }
-        var list = await q.OrderBy(r => r.CreatedAt).ToListAsync();
-        return Json.ToArray(list.Select(r => Project(r, ctx)));
+        // Select the fields needed by cards without loading product, provider or booking documents.
+        var rows = await q.OrderBy(r => r.CreatedAt).Select(r => new
+        {
+            r.ClientId, r.CustomerId, CustomerName = r.Customer.Name,
+            CustomerEmail = ctx.IsAdmin || r.CustomerId == ctx.UserId ? r.Customer.Email : null,
+            r.TargetType, r.TargetName, r.Rating, r.Title, r.Comment, r.Status, r.ProviderReply,
+            r.CreatedAt, r.UpdatedAt, AdminNote = ctx.IsAdmin ? r.AdminNote : null,
+            HasBooking = r.Booking != null, BookingId = r.Booking == null ? null : r.Booking.ClientId,
+            BookingReference = r.Booking == null ? null : r.Booking.BookingNumber,
+            ProductId = r.Product == null ? null : r.Product.ClientId,
+            ProductName = r.Product == null ? null : r.Product.Name,
+            OrderId = r.Order == null ? null : r.Order.ClientId,
+            ServiceId = r.Booking != null ? (r.Booking.Service == null ? null : r.Booking.Service.ClientId) : (r.Service == null ? null : r.Service.ClientId),
+            ServiceName = r.Booking != null ? (r.Booking.Service == null ? null : r.Booking.Service.Name) : (r.Service == null ? null : r.Service.Name),
+            ProviderKey = r.Booking != null
+                ? (r.Booking.Provider.ProviderProfile == null ? r.Booking.Provider.Id : r.Booking.Provider.ProviderProfile.ProviderKey)
+                : (r.Provider == null ? null : r.Provider.ProviderProfile == null ? r.Provider.Id : r.Provider.ProviderProfile.ProviderKey),
+            ProviderName = r.Booking != null
+                ? (r.Booking.Provider.ProviderProfile == null ? r.Booking.Provider.Name : r.Booking.Provider.ProviderProfile.BusinessName ?? r.Booking.Provider.Name)
+                : (r.Provider == null ? null : r.Provider.ProviderProfile == null ? r.Provider.Name : r.Provider.ProviderProfile.BusinessName ?? r.Provider.Name)
+        }).ToListAsync();
+        return Json.ToArray(rows.Select(r =>
+        {
+            var o = new JsonObject
+            {
+                ["id"] = r.ClientId, ["customerId"] = r.CustomerId, ["customerName"] = r.CustomerName,
+                ["type"] = r.TargetType, ["targetType"] = r.TargetType,
+                ["targetId"] = r.HasBooking ? r.ServiceId : r.ProductId ?? r.ServiceId ?? r.ProviderKey,
+                ["targetName"] = r.HasBooking ? r.ServiceName : r.TargetName ?? r.ProductName ?? r.ServiceName ?? r.ProviderName,
+                ["providerId"] = r.ProviderKey, ["providerName"] = r.ProviderName ?? "",
+                ["rating"] = r.Rating, ["title"] = r.Title, ["comment"] = r.Comment ?? "", ["status"] = r.Status,
+                ["providerReply"] = r.ProviderReply, ["createdAt"] = Json.Iso(r.CreatedAt), ["updatedAt"] = Json.Iso(r.UpdatedAt)
+            };
+            if (r.ProductId != null) { o["productId"] = r.ProductId; o["productSourceKey"] = "shopProducts"; }
+            if (r.ServiceId != null) o["serviceId"] = r.ServiceId;
+            if (r.OrderId != null) o["orderId"] = r.OrderId;
+            if (r.HasBooking) { o["bookingId"] = r.BookingId; o["bookingReference"] = r.BookingReference; }
+            if (ctx.IsAdmin || r.CustomerId == ctx.UserId) o["customerEmail"] = r.CustomerEmail;
+            if (ctx.IsAdmin) o["adminNote"] = r.AdminNote ?? "";
+            return o;
+        }));
     }
 
     public async Task ApplyAsync(SyncContext ctx, string key, JsonArray incoming)
@@ -70,7 +114,7 @@ public sealed class ReviewsSync : ISyncHandler
         if (ctx.User == null) return;
         var db = ctx.Db;
         var ids = incoming.Objects().Select(o => o.Str("id", 64)).Where(i => i != null).ToList();
-        var existing = await db.Reviews.Where(r => ids.Contains(r.ClientId)).ToDictionaryAsync(r => r.ClientId);
+        var existing = await db.Reviews.Include(r => r.Booking).Where(r => ids.Contains(r.ClientId)).ToDictionaryAsync(r => r.ClientId);
         foreach (var o in incoming.Objects())
         {
             var id = o.Str("id", 64);
@@ -81,11 +125,16 @@ public sealed class ReviewsSync : ISyncHandler
                 if (ctx.IsAdmin)
                 {
                     var status = o.Str("status", 16);
-                    if (status != null && status != r.Status) { r.Status = status; changed = true; }
+                    if (status != null && status != r.Status)
+                    {
+                        SyncHelpers.Require(status is "Pending" or "Published" or "Approved" or "Hidden" or "Reported" or "Rejected", "Choose a valid review status.");
+                        if (status == "Rejected") SyncHelpers.Require(!string.IsNullOrWhiteSpace(o.Str("adminNote", 1000)), "A rejection reason is required.");
+                        r.Status = status; changed = true;
+                    }
                     var note = o.Str("adminNote", 1000);
-                    if (note != r.AdminNote) { r.AdminNote = note; changed = true; }
+                    if (!string.IsNullOrEmpty(note) && note != r.AdminNote) { r.AdminNote = note; changed = true; }
                 }
-                if (r.ProviderId != null && r.ProviderId == ctx.UserId)
+                if ((r.Booking != null ? r.Booking.ProviderId : r.ProviderId) == ctx.UserId)
                 {
                     var reply = o.FirstStr("providerReply", "reply");
                     if (reply != null && reply.Length <= 2000 && reply != r.ProviderReply) { r.ProviderReply = reply; changed = true; }
@@ -125,15 +174,27 @@ public sealed class ReviewsSync : ISyncHandler
             if (o.Str("orderId", 64) is { } oid)
             {
                 var order = await db.Orders.FirstOrDefaultAsync(x => x.ClientId == oid && x.CustomerId == ctx.UserId);
-                if (order != null) review.OrderId = order.Id;
+                SyncHelpers.Require(order != null && review.ProductId != null,
+                    "Choose a product from your delivered order.");
+                var delivered = await db.OrderItems.AnyAsync(i => i.OrderId == order!.Id &&
+                    i.ProductId == review.ProductId && (i.Fulfillment.Status == "Delivered" || i.Fulfillment.Status == "Completed"));
+                SyncHelpers.Require(delivered, "Only delivered purchases can be reviewed.");
+                SyncHelpers.Require(!await db.Reviews.AnyAsync(r => r.CustomerId == ctx.UserId &&
+                    r.OrderId == order!.Id && r.ProductId == review.ProductId) &&
+                    !db.Reviews.Local.Any(r => r.CustomerId == ctx.UserId && r.OrderId == order!.Id && r.ProductId == review.ProductId),
+                    "You have already reviewed this purchase.");
+                review.OrderId = order!.Id;
             }
             if (o.Str("bookingId", 64) is { } bid)
             {
                 var booking = await db.Bookings.FirstOrDefaultAsync(b => b.ClientId == bid && b.CustomerId == ctx.UserId);
                 SyncHelpers.Require(booking != null && booking.Status == "Completed", "Coordinator reviews are available only for your completed bookings.");
-                SyncHelpers.Require(!await db.Reviews.AnyAsync(x => x.BookingId == booking!.Id && x.CustomerId == ctx.UserId), "You have already submitted a review for this completed booking.");
-                review.BookingId = booking!.Id; review.ProviderId ??= booking.ProviderId;
-                if (booking.ServiceId > 0 && review.ServiceId == null) review.ServiceId = booking.ServiceId;
+                SyncHelpers.Require(!await db.Reviews.AnyAsync(x => x.BookingId == booking!.Id && x.CustomerId == ctx.UserId) &&
+                    !db.Reviews.Local.Any(x => x.BookingId == booking!.Id && x.CustomerId == ctx.UserId), "You have already submitted a review for this completed booking.");
+                SyncHelpers.Require(review.OrderId == null, "Choose either a booking or a purchase.");
+                review.BookingId = booking!.Id; review.ProviderId = booking.ProviderId;
+                review.ServiceId = booking.ServiceId; review.ProductId = null;
+                review.TargetType = "Service";
             }
             if (review.ProviderId == null && (await Lookup.ProviderAsync(db, o.Str("providerId"))) is { } provider) review.ProviderId = provider.Id;
             db.Reviews.Add(review);

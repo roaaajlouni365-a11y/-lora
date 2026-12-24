@@ -79,3 +79,7 @@ body[data-page=pending] .status-card{width:100%;max-width:none;padding-inline:cl
 body[data-page=pending] .status-description{max-width:900px}
 }
 @media(min-width:901px){.el-coordinator-register .registration-chrome{gap:10px}.el-coordinator-register .registration-logo .eb-wordmark{font-size:58px}}
+
+/* Let descriptions grow instead of scrolling inside the field. */
+.el-coordinator-register .co-services-field textarea{overflow-y:hidden;max-height:none}
+

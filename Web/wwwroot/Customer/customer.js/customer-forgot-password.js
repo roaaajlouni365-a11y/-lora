@@ -11,7 +11,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const rules = { length: $("lengthRule"), upper: $("uppercaseRule"), number: $("numberRule") };
     if (!emailForm || !passwordForm) return;
 
-    const base = location.pathname.toLowerCase().includes("/admin/") ? "/Admin/api/account/" : "/Customer/api/account/";
+    const base = ((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname).toLowerCase().includes("/admin/") ? "/Admin/api/account/" : "/Customer/api/account/";
     const area = base.includes("/Admin/") ? "Admin" : "Customer";
     function token() { const c = document.cookie.split("; ").find(x => x.startsWith("XSRF-TOKEN-" + area + "=")); return c ? decodeURIComponent(c.split("=").slice(1).join("=")) : ""; }
     async function post(path, body) {
@@ -75,7 +75,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const res = await post("reset-password", { userId: uid, code, password: newPassword.value });
         btn.disabled = false;
         if (!res.ok) { setError(newPasswordError, newPassword, res.message); return; }
-        history.replaceState(null, "", location.pathname); // the link can't be reused anyway
+        history.replaceState(null, "", ((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname)); // the link can't be reused anyway
         show(successStep);
     });
 });

@@ -99,7 +99,7 @@ public sealed class GiftRecommendationService(AppDbContext db, IAiService ai, Ai
         return status.Failure switch
         {
             AiFailureKind.None => (true, status.Model, "AI ready"),
-            AiFailureKind.ModelUnavailable => (false, null, "No AI model is installed in Ollama."),
+            AiFailureKind.ModelUnavailable => (false, null, "The configured AI model is unavailable."),
             AiFailureKind.Disabled => (false, null, "The AI assistant is turned off. Catalogue matching remains available."),
             _ => (false, null, "The AI assistant is offline. Catalogue matching remains available.")
         };
@@ -151,13 +151,14 @@ public sealed class GiftRecommendationService(AppDbContext db, IAiService ai, Ai
                                                  ?? users.FirstOrDefault(u => u.Id == id)?.Name ?? "Élora shop");
     }
 
-    async Task<(List<Candidate> Candidates, int BudgetMatches)> CandidatesAsync(GiftPreferences prefs, string customerId, CancellationToken ct)
+    async Task<(List<Candidate> Candidates, int BudgetMatches)> CandidatesAsync(GiftPreferences prefs, string customerId, CancellationToken ct, IReadOnlyCollection<string>? excludedProducts = null)
     {
         var budget = prefs.Budget;
         var rows = await Eligible().Select(p=>new { p.Id,p.ClientId,p.Name,Category=p.Category.Name,p.Description,
             Price=p.Variants.Any()?p.Variants.Where(v=>v.Available&&v.StockQuantity>0&&(v.Price??p.Price)>0).OrderBy(v=>v.Price??p.Price).Select(v=>v.Price??p.Price).FirstOrDefault():p.Price,
             p.StockQuantity,p.ShopOwnerId,p.ClientJson, BasePrice=p.Price, Variants=p.Variants.Select(v=>new {v.Name,v.Price,v.StockQuantity,v.Available}).ToList() })
             .Where(p=>p.Price<=budget).OrderBy(p=>p.Id).ToListAsync(ct);
+        if (excludedProducts != null) rows.RemoveAll(r => excludedProducts.Contains(r.ClientId));
         if (rows.Count == 0) return ([], 0);
         var shops = await ShopNamesAsync(rows.Select(r => r.ShopOwnerId), ct);
         rows=rows.Where(r=>GiftEvidence.Allowed($"{r.Name} {r.Description} {r.Category} {string.Join(' ',TagsOf(r.ClientJson))}",r.Category,prefs)&&(!prefs.RestrictCategories||prefs.Categories.Contains(r.Category,StringComparer.OrdinalIgnoreCase))).ToList();
@@ -317,7 +318,7 @@ public sealed class GiftRecommendationService(AppDbContext db, IAiService ai, Ai
 
     // ---------- public flow ----------
 
-    public async Task<GiftRecommendationResult> RecommendAsync(ApplicationUser customer, GiftPreferences prefs, CancellationToken ct)
+    public async Task<GiftRecommendationResult> RecommendAsync(ApplicationUser customer, GiftPreferences prefs, CancellationToken ct, IReadOnlyCollection<string>? excludedProducts = null)
     {
         IDisposable lease;
         try { lease = ai.BeginUserRequest(Feature, customer.Id); }
@@ -325,7 +326,7 @@ public sealed class GiftRecommendationService(AppDbContext db, IAiService ai, Ai
         catch (AiRequestRejectedException) { throw new GiftRecommendationException(prefs.Language == "ar" ? "طلبت اقتراحات كثيرة خلال وقت قصير. حاول مرة أخرى بعد بضع دقائق." : "You've asked for many recommendations in a short time. Please wait a few minutes and try again.", 429); }
         using var _ = lease;
         var watch = Stopwatch.StartNew();
-        var (candidates, budgetMatches) = await CandidatesAsync(prefs, customer.Id, ct);
+        var (candidates, budgetMatches) = await CandidatesAsync(prefs, customer.Id, ct, excludedProducts);
 
         string source = "AI", summary;
         string? model = null, notice = null;
@@ -474,3 +475,4 @@ public sealed class GiftRecommendationService(AppDbContext db, IAiService ai, Ai
         : url.StartsWith("data:image/", StringComparison.OrdinalIgnoreCase) || url.StartsWith("https://", StringComparison.OrdinalIgnoreCase)
           || url.StartsWith("http://", StringComparison.OrdinalIgnoreCase) || url.StartsWith('/') || url.StartsWith("../") ? url : null;
 }
+

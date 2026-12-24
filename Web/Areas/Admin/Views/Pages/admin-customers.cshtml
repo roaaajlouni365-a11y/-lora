@@ -1,8 +1,13 @@
 <!DOCTYPE html>
-<html lang="en" class="elora-admin">
+<html lang="en" class="elora-admin tulip-provider tulip-admin">
 <head>
-<script src="/Share/elora-theme.js?v=midnight-2"></script>
-<script src="../../js/eventbox-server-bridge.js?v=application-notices-1"></script>
+<base href="@ViewData["EloraBaseUrl"]">
+<script src="/Share/elora-mvc-navigation.js?v=2"></script>
+<script type="application/json" id="elora-page-state">@Html.Raw(ViewData["EloraPageState"])</script>
+<meta name="elora-page-path" content="@ViewData["EloraLegacyPageUrl"]">
+<script src="/Share/elora-show-more.js?v=1&amp;mvc=1"></script>
+<script src="/Share/elora-theme.js?v=midnight-2&amp;mvc=1"></script>
+<script src="../../js/eventbox-server-bridge.js?v=application-notices-1&amp;mvc=1"></script>
     <meta charset="UTF-8">
 
     <meta
@@ -15,7 +20,7 @@
     <link
         rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-    >
+     media="print" data-async-stylesheet>
 
     <link
         rel="stylesheet"
@@ -24,10 +29,18 @@
 <link rel="stylesheet" href="../admin.css/admin-shell.css?v=notice-inline-2">
 <link rel="stylesheet" href="../../Share/eventbox-brand.css?v=elora-1">
     <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" media="print" data-async-stylesheet>
     <link rel="stylesheet" href="../../Share/eventbox-dashboard-theme.css?v=3-b2">
 <link rel="stylesheet" href="../admin.css/admin-home-colors.css?v=owner-palette-2">
-<link rel="stylesheet" href="/Share/elora-dark-theme.css?v=midnight-2">
+<link rel="stylesheet" href="/Share/elora-dark-theme.css?v=midnight-3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Jost:wght@400;500;600;700&display=swap" media="print" data-async-stylesheet>
+<link rel="stylesheet" href="/EventCoordinator/coordinator.css/tulip-provider-theme.css?v=dark-2" asp-append-version="true">
+<link rel="stylesheet" href="/Admin/admin.css/admin-approved-theme.css" asp-append-version="true">
+
+<link rel="stylesheet" href="/Share/fonts/elora-fonts.css?v=1">
+<link rel="stylesheet" href="/Share/elora-typography.css?v=6">
 </head>
 
 <body>
@@ -35,18 +48,18 @@
     <aside class="sidebar">
   <div class="logo sidebar-logo"><h2>Event Box</h2><span>Admin Panel</span></div>
   <nav class="sidebar-menu sidebar-nav">
-    <a class="nav-item" href="admin-dashboard.html"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
-    <a class="nav-item" href="admin-customers.html"><i class="fa-solid fa-users"></i><span>Customers</span></a>
-    <a class="nav-item" href="admin-providers.html?view=shop-owners"><i class="fa-solid fa-shop"></i><span>Shop Owners</span></a>
-    <a class="nav-item" href="admin-products.html"><i class="fa-solid fa-box"></i><span>Products</span></a>
-    <a class="nav-item" href="admin-services.html"><i class="fa-solid fa-bell-concierge"></i><span>Services</span></a>
-    <a class="nav-item" href="admin-orders.html"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span></a>
-    <a class="nav-item" href="admin-bookings.html"><i class="fa-solid fa-calendar-check"></i><span>Bookings</span></a>
-    <a class="nav-item" href="admin-payments.html"><i class="fa-solid fa-credit-card"></i><span>Payments</span></a>
-    <a class="nav-item" href="admin-analytics.html"><i class="fa-solid fa-chart-line"></i><span>Analytics</span></a>
-    <a class="nav-item" href="admin-subscriptions.html"><i class="fa-solid fa-repeat"></i><span>Subscriptions</span></a>
-    <a class="nav-item" href="admin-profile.html"><i class="fa-solid fa-user-shield"></i><span>Profile</span></a>
-    <a class="nav-item" href="admin-settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+    <a class="nav-item" href="/Admin/admin-dashboard"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+    <a class="nav-item" href="/Admin/admin-customers"><i class="fa-solid fa-users"></i><span>Customers</span></a>
+    <a class="nav-item" href="/Admin/admin-providers?view=shop-owners"><i class="fa-solid fa-shop"></i><span>Shop Owners</span></a>
+    <a class="nav-item" href="/Admin/admin-products"><i class="fa-solid fa-box"></i><span>Products</span></a>
+    <a class="nav-item" href="/Admin/admin-services"><i class="fa-solid fa-bell-concierge"></i><span>Services</span></a>
+    <a class="nav-item" href="/Admin/admin-orders"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span></a>
+    <a class="nav-item" href="/Admin/admin-bookings"><i class="fa-solid fa-calendar-check"></i><span>Bookings</span></a>
+    <a class="nav-item" href="/Admin/admin-payments"><i class="fa-solid fa-credit-card"></i><span>Payments</span></a>
+    <a class="nav-item" href="/Admin/admin-analytics"><i class="fa-solid fa-chart-line"></i><span>Analytics</span></a>
+    <a class="nav-item" href="/Admin/admin-subscriptions"><i class="fa-solid fa-repeat"></i><span>Subscriptions</span></a>
+    <a class="nav-item" href="/Admin/admin-profile"><i class="fa-solid fa-user-shield"></i><span>Profile</span></a>
+    <a class="nav-item" href="/Admin/admin-settings"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
   </nav>
   <button type="button" class="logout-btn" id="logoutBtn"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</button>
 </aside>
@@ -68,7 +81,7 @@
             <div class="header-admin">
 
                 <a
-                    href="admin-notifications.html"
+                    href="/Admin/admin-notifications"
                     class="notification"
                 >
                     <i class="fa-regular fa-bell"></i>
@@ -410,14 +423,14 @@
 
 
 
-<script src="../../js/eventbox-core.js?v=billing-1"></script>
-<script src="/Share/eventbox-categories.js?v=chocolate-3"></script>
-<script src="../../js/eventbox-marketplace.js?v=chocolate-1"></script>
-<script src="../../js/eventbox-transactions.js?v=booking-2-b2"></script>
-<script src="../admin.js/admin-customers.js?v=b2"></script>
-<script src="../admin.js/admin-shell.js?v=notice-inline-2"></script>
-<script src="../../js/eventbox-brand.js?v=assistant-1"></script>
-<script src="../admin.js/admin-pending-badges.js?v=1"></script>
+<script src="../../js/eventbox-core.js?v=billing-1&amp;mvc=1"></script>
+<script src="/Share/eventbox-categories.js?v=chocolate-3&amp;mvc=1"></script>
+<script src="../../js/eventbox-marketplace.js?v=chocolate-1&amp;mvc=1"></script>
+<script src="../../js/eventbox-transactions.js?v=booking-2-b2&amp;mvc=1"></script>
+<script src="../admin.js/admin-customers.js?v=b2&amp;mvc=1"></script>
+<script src="../admin.js/admin-shell.js?v=notice-inline-2&amp;mvc=1"></script>
+<script src="../../js/eventbox-brand.js?v=assistant-1&amp;mvc=1"></script>
+<script src="../admin.js/admin-pending-badges.js?v=1&amp;mvc=1"></script>
 </body>
 </html>
 

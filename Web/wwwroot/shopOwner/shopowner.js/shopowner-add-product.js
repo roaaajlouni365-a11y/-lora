@@ -36,6 +36,7 @@ const urlParams=new URLSearchParams(window.location.search);
 const editProductId=urlParams.get('id');
 let editingProduct=null;
 let selectedImage='🎁';
+let productPhotos=[];
 if(editProductId){
     try{editingProduct=repo.get(editProductId,ownerId);}
     catch(error){inlineMessage(error.message);saveProductBtn.disabled=true;return;}
@@ -99,8 +100,36 @@ if(editingProduct){
     productStock.value=repo.stock(editingProduct)??'';
     productDescription.value=editingProduct.description||'';
     selectedImage=editingProduct.image??editingProduct.imageUrl??'🎁';
+    productPhotos=[...new Set([selectedImage,...(editingProduct.images||[]).map(photo=>typeof photo==='string'?photo:photo?.url||photo?.src)].filter(photo=>photo&&photo!=='🎁'))];
     updatePreview();
 }
+
+productImage.multiple=true;
+const gallery=document.createElement('div');gallery.className='owner-product-gallery';gallery.setAttribute('aria-label','Product photos');productImage.after(gallery);
+const galleryHelp=document.createElement('p');galleryHelp.className='owner-gallery-help';galleryHelp.textContent='Up to 6 photos · First photo is the main image · Drag photos to reorder, or use the arrow buttons.';gallery.before(galleryHelp);
+const dropzone=document.getElementById('imageDropzone');
+const dropDescription=dropzone?.querySelector('span');if(dropDescription)dropDescription.textContent='Drag and drop photos here, or click to browse (up to 6).';
+function changedPhotos(){imageChanged=true;selectedImage=productPhotos[0]||'🎁';renderGallery();updatePreview();}
+function movePhoto(from,to){if(imageLoading||from===to||to<0||to>=productPhotos.length)return;const [photo]=productPhotos.splice(from,1);productPhotos.splice(to,0,photo);changedPhotos();}
+function renderGallery(){
+ gallery.replaceChildren();
+ productPhotos.forEach((photo,index)=>{
+  const tile=document.createElement('div');tile.className='owner-gallery-photo';tile.draggable=!imageLoading;tile.dataset.index=index;
+  const image=document.createElement('img');const legacy=photo.match(/<img\b[^>]*src\s*=\s*["']([^"']+)["']/i);image.src=legacy?legacy[1]:photo;image.alt='Product photo '+(index+1);tile.append(image);
+  const actions=document.createElement('div');actions.className='owner-gallery-actions';
+  function action(label,title,handler,disabled=false){const button=document.createElement('button');button.type='button';button.textContent=label;button.setAttribute('aria-label',title);button.title=title;button.disabled=imageLoading||disabled;button.onclick=handler;actions.append(button);}
+  action(index===0?'★ Main':'Set main','Use photo '+(index+1)+' as main image',()=>movePhoto(index,0),index===0);
+  action('←','Move photo '+(index+1)+' earlier',()=>movePhoto(index,index-1),index===0);
+  action('→','Move photo '+(index+1)+' later',()=>movePhoto(index,index+1),index===productPhotos.length-1);
+  action('×','Remove photo '+(index+1),()=>{productPhotos.splice(index,1);changedPhotos();});tile.append(actions);
+  tile.addEventListener('dragstart',event=>{event.dataTransfer.setData('application/x-elora-photo',String(index));event.dataTransfer.effectAllowed='move';});
+  tile.addEventListener('dragover',event=>{if([...event.dataTransfer.types].includes('application/x-elora-photo'))event.preventDefault();});
+  tile.addEventListener('drop',event=>{event.preventDefault();const value=event.dataTransfer.getData('application/x-elora-photo');if(value!==''&&Number.isInteger(Number(value)))movePhoto(Number(value),index);});
+  gallery.append(tile);
+ });
+ galleryHelp.textContent=productPhotos.length+' / 6 photos · First photo is the main image. Drag to reorder or use the arrow buttons.';
+}
+renderGallery();
 
 productName.addEventListener('input',updatePreview);
 productCategory.addEventListener('change',updatePreview);
@@ -108,17 +137,20 @@ productPrice.addEventListener('input',updatePreview);
 productDescription.addEventListener('input',updatePreview);
 
 productImage.addEventListener('change',async function(){
-    const file=productImage.files[0];
-    if(!file)return;
+    const files=Array.from(productImage.files||[]);
+    if(!files.length)return;
     if(imageLoading)return;
+    if(productPhotos.length+files.length>6){inlineMessage('A product can have up to 6 photos. Remove a photo before adding more.');productImage.value='';return;}
     imageLoading=true;productImage.disabled=true;saveProductBtn.disabled=true;
-    window.EloraProductImages.feedback(productImage,'Preparing image…',false);
+    renderGallery();
+    window.EloraProductImages.feedback(productImage,'Preparing photos…',false);
     try{
-        const prepared=await window.EloraProductImages.prepare(file);
-        imageChanged=true;selectedImage=prepared;updatePreview();
-        window.EloraProductImages.feedback(productImage,'Image ready. Save the product to apply your changes.',false);
+        const prepared=[];
+        for(const file of files)prepared.push(await window.EloraProductImages.prepare(file));
+        productPhotos=[...new Set([...productPhotos,...prepared])];changedPhotos();inlineMessage('');
+        window.EloraProductImages.feedback(productImage,'Photos ready. Save the product to apply your changes.',false);
     }catch(error){inlineMessage(error.message);}
-    finally{imageLoading=false;productImage.disabled=false;saveProductBtn.disabled=false;productImage.value='';}
+    finally{imageLoading=false;productImage.disabled=false;saveProductBtn.disabled=false;productImage.value='';renderGallery();}
 });
 
 initialFields={name:productName.value,category:productCategory.value,price:productPrice.value,stock:productStock.value,description:productDescription.value};
@@ -138,10 +170,10 @@ productForm.addEventListener('submit',function(event){
                 const value=field==='price'?productPrice.value:fields[field];
                 if(String(value)!==String(initialFields[field]))patch[field]=fields[field];
             }
-            if(imageChanged)patch.image=selectedImage;
+            if(imageChanged){patch.image=productPhotos[0]||'';patch.images=[...productPhotos];}
             const stockChanged=String(productStock.value)!==String(initialFields.stock);
             repo.update(editProductId,patch,stockChanged?{stock:productStock.value,reason:'Product editor stock adjustment'}:{},ownerId);
-        }else repo.create({...fields,image:selectedImage},productStock.value,ownerId);
+        }else repo.create({...fields,image:productPhotos[0]||'',images:[...productPhotos]},productStock.value,ownerId);
         if(window.top!==window){
             try{
                 const closeButton=window.top.document.querySelector('#eventboxPageDialog.is-open .eb-dialog-close');
@@ -169,7 +201,7 @@ if(!editingProduct)updatePreview();
         event.preventDefault();
         const files=event.dataTransfer&&event.dataTransfer.files;
         if(!files||!files.length)return;
-        const transfer=new DataTransfer();transfer.items.add(files[0]);
+        const transfer=new DataTransfer();Array.from(files).forEach(file=>transfer.items.add(file));
         input.files=transfer.files;
         input.dispatchEvent(new Event('change',{bubbles:true}));
     });

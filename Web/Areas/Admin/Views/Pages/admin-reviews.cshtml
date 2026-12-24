@@ -1,8 +1,13 @@
 <!DOCTYPE html>
-<html lang="en" class="elora-admin">
+<html lang="en" class="elora-admin tulip-provider tulip-admin">
 <head>
-<script src="/Share/elora-theme.js?v=midnight-2"></script>
-<script src="../../js/eventbox-server-bridge.js?v=application-notices-1"></script>
+<base href="@ViewData["EloraBaseUrl"]">
+<script src="/Share/elora-mvc-navigation.js?v=2"></script>
+<script type="application/json" id="elora-page-state">@Html.Raw(ViewData["EloraPageState"])</script>
+<meta name="elora-page-path" content="@ViewData["EloraLegacyPageUrl"]">
+<script src="/Share/elora-show-more.js?v=1&amp;mvc=1"></script>
+<script src="/Share/elora-theme.js?v=midnight-2&amp;mvc=1"></script>
+<script src="../../js/eventbox-server-bridge.js?v=application-notices-1&amp;mvc=1"></script>
     <meta charset="UTF-8">
 
     <meta
@@ -15,19 +20,27 @@
     <link
         rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-    >
+     media="print" data-async-stylesheet>
 
     <link
         rel="stylesheet"
-        href="../admin.css/admin-reviews.css?v=b2"
+        href="../admin.css/admin-review-queue.css?v=2"
     >
 <link rel="stylesheet" href="../admin.css/admin-shell.css?v=notice-inline-2">
 <link rel="stylesheet" href="../../Share/eventbox-brand.css?v=elora-1">
     <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" media="print" data-async-stylesheet>
     <link rel="stylesheet" href="../../Share/eventbox-dashboard-theme.css?v=3-b2">
 <link rel="stylesheet" href="../admin.css/admin-home-colors.css?v=owner-palette-2">
-<link rel="stylesheet" href="/Share/elora-dark-theme.css?v=midnight-2">
+<link rel="stylesheet" href="/Share/elora-dark-theme.css?v=midnight-3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Jost:wght@400;500;600;700&display=swap" media="print" data-async-stylesheet>
+<link rel="stylesheet" href="/EventCoordinator/coordinator.css/tulip-provider-theme.css?v=dark-2" asp-append-version="true">
+<link rel="stylesheet" href="/Admin/admin.css/admin-approved-theme.css" asp-append-version="true">
+
+<link rel="stylesheet" href="/Share/fonts/elora-fonts.css?v=1">
+<link rel="stylesheet" href="/Share/elora-typography.css?v=6">
 </head>
 
 <body>
@@ -35,18 +48,18 @@
     <aside class="sidebar">
   <div class="logo sidebar-logo"><h2>Event Box</h2><span>Admin Panel</span></div>
   <nav class="sidebar-menu sidebar-nav">
-    <a class="nav-item" href="admin-dashboard.html"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
-    <a class="nav-item" href="admin-customers.html"><i class="fa-solid fa-users"></i><span>Customers</span></a>
-    <a class="nav-item" href="admin-providers.html?view=shop-owners"><i class="fa-solid fa-shop"></i><span>Shop Owners</span></a>
-    <a class="nav-item" href="admin-products.html"><i class="fa-solid fa-box"></i><span>Products</span></a>
-    <a class="nav-item" href="admin-services.html"><i class="fa-solid fa-bell-concierge"></i><span>Services</span></a>
-    <a class="nav-item" href="admin-orders.html"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span></a>
-    <a class="nav-item" href="admin-bookings.html"><i class="fa-solid fa-calendar-check"></i><span>Bookings</span></a>
-    <a class="nav-item" href="admin-payments.html"><i class="fa-solid fa-credit-card"></i><span>Payments</span></a>
-    <a class="nav-item" href="admin-analytics.html"><i class="fa-solid fa-chart-line"></i><span>Analytics</span></a>
-    <a class="nav-item" href="admin-subscriptions.html"><i class="fa-solid fa-repeat"></i><span>Subscriptions</span></a>
-    <a class="nav-item" href="admin-profile.html"><i class="fa-solid fa-user-shield"></i><span>Profile</span></a>
-    <a class="nav-item" href="admin-settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+    <a class="nav-item" href="/Admin/admin-dashboard"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+    <a class="nav-item" href="/Admin/admin-customers"><i class="fa-solid fa-users"></i><span>Customers</span></a>
+    <a class="nav-item" href="/Admin/admin-providers?view=shop-owners"><i class="fa-solid fa-shop"></i><span>Shop Owners</span></a>
+    <a class="nav-item" href="/Admin/admin-products"><i class="fa-solid fa-box"></i><span>Products</span></a>
+    <a class="nav-item" href="/Admin/admin-services"><i class="fa-solid fa-bell-concierge"></i><span>Services</span></a>
+    <a class="nav-item" href="/Admin/admin-orders"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span></a>
+    <a class="nav-item" href="/Admin/admin-bookings"><i class="fa-solid fa-calendar-check"></i><span>Bookings</span></a>
+    <a class="nav-item" href="/Admin/admin-payments"><i class="fa-solid fa-credit-card"></i><span>Payments</span></a>
+    <a class="nav-item" href="/Admin/admin-analytics"><i class="fa-solid fa-chart-line"></i><span>Analytics</span></a>
+    <a class="nav-item" href="/Admin/admin-subscriptions"><i class="fa-solid fa-repeat"></i><span>Subscriptions</span></a>
+    <a class="nav-item" href="/Admin/admin-profile"><i class="fa-solid fa-user-shield"></i><span>Profile</span></a>
+    <a class="nav-item" href="/Admin/admin-settings"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
   </nav>
   <button type="button" class="logout-btn" id="logoutBtn"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</button>
 </aside>
@@ -70,7 +83,7 @@
             <div class="header-admin">
 
                 <a
-                    href="admin-notifications.html"
+                    href="/Admin/admin-notifications"
                     class="notification"
                 >
                     <i class="fa-regular fa-bell"></i>
@@ -94,442 +107,17 @@
         </header>
 
 
-        <section class="stats-grid">
-
-            <div class="stat-card">
-
-                <div class="stat-icon">
-                    <i class="fa-solid fa-star"></i>
-                </div>
-
-                <div>
-                    <p>Total Reviews</p>
-                    <h3 id="totalReviews">0</h3>
-                </div>
-
-            </div>
-
-
-            <div class="stat-card">
-
-                <div class="stat-icon">
-                    <i class="fa-solid fa-chart-simple"></i>
-                </div>
-
-                <div>
-                    <p>Average Rating</p>
-                    <h3 id="averageRating">0.0</h3>
-                </div>
-
-            </div>
-
-
-            <div class="stat-card">
-
-                <div class="stat-icon">
-                    <i class="fa-solid fa-clock"></i>
-                </div>
-
-                <div>
-                    <p>Pending</p>
-                    <h3 id="pendingReviews">0</h3>
-                </div>
-
-            </div>
-
-
-            <div class="stat-card">
-
-                <div class="stat-icon">
-                    <i class="fa-solid fa-triangle-exclamation"></i>
-                </div>
-
-                <div>
-                    <p>Reported</p>
-                    <h3 id="reportedReviews">0</h3>
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <section class="reviews-section">
-
-            <div class="section-header">
-
-                <div>
-
-                    <h2>Customer Reviews</h2>
-
-                    <p>
-                        Moderate reviews for products and services.
-                    </p>
-
-                </div>
-
-            </div>
-
-
-            <div class="toolbar">
-
-                <div class="search-box">
-
-                    <i class="fa-solid fa-magnifying-glass"></i>
-
-                    <input
-                        type="text"
-                        id="reviewSearch"
-                        placeholder="Search customer, item, shop owner or review..."
-                    >
-
-                </div>
-
-
-                <select id="typeFilter">
-
-                    <option value="All">
-                        All Types
-                    </option>
-
-                    <option value="Product">
-                        Products
-                    </option>
-
-                    <option value="Service">
-                        Services
-                    </option>
-                    <option value="Provider">
-                        Providers
-                    </option>
-
-                </select>
-
-
-                <select id="ratingFilter">
-
-                    <option value="All">
-                        All Ratings
-                    </option>
-
-                    <option value="5">
-                        5 Stars
-                    </option>
-
-                    <option value="4">
-                        4 Stars
-                    </option>
-
-                    <option value="3">
-                        3 Stars
-                    </option>
-
-                    <option value="2">
-                        2 Stars
-                    </option>
-
-                    <option value="1">
-                        1 Star
-                    </option>
-
-                </select>
-
-
-                <select id="statusFilter">
-
-                    <option value="All">
-                        All Status
-                    </option>
-
-                    <option value="Published">
-                        Published
-                    </option>
-
-                    <option value="Pending">
-                        Pending
-                    </option>
-
-                    <option value="Hidden">
-                        Hidden
-                    </option>
-
-                    <option value="Reported">
-                        Reported
-                    </option>
-
-                </select>
-
-
-                <select id="sortFilter">
-
-                    <option value="Newest">
-                        Newest
-                    </option>
-
-                    <option value="Oldest">
-                        Oldest
-                    </option>
-
-                    <option value="Highest">
-                        Highest Rating
-                    </option>
-
-                    <option value="Lowest">
-                        Lowest Rating
-                    </option>
-
-                </select>
-
-            </div>
-
-
-            <div
-                class="reviews-list"
-                id="reviewsList"
-            >
-            </div>
-
-
-            <div
-                class="empty-state"
-                id="emptyState"
-            >
-
-                <i class="fa-regular fa-star"></i>
-
-                <h3>No Reviews Found</h3>
-
-                <p>
-                    No reviews match the selected search or filters.
-                </p>
-
-            </div>
-
-        </section>
-
+        <noscript>JavaScript is required to display the review queue. / يلزم تفعيل JavaScript لعرض قائمة التقييمات.</noscript>
     </main>
 
-
-    <div
-        class="modal-overlay"
-        id="reviewModal"
-    >
-
-        <div class="modal">
-
-            <div class="modal-header">
-
-                <div>
-
-                    <h2>Review Details</h2>
-
-                    <p id="modalReviewId">
-                        Review #-
-                    </p>
-
-                </div>
-
-
-                <button
-                    type="button"
-                    class="close-btn"
-                    id="closeReviewModal"
-                >
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-
-            </div>
-
-
-            <div class="review-summary">
-
-                <div>
-                    <span>Customer</span>
-                    <strong id="modalCustomer">-</strong>
-                </div>
-
-                <div>
-                    <span>Target</span>
-                    <strong id="modalTarget">-</strong>
-                </div>
-
-                <div>
-                    <span>Shop Owner</span>
-                    <strong id="modalProvider">-</strong>
-                </div>
-
-                <div>
-                    <span>Rating</span>
-                    <strong id="modalRating">-</strong>
-                </div>
-
-                <div>
-                    <span>Status</span>
-                    <strong id="modalStatus">-</strong>
-                </div>
-
-                <div>
-                    <span>Date</span>
-                    <strong id="modalDate">-</strong>
-                </div>
-
-            </div>
-
-
-            <div class="review-text-box">
-
-                <span>Customer Review</span>
-
-                <p id="modalComment">
-                    -
-                </p>
-
-            </div>
-
-
-            <div class="form-group">
-
-                <label for="newStatus">
-                    Moderation Status
-                </label>
-
-                <select id="newStatus">
-
-                    <option value="Published">
-                        Published
-                    </option>
-
-                    <option value="Pending">
-                        Pending
-                    </option>
-
-                    <option value="Hidden">
-                        Hidden
-                    </option>
-
-                    <option value="Reported">
-                        Reported
-                    </option>
-
-                </select>
-
-            </div>
-
-
-            <div class="form-group">
-
-                <label for="adminNote">
-                    Admin Note
-                </label>
-
-                <textarea
-                    id="adminNote"
-                    rows="4"
-                    maxlength="300"
-                    placeholder="Internal moderation note..."
-                ></textarea>
-
-            </div>
-
-
-            <div class="modal-actions">
-
-                <a
-                    href="#"
-                    class="target-btn"
-                    id="viewTargetBtn"
-                >
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                    View Item
-                </a>
-
-
-                <button
-                    type="button"
-                    class="save-btn"
-                    id="saveReviewBtn"
-                >
-                    <i class="fa-solid fa-floppy-disk"></i>
-                    Save Changes
-                </button>
-
-            </div>
-
-        </div>
-
-    </div>
-
-
-    <div
-        class="modal-overlay"
-        id="deleteModal"
-    >
-
-        <div class="modal small-modal">
-
-            <div class="delete-icon">
-                <i class="fa-solid fa-trash"></i>
-            </div>
-
-            <h2>Delete Review?</h2>
-
-            <p>
-                This review will be permanently removed.
-            </p>
-
-
-            <div class="delete-actions">
-
-                <button
-                    type="button"
-                    class="cancel-delete-btn"
-                    id="cancelDeleteBtn"
-                >
-                    Cancel
-                </button>
-
-                <button
-                    type="button"
-                    class="confirm-delete-btn"
-                    id="confirmDeleteBtn"
-                >
-                    Delete
-                </button>
-
-            </div>
-
-        </div>
-
-    </div>
-
-
-    <div
-        class="toast"
-        id="toast"
-    >
-
-        <i class="fa-solid fa-circle-check"></i>
-
-        <span id="toastMessage">
-            Review updated successfully.
-        </span>
-
-    </div>
-
-
-    
-
-
-
-
-<script src="../../js/eventbox-core.js?v=billing-1"></script>
-<script src="/Share/eventbox-categories.js?v=chocolate-3"></script>
-<script src="../../js/eventbox-marketplace.js?v=chocolate-1"></script>
-<script src="../../js/eventbox-transactions.js?v=booking-2-b2"></script>
-<script src="../admin.js/admin-reviews.js?v=reviews-moderation-20261104-b2"></script>
-<script src="../admin.js/admin-shell.js?v=notice-inline-2"></script>
-<script src="../../js/eventbox-brand.js?v=assistant-1"></script>
-<script src="../admin.js/admin-pending-badges.js?v=1"></script>
+<script src="../../js/eventbox-core.js?v=billing-1&amp;mvc=1"></script>
+<script src="/Share/eventbox-categories.js?v=chocolate-3&amp;mvc=1"></script>
+<script src="../../js/eventbox-marketplace.js?v=chocolate-1&amp;mvc=1"></script>
+<script src="../../js/eventbox-transactions.js?v=booking-2-b2&amp;mvc=1"></script>
+<script src="/Admin/admin.js/admin-reviews.js?v=moderation-layout-3&amp;mvc=1"></script>
+<script src="../admin.js/admin-shell.js?v=notice-inline-2&amp;mvc=1"></script>
+<script src="../../js/eventbox-brand.js?v=assistant-1&amp;mvc=1"></script>
+<script src="../admin.js/admin-pending-badges.js?v=1&amp;mvc=1"></script>
 </body>
 </html>
 

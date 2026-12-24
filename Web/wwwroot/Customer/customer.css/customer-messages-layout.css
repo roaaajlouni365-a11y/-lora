@@ -32,3 +32,31 @@ body[data-page="customer-coordinator-messages"] .chat-window.shop-active-window 
 @media(max-width:700px){body[data-page="customer-coordinator-messages"] .chat-layout{height:calc(100dvh - 260px);min-height:380px}body[data-page="customer-coordinator-messages"] .chat-layout .chat-list{display:flex}body[data-page="customer-coordinator-messages"] .chat-layout.conversation-open .chat-list{display:none}}
 body[data-page="customer-coordinator-messages"] .shop-active-window .eb-chat header button{color:var(--customer-brand);background:var(--customer-field);border:1px solid var(--customer-border);border-radius:8px}
 body[data-page="customer-coordinator-messages"] .shop-active-window .eb-chat-bubble.me small{color:#FAF6F0;opacity:.85}
+/* Customer inbox: clear columns, stable composer and an explicit empty thread. */
+body[data-page="customer-coordinator-messages"] .chat-layout{display:grid!important;grid-template-columns:minmax(230px,30%) minmax(0,1fr);height:clamp(440px,65dvh,760px)!important;min-height:0!important;overflow:hidden}
+body[data-page="customer-coordinator-messages"] .chat-list{min-width:0;overflow-y:auto;overflow-x:hidden}
+body[data-page="customer-coordinator-messages"] .chat-list-head{padding:16px 14px;position:sticky;top:0;z-index:2;background:var(--customer-card,#fff9f5)}
+body[data-page="customer-coordinator-messages"] .chat-person{padding:14px;min-height:76px;box-sizing:border-box}
+body[data-page="customer-coordinator-messages"] .chat-person.active{background:var(--rose-soft,#f2dfdb)!important;border-inline-start:3px solid #700b12}
+body[data-page="customer-coordinator-messages"] .chat-window{height:100%;overflow:hidden}
+body[data-page="customer-coordinator-messages"] .chat-messages{padding:20px;display:flex;flex-direction:column;gap:12px;min-height:0!important;overflow:auto}
+body[data-page="customer-coordinator-messages"] .chat-thread-head{border-bottom:1px solid var(--customer-border,#e5d5ce);padding:14px 18px}
+body[data-page="customer-coordinator-messages"] .chat-compose{display:flex!important;gap:10px;padding:14px!important;border-top:1px solid var(--customer-border,#e5d5ce)}
+body[data-page="customer-coordinator-messages"] .chat-compose input[name=body]{height:44px!important;min-height:44px!important;flex:1 1 0!important;width:0!important;padding:10px 14px!important;font-size:14px}
+body[data-page="customer-coordinator-messages"] .chat-compose .btn{height:44px;min-height:44px;flex:none;white-space:nowrap;padding:0 18px}
+.chat-start-hint{margin:auto;text-align:center;max-width:340px;color:var(--customer-muted,#6b6260);padding:24px}.chat-start-hint>i{display:block;font-size:32px;margin-bottom:14px;color:#a65b60}.chat-start-hint>strong{display:block;font-size:18px;color:var(--customer-text,#700b12)}.chat-start-hint p{font-size:14px;line-height:1.6;margin-top:8px}
+body[data-page="customer-coordinator-messages"] .shop-conversation-index{padding:14px;border-top:1px solid var(--customer-border,#e5d5ce)}
+@media(max-width:700px){body[data-page="customer-coordinator-messages"] .chat-layout{grid-template-columns:1fr;height:65dvh!important;min-height:380px!important}body[data-page="customer-coordinator-messages"] .chat-layout.conversation-open .chat-list{display:none!important}body[data-page="customer-coordinator-messages"] .chat-layout:not(.conversation-open) .chat-window{display:none!important}}
+/* Keep the inbox and composer visible together in the account workspace. */
+html body.el-account-shell[data-page="customer-coordinator-messages"] .account-content{padding:0!important}
+body[data-page="customer-coordinator-messages"] .account-shared-back{margin-bottom:10px}
+body[data-page="customer-coordinator-messages"] .coordinator-messages-page{padding:0!important;margin:0!important}
+body[data-page="customer-coordinator-messages"] .chat-layout{height:clamp(360px,calc(100dvh - 330px),700px)!important}
+body[data-page="customer-coordinator-messages"] .chat-person.active{background:var(--customer-field,#f2dfdb)!important}
+body[data-page="customer-coordinator-messages"] .bubble.mine{background:var(--customer-brand,#700b12)!important;color:#fff!important}
+body[data-page="customer-coordinator-messages"] .bubble:not(.mine){background:var(--customer-field,#f2dfdb);color:var(--customer-text,#700b12)}
+body[data-page="customer-coordinator-messages"] .chat-search input{background:transparent!important;border:0!important;box-shadow:none!important;outline-offset:-2px}
+body[data-page="customer-coordinator-messages"] .chat-date-separator{direction:ltr;unicode-bidi:isolate;align-self:center;margin:4px 0 12px}
+body[data-page="customer-coordinator-messages"] .message-row{flex-shrink:0}
+@media(max-width:1000px){body[data-page="customer-coordinator-messages"] .chat-layout{height:clamp(360px,calc(100dvh - 350px),650px)!important}}
+@media(max-width:700px){body[data-page="customer-coordinator-messages"] .chat-layout{height:60dvh!important;min-height:360px!important}}

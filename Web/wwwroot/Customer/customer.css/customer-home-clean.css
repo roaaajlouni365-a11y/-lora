@@ -140,3 +140,38 @@ body .feedback-showcase .fb-name{margin:0;font:400 30px/1 "Instrument Serif",Geo
 html body.el-customer .feedback-showcase .fb-card{background:transparent!important;box-shadow:none!important;border:0!important;}
 html body.el-customer .feedback-showcase :is(.fb-name,.fb-handle,.fb-quote,.fb-product,.fb-product strong,.fb-product em){color:var(--fb-ink)!important;}
 html body.el-customer .feedback-showcase .fb-viewport{padding-bottom:2px!important;}
+
+/* Image-first provider accounts; preserve original profile and category links. */
+#homeCoordinatorCards .coordinator-marquee-group{display:flex!important;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-width:thin}
+#homeCoordinatorCards .coordinator-feature-card{position:relative;flex:0 0 calc((100% - 72px)/5)!important;min-width:215px!important;aspect-ratio:.68;border:0!important;background:transparent!important;box-shadow:none!important;border-radius:20px;scroll-snap-align:start;animation:none}
+#homeCoordinatorCards .coordinator-photo{position:absolute;inset:0;height:100%!important;width:100%;border-radius:20px}
+#homeCoordinatorCards .coordinator-photo img{object-fit:cover;object-position:center;height:100%}
+#homeCoordinatorCards .coordinator-approved,#homeCoordinatorCards .coordinator-rating{display:none}
+#homeCoordinatorCards .coordinator-feature-copy{position:absolute;inset:10px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;gap:14px;border-radius:14px;background:rgba(112,11,18,.82);color:#fffaf6;opacity:0;pointer-events:none;transition:opacity .25s}
+#homeCoordinatorCards .coordinator-feature-copy h3{font:500 25px/1.25 'Playfair Display',Georgia,serif;color:#fffaf6;margin:0;overflow-wrap:anywhere}
+#homeCoordinatorCards .coordinator-meta,#homeCoordinatorCards .coordinator-meta a,#homeCoordinatorCards .coordinator-meta span,#homeCoordinatorCards .coordinator-meta i{color:#fffaf6!important;font-size:12px}
+#homeCoordinatorCards .coordinator-meet-link{margin:8px 0 0;padding:10px 18px;border:1px solid #fffaf6;border-radius:9px;color:#fffaf6;pointer-events:auto;font-size:14px}
+#homeCoordinatorCards .coordinator-feature-card:hover .coordinator-feature-copy,#homeCoordinatorCards .coordinator-feature-card:focus-within .coordinator-feature-copy{opacity:1}
+#homeCoordinatorCards .coordinator-feature-copy a{pointer-events:auto}
+.coordinators-showcase .showcase-heading{display:block;text-align:center;margin-bottom:32px}
+.coordinators-showcase .showcase-heading h2{font-size:clamp(30px,3.5vw,50px)!important}
+@media(hover:none){#homeCoordinatorCards .coordinator-feature-copy{inset:auto 0 0;opacity:1;padding:14px;gap:8px;border-radius:0}#homeCoordinatorCards .coordinator-feature-copy h3{font-size:20px}}
+@media(max-width:650px){#homeCoordinatorCards .coordinator-feature-card{flex-basis:72%!important;min-width:0!important}}
+@media(prefers-reduced-motion:reduce){#homeCoordinatorCards .coordinator-feature-copy{transition:none}}
+
+/* Finite carousel: a single DOM tile per account, no marquee copies. */
+.provider-carousel{position:relative}
+#homeCoordinatorCards .provider-strip{gap:18px;scrollbar-width:none;scroll-snap-type:x mandatory;padding:0;align-items:stretch}
+#homeCoordinatorCards .provider-strip::-webkit-scrollbar{display:none}
+#homeCoordinatorCards .provider-strip .coordinator-feature-card{flex:0 0 calc((100% - 72px)/5)!important;min-width:0!important;aspect-ratio:.58;scroll-snap-align:start}
+#homeCoordinatorCards .provider-strip .coordinator-feature-card:hover{transform:none}
+#homeCoordinatorCards .provider-strip .coordinator-photo::after{display:none}
+.provider-prev,.provider-next{position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:42px;height:42px;border:0;border-radius:50%;background:#700b12;color:#fffaf6;font-size:32px;line-height:1;cursor:pointer}
+.provider-prev{left:-21px}.provider-next{right:-21px}.provider-prev:disabled,.provider-next:disabled{opacity:.35;cursor:default}
+.provider-dots{display:flex;justify-content:center;gap:9px;margin:28px 0}.provider-dots[hidden]{display:none}.provider-dots button{border:0;width:32px;height:8px;padding:0;border-radius:9px;background:#e5d5ce;cursor:pointer}.provider-dots button[aria-current=true]{background:#700b12}
+.provider-explore{display:table;margin:30px auto 0;border:1px solid #700b12;border-radius:14px;padding:14px 30px;color:#700b12;text-decoration:none;font:500 24px 'Playfair Display',Georgia,serif}
+.provider-person-icon{font-size:36px;color:#fffaf6}.coordinators-showcase .showcase-heading .section-label{display:none}
+.provider-prev[hidden],.provider-next[hidden]{display:none}
+html.eb-dark .provider-explore{color:#e8c9a5;border-color:#e8c9a5}
+@media(max-width:1000px){#homeCoordinatorCards .provider-strip .coordinator-feature-card{flex-basis:calc((100% - 36px)/3)!important}}
+@media(max-width:650px){#homeCoordinatorCards .provider-strip .coordinator-feature-card{flex-basis:78%!important}.provider-prev{left:-12px}.provider-next{right:-12px}.provider-explore{font-size:20px}.provider-prev,.provider-next{width:34px;height:34px}}

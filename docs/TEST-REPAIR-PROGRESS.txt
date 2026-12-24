@@ -1,0 +1,159 @@
+✔ real registration and onboarding controllers produce one stable submitted application and one Admin notification (11.7599ms)
+✔ drafts are visible as drafts in Shop Owners, never falsely submitted or approved (3.5945ms)
+✔ onboarding rejects incomplete data, preserves identity and never overwrites an already submitted application (2.0405ms)
+✔ duplicate registration is rejected without creating accounts or applications (1.7499ms)
+✔ actual Admin approve/reject/suspend/reactivate controls record canonical history and preserve credential/business data (19.7475ms)
+✔ approval never reactivates suspension; only explicit approved-store reactivation changes access (2.608ms)
+✔ repeat decisions cannot duplicate history or notifications and previous review evidence is retained (2.4022ms)
+✔ historical unknown/conflicting/duplicate applications stay preserved, flagged and non-actionable (5.6497ms)
+✔ actual document interface reports none unless actual stored references exist (2.7259ms)
+✔ Shop Owners view supports Pending, Approved, Rejected, Suspended and identity review filters without a second collection (2.9808ms)
+✔ refresh initialization preserves approval history and all historical providers without migration (3.0928ms)
+✔ failed canonical writes never report submitted or approved; notification failure reports partial outcome honestly (4.7064ms)
+✔ missing/duplicate application identities and malformed prior history are never auto-repaired (2.7209ms)
+✔ compatibility approval endpoint cannot be used by an Owner to approve their own account (2.501ms)
+✖ current Admin sidebars have exactly one Shop Owners entry and no duplicate Providers entry; controls and scripts resolve (0.949ms)
+✔ approval and access guards enforce Pending, Approved, Suspended and Reactivated using the current tab session (2.7578ms)
+✔ legacy review evidence is shown read-only without invented dates, actors or history migration (1.5702ms)
+✔ single Shop Owners navigation stays active on its physical route with or without query filters (1.4453ms)
+✔ onboarding never replaces conflicting/corrupt legacy mirrors or their previous decisions (5.8631ms)
+✔ duplicated canonical store aliases are flagged and cannot receive an approval decision (1.564ms)
+✔ general provider creation retains required password onboarding; self-registration alone completes that step (1.3394ms)
+✔ reading products writes nothing and excludes unknown/conflicting/foreign ownership (6.3277ms)
+✔ new product gets canonical account/store identity, unique ID and aligned stock (2.1465ms)
+✔ editing preserves all unknown fields, other records and historical stock discrepancies (1.3682ms)
+✔ stock changes align checkout fields and preserve previous values in history (0.9595ms)
+✔ Owner B cannot edit, delete or adjust stock belonging to A; stale A sessions fail (1.2234ms)
+✔ archive and restore preserve full records and block duplicate actions (1.3213ms)
+✔ duplicate IDs, corrupt data, invalid quantities and invalid history fail without writes (3.3343ms)
+✔ quota errors and non-approved accounts cannot rewrite product storage (1.4742ms)
+✔ actual Add/Edit form creates and edits without losing stored metadata or an unchanged image (3.4914ms)
+✔ actual Products/Add forms reject forged foreign edit/delete and write nothing on load (3.3459ms)
+✔ actual Inventory lists only owned products and uses canonical quantity (15.4044ms)
+✔ Customer catalogue and checkout-compatible reads still see unchanged legacy and owned products (1.4076ms)
+✔ actual Product Details edits canonical products and blocks foreign/unknown routes (4.1901ms)
+✔ ambiguous account aliases and changed record ownership are rejected (1.853ms)
+✔ existing explicit owner aliases remain untouched; nested inventory metadata is preserved (0.9017ms)
+✔ an open editor does not overwrite stock or images changed elsewhere when those fields are untouched (1.4867ms)
+✔ A and B display their own canonical names and stable linked stores; refresh persists (2.7771ms)
+✔ profile updates refresh display without writing storage (0.6168ms)
+✔ missing name and store use clear fallbacks; legacy identity is ignored (0.4664ms)
+✔ conflicting, duplicate and shared provider identities never leak another store (1.1587ms)
+✔ logout, suspended/rejected owners and other roles clear previous identity (0.496ms)
+✔ existing profile image is used with initial fallback on error; unsafe URL rejected (0.9187ms)
+✖ all matching Owner headers load exactly one shared renderer after page scripts (5.2469ms)
+✔ public Customer initialization preserves canonical Owner session; explicit logout clears it (9.3959ms)
+✔ existing suspended demo account is never silently reactivated by initialization (1.9144ms)
+✔ canonical registration creates stable Pending provider, permits onboarding but blocks dashboard (2.7084ms)
+✔ actual registration submit routes to onboarding, preserving Pending approval (1.7351ms)
+✔ registration storage failure does not claim success or switch account (1.9764ms)
+✔ Forgot Password form gives identical unavailable result without lookup, email, token or storage writes (2.7165ms)
+✔ archive removes all catalogue duplicates, prevents stale checkout, restores visibility and preserves metadata (3.1654ms)
+✔ store order projections exclude other vendor items and revenue, reads never write (2.5982ms)
+✔ unknown/ambiguous item ownership is preserved and never shown to arbitrary store (1.5177ms)
+✔ per-store transitions preserve other vendor fulfillment/payment/history, aggregate and Customer reads synchronize (3.2878ms)
+✔ stale owner, duplicate/corrupt records and failed writes cannot change orders (1.7037ms)
+✔ missing optional fields are safe and invalid dates never render Invalid Date (1.5861ms)
+✔ actual Dashboard and Orders initialize from same canonical records without samples or storage writes (17.9407ms)
+✔ actual Details and Tracking resolve string IDs and update canonical store fulfillment (5.6756ms)
+✔ current order pages load shared adapters before controllers and dialog host remains registered (2.5697ms)
+✔ actual public Home and Product Details scripts do not replace an Owner session (3.3258ms)
+✔ actual business onboarding saves the canonical application and Pending page reads it (3.8505ms)
+✔ Admin reads Pending without automatic approval and saves only the stable matched account (2.8049ms)
+✔ Admin rejection requires a reason and blocks canonical login and protected Owner routes (1.7166ms)
+✔ Admin suspension blocks access; subsequent approval never silently lifts suspension (1.755ms)
+✔ Admin unmatched, conflicting, duplicate and name-only identities are never guessed (4.6221ms)
+✔ Admin write failures report authoritative outcome without falsely approving an unsaved account (3.0646ms)
+✔ Owner cannot invoke Admin decision adapter and Admin UI buttons use the canonical decision (4.7081ms)
+✔ actual Customer My Orders displays per-store fulfillment and retains full customer totals (3.0921ms)
+✔ actual Orders modal presents valid transitions and saves the canonical selected store (2.6301ms)
+✔ approved search/provider archive filters hide archived records without changing data or fallback IDs (1.7444ms)
+✔ new order uses stored product ownership instead of cart claims and notifies only its canonical owner (2.423ms)
+✔ existing approved demo login works with saved credentials; wrong credentials never reset records (1.566ms)
+✔ Owner login startup does not seed or repair absent/corrupt accounts; role conflicts stay blocked (2.4984ms)
+✔ Pending credentials open status page, while rejected and suspended owners remain blocked (1.3542ms)
+✔ actual Owner login form follows canonical Pending route without granting dashboard access (1.3223ms)
+✔ completed registration is visible on actual Admin Dashboard even when the legacy mirror failed (7.0181ms)
+✔ failed onboarding persistence does not create a submitted application or alter saved account fields (1.392ms)
+✔ three role sessions survive login, switching focus, refresh, navigation and isolated logout (16.2647ms)
+✔ old browser-wide sessions and identity snapshots are ignored and left byte-for-byte intact (1.4895ms)
+✔ fresh tabs do not inherit opener authentication, while reload and same-tab navigation retain it (2.572ms)
+✔ a duplicated window-name/sessionStorage pair is detected without replacing the original session (1.8351ms)
+✔ normal opener handling and independent sessions also work without BroadcastChannel (1.517ms)
+✔ Admin approval/rejection/suspension/reactivation is shared while session identities stay isolated (6.5539ms)
+✔ products, orders, bookings, notifications and account requests use one shared repository (2.9248ms)
+✔ role guards and canonical changes reject mismatched, deleted, suspended and ambiguous users (1.1964ms)
+✔ public Customer pages retain Owner login; legacy snapshots cannot authenticate a guest or change role (2.8859ms)
+✔ pending customer login actions are tab-scoped and logout snapshots contain no password (1.9165ms)
+✔ sessionStorage failure cannot silently fall back to shared localStorage authentication (0.7709ms)
+✔ legacy session storage events cannot replace identity or trigger reload; business changes still emit updates (1.0538ms)
+✔ real shared order/booking creation remains visible to Customer, Owner and Admin with inventory changes (6.2705ms)
+✔ actual Customer/Admin/Owner login forms all use the same isolated session authority (3.4081ms)
+✔ captured logout closes only its tab session and suppresses duplicate legacy handlers (1.9092ms)
+✔ Customer session expiry is still enforced without changing unrelated tab sessions (1.7652ms)
+✔ all role pages use the canonical session adapter for legacy identity keys (8.5809ms)
+✔ actual Customer registration creates its session through canonical login without replacing other tabs (3.4913ms)
+✔ same-tab account iframes share authentication without clearing or duplicating the parent session (4.3415ms)
+✔ Admin Customer list/details share canonical stable string IDs and never expose credentials (1.2972ms)
+✔ Customer profile edits persist canonically and cannot change identity, role or approval state (1.8188ms)
+✔ Owner product creation, Admin edits/images/archive and Owner reads share one metadata-preserving record (2.9348ms)
+✔ Admin product owner selection uses only eligible unique canonical shops and string IDs (1.9539ms)
+✔ ambiguous products are not silently selected and unrelated account data is protected (2.1334ms)
+✔ checkout rolls back products/orders/movements and preserves cart when any persistence step fails (4.4497ms)
+✔ checkout idempotency, cumulative variant quantities and immutable snapshots use actual product data (1.7543ms)
+✔ store rejection restores only its reserved stock once and all three role order views synchronize (5.6662ms)
+✔ Customer cancellation restores a multi-shop reservation atomically and never restores twice (1.7894ms)
+✔ actual Admin data controllers initialize against shared records without missing functions (33.1454ms)
+✔ service creation/booking/confirmation/rejection use real IDs and shared role views (3.5748ms)
+✔ booking conflicts, stale ownership, unavailable services and duplicate submissions are rejected safely (1.2802ms)
+✔ demo payment failure/pending never activate; success is idempotent and visible in Admin (2.2603ms)
+✔ notification updates are recipient-scoped and stale views preserve newer notifications (2.6703ms)
+✔ guest cart writes are blocked; string product IDs and variants retain separate quantities (1.8984ms)
+✔ controlled execution clock expires subscriptions and successful renewal restores access (0.9912ms)
+✔ payment save failure rolls back subscription and transaction records (0.7921ms)
+ℹ tests 113
+ℹ suites 0
+ℹ pass 111
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 216.2492
+
+✖ failing tests:
+
+test at tests\shopowner-approval-flow.test.cjs:93:1
+✖ current Admin sidebars have exactly one Shop Owners entry and no duplicate Providers entry; controls and scripts resolve (0.949ms)
+  AssertionError [ERR_ASSERTION]: admin-analytics.cshtml /Share/elora-theme.js?v=midnight-2
+      at TestContext.<anonymous> (C:\Users\user\Desktop\EventBox-Final-Merged\EventBox\tests\shopowner-approval-flow.test.cjs:94:565)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\shopowner-profile-header.test.cjs:44:1
+✖ all matching Owner headers load exactly one shared renderer after page scripts (5.2469ms)
+  AssertionError [ERR_ASSERTION]: all current owner headers inspected
+      at TestContext.<anonymous> (C:\Users\user\Desktop\EventBox-Final-Merged\EventBox\tests\shopowner-profile-header.test.cjs:47:5)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
