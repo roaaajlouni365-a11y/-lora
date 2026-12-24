@@ -23,4 +23,7 @@ body#elora-home-scroll main > #boutique-hero.el-story {
 @media (max-aspect-ratio: 1/1) {
   #boutique-hero iframe { background-image: url("/experience/facade-tall.jpg?v=2"); }
 }
+/* The page still scrolls; only the bar is hidden. */
+html:has(#boutique-hero) { scrollbar-width: none; }
+html:has(#boutique-hero)::-webkit-scrollbar { display: none; }
 #homeExploreGallery { scroll-margin-top: var(--home-header-clearance, 90px); }

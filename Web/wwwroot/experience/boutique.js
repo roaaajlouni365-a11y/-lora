@@ -1,7 +1,7 @@
 import {furnish,marbleAisle} from './interior.js?v=6';
 import {mountSign,skyLit,limestone,ashlar} from './facade.js?v=display2';
 import {createWindows} from './window-display.js?v=4';
-import {createAtelier,GIFT} from './atelier.js?v=gift8';
+import {createAtelier,GIFT} from './atelier.js?v=gift23';
 import {collections} from './collections.js?v=salon3';
 import * as T from '/Share/vendor/three-0.160.0.module.js';
 window.eloraTourStarted=true;
@@ -41,8 +41,8 @@ try{
 
 renderer=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.shadowMap.enabled=true;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.03;host.append(renderer.domElement);
-// Only the glass refraction pass asks for this size; at half resolution it costs a quarter.
-renderer.getDrawingBufferSize=v=>v.set(renderer.domElement.width/2,renderer.domElement.height/2).floor().max(new T.Vector2(1,1));
+// Only the glass refraction pass asks for this size; the candle glass is frosted, so a quarter each way is enough.
+renderer.getDrawingBufferSize=v=>v.set(renderer.domElement.width/4,renderer.domElement.height/4).floor().max(new T.Vector2(1,1));
 scene=new T.Scene();scene.background=new T.Color(0x73503b);scene.fog=new T.FogExp2(0x73503b,.009);
 camera=new T.PerspectiveCamera(48,1,.05,65);
 const cream=0xe8cfc0, rose=0xc58d91, wine=0x80514f, gold=0xd4af70, wood=0x573022, green=0x536044;
@@ -249,12 +249,13 @@ const keys=[
  [.35,-.77,2.62,-1.17,0,1.79,-5],
  [.4,-1.59,3.01,-2.21,0,1.83,-5],
  [.45,-1.07,4.08,-3.13,0,1.6,-5],
- // Overhead, slightly angled, while the box is dressed; lower once the lid is on.
- [.496,-.63,4.4,-3.84,.02,1.53,-4.97],
- [.6,-.58,4.36,-3.88,.02,1.53,-4.97],
- [.7,-.63,4.4,-3.84,.02,1.53,-4.97],
- [.752,-.66,4.34,-3.78,.02,1.53,-4.97],
- [.8,-.92,4.16,-3.1,0,1.62,-5],
+ // Three-quarter view from the front left while the box is dressed, closing in on the finished gift.
+ [0.496,-1.135,4.13,-3.678,0.02,1.56,-4.97],
+ [0.6,-1.241,4.068,-3.655,0.02,1.56,-4.97],
+ [0.7,-1.265,4.027,-3.763,0.02,1.6,-4.97],
+ [0.728,-1.184,3.787,-3.79,0.03,1.62,-4.97],
+ [0.752,-1.271,4.076,-3.623,0.02,1.6,-4.97],
+ [0.8,-1.329,4.148,-3.347,0,1.62,-5],
  [.89,-1.72,3.5,-3.02,-.02,1.74,-5],
  [.945,-2.36,3.2,-3.36,-.04,1.62,-5],
  [1,-2.36,3.2,-3.36,-.04,1.62,-5]];
@@ -274,28 +275,30 @@ const galleryFov=Math.min(78,T.MathUtils.radToDeg(2*Math.atan(Math.max(.4,.66/ca
 camera.fov=T.MathUtils.lerp(48,galleryFov,gallery);camera.fov+=10*smooth((p-.227)/.033)*(1-smooth((p-.277)/.031));
 const framing=smooth((p-.323)/.077);
 camera.fov+=Math.max(0,Math.min(29,62/camera.aspect-43))*smooth((p-.067)/.029)*(1-smooth((p-.106)/.02));
-camera.fov=T.MathUtils.lerp(camera.fov,Math.max(47-8*smooth((p-.43)/.06)*(1-smooth((p-.69)/.06))-10*smooth((p-.8)/.13),2*T.MathUtils.radToDeg(Math.atan(.41/camera.aspect))),framing);
+camera.fov=T.MathUtils.lerp(camera.fov,Math.max(47-8*smooth((p-.43)/.06)*(1-smooth((p-.745)/.05))-10*smooth((p-.8)/.13),2*T.MathUtils.radToDeg(Math.atan(.41/camera.aspect))),framing);
 camera.updateProjectionMatrix();
 camera.position.set(...v.slice(1,4)).sub(pivot).applyAxisAngle(upAxis,-.51*framing).add(pivot);camera.lookAt(...v.slice(4));
 const portrait=smooth((p-.8)/.12);
 ambient.intensity=1.4*(1-.34*framing)+.35*portrait;ambient.color.set(0xffe2bf).lerp(daylit,portrait*.8);ambient.groundColor.set(0x9f6d60).lerp(bounced,portrait*.8);
 for(const [light,base] of tableLights)light.intensity=base*(1-.88*framing);
 atelier.update(p);
+// Nothing but the camera moves while the open gift is shown, or once the bow is tied.
+const rest=p>=.9?2:p>.699&&p<.7514?1:0;
 // Daylight is still once the doors are open, so only the table lamp redraws its shadows.
 if(renderer.shadowMap.needsUpdate||p<.082)sun.shadow.needsUpdate=true;
-renderer.shadowMap.needsUpdate=p<.082||(p>.34&&p<.9)||renderer.shadowMap.needsUpdate||p>=.9&&!settled;settled=p>=.9;reflectFloor(camera,p);atelier.reflect(renderer,camera,p);shoot(smooth((p-.875)/.06));
+renderer.shadowMap.needsUpdate=p<.082||(p>.34&&!rest)||renderer.shadowMap.needsUpdate||rest!==settled;settled=rest;reflectFloor(camera,p);atelier.reflect(renderer,camera,p);shoot(smooth((p-.875)/.06));
 };
 }catch(e){console.error(e);fallback()}
 
 const chapters=[
-[0,'01 / THE BOUTIQUE','Welcome to ELORA','A world of thoughtful gifts awaits.'],
-[.10,'02 / EXPLORE','The boutique','Discover gifts, flowers and little luxuries.'],
-[.35,'03 / THE WRAPPING TABLE','A gift begins','Every detail has a place.'],
-[.45,'04 / GIFT ASSEMBLY','Made with care','Scroll to place each thoughtful detail.'],
-[.89,'05 / THE REVEAL','Beautifully wrapped','A finished gift, ready for its moment.'],
-[.95,'ELORA','Every Gift Tells a Story.','Thoughtfully chosen. Beautifully wrapped.']
+[0,'01 / THE BOUTIQUE','Welcome to ELORA'],
+[.10,'02 / EXPLORE','The boutique'],
+[.35,'03 / THE WRAPPING TABLE','A gift begins'],
+[.45,'04 / GIFT ASSEMBLY','Made with care'],
+[.89,'05 / THE REVEAL','Beautifully wrapped'],
+[.95,'','Every Gift Tells a Story.']
 ];
-const title=document.querySelector('#headline'),desc=document.querySelector('#description'),chapter=document.querySelector('#chapter'),bar=document.querySelector('.progress'),fill=bar.querySelector('i'),advance=document.querySelector('#advance'),explore=document.querySelector('.explore'),label=document.querySelector('#scroll-label'),count=document.querySelector('#count');
+const title=document.querySelector('#headline'),chapter=document.querySelector('#chapter'),advance=document.querySelector('#advance'),explore=document.querySelector('.explore'),label=document.querySelector('#scroll-label');
 let previousFrame=0;let last=-1, target=0, rendered=-1, raf=0;
 function read(){const {start,length}=scrollRange();target=clamp((viewport.scrollY-start)/length);if(!raf)raf=requestAnimationFrame(frame)}
 function frame(now){const dt=Math.min(80,now-previousFrame);previousFrame=now;
@@ -305,12 +308,11 @@ rendered=p;stage.style.setProperty('--welcome',1-smooth(p/.045));
 if(!stage.classList.contains('is-fallback'))update();
 else stage.querySelector('.fallback').style.backgroundPosition=(50+Math.sin(p*6)*8)+'% center';
 let index=0;chapters.forEach((c,i)=>{if(p>=c[0])index=i});
-const steps=['The Gift Box','The Foundation','The Fragrance','The Candle','The Flowers','A Personal Touch','Beautifully Packed','ELORA Signature'];
+const steps=['The Gift Box','The Foundation','The Candle','Fine Chocolates','The Flowers','The Perfect Gift','Beautifully Packed','ELORA Signature'];
 const step=Math.min(7,Math.floor((p-.45)*20+1e-7));
 const section=p<.112?'The boutique':p<.15?'Personalized gifts':p<.186?'Premium gifts':p<.219?'Fresh flowers':p<.27?'Fine fragrances':p<.302?'Gifts & candles':'Fine chocolates';
 const state=index===3?steps[step]:index===1?section:index;
-if(state!==last){last=state;stage.dataset.chapter=index;const c=chapters[index];chapter.textContent=c[1];title.textContent=index===3?steps[step]:index===1?section:c[2];if(index===3)chapter.textContent="GIFT ASSEMBLY  /  "+(step+1)+" OF 8";desc.textContent=c[3];count.textContent=String(index+1).padStart(2,'0')+' / 06';explore.hidden=index!==5;advance.hidden=index===5;label.textContent=index===5?'Explore ELORA':index===3?'Next step':'Scroll to explore';}
-fill.style.width=(p*100)+'%';bar.setAttribute('aria-valuenow',String(Math.round(p*100)));
+if(state!==last){last=state;stage.dataset.chapter=index;const c=chapters[index];chapter.textContent=c[1];title.textContent=index===3?steps[step]:index===1?section:c[2];if(index===3)chapter.textContent="GIFT ASSEMBLY  /  "+(step+1)+" OF 8";explore.hidden=index!==5;advance.hidden=index===5;label.textContent=index===5?'Explore ELORA':index===3?'Next step':'Scroll to explore';}
 }
 if(p!==target&&!raf)raf=requestAnimationFrame(frame);
 }

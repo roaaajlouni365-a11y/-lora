@@ -1,6 +1,6 @@
 import {createKit} from './boutique-kit.js';
 import {createProducts} from './boutique-products.js?v=atelier';
-import {createGift} from './gift-assembly.js?v=8';
+import {createGift} from './gift-assembly.js?v=23';
 
 // Everything on the table lives on its own layer, so the room can be drawn apart from it.
 export const GIFT=1;
@@ -55,18 +55,10 @@ export function createAtelier(scene,walnut,marble,smooth,flutedWood){
  for(let i=0;i<position.count;i++)uv.setXY(i,position.getX(i)/31+.125,position.getZ(i)/46+.115);
  slab.receiveShadow=true;
  const gift=createGift(root,kit);
- const cards=group(root,-1.15,0,-.7,.12);
- for(let i=0;i<4;i++){
-  const one=group(cards,0,.006+i*.0105,0),flat=group(one,0,0,.16);
-  one.rotation.y=.04*(3-i);flat.rotation.x=-Math.PI/2;gift.greeting(flat,.52,i===3);
- }
- shadow(cards,.8,.42);
  const vase=group(root,-1.58,0,-.66);
  vase.scale.setScalar(1.28);
  m.hydrangea[0].color.set(0xe6cdb6);m.hydrangea[1].color.set(0xdbb5a8);
  products.hydrangeaVase(vase,0,0,{h:.48,heads:4});
- products.jarCandle(root,-1.42,-.2,{s:1.32});
- products.carton(root,-.5,-1.16,.32,.39,m.wine);
  const spool=group(root,1.34,0,.99);
  for(const y of [0,.207])drum(spool,m.brass,0,y,0,.196,.012);
  drum(spool,gift.satinRoll,0,.012,0,.18,.195);

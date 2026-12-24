@@ -1,5 +1,5 @@
 import * as T from '/Share/vendor/three-0.160.0.module.js';
-import {surface,join,rose,leaf,leafMap,grainMap} from './window-display.js?v=4';
+import {surface,join,leaf,leafMap,grainMap} from './window-display.js?v=4';
 import {skyLit} from './facade.js?v=display2';
 
 // The eight assembly stages, all built around one ivory box. Units match the wrapping
@@ -10,12 +10,12 @@ const V=(x,y,z)=>new T.Vector3(x,y,z),UP=V(0,1,0);
 const ramp=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)};
 const mix=(a,b,t)=>a+(b-a)*t;
 // Where each product rests: the axis starts at (x,y,z) and climbs toward the back by `tilt`.
-const PERFUME={x:-.425,y:.198,z:.535,tilt:.15,w:.5,h:.52,d:.185,length:.755};
-const CANDLE={x:.4,y:.287,z:.5,tilt:.07,r:.214,length:.515};
-const CARD={x:-.405,y:.185,z:-.262,tilt:.74,w:.62,h:.385};
+const CANDLE={x:-.4,y:.29,z:.555,tilt:.035,r:.236,length:.62};
+// The confectionery box: origin at its lower front edge, d deep, leaning toward the viewer.
+const SWEETS={x:.375,y:.305,z:.528,tilt:.115,w:.76,d:.635,h:.125};
 const CROSS=-.06;
 
-export const palette={ivory:0xf3e8d7,cream:0xdcc8ac,burgundy:0x713c3a,gold:0xb99a60,rose:0xc4a09c};
+export const palette={ivory:0xf3e8d7,cream:0xdcc8ac,burgundy:0x702331,gold:0xb99a60,cocoa:0x43251c,green:0x59634a};
 
 export function createGift(root,kit){
  const {m,add,group,rounded,turned,drum,tube,canvasMap,shadow}=kit;
@@ -38,12 +38,11 @@ export function createGift(root,kit){
  const weave=grainMap(128,(x,y)=>.5+.11*Math.sin(x*Math.PI/2+(y>>2&1)*Math.PI)+.1*Math.sin(y*Math.PI/4)+.3*(noise()-.5),1,1);
  const satin=phys({color:0x602233,roughness:.62,roughnessMap:weave,bumpMap:weave,bumpScale:.32,anisotropy:.45,anisotropyRotation:Math.PI/2,
   sheen:.25,sheenRoughness:.5,sheenColor:0x9c5566,envMapIntensity:1,emissive:0x5e2130,emissiveIntensity:.2,vertexColors:true});
- const glass=phys({color:0xffffff,transmission:1,roughness:.025,ior:1.5,thickness:.13,attenuationColor:0xf0d9bb,attenuationDistance:1.1,specularIntensity:1,envMapIntensity:1.5});
  const frosted=phys({color:0xfffaf2,transmission:1,roughness:.24,ior:1.46,thickness:.05,bumpMap:fibre,bumpScale:.06,envMapIntensity:1.2});
- const petal=std({color:0xffffff,roughness:.74,vertexColors:true,side:T.DoubleSide,envMapIntensity:.6});
- const foliage=std({color:0x8b9672,map:leafMap(),roughness:.6,side:T.DoubleSide,envMapIntensity:.55});
+ const petal=phys({color:0xffffff,roughness:.72,vertexColors:true,side:T.DoubleSide,envMapIntensity:.55,sheen:.35,sheenRoughness:.6,sheenColor:0xfff0e4});
+ const foliage=std({color:0x626d52,roughness:.68,bumpMap:leafMap(),bumpScale:.5,side:T.DoubleSide,envMapIntensity:.55});
  const stem=std({color:0x75805a,roughness:.85});
- skyLit([brass,polished,glass,frosted]);
+ skyLit([brass,polished,frosted]);
 
  // ---- Lettering -------------------------------------------------------------------
  function spaced(c,text,x,y,size,gap,style=''){
@@ -101,13 +100,13 @@ export function createGift(root,kit){
  // ---- Crinkle-cut paper -----------------------------------------------------------
  // Every strand is a narrow paper strip with real thickness: crimped, curled and twisted.
  function strand(){
-  const n=20,L=.36+.26*rng(),w=.02+.019*rng(),t=.0024,amp=.007+.008*rng(),pitch=2+Math.floor(rng()*1.6);
+  const n=20,L=.34+.26*rng(),w=.022+.017*rng(),t=.0024,amp=.011+.008*rng(),pitch=2;
   const bend=(rng()-.5)*6.4,sway=rng()*6.3,twist=(rng()-.5)*5.5,roll=(rng()-.5)*1.4,arch=.022+.036*rng();
   const mid=[],p=[],ix=[];let x=0,z=0;
   for(let i=0;i<=n;i++){
    const s=i/n,a=bend*s+.9*Math.sin(s*5+sway),step=L/n*(.72+.56*rng());
    x+=Math.cos(a)*step;z+=Math.sin(a)*step;
-   mid.push([x,arch*Math.sin(s*4.6+sway)+amp*(Math.abs((i/pitch)%2-1)*2-1)*(.55+.8*rng()),z,a,roll+twist*s+.3*Math.sin(s*9)]);
+   mid.push([x,arch*Math.sin(s*4.6+sway)+amp*(Math.abs((i/pitch)%2-1)*2-1)*(.75+.45*rng()),z,a,roll+twist*s+.3*Math.sin(s*9)]);
   }
   const c=[0,1,2].map(k=>(Math.min(...mid.map(q=>q[k]))+Math.max(...mid.map(q=>q[k])))/2);
   const points=mid.map(q=>V(q[0]-c[0],q[1]-c[1],q[2]-c[2]));
@@ -124,14 +123,14 @@ export function createGift(root,kit){
  // Underside of whatever rests on the paper, at (x,z); null outside its footprint.
  const axis=(o,z)=>o.y+(o.z-z)*Math.tan(o.tilt);
  const rests=[
-  {x0:PERFUME.x-PERFUME.w/2,x1:PERFUME.x+PERFUME.w/2,z0:PERFUME.z-PERFUME.length,z1:PERFUME.z+.01,
-   under:(x,z)=>z<PERFUME.z-PERFUME.h?(Math.abs(x-PERFUME.x)<.095?axis(PERFUME,z)-.092:null):axis(PERFUME,z)-PERFUME.d/2-.004},
   {x0:CANDLE.x-CANDLE.r,x1:CANDLE.x+CANDLE.r,z0:CANDLE.z-CANDLE.length,z1:CANDLE.z+.01,
    under:(x,z)=>axis(CANDLE,z)-Math.sqrt(Math.max(0,CANDLE.r**2-(x-CANDLE.x)**2))-.006},
-  {x0:.03,x1:INX,z0:-INZ,z1:-.04,under:()=>.27},
-  {x0:CARD.x-CARD.w/2,x1:CARD.x+CARD.w/2,z0:CARD.z-CARD.h*Math.cos(CARD.tilt),z1:CARD.z,under:(x,z)=>axis(CARD,z)-.012}
+  {x0:SWEETS.x-SWEETS.w/2,x1:SWEETS.x+SWEETS.w/2,z0:SWEETS.z-SWEETS.d,z1:SWEETS.z+.024,under:(x,z)=>axis(SWEETS,z)-.008},
+  {x0:-.12,x1:INX,z0:-INZ,z1:-.1,under:()=>.25}
  ];
- const tones=[0xf8eddc,0xf3e6d1,0xfbf3e6,0xefdfc6,0xf6e9d6,0xe4d0b2,0xf7ecdb,0xf2e4ce,0xe3cabd,0xf9f0e0].map(c=>new T.Color(c));
+ // The paper is heaped where it carries something, and highest in the open corner.
+ const heap=(x,z)=>z>-.1?(x>0?.13:.03):.16*ramp(.1,-.15,x);
+ const tones=[0xf6e6cd,0xf0dec2,0xf8ebd6,0xead5b6,0xf3e1c6,0xe2caa6,0xf4e3ca,0xeedbbd,0xe6d0b0,0xf7e9d2].map(c=>new T.Color(c));
  const filler=group(root),kinds=11,each=68,strands=[],fluffy=[];
  const pose=new T.Object3D();
  for(let k=0;k<kinds;k++){
@@ -147,7 +146,7 @@ export function createGift(root,kit){
    x=fit(x,'x',INX);z=fit(z,'z',INZ);
    const edge=Math.max(Math.abs(x)/INX,Math.abs(z)/INZ);
    const level=Math.pow(rng(),1.15);
-   const y=Math.min(.475-hi('y'),FLOOR+.012-lo('y')+level*(.15+.13*ramp(.55,.95,edge)));
+   const y=Math.min(.475-hi('y'),FLOOR+.012-lo('y')+level*(.15+.13*ramp(.55,.95,edge)+heap(x,z)));
    // Work out how the strand yields to each object: nudged aside, or pressed flat beneath it.
    const yields=rests.map((rest,index)=>{
     const inside=(dx,dz,r)=>at.filter(a=>{const px=a.x+x+dx,pz=a.z+z+dz;if(px<r.x0||px>r.x1||pz<r.z0||pz>r.z1)return false;const u=r.under(px,pz);return u!==null&&a.y+y+.006>u});
@@ -161,7 +160,7 @@ export function createGift(root,kit){
     const k=Math.min(...hit.map(a=>Math.max(.04,(rest.under(a.x+x,a.z+z)-FLOOR-.006)/(a.y+y-FLOOR))));
     return {dx:0,dz:0,k:Math.min(1,k)};
    });
-   const tone=tones[Math.floor(rng()*tones.length)],shade=.56+.4*Math.min(1,(y-FLOOR)/.17);
+   const tone=tones[Math.floor(rng()*tones.length)],shade=.66+.36*Math.min(1,(y-FLOOR)/.17);
    strands.push({mesh,i,x,y,z,matrix:pose.matrix.clone(),yields,delay:rng()*.35,tone,shade});
   }
  }
@@ -184,111 +183,186 @@ export function createGift(root,kit){
   for(const f of fluffy){f.instanceMatrix.needsUpdate=true;f.instanceColor.needsUpdate=true}
  }
 
- // ---- Eau de parfum ---------------------------------------------------------------
+ // ---- Scented candle --------------------------------------------------------------
  function recline(o){const outer=group(root),inner=group(outer);inner.rotation.x=-Math.PI/2+o.tilt;return [outer,inner]}
- const [perfume,bottle]=recline(PERFUME);let perfumeCap;
+ const [candle,jar]=recline(CANDLE);
  {
-  const {w,h,d}=PERFUME;
-  rounded(bottle,glass,0,h/2,0,w,h,d,.021);
-  // The liquid sits in a cavity with a heavy glass base; a gradient carries its depth.
-  const tone=canvasMap(256,256,c=>{
-   const g=c.createLinearGradient(0,0,0,256);g.addColorStop(0,'#efcd92');g.addColorStop(.12,'#dbab63');g.addColorStop(.7,'#c7924a');g.addColorStop(1,'#e6bb74');c.fillStyle=g;c.fillRect(0,0,256,256);
-   for(const [a,b] of [[0,34],[256,222]]){const s=c.createLinearGradient(a,0,b,0);s.addColorStop(0,'rgba(150,88,48,.55)');s.addColorStop(.5,'rgba(255,236,190,.35)');s.addColorStop(1,'rgba(255,232,196,0)');c.fillStyle=s;c.fillRect(0,0,256,256)}
-  });
-  tone.wrapS=tone.wrapT=T.RepeatWrapping;
-  const juice=phys({map:tone,roughness:.12,clearcoat:.6,emissive:0xc99a4e,emissiveIntensity:.08,envMapIntensity:.7});
-  const level=.372,liquid=rounded(bottle,juice,0,.048+level/2,0,w-.07,level,d-.062,.018).geometry;
-  const uv=liquid.attributes.uv,p=liquid.attributes.position;for(let i=0;i<uv.count;i++)uv.setXY(i,p.getX(i)/(w-.07)+.5,p.getY(i)/level+.5);
-  rounded(bottle,std({color:0xfbe6c8,roughness:.2,envMapIntensity:.8}),0,.048+level+.001,0,w-.078,.004,d-.07,.002);
-  drum(bottle,std({color:0xf4ead9,roughness:.4}),0,.42,0,.007,.1,12);
-  // Pump: crimped collar, stepped ferrule and the actuator that the cap covers.
-  drum(bottle,polished,0,h-.003,0,.062,.012,56);
-  turned(bottle,brass,[[0,h+.008],[.052,h+.008],[.054,h+.03],[.047,h+.036],[0,h+.036]],{seg:72,flute:.02,lobes:36});
-  drum(bottle,polished,0,h+.034,0,.03,.045,40);drum(bottle,brass,0,h+.078,0,.041,.042,48);
-  const nozzle=drum(bottle,m.shadowgap,0,h+.099,.039,.005,.004,14);nozzle.rotation.x=Math.PI/2;
-  perfumeCap=group(bottle,0,h+.034,0);
-  turned(perfumeCap,brass,[[.074,0],[.082,0],[.084,.006],[.084,.172],[.078,.18],[0,.181]],{seg:96,bevel:.005});
-  turned(perfumeCap,polished,[[.0835,.012],[.0862,.014],[.0862,.024],[.0835,.026]],{seg:96,bevel:.001});
-  const label=stock.clone();label.map=canvasMap(1024,1024,c=>{
-   c.fillStyle='#fbf3e5';c.fillRect(0,0,1024,1024);
-  });
-  rounded(bottle,label,0,.235,d/2+.0022,.286,.272,.0044,.0018);
-  const ink=foil(1024,972,c=>{
-   c.lineWidth=7;c.strokeRect(42,42,940,888);
-   spaced(c,'ELORA',512,470,196,38);rule(c,512,566,230,5);spaced(c,'EAU DE PARFUM',512,716,72,13);
-  },0x7d5220);
-  add(bottle,new T.PlaneGeometry(.286,.272),ink,0,.235,d/2+.0052);
+  // Thick frosted glass with a heavy foot and soft shoulders; the wax stands clear of the wall.
+  const r=.229;
+  turned(jar,frosted,[[0,0],[r-.034,0],[r-.012,.006],[r-.003,.02],[r,.044],[r,.478],[r-.005,.498],[r-.014,.505],[r-.019,.49],[r-.02,.05],[r-.03,.04],[0,.038]],{bevel:.007,seg:128});
+  const wax=phys({color:0xf6e8cf,roughness:.55,sheen:.35,sheenColor:0xffe6c2,emissive:0x5a3a1c,emissiveIntensity:.12,bumpMap:fibre,bumpScale:.12,envMapIntensity:.6});
+  turned(jar,wax,[[0,.041],[r-.032,.041],[r-.022,.052],[r-.022,.43],[r-.032,.424],[.07,.42],[0,.424]],{seg:96});
+  // Lid: a spun brass cap with a rolled hem, a rounded crown and a shallow recess on top.
+  const cap=group(jar,0,.492,0);
+  turned(cap,brass,[[.222,0],[.2345,0],[.236,.006],[.236,.104],[.2335,.114],[.226,.1215],[.214,.124],[.2,.1235],[.196,.1205],[0,.12]],{seg:144,bevel:.004});
+  turned(cap,polished,[[.2352,.004],[.2374,.006],[.2374,.013],[.2352,.015]],{seg:144,bevel:.001});
+  const arc=1.26,tall=.31,at=.252,label=new T.CylinderGeometry(r+.0018,r+.0018,tall,72,1,true,-arc/2,arc);
+  add(jar,label,stock,0,at,0);
+  const ink=foil(1024,976,c=>{
+   c.lineWidth=5;c.strokeRect(44,44,936,888);c.lineWidth=2;c.strokeRect(58,58,908,860);
+   spaced(c,'ELORA',512,400,208,34);rule(c,512,496,190,4);spaced(c,'SCENTED CANDLE',512,640,68,9);spaced(c,'Rose & Vanilla',512,768,78,2);
+  },0x8a5c22);
+  add(jar,new T.CylinderGeometry(r+.0026,r+.0026,tall,72,1,true,-arc/2,arc),ink,0,at,0);
  }
 
- // ---- Scented candle --------------------------------------------------------------
- const [candle,jar]=recline(CANDLE);let candleLid;
+ // ---- Fine chocolates -------------------------------------------------------------
+ const sweets=group(root),coffret=group(sweets);coffret.rotation.x=SWEETS.tilt;
  {
-  const r=.208;
-  turned(jar,frosted,[[0,0],[r-.02,0],[r-.004,.007],[r,.024],[r,.418],[r-.006,.426],[r-.013,.42],[r-.015,.034],[0,.03]],{bevel:.006,seg:112});
-  const wax=phys({color:0xf7ead2,roughness:.55,sheen:.35,sheenColor:0xffe6c2,emissive:0x5a3a1c,emissiveIntensity:.12,bumpMap:fibre,bumpScale:.12,envMapIntensity:.6});
-  turned(jar,wax,[[0,.032],[r-.017,.032],[r-.017,.35],[r-.026,.344],[.06,.341],[.02,.344],[0,.346]],{seg:80});
-  tube(jar,std({color:0xeee2cc,roughness:1}),[[0,.34,0],[.002,.365,.001],[.005,.395,.002]],.0045,10,8);
-  candleLid=group(jar,0,.412,0);
-  turned(candleLid,brass,[[0,0],[.213,0],[.2135,.008],[.2135,.078],[.206,.086],[0,.087]],{seg:112,bevel:.005});
-  turned(candleLid,polished,[[.213,.006],[.216,.008],[.216,.016],[.213,.018]],{seg:112,bevel:.001});
-  const arc=1.5,rr=r+.0018,label=new T.CylinderGeometry(rr,rr,.27,72,1,true,-arc/2,arc);
-  add(jar,label,stock,0,.206,0);
-  const ink=foil(1024,886,c=>{
-   c.lineWidth=7;c.strokeRect(40,40,944,806);
-   spaced(c,'ELORA',512,342,186,38);rule(c,512,428,220,5);spaced(c,'SCENTED CANDLE',512,572,70,10);spaced(c,'Rose & Vanilla',512,704,74,2,'italic');
-  },0x7d5220);
-  add(jar,new T.CylinderGeometry(rr+.0008,rr+.0008,.27,72,1,true,-arc/2,arc),ink,0,.206,0);
+  const {w,d,h}=SWEETS,wall=.013,cap=.2,cellX=(w-wall*2)/3,front=d-cap-wall,cellZ=front/2;
+  const wine=std({color:0x571b28,roughness:.8,bumpMap:boardGrain,bumpScale:.7,envMapIntensity:.55});
+  const inner=std({color:0x35120f,roughness:.86,envMapIntensity:.4}),pleat=std({color:0x4a281b,roughness:.8,side:T.DoubleSide,envMapIntensity:.5});
+  rounded(coffret,wine,0,wall/2,-d/2,w,wall,d,.004);
+  for(const e of [-1,1]){
+   rounded(coffret,wine,e*(w-wall)/2,h/2,-d/2,wall,h,d,.004);
+   rounded(coffret,wine,0,h/2,e<0?-d+wall/2:-wall/2,w,h,wall,.004);
+   rounded(coffret,brass,e*(w/2+.0004),h-.013,-front/2,.0016,.0036,front+wall,.0006);
+   rounded(coffret,brass,e*(w/2-wall/2),h+.0004,-front/2-wall/2,.0032,.0016,front,.0006);
+  }
+  rounded(coffret,brass,0,h-.013,.0004,w-.004,.0036,.0016,.0006);
+  rounded(coffret,brass,0,h+.0004,-wall/2,w-wall,.0016,.0032,.0006);
+  // Lined well, divided three by two.
+  rounded(coffret,inner,0,wall+.002,-wall-front/2,w-wall*2,.004,front,.001);
+  for(const e of [-1,1])rounded(coffret,inner,e*(w/2-wall-.0015),h/2+.004,-wall-front/2,.003,h-.02,front,.001);
+  rounded(coffret,inner,0,h/2+.004,-wall-.0015,w-wall*2,h-.02,.003,.001);
+  rounded(coffret,inner,0,h/2,-wall-front,w-wall*2,h-.004,.004,.001);
+  for(const e of [-.5,.5])rounded(coffret,inner,e*cellX,.058,-wall-front/2,.005,.084,front,.0015);
+  rounded(coffret,inner,0,.058,-wall-cellZ,w-wall*2,.084,.005,.0015);
+  // The matching lid, slid back to rest over the rear of the box.
+  const lift=h+.004,lidW=w+.016,back=-d+cap/2-.004,cover=group(coffret,0,lift,back);
+  rounded(cover,wine,0,.011,0,lidW,.013,cap+.012,.005);
+  rounded(cover,wine,0,-.012,cap/2,lidW,.052,.011,.0045);
+  rounded(cover,wine,0,-.02,-cap/2-.0005,lidW,.064,.011,.0045);
+  for(const e of [-1,1])rounded(cover,wine,e*(lidW/2-.0038),-.02,0,.0075,.064,cap+.01,.0035);
+  const crest=foil(1536,422,c=>{
+   c.lineWidth=5;c.strokeRect(26,26,1484,370);
+   spaced(c,'ELORA',768,222,142,24);spaced(c,'Fine Chocolates',768,322,64,4);
+  },0xcf9f55);
+  const face=add(cover,new T.PlaneGeometry(lidW-.012,cap),crest,0,.0181,0);face.rotation.x=-Math.PI/2;
+
+  // Pleated paper cup, shared by the six compartments.
+  const cupGeo=join([surface(168,5,(a,b)=>{
+   const t=a*Math.PI*2,z=2*Math.abs((a*42)%1-.5)-.5,R=.066+.036*b**.8+z*.0075*(.35+.65*b);
+   return [R*Math.sin(t),.066*b+.004*z*b,R*Math.cos(t)];
+  }),surface(40,1,(a,b)=>[.066*b*Math.sin(a*6.2832),.0006,.066*b*Math.cos(a*6.2832)])]);
+  const chip=(seed,flat)=>{const g=new T.IcosahedronGeometry(1,0),p=g.attributes.position;
+   for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),k=1+.34*Math.sin(x*4.1+seed)*Math.cos(z*3.7+seed*2)+.16*Math.sin(y*6+seed);p.setXYZ(i,x*k,y*k*flat,z*k)}
+   g.computeVertexNormals();return g};
+  const mottled=grainMap(128,(x,y)=>.62+.16*Math.sin(x*.21+Math.sin(y*.17)*2)+.22*noise(),2,2);
+  const melt=(color,roughness,sheen)=>phys({color,roughness,roughnessMap:mottled,bumpMap:mottled,bumpScale:.22,clearcoat:.1,clearcoatRoughness:.42,sheen:.2,sheenRoughness:.6,sheenColor:sheen,envMapIntensity:.9});
+  const white=melt(0xeed9b4,.62,0xfff0d8),ivoryChoc=melt(0xefdcb6,.6,0xfff0d8),milk=melt(0x6e3a24,.55,0xb98060),dark=melt(0x3a1a11,.52,0x8a5540),noir=melt(0x33150f,.58,0x8a5540);
+  const icing=phys({color:0xf6ead2,roughness:.5,clearcoat:.1}),caramel=phys({color:0x9a5226,roughness:.45,clearcoat:.15});
+  // A moulded body: `n` squares the plan, `up` and `low` set the crown and the foot.
+  function bonbon(parent,mat,{r,up,low,n=2,seed}){
+   const geo=new T.SphereGeometry(1,60,40),p=geo.attributes.position;
+   for(let i=0;i<p.count;i++){
+    const x=p.getX(i),y=p.getY(i),z=p.getZ(i),k=(Math.abs(x)**n+Math.abs(y)**n+Math.abs(z)**n)**(-1/n);
+    const uneven=1+.007*Math.sin(x*3.1+seed)*Math.cos(z*2.7+seed*3)+.004*Math.sin(x*8+z*7+y*6+seed);
+    p.setXYZ(i,r*k*x*uneven,low+(y>0?up:low)*k*y*(y>0?uneven:1),r*k*z*uneven);
+   }
+   geo.computeVertexNormals();const q=geo.attributes.normal,v=V();
+   for(let j=0;j<=40;j++){const a=j*61,b=a+60;
+    if(j===0||j===40){for(let i=a;i<=b;i++)q.setXYZ(i,0,j?-1:1,0);continue}
+    v.fromBufferAttribute(q,a).add(V().fromBufferAttribute(q,b)).normalize();q.setXYZ(a,v.x,v.y,v.z);q.setXYZ(b,v.x,v.y,v.z)}
+   add(parent,geo,mat);
+   const top=(x,z)=>low+up*Math.max(0,1-Math.abs(x/r)**n-Math.abs(z/r)**n)**(1/n);
+   const normal=(x,z)=>V(top(x-.002,z)-top(x+.002,z),.004,top(x,z-.002)-top(x,z+.002)).normalize();
+   return {top,normal,r};
+  }
+  // Scattered topping, denser at the crown, each piece bedded in the surface.
+  function sprinkle(parent,body,mat,{count,spread,size,flat=.7,tones,sink=.35,seed}){
+   const mesh=new T.InstancedMesh(chip(seed,flat),mat,count),o=new T.Object3D(),spin=new T.Quaternion();
+   for(let i=0;i<count;i++){
+    const a=i*2.4+seed,q=spread*Math.sqrt(i/count)*(.75+.5*rng()),x=q*Math.cos(a),z=q*Math.sin(a),k=size*(.45+.95*rng()),n=body.normal(x,z);
+    o.position.set(x,body.top(x,z),z).addScaledVector(n,k*flat*(1-sink*2)+(i<count*.3?k*.35:0));
+    o.quaternion.setFromUnitVectors(UP,n.add(V((rng()-.5)*.7,0,(rng()-.5)*.7)).normalize()).multiply(spin.setFromAxisAngle(UP,rng()*6));
+    o.scale.set(k,k*(.7+.5*rng()),k*(.6+.5*rng()));o.updateMatrix();mesh.setMatrixAt(i,o.matrix);mesh.setColorAt(i,new T.Color(tones[i%tones.length]));
+   }
+   parent.add(mesh);
+  }
+  function drizzle(parent,body,mat,offsets,{angle,width,wave}){
+   const c=Math.cos(angle),e=Math.sin(angle);
+   offsets.forEach((off,j)=>{
+    const half=Math.sqrt(Math.max(0,.93-(off/body.r)**2))*body.r,pts=[];
+    for(let i=0;i<=22;i++){const t=(i/22*2-1)*half,o=off+wave*Math.sin(t*38+j*1.7),x=c*t-e*o,z=e*t+c*o;pts.push([x,body.top(x,z)+width*.2,z])}
+    tube(parent,mat,pts,width*(.85+.3*rng()),44,7);
+   });
+  }
+  const crumbs=std({color:0xffffff,roughness:.82,flatShading:true,envMapIntensity:.5}),leafGold=std({color:0xe2b04e,metalness:.95,roughness:.3,flatShading:true,side:T.DoubleSide,envMapIntensity:1.7});skyLit([leafGold]);
+  const berry=[0x9c1f2c,0x7d1420,0xb63440,0x8b1a28],nut=[0xc99a5c,0xdcb67c,0xb98347,0xe6c792];
+  const make=[
+   o=>sprinkle(o,bonbon(o,white,{r:.079,up:.064,low:.046,n:2.15,seed:1}),crumbs,{count:17,spread:.04,size:.0085,tones:berry,seed:2}),
+   o=>drizzle(o,bonbon(o,milk,{r:.077,up:.069,low:.044,n:2.05,seed:4}),icing,[-.048,-.026,-.004,.019,.041],{angle:.5,width:.0026,wave:.0015}),
+   o=>{o.rotation.y=.1;sprinkle(o,bonbon(o,dark,{r:.069,up:.042,low:.046,n:5.5,seed:7}),crumbs,{count:30,spread:.05,size:.0092,flat:.8,tones:nut,seed:5})},
+   o=>sprinkle(o,bonbon(o,noir,{r:.081,up:.058,low:.046,n:2.25,seed:9}),leafGold,{count:22,spread:.036,size:.0078,flat:.14,sink:.1,tones:[0xffffff,0xf5dca0],seed:8}),
+   o=>drizzle(o,bonbon(o,ivoryChoc,{r:.078,up:.071,low:.044,n:2,seed:12}),caramel,[-.05,-.024,.003,.027,.05],{angle:1.2,width:.0034,wave:.0042}),
+   o=>sprinkle(o,bonbon(o,dark,{r:.077,up:.06,low:.048,n:2.4,seed:15}),crumbs,{count:26,spread:.036,size:.0068,tones:berry,seed:11})];
+  make.forEach((fillCup,i)=>{
+   const cell=group(coffret,(i%3-1)*cellX,wall+.005,-wall-cellZ*(i<3?1.5:.5));
+   add(cell,cupGeo,pleat).rotation.y=i*.7;fillCup(group(cell,0,.004,0,(i*2.3)%1*.5));
+  });
  }
 
  // ---- Flowers ---------------------------------------------------------------------
- const flowers=group(root),tie=V(.045,.265,-.115);
+ // A garden rose built petal by petal: a tight spiral heart, then broad outer petals whose rims
+ // roll outward to a soft point.
+ function bloom(open){
+  const whorls=[[2,.045,.60,2.9,0,.92],[3,.1,.63,2.1,0,.78],[3,.17,.65,1.8,.01,.58],[4,.26,.66,1.45,.03,.42],[4,.36,.66,1.35,.06,.28],[5,.48,.64,1.12,.1,.15],[5,.6,.58,1.08,.15,.05],[5,.73,.5,1,.19,0],[6,.84,.4,.86,.2,0]],parts=[];
+  whorls.forEach(([n,r,h,w,curl,close],k)=>{
+   for(let i=0;i<n;i++){
+    const turn=k*.92+(i+.3*rng())/n*Math.PI*2,R=r*(.96+.1*rng()),HH=h*(.95+.1*rng()),wave=rng()*6,point=.05+.05*rng(),lean=(rng()-.5)*.12,q=curl*open*(.75+.5*rng());
+    parts.push(surface(12,10,(a,b)=>{
+     const u=a*2-1,e=Math.abs(u),y=b*(1-.24*e**2.6+point*Math.exp(-u*u*16)*(k>3?1:0)),lip=Math.max(0,(y-.6)/.4),l2=lip*lip;
+     const out=R*(1-close*Math.pow(y,2.2))*Math.pow(Math.sin(Math.min(1,y*1.1)*Math.PI/2),.7)+.05*u*Math.min(1,y*2)+q*l2*(1+.5*e)+.012*Math.sin(u*5+wave)*lip+.018*(1-e*e)*Math.sin(Math.PI*Math.min(1,y))*(k>3?1:0);
+     const t=turn+u*w*(.4+.6*Math.sin(Math.min(1,y*1.4)*Math.PI/2));
+     return [out*Math.cos(t),HH*Math.pow(y,1.18)-q*.6*l2*(1+.7*e)+.016*Math.sin(u*4+wave)*lip+lean*u*y*.3,out*Math.sin(t)];
+    },(a,b)=>{
+     const e=Math.abs(a*2-1),l=(.14+.8*ramp(.22,.86,b)+.1*ramp(.86,1,b))*(.82+.18*k/8)*(1-.1*e*(1-b))*(1+.1*ramp(.9,1,b)),q=1-.2*(1-b)-.05*(8-k)/8;return [l,l*q,l*q*.97];
+    }));
+   }
+  });
+  return join(parts);
+ }
+ const flowers=group(root),tie=V(.3,.2,-.2);
  {
   const heads=[
-   [.44,.262,-.335,.182,palette.rose,[.06,1,.5],.4],
-   [.185,.262,-.4,.128,0xf8ecd8,[-.16,1,.46],1.7],
-   [.685,.268,-.42,.112,0xf4e5cd,[.26,1,.4],3.1]];
+   [.325,.325,-.345,.2,0x641324,[.02,1,.5],.4,1],
+   [.025,.335,-.29,.15,0xf6e8d0,[-.16,1,.55],1.7,.9],
+   [.668,.365,-.45,.132,0xf4e5cb,[.16,1,.42],3.1,.9]];
   const turn=new T.Quaternion();
   const face=(o,dir,a)=>{o.quaternion.setFromUnitVectors(UP,V(...dir).normalize()).multiply(turn.setFromAxisAngle(UP,a));return o};
-  for(const [x,y,z,size,color,dir,a] of heads){
-   const mat=petal.clone();mat.color.set(color);mat.color.multiplyScalar(.86);
-   face(add(flowers,rose(rng),mat,x,y,z),dir,a).scale.setScalar(size);
-   tube(flowers,stem,[[tie.x-.06,tie.y-.045,tie.z+.06],[tie.x,tie.y-.02,tie.z],[mix(tie.x,x,.55),.27,mix(tie.z,z,.6)],[x,y+.01,z]],.0055,18,7);
+  for(const [x,y,z,size,color,dir,a,open] of heads){
+   const mat=petal.clone();mat.color.set(color);
+   if(color===0x641324){mat.sheen=.4;mat.sheenColor.set(0x8a2c3e);mat.roughness=.8;mat.envMapIntensity=.4}else{mat.emissive.set(0x6b4a2a);mat.emissiveIntensity=.12}
+   face(add(flowers,bloom(open),mat,x,y,z),dir,a).scale.setScalar(size);
+   const d=V(...dir).normalize();
+   tube(flowers,stem,[[tie.x,tie.y,tie.z],[mix(tie.x,x,.6),.21,mix(tie.z,z,.6)],[x-d.x*.05,y-d.y*.04,z-d.z*.05],[x+d.x*.02,y+d.y*.02,z+d.z*.02]],.006,18,8);
   }
-  // A few small leaves only, tucked behind the heads.
-  const blade=leaf(.3,.4,.2);
-  for(const [x,y,z,dir,a,s] of [[.29,.3,-.44,[-.2,.5,-.7],.4,.16],[.6,.3,-.31,[.9,.4,.32],1,.15],[.3,.3,-.27,[-.6,.45,.35],2.2,.13],[.6,.31,-.49,[.1,.6,-.5],.1,.14]])
-   face(add(flowers,blade,foliage,x,y,z),dir,a).scale.setScalar(s);
-  // Baby's breath: branching hair-thin stems, each tip a tiny double flower.
-  const puff=join([0,1,2,3,4,5,6,7,8].map(k=>surface(2,3,(a,b)=>{
-   const u=a*2-1,inner=k>4,t=k*(inner?1.571:1.2566)+(inner?.4:0),w=u*(inner?.34:.46)*Math.sin(Math.PI*Math.min(1,.14+b*.74)),r=b*(inner?.62:1);
-   return [r*Math.cos(t)-w*Math.sin(t),(inner?.62:.3)*b*b+.04+.08*u*u,r*Math.sin(t)+w*Math.cos(t)];
-  },(a,b)=>{const l=.7+.3*b;return [l,l*.985,l*(.88+.1*b)]})));
+  // Two rounded eucalyptus leaves to the left and a pair tucked between the heads.
+  const blade=leaf(.44,.12,.16);
+  for(const [x,y,z,dir,a,k] of [[-.03,.37,-.36,[-.35,.55,-.75],.5,.2],[-.06,.36,-.25,[-1,.42,.12],1.3,.18],[.2,.33,-.46,[-.1,.7,-.6],.3,.15],[.52,.33,-.5,[.15,.7,-.5],.2,.14]]){
+   face(add(flowers,blade,foliage,x,y,z),dir,a).scale.setScalar(k);
+   tube(flowers,stem,[[tie.x,tie.y,tie.z],[mix(tie.x,x,.6),.25,mix(tie.z,z,.6)],[x,y,z]],.003,12,6);
+  }
+  // Baby's breath: branching hair-thin stems, each tip a tiny ruffled double flower.
+  const puff=join(Array.from({length:14},(_,k)=>surface(2,3,(a,b)=>{
+   const ring=k<6?0:k<11?1:2,u=a*2-1,t=k*[1.0472,1.2566,2.0944][ring]+ring*.4,w=u*[.44,.38,.3][ring]*Math.sin(Math.PI*Math.min(1,.14+b*.74)),r=b*[1,.72,.36][ring];
+   return [r*Math.cos(t)-w*Math.sin(t),[.2,.62,.95][ring]*Math.pow(b,1.4)+.05*Math.sin(u*4+k)*b,r*Math.sin(t)+w*Math.cos(t)];
+  },(a,b)=>{const l=.68+.32*b;return [l,l*.985,l*(.9+.08*b)]})));
   const tips=[];
-  for(const [x,y,z,n] of [[.07,.4,-.52,9],[.3,.43,-.53,9],[.52,.42,-.53,8],[.73,.42,-.555,8],[.24,.4,-.2,7],[.06,.38,-.3,7]]){
-   const fork=V(mix(tie.x,x,.62),.34,mix(tie.z,z,.62));
-   tube(flowers,stem,[[tie.x,tie.y,tie.z],[mix(tie.x,fork.x,.5),.31,mix(tie.z,fork.z,.5)],fork.toArray()],.0024,8,5);
+  for(const [x,y,z,n] of [[.13,.42,-.52,10],[.15,.46,-.572,6],[.47,.455,-.575,10],[.62,.44,-.555,8],[.735,.42,-.27,9],[.6,.43,-.215,8],[.185,.42,-.175,7],[-.01,.4,-.44,5]]){
+   const fork=V(mix(tie.x,x,.7),.32,mix(tie.z,z,.75));
+   tube(flowers,stem,[[tie.x,tie.y,tie.z],[mix(tie.x,fork.x,.5),.25,mix(tie.z,fork.z,.5)],fork.toArray()],.0024,8,5);
    for(let i=0;i<n;i++){
-    const a=i*2.4+x*9,q=.018+.062*Math.sqrt(i/n),end=V(Math.min(INX-.03,x+q*Math.cos(a)),y+.045*(rng()-.35),Math.max(-INZ+.03,z+q*.8*Math.sin(a)));
+    const a=i*2.4+x*9,q=.016+.062*Math.sqrt(i/n),end=V(Math.min(INX-.035,x+q*Math.cos(a)),Math.min(.5,y+.05*(rng()-.35)),Math.max(-INZ+.035,z+q*.7*Math.sin(a)));
     tube(flowers,stem,[fork.toArray(),fork.clone().lerp(end,.6).add(V(0,.014,0)).toArray(),end.toArray()],.0011,5,4);
-    tips.push([end,.0135+.0085*rng(),a]);
+    tips.push([end,.0155+.0085*rng(),a]);
    }
   }
-  const breath=petal.clone();breath.color.set(0xfffaf0);
+  const breath=petal.clone();breath.color.set(0xfffaf0);breath.emissive.set(0x6b5a48);breath.emissiveIntensity=.12;
   const inst=new T.InstancedMesh(puff,breath,tips.length);
-  tips.forEach(([at,s,a],i)=>{pose.position.copy(at);pose.quaternion.setFromUnitVectors(UP,V((rng()-.5)*.9,1,.25+(rng()-.5)*.8).normalize()).multiply(turn.setFromAxisAngle(UP,a));pose.scale.setScalar(s);pose.updateMatrix();inst.setMatrixAt(i,pose.matrix)});
+  tips.forEach(([at,k,a],i)=>{pose.position.copy(at);pose.quaternion.setFromUnitVectors(UP,V((rng()-.5)*1.1,1,.25+(rng()-.5)*.9).normalize()).multiply(turn.setFromAxisAngle(UP,a));pose.scale.setScalar(k);pose.updateMatrix();inst.setMatrixAt(i,pose.matrix)});
   flowers.add(inst);
  }
-
- // ---- Greeting card ---------------------------------------------------------------
- const inscription=foil(1536,954,c=>{
-  c.lineWidth=7;c.strokeRect(52,52,1432,850);
-  spaced(c,'ELORA',768,420,226,52);rule(c,768,526,300,6);spaced(c,'Made especially for you',768,704,104,2,'italic');
- },0x7d5220);
- function greeting(parent,w,printed=true){
-  const h=w*CARD.h/CARD.w;rounded(parent,stock,0,h/2,0,w,h,.009,.003);
-  if(printed)add(parent,new T.PlaneGeometry(w,h),inscription,0,h/2,.0053);
- }
- const [note,noteInner]=recline(CARD);greeting(noteInner,CARD.w);
 
  // ---- Burgundy satin --------------------------------------------------------------
  // Every piece is a closed strip of cloth swept along a centre line, reshaped in place as
@@ -405,6 +479,12 @@ export function createGift(root,kit){
     shade:u=>.8+.2*Math.cos(u*10.5+.7*Math.sin(a+.6))*tight*.5+.1*(1-u*u)};
   });
  }
+ // The length waiting on the marble, standing on its edge where it curls. It is picked up for the wrap.
+ const loose=cloth(150,8);root.add(loose.mesh);
+ loose.shape(t=>{
+  const b=1.15*Math.sin(t*9.2+.5),a=V(Math.cos(b),Math.sin(b),-.35*Math.cos(t*8));a.normalize();
+  return {c:V(-1.13+.13*Math.sin(t*8.2-.4),.007+Math.abs(a.y)*RW/2,-.5+1.45*t),a,w:RW,skew:t<.02?.05:0,fold:u=>.0012*(1-u*u)};
+ });
  const bowShade=shadow(root,.98,.5,CROSS,.03);bowShade.position.y=top+.0095;bowShade.material=bowShade.material.clone();
  let ribbonKey='';
  function tieRibbon(t){
@@ -418,7 +498,7 @@ export function createGift(root,kit){
  root.traverse(o=>{if(o.isMesh&&!o.material.transparent&&!o.material.transmission){o.castShadow=o.receiveShadow=true}});
 
  // ---- Scroll choreography ---------------------------------------------------------
- const arrivals=[[perfume,PERFUME,-1],[candle,CANDLE,1],[flowers,{x:0,y:0,z:0},1],[note,CARD,-1]];
+ const arrivals=[[candle,CANDLE,-1],[sweets,SWEETS,1],[flowers,{x:0,y:0,z:0},1]];
  function update(p){
   const step=(p-.45)*20,phase=(i,a,b)=>ramp(a,b,step-i);
   // One lid path, played forward to open the box and backward to close it.
@@ -442,14 +522,12 @@ export function createGift(root,kit){
    o.position.set(at.x+from*3.5*away,at.y+.66*(1-settle)+.25*away,at.z-.5*away);
    o.rotation.set(0,from*-.3*away,from*.12*(1-settle)*(1-.4*enter));
   });
-  // The cap and the jar lid seat last, so the atomiser and the wick are both seen.
-  perfumeCap.position.y=PERFUME.h+.034+.17*(1-phase(2,.46,.86));
-  candleLid.position.y=.412+.2*(1-phase(3,.46,.86));
 
   // The whole wrap and bow is one reversible gesture between .80 and .89.
   tieRibbon((p-.8)/.09);
+  const lifted=ramp(.775,.805,p);loose.mesh.visible=lifted<1;loose.mesh.position.set(-2.6*lifted,.5*lifted,.4*lifted);
   const shut=1-ramp(0,.3,open);hems.visible=shut>0;hemShade.opacity=shut;
  }
  const satinRoll=satin.clone();satinRoll.vertexColors=false;
- return {update,greeting,satinRoll};
+ return {update,satinRoll};
 }

@@ -48,14 +48,16 @@ All of it is modelled in code. Still missing for a photographic result: GLB scan
 
 ## Gift assembly
 
-`gift-assembly.js` builds the box and everything in it; `atelier.js` keeps the wrapping table, its props and the lamp. One lid and one box serve all eight stages, each .05 of scroll from .45 (the last runs .80 to .89): The Gift Box, The Foundation, The Fragrance, The Candle, The Flowers, A Personal Touch, Beautifully Packed, ELORA Signature. Every pose is a pure function of progress, so scrolling back reverses it.
+`gift-assembly.js` builds the box and everything in it; `atelier.js` keeps the wrapping table, its props and the lamp. One lid and one box serve all eight stages, each .05 of scroll from .45 (the last runs .80 to .89): The Gift Box, The Foundation, The Candle, Fine Chocolates, The Flowers, The Perfect Gift, Beautifully Packed, ELORA Signature. Every pose is a pure function of progress, so scrolling back reverses it.
 
 - The crinkle paper is 748 instanced strands. Each works out at start-up how it yields to the products (nudged aside or pressed flat), so change `rests` whenever a product moves.
 - Everything must stay below the rim (H = .56) or the lid will cut through it.
-- The perfume and candle glass use physical transmission, which redraws the scene once more. `boutique.js` halves the size of that pass, and daylight shadows are frozen once the doors are open.
+- The contents are a closed candle, a six-piece chocolate box and one burgundy and two ivory roses with baby's breath. `CANDLE` and `SWEETS` hold their resting places; `make` lists the six chocolates.
+- Nothing but the camera moves from .70 to .75, so shadows are not redrawn there (`rest` in `boutique.js`). Extend that check if anything is animated in that range.
+- The candle glass uses physical transmission, which redraws the scene once more. `boutique.js` draws that pass at a quarter of the width and height, and daylight shadows are frozen once the doors are open.
 - The exterior of the box carries no lettering or symbols.
 - The ribbon is one gesture (`tieRibbon`): two half wraps across, two along, then each end feeds a loop and a tail through the crossing and the knot winds around it. Each piece is a closed strip of cloth with thickness, reshaped in place; nothing is swapped.
 - In the reveal `boutique.js` draws the room to a texture and blurs it, then draws the table sharp on top. The table lives on layer `GIFT`; new lights need every layer enabled, new cameras need `GIFT` enabled.
 - The marble reflects only layer `GIFT`, at reduced size, from .79 onward.
 
-All of it is modelled in code. Still missing for a photographic result: GLB models of a garden rose, baby's breath, a perfume bottle with atomiser and a lidded candle jar; a cloth-simulated satin bow; and scanned textures for rigid cardboard, textured label stock, crinkle paper, brushed champagne brass, satin and candle wax.
+All of it is modelled in code. Still missing for a photographic result: GLB models of a garden rose, baby's breath, a lidded candle jar and moulded chocolates; a cloth-simulated satin bow; and scanned textures for rigid cardboard, textured label stock, crinkle paper, brushed champagne brass, satin, chocolate and candle wax.
