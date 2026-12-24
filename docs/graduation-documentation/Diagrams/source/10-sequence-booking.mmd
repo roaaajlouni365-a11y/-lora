@@ -1,0 +1,24 @@
+sequenceDiagram
+autonumber
+actor C as Customer
+actor E as Coordinator
+participant A as StateApiController
+participant Y as SyncService
+participant B as BookingsSync
+participant D as SQL Server
+C->>A: POST /Customer/api/sync, key eb.bookings
+A->>Y: ApplyAsync
+Y->>B: ApplyAsync in a transaction
+B->>D: Check service, subscription, hours and overlap
+alt Slot not valid
+ B-->>C: Refused with a reason
+else Slot valid
+ B->>D: Save booking as Pending and notify
+end
+E->>A: SendQuote with price and terms
+A->>B: Validate and store the offer
+B->>D: Save offer, notify customer
+C->>A: AcceptQuote with the offer id
+A->>B: Check offer is current and slot is free
+B->>D: Price saved, status Confirmed
+B-->>C: Updated booking

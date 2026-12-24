@@ -1,0 +1,32 @@
+flowchart TB
+subgraph B["Client browser"]
+ P["Razor pages<br/>CSS, JavaScript"]
+ BR["Server bridge<br/>data and saves"]
+ T["3D boutique<br/>Three.js, WebGL"]
+end
+subgraph W["ASP.NET Core MVC application, .NET 10"]
+ SEC["Middleware<br/>cookies, anti-forgery, rate limits"]
+ PC["Page controllers"]
+ API["API controllers"]
+ SY["SyncService<br/>data handlers"]
+ SV["Business services<br/>orders, accounts, cart"]
+ AI["AI services<br/>finder, assistant"]
+ PAY["Payment service"]
+ EF["AppDbContext, Entity Framework Core 10"]
+end
+DB[("SQL Server")]
+OL["Ollama<br/>local AI models"]
+GE["Google Gemini<br/>optional"]
+ST["Stripe Checkout<br/>optional, test mode"]
+P -->|"page request"| SEC
+BR -->|"JSON and token"| SEC
+T -.->|"static files"| SEC
+SEC --> PC
+SEC --> API
+PC --> SY
+API --> SY & SV & AI & PAY
+SY & SV & AI & PAY --> EF
+EF --> DB
+AI -->|"REST"| OL
+AI -.->|"REST"| GE
+PAY -.->|"REST, webhook"| ST

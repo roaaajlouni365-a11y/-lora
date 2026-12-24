@@ -1,0 +1,67 @@
+erDiagram
+direction LR
+SubscriptionPlans ||--o{ SubscriptionPlanFeatures : ""
+AspNetUsers ||--o{ ProviderSubscriptions : ""
+SubscriptionPlans ||--o{ ProviderSubscriptions : ""
+AspNetUsers ||--o{ CustomerSubscriptions : ""
+SubscriptionPlans ||--o{ CustomerSubscriptions : ""
+AspNetUsers ||--o{ Payouts : ""
+AspNetUsers |o--o{ Coupons : ""
+AspNetUsers |o--o{ Promotions : ""
+AdminRoles ||--o{ AdminRolePermissions : ""
+SubscriptionPlans {
+ nvarchar PlanKey PK
+ nvarchar Audience
+ nvarchar Name
+ decimal Price
+ nvarchar Status
+}
+SubscriptionPlanFeatures {
+ bigint Id PK
+ nvarchar PlanKey FK
+}
+ProviderSubscriptions {
+ bigint Id PK
+ nvarchar ProviderId FK
+ nvarchar PlanKey FK
+ decimal Amount
+ nvarchar Status
+}
+CustomerSubscriptions {
+ bigint Id PK
+ nvarchar CustomerId FK
+ nvarchar PlanKey FK
+ decimal Price
+ nvarchar Status
+}
+Payouts {
+ bigint Id PK
+ nvarchar ProviderId FK
+ decimal NetAmount
+ nvarchar Status
+}
+Coupons {
+ bigint Id PK
+ nvarchar OwnerId FK
+ nvarchar Code
+ nvarchar Name
+ nvarchar Type
+ nvarchar Status
+}
+Promotions {
+ bigint Id PK
+ nvarchar OwnerId FK
+ nvarchar Name
+ nvarchar Type
+ nvarchar Status
+}
+AdminRoles {
+ bigint Id PK
+ nvarchar Name
+}
+AdminRolePermissions {
+ bigint Id PK
+ bigint RoleId FK
+ nvarchar Permission
+}
+

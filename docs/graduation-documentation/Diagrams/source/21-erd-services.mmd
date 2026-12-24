@@ -1,0 +1,65 @@
+erDiagram
+direction TB
+AspNetUsers ||--o{ CoordinatorServices : ""
+AspNetUsers ||--o{ ProviderAvailability : ""
+AspNetUsers ||--o{ Bookings : ""
+AspNetUsers ||--o{ Bookings : ""
+CoordinatorServices ||--o{ Bookings : ""
+Bookings ||--o{ BookingStatusHistory : ""
+AspNetUsers ||--o{ Conversations : ""
+AspNetUsers ||--o{ Conversations : ""
+Conversations ||--o{ Messages : ""
+AspNetUsers ||--o{ Messages : ""
+AspNetUsers ||--o{ ServicePackages : ""
+ServicePackages ||--o{ ServicePackageFeatures : ""
+CoordinatorServices {
+ int Id PK
+ nvarchar ProviderId FK
+ nvarchar Name
+ nvarchar Status
+ decimal Price
+ int DurationMinutes
+}
+ProviderAvailability {
+ bigint Id PK
+ nvarchar ProviderId FK
+ nvarchar RuleType
+}
+Bookings {
+ bigint Id PK
+ nvarchar BookingNumber UK
+ nvarchar CustomerId FK
+ nvarchar ProviderId FK
+ int ServiceId FK
+ datetime2 StartAt
+ nvarchar Status
+ decimal Price
+}
+BookingStatusHistory {
+ bigint Id PK
+ bigint BookingId FK
+ nvarchar Status
+}
+Conversations {
+ bigint Id PK
+ nvarchar CustomerId FK
+ nvarchar CoordinatorId FK
+}
+Messages {
+ bigint Id PK
+ bigint ConversationId FK
+ nvarchar SenderId FK
+ nvarchar Body
+}
+ServicePackages {
+ bigint Id PK
+ nvarchar OwnerId FK
+ nvarchar Name
+ decimal Price
+ nvarchar Status
+}
+ServicePackageFeatures {
+ bigint Id PK
+ bigint PackageId FK
+}
+

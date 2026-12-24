@@ -1,0 +1,9 @@
+flowchart TB
+A([Visitor]) --> C["Boutique intro or homepage, then browse,<br/>search or ask the assistant"] --> E["Product details, add to cart"]
+E --> F{Signed in?}
+F -- No --> G[Sign in, guest cart is merged] --> H[Checkout]
+F -- Yes --> H
+H --> I{Payment method}
+I -- Cash on delivery --> J[Order saved as Pending]
+I -- "Card, if configured" --> K[Stripe hosted page] --> J
+J --> L["Shop prepares the order,<br/>customer follows the tracking page"] --> O(["Delivered, customer can review"])

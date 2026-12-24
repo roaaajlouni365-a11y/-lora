@@ -1,0 +1,57 @@
+erDiagram
+direction TB
+AspNetUsers ||--o{ Recipients : ""
+AspNetUsers ||--o{ Reminders : ""
+Recipients |o--o{ Reminders : ""
+AspNetUsers ||--o{ GiftRecommendationRuns : ""
+AspNetUsers ||--o{ Notifications : ""
+AspNetUsers ||--o{ Reviews : ""
+AspNetUsers |o--o{ Reviews : ""
+AspNetUsers ||--o{ CustomerFeedback : ""
+Recipients {
+ bigint Id PK
+ nvarchar CustomerId FK
+ nvarchar FullName
+}
+Reminders {
+ bigint Id PK
+ nvarchar CustomerId FK
+ bigint RecipientId FK
+ nvarchar Occasion
+ nvarchar OccasionDate
+ nvarchar Status
+ int GiftProductId FK
+ bigint GiftPaymentMethodId FK
+}
+GiftRecommendationRuns {
+ bigint Id PK
+ nvarchar CustomerId FK
+ nvarchar Source
+ nvarchar Model
+}
+Notifications {
+ bigint Id PK
+ nvarchar RecipientId FK
+ nvarchar Type
+ nvarchar EventKey
+}
+Reviews {
+ bigint Id PK
+ nvarchar CustomerId FK
+ nvarchar ProviderId FK
+ int ProductId FK
+ bigint OrderId FK
+ bigint BookingId FK
+ tinyint Rating
+ nvarchar Status
+ int ServiceId FK
+}
+CustomerFeedback {
+ bigint Id PK
+ nvarchar CustomerId FK
+ nvarchar Type
+ nvarchar Subject
+ tinyint Rating
+ nvarchar Status
+}
+

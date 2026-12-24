@@ -1,0 +1,47 @@
+classDiagram
+direction LR
+class OrderService {
+ +CreateAsync(customer, input) Result
+ +TransitionAsync(actor, order, shop, status) Result
+ +CancelAsync(customer, order, reason) Result
+ +CollectCashAsync(actor, id, reference) Result
+ +Next(status, pickup) string[]
+ +Aggregate(order) string
+}
+class NotificationService {
+ +NotifyAsync(recipient, role, type, title) void
+}
+class SyncService {
+ +StateAsync(area, user) JsonObject
+ +ApplyAsync(area, user, key, value) tuple
+}
+class ISyncHandler {
+ <<interface>>
+ +string Key
+ +ProjectAsync(ctx, key) JsonNode
+ +ApplyAsync(ctx, key, incoming) void
+}
+class BookingsSync
+class ProductsSync
+class GiftRecommendationService {
+ +RecommendAsync(customer, prefs) GiftRecommendationResult
+}
+class EloraAssistantService {
+ +ChatAsync(user, input) AssistantChatResponse
+}
+class IAiService {
+ <<interface>>
+ +StatusAsync(feature) AiStatus
+ +GenerateJsonAsync(request, parse) AiResult
+}
+class AiService
+class AppDbContext
+OrderService ..> NotificationService
+OrderService ..> AppDbContext
+SyncService o-- ISyncHandler
+ISyncHandler <|.. BookingsSync
+ISyncHandler <|.. ProductsSync
+IAiService <|.. AiService
+GiftRecommendationService ..> IAiService
+EloraAssistantService ..> IAiService
+GiftRecommendationService ..> AppDbContext

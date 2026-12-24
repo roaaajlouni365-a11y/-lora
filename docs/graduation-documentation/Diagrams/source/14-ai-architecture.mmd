@@ -1,0 +1,11 @@
+flowchart TB
+F1["Gift finder"] & F2["AI assistant"] & F4["Budget planner"] & F5["AI Studio"] --> G["Request guard: sign-in, input size, rate limit, one request at a time"]
+F3["Smart search"] --> E["bge-m3 embeddings<br/>with keyword fallback"]
+G --> R["Rules and database filters: price, stock, approval, exclusions"]
+R <--> DB[("SQL Server")]
+E <--> DB
+R --> A["AiService: short list of real products, structured JSON, timeout"]
+A <--> M["Ollama: elora-qwen:8b"]
+A --> V{"Answer valid and<br/>matches the database?"}
+V -- Yes --> O["Result labelled as AI"]
+V -- "No, or model unavailable" --> K["Database result labelled as not AI"]

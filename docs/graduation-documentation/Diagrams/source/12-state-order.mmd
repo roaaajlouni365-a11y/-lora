@@ -1,0 +1,16 @@
+stateDiagram-v2
+direction TB
+[*] --> Pending
+Pending --> Confirmed
+Pending --> Rejected
+Pending --> Cancelled
+Confirmed --> Preparing
+Confirmed --> Cancelled
+Preparing --> Ready
+OFD : Out for Delivery
+Ready --> OFD : delivery
+Ready --> Delivered : pickup or direct
+OFD --> Delivered
+Rejected --> [*]
+Cancelled --> [*]
+Delivered --> [*]

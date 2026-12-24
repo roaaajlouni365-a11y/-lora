@@ -1,0 +1,35 @@
+flowchart LR
+CU["Customer"]:::actor
+SH["Shop Owner"]:::actor
+subgraph SYS["ÉLORA platform"]
+ direction TB
+ U1(["Register and sign in"])
+ U2(["Browse and search gifts"])
+ U3(["Build a gift package"])
+ U4(["Get AI gift suggestions"])
+ U5(["Ask the AI assistant"])
+ U6(["Place and track an order"])
+ U7(["Request a service booking"])
+ U8(["Save recipients and reminders"])
+ U9(["Write a review"])
+ U10(["Manage products and stock"])
+ U11(["Update order status"])
+ U12(["Publish services and availability"])
+ U13(["Send a price offer"])
+ U14(["Approve providers"])
+ U15(["Moderate reviews"])
+ U16(["Confirm cash collection"])
+end
+CO["Event Coordinator"]:::actor
+AD["Administrator"]:::actor
+CU --- U1 & U2 & U3 & U4 & U5 & U6 & U7 & U8 & U9
+SH --- U1 & U10 & U11
+U1 --- CO
+U12 --- CO
+U13 --- CO
+U1 --- AD
+U11 --- AD
+U14 --- AD
+U15 --- AD
+U16 --- AD
+classDef actor fill:#700B12,color:#fff,stroke:#4B0000

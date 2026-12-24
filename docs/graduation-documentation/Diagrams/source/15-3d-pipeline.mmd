@@ -1,0 +1,9 @@
+flowchart TB
+S["Page scroll as progress from 0 to 1"] --> SM["Smoothing, switched off for reduced motion"]
+SM --> CH["Chapter number<br/>and caption"]
+SM --> CAM["Camera keyframes<br/>monotone cubic curve"]
+SM --> GA["Gift assembly<br/>8 stages from 0.45"]
+CAM & GA --> SC["One Three.js scene: facade, interior, shelves, wrapping table"]
+SC --> RP["Render passes: marble reflection, blurred room, sharp gift layer"] --> CV["WebGL canvas"]
+FB["Still image while loading or without WebGL"] -.-> CV
+CH --> CV

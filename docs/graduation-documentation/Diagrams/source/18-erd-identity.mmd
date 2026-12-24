@@ -1,0 +1,67 @@
+erDiagram
+direction LR
+AspNetUsers ||--o| ProviderProfiles : ""
+AspNetUsers |o--o{ ProviderProfiles : ""
+AspNetUsers ||--o{ ProviderApplicationEvents : ""
+AspNetUsers ||--o{ AspNetUserPasskeys : ""
+AspNetUsers ||--o{ UserSettings : ""
+AspNetUsers ||--o{ AspNetUserRoles : ""
+AspNetRoles ||--o{ AspNetUserRoles : ""
+AspNetUsers ||--o{ AspNetUserClaims : ""
+AspNetUsers ||--o{ AspNetUserLogins : ""
+AspNetUsers ||--o{ AspNetUserTokens : ""
+AspNetRoles ||--o{ AspNetRoleClaims : ""
+AspNetUsers {
+ nvarchar Id PK
+ nvarchar AppRole
+ nvarchar Name
+ nvarchar Email
+}
+ProviderProfiles {
+ nvarchar UserId PK,FK
+ nvarchar ProviderType
+ nvarchar BusinessName
+ nvarchar ApprovedById FK
+}
+ProviderApplicationEvents {
+ bigint Id PK
+ nvarchar UserId FK
+ nvarchar Type
+}
+AspNetUserPasskeys {
+ varbinary CredentialId PK
+ nvarchar UserId FK
+}
+UserSettings {
+ bigint Id PK
+ nvarchar UserId FK
+ nvarchar Key
+ nvarchar Kind
+}
+AspNetRoles {
+ nvarchar Id PK
+ nvarchar Name
+}
+AspNetUserRoles {
+ nvarchar UserId PK,FK
+ nvarchar RoleId PK,FK
+}
+AspNetUserClaims {
+ int Id PK
+ nvarchar UserId FK
+}
+AspNetUserLogins {
+ nvarchar LoginProvider PK
+ nvarchar ProviderKey PK
+ nvarchar UserId FK
+}
+AspNetUserTokens {
+ nvarchar UserId PK,FK
+ nvarchar LoginProvider PK
+ nvarchar Name PK
+}
+AspNetRoleClaims {
+ int Id PK
+ nvarchar RoleId FK
+}
+

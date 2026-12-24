@@ -1,0 +1,28 @@
+sequenceDiagram
+autonumber
+actor C as Customer
+participant P as Checkout page
+participant O as OrdersApi<br/>Controller
+participant S as OrderService
+participant D as SQL Server
+participant N as NotificationService
+C->>P: Place order
+P->>O: POST /Customer/api/orders with requestId
+O->>S: CreateAsync(customer, input)
+S->>D: Begin serializable transaction, sp_getapplock
+S->>D: Look for the same requestId
+alt Order already saved
+ S-->>O: Existing order, AlreadySaved = true
+else New order
+ S->>D: Read products, prices and stock
+ alt Price changed or not enough stock
+  S-->>O: Refused with a message
+ else Valid
+  S->>D: Reduce stock, save order, items and fulfilments
+  S->>N: NotifyAsync for customer, shops and admins
+  S->>D: Commit
+  S-->>O: Order in Pending status
+ end
+end
+O-->>P: JSON result
+P-->>C: Confirmation page or error message

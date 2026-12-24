@@ -1,0 +1,14 @@
+flowchart LR
+A([Administrator signs in]) --> B[Dashboard]
+B --> C{"Provider<br/>decision"}
+B --> D["Orders"]
+B --> E["Pending reviews"]
+B --> F["Messages and<br/>complaints"]
+B --> G["Customers"]
+C -- Approve --> C2["Provider can sell<br/>or offer services"]
+C -- Reject --> C3["Provider sees<br/>the reason"]
+D --> D1["Confirm cash<br/>after delivery"]
+E --> E1["Publish, or reject<br/>with reason"]
+F --> F1["Answer and<br/>update status"]
+G --> G1["Suspend or<br/>reactivate"]
+C2 & C3 & D1 & E1 & G1 --> N[("Notifications and audit log")]

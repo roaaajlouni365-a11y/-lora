@@ -1,0 +1,6 @@
+flowchart TB
+A([Customer]) --> B[Build Your Package] --> C["Choose from Cake, Flowers,<br/>Chocolate and Gifts"] --> D{"Product has<br/>options?"}
+D -- Yes --> E[Choose an available option] --> F
+D -- No --> F["Package summary<br/>current prices"] --> G{"At least two<br/>categories?"}
+G -- No --> C
+G -- Yes --> I["Optional gift message, add to cart<br/>items share one package id"] --> J["Server checks price, stock and shop"] --> K([Checkout])

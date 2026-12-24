@@ -1,0 +1,26 @@
+sequenceDiagram
+autonumber
+actor C as Customer
+participant W as Assistant panel
+participant A as Assistant<br/>ToolsApi<br/>Controller
+participant S as Elora<br/>Assistant<br/>Service
+participant T as Assistant<br/>Tool<br/>Service
+participant M as AiService and Ollama
+participant D as SQL Server
+C->>W: Type a question
+W->>A: POST /Customer/api/ai/assistant/chat
+A->>S: ChatAsync(user, input)
+S->>S: Check role, length, language and request limit
+alt Policy or how-to question
+ S->>S: Find a cited answer in the site knowledge
+else Product, order or booking question
+ S->>T: Choose a read-only tool by rules
+ opt Rules are not enough
+  T->>M: Ask the model to choose one allowed tool
+  M-->>T: Structured JSON, validated
+ end
+ T->>D: Query live data, own orders only
+ D-->>T: Verified rows
+end
+S-->>W: Reply, source label, links and suggestions
+W-->>C: Answer with View and Add to Cart buttons

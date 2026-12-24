@@ -1,0 +1,15 @@
+stateDiagram-v2
+direction TB
+IP : In Progress
+[*] --> Pending
+Pending --> Pending : offer sent or declined
+Pending --> Confirmed : customer accepts offer
+Pending --> Rejected
+Pending --> Cancelled
+Confirmed --> IP
+Confirmed --> Completed
+Confirmed --> Cancelled
+IP --> Completed
+Rejected --> [*]
+Cancelled --> [*]
+Completed --> [*]

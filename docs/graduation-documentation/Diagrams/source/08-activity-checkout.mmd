@@ -1,0 +1,11 @@
+flowchart TB
+S((" ")):::dot --> A1["Check customer account<br/>and delivery details"] --> B{"Valid?"}
+B -- No --> X["Return a clear message,<br/>nothing is saved"]
+B -- Yes --> C["Start serializable transaction,<br/>lock this customer's checkout"] --> D{"Request id<br/>already used?"}
+D -- Yes --> Y["Return the<br/>existing order"]
+D -- No --> E1["Check every item:<br/>visible, same price, enough stock"] --> F{"All valid?"}
+F -- "No, roll back" --> X
+F -- Yes --> G["Reserve stock, write inventory movements,<br/>create one fulfilment per shop"] --> K["Add 3 JD delivery, save order, clear cart,<br/>notify and write audit log, commit"] --> Z(((" "))):::dot
+X --> Z
+Y --> Z
+classDef dot fill:#4B0000,stroke:#4B0000

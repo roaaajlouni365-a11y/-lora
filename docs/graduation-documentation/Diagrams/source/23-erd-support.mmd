@@ -1,0 +1,48 @@
+erDiagram
+direction TB
+AspNetUsers ||--o{ MessageThreads : ""
+AspNetUsers |o--o{ MessageThreads : ""
+MessageThreads ||--o{ ThreadMessages : ""
+AspNetUsers ||--o{ ThreadMessages : ""
+AspNetUsers |o--o{ SupportTickets : ""
+AspNetUsers |o--o{ ContactMessages : ""
+AspNetUsers |o--o{ Complaints : ""
+AspNetUsers |o--o{ Complaints : ""
+MessageThreads {
+ bigint Id PK
+ nvarchar Kind
+ nvarchar RequesterId FK
+ nvarchar ShopOwnerId FK
+ nvarchar Subject
+}
+ThreadMessages {
+ bigint Id PK
+ bigint ThreadId FK
+ nvarchar SenderId FK
+ nvarchar Body
+}
+SupportTickets {
+ bigint Id PK
+ nvarchar RequesterId FK
+ nvarchar Name
+ nvarchar Email
+ nvarchar Subject
+ nvarchar Status
+}
+ContactMessages {
+ bigint Id PK
+ nvarchar UserId FK
+ nvarchar FullName
+ nvarchar Email
+ nvarchar Status
+ nvarchar Subject
+}
+Complaints {
+ bigint Id PK
+ nvarchar CustomerId FK
+ nvarchar Type
+ nvarchar ProviderId FK
+ nvarchar Subject
+ nvarchar Status
+}
+

@@ -1,0 +1,72 @@
+erDiagram
+direction TB
+Orders ||--o{ OrderFulfillments : ""
+Orders ||--o{ OrderItems : ""
+OrderFulfillments ||--o{ OrderItems : ""
+Products ||--o{ OrderItems : ""
+Orders ||--o{ OrderStatusHistory : ""
+OrderFulfillments |o--o{ OrderStatusHistory : ""
+Orders |o--o{ Payments : ""
+PaymentMethods |o--o{ Payments : ""
+Orders |o--o{ ReturnRequests : ""
+Orders |o--o{ ReviewPromptDismissals : ""
+Products |o--o{ ReviewPromptDismissals : ""
+Orders {
+ bigint Id PK
+ nvarchar OrderNumber UK
+ nvarchar RequestId
+ nvarchar CustomerId FK
+ nvarchar Status
+ decimal Total
+}
+OrderFulfillments {
+ bigint Id PK
+ bigint OrderId FK
+ nvarchar ShopOwnerId FK
+ nvarchar Status
+}
+OrderItems {
+ bigint Id PK
+ bigint OrderId FK
+ bigint FulfillmentId FK
+ int ProductId FK
+ int VariantId FK
+ decimal UnitPrice
+ int Quantity
+}
+OrderStatusHistory {
+ bigint Id PK
+ bigint OrderId FK
+ bigint FulfillmentId FK
+ nvarchar Status
+}
+Payments {
+ bigint Id PK
+ nvarchar PayerUserId FK
+ bigint OrderId FK
+ bigint BookingId FK
+ bigint ProviderSubscriptionId FK
+ bigint CustomerSubscriptionId FK
+ bigint PaymentMethodId FK
+ decimal Amount
+ nvarchar Status
+}
+PaymentMethods {
+ bigint Id PK
+ nvarchar CustomerId FK
+}
+ReturnRequests {
+ bigint Id PK
+ bigint OrderId FK
+ nvarchar ShopOwnerId FK
+ nvarchar CustomerId FK
+ nvarchar Type
+ nvarchar Status
+}
+ReviewPromptDismissals {
+ bigint Id PK
+ nvarchar CustomerId FK
+ bigint OrderId FK
+ int ProductId FK
+}
+

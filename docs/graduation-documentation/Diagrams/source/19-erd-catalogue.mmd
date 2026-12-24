@@ -1,0 +1,66 @@
+erDiagram
+direction TB
+AspNetUsers ||--o{ Products : ""
+Categories ||--o{ Products : ""
+Products ||--o{ ProductVariants : ""
+Products ||--o{ ProductImages : ""
+Products ||--o{ ProductEmbeddings : ""
+Products ||--o{ InventoryMovements : ""
+ProductVariants |o--o{ InventoryMovements : ""
+AspNetUsers ||--o{ InventoryMovements : ""
+AspNetUsers ||--o{ WishlistItems : ""
+Products ||--o{ WishlistItems : ""
+AspNetUsers ||--o{ CartItems : ""
+Products ||--o{ CartItems : ""
+ProductVariants |o--o{ CartItems : ""
+Categories {
+ int Id PK
+ nvarchar Name UK
+}
+Products {
+ int Id PK
+ nvarchar ShopOwnerId FK
+ int CategoryId FK
+ nvarchar Name
+ decimal Price
+ int StockQuantity
+ nvarchar Status
+}
+ProductVariants {
+ int Id PK
+ int ProductId FK
+ nvarchar Name
+ decimal Price
+ int StockQuantity
+}
+ProductImages {
+ int Id PK
+ int ProductId FK
+}
+ProductEmbeddings {
+ int Id PK
+ int ProductId FK
+ nvarchar Model
+}
+InventoryMovements {
+ bigint Id PK
+ int ProductId FK
+ int VariantId FK
+ nvarchar ActorUserId FK
+ bigint OrderId FK
+ int QuantityDelta
+}
+WishlistItems {
+ bigint Id PK
+ nvarchar CustomerId FK
+ int ProductId FK
+ int Quantity
+}
+CartItems {
+ bigint Id PK
+ nvarchar CustomerId FK
+ int ProductId FK
+ int VariantId FK
+ int Quantity
+}
+

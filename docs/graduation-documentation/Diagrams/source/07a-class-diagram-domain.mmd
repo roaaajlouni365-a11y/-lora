@@ -1,0 +1,53 @@
+classDiagram
+direction TB
+class ApplicationUser {
+ +string Id
+ +string AppRole
+ +string AccountApprovalStatus
+ +string AccountAccessStatus
+}
+class ProviderProfile {
+ +string ProviderType
+ +string BusinessName
+ +bool AcceptBookings
+}
+class Product {
+ +string Name
+ +decimal Price
+ +int StockQuantity
+ +string Status
+}
+class Order {
+ +string OrderNumber
+ +string RequestId
+ +string Status
+ +decimal Total
+}
+class OrderFulfillment {
+ +string StoreName
+ +string Status
+}
+class OrderItem {
+ +string ProductName
+ +decimal UnitPrice
+ +int Quantity
+}
+class CoordinatorService {
+ +string Name
+ +int DurationMinutes
+}
+class Booking {
+ +string BookingNumber
+ +DateTime StartAt
+ +string Status
+ +decimal Price
+}
+ApplicationUser "1" -- "0..1" ProviderProfile
+ApplicationUser "1" -- "0..*" Product : owns
+ApplicationUser "1" -- "0..*" Order : places
+Order "1" *-- "1..*" OrderFulfillment
+Order "1" *-- "1..*" OrderItem
+OrderFulfillment "1" -- "1..*" OrderItem
+Product "1" -- "0..*" OrderItem
+CoordinatorService "1" -- "0..*" Booking
+ApplicationUser "1" -- "0..*" Booking : requests

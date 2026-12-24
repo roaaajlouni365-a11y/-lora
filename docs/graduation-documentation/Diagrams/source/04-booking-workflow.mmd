@@ -1,0 +1,11 @@
+flowchart TB
+A(["Open coordinator profile"]):::c --> B["Choose service, date and time,<br/>then send the request"]:::c --> C["Check subscription, open hours,<br/>free slot and capacity"]:::s --> D{"Valid?"}:::s
+D -- No --> X["Clear message,<br/>nothing saved"]:::s
+D -- Yes --> P["Save as Pending"]:::s --> F{"Can do it?"}:::k
+F -- No --> R["Reject<br/>with reason"]:::k
+F -- Yes --> G["Send price<br/>and terms"]:::k --> H{"Accept?"}:::c
+H -- "No, new offer" --> F
+H -- Yes --> I["Check the slot again,<br/>status Confirmed"]:::s --> J["Start and complete<br/>the service"]:::k --> K(["Write a review"]):::c
+classDef c fill:#F6E9E5,stroke:#A65B60
+classDef s fill:#FFFCF9,stroke:#C9A46A
+classDef k fill:#E5D5CE,stroke:#700B12
