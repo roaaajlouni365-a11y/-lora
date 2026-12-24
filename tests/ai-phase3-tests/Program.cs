@@ -82,7 +82,7 @@ async Task Unit()
     {
         var o = sp.GetRequiredService<IOptions<AiOptions>>().Value;
         Check(o.BaseUrl == "http://localhost:11434" && o.Model == "gemma3:4b", "defaults from appsettings: endpoint and gemma3:4b");
-        Check(o.TimeoutSeconds == 120 && o.ContextLength == null && o.Temperature == 0.3 && o.MaxOutputTokens == 1536, "timeout, context (Ollama default), temperature, output tokens unchanged from Phase 2");
+        Check(o.TimeoutSeconds == 120 && o.ContextLength == 8192 && o.Temperature == 0.3 && o.MaxOutputTokens == 1536, "timeout, 8192-token context, temperature and output tokens come from appsettings");
         Check(o.MaxConcurrentRequests == 1 && o.QueueTimeoutSeconds == 90 && o.MaxInvalidOutputRetries == 1 && o.MaxTransientRetries == 1, "concurrency and retry policy configured");
         Check(o.FeatureEnabled(AiFeatures.GiftRecommendation) && o.Feature(AiFeatures.GiftRecommendation).AllowFallback && o.Feature(AiFeatures.GiftRecommendation).RequestsPerWindow == 8, "Gift feature enablement, fallback and rate limit configured");
         sp.GetRequiredService<Microsoft.Extensions.Options.IStartupValidator>().Validate();
@@ -161,7 +161,7 @@ async Task Unit()
     var (r1, f1, sp1) = await Run(new Fake(Fake.Ok("{\"answer\":\"hi\"}")));
     Check(r1.Success && r1.Value == "hi" && r1.Model == "gemma3:4b" && r1.Attempts == 1 && r1.PromptTokens == 42 && r1.OutputTokens == 7 && r1.PromptVersion == "phase3-probe/1", "success returns value, model, prompt version and token counts");
     var body = JsonNode.Parse(f1.Bodies.Single())!;
-    Check(body["stream"]!.GetValue<bool>() == false && body["format"] is JsonObject && body["options"]!["temperature"]!.GetValue<double>() == 0.3 && body["options"]!["num_predict"]!.GetValue<int>() == 1536 && body["options"]!["num_ctx"] == null, "request carries schema, configured temperature/output limit, no context override");
+    Check(body["stream"]!.GetValue<bool>() == false && body["format"] is JsonObject && body["options"]!["temperature"]!.GetValue<double>() == 0.3 && body["options"]!["num_predict"]!.GetValue<int>() == 1536 && body["options"]!["num_ctx"]!.GetValue<int>() == 8192, "request carries schema and configured temperature, output limit and context length");
     Check(sp1.GetRequiredService<AiMetrics>().Snapshot()["Phase3Probe"].ToString()!.Contains("Successes = 1"), "metrics record the success");
     var (rc, fc, _) = await Run(new Fake(Fake.Ok("{\"answer\":\"hi\"}")), new() { ["Ai:ContextLength"] = "4096", ["Ai:Features:Phase3Probe:Temperature"] = "0", ["Ai:Features:Phase3Probe:MaxOutputTokens"] = "64" });
     var bodyC = JsonNode.Parse(fc.Bodies.Single())!["options"]!;

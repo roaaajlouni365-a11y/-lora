@@ -10,16 +10,18 @@ function listings(isService){
     products:()=>[{id:'gift',category:'Gifts',owner:'approved'},{id:'cake',category:'Cakes',owner:'approved'},{id:'hidden',category:'Flowers',owner:'approved',hidden:true},{id:'inactive-shop',category:'Chocolate',owner:'inactive'}],
     shops:()=>[{id:'approved'}],ownerFor:p=>({id:p.owner}),
     coordinators:()=>[{id:'public-coordinator',canonicalOwnerId:'coordinator',businessName:'Fixture business'}],
-    services:()=>[{id:'photo',coordinatorId:'coordinator',category:'Photography'},{id:'workshop',coordinatorId:'coordinator',category:'Handmade workshop'},{id:'venue',coordinatorId:'coordinator',category:'Venue'},{id:'planning',coordinatorId:'coordinator',category:'Event planning'},{id:'unapproved',coordinatorId:'other',category:'Photography'}]
+    catalogueVisible:p=>!p.hidden,
+    // The marketplace applies provider approval itself when asked for the public list.
+    services:publicView=>[{id:'photo',coordinatorId:'coordinator',category:'Photography'},{id:'workshop',coordinatorId:'coordinator',category:'Handmade workshop'},{id:'venue',coordinatorId:'coordinator',category:'Venue'},{id:'planning',coordinatorId:'coordinator',category:'Event planning'},{id:'hidden-service',coordinatorId:'coordinator',category:'Photography',hidden:true},{id:'unapproved',coordinatorId:'other',category:'Photography'}].filter(s=>publicView!==true||s.coordinatorId==='coordinator')
   };
-  return JSON.parse(JSON.stringify(vm.runInNewContext(catalogue+';catalogue();',{M,isService,visible:p=>!p.hidden})));
+  return JSON.parse(JSON.stringify(vm.runInNewContext(catalogue+';catalogue();',{M,window:{},isService,visible:p=>!p.hidden})));
 }
 test('Shop contains only visible physical products from available shops',()=>{
   assert.deepEqual(listings(false).map(x=>x.id),['gift','cake']);
 });
 test('Services contains approved coordinator listings only and preserves service identity',()=>{
   const rows=listings(true);assert.deepEqual(rows.map(x=>x.category),['Photography','Activities','Venues','Events']);
-  assert.ok(rows.every(x=>x.kind==='service'&&x.coordinatorId==='public-coordinator'));
+  assert.ok(rows.every(x=>x.kind==='service'&&x.coordinatorId==='coordinator'));
 });
 test('Search, category and scroll preferences are isolated between shop and services',()=>{
   assert.ok(source.includes("const preferenceKey='eb.ui.marketplace.'+(isService?'services':'shop')"));
@@ -37,6 +39,8 @@ test('Both catalogue routes share the original layout with separate category set
 test('Legacy service links preserve query parameters and resolve to the services page',async()=>{
   for(const page of ['customer-category-products','customer-categories']){
     const r=await fetch('http://localhost:5050/Customer/customer.html/'+page+'.html?category=Photography&from=home-inspiration',{redirect:'manual'});
-    assert.equal(r.status,302);assert.equal(r.headers.get('location'),'/Customer/customer.html/customer-services.html?category=Photography&from=home-inspiration');
+    assert.equal(r.status,302);assert.equal(r.headers.get('location'),'/Customer/'+page+'?category=Photography&from=home-inspiration');
+    const next=await fetch('http://localhost:5050'+r.headers.get('location'),{redirect:'manual'});
+    assert.equal(next.status,302);assert.equal(next.headers.get('location'),'/Customer/customer-services?category=Photography&from=home-inspiration');
   }
 });

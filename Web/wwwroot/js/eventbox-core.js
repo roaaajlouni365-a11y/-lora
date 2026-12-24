@@ -583,7 +583,10 @@ document.addEventListener('click',function(e){const button=e.target.closest('.na
     function close(){if(!layer.classList.contains('is-open')||closing)return;closing=true;frame.src='about:blank';}
     // Returning to the list already behind the product editor closes the dialog.
     // Never load a second copy of that list into its iframe.
-    function returnsToOwnerList(target){return /\/shopowner-(products|services)\.html$/i.test(((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname))&&target.origin===location.origin&&target.pathname===((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname);}
+    // Pages are reachable as /shopOwner/shopowner-products and as the older
+    // /shopOwner/shopowner.html/shopowner-products.html, so compare page names.
+    function ownerListName(path){const match=/\/(shopowner-(?:products|services))(?:\.html)?\/?$/i.exec(path);return match?match[1].toLowerCase():null;}
+    function returnsToOwnerList(target){const current=ownerListName((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname);return !!current&&target.origin===location.origin&&ownerListName(target.pathname)===current;}
     function open(url,link){trail=[];backButton.hidden=true;opener=link;storageChanged=false;title.textContent=(link?.textContent||'').trim()||'Event Box';frame.src=popupUrl(url);layer.classList.add('is-open');document.body.classList.add('eb-dialog-open');closeButton.focus();}
     openTopLevelPopup=open;
     closeButton.addEventListener('click',close);backButton.addEventListener('click',()=>{if(trail.length<2)return;trail.pop();const previous=trail.pop();backButton.hidden=true;frame.src=previous;});layer.addEventListener('click',e=>{if(e.target===layer)close();});document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});window.addEventListener('storage',()=>{if(layer.classList.contains('is-open'))storageChanged=true;});

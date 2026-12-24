@@ -41,7 +41,10 @@ var jsonOut = new JsonSerializerOptions { Encoder = System.Text.Encodings.Web.Ja
 
 ServiceProvider Provider(Dictionary<string, string?>? overrides = null, IAiModelClient? fake = null)
 {
-    var config = new ConfigurationBuilder().AddConfiguration(appConfig).AddInMemoryCollection(overrides ?? []).Build();
+    var builder = new ConfigurationBuilder().AddConfiguration(appConfig);
+    // Unit fixtures speak the Ollama format, whichever provider this computer is set up to use.
+    if (mode == "unit") builder.AddInMemoryCollection(new Dictionary<string, string?> { ["Ai:Provider"] = "Ollama", ["Ai:Model"] = "gemma3:4b", ["Ai:BaseUrl"] = "http://localhost:11434" });
+    var config = builder.AddInMemoryCollection(overrides ?? []).Build();
     var services = new ServiceCollection();
     services.AddSingleton<IConfiguration>(config);
     services.AddLogging(b => b.SetMinimumLevel(LogLevel.Information).AddProvider(new CaptureProvider(logs)));

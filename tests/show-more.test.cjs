@@ -18,7 +18,7 @@ function setup({arabic=false,rows=0}={}){
   const list=new Element();list.id='inventoryGrid';for(let n=0;n<rows;n++)list.append(new Element());
   const callbacks={},observers=[];
   const document={readyState:'loading',documentElement:{lang:arabic?'ar':'en'},head:new Element('head'),body:new Element('body'),createElement:t=>new Element(t),querySelectorAll:()=>rows&&list.isConnected?[list]:[],addEventListener:(k,fn)=>callbacks[k]=fn};
-  const window={};vm.runInNewContext(fs.readFileSync('Web/wwwroot/Share/elora-show-more.js','utf8'),{window,document,localStorage:{getItem:()=>null},location:{pathname:'/ShopOwner/shopowner.html/shopowner-inventory.html'},MutationObserver:class{constructor(fn){observers.push(fn)}observe(){}},requestAnimationFrame:fn=>fn()});
+  const location={pathname:'/ShopOwner/shopowner.html/shopowner-inventory.html'},window={location};vm.runInNewContext(fs.readFileSync('Web/wwwroot/Share/elora-show-more.js','utf8'),{window,document,localStorage:{getItem:()=>null},location,MutationObserver:class{constructor(fn){observers.push(fn)}observe(){}},requestAnimationFrame:fn=>fn()});
   return {window,document,list,callbacks,observers};
 }
 test('Show more retains original items and their listeners across three cumulative batches',()=>{
