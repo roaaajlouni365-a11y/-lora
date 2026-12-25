@@ -45,7 +45,7 @@ export function createKit({walnut,marble}){
   hydrangea:[0xeaddca,0xdcbcb2].map(c=>std(c,.85,{side:T.DoubleSide,vertexColors:true,emissive:c,emissiveIntensity:.26})),
   cocoa:[[0x2c130c,.36],[0x6f3a22,.4],[0xf0d5ab,.46],[0x4a2013,.38]].map(([c,r])=>phys(c,r,{clearcoat:.14,clearcoatRoughness:.35,bumpMap:paperGrain,bumpScale:.3})),
   plush:std(0xffffff,1,{side:T.DoubleSide,vertexColors:true}),
-  glass:phys(0xf5f7f6,.06,{transparent:true,opacity:.1,depthWrite:false,clearcoat:1,envMapIntensity:2.4,side:T.DoubleSide}),
+  glass:phys(0xf5f7f6,.06,{transparent:true,opacity:.1,depthWrite:false,clearcoat:1,envMapIntensity:1.4,side:T.DoubleSide}),
   amberGlass:phys(0x74452a,.08,{transparent:true,opacity:.6,depthWrite:false,clearcoat:1,envMapIntensity:2.2,side:T.DoubleSide}),
   film:phys(0xf7f4ee,.14,{transparent:true,opacity:.12,depthWrite:false,envMapIntensity:2.2,side:T.DoubleSide}),
   led:new T.MeshBasicMaterial({color:0xfff1dc,toneMapped:false}),
@@ -93,8 +93,8 @@ export function createKit({walnut,marble}){
  const rimLight=`
   float rim=pow(1.-abs(dot(normal,normalize(vViewPosition))),2.6);
   float glint=pow(max(0.,dot(normal,normalize(vec3(-.54,.16,.83)))),165.);
-  diffuseColor.a=min(.9,diffuseColor.a+.42*rim+.4*glint);
-  outgoingLight+=vec3(1.,.95,.88)*(rim*.4+glint*1.3);
+  diffuseColor.a=pow(min(.9,diffuseColor.a+.3*rim+.4*glint),1.45);
+  outgoingLight+=vec3(1.,.95,.88)*(rim*.2+glint*1.3);
   #include <opaque_fragment>`;
  const lit=new WeakSet();
  function illuminate(mat){

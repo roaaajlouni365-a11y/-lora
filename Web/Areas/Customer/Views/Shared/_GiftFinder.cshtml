@@ -1,0 +1,77 @@
+@* The dragonfly line and the three-step gift finder. Styles: gift-finder.css, behaviour: gift-finder.js. *@
+<div class="gfx">
+<section class="aq notranslate" translate="no">
+<p class="aq-read" data-ar="منك الحب والمشاعر، والباقي على إيلورا.">You bring the love. Élora does the rest.</p>
+<svg class="aq-art" viewBox="80 170 1040 345" aria-hidden="true" focusable="false">
+<defs>
+<path id="aq-first" d="M108 312C190 212 360 202 482 306"/><path id="aq-second" d="M762 408C900 436 1012 366 1090 212"/>
+<linearGradient id="aq-w1" x1="0" y1="1" x2=".5" y2="0"><stop stop-color="#700b12"/><stop offset=".5" stop-color="#b0605a"/><stop offset="1" stop-color="#e2c49a"/></linearGradient>
+<linearGradient id="aq-w2" x1=".6" y1="0" x2="0" y2="1"><stop stop-color="#8a1d22"/><stop offset=".55" stop-color="#c98b78"/><stop offset="1" stop-color="#ead2ac"/></linearGradient>
+</defs>
+<g class="aq-lines"><text><textPath href="#aq-first" startOffset="50%" text-anchor="middle">You bring the love</textPath></text><text><textPath href="#aq-second" startOffset="50%" text-anchor="middle">Élora does the rest</textPath></text></g>
+<g class="aq-fly"><g class="aq-drift">
+<g class="aq-up"><path class="aq-wing" d="M545 328C552 280 572 214 593 194C608 226 604 276 556 332Z"/><path class="aq-vein" d="M551 322C564 286 578 244 591 210M563 288L556 268M572 262L584 252M577 246L571 232"/></g>
+<g class="aq-up aq-late"><path class="aq-wing" d="M558 335C582 292 602 236 625 216C642 250 632 296 572 342Z"/><path class="aq-vein" d="M565 334C588 304 608 264 623 230M583 309L582 288M594 292L612 284M604 274L603 256M612 258L626 250"/></g>
+<g class="aq-down"><path class="aq-wing" d="M531 343C500 378 444 428 434 457C472 466 520 436 541 350Z"/><path class="aq-vein" d="M532 350C508 392 474 432 442 454M512 384L492 390M499 402L502 424M483 422L466 426"/></g>
+<g class="aq-down aq-late"><path class="aq-wing" d="M543 348C520 398 488 458 480 491C524 488 570 436 559 350Z"/><path class="aq-vein" d="M549 354C542 404 520 452 488 484M544 388L526 402M537 416L551 424M526 440L508 446"/></g>
+<path class="aq-tail" d="M566 349C606 371 648 389 690 392"/><path class="aq-bands" d="M566 349C606 371 648 389 690 392"/><path class="aq-tip" d="M676 385C700 384 722 385 726 393C723 402 697 404 676 398Z"/>
+<ellipse class="aq-body" cx="546" cy="336" rx="24" ry="13.500" transform="rotate(22 546 336)"/><path class="aq-marks" d="M534 328L542 338L538 346M550 330L552 342L562 346"/>
+<circle class="aq-eye" cx="529" cy="315" r="6.500"/><circle class="aq-eye" cx="518" cy="328" r="6.500"/>
+</g></g>
+</svg>
+</section>
+
+<section class="gf notranslate" id="gift-finder" translate="no" aria-labelledby="gf-title">
+<h2 id="gf-title"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 20h34v21a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3zM4 13h40v7H4zM24 13v31M24 13C17 13 12 10 14 6s9-1 10 7c1-8 8-11 10-7s-3 7-10 7"/></svg><span data-ar="مساعد اختيار الهدية">The Gift Finder</span></h2>
+<form class="gf-card" novalidate>
+<p class="gf-count" data-ar="الخطوة ١ من ٣">Step 1 of 3</p>
+<div class="gf-step">
+<h3 tabindex="-1" data-ar="لمن هذه الهدية؟">Who are you getting a gift for?</h3>
+<label for="gf-who" data-ar="ما صلتك بهذا الشخص؟">Enter your relationship with the person</label>
+<input id="gf-who" list="gf-who-list" maxlength="40" autocomplete="off" placeholder="Mother, friend, brother etc." data-ar-placeholder="أمي، صديقتي، أخي…" aria-describedby="gf-who-error">
+<datalist id="gf-who-list"></datalist>
+<p class="gf-error" id="gf-who-error" role="alert"></p>
+<h3 data-ar="وكم عمره؟">And how old are they?</h3>
+<label for="gf-age" data-ar="اختر الفئة العمرية">Select their age</label>
+<select id="gf-age"><option value="Not Sure" data-ar="لست متأكدًا">Not sure</option><option value="Under 12" data-ar="أقل من ١٢">Under 12</option><option value="12–17" data-ar="١٢–١٧">12–17</option><option value="18–25" data-ar="١٨–٢٥">18–25</option><option value="26–35" data-ar="٢٦–٣٥">26–35</option><option value="36–50" data-ar="٣٦–٥٠">36–50</option><option value="51+" data-ar="٥١ فأكثر">51+</option></select>
+</div>
+<div class="gf-step" hidden>
+<h3 tabindex="-1" data-ar="ما المناسبة؟">What is the occasion?</h3>
+<label for="gf-occasion" data-ar="اكتب المناسبة">Enter the occasion</label>
+<input id="gf-occasion" list="gf-occasion-list" maxlength="40" autocomplete="off" placeholder="Birthday, anniversary, wedding etc." data-ar-placeholder="عيد ميلاد، تخرج، زفاف…" aria-describedby="gf-occasion-error">
+<datalist id="gf-occasion-list"></datalist>
+<p class="gf-error" id="gf-occasion-error" role="alert"></p>
+<h3 id="gf-into" data-ar="ما اهتماماته؟">What are they into?</h3>
+<p class="gf-hint" data-ar="اختر كل ما ينطبق">Select as many of their interests as you like</p>
+<div class="gf-chips" role="group" aria-labelledby="gf-into">
+<button type="button" aria-pressed="false" data-value="Flowers" data-ar="الزهور">Flowers</button>
+<button type="button" aria-pressed="false" data-value="Chocolate" data-ar="الشوكولاتة">Chocolate</button>
+<button type="button" aria-pressed="false" data-value="Reading" data-ar="القراءة">Reading</button>
+<button type="button" aria-pressed="false" data-value="Coffee" data-ar="القهوة">Coffee</button>
+<button type="button" aria-pressed="false" data-value="Art" data-ar="الفن">Art</button>
+<button type="button" aria-pressed="false" data-value="Music" data-ar="الموسيقى">Music</button>
+<button type="button" aria-pressed="false" data-value="Cooking" data-ar="الطبخ">Cooking</button>
+<button type="button" aria-pressed="false" data-value="Jewelry" data-ar="المجوهرات">Jewelry</button>
+<button type="button" aria-pressed="false" data-value="Fashion" data-ar="الأزياء">Fashion</button>
+<button type="button" aria-pressed="false" data-value="Sports" data-ar="الرياضة">Sports</button>
+<button type="button" aria-pressed="false" data-value="Travel" data-ar="السفر">Travel</button>
+<button type="button" aria-pressed="false" data-value="Home decor" data-ar="ديكور المنزل">Home decor</button>
+<button type="button" aria-pressed="false" data-value="Gaming" data-ar="الألعاب الإلكترونية">Gaming</button>
+<button type="button" aria-pressed="false" data-value="Technology" data-ar="التكنولوجيا">Technology</button>
+</div>
+<label for="gf-more" data-ar="اهتمامات أخرى؟">Anything else?</label>
+<input id="gf-more" maxlength="160" autocomplete="off" placeholder="Some of their other interests" data-ar-placeholder="مثال: الزراعة، التصوير" aria-describedby="gf-more-error">
+<p class="gf-error" id="gf-more-error" role="alert"></p>
+</div>
+<div class="gf-step" hidden>
+<h3 tabindex="-1" data-ar="ما ميزانيتك؟">What is your budget?</h3>
+<label for="gf-budget" data-ar="كم تودّ أن تنفق؟ (بالدينار الأردني)">Enter how much you want to spend (JD)</label>
+<input id="gf-budget" type="number" inputmode="decimal" min="1" max="5000" step="1" placeholder="40" aria-describedby="gf-budget-error gf-guest">
+<p class="gf-error" id="gf-budget-error" role="alert"></p>
+<p class="gf-hint" id="gf-guest" hidden data-ar="ستسجّل الدخول لعرض الهدايا، وتبقى إجاباتك محفوظة.">You'll sign in to see your gifts. Your answers stay saved.</p>
+</div>
+<p class="gf-status" role="status"></p>
+<div class="gf-actions"><button type="button" class="gf-back" hidden><i class="gf-arrow" aria-hidden="true"></i><span data-ar="رجوع">Back</span></button><button type="submit" class="gf-next"><span>Next</span><i class="gf-arrow" aria-hidden="true"></i></button></div>
+</form>
+</section>
+</div>

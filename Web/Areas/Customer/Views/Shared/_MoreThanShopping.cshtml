@@ -1,0 +1,57 @@
+@* How It Works, last section: four helpers on one side, the chosen one shown on the other. *@
+@{
+    const string Star = "M0-15C2-4 4-2 15 0 4 2 2 4 0 15-2 4-4 2-15 0-4-2-2-4 0-15Z";
+    const string Heart = "M0 13C-20-1-13-15-5-13-2-12 0-8 0-7 0-8 2-12 5-13 13-15 20-1 0 13Z";
+}
+<section class="ms" id="moreThanShopping" aria-labelledby="moreTitle">
+<div class="ms-head"><h2 id="moreTitle" data-ar="أكثر من مجرد تسوّق">More Than Shopping</h2></div>
+<div class="ms-grid">
+<div class="ms-list">
+<button type="button" class="ms-tab" id="msTab1" aria-controls="msPanel1"><span class="ms-no notranslate" translate="no" aria-hidden="true">01</span><span data-ar="مساعد الهدايا">Gift Assistant</span></button>
+<button type="button" class="ms-tab" id="msTab2" aria-controls="msPanel2"><span class="ms-no notranslate" translate="no" aria-hidden="true">02</span><span data-ar="تذكيرات ذكية">Smart Reminders</span></button>
+<button type="button" class="ms-tab" id="msTab3" aria-controls="msPanel3"><span class="ms-no notranslate" translate="no" aria-hidden="true">03</span><span data-ar="إدارة المستلمين">Manage Recipients</span></button>
+<button type="button" class="ms-tab" id="msTab4" aria-controls="msPanel4"><span class="ms-no notranslate" translate="no" aria-hidden="true">04</span><span data-ar="تتبّع الطلب">Order Tracking</span></button>
+</div>
+<div class="ms-panels">
+
+<article class="ms-panel" id="msPanel1" aria-labelledby="msTab1">
+<div class="ms-art" aria-hidden="true"><svg class="ms-ring" viewBox="0 0 600 600" focusable="false"><circle class="ms-disc" cx="300" cy="300" r="250"/><circle class="ms-dial" cx="300" cy="300" r="284" pathLength="720"/></svg><svg class="ms-pic" viewBox="119 12 252 305" focusable="false"><use href="#hgGift"/></svg></div>
+<div class="ms-cap"><div><h3 data-ar="مساعد الهدايا">Gift Assistant</h3><p data-ar="احكيلنا عن المناسبة وميزانيتك، وخذ أفكار هدايا بتناسبك.">Tell us the occasion and your budget, and get gift ideas that fit.</p></div><a href="/Customer/customer-ai-recommendation" data-ar="اسأل مساعد الهدايا الذكي">Ask the AI gift assistant</a></div>
+</article>
+
+<article class="ms-panel" id="msPanel2" aria-labelledby="msTab2">
+<div class="ms-art" aria-hidden="true"><svg class="ms-ring" viewBox="0 0 600 600" focusable="false"><circle class="ms-disc" cx="300" cy="300" r="250"/><circle class="ms-dial" cx="300" cy="300" r="284" pathLength="720"/></svg><svg class="ms-pic" viewBox="13 45 284 213" focusable="false">
+<path class="bx" d="M44 66 238 61 243 241 41 246Z"/><path class="sd" d="M44 66 238 61 239 104 43 108Z"/>
+<path class="bx" d="M84 48c-6 0-7 6-7 18s2 19 7 19 7-7 7-19-1-18-7-18ZM141 46c-6 0-7 6-7 18s2 19 7 19 7-7 7-19-1-18-7-18ZM198 45c-6 0-7 6-7 18s2 19 7 19 7-7 7-19-1-18-7-18Z"/>
+<path class="ln" d="M70 134h15M113 133h15M156 132h15M199 131h15M70 172h15M199 169h15M70 211h15M113 210h15M156 209h15"/>
+<path class="ln" d="M143 146c-24-2-40 10-39 26 2 17 20 25 41 23 22-2 34-13 32-28-2-14-18-22-40-19"/><path class="sd" transform="translate(141 171) scale(1.05)" d="@Heart"/>
+<g transform="rotate(14 232 224)"><path class="bx" d="M196 246c10-9 9-20 11-36 2-18 11-28 25-28s24 10 26 28c1 16 1 27 11 36Z"/><path class="ln" d="M232 182v-9M223 247c1 13 18 13 19 0"/></g>
+<path class="ln" d="M268 176c7 5 11 12 13 20M279 164c9 6 15 15 18 26"/><path class="ln" transform="translate(270 112) scale(.8)" d="@Star"/><circle class="ln" cx="22" cy="196" r="9"/><circle class="sd" cx="26" cy="222" r="5"/>
+</svg></div>
+<div class="ms-cap"><div><h3 data-ar="تذكيرات ذكية">Smart Reminders</h3><p data-ar="ما تفوّت أي مناسبة مهمة.">Never miss a special occasion.</p></div><a href="/Customer/customer-reminders" data-ar="أضف تذكير">Set a reminder</a></div>
+</article>
+
+<article class="ms-panel" id="msPanel3" aria-labelledby="msTab3">
+<div class="ms-art" aria-hidden="true"><svg class="ms-ring" viewBox="0 0 600 600" focusable="false"><circle class="ms-disc" cx="300" cy="300" r="250"/><circle class="ms-dial" cx="300" cy="300" r="284" pathLength="720"/></svg><svg class="ms-pic" viewBox="20 15 260 249" focusable="false">
+<path class="ln" d="M150 34C138 58 108 66 98 102M150 34c14 26 44 40 54 84"/>
+<g transform="rotate(8 98 100)"><path class="bx" d="M42 112 68 85 127 84 154 111 155 246 41 247Z"/><circle class="ln" cx="98" cy="103" r="7"/><circle class="ln" cx="98" cy="149" r="19"/><path class="ln" d="M64 211c1-40 67-41 69 0Z"/><path class="ln" d="M74 229h48"/></g>
+<g transform="rotate(-9 204 116)"><path class="sd" d="M150 128 175 102 232 101 258 127 259 256 149 257Z"/><circle class="hole" cx="204" cy="119" r="7"/><circle class="cut" cx="204" cy="163" r="18"/><path class="cut" d="M171 222c1-38 64-39 66 0Z"/><path class="cut" d="M181 240h46"/></g>
+<path class="bx" d="M150 34c-9-18-32-24-35-12-3 11 18 16 35 12ZM150 34c8-19 31-25 34-13 3 11-17 17-34 13Z"/><circle class="sd" cx="150" cy="34" r="6"/>
+<path class="ln" transform="translate(262 72) scale(.9)" d="@Star"/><path class="ln" transform="translate(30 60) scale(.65)" d="@Star"/>
+</svg></div>
+<div class="ms-cap"><div><h3 data-ar="إدارة المستلمين">Manage Recipients</h3><p data-ar="احفظ معلومات أحبابك لتهديهم بسهولة.">Save your loved ones’ details for easier gifting.</p></div><a href="/Customer/customer-recipients" data-ar="أضف مستلم">Add a recipient</a></div>
+</article>
+
+<article class="ms-panel" id="msPanel4" aria-labelledby="msTab4">
+<div class="ms-art" aria-hidden="true"><svg class="ms-ring" viewBox="0 0 600 600" focusable="false"><circle class="ms-disc" cx="300" cy="300" r="250"/><circle class="ms-dial" cx="300" cy="300" r="284" pathLength="720"/></svg><svg class="ms-pic" viewBox="4 28 271 239" focusable="false">
+<path class="bx" d="M44 108 180 105 181 206 42 207Z"/><path class="sd" d="M43 184 181 183 181 206 42 207Z"/><path class="ln" d="M111 107V184"/>
+<path class="bx" d="M111 106c-13-24-40-30-43-16-2 13 23 20 43 16ZM111 106c10-25 38-33 42-19 3 13-22 22-42 19Z"/>
+<path class="bx" d="M181 133 222 132C233 133 246 156 256 168V206H181Z"/><path class="ln" d="M196 147h23c6 3 11 13 15 22h-38Z"/>
+<circle class="bx" cx="84" cy="209" r="21"/><circle class="sd" cx="84" cy="209" r="7"/><circle class="bx" cx="217" cy="209" r="21"/><circle class="sd" cx="217" cy="209" r="7"/>
+<path class="ln" d="M12 140h18M4 162h26M14 184h16"/><path class="ln dash" d="M22 262c50-20 92 16 140 2 38-11 62-10 100-2"/>
+<path class="bx" d="M250 98c-17-23-25-34-24-47 1-14 11-23 25-23s24 10 24 24c0 13-9 25-25 46Z"/><circle class="sd" cx="250" cy="52" r="8"/>
+<path class="ln" transform="translate(196 62) scale(.7)" d="@Star"/>
+</svg></div>
+<div class="ms-cap"><div><h3 data-ar="تتبّع الطلب">Order Tracking</h3><p data-ar="تابع حالة طلبك أو حجزك.">Follow your order or booking status.</p></div><a href="/Customer/customer-account#orders" data-ar="تتبّع طلبك">Track an order</a></div>
+</article>
+</div></div></section>

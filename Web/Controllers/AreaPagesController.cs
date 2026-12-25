@@ -66,6 +66,9 @@ public abstract partial class AreaPagesController(ICompositeViewEngine views) : 
             return Redirect(SiteAreas.Customer.PageUrl("customer-login") + "?role=" + Site.Role);
         if (page == "customer-order-details")
             return Redirect(Site.PageUrl("customer-order-tracking") + Request.QueryString);
+        // Contact now lives on the About page; old links and bookmarks land on its form.
+        if (page == "customer-contact")
+            return Redirect(Site.PageUrl("customer-about") + "#contact-us");
         if (page == "customer-category-products")
         {
             var category = Request.Query["category"].ToString();
@@ -160,9 +163,9 @@ public sealed class PageStateFilter : IAsyncResultFilter
             selfOnly |= page == "shopowner-ai-studio" && user != null;
             selfOnly |= user != null && scopedKeys != null &&
                 ((Site == SiteAreas.Admin && page is not ("admin-customers" or "admin-providers" or "admin-coordinators" or "admin-provider-verification"))
-                 || (Site == SiteAreas.Customer && page is ("customer-about" or "customer-how-it-works" or "customer-help" or "customer-contact" or "customer-refund-cancellation-policy")));
+                 || (Site == SiteAreas.Customer && page is ("customer-about" or "customer-how-it-works" or "customer-help" or "customer-refund-cancellation-policy")));
             if (user == null && Site == SiteAreas.Customer && page is
-                ("customer-about" or "customer-how-it-works" or "customer-help" or "customer-contact" or "customer-refund-cancellation-policy"))
+                ("customer-about" or "customer-how-it-works" or "customer-help" or "customer-refund-cancellation-policy"))
                 keys = keys?.Where(k => k != "eb.users.v1" && k != "eb.notifications.v1");
             if (selfOnly && keys != null) keys = keys.Where(k => k != "eb.users.v1");
             JsonObject data;

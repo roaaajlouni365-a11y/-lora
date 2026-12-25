@@ -18,12 +18,13 @@ body#elora-home-scroll main > #boutique-hero.el-story {
   width: 100%;
   height: 100svh;
   border: 0;
-  background: #c9b195 url("/experience/facade-wide.jpg?v=2") center / cover no-repeat;
+  background: #c9b195 url("/experience/facade-wide.jpg?v=3") center / cover no-repeat;
 }
 @media (max-aspect-ratio: 1/1) {
-  #boutique-hero iframe { background-image: url("/experience/facade-tall.jpg?v=2"); }
+  #boutique-hero iframe { background-image: url("/experience/facade-tall.jpg?v=3"); }
 }
 /* The page still scrolls; only the bar is hidden. */
 html:has(#boutique-hero) { scrollbar-width: none; }
 html:has(#boutique-hero)::-webkit-scrollbar { display: none; }
-#homeExploreGallery { scroll-margin-top: var(--home-header-clearance, 90px); }
+/* #discover-elora has its own top padding for the floating navigation. */
+#discover-elora { scroll-margin-top: 0; }

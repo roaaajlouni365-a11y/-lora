@@ -106,7 +106,7 @@ export function furnish(scene,kit,p,walnut,marble,back,glow){
    const a=2*Math.PI*i/18;
    bulbs.setMatrixAt(j*18+i,matrix.makeTranslation(.567*Math.cos(a),4.678,z+.567*Math.sin(a)));
   }
-  const source=new T.PointLight(0xffe4c8,21,9.2,2);source.position.set(0,4.43,z);scene.add(source);
+  const source=new T.PointLight(0xffe8d2,16.5,9.2,2);source.position.set(0,4.43,z);scene.add(source);
  });
  for(const s of [-1,1])for(let i=0;i<9;i++){
   const x=s*3.64,z=11.4-i*3.05;
@@ -165,7 +165,7 @@ export function furnish(scene,kit,p,walnut,marble,back,glow){
 // A low-resolution reflected view keeps the floor tied to the actual merchandise.
 export function marbleAisle(scene,renderer,marble){
  const mirror=new T.PerspectiveCamera(),direction=new T.Vector3(),matrix=new T.Matrix4();
- const rt=new T.WebGLRenderTarget(1,1,{type:renderer.extensions.has('EXT_color_buffer_float')?T.HalfFloatType:T.UnsignedByteType});
+ const rt=new T.WebGLRenderTarget(1,1,{generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter,type:renderer.extensions.has('EXT_color_buffer_float')?T.HalfFloatType:T.UnsignedByteType});
  const floorMat=marble.clone();
  floorMat.normalScale.set(.085,.085);
  floorMat.roughness=.49;floorMat.envMapIntensity=.17;
@@ -197,7 +197,7 @@ export function marbleAisle(scene,renderer,marble){
     for(int i=0;i<9;i++){
      float angle=float(i)*2.4;
      vec2 spread=vec2(cos(angle),sin(angle)*1.75)*sqrt(float(i))*blur;
-     bounce+=texture2D(reflection,coord+spread).rgb;
+     bounce+=min(textureLod(reflection,coord+spread*1.5,2.2).rgb,vec3(2.2));
     }
     float grazing=1.-max(0.,normalize(cameraPosition-floorWorld).y);
     outgoingLight=mix(outgoingLight,bounce/7.4,amount*(.21+.32*grazing*grazing)*(1.-seam*.6));

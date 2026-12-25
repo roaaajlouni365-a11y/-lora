@@ -37,13 +37,15 @@ function toRazor(html, file) {
   return withBridge.replace(/@/g, '@@');
 }
 
+// Pages removed on purpose: contact now lives on customer-about.
+const retired = new Set(["customer-contact.html"]);
 let count = 0, mismatches = 0, customized = 0, imported = 0;
 for (const { area, folder } of areas) {
   const source = path.join(legacyRoot, folder);
   const target = path.join(web, 'Areas', area, 'Views', 'Pages');
   fs.mkdirSync(target, { recursive: true });
   for (const name of fs.readdirSync(source).filter(n => n.toLowerCase().endsWith('.html')).sort()) {
-    if (page && name !== page + '.html') continue;
+    if (retired.has(name) || (page && name !== page + '.html')) continue;
     const html = fs.readFileSync(path.join(source, name), 'utf8');
     const out = path.join(target, name.replace(/\.html$/i, '.cshtml'));
     const razor = toRazor(html, name);

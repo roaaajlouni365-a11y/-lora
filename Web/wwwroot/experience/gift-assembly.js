@@ -38,6 +38,8 @@ export function createGift(root,kit){
  const weave=grainMap(128,(x,y)=>.5+.11*Math.sin(x*Math.PI/2+(y>>2&1)*Math.PI)+.1*Math.sin(y*Math.PI/4)+.3*(noise()-.5),1,1);
  const satin=phys({color:0x602233,roughness:.62,roughnessMap:weave,bumpMap:weave,bumpScale:.32,anisotropy:.45,anisotropyRotation:Math.PI/2,
   sheen:.25,sheenRoughness:.5,sheenColor:0x9c5566,envMapIntensity:1,emissive:0x5e2130,emissiveIntensity:.2,vertexColors:true});
+ // Extrapolated normals along the ribbon's silhouette would otherwise sparkle.
+ satin.onBeforeCompile=shader=>{shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>','outgoingLight=min(outgoingLight,vec3(.62,.2,.24));\n#include <opaque_fragment>')};
  const frosted=phys({color:0xfffaf2,transmission:1,roughness:.24,ior:1.46,thickness:.05,bumpMap:fibre,bumpScale:.06,envMapIntensity:1.2});
  const petal=phys({color:0xffffff,roughness:.72,vertexColors:true,side:T.DoubleSide,envMapIntensity:.55,sheen:.35,sheenRoughness:.6,sheenColor:0xfff0e4});
  const foliage=std({color:0x626d52,roughness:.68,bumpMap:leafMap(),bumpScale:.5,side:T.DoubleSide,envMapIntensity:.55});
@@ -53,10 +55,10 @@ export function createGift(root,kit){
   c.moveTo(x,y-k*4);c.lineTo(x+k*4,y);c.lineTo(x,y+k*4);c.lineTo(x-k*4,y);c.closePath();c.stroke();
  }
  // Foil is its own metallic layer, so it catches the light while the paper stays matt.
- function foil(w,h,draw,color=0x8f6126){
+ function foil(w,h,draw,color=0x6d4217){
   const map=canvasMap(w,h,c=>{c.fillStyle=c.strokeStyle='#fff';draw(c,w,h)});
   const mat=std({color,map,metalness:.5,roughness:.4,transparent:true,depthWrite:false,envMapIntensity:.8,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
-  skyLit([mat]);return mat;
+  mat.envMapIntensity=.55;skyLit([mat]);return mat;
  }
 
  // ---- The box ---------------------------------------------------------------------
@@ -82,6 +84,10 @@ export function createGift(root,kit){
   add(box,new T.PlaneGeometry(INX*2,deep),longLining,0,FLOOR+deep/2,s*(INZ-.0008)).rotation.y=s>0?Math.PI:0;
  }
  shadow(root,W*1.5,D*1.52);shadow(root,W*1.2,D*1.24);
+
+ // Soft occlusion where the box meets the marble, following its rectangular footprint.
+ const rim=canvasMap(256,256,c=>{c.filter='blur(13px)';c.fillStyle='rgba(50,26,16,.9)';c.fillRect(38,38,180,180)});
+ const seat=add(root,new T.PlaneGeometry(W*256/180*1.03,D*256/180*1.05).rotateX(-Math.PI/2),new T.MeshBasicMaterial({map:rim,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1}),0,.0032,0);seat.receiveShadow=false;
 
  const lid=group(root),LW=W+LIP*2,LD=D+LIP*2;
  rounded(lid,board,0,TOP/2,0,LW,TOP,LD,.009);
@@ -529,5 +535,5 @@ export function createGift(root,kit){
   const shut=1-ramp(0,.3,open);hems.visible=shut>0;hemShade.opacity=shut;
  }
  const satinRoll=satin.clone();satinRoll.vertexColors=false;
- return {update,satinRoll};
+ return {update,satinRoll,brass,polished};
 }

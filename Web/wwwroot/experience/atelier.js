@@ -1,6 +1,7 @@
-import {createKit} from './boutique-kit.js';
-import {createProducts} from './boutique-products.js?v=atelier';
-import {createGift} from './gift-assembly.js?v=23';
+import {createKit} from './boutique-kit.js?v=3';
+import {createProducts} from './boutique-products.js?v=atelier2';
+import {createGift} from './gift-assembly.js?v=27';
+import {skyLit} from './facade.js?v=display2';
 
 // Everything on the table lives on its own layer, so the room can be drawn apart from it.
 export const GIFT=1;
@@ -60,17 +61,24 @@ export function createAtelier(scene,walnut,marble,smooth,flutedWood){
  m.hydrangea[0].color.set(0xe6cdb6);m.hydrangea[1].color.set(0xdbb5a8);
  products.hydrangeaVase(vase,0,0,{h:.48,heads:4});
  const spool=group(root,1.34,0,.99);
- for(const y of [0,.207])drum(spool,m.brass,0,y,0,.196,.012);
+ // Spun brass flanges with a rolled rim.
+ for(const y of [0,.205])turned(spool,gift.brass,[[0,y],[.18,y],[.197,y+.004],[.197,y+.012],[.182,y+.016],[.17,y+.011],[.066,y+.011],[.06,y+.017],[0,y+.017]],{seg:72,bevel:.002});
  drum(spool,gift.satinRoll,0,.012,0,.18,.195);
- drum(spool,m.shadowgap,0,.219,0,.043,.002);
+ drum(spool,m.shadowgap,0,.2225,0,.04,.002);
  shadow(spool,.58,.58);
- const shears=group(root,.77,.018,1.12,-.38);
+ // Tailor's shears: ground blades that taper to a point, a pivot screw and oval bows.
+ const shears=group(root,.8,.012,1.1,-.38);
+ const steel=gift.polished.clone();steel.color.set(0xa39d92);steel.roughness=.3;steel.envMapIntensity=.85;skyLit([steel]);
  for(const s of [-1,1]){
-  const path=Array.from({length:33},(_,i)=>[.17+.091*Math.cos(i*Math.PI/16),s*.006,s*(.061+.052*Math.sin(i*Math.PI/16))]);
-  tube(shears,m.polished,path,.011,40,9);
-  tube(shears,m.brass,[[.106,0,s*.072],[.023,0,s*.009],[-.1,0,-s*.012],[-.26,0,-s*.023]],.012);
+  const half=group(shears,0,s>0?.011:0,0,s*.13);
+  const e=-s,blade=new T.Shape();blade.moveTo(.07,-e*.021).lineTo(-.03,-e*.027).quadraticCurveTo(-.27,-e*.02,-.45,e*.004).quadraticCurveTo(-.25,e*.017,-.02,e*.021).lineTo(.07,e*.018).closePath();
+  const cut=new T.ExtrudeGeometry(blade,{depth:.004,bevelThickness:.0035,bevelSize:.004,bevelSegments:2,curveSegments:16});
+    cut.rotateX(-Math.PI/2);kit.add(half,cut,steel,0,.003,0);
+  tube(half,gift.polished,[[.03,.007,0],[.1,.008,s*.012],[.16,.009,s*.034],[.205,.01,s*.05]],.0125,18,12);
+  const bow=kit.add(half,new T.TorusGeometry(.066,.0125,14,48).scale(1.34,1,1),gift.polished,.285,.011,s*.062);bow.rotation.x=Math.PI/2;bow.rotation.z=s*.12;
  }
- drum(shears,m.brass,0,.006,0,.023,.014);
+ drum(shears,gift.brass,0,.02,0,.017,.008);
+ shadow(shears,.86,.3);
 
  root.traverse(o=>{if(o.isMesh&&!o.material.transparent&&!o.material.transmission){o.castShadow=true;o.receiveShadow=true}});
  const key=new T.SpotLight(0xfff4e8,0,6,.62,.68);
@@ -78,7 +86,7 @@ export function createAtelier(scene,walnut,marble,smooth,flutedWood){
  key.castShadow=true;key.shadow.mapSize.set(1536,1536);key.shadow.bias=-.00025;key.shadow.normalBias=.002;key.shadow.radius=3;
  const portrait=new T.Color(0xfff8f3);
  function update(p){
-  key.intensity=15*smooth((p-.34)/.08);
+  key.intensity=16.5*smooth((p-.34)/.08);
   // For the finished gift the lamp comes round to the front, softer and whiter.
   const reveal=smooth((p-.8)/.12);
   key.position.set(-1.3-.5*reveal,3.35-.6*reveal,1.1+1.9*reveal);key.color.set(0xfff4e8).lerp(portrait,reveal);

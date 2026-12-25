@@ -1,0 +1,64 @@
+/* How It Works, last section: a list of helpers beside the one being shown. */
+@font-face { font-family:'Antic Slab'; font-style:normal; font-weight:400; font-display:swap; src:url(/Share/fonts/antic-slab-latin.woff2) format('woff2'); }
+html:is(#hw-scope,html):is(#hw-scope,html):is(#hw-scope,html):is(#hw-scope,html):is(#hw-scope,html) body.el-howworks .ms {
+  --ms-ink:#2f2119; --ms-muted:#6d5a4c; --ms-rest:#927f6e; --ms-brand:#700b12; --ms-on-brand:#fff; --ms-hover:#560a10;
+  --ms-panel:#eadfce; --ms-disc:#f6eee2; --ms-on:#f1e7d9; --ms-box:#fffdf9; --ms-dash:#c6a46a;
+  --ms-h:clamp(250px,25vw,440px);
+  --ms-face:'Antic Slab','Elora Arabic',Georgia,serif;
+  margin:0 0 96px; color:var(--ms-ink);
+  & .ms-head { text-align:center; margin-bottom:clamp(32px,3.4vw,56px); }
+  & h2 { margin:0; font:400 clamp(34px,3.2vw,56px)/1.18 var(--ms-face) !important; letter-spacing:0 !important; color:var(--ms-ink) !important; }
+  & .ms-grid { display:grid; grid-template-columns:1fr 1fr; gap:clamp(24px,2.6vw,44px); }
+  & .ms-list { display:none; }
+  & .ms-panels { grid-column:1/-1; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:44px; }
+  & .ms-art { position:relative; display:grid; place-items:center; height:var(--ms-h); border-radius:14px; overflow:hidden; background:var(--ms-panel); }
+  /* The same dial of dashes that circles the drawing at the top of the page. */
+  & .ms-ring { position:absolute; left:50%; top:50%; height:96%; width:auto; aspect-ratio:1; transform:translate(-50%,-50%); }
+  & .ms-disc { fill:var(--ms-disc); }
+  & .ms-dial { fill:none; stroke:var(--ms-dash); stroke-width:13; stroke-dasharray:.8 3.2; }
+  /* Each viewBox is cropped to its drawing, so one width makes all four look equally wide. */
+  & .ms-pic { position:absolute; left:50%; top:50%; width:calc(var(--ms-h)*.56); height:auto; transform:translate(-50%,-50%); overflow:visible; --hg-ink:var(--ms-brand); --hg-box:var(--ms-box); }
+  & .ms-pic :is(.ln,.bx,.sd,.cut,.hole) { stroke:var(--ms-brand); stroke-width:3.2; stroke-linecap:round; stroke-linejoin:round; fill:none; }
+  & .ms-pic .bx { fill:var(--ms-box); }
+  & .ms-pic .sd { fill:var(--ms-brand); }
+  & .ms-pic .cut { stroke:var(--ms-box); }
+  & .ms-pic .hole { fill:var(--ms-disc); stroke:var(--ms-box); }
+  & .ms-pic .dash { stroke-dasharray:2 11; }
+  & .ms-cap { display:flex; align-items:center; justify-content:space-between; gap:20px 30px; margin-top:22px; }
+  & h3 { margin:0 0 6px; font:400 30px/1.25 var(--ms-face) !important; letter-spacing:0 !important; color:var(--ms-ink) !important; }
+  & .ms-cap p { min-height:3.1em; display:flex; align-items:center; max-width:40ch; margin:0; font-size:16px; line-height:1.55; color:var(--ms-muted); }
+  & .ms-cap a { flex:none; box-sizing:border-box; width:232px; padding:14px 12px; text-align:center; border-radius:9px; background:var(--ms-brand); color:var(--ms-on-brand) !important; -webkit-text-fill-color:var(--ms-on-brand); font:600 15px/1.4 'DM Sans','Elora Arabic',Arial,sans-serif; text-decoration:none; transition:background .18s; }
+  & .ms-cap a:hover { background:var(--ms-hover); }
+
+  /* The highlighted line on the list is already the name; the heading is for pages without the script. */
+  &.ms-live h3 { display:none; }
+  &.ms-live .ms-list { display:grid; grid-template-rows:repeat(4,1fr); order:2; }
+  &.ms-live .ms-panels { grid-column:auto; grid-template-columns:minmax(0,1fr); gap:0; }
+  &.ms-live .ms-panel { grid-area:1/1; visibility:hidden; opacity:0; background:none !important; box-shadow:none !important; border:0 !important; transition:opacity .3s,visibility .3s; }
+  &.ms-live .ms-panel.is-on { visibility:visible; opacity:1; }
+  & .ms-tab { display:flex; align-items:center; gap:16px; min-height:64px; padding:0 26px; border:0; border-radius:14px; background:none !important; box-shadow:none !important; cursor:pointer; text-align:start; font:400 clamp(27px,2.75vw,52px)/1.2 var(--ms-face) !important; color:var(--ms-rest) !important; transition:background .25s,color .25s; }
+  & .ms-tab span { font:inherit !important; color:inherit !important; }
+  & .ms-tab .ms-no { align-self:center; font-size:.46em !important; transform:translateY(-.62em); }
+  & .ms-tab[aria-selected=true] { background:var(--ms-on) !important; color:var(--ms-ink) !important; }
+  & .ms-tab[aria-selected=true] .ms-no { color:var(--ms-brand) !important; }
+  & .ms-tab:focus-visible { outline:3px solid var(--ms-brand); outline-offset:3px; }
+
+  @media (max-width:1100px) { & .ms-cap { flex-direction:column; align-items:flex-start; } }
+  @media (max-width:800px) {
+    margin-bottom:64px;
+    & .ms-grid { grid-template-columns:minmax(0,1fr); }
+    & .ms-panels { grid-template-columns:minmax(0,1fr); }
+    &.ms-live .ms-list { order:0; }
+    & .ms-tab { min-height:58px; padding:0 18px; }
+    --ms-h:min(70vw,340px);
+    & .ms-cap a { width:100%; }
+    & .ms-cap > div { width:100%; }
+  }
+  @media (prefers-reduced-motion:reduce) { & .ms-panel, & .ms-tab { transition:none !important; } }
+}
+html.eb-dark:is(#hw-scope,html):is(#hw-scope,html):is(#hw-scope,html):is(#hw-scope,html):is(#hw-scope,html) body.el-howworks .ms {
+  --ms-ink:#f5f0e8; --ms-muted:#b8c2d0; --ms-rest:#8494a8; --ms-brand:#e8c9a5; --ms-on-brand:#172132; --ms-hover:#f1d9bb;
+  --ms-panel:#19283b; --ms-disc:#22354c; --ms-on:#19283b; --ms-box:#2c4159; --ms-dash:#6a7f98;
+}
+/* Keeps the caption clear of the floating buttons on the left edge. */
+@media (min-width:801px) and (max-width:1740px) { html:not([dir=rtl]):is(#hw-scope,html):is(#hw-scope,html):is(#hw-scope,html):is(#hw-scope,html):is(#hw-scope,html) body.el-howworks .ms .ms-cap { padding-inline-start:36px; } }

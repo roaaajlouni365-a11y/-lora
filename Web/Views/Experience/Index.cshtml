@@ -11,20 +11,21 @@
 <link rel="stylesheet" href="/Share/fonts/elora-fonts.css">
 <link rel="stylesheet" href="/experience/boutique.css" asp-append-version="true">
 </head>
-<body>
+<body class="notranslate" translate="no">
 <main id="journey" aria-label="ELORA boutique experience">
   <div class="stage" data-chapter="0">
-    <picture class="loading" id="loading" aria-hidden="true"><source media="(max-aspect-ratio: 1/1)" srcset="/experience/facade-tall.jpg?v=2"><img src="/experience/facade-wide.jpg?v=2" alt="" fetchpriority="high"></picture>
+    <picture class="loading" id="loading" aria-hidden="true"><source media="(max-aspect-ratio: 1/1)" srcset="/experience/facade-tall.jpg?v=3"><img src="/experience/facade-wide.jpg?v=3" alt="" fetchpriority="high"></picture>
 <div id="scene" aria-hidden="true"></div>
     <div class="fallback" aria-hidden="true"></div>
     <div class="shade" aria-hidden="true"></div>
     <header class="chrome">
       <a class="wordmark" href="/Customer/customer-home" aria-label="ELORA home"><span class="bow">∞</span> ELORA</a>
+      <a class="skip" href="/Customer/customer-home" data-exit><span data-say="Skip Experience">Skip Experience</span> <span aria-hidden="true">↓</span></a>
     </header>
     <section class="copy" aria-live="polite">
       <p class="eyebrow" id="chapter">01 / THE BOUTIQUE</p>
       <h1 id="headline">Welcome to ELORA</h1>
-      <a class="explore" href="/Customer/customer-home" data-exit hidden>Explore ELORA <span aria-hidden="true">↗</span></a>
+      <a class="explore" href="/Customer/customer-home" data-exit hidden><span data-say="Explore ELORA">Explore ELORA</span> <span aria-hidden="true">↓</span></a>
     </section>
     <footer class="controls">
       <button id="advance" type="button"><span class="scroll-icon" aria-hidden="true">↓</span> <span id="scroll-label">Scroll to explore</span></button>

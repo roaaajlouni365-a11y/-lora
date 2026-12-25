@@ -1,6 +1,6 @@
 import * as T from '/Share/vendor/three-0.160.0.module.js';
-import {createKit,palette,WALL_X,LEVELS,SHELF_DEPTH} from './boutique-kit.js';
-import {createProducts} from './boutique-products.js?v=salon';
+import {createKit,palette,WALL_X,LEVELS,SHELF_DEPTH} from './boutique-kit.js?v=3';
+import {createProducts} from './boutique-products.js?v=salon2';
 
 const WIDTH=3.25,SCALE=1.75;
 // Minimal line icons, drawn in a 200-unit square around the origin.
@@ -89,10 +89,11 @@ export function collections({scene,walnut,marble}){
   for(const s of [-1,1]){
    rounded(g,m.brass,s*1.603,1.96,SHELF_DEPTH,.044,3.92,.074,.008);
    block(g,m.brass,s*1.603,3.91,.55,.043,.044,1.04);
-   // Turned brass pulls on paired walnut doors.
+   // Framed walnut doors with turned brass pulls.
    rounded(g,m.timber,s*.797,.535,.97,1.585,.85,.09,.008);
+   for(const e of [-1,1]){block(g,m.timber,s*.797,.535+e*.375,1.021,1.57,.085,.014);block(g,m.timber,s*.797+e*.745,.535,1.021,.08,.665,.014)}
    const pull=turned(g,m.brass,[[0,0],[.042,0],[.042,.012],[.022,.018],[.023,.044],[.058,.052],[.063,.068],[.055,.085],[0,.093]],{seg:28});
-   pull.rotation.x=Math.PI/2;pull.position.set(s*.795,.75,1.014);
+   pull.rotation.x=Math.PI/2;pull.position.set(s*.795,.76,1.014);
   }
   block(g,m.shadowgap,0,.52,.47,3.19,.93,.9);block(g,m.brass,0,.046,.55,3.22,.09,1.04);
   signage(g,category);

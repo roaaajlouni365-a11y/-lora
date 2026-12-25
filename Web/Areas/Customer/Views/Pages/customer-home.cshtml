@@ -44,28 +44,24 @@
 <link rel="stylesheet" href="../../Share/eventbox-brand.css?v=navcompact-20261202">
 
 
-<link rel="stylesheet" href="../customer.css/customer-home-showcases.css?v=slides-3">
     <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@@125,500&family=EB+Garamond&family=Instrument+Serif&display=swap" media="print" data-async-stylesheet>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" media="print" data-async-stylesheet>
-<link rel="stylesheet" href="../customer.css/customer-collections-edit.css?v=story-20261202"><link rel="stylesheet" href="../customer.css/customer-home-clean.css?v=provider-photos-2"><link rel="stylesheet" href="../customer.css/customer-navbar-unified.css?v=floating-1"><style>
-.el-collections-story .el-collection[href*="category=Flowers"] .el-collection-image img{object-position:center 50%;}
-.el-collections-story .el-collection[href*="category=Cakes"] .el-collection-image img{object-position:center 65%;}
-.el-celebration-services{scroll-margin-top:calc(var(--el-home-nav-height,92px) + 20px);}
-</style><link rel="stylesheet" href="/Customer/customer.css/customer-commerce.css?v=marketplace-6">
-<link rel="stylesheet" href="../customer.css/customer-home-inspiration.css?v=arrivals-diverse-cutouts-7">
+<link rel="stylesheet" href="../customer.css/customer-navbar-unified.css?v=floating-1">
+<link rel="stylesheet" href="/Customer/customer.css/customer-commerce.css?v=marketplace-6">
 <link rel="stylesheet" href="/Customer/customer.css/customer-glass-surfaces.css?v=solid-home-2">
-<link rel="stylesheet" href="/Customer/customer.css/customer-owner-colors.css?v=coordinator-palette-2">
+<link rel="stylesheet" href="/Customer/customer.css/customer-owner-colors.css?v=ivory-1">
 <link rel="stylesheet" href="/Share/elora-dark-theme.css?v=midnight-3">
 <link rel="stylesheet" href="/Customer/customer.css/customer-home-nav-scroll.css?v=icon-contrast-2">
-<style>.el-story-still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}@@media(max-width:700px){.el-story-still{object-position:60% center}}</style>
-<link rel="stylesheet" href="/experience/home-hero.css?v=4">
-<link rel="stylesheet" href="/Customer/customer.css/home-experts.css?v=1">
-<link rel="stylesheet" href="/Customer/customer.css/home-cohesion.css?v=2">
+<link rel="stylesheet" href="/experience/home-hero.css?v=6">
 
 <link rel="stylesheet" href="/Share/fonts/elora-fonts.css?v=1">
 <link rel="stylesheet" href="/Share/elora-typography.css?v=6">
+<link rel="stylesheet" href="/Customer/customer.css/customer-palette.css?v=6">
 <link rel="stylesheet" href="/Customer/customer.css/home-champagne.css" asp-append-version="true">
+<link href="https://fonts.googleapis.com/css2?family=Antic+Didone&family=Waterfall&display=swap" rel="stylesheet" media="print" data-async-stylesheet>
+<link rel="stylesheet" href="/Customer/customer.css/home-sections.css?v=2" asp-append-version="true">
+<link rel="stylesheet" href="/Customer/customer.css/gift-finder.css?v=3">
 </head>
 
 <body class="el-customer-glass" id="elora-home-scroll" data-home-nav-top>
@@ -76,192 +72,180 @@
 
     <main>
 
-
-
         <section class="el-story" id="boutique-hero" aria-label="ELORA boutique experience">
           <iframe title="ELORA boutique tour" src="/experience?embed=home"></iframe>
         </section>
-<!-- Additive inspiration sections; original homepage chapters are retained below. -->
-<section class="home-explore-gallery" id="homeExploreGallery" aria-labelledby="homeExploreTitle">
-  <div class="home-explore-heading">
-    <h2 id="homeExploreTitle" data-ar="اكتشف المجموعة">Explore the collection</h2>
-  </div>
-  <div class="home-explore-grid">
-    <a class="home-explore-tile" href="/Customer/customer-category-products?category=Flowers">
-      <img src="/Share/home-explore-flowers.jpg" alt="" loading="lazy">
-      <span class="home-explore-label"><span data-ar="الورود">Flowers</span><span aria-hidden="true">→</span></span>
-    </a>
-    <a class="home-explore-tile" href="/Customer/customer-category-products?category=Cakes">
-      <img src="/Share/home-explore-cakes.jpg" alt="" loading="lazy">
-      <span class="home-explore-label"><span data-ar="الكيك">Cakes</span><span aria-hidden="true">→</span></span>
-    </a>
-    <a class="home-explore-tile" href="/Customer/customer-category-products?category=Gifts">
-      <img src="/Share/home-explore-gifts.jpg" alt="" loading="lazy">
-      <span class="home-explore-label"><span data-ar="الهدايا">Gifts</span><span aria-hidden="true">→</span></span>
-    </a>
-    <a class="home-explore-tile" href="/Customer/customer-services">
-      <img src="/Share/home-explore-experiences.jpg" alt="" loading="lazy">
-      <span class="home-explore-label"><span data-ar="التجارب">Experiences</span><span aria-hidden="true">→</span></span>
-    </a>
-  </div>
-</section>
-<!-- ================= CATEGORIES ================= -->
 
+        <!-- The sections sit in one wrapper so the older "main > section" homepage rules do not reach them. -->
+        <div class="eh" id="homeSections">
 
+            <section class="eh-discover" id="discover-elora" aria-labelledby="ehDiscoverTitle">
+                <header class="eh-head" data-reveal>
+                    <p class="eh-script" data-ar="اكتشفوا عالمنا">Discover Our World</p>
+                    <h2 id="ehDiscoverTitle" data-ar="أكثر من مجرد هدية">More Than Just a Gift</h2>
+                </header>
+                <div class="eh-circles" data-reveal>
+                    <a class="eh-circle" href="/Customer/customer-services?category=Activities">
+                        <span class="eh-ring"><img id="ehActivityPhoto" src="/Share/hero/garden-celebration.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></span>
+                        <h3 data-ar="الأنشطة والتجارب">Activities &amp; Experiences</h3>
+                        <p data-ar="ورش وأنشطة تجمعكم مع من تحبون.">Workshops and activities to enjoy together.</p>
+                    </a>
+                    <a class="eh-circle" href="/Customer/customer-ready-packages">
+                        <span class="eh-ring"><img src="/Share/home/circle-gift-styling.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></span>
+                        <h3 data-ar="تنسيق الهدايا">Gift Styling</h3>
+                        <p data-ar="اختاروا القطع ونسّقوا هديتكم الخاصة.">Choose the pieces and compose your own gift.</p>
+                    </a>
+                    <a class="eh-circle" href="/Customer/customer-coordinators">
+                        <span class="eh-ring"><img src="/Share/home/circle-coordinators.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></span>
+                        <h3 data-ar="منسقو الخدمات">Service Coordinators</h3>
+                        <p data-ar="منسقون يخططون لمناسبتكم معكم.">People who plan your celebration with you.</p>
+                    </a>
+                    <a class="eh-circle" href="/Customer/customer-coordinators?type=Photographer">
+                        <span class="eh-ring"><img src="/Share/home/circle-photographers.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></span>
+                        <h3 data-ar="المصورون">Photographers</h3>
+                        <p data-ar="صور تحفظ اللحظة بعد انتهائها.">Photographs that keep the moment.</p>
+                    </a>
+                </div>
+            </section>
 
-        
+            <section class="eh-products" aria-labelledby="ehProductsTitle">
+                <header class="eh-head" data-reveal>
+                    <p class="eh-script" data-ar="فن الإهداء">The Art of Gifting</p>
+                    <h2 id="ehProductsTitle" data-ar="مجموعتنا المميزة">Our Signature Collection</h2>
+                    <p class="eh-lead" data-ar="مختارات بعناية لأجمل لحظات الحياة.">Thoughtfully selected for life's most meaningful moments.</p>
+                </header>
+                <div class="eh-carousel" data-reveal>
+                    <button class="eh-arrow is-prev" id="ehPrev" type="button" aria-label="Previous products" data-ar-label="المنتجات السابقة" aria-controls="ehProducts" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button>
+                    <ul class="eh-track" id="ehProducts"></ul>
+                    <button class="eh-arrow is-next" id="ehNext" type="button" aria-label="Next products" data-ar-label="المنتجات التالية" aria-controls="ehProducts" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button>
+                </div>
+                <p class="eh-empty" id="ehProductsEmpty" hidden data-ar="لا توجد منتجات متاحة حاليًا.">No products are available right now.</p>
+                <a class="eh-more" href="/Customer/customer-categories" data-ar="عرض جميع المنتجات">View All Products</a>
+            </section>
 
+            <!-- One tile per occasion the shop filter supports (customer-category-shop.js). -->
+            <section class="eh-occasions" aria-labelledby="ehOccasionsTitle">
+                <header class="eh-head" data-reveal>
+                    <p class="eh-script" data-ar="احتفلوا بكل لحظة">Celebrate Every Moment</p>
+                    <h2 id="ehOccasionsTitle" data-ar="تسوّقوا حسب المناسبة">Shop by Occasion</h2>
+                    <p class="eh-lead" data-ar="اختاروا ما يعبّر عنكم في كل لحظة مميزة.">Find something meaningful for every special moment.</p>
+                </header>
+                <div class="eh-tiles" data-reveal>
+                    <a class="eh-tile" href="/Customer/customer-categories?from=home-inspiration&amp;occasion=Birthday">
+                        <img src="/Share/home/occasion-birthday.webp" alt="" width="600" height="880" loading="lazy" decoding="async">
+                        <span class="eh-tile-name"><span data-ar="أعياد الميلاد">Birthdays</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
+                    </a>
+                    <a class="eh-tile" href="/Customer/customer-categories?from=home-inspiration&amp;occasion=Anniversary">
+                        <img src="/Share/home/occasion-anniversary.webp" alt="" width="600" height="880" loading="lazy" decoding="async">
+                        <span class="eh-tile-name"><span data-ar="ذكرى الزواج">Anniversaries</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
+                    </a>
+                    <a class="eh-tile" href="/Customer/customer-categories?from=home-inspiration&amp;occasion=Valentine%27s%20Day">
+                        <img src="/Share/home/occasion-valentine.webp" alt="" width="600" height="880" loading="lazy" decoding="async">
+                        <span class="eh-tile-name"><span data-ar="عيد الحب">Valentine's Day</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
+                    </a>
+                    <a class="eh-tile" href="/Customer/customer-categories?from=home-inspiration&amp;occasion=Congratulations">
+                        <img src="/Share/home/occasion-congratulations.webp" alt="" width="600" height="880" loading="lazy" decoding="async">
+                        <span class="eh-tile-name"><span data-ar="التهاني">Congratulations</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
+                    </a>
+                    <a class="eh-tile" href="/Customer/customer-categories?from=home-inspiration&amp;occasion=Other">
+                        <img src="/Share/home/occasion-other.webp" alt="" width="600" height="880" loading="lazy" decoding="async">
+                        <span class="eh-tile-name"><span data-ar="مناسبات خاصة أخرى">Other Special Occasions</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
+                    </a>
+                </div>
+            </section>
 
+            @await Html.PartialAsync("~/Areas/Customer/Views/Shared/_GiftFinder.cshtml")
 
-        <!-- ================= HOW IT WORKS ================= -->
+            <section class="eh-services" aria-labelledby="ehServicesTitle">
+                <header class="eh-services-head" data-reveal>
+                    <div>
+                        <p class="eh-script" data-ar="مقدمو الخدمات">Service Providers</p>
+                        <h2 id="ehServicesTitle" data-ar="نصنع كل تفصيل بعناية">Crafting Every Detail</h2>
+                    </div>
+                    <p data-ar="من الهدايا المنسقة بعناية إلى التجارب التي لا تُنسى، نجمع كل التفاصيل باهتمام.">From thoughtfully curated gifts to memorable experiences, we bring every detail together with care.</p>
+                </header>
+                <div class="eh-grid" data-reveal>
+                    <a class="eh-svc is-1" href="/Customer/customer-services?category=Activities">
+                        <img src="/Share/home/service-activities.webp" alt="" width="900" height="866" loading="lazy" decoding="async">
+                        <div class="eh-svc-copy"><svg class="eh-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#ehStar"/></svg>
+                        <h3 data-ar="الأنشطة والتجارب">Activities &amp; Experiences</h3>
+                        <p data-ar="ورش وأنشطة يقودها مقدمو خدمات محليون، لتصنعوا الذكرى معًا بدل أن تكتفوا بتغليفها.">Workshops and activities led by local hosts, for memories you make together rather than wrap.</p></div>
+                        <svg class="eh-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+                    </a>
+                    <a class="eh-svc is-2" href="/Customer/customer-ready-packages">
+                        <img src="/Share/home/service-gift-styling.webp" alt="" width="900" height="866" loading="lazy" decoding="async">
+                        <div class="eh-svc-copy"><svg class="eh-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#ehStar"/></svg>
+                        <h3 data-ar="تنسيق الهدايا">Gift Styling</h3>
+                        <p data-ar="اجمعوا الورود والكيك والشوكولاتة والهدايا في باقة واحدة تناسب من تحتفلون به.">Bring flowers, cakes, chocolates and gifts together in one package, chosen for the person you celebrate.</p></div>
+                        <svg class="eh-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+                    </a>
+                    <p class="eh-script eh-open is-3" data-ar="ما نقدّمه">What We Do</p>
+                    <p class="eh-script eh-open is-4" data-ar="صُنع بعناية">Made with Care</p>
+                    <a class="eh-svc is-5" href="/Customer/customer-coordinators">
+                        <img src="/Share/home/service-coordinators.webp" alt="" width="900" height="866" loading="lazy" decoding="async">
+                        <div class="eh-svc-copy"><svg class="eh-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#ehStar"/></svg>
+                        <h3 data-ar="منسقو الخدمات">Service Coordinators</h3>
+                        <p data-ar="تحدثوا مع منسق عن مناسبتكم وموعدها، واطلبوا عرض سعر مباشرة.">Talk through your event and date with a coordinator, and ask for a quote directly.</p></div>
+                        <svg class="eh-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+                    </a>
+                    <a class="eh-svc is-6" href="/Customer/customer-services?category=Photography">
+                        <img src="/Share/home/service-photography.webp" alt="" width="900" height="866" loading="lazy" decoding="async">
+                        <div class="eh-svc-copy"><svg class="eh-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#ehStar"/></svg>
+                        <h3 data-ar="تصوير احترافي">Professional Photography</h3>
+                        <p data-ar="جلسات وتغطية مناسبات مع مصورين يمكنكم الاطلاع على أعمالهم قبل الاختيار.">Sessions and event coverage by photographers whose work you can see before you choose.</p></div>
+                        <svg class="eh-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+                    </a>
+                </div>
+            </section>
 
-        <section class="home-picked" id="homePickedSection" aria-labelledby="homePickedTitle" hidden><div class="home-clean-heading"><div><span class="section-label">A FEW LOVELY FINDS</span><h2 id="homePickedTitle">A little something for them.</h2></div><a href="/Customer/customer-categories">Explore the collection ↗</a></div><div class="home-picked-grid" id="homePickedGrid"></div></section>
-<!-- ================= OCCASIONS SLIDER ================= -->
-        
+            <section class="eh-feedback" aria-labelledby="ehFeedbackTitle">
+                <header class="eh-head" data-reveal>
+                    <p class="eh-label" data-ar="مجتمعنا">Our Community</p>
+                    <h2 id="ehFeedbackTitle" data-ar="كلمات تعني لنا الكثير">Words That Mean Everything</h2>
+                    <p class="eh-lead" data-ar="اكتشفوا ما أحبه عملاؤنا في تجربتهم مع إيلورا.">Discover what our customers love about their ÉLORA experience.</p>
+                </header>
+                <div class="eh-masonry" id="ehReviews" data-reveal></div>
+                <p class="eh-empty" id="ehReviewsEmpty" hidden data-ar="لا توجد تقييمات منشورة بعد. ستظهر هنا كلمات عملائنا بعد نشرها.">No published reviews yet. Our customers' words will appear here once they are shared.</p>
+                <button class="eh-more" id="ehReviewsMore" type="button" hidden data-ar="عرض المزيد">Show more</button>
+            </section>
 
-        
-
-        <!-- ===================================================
-
-             LOGGED CUSTOMER ONLY
-
-        ==================================================== -->
-
-        
-
-        <!-- ================= EVENT COORDINATORS ================= -->
-        
-
-        <section class="home-showcase coordinators-showcase experts-showcase" aria-labelledby="homeCoordinatorsTitle">
-  <div class="showcase-heading">
-    <div>
-      <span class="section-label">THE PEOPLE BEHIND ELORA</span>
-      <h2 id="homeCoordinatorsTitle">Meet your celebration experts.</h2>
-      <p>Discover talented professionals who bring your moments to life.</p>
-    </div>
-    <a class="expert-explore" href="/Customer/customer-coordinators">Explore All <span aria-hidden="true">↗</span></a>
-  </div>
-  <div class="coordinator-showcase-grid" id="homeCoordinatorCards"></div>
-</section>
-
-        <dialog class="coordinator-demo-dialog" id="coordinatorDemoDialog" aria-labelledby="coordinatorDemoTitle">
-            <button type="button" class="coordinator-demo-close" id="closeCoordinatorDemo" aria-label="Close">&times;</button>
-            <span class="section-label">DEMO PROFILE</span>
-            <h2 id="coordinatorDemoTitle">Coordinator preview</h2>
-            <p id="coordinatorDemoMessage">This sample profile shows how coordinators will appear on EventBox.</p>
-            <button type="button" class="primary-btn" id="confirmCoordinatorDemo">Got it</button>
-        </dialog>
-
-        <!-- ================= WHY EVENT BOX ================= -->
-
-        
-
-        <!-- ================= CUSTOMER FEEDBACK ================= -->
-        <section class="feedback-showcase" aria-labelledby="homeFeedbackTitle" hidden>
-            <h2 id="homeFeedbackTitle" class="fb-title">Loved by our customers</h2>
-            <div class="fb-carousel" dir="ltr">
-                <button class="fb-arrow is-prev" id="feedbackPrev" type="button" aria-label="Previous review" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m5-5-5 5 5 5"/></svg></button>
-                <div class="fb-viewport" id="homeFeedbackCards" aria-label="Customer reviews"></div>
-                <button class="fb-arrow is-next" id="feedbackNext" type="button" aria-label="Next review" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-5-5 5 5-5 5"/></svg></button>
-            </div>
-        </section>
-
-        <!-- ================= CTA ================= -->
-
-        
+            <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ehStar" viewBox="0 0 24 24"><path d="M12.00 0.60L12.95 10.35L21.87 6.30L13.90 12.00L21.87 17.70L12.95 13.65L12.00 23.40L11.05 13.65L2.13 17.70L10.10 12.00L2.13 6.30L11.05 10.35Z"/></symbol></svg>
+        </div>
 
     </main>
 
     <!-- ================= FOOTER ================= -->
 
-<!-- ================= FOOTER ================= -->
-
 <footer class="footer">
 
     <div class="footer-container">
-
-        <!-- Brand -->
-
         <div class="footer-brand">
-
-            <h2>
-
-                <i class="fa-solid fa-gift"></i>
-
-                Event Box
-
-            </h2>
-
-            <p>
-
-                Your one-stop destination for gifts,
-
-                celebrations, and unforgettable moments.
-
-            </p>
-
+            <h2><i class="fa-solid fa-gift"></i> Event Box</h2>
+            <p>Your one-stop destination for gifts, celebrations, and unforgettable moments.</p>
         </div>
-
-        <!-- Quick Links -->
-
         <div class="footer-column">
-
-            <h3>Quick Links</h3>
-
-            <a href="/Customer/customer-home">Home</a>
-
-            <a href="/Customer/customer-categories">Categories</a>
-
-            <a href="/Customer/customer-how-it-works">How It Works</a>
-
-            <a href="/Customer/customer-about">About Us</a>
-
+            <h3 data-ar="روابط سريعة">Quick Links</h3>
+            <a href="/Customer/customer-home" data-ar="الرئيسية">Home</a>
+            <a href="/Customer/customer-categories" data-ar="المتجر">Shop</a>
+            <a href="/Customer/customer-how-it-works" data-ar="كيف يعمل الموقع">How It Works</a>
+            <a href="/Customer/customer-about" data-ar="نبذة عنا">About Us</a>
+            <a href="/Customer/customer-ai-recommendation" data-ar="اقتراحات الهدايا الذكية">AI Gift Suggestions</a>
+            <a href="/Customer/customer-reminders" data-ar="تذكيرات المناسبات">Occasion Reminders</a>
+            <a href="/Customer/customer-subscription" data-ar="الاشتراكات">Subscriptions</a>
         </div>
-
-        <!-- Customer Support -->
-
         <div class="footer-column">
-
-            <h3>Customer Support</h3>
-
-            <a href="/Customer/customer-contact">Contact Us</a>
-
-            <a href="/Customer/customer-help">Help Center</a>
-
-            <a href="/Customer/customer-refund-cancellation-policy">
-
-                Refund & Cancellation
-
-            </a>
-
+            <h3 data-ar="الخدمات">Services</h3>
+            <a href="/Customer/customer-services?category=Activities" data-ar="الأنشطة والتجارب">Activities &amp; Experiences</a>
+            <a href="/Customer/customer-ready-packages" data-ar="تنسيق الهدايا">Gift Styling</a>
+            <a href="/Customer/customer-coordinators" data-ar="منسقو الخدمات">Service Coordinators</a>
+            <a href="/Customer/customer-services?category=Photography" data-ar="تصوير احترافي">Professional Photography</a>
         </div>
-
-        <!-- Explore -->
-
         <div class="footer-column">
-
-            <h3>Explore</h3>
-
-            <a href="/Customer/customer-ai-recommendation">
-
-                AI Gift Suggestions
-
-            </a>
-
-            <a href="/Customer/customer-reminders">
-
-                Occasion Reminders
-
-            </a>
-
-            <a href="/Customer/customer-subscription">
-
-                Subscriptions
-
-            </a>
-
+            <h3 data-ar="تواصل معنا">Contact</h3>
+            <a href="/Customer/customer-about#contact-us" data-ar="أرسلوا لنا رسالة">Contact Us</a>
+            <a href="/Customer/customer-help" data-ar="مركز المساعدة">Help Center</a>
+            <a href="/Customer/customer-refund-cancellation-policy" data-ar="الاسترداد والإلغاء">Refund &amp; Cancellation</a>
         </div>
-
     </div>
 
     <div class="footer-bottom">
@@ -278,72 +262,17 @@
 
     
 
-
-
-
-<script src="../../js/eventbox-core.js?v=marketplace-guest-6&amp;mvc=1"></script>
+<script src="../../js/eventbox-core.js?v=ai-phase4-2&amp;mvc=1"></script>
 <script src="/Share/eventbox-categories.js?v=chocolate-3&amp;mvc=1"></script>
 <script src="../../js/eventbox-marketplace.js?v=chocolate-1&amp;mvc=1"></script>
 <script src="../../js/eventbox-transactions.js?v=marketplace-guest-6&amp;mvc=1"></script>
 <script src="/Customer/customer.js/customer-commerce.js?v=chocolate-1&amp;mvc=1"></script>
 <script src="../customer.js/customer-home.js?v=ready-packages-20261110-b2&amp;mvc=1"></script>
-<script src="../customer.js/customer-home-showcases.js?v=expert-cards-1&amp;mvc=1"></script>
-<script src="../customer.js/customer-home-cinematic.js?v=1-b2&amp;mvc=1"></script>
-<script src="../../js/eventbox-brand.js?v=custom-package-2&amp;mvc=1"></script>
+<script src="../../js/eventbox-brand.js?v=no-contact-1&amp;mvc=1"></script>
 
-<script src="../customer.js/customer-home-clean.js?v=flower-cake-1&amp;mvc=1"></script>
+<script src="/Customer/customer.js/home-sections.js" asp-append-version="true"></script>
+<script src="/Customer/customer.js/gift-finder.js?v=1&amp;mvc=1"></script>
 </body>
 
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 

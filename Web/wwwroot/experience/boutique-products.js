@@ -247,7 +247,7 @@ export function createProducts(kit){
  }
  function glassVase(g,h,r,neck){
   turned(g,m.glass,[[0,.002],[r*.92,0],[r,.02],[r*.96,h*.45],[neck,h*.78],[neck*1.12,h],[neck*1.06,h],[neck*.92,h*.78],[r*.88,h*.45],[r*.9,.028],[0,.026]],{seg:48,bevel:.01});
-  turned(g,m.film,[[0,.03],[r*.88,.03],[r*.86,h*.44],[0,h*.44]],{seg:40});
+  turned(g,once('water',()=>new T.MeshPhysicalMaterial({color:0xdfe6dc,roughness:.05,transparent:true,opacity:.13,depthWrite:false,envMapIntensity:1.2})),[[0,.03],[r*.88,.03],[r*.86,h*.44],[0,h*.44]],{seg:40});
  }
  function roseVase(row,x,z,{n=15,tones=[0,1,2],h=.32,R=.21,size=.082,seed=1}={}){
   const g=place(row,x,z,0,.2,.2);glassVase(g,h,.095,.06);

@@ -1,10 +1,3 @@
-@{
-    // All four page photographs are configured here. Replace these local paths to update them.
-    var hiwHeroImage = "../../Share/how-it-works/hero-gifting.png";
-    var hiwAiImage = "../../Share/how-it-works/ai-discovery.png";
-    var hiwBookingImage = "../../Share/how-it-works/booking-planner.png";
-    var hiwCelebrationImage = "../../Share/how-it-works/celebration.png";
-}
 <!DOCTYPE html>
 
 <html lang="en">
@@ -29,24 +22,31 @@
 <link rel="stylesheet" href="../../Share/eventbox-brand.css?v=navcompact-20261202">
     <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" media="print" data-async-stylesheet>
-<link rel="stylesheet" href="../customer.css/customer-navbar-unified.css?v=floating-1"><link rel="stylesheet" href="../customer.css/customer-how-it-works.css?v=editorial-20261202"><link rel="stylesheet" href="/Customer/customer.css/customer-home-colors.css?v=coordinator-palette-2">
+<link rel="stylesheet" href="../customer.css/customer-navbar-unified.css?v=floating-1"><link rel="stylesheet" href="../customer.css/customer-how-it-works.css?v=editorial-20261202"><link rel="stylesheet" href="/Customer/customer.css/customer-home-colors.css?v=ivory-1">
 <link rel="stylesheet" href="/Customer/customer.css/customer-commerce.css?v=marketplace-6">
 <link rel="stylesheet" href="/Customer/customer.css/customer-glass-surfaces.css?v=solid-home-2">
-<link rel="stylesheet" href="/Customer/customer.css/customer-owner-colors.css?v=coordinator-palette-2">
+<link rel="stylesheet" href="/Customer/customer.css/customer-owner-colors.css?v=ivory-1">
 <link rel="stylesheet" href="/Share/elora-dark-theme.css?v=midnight-3">
 
 <link rel="stylesheet" href="/Share/fonts/elora-fonts.css?v=1">
 <link rel="stylesheet" href="/Share/elora-typography.css?v=6">
+<link rel="stylesheet" href="/Customer/customer.css/customer-palette.css?v=6">
+<link rel="stylesheet" href="/Customer/customer.css/hiw-journey.css?v=9">
+<link rel="stylesheet" href="/Customer/customer.css/hiw-more.css?v=3">
 </head>
 <body class="el-customer-glass el-howworks">
 
 @await Html.PartialAsync("~/Areas/Customer/Views/Shared/_CustomerNavbar.cshtml")
 
 <main class="hiw-page">
-<section class="hiw-hero" aria-labelledby="hiwTitle"><div class="hiw-hero-copy"><span class="hiw-eyebrow">HOW IT WORKS</span><h1 id="hiwTitle">From Your Idea to a <em>Memorable Event</em></h1><p>Plan, shop, and celebrate — all in one place.</p><div class="hiw-actions"><a class="hiw-button hiw-primary" href="/Customer/customer-categories">Get Started</a><a class="hiw-button hiw-secondary" href="#simpleJourney"><i class="fa-regular fa-circle-play" aria-hidden="true"></i> View Guide</a></div></div><div class="hiw-hero-image"><!-- Image slot 1: How It Works Hero Image --><img src="@hiwHeroImage" alt="A thoughtfully wrapped gift being shared with a loved one" fetchpriority="high" width="1080" height="1350"></div></section>
-<section class="hiw-journey" id="simpleJourney" aria-labelledby="journeyTitle"><div class="hiw-section-heading"><span class="hiw-eyebrow">A LITTLE PLANNING. A LOT OF JOY.</span><h2 id="journeyTitle">The Simple Journey</h2><p>Create your perfect celebration in 4 easy steps.</p></div><ol class="hiw-steps"><li class="hiw-step"><span class="hiw-step-number">01</span><span class="hiw-step-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="14" r="9"/><path d="m21 21 7 7"/></svg></span><h3>Explore</h3><p>Discover gifts, products, and event services.</p></li><li class="hiw-step"><span class="hiw-step-number">02</span><span class="hiw-step-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="7" width="22" height="22" rx="3"/><path d="M10 3v8m12-8v8M5 15h22m-16 6 3 3 7-7"/></svg></span><h3>Plan</h3><p>Choose your items or book a service.</p></li><li class="hiw-step"><span class="hiw-step-number">03</span><span class="hiw-step-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11h18l2 18H5ZM11 11V8a5 5 0 0 1 10 0v3m-10 8 3 3 7-7"/></svg></span><h3>Order / Book</h3><p>Complete your order or booking securely.</p></li><li class="hiw-step"><span class="hiw-step-number">04</span><span class="hiw-step-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 3 3 9 9 4-9 3-3 10-3-10-10-3 10-4ZM26 2v6m-3-3h6M5 24v6m-3-3h6"/></svg></span><h3>Celebrate</h3><p>Enjoy a seamless and memorable experience.</p></li></ol></section>
-<section class="hiw-feature-section" aria-label="Plan your way"><div class="hiw-feature"><div class="hiw-feature-photo"><!-- Image slot 2: AI Gift Recommendations Image --><img src="@hiwAiImage" alt="Browsing flower and gift ideas on a laptop" loading="lazy" width="1254" height="1254"></div><div class="hiw-feature-copy"><span class="hiw-eyebrow">A LITTLE INSPIRATION</span><h2>AI Gift Recommendations</h2><p>Get personalized gift ideas based on the occasion, budget, relationship, and interests.</p><a class="hiw-button hiw-secondary" href="/Customer/customer-ai-recommendation">Try the AI Planner</a></div></div><div class="hiw-feature"><div class="hiw-feature-photo"><!-- Image slot 3: Book Services Image --><img src="@hiwBookingImage" alt="An event planner and calendar surrounded by fresh flowers" loading="lazy" width="1213" height="832"></div><div class="hiw-feature-copy"><span class="hiw-eyebrow">MAKE ROOM FOR THE MOMENT</span><h2>Book Services</h2><p>Reserve venues, photographers, activities, or full events based on real availability.</p><a class="hiw-button hiw-secondary" href="/Customer/customer-coordinators">Book a Service</a></div></div></section>
-<section class="hiw-more" aria-labelledby="moreTitle"><div class="hiw-section-heading"><h2 id="moreTitle">More Than Shopping</h2></div><div class="hiw-benefits"><a href="/Customer/customer-reminders" class="hiw-benefit"><span><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 22h16l-2-5v-6a6 6 0 0 0-12 0v6Zm5 5a3 3 0 0 0 6 0M16 3v2"/></svg></span><h3>Smart Reminders</h3><p>Never miss a special occasion.</p></a><a href="/Customer/customer-recipients" class="hiw-benefit"><span><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="10" r="5"/><path d="M3 28v-3a9 9 0 0 1 18 0v3m1-23a5 5 0 0 1 0 10m2 4a8 8 0 0 1 5 8"/></svg></span><h3>Manage Recipients</h3><p>Save your loved ones’ details for easier gifting.</p></a><a href="/Customer/customer-account#orders" class="hiw-benefit"><span><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h17v15H3Zm17 7h5l5 5v3H20M7 4h10"/><circle cx="9" cy="25" r="3"/><circle cx="25" cy="25" r="3"/></svg></span><h3>Order Tracking</h3><p>Follow your order or booking status.</p></a><a href="/Customer/customer-categories" class="hiw-benefit"><span><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="24" height="6" rx="1"/><path d="M6 17v12h20V17M16 11v18m0-18C4 12 7 1 12 4c3 1 4 7 4 7Zm0 0c12 1 9-10 4-7-3 1-4 7-4 7Z"/></svg></span><h3>Curated Experience</h3><p>A complete solution for gifts and event planning.</p></a></div></section>
+<section class="hiw-hero" aria-labelledby="hiwTitle"><div class="hiw-hero-copy"><h1 id="hiwTitle"><span data-ar="من فكرتك إلى">From Your Idea to a</span> <em data-ar="مناسبة لا تُنسى">Memorable Event</em></h1></div><div class="hiw-hero-art" role="img" aria-label="One hand lowers a ribboned gift box into another open hand"><svg class="hg-ring" viewBox="0 0 600 600" aria-hidden="true" focusable="false"><circle class="hg-disc" cx="300" cy="300" r="238"/><circle class="hg-dashes" cx="300" cy="300" r="280" pathLength="720"/></svg>@await Html.PartialAsync("~/Areas/Customer/Views/Shared/_GiftHandsArt.cshtml")</div></section>
+<section class="hiw-journey hw" id="simpleJourney" aria-labelledby="journeyTitle"><div class="hw-track"><div class="hw-stage"><h2 id="journeyTitle" class="hw-unseen" data-ar="خطوات الطلب">The four steps</h2><canvas class="hw-ticks" aria-hidden="true"></canvas><ol class="hw-steps">
+<li class="hw-card"><div class="hw-head"><div class="hw-roll notranslate" translate="no" aria-hidden="true"><span>01</span><span>01</span><span>01</span></div><span class="hw-tag" data-ar="الخطوة 1">Step 1</span></div><div class="hw-body"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="14" r="9"/><path d="m21 21 7 7"/></svg><h3 data-ar="استكشف">Explore</h3><p data-ar="اكتشف الهدايا والمنتجات وخدمات المناسبات.">Discover gifts, products, and event services.</p></div></li>
+<li class="hw-card"><div class="hw-head"><div class="hw-roll notranslate" translate="no" aria-hidden="true"><span>02</span><span>02</span><span>02</span></div><span class="hw-tag" data-ar="الخطوة 2">Step 2</span></div><div class="hw-body"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="7" width="22" height="22" rx="3"/><path d="M10 3v8m12-8v8M5 15h22m-16 6 3 3 7-7"/></svg><h3 data-ar="خطّط">Plan</h3><p data-ar="اختر منتجاتك أو احجز خدمة.">Choose your items or book a service.</p></div></li>
+<li class="hw-card"><div class="hw-head"><div class="hw-roll notranslate" translate="no" aria-hidden="true"><span>03</span><span>03</span><span>03</span></div><span class="hw-tag" data-ar="الخطوة 3">Step 3</span></div><div class="hw-body"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11h18l2 18H5ZM11 11V8a5 5 0 0 1 10 0v3m-10 8 3 3 7-7"/></svg><h3 data-ar="اطلب أو احجز">Order / Book</h3><p data-ar="أكمل طلبك أو حجزك بأمان.">Complete your order or booking securely.</p></div></li>
+<li class="hw-card"><div class="hw-head"><div class="hw-roll notranslate" translate="no" aria-hidden="true"><span>04</span><span>04</span><span>04</span></div><span class="hw-tag" data-ar="الخطوة 4">Step 4</span></div><div class="hw-body"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 3 3 9 9 4-9 3-3 10-3-10-10-3 10-4ZM26 2v6m-3-3h6M5 24v6m-3-3h6"/></svg><h3 data-ar="احتفل">Celebrate</h3><p data-ar="استمتع بتجربة سلسة لا تُنسى.">Enjoy a seamless and memorable experience.</p></div></li>
+</ol></div></div></section>
+@await Html.PartialAsync("~/Areas/Customer/Views/Shared/_MoreThanShopping.cshtml")
 
 </main>
 <footer class="footer">
@@ -78,7 +78,7 @@
 <!-- Customer Support -->
 <div class="footer-column">
 <h3>Customer Support</h3>
-<a href="/Customer/customer-contact">Contact Us</a>
+<a href="/Customer/customer-about#contact-us">Contact Us</a>
 <a href="/Customer/customer-help">Help Center</a>
 <a href="/Customer/customer-refund-cancellation-policy">
 
@@ -124,7 +124,9 @@
 <script src="../../js/eventbox-transactions.js?v=marketplace-guest-6&amp;mvc=1"></script>
 <script src="/Customer/customer.js/customer-commerce.js?v=chocolate-1&amp;mvc=1"></script>
 <script src="../customer.js/customer-how-it-works.js?v=b2&amp;mvc=1"></script>
-<script src="../../js/eventbox-brand.js?v=custom-package-2&amp;mvc=1"></script>
+<script src="/Customer/customer.js/hiw-journey.js?v=8&amp;mvc=1"></script>
+<script src="/Customer/customer.js/hiw-more.js?v=1&amp;mvc=1"></script>
+<script src="../../js/eventbox-brand.js?v=no-contact-1&amp;mvc=1"></script>
 </body>
 </html>
 

@@ -51,7 +51,6 @@ internal static class PageDataKeys
         ["customer-about"] = [],
         ["customer-how-it-works"] = [],
         ["customer-help"] = ["supportMessages"],
-        ["customer-contact"] = ["contactMessages"],
         ["customer-refund-cancellation-policy"] = [],
         ["admin-dashboard"] = ["adminCustomers", "adminProviders", "shopProducts", "eventCoordinatorServices", "eb.orders", "eb.bookings", "reviews", "adminComplaints", "adminPayments"],
         ["admin-customers"] = ["adminCustomers"],

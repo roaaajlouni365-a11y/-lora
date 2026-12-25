@@ -1,0 +1,202 @@
+/* One light palette for every Customer page, matching the homepage.
+   Loads after elora-typography.css because that shared file also paints buttons for the other areas.
+   Page #FBF6EE, tint #F4EBDF, card #FFFDF9, ink #2F2119, muted #6D5A4C, brand #700B12, hover #560A10, line #E4D6C3.
+   Dark mode, status colours and photos are left alone. */
+html.elora-midnight:not(.eb-dark):is(#elora-dark-scope,html):is(#elora-dark-scope,html):is(#elora-dark-scope,html):is(#elora-dark-scope,html):is(#elora-dark-scope,html) body {
+  & :is(.add-btn,.create-btn,.view-all-btn,.send-btn,.primary-link,.primary-btn,.btn-primary,.contact-btn,.login-btn,.cat-card-view,.bookings-tab.active,.policy-link.active,.not-found a,.empty-state .primary-link) {
+    background: #700b12 !important;
+    border-color: #700b12 !important;
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+  }
+  & :is(.add-btn,.create-btn,.view-all-btn,.send-btn,.primary-link,.primary-btn,.btn-primary,.contact-btn,.login-btn,.cat-card-view):is(:hover,:focus-visible) {
+    background: #560a10 !important;
+    border-color: #560a10 !important;
+  }
+  & :is(.back-btn,.cancel-btn,.review-btn,.clear-filters) {
+    color: #700b12 !important;
+    -webkit-text-fill-color: #700b12 !important;
+  }
+  & .cr-track > span {
+    background: #700b12 !important;
+  }
+  &:not(#elora-home-scroll) header.navbar {
+    background-color: #fffaf6 !important;
+  }
+  &:not(#elora-home-scroll) footer.footer {
+    background: #eee4d5 !important;
+    border-color: #dacbb6 !important;
+  }
+}
+
+/* Page surfaces: one ivory background, with cards as the only lighter layer. */
+html.elora-midnight:not(.eb-dark):is(#elora-dark-scope,html):is(#elora-dark-scope,html):is(#elora-dark-scope,html):is(#elora-dark-scope,html):is(#elora-dark-scope,html) body.el-customer-glass:not(#elora-home-scroll):not(.elora-auth-page):not(.el-unified-login) {
+  background: #fbf6ee !important;
+  & :is(main,main > section,main > section > section,.account-content,.account-content > section,.account-page,.cart-page,.checkout-page,.el-shop-page,.gift-ai-page,.gift-ai-head,.ai-page,.confirmation-page,.page-header,.page-head,.orders-hero,.bookings-hero,.recipients-hero,.reminders-hero,.notifications-hero,.wishlist-hero,.profile-hero,.reviews-heading,.reviews-content,.help-hero):not(.panel,.card,[class*="card"],[class*="panel"],dialog) {
+    background: transparent !important;
+  }
+  & :is(.feedback-hero,.policy-hero,.search-hero,.subscription-hero) {
+    background: #f4ebdf !important;
+  }
+}
+
+/* Elements whose own page stylesheet still paints the old rose tones. */
+html.elora-midnight:not(.eb-dark):is(#elora-dark-scope,html):is(#elora-dark-scope,html):is(#elora-dark-scope,html):is(#elora-dark-scope,html):is(#elora-dark-scope,html) body {
+  --bg: #fbf6ee !important;
+  --powder: #f4ebdf !important;
+  --rose: #eadfce !important;
+  --accent: #700b12 !important;
+  --pink-light: #f4ebdf !important;
+  --rose-soft: #f4ebdf !important;
+  --messages-rose: #700b12 !important;
+  --messages-blush: #f4ebdf !important;
+  --messages-line: #e4d6c3 !important;
+  --shop-bg: #fbf6ee !important;
+  --shop-surface: #fffdf9 !important;
+  --shop-ink: #2f2119 !important;
+  --shop-muted: #6d5a4c !important;
+  --shop-selected: #eadfce !important;
+  --shop-border: #e4d6c3 !important;
+  --ai-primary-2: #700b12 !important;
+  --ai-soft: #f4ebdf !important;
+  --ai-muted: #f4ebdf !important;
+  & .gift-ai-page {
+    --g-primary-light: #700b12 !important;
+    --g-bg: #fbf6ee !important;
+    --g-muted: #f4ebdf !important;
+    --g-beige: #f4ebdf !important;
+  }
+  & .account-content {
+    --personal-rose: #700b12 !important;
+  }
+  /* Solid brand controls */
+  & :is(.register-btn,.reviews-primary,#markAllReadBtn,.gift-btn.primary,.hiw-primary,.notification-actions .open-btn,.order-feedback-button,.favorite-actions button:last-child),
+  & :is(.favorites-category-tabs,.notification-category-tabs) button[aria-pressed="true"],
+  & .favorites-pagination button[aria-current],
+  & .inbox-unread,
+  & .delivery-icon span {
+    background: #700b12 !important;
+    border-color: #700b12 !important;
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+  }
+  & :is(.register-btn,.reviews-primary,#markAllReadBtn,.gift-btn.primary,.hiw-primary,.notification-actions .open-btn,.order-feedback-button):hover {
+    background: #560a10 !important;
+  }
+  & :is(.favorites-category-tabs,.notification-category-tabs) button[aria-pressed="true"] :is(span,i) {
+    color: inherit !important;
+  }
+  /* Champagne tints */
+  & :is(.reviews-summary,.favorites-heading-icon,.notification-heading-icon,.notification-icon,.type-badge,.status-badge,.recommended,.order-thumb,.booking-media,.booking-category,.empty-icon,.elora-ai-note,.coordinator-card-cover,.coordinator-avatar,.review-image,.review-verified,.history-offer,.delivery-icon,.delivery-order,.cart-feedback,.cart-item-image,.gift-step legend > span,.public-service > img,.hiw-hero-image,.hiw-feature-photo,.fl-card-photo,.coordinator-service-tags > span),
+  & .review-card-body > small,
+  & .notification-overview button[aria-pressed="true"] {
+    background: #f4ebdf !important;
+    border-color: #e4d6c3 !important;
+  }
+  & :is(.type-badge,.recommended,.booking-category,.review-verified,.elora-ai-note) {
+    color: #2f2119 !important;
+    -webkit-text-fill-color: #2f2119 !important;
+  }
+  & .reviews-summary meter {
+    background: #e4d6c3 !important;
+  }
+  & .reviews-summary meter::-webkit-meter-bar {
+    background: #e4d6c3 !important;
+    border-color: #e4d6c3 !important;
+  }
+  & :is(.order-number-box,.ai-icon,.step > span,.elora-ai-chip:not(.is-star)),
+  & .account-choice:has(input:checked) {
+    background: #eadfce !important;
+    border-color: #dacbb6 !important;
+    color: #2f2119 !important;
+  }
+  /* Card surfaces and lines */
+  & :is(.hiw-step,.hiw-feature,.elora-ai-budget,.clear-btn,.favorites-search,.notification-search,.messages-empty,.gift-form,.gift-describe,.gift-btn.ghost,.chip,.gift-ai-label,.login-card,.register-card,.forgot-card,.input-wrap,.input-field,.password-field,.account-choice:not(:has(input:checked)),.registration-back,.fl-heart,.fl-filter-toggle),
+  & .notification-overview button:not([aria-pressed="true"]),
+  & .notification-category-tabs button:not([aria-pressed="true"]),
+  & .forgot-card input {
+    background-color: #fffdf9 !important;
+    border-color: #e4d6c3 !important;
+  }
+  & :is(.account-choice.selected,.passkey-login,.signup,.login-link,.back-login,.language) {
+    border-color: #e4d6c3 !important;
+  }
+  /* Text */
+  & :is(.login-card,.register-card,.forgot-card) :is(h1,label,legend,strong,.description,.signup,.login-link,.back-login,.register-header p,.password-requirements span),
+  & :is(.notification-overview,.notification-category-tabs) button:not([aria-pressed="true"]) :is(strong,span) {
+    color: #2f2119 !important;
+  }
+  & :is(.coordinator-card-description,.coordinator-card-meta > span,.coordinator-card-name > p,.coordinator-service-tags > span,.event-service-summary,.gift-ai-head p,.hiw-hero-copy > p,.hiw-section-heading > p,.hiw-step > p,.hiw-feature-copy > p,.hiw-step-number) {
+    color: #6d5a4c !important;
+  }
+  & :is(#hiwTitle em,.approved-badge,.coordinator-card-meta i,.empty-icon i,.review-empty i,.order-thumb,.booking-media,.booking-meta i,.delivery-order > i,.chat-person time,.chat-start-hint > i,.gift-state > i,.el-footer-logo,.navbar .icon-btn i,.account-trigger i,.eb-theme-toggle,.eb-lang-toggle) {
+    color: #700b12 !important;
+  }
+}
+
+html.elora-midnight:not(.eb-dark):is(#elora-dark-scope,html):is(#elora-dark-scope,html):is(#elora-dark-scope,html):is(#elora-dark-scope,html):is(#elora-dark-scope,html) body {
+  &.el-checkout .checkout-summary h2,
+  &.el-checkout .checkout-summary h2 i {
+    color: #fff !important;
+  }
+  &#elora-home-scroll .navbar .el-nav-drop > a i {
+    color: #382b20 !important;
+    -webkit-text-fill-color: #382b20 !important;
+  }
+  & :is(#coordinatorResultCount,.booking-search-field > i,.gift-progress > span,.gift-step legend,.gift-field > span,.chip,.elora-ai-field > span,.elora-ai-cats legend,.elora-ai-check > span,.elora-ai-chip.is-star) {
+    color: #700b12 !important;
+  }
+  & :is(#createIntro,.account-choice small,.password-requirements li,.hiw-benefit > p,.gift-describe-actions .counter,.gift-describe-actions .counter span,.cart-header p,.summary-row > span:first-child) {
+    color: #6d5a4c !important;
+  }
+  & .account-sidebar nav a:not([aria-current="page"]):is(:hover,:focus-visible) {
+    background: #f4ebdf !important;
+  }
+  & .reviews-type-tabs button:not([aria-pressed="true"]) {
+    color: #2f2119 !important;
+  }
+  & :is(.el-shop-categories button:not([aria-pressed="true"]),.hiw-secondary,.gift-actions,.notification-category-tabs) {
+    border-color: #e4d6c3 !important;
+  }
+}
+
+/* Dark mode: only text and icons that were unreadable on the navy surfaces. */
+html.elora-midnight.eb-dark:is(#elora-dark-scope,html):is(#elora-dark-scope,html):is(#elora-dark-scope,html):is(#elora-dark-scope,html):is(#elora-dark-scope,html) body {
+  & .reviews-summary {
+    background: #19283b !important;
+    border-color: #34465c !important;
+  }
+  & :is(.favorites-search,.notification-search) {
+    background: #19283b !important;
+    border-color: #34465c !important;
+  }
+  & :is(#coordinatorResultCount,.coordinator-card-meta > span,.coordinator-card-meta i,.booking-search-field > i,.notification-overview i,.tab-btn.active #productCount,.required-mark) {
+    color: #e8c9a5 !important;
+    -webkit-text-fill-color: #e8c9a5 !important;
+  }
+  & .tab-btn #productCount {
+    background: #24374e !important;
+  }
+  & .reviews-summary :is(.review-average,.review-total,div) > :is(span:not(.review-stars),i) {
+    color: #f5f0e8 !important;
+    -webkit-text-fill-color: #f5f0e8 !important;
+  }
+  & :is(.favorites-heading-icon,.notification-heading-icon,.coordinator-service-tags > span) {
+    background: #24374e !important;
+    color: #e8c9a5 !important;
+  }
+  & :is(.favorites-heading-icon,.notification-heading-icon) i {
+    color: #e8c9a5 !important;
+  }
+  & .reviews-summary meter,
+  & .reviews-summary meter::-webkit-meter-bar {
+    background: #34465c !important;
+    border-color: #34465c !important;
+  }
+}
+
+/* The homepage shares the same ivory behind its sections. */
+html.elora-midnight:not(.eb-dark):is(#elora-dark-scope,html):is(#elora-dark-scope,html):is(#elora-dark-scope,html):is(#elora-dark-scope,html):is(#elora-dark-scope,html):has(body#elora-home-scroll),
+html.elora-midnight:not(.eb-dark):is(#elora-dark-scope,html):is(#elora-dark-scope,html):is(#elora-dark-scope,html):is(#elora-dark-scope,html):is(#elora-dark-scope,html) body#elora-home-scroll {
+  background: #fbf6ee !important;
+}

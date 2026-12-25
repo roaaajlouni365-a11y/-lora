@@ -60,7 +60,7 @@ window.EloraAttachmentMarkup=function(a){if(!a||!/^data:(image\/(png|jpeg|webp|g
   const nav=header.querySelector('.nav-links');
   const page=(((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname).split('/').pop()||'').toLowerCase();
   if(nav){
-   const want=[['customer-home.html','Home'],['customer-categories.html','Shop'],['customer-services.html','Services & Experiences'],['customer-how-it-works.html','How It Works'],['customer-about.html','About Us'],['customer-contact.html','Contact Us']];
+   const want=[['customer-home.html','Home'],['customer-categories.html','Shop'],['customer-services.html','Services & Experiences'],['customer-how-it-works.html','How It Works'],['customer-about.html','About Us']];
    const links=[...nav.querySelectorAll(':scope > a')];
    const byHref=h=>links.find(a=>(a.getAttribute('href')||'').toLowerCase()===h);
    nav.replaceChildren();

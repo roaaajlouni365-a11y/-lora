@@ -1,0 +1,301 @@
+/* Homepage sections below the boutique hero. Everything is scoped to #homeSections (.eh). */
+body#elora-home-scroll {
+  --eh-paper:#fbf6ee;
+  --eh-tint:#fbf6ee;
+  --eh-card:#fffdf9;
+  --eh-ink:#2f2119;
+  --eh-muted:#6d5a4c;
+  --eh-brand:#700b12;
+  --eh-gold:#c6a46a;
+  --eh-line:#e4d6c3;
+  --eh-shadow:0 10px 30px #4a2f1a14;
+}
+html.eb-dark body#elora-home-scroll {
+  --eh-paper:#0d1726;
+  --eh-tint:#101c2c;
+  --eh-card:#19283b;
+  --eh-ink:#f5f0e8;
+  --eh-muted:#b8c2d0;
+  --eh-brand:#e8c9a5;
+  --eh-line:#34465c;
+  --eh-shadow:0 10px 30px #0004;
+}
+/* The :is() guards outrank the shared dark theme, which uses the same technique; no such ID exists. */
+html:is(#eh-scope,html):is(#eh-scope,html):is(#eh-scope,html):is(#eh-scope,html):is(#eh-scope,html) body#elora-home-scroll main > .eh.eh {
+  /* Rises over the last frame of the boutique as the hero scrolls away. */
+  position:relative;
+  z-index:2;
+  margin-top:-28px;
+  border-radius:28px 28px 0 0;
+  overflow:clip;
+  background:var(--eh-paper);
+  color:var(--eh-ink);
+  font-family:'DM Sans','Elora Sans',system-ui,sans-serif;
+
+  & *, & *::before, & *::after { box-sizing:border-box; }
+  & [hidden] { display:none !important; }
+  & > section {
+    padding:clamp(52px,6.2vw,92px) max(5vw,20px);
+    background:var(--eh-paper);
+  }
+  & > section > * { max-width:1280px; margin-inline:auto; }
+  & > .eh-products, & > .eh-feedback { background:var(--eh-tint); }
+  & img { display:block; max-width:none; }
+  & a { color:inherit; text-decoration:none; }
+  & :is(a,button):focus-visible { outline:2px solid var(--eh-brand) !important; outline-offset:4px; }
+
+  /* ---------- shared heading ---------- */
+  & .eh-head { text-align:center; margin-bottom:clamp(30px,3.6vw,54px); }
+  & .eh-script.eh-script {
+    margin:0;
+    color:var(--eh-brand) !important;
+    font:400 clamp(32px,3vw,44px)/1.1 'Waterfall','Edwardian Script ITC','Great Vibes',cursive !important;
+    letter-spacing:0 !important;
+  }
+  & h2 {
+    margin:4px 0 0;
+    color:var(--eh-ink) !important;
+    font:500 clamp(30px,3.4vw,50px)/1.16 'Playfair Display','Elora Display',Georgia,serif !important;
+    letter-spacing:-.02em !important;
+    text-wrap:balance;
+  }
+  & .eh-lead { max-width:46ch; margin:14px auto 0; text-wrap:balance; color:var(--eh-muted) !important; font-size:16px; line-height:1.6; }
+  & .eh-empty { margin:0 auto; text-align:center; color:var(--eh-muted) !important; font-size:16px; line-height:1.6; }
+  & .eh-more {
+    display:block;
+    width:fit-content;
+    margin:clamp(28px,3vw,44px) auto 0;
+    padding:6px 2px;
+    border:0;
+    background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat !important;
+    color:var(--eh-brand) !important;
+    font:500 15px/1.5 'DM Sans','Elora Sans',sans-serif;
+    cursor:pointer;
+    transition:background-size .35s;
+  }
+  & .eh-more:hover { background-size:40% 1px !important; }
+
+  /* ---------- 02 circles ---------- */
+  & .eh-discover { scroll-margin-top:0; padding-top:clamp(104px,9vw,136px); }
+  & .eh-circles { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(24px,3.4vw,52px); }
+  & .eh-circle { display:block; text-align:center; }
+  & .eh-ring {
+    position:relative;
+    display:block;
+    aspect-ratio:1;
+    margin:9px;
+    border-radius:50%;
+    box-shadow:0 0 0 1px var(--eh-gold);
+    transition:box-shadow .5s;
+  }
+  & .eh-ring::after {
+    content:'';
+    position:absolute;
+    inset:-9px;
+    border-radius:50%;
+    box-shadow:inset 0 0 0 1px var(--eh-gold);
+    opacity:.35;
+    transition:opacity .5s, transform .5s;
+  }
+  & .eh-ring img { width:100%; height:100%; object-fit:cover; border-radius:50%; clip-path:circle(50%); transition:scale .8s cubic-bezier(.2,.7,.2,1), clip-path .8s cubic-bezier(.2,.7,.2,1); }
+  & .eh-circle h3 { margin:24px 0 0; color:var(--eh-ink) !important; font:500 clamp(18px,1.55vw,22px)/1.3 'Playfair Display','Elora Display',Georgia,serif !important; letter-spacing:-.01em !important; }
+  & .eh-circle p { max-width:26ch; margin:7px auto 0; color:var(--eh-muted) !important; font-size:14.5px; line-height:1.55; text-wrap:balance; }
+
+  /* ---------- 03 products ---------- */
+  & .eh-carousel { position:relative; }
+  & .eh-track {
+    --gap:clamp(14px,1.8vw,26px);
+    display:grid;
+    grid-auto-flow:column;
+    grid-auto-columns:calc((100% - 3 * var(--gap)) / 4);
+    gap:var(--gap);
+    margin:0;
+    padding:0;
+    list-style:none;
+    overflow-x:auto;
+    overscroll-behavior-x:contain;
+    scroll-snap-type:x mandatory;
+    scrollbar-width:none;
+  }
+  & .eh-track::-webkit-scrollbar { display:none; }
+  & .eh-track.is-few { justify-content:center; }
+  & .eh-item { position:relative; min-width:0; scroll-snap-align:start; }
+  & .eh-photo { display:block; aspect-ratio:1; overflow:hidden; border-radius:4px; background:var(--eh-line); }
+  & .eh-photo img { width:100%; height:100%; object-fit:cover; transition:transform .8s cubic-bezier(.2,.7,.2,1); }
+  & .eh-item-row { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-top:14px; }
+  & .eh-item h3 { margin:0; font:500 16px/1.4 'DM Sans','Elora Sans',sans-serif !important; letter-spacing:0 !important; color:var(--eh-ink) !important; }
+  & .eh-item h3 a { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  & .eh-price { margin:4px 0 0; color:var(--eh-muted) !important; font-size:15px; line-height:1.5; }
+  & .eh-item button {
+    display:grid;
+    place-items:center;
+    width:40px;
+    height:40px;
+    flex:none;
+    padding:0;
+    border:0;
+    border-radius:50%;
+    background:none;
+    color:var(--eh-ink);
+    cursor:pointer;
+  }
+  & .eh-item svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+  & .eh-item .eh-heart { position:absolute; top:10px; inset-inline-end:10px; background:#fffdf9 !important; color:#700b12 !important; }
+  & .eh-heart[aria-pressed=true] svg { fill:currentColor; }
+  & .eh-item .eh-add { margin:-6px 0 0; margin-inline-end:-6px; color:var(--eh-brand) !important; background:none !important; transition:background .25s; }
+  & .eh-item .eh-add:hover { background:var(--eh-line) !important; }
+  & .eh-item button:disabled { opacity:.45; cursor:default; }
+  & .eh-arrow {
+    position:absolute;
+    z-index:2;
+    top:calc((100% - 74px) / 2);
+    translate:0 -50%;
+    display:grid;
+    place-items:center;
+    width:44px;
+    height:44px;
+    padding:0;
+    border:0;
+    border-radius:50%;
+    background:var(--eh-card) !important;
+    color:var(--eh-brand) !important;
+    box-shadow:var(--eh-shadow);
+    cursor:pointer;
+    transition:opacity .25s;
+  }
+  & .eh-arrow svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+  & .eh-arrow.is-prev { inset-inline-start:-22px; }
+  & .eh-arrow.is-next { inset-inline-end:-22px; }
+  & .eh-arrow:disabled { opacity:0; pointer-events:none; }
+
+  /* ---------- 04 occasions ---------- */
+  & .eh-tiles { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:clamp(10px,1.2vw,18px); }
+  & .eh-tile { position:relative; display:block; aspect-ratio:15/22; overflow:hidden; border-radius:10px; isolation:isolate; background:#3a271c; }
+  & .eh-tile img { width:100%; height:100%; object-fit:cover; filter:saturate(.9) !important; transition:transform .9s cubic-bezier(.2,.7,.2,1); }
+  & .eh-tile::after { content:''; position:absolute; inset:45% 0 0; background:linear-gradient(transparent,#1d0f0ad9); }
+  & .eh-tile-name {
+    position:absolute;
+    z-index:1;
+    inset:auto 0 0;
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    gap:10px;
+    padding:clamp(14px,1.4vw,20px);
+    color:#fdf6ea !important;
+    font:500 clamp(18px,1.6vw,23px)/1.25 'Playfair Display','Elora Display',Georgia,serif !important;
+  }
+  & .eh-tile-name span { color:inherit !important; font:inherit !important; }
+  & :is(.eh-tile-name,.eh-svc) svg:not(.eh-star) {
+    flex:none; width:22px; height:22px; margin-bottom:3px; fill:none; stroke:#fdf6ea; stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round;
+    opacity:0; translate:-8px 0; transition:opacity .35s, translate .35s;
+  }
+
+  /* ---------- 05 services: editorial grid ---------- */
+  & .eh-services-head { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:center; gap:16px; margin-bottom:clamp(28px,3.4vw,48px); }
+  & .eh-services-head > div { grid-column:span 2; }
+  & .eh-services-head .eh-script { font-size:clamp(25px,2vw,29px) !important; color:var(--eh-ink) !important; }
+  & .eh-services-head h2 { margin:0; font:400 clamp(32px,3.1vw,44px)/1.15 'Antic Didone','Playfair Display',Georgia,serif !important; letter-spacing:0 !important; }
+  & .eh-services-head > p { margin:0; padding-inline-start:9%; color:var(--eh-muted) !important; font-size:14px; line-height:1.5; }
+  & .eh-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+  & .eh-svc, & .eh-open { aspect-ratio:302/290; }
+  & .eh-svc { position:relative; display:block; overflow:hidden; border-radius:8px; background:#241811; isolation:isolate; }
+  & .eh-svc img { width:100%; height:100%; object-fit:cover; transition:transform .9s cubic-bezier(.2,.7,.2,1); }
+  & .eh-svc::after { content:''; position:absolute; inset:0; background:linear-gradient(#170e08a6,#170e086b 45%,#170e08d9); transition:opacity .5s; }
+  & .eh-svc-copy { position:absolute; z-index:1; inset:0; display:flex; flex-direction:column; align-items:flex-start; padding:6% 6% 5%; }
+  & .eh-star { width:26px; height:26px; margin-inline-start:3%; fill:#e6b75c; }
+  & .eh-svc h3 { margin:12px 0 auto; padding-inline-start:3%; color:#fdf6ea !important; font:400 clamp(21px,1.9vw,27px)/1.2 'Antic Didone','Playfair Display',Georgia,serif !important; letter-spacing:0 !important; }
+  & .eh-svc p { max-width:44ch; margin:0; padding-inline-end:26px; color:#f0e5d6 !important; font-size:13.5px; line-height:1.45; }
+  & .eh-svc > .eh-go.eh-go { position:absolute; z-index:1; inset-block-end:6%; inset-inline-end:5%; margin:0; }
+  & .eh-open { display:grid; place-items:center; text-align:center; }
+  & .eh-open.eh-open { color:var(--eh-ink) !important; font-size:clamp(44px,4.6vw,66px) !important; }
+
+  /* ---------- 06 feedback masonry ---------- */
+  & .eh-label { width:fit-content; margin:0 auto 14px; padding:5px 14px; border-radius:6px; background:#700b12; color:#fdf6ea !important; font-size:13px; font-weight:500; line-height:1.4; }
+  & .eh-masonry { display:flex; justify-content:center; align-items:flex-start; gap:clamp(16px,2.3vw,32px); }
+  & .eh-col { display:grid; flex:0 1 calc((100% - 2 * clamp(16px,2.3vw,32px)) / 3); gap:18px; min-width:0; }
+  & .eh-review { margin:0; padding:28px 26px 32px; border-radius:20px; background:var(--eh-card); box-shadow:var(--eh-shadow); }
+  & .eh-review header { display:grid; grid-template-columns:46px minmax(0,1fr) 24px; align-items:center; gap:14px; margin:0; padding:0; background:none; }
+  & .eh-avatar { display:grid; place-items:center; width:46px; height:46px; border-radius:50%; background:#efe1cf; color:#700b12; font:500 20px/1 'Playfair Display','Elora Display',Georgia,serif; }
+  & .eh-who { display:block; color:var(--eh-ink); font-size:17px; font-weight:600; line-height:1.3; }
+  & .eh-what { display:block; margin-top:1px; color:var(--eh-muted); font-size:13px; line-height:1.4; }
+  & .eh-quote { align-self:start; width:24px; height:24px; fill:var(--eh-brand); }
+  & .eh-review blockquote { margin:20px 0 0; padding:0; border:0; background:none; color:var(--eh-ink); font-size:19px; font-weight:500; line-height:1.5; overflow-wrap:anywhere; }
+  & .eh-stars { display:block; margin-top:16px; color:#a8803f; font-size:15px; letter-spacing:.14em; }
+  & .eh-stars i { color:var(--eh-line); font-style:normal; }
+
+  /* ---------- hover and reveal ---------- */
+  @media (hover:hover) {
+    & .eh-circle:hover .eh-ring { box-shadow:0 0 0 2px var(--eh-gold); }
+    & .eh-circle:hover .eh-ring::after { opacity:.9; transform:scale(1.025); }
+    & .eh-circle:hover img { scale:1.06; clip-path:circle(47.2%); }
+    & .eh-item:hover .eh-photo img, & .eh-tile:hover img, & .eh-svc:hover img { transform:scale(1.045); }
+    & .eh-svc:hover::after { opacity:.82; }
+  }
+  & :is(.eh-tile,.eh-svc):is(:hover,:focus-visible) svg:not(.eh-star) { opacity:1; translate:0 0; }
+  &.is-live [data-reveal] { opacity:0; translate:0 18px; transition:opacity .8s, translate .8s cubic-bezier(.2,.7,.2,1); }
+  &.is-live [data-reveal].is-in { opacity:1; translate:0 0; }
+
+  /* ---------- Arabic ---------- */
+  &[dir=rtl] {
+    & :is(.eh-who,.eh-what,.eh-price) { text-align:right; }
+    & h2 { line-height:1.35 !important; }
+    & :is(.eh-circle p,.eh-svc p,.eh-services-head > p) { font-size:15.5px; }
+    & svg:is(.eh-go), & .eh-tile-name svg, & .eh-arrow svg { scale:-1 1; }
+    & :is(h2,h3,.eh-tile-name,.eh-more,p,blockquote):not(.eh-item h3) { font-family:'Elora Arabic','IBM Plex Sans Arabic',Tahoma,sans-serif !important; letter-spacing:0 !important; }
+    & .eh-script.eh-script { font-family:'Elora Arabic','IBM Plex Sans Arabic',Tahoma,sans-serif !important; font-size:clamp(17px,1.5vw,21px) !important; }
+    & .eh-open.eh-open { font-size:clamp(30px,3vw,42px) !important; }
+  }
+
+  /* ---------- tablet ---------- */
+  @media (max-width:960px) {
+    & .eh-track { grid-auto-columns:calc((100% - 2 * var(--gap)) / 3); }
+    & .eh-arrow.is-prev { inset-inline-start:-10px; }
+    & .eh-arrow.is-next { inset-inline-end:-10px; }
+    & .eh-tiles {
+      grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:clamp(190px,27vw,250px);
+      max-width:none; margin-inline:calc(-1 * max(5vw,20px)); padding-inline:max(5vw,20px);
+      overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x proximity; scroll-padding-inline:max(5vw,20px); scrollbar-width:none;
+    }
+    & .eh-tile { scroll-snap-align:start; }
+    & .eh-tiles::-webkit-scrollbar { display:none; }
+    & .eh-svc p { font-size:12.5px; }
+    & .eh-grid { gap:12px; }
+    & .eh-svc, & .eh-open { aspect-ratio:1/1.12; }
+    & .eh-col { flex-basis:50%; }
+  }
+  @media (max-width:760px) {
+    & .eh-circles { grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px 16px; }
+    & .eh-circle p { font-size:14px; }
+    & .eh-track { grid-auto-columns:calc((100% - var(--gap)) / 2); }
+    & .eh-item-row { gap:4px; }
+    & .eh-item h3 { font-size:15px !important; }
+    & .eh-item h3 a { -webkit-line-clamp:3; }
+    & .eh-services-head { grid-template-columns:minmax(0,1fr); }
+    & .eh-services-head > div { grid-column:auto; }
+    & .eh-services-head > p { padding:0; font-size:15px; }
+    & .eh-grid { grid-template-columns:minmax(0,1fr); }
+    & .eh-svc { aspect-ratio:302/270; }
+    & .eh-svc p { font-size:14px; }
+    & .eh-open { aspect-ratio:auto; padding:14px 0; }
+    /* What We Do opens the list, Made with Care sits between the two pairs. */
+    & .is-3 { order:-1; }
+    & .eh-col { flex-basis:100%; }
+  }
+  @media (hover:none) { & :is(.eh-tile,.eh-svc) svg:not(.eh-star) { opacity:.85; translate:0 0; } }
+  @media (prefers-reduced-motion:reduce) {
+    & *, & *::before, & *::after { transition:none !important; animation:none !important; }
+    & .eh-track { scroll-behavior:auto; }
+  }
+}
+/* The footer shares the sections' container. */
+html body#elora-home-scroll footer.footer.el-footer.el-footer { padding:clamp(44px,4.6vw,68px) max(5vw,20px) 0 !important; }
+html body#elora-home-scroll footer.footer.el-footer.el-footer :is(.footer-container,.footer-bottom) { box-sizing:border-box; width:100%; max-width:1280px; margin-inline:auto; padding-inline:0; }
+html body#elora-home-scroll footer.footer.el-footer.el-footer .footer-container { padding-top:0; }
+html body#elora-home-scroll footer.footer .footer-column a { width:fit-content; }
+html body#elora-home-scroll footer.footer[dir=rtl] .footer-column { text-align:right; }
+html body#elora-home-scroll footer.footer[dir=rtl] :is(h3,a,p) { font-family:'Elora Arabic','IBM Plex Sans Arabic',Tahoma,sans-serif !important; }
+@media (max-width:600px) {
+  html body#elora-home-scroll footer.footer.el-footer.el-footer .footer-container { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  html body#elora-home-scroll footer.footer.el-footer .footer-brand { grid-column:1 / -1; }
+}

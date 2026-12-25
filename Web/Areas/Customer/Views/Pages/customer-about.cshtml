@@ -12,27 +12,99 @@
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/ media="print" data-async-stylesheet><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Élora | About Us</title>
-<link href="../customer.css/customer-about.css?v=editorial-20261204" rel="stylesheet"/>
+<script>try{document.documentElement.dir=localStorage.getItem('eb-lang')==='ar'?'rtl':'ltr';}catch(_){}</script>
 
 <link rel="stylesheet" href="../customer.css/customer-navbar-clean.css?v=elora-6">
 <link rel="stylesheet" href="../../Share/eventbox-brand.css?v=navcompact-20261202">
     <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" media="print" data-async-stylesheet>
-<link rel="stylesheet" href="../customer.css/customer-navbar-unified.css?v=floating-1"><link rel="stylesheet" href="/Customer/customer.css/customer-home-colors.css?v=coordinator-palette-2">
+<link rel="stylesheet" href="../customer.css/customer-navbar-unified.css?v=floating-1"><link rel="stylesheet" href="/Customer/customer.css/customer-home-colors.css?v=ivory-1">
 <link rel="stylesheet" href="/Customer/customer.css/customer-commerce.css?v=marketplace-6">
 <link rel="stylesheet" href="/Customer/customer.css/customer-glass-surfaces.css?v=solid-home-2">
-<link rel="stylesheet" href="/Customer/customer.css/customer-owner-colors.css?v=coordinator-palette-2">
+<link rel="stylesheet" href="/Customer/customer.css/customer-owner-colors.css?v=ivory-1">
 <link rel="stylesheet" href="/Share/elora-dark-theme.css?v=midnight-3">
 
 <link rel="stylesheet" href="/Share/fonts/elora-fonts.css?v=1">
 <link rel="stylesheet" href="/Share/elora-typography.css?v=6">
+<link rel="stylesheet" href="/Customer/customer.css/customer-palette.css?v=6">
+<link rel="stylesheet" href="/Customer/customer.css/about-film.css?v=2">
+<link rel="stylesheet" href="/Customer/customer.css/gift-finder.css?v=3">
 </head>
-<body class="el-customer-glass">
+<body class="el-customer-glass el-about">
 
 @await Html.PartialAsync("~/Areas/Customer/Views/Shared/_CustomerNavbar.cshtml")
 
-<main>
-<section class="about-editorial-hero"><div class="about-hero-copy"><span class="about-kicker">THE STORY OF ÉLORA</span><h1>Every Moment Deserves to Be Beautiful.</h1><p>A thoughtful gift. A table gathered with love. A celebration that feels like you. Élora brings the details together, so you can make room for the moment.</p><a class="about-action " href="/Customer/customer-categories">Explore Categories<span aria-hidden="true">↗</span></a></div><figure><img src="../../Share/how-it-works/celebration.png" alt="A candlelit celebration with flowers and a thoughtfully set table" loading="eager" decoding="async"></figure></section><section class="about-story"><figure><img src="../../Share/home-categories/gifts.png" alt="A cream wrapped gift finished with a satin ribbon" loading="lazy" decoding="async"></figure><div><span class="about-kicker">A LITTLE THOUGHT. A LASTING FEELING.</span><h2>Inspired by life's special moments.</h2><p>From choosing flowers to finding an event coordinator, the details of a meaningful occasion belong together. Élora connects gifts, event services, bookings, reminders, and personalized recommendations in one place.</p><p>Discover something lovely, save the people and dates that matter, and plan your next celebration at your own pace.</p></div></section><section class="about-offer"><header><span class="about-kicker">WAYS TO MAKE IT MEANINGFUL</span><h2>For the gift. For the gathering. For them.</h2></header><div class="about-offer-grid"><article><a class="about-image-link" href="/Customer/customer-categories"><img src="../../Share/home-categories/flowers-v2.png" alt="Thoughtful Gifts" loading="lazy" decoding="async"></a><h3>Thoughtful Gifts</h3><p>Discover flowers, gifts, cakes, and little surprises for the people and occasions you care about.</p><a class="about-text-link" href="/Customer/customer-categories">Discover gifts <span aria-hidden="true">↗</span></a></article><article><a class="about-image-link" href="/Customer/customer-coordinators"><img src="../../Share/how-it-works/celebration.png" alt="Beautiful Events" loading="lazy" decoding="async"></a><h3>Beautiful Events</h3><p>Explore coordinators and their published services, discover their work, and discuss the celebration you have in mind.</p><a class="about-text-link" href="/Customer/customer-coordinators">Meet coordinators <span aria-hidden="true">↗</span></a></article><article><a class="about-image-link" href="/Customer/customer-how-it-works"><img src="../../Share/how-it-works/booking-planner.png" alt="Effortless Planning" loading="lazy" decoding="async"></a><h3>Effortless Planning</h3><p>Check available dates, request a service, save occasion reminders, and explore personalized gift ideas.</p><a class="about-text-link" href="/Customer/customer-how-it-works">Explore planning <span aria-hidden="true">↗</span></a></article></div></section><section class="about-values"><h2>Made for the moments that matter.</h2><div><article><i class="fa-regular fa-heart" aria-hidden="true"></i><h3>Thoughtfully Selected</h3><p>Explore gifts and services around the occasion and the person.</p></article><article><i class="fa-regular fa-calendar" aria-hidden="true"></i><h3>Simple Planning</h3><p>Keep bookings, favorite people, and important dates close.</p></article><article><i class="fa-regular fa-user" aria-hidden="true"></i><h3>Personalized Experiences</h3><p>Bring your interests, occasion, and budget to your gift search.</p></article></div></section><section class="about-journey"><div><h2>A little guidance, every step of the way.</h2><p>Discover how to explore, plan, order or book, and celebrate with Élora.</p></div><a class="about-action about-action-secondary" href="/Customer/customer-how-it-works">See How It Works<span aria-hidden="true">↗</span></a></section><section class="about-final"><span class="about-kicker">ÉLORA</span><h2>Your next beautiful moment starts here.</h2><p>Discover everything Élora has to offer.</p><div><a class="about-action " href="/Customer/customer-categories">Explore Categories<span aria-hidden="true">↗</span></a><a class="about-action about-action-secondary" href="/Customer/customer-contact">Contact Us<span aria-hidden="true">↗</span></a></div></section>
+<main class="af">
+<div class="af-top">
+<section class="af-film" aria-label="Élora film" data-ar-label="فيلم إيلورا">
+<video src="/Share/about/about-film.mp4" poster="/Share/about/about-film-poster.jpg" width="1920" height="1080" muted playsinline preload="auto" aria-label="Wrapped gifts, a coordinator arranging flowers with a customer, and a family gathered at a candlelit garden table" data-ar-label="هدايا مغلفة، ومنسقة مناسبات ترتب الورد مع عميلة، وعائلة مجتمعة حول طاولة في الحديقة على ضوء الشموع"></video>
+<p class="af-name notranslate" lang="fr" translate="no" aria-hidden="true">Élora</p>
+<div class="af-controls">
+<button type="button" class="af-sound" aria-pressed="false" aria-label="Sound" data-ar-label="الصوت"><svg class="af-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500zM16 9a4.500 4.500 0 0 1 0 6M18.500 6.500a8 8 0 0 1 0 11"/></svg><svg class="af-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+<button type="button" class="af-play" aria-pressed="true" aria-label="Play film" data-ar-label="تشغيل الفيلم"><svg class="af-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg><svg class="af-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.500v13l10.500-6.500z"/></svg></button>
+</div>
+</section>
+<section class="af-words">
+<h1 data-ar="كل لحظة تستحق أن تكون جميلة.">Every Moment Deserves to Be Beautiful.</h1>
+<ul class="af-links">
+<li><a href="/Customer/customer-categories" data-ar="اكتشف الهدايا">Discover gifts</a></li>
+<li><a href="/Customer/customer-coordinators" data-ar="تعرّف إلى المنسقين">Meet coordinators</a></li>
+<li><a href="/Customer/customer-how-it-works" data-ar="كيف تعمل إيلورا">See how it works</a></li>
+</ul>
+</section>
+</div>
+
+<div id="contact-us">
+<div class="gfx">
+<section class="gf notranslate" translate="no" aria-labelledby="cu-title">
+<h2 id="cu-title"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 11h38v27H5zM5 12l19 16 19-16"/></svg><span data-ar="تواصل معنا">Get in Touch</span></h2>
+<form class="gf-card" novalidate>
+<p class="gf-count" data-ar="الخطوة ١ من ٣">Step 1 of 3</p>
+<div class="gf-step">
+<h3 tabindex="-1" data-ar="مع من نتحدث؟">Who are we talking to?</h3>
+<div class="gf-pair">
+<div><label for="cu-name" data-ar="الاسم الكامل">Full name</label><input id="cu-name" maxlength="120" autocomplete="name" required aria-describedby="cu-name-error"><p class="gf-error" id="cu-name-error" role="alert"></p></div>
+<div><label for="cu-email" data-ar="البريد الإلكتروني">Email address</label><input id="cu-email" type="email" maxlength="254" autocomplete="email" required aria-describedby="cu-email-error"><p class="gf-error" id="cu-email-error" role="alert"></p></div>
+<div><label for="cu-phone" data-ar="رقم الهاتف (اختياري)">Phone number (optional)</label><input id="cu-phone" type="tel" maxlength="32" autocomplete="tel" aria-describedby="cu-phone-error"><p class="gf-error" id="cu-phone-error" role="alert"></p></div>
+</div>
+</div>
+<div class="gf-step" hidden>
+<h3 id="cu-about" tabindex="-1" data-ar="ما موضوع رسالتك؟">What is it about?</h3>
+<p class="gf-hint" data-ar="اختر الأقرب لسؤالك">Choose the closest match</p>
+<div class="gf-chips" role="group" aria-labelledby="cu-about" aria-describedby="cu-type-error">
+<button type="button" aria-pressed="false" data-value="General" data-ar="استفسار عام">General question</button>
+<button type="button" aria-pressed="false" data-value="Products" data-ar="المنتجات">Products</button>
+<button type="button" aria-pressed="false" data-value="Services" data-ar="الخدمات">Services</button>
+<button type="button" aria-pressed="false" data-value="Providers" data-ar="مقدمو الخدمات">Providers</button>
+<button type="button" aria-pressed="false" data-value="AI Planner" data-ar="مخطط الهدايا الذكي">AI Planner</button>
+</div>
+<p class="gf-error" id="cu-type-error" role="alert"></p>
+</div>
+<div class="gf-step" hidden>
+<h3 tabindex="-1" data-ar="كيف يمكننا مساعدتك؟">How can we help?</h3>
+<label for="cu-message" data-ar="اكتب رسالتك">Write your message</label>
+<textarea id="cu-message" maxlength="500" required aria-describedby="cu-message-error cu-hint cu-length"></textarea>
+<p class="gf-hint gf-length" id="cu-length">0 / 500</p>
+<p class="gf-error" id="cu-message-error" role="alert"></p>
+<p class="gf-hint" id="cu-hint" data-ar="إذا كانت رسالتك عن طلب أو حجز قائم، أضف رقمه المرجعي.">For an existing order or booking, include its reference.</p>
+</div>
+<div class="gf-step" hidden>
+<h3 tabindex="-1" data-ar="شكرًا لك، وصلتنا رسالتك.">Thank you. We have your message.</h3>
+<p class="gf-hint" data-ar="حُفظت رسالتك لفريق دعم إيلورا.">It has been saved for the Élora support team.</p>
+</div>
+<p class="gf-status" role="status"></p>
+<div class="gf-actions"><button type="button" class="gf-back" hidden><i class="gf-arrow" aria-hidden="true"></i><span data-ar="رجوع">Back</span></button><button type="submit" class="gf-next"><span>Next</span><i class="gf-arrow" aria-hidden="true"></i></button></div>
+</form>
+<div class="gf-faq">
+<h3 data-ar="مساعدة بسيطة حين تحتاجها.">A little help, right when you need it.</h3>
+<details><summary><span data-ar="أين أتابع طلبي؟">Where can I track an order?</span><i aria-hidden="true"></i></summary><p data-ar="افتح طلباتي في حسابك للاطلاع على حالة الطلب ومعلومات التتبع المتاحة.">Open My Orders in your account to view the current order status and available tracking information.</p></details>
+<details><summary><span data-ar="كيف أناقش تفاصيل الحجز؟">How can I discuss a booking?</span><i aria-hidden="true"></i></summary><p data-ar="افتح حجوزاتي أو راسل المنسق. تعتمد الإجراءات المتاحة على حالة الحجز الحالية.">Open My Bookings or message your coordinator. Available actions depend on the current booking status.</p></details>
+<details><summary><span data-ar="أين أجد معلومات الدفع والاسترداد؟">Where can I find payment and refund guidance?</span><i aria-hidden="true"></i></summary><p data-ar="راجع مركز المساعدة وصفحات السياسات الحالية للمعلومات المتعلقة بطلبك.">Visit the Help Center and existing policy pages for the information that applies to your request.</p></details>
+<a href="/Customer/customer-help" data-ar="زيارة مركز المساعدة">Visit Help Center</a>
+</div>
+</section>
+</div>
+</div>
 </main>
 <footer class="footer">
 <div class="footer-container">
@@ -63,7 +135,7 @@
 <!-- Customer Support -->
 <div class="footer-column">
 <h3>Customer Support</h3>
-<a href="/Customer/customer-contact">Contact Us</a>
+<a href="#contact-us">Contact Us</a>
 <a href="/Customer/customer-help">Help Center</a>
 <a href="/Customer/customer-refund-cancellation-policy">
 
@@ -108,8 +180,9 @@
 <script src="../../js/eventbox-marketplace.js?v=chocolate-1&amp;mvc=1"></script>
 <script src="../../js/eventbox-transactions.js?v=marketplace-guest-6&amp;mvc=1"></script>
 <script src="/Customer/customer.js/customer-commerce.js?v=chocolate-1&amp;mvc=1"></script>
-<script src="../customer.js/customer-about.js?v=editorial-20261204&amp;mvc=1"></script>
-<script src="../../js/eventbox-brand.js?v=custom-package-2&amp;mvc=1"></script>
+<script src="/Customer/customer.js/about-film.js?v=1&amp;mvc=1"></script>
+<script src="/Customer/customer.js/about-contact.js?v=1&amp;mvc=1"></script>
+<script src="../../js/eventbox-brand.js?v=no-contact-1&amp;mvc=1"></script>
 </body>
 </html>
 
