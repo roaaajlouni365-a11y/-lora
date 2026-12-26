@@ -256,7 +256,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
                     <div class="package-price">
 
-                        JD ${Number(
+                        JOD ${Number(
                             packageItem.price
                         ).toFixed(2)}
 

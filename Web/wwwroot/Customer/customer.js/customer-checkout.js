@@ -57,7 +57,7 @@ document.addEventListener("DOMContentLoaded", async function () {
         form.querySelectorAll('.payment-option').forEach(option => {
             const input = option.querySelector('input');
             const note = option.querySelector('span');
-            if (note) note.hidden = !input.checked;
+            if (note) note.hidden = !input.checked && !input.disabled;
         });
     }
     form.querySelectorAll('input[name="paymentMethod"]').forEach(input => input.addEventListener('change', updatePaymentDetails));
@@ -201,7 +201,7 @@ document.addEventListener("DOMContentLoaded", async function () {
             if (item.options?.packageId) {
                 const packageLabel = document.createElement('small');
                 packageLabel.className = 'checkout-package-label';
-                packageLabel.textContent = `${item.options.packageName || 'Ready Package'} · ${item.options.packagePart || 'Item'}${item.options.variantName ? ' · ' + item.options.variantName : ''}${item.options.preferredColor ? ' · Preferred color: ' + item.options.preferredColor + ' (request)' : ''}`;
+                packageLabel.textContent = `${item.options.packageName || 'Ready Package'} · ${item.options.packagePart || 'Item'}${item.options.variantName ? ' · ' + item.options.variantName : ''}${item.options.preferredColor ? ' · Preferred color: ' + item.options.preferredColor + ' (request)' : ''}${item.options.giftMessage ? ' · Gift message: ' + item.options.giftMessage : ''}`;
                 info.append(packageLabel);
             }
             info.append(quantity);
@@ -406,6 +406,8 @@ document.addEventListener("DOMContentLoaded", async function () {
             placingOrder = false;
             placeOrderBtn.disabled = false;
             placeOrderBtn.textContent = "Place Order";
+            // Show the current prices and stock, so the customer sees what changed and can order again.
+            try { await window.EloraCommerce.refresh(); renderOrderSummary(); } catch (_) {}
             showError(result?.message || 'Could not save the order. Please try again.');
             return;
         }
@@ -414,7 +416,7 @@ document.addEventListener("DOMContentLoaded", async function () {
         try { sessionStorage.removeItem('eb.checkoutIntent.v1'); } catch (_) {}
         // A confirmation-page convenience pointer; failure here must not create another order.
         try { localStorage.setItem('lastOrder', JSON.stringify(result.order)); } catch (_) {}
-        if (order.paymentMethod === "Card") {
+        if ((result.order.paymentMethod || order.paymentMethod) === "Card") {
             // The order is saved as unpaid; the customer pays on Stripe's secure page.
             const pay = await window.EventBoxPayments.startOrderCheckout(result.order.id);
             if (pay.ok && pay.url) { window.location.href = pay.url; return; }
@@ -436,7 +438,7 @@ document.addEventListener("DOMContentLoaded", async function () {
             const inUsd = config.currency && config.currency !== "JOD";
             const total = calculateTotals(checkoutCart()).total;
             note.textContent = !cardPaymentEnabled ? "Card payment is not available yet."
-                : inUsd ? `Pay securely by card on Stripe's page. Charged in ${config.currency}: ${total} JD ≈ ${(total * Number(config.jodRate || 1)).toFixed(2)} ${config.currency} (1 JD = ${config.jodRate} ${config.currency}).`
+                : inUsd ? `Pay securely by card on Stripe's page. Charged in ${config.currency}: ${total} JOD ≈ ${(total * Number(config.jodRate || 1)).toFixed(2)} ${config.currency} (1 JOD = ${config.jodRate} ${config.currency}).`
                 : "Pay securely by card on Stripe's payment page.";
         }
         if (cardInput) cardInput.disabled = !cardPaymentEnabled;
@@ -467,16 +469,17 @@ document.addEventListener("DOMContentLoaded", async function () {
     document.addEventListener('DOMContentLoaded', () => {
         const main = document.querySelector('.checkout-page');
         main.dir = 'rtl'; main.lang = 'ar'; main.setAttribute('translate', 'no');
-        const words = {'Loading cart…':'جارٍ تحميل السلة…','Review unavailable items or quantities in Cart before checkout.':'راجع المنتجات غير المتاحة أو الكميات في السلة قبل إتمام الطلب.','Your cart could not be loaded. Return to Cart or refresh the page.':'تعذر تحميل السلة. عد إلى السلة أو أعد تحميل الصفحة.','Checkout':'إتمام الطلب','Review your details and place your order.':'راجع معلوماتك وأكمل طلبك.','Contact Information':'معلومات التواصل','Full Name':'الاسم الكامل','Phone Number':'رقم الهاتف','Email Address':'البريد الإلكتروني','Delivery Information':'معلومات التوصيل','City':'المدينة','Area':'المنطقة','Full Address':'العنوان الكامل','Delivery Notes':'ملاحظات التوصيل','(Optional)':'(اختياري)','Select City':'اختر المدينة','Amman':'عمّان','Irbid':'إربد','Zarqa':'الزرقاء','Other':'أخرى','Payment Method':'طريقة الدفع','Cash on Delivery':'الدفع عند الاستلام','Pay when your order arrives.':'ادفع عند استلام طلبك.','Card Payment (Stripe)':'الدفع بالبطاقة (Stripe)','Order Summary':'ملخص الطلب','Subtotal':'المجموع الفرعي','Delivery':'رسوم التوصيل','Total':'الإجمالي','Place Order':'تأكيد الطلب','Processing…':'جارٍ المعالجة…','← Back to Cart':'العودة إلى السلة →','Your cart is empty.':'سلتك فارغة.','Please enter a valid email address.':'يرجى إدخال بريد إلكتروني صحيح.','Please enter a valid phone number.':'يرجى إدخال رقم هاتف صحيح.','Please select a payment method.':'يرجى اختيار طريقة الدفع.','Card payment is not available yet.':'الدفع بالبطاقة غير متاح حالياً.','Pay securely by card on Stripe\'s payment page.':'ادفع بأمان على صفحة Stripe.','Enter your full name':'أدخل اسمك الكامل','Enter your area':'أدخل المنطقة','Street, building number...':'الشارع ورقم المبنى...','Any additional delivery instructions...':'أي تعليمات إضافية للتوصيل...'};
+        const words = {'The product price changed. Review your cart before ordering.':'تغيّر سعر أحد المنتجات. راجع الإجمالي الجديد ثم أكّد الطلب.','Loading cart…':'جارٍ تحميل السلة…','Review unavailable items or quantities in Cart before checkout.':'راجع المنتجات غير المتاحة أو الكميات في السلة قبل إتمام الطلب.','Your cart could not be loaded. Return to Cart or refresh the page.':'تعذر تحميل السلة. عد إلى السلة أو أعد تحميل الصفحة.','Checkout':'إتمام الطلب','Review your details and place your order.':'راجع معلوماتك وأكمل طلبك.','Contact Information':'معلومات التواصل','Full Name':'الاسم الكامل','Phone Number':'رقم الهاتف','Email Address':'البريد الإلكتروني','Delivery Information':'معلومات التوصيل','City':'المدينة','Area':'المنطقة','Full Address':'العنوان الكامل','Delivery Notes':'ملاحظات التوصيل','(Optional)':'(اختياري)','Select City':'اختر المدينة','Amman':'عمّان','Irbid':'إربد','Zarqa':'الزرقاء','Other':'أخرى','Payment Method':'طريقة الدفع','Cash on Delivery':'الدفع عند الاستلام','Pay when your order arrives.':'ادفع عند استلام طلبك.','Card Payment (Stripe)':'الدفع بالبطاقة (Stripe)','Order Summary':'ملخص الطلب','Subtotal':'المجموع الفرعي','Delivery':'رسوم التوصيل','Total':'الإجمالي','Place Order':'تأكيد الطلب','Processing…':'جارٍ المعالجة…','← Back to Cart':'العودة إلى السلة →','Your cart is empty.':'سلتك فارغة.','Please enter a valid email address.':'يرجى إدخال بريد إلكتروني صحيح.','Please enter a valid phone number.':'يرجى إدخال رقم هاتف صحيح.','Please select a payment method.':'يرجى اختيار طريقة الدفع.','Card payment is not available yet.':'الدفع بالبطاقة غير متاح حالياً.','Pay securely by card on Stripe\'s payment page.':'ادفع بأمان على صفحة Stripe.','Enter your full name':'أدخل اسمك الكامل','Enter your area':'أدخل المنطقة','Street, building number...':'الشارع ورقم المبنى...','Any additional delivery instructions...':'أي تعليمات إضافية للتوصيل...'};
         function translate() {
             const walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);
             while (walker.nextNode()) {
                 const node = walker.currentNode;
                 if (node.parentElement.closest('script,textarea,.checkout-item-info h3')) continue;
                 const value = node.nodeValue.trim(); let text = words[value];
+                if (!text && value.startsWith('Insufficient stock for ')) text = 'الكمية المتوفرة لا تكفي: ' + value.slice(23);
                 if (!text && value.startsWith('Quantity: ')) text = 'الكمية: ' + value.slice(10);
                 if (!text && value.startsWith('Please complete: ')) text = 'يرجى إكمال: ' + (words[value.slice(17)] || value.slice(17));
-                if (!text && value.startsWith("Pay securely by card on Stripe's page. Charged in ")) text = value.replace("Pay securely by card on Stripe's page. Charged in ", 'ادفع بأمان عبر Stripe. المبلغ بعملة ').replace('(1 JD =', '(1 دينار =');
+                if (!text && value.startsWith("Pay securely by card on Stripe's page. Charged in ")) text = value.replace("Pay securely by card on Stripe's page. Charged in ", 'ادفع بأمان عبر Stripe. المبلغ بعملة ').replace('(1 JOD =', '(1 دينار =');
                 if (text && text !== value) node.nodeValue = node.nodeValue.replace(value, text);
             }
             main.querySelectorAll('[placeholder]').forEach(el => {const value=el.getAttribute('placeholder');if(words[value])el.setAttribute('placeholder',words[value]);});

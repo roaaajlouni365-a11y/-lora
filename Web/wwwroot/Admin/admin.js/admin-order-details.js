@@ -54,7 +54,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function formatMoney(value) {
         const number = Number(value);
-        return "JD " + (
+        return "JOD " + (
             Number.isFinite(number) ? number : 0
         ).toFixed(2);
     }
@@ -386,7 +386,7 @@ document.addEventListener("DOMContentLoaded", function () {
     function renderOrder(order) {
         setText(
             "orderTitle",
-            "Order #" + (order.id ?? order.orderNumber)
+            "Order #" + (order.orderNumber ?? order.id)
         );
 
         setText(

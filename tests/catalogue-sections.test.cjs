@@ -11,6 +11,7 @@ function listings(isService){
     shops:()=>[{id:'approved'}],ownerFor:p=>({id:p.owner}),
     coordinators:()=>[{id:'public-coordinator',canonicalOwnerId:'coordinator',businessName:'Fixture business'}],
     catalogueVisible:p=>!p.hidden,
+    serviceGroup:Function('scalar',fs.readFileSync('Web/wwwroot/js/eventbox-marketplace.js','utf8').match(/function serviceGroup\(s\)\{.*\}/)[0]+'return serviceGroup;')(v=>v==null?'':String(v).trim()),
     // The marketplace applies provider approval itself when asked for the public list.
     services:publicView=>[{id:'photo',coordinatorId:'coordinator',category:'Photography'},{id:'workshop',coordinatorId:'coordinator',category:'Handmade workshop'},{id:'venue',coordinatorId:'coordinator',category:'Venue'},{id:'planning',coordinatorId:'coordinator',category:'Event planning'},{id:'hidden-service',coordinatorId:'coordinator',category:'Photography',hidden:true},{id:'unapproved',coordinatorId:'other',category:'Photography'}].filter(s=>publicView!==true||s.coordinatorId==='coordinator')
   };

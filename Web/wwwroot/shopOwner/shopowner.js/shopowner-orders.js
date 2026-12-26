@@ -1,4 +1,6 @@
 document.addEventListener("DOMContentLoaded", function () {
+    // User-supplied text is shown as text, never as markup.
+    const safeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 
     const ordersTableBody =
         document.getElementById("ordersTableBody");
@@ -163,7 +165,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
                     <td>
                         <span class="order-id">
-                            #${order.id}
+                            #${order.orderNumber}
                         </span>
                     </td>
 
@@ -173,11 +175,11 @@ document.addEventListener("DOMContentLoaded", function () {
                         <div class="customer-info">
 
                             <strong>
-                                ${order.customerName}
+                                ${safeHtml(order.customerName)}
                             </strong>
 
                             <span>
-                                ${order.phone}
+                                ${safeHtml(order.phone)}
                             </span>
 
                         </div>
@@ -196,7 +198,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
                     <td>
-                        JD ${total.toFixed(2)}
+                        JOD ${total.toFixed(2)}
                     </td>
 
 
@@ -300,7 +302,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
         modalOrderId.textContent =
-            `Order #${order.id}`;
+            `Order #${order.orderNumber}`;
 
 
         modalCustomer.textContent =
@@ -345,7 +347,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     <div>
 
                         <strong>
-                            ${item.name}
+                            ${safeHtml(item.name)}
                         </strong>
 
                         <span>
@@ -357,7 +359,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
                     <strong>
 
-                        JD ${(
+                        JOD ${(
                             item.price *
                             item.quantity
                         ).toFixed(2)}
@@ -369,7 +371,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 if (item.options?.packageId) {
                     const packageLabel = document.createElement('small');
                     packageLabel.className = 'order-package-label';
-                    packageLabel.textContent = `${item.options.packageName || 'Ready Package'} · ${item.options.packagePart || 'Item'}${item.options.variantName ? ' · ' + item.options.variantName : ''}${item.options.preferredColor ? ' · Preferred color: ' + item.options.preferredColor + ' (request)' : ''}`;
+                    packageLabel.textContent = `${item.options.packageName || 'Ready Package'} · ${item.options.packagePart || 'Item'}${item.options.variantName ? ' · ' + item.options.variantName : ''}${item.options.preferredColor ? ' · Preferred color: ' + item.options.preferredColor + ' (request)' : ''}${item.options.giftMessage ? ' · Gift message: ' + item.options.giftMessage : ''}`;
                     itemElement.querySelector('div')?.appendChild(packageLabel);
                 }
 
@@ -383,7 +385,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
         modalTotal.textContent =
-            `JD ${calculateTotal(order).toFixed(2)}`;
+            `JOD ${calculateTotal(order).toFixed(2)}`;
 
 
         orderModal.classList.add(
@@ -457,7 +459,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
                     const matchesSearch =
 
-                        String(order.id)
+                        `${order.orderNumber} ${order.id}`.toLowerCase()
                             .includes(searchValue)
 
                         ||

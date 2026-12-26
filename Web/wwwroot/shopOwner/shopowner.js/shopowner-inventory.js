@@ -171,7 +171,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const name = document.createElement('h3'); name.textContent = product.name || 'Unnamed Product';
     const category = document.createElement('p'); category.className = 'inventory-product-category'; category.textContent = 'Category: ' + getCategory(product);
     const price = document.createElement('strong'); price.className = 'inventory-product-price';
-    const amount = Number(product.price); price.textContent = Number.isFinite(amount) && amount >= 0 ? amount.toFixed(2) + ' JD' : '—';
+    const amount = Number(product.price); price.textContent = Number.isFinite(amount) && amount >= 0 ? amount.toFixed(2) + ' JOD' : '—';
     const stockLine = document.createElement('div'); stockLine.className = 'inventory-stock-line';
     const stockText = document.createElement('span'); stockText.innerHTML = '<i class="fa-solid fa-box" aria-hidden="true"></i> Available Stock: ' + (stock === null ? '—' : stock.toLocaleString()) + ' units';
     const ratio = document.createElement('span'); ratio.className = 'inventory-stock-number'; ratio.textContent = stock === null ? '—' : stock.toLocaleString();
@@ -192,7 +192,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const id = document.createElement('small'); id.textContent = 'ID: ' + product.id;
     info.append(name, id); productCell.append(image, info);
     makeCell(row, getCategory(product));
-    const amount = Number(product.price); makeCell(row, Number.isFinite(amount) && amount >= 0 ? amount.toFixed(2) + ' JD' : '—');
+    const amount = Number(product.price); makeCell(row, Number.isFinite(amount) && amount >= 0 ? amount.toFixed(2) + ' JOD' : '—');
     const stock = getStock(product); makeCell(row, stock === null ? '—' : stock);
     const status = getStatus(product); const badge = document.createElement('span'); badge.className = 'status-badge ' + status;
     badge.textContent = ({ available: 'In Stock', low: 'Low Stock', out: 'Out of Stock', invalid: 'Needs Correction' })[status]; makeCell(row).appendChild(badge);

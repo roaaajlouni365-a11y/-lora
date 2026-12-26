@@ -2,6 +2,7 @@ using System.Text.Json.Nodes;
 using EventBox.Web.Services;
 using EventBox.Web.Services.Sync;
 using Microsoft.AspNetCore.Antiforgery;
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Mvc;
 
 namespace EventBox.Web.Controllers.Api;
@@ -93,7 +94,15 @@ public sealed class StateApiController(AccountService accounts, SyncService sync
         if (!Sync.Stores(request.Key)) return BadRequest(new { ok = false, message = "This data is not stored on the server." });
         if (request.Value is JsonArray { Count: > 5000 }) return BadRequest(new { ok = false, message = "Too many records in one save." });
         if(user == null && !ClientStore.AllowsAnonymousWrite(request.Key)) return Unauthorized(new { ok=false, message="Please sign in before saving." });
+        var stamp = user?.SecurityStamp;
         var (ok, message) = await Sync.ApplyAsync(Area, user, request.Key, request.Value);
+        if (ok && user != null && user.SecurityStamp != stamp)
+        {
+            // A new sign-in email ends every session of the account; this device stays signed in.
+            var remember = (await HttpContext.AuthenticateAsync(Area.Scheme)).Properties?.IsPersistent == true;
+            await Accounts.SignInAsync(HttpContext, Area, user, remember);
+            IssueXsrfToken();
+        }
         var keys = await KeysAsync(user, request.Key, "eb.notifications.v1");
         return Ok(new JsonObject { ["ok"] = ok, ["message"] = message, ["keys"] = keys });
     }

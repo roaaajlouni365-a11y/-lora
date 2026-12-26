@@ -61,7 +61,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function formatMoney(value) {
 
-        return `JD ${Number(
+        return `JOD ${Number(
             value || 0
         ).toFixed(2)}`;
 

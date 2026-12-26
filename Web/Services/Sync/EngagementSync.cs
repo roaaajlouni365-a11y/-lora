@@ -196,7 +196,8 @@ public sealed class ReviewsSync : ISyncHandler
                 review.ServiceId = booking.ServiceId; review.ProductId = null;
                 review.TargetType = "Service";
             }
-            if (review.ProviderId == null && (await Lookup.ProviderAsync(db, o.Str("providerId"))) is { } provider) review.ProviderId = provider.Id;
+            // The review form only offers delivered purchases and completed bookings; the same rule is enforced here.
+            SyncHelpers.Require(review.OrderId != null || review.BookingId != null, "Only delivered purchases and completed bookings can be reviewed.");
             db.Reviews.Add(review);
         }
     }
@@ -268,10 +269,14 @@ public sealed class AvailabilitySync(string key, string role) : ISyncHandler
     {
         if (ctx.User != null && !ctx.IsAdmin && ctx.User.AppRole != role && ctx.User.AppRole != AppRoles.Customer) return new JsonArray();
         var db = ctx.Db;
-        var q = db.Users.AsNoTracking().Include(u => u.ProviderProfile).Where(u => u.AppRole == role);
+        var q = db.Users.AsNoTracking().Where(u => u.AppRole == role);
         if (ctx.Is(role)) q = q.Where(u => u.Id == ctx.UserId);
         else if (!ctx.IsAdmin) q = q.Where(u => u.AccountApprovalStatus == "Approved" && u.AccountAccessStatus == "Active" && u.DeletedAt == null);
-        var coordinators = await q.ToListAsync();
+        // Profile photos are not needed here and would add megabytes to every read.
+        var coordinators = await q.Select(u => new ApplicationUser
+        {
+            Id = u.Id, ProviderProfile = u.ProviderProfile == null ? null : new ProviderProfile { ProviderKey = u.ProviderProfile.ProviderKey, AcceptBookings = u.ProviderProfile.AcceptBookings }
+        }).ToListAsync();
         var ids = coordinators.Select(c => c.Id).ToList();
         var rules = await db.ProviderAvailability.AsNoTracking().Where(a => ids.Contains(a.ProviderId)).ToListAsync();
         var result = new JsonArray();
@@ -337,7 +342,7 @@ public sealed class AvailabilitySync(string key, string role) : ISyncHandler
 // =====================================================================================================
 // customerFeedback: CustomerFeedback rows linked to the Customer.
 // =====================================================================================================
-public sealed class FeedbackSync : ISyncHandler
+public sealed class FeedbackSync(NotificationService notifications) : ISyncHandler
 {
     public string Key => "customerFeedback";
 
@@ -368,8 +373,14 @@ public sealed class FeedbackSync : ISyncHandler
             if (existing.TryGetValue(id, out var f))
             {
                 if (!ctx.IsAdmin) continue;
-                f.Status = o.Str("status", 16) ?? f.Status;
-                f.AdminResponse = o.Str("adminResponse", 2000);
+                var status = o.Str("status", 16) ?? f.Status;
+                var response = o.Str("adminResponse", 2000);
+                if (status == f.Status && (response ?? "") == (f.AdminResponse ?? "")) continue;
+                SyncHelpers.Require(status == f.Status || status is "New" or "Reviewed" or "In Progress" or "Resolved", "Choose a valid feedback status.");
+                if (!string.IsNullOrWhiteSpace(response) && response != f.AdminResponse)
+                    await notifications.NotifyAsync(f.CustomerId, AppRoles.Customer, "FEEDBACK_REPLY", "Élora answered your feedback", response, f.ClientId, $"{f.ClientId}:reply:{DateTime.UtcNow.Ticks}");
+                f.Status = status;
+                f.AdminResponse = response;
                 f.UpdatedAt = DateTime.UtcNow;
                 continue;
             }

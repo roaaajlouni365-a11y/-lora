@@ -176,7 +176,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function formatMoney(value) {
 
-        return `JD ${Math.abs(
+        return `JOD ${Math.abs(
             Number(value || 0)
         ).toFixed(2)}`;
 
@@ -804,7 +804,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 column.innerHTML = `
 
                     <div class="chart-value">
-                        ${value > 0 ? `JD ${value.toFixed(0)}` : ""}
+                        ${value > 0 ? `JOD ${value.toFixed(0)}` : ""}
                     </div>
 
                     <div class="chart-bar-wrapper">

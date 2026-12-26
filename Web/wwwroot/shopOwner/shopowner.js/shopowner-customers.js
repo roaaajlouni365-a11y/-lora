@@ -1,4 +1,6 @@
 document.addEventListener("DOMContentLoaded", function () {
+    // User-supplied text is shown as text, never as markup.
+    const safeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 
     const customersTableBody =
         document.getElementById("customersTableBody");
@@ -185,7 +187,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function formatMoney(value) {
 
-        return `JD ${Number(
+        return `JOD ${Number(
             value || 0
         ).toFixed(2)}`;
 
@@ -307,7 +309,7 @@ document.addEventListener("DOMContentLoaded", function () {
                             <div>
 
                                 <strong>
-                                    ${customer.name}
+                                    ${safeHtml(customer.name)}
                                 </strong>
 
                                 <span>
@@ -327,12 +329,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
                             <span>
                                 <i class="fa-regular fa-envelope"></i>
-                                ${customer.email}
+                                ${safeHtml(customer.email)}
                             </span>
 
                             <span>
                                 <i class="fa-solid fa-phone"></i>
-                                ${customer.phone}
+                                ${safeHtml(customer.phone)}
                             </span>
 
                         </div>

@@ -25,13 +25,19 @@ public abstract partial class AreaPagesController(ICompositeViewEngine views) : 
         var page = context.RouteData.Values["page"] as string ?? context.RouteData.Values["slug"] as string ?? "";
         if (!page.StartsWith(Site.PagePrefix, StringComparison.Ordinal)) page = Site.PagePrefix + page;
         var publicPage = page.Contains("login") || page.Contains("register") || page.Contains("forgot-password") || page.Contains("reset-password");
-        var privateCustomer = new[] { "account", "profile", "orders", "order-details", "order-tracking", "bookings", "booking-details", "reviews", "notifications", "coordinator-messages", "messages", "payment-methods", "settings", "wallet", "addresses", "ai-studio" }.Any(s => page == "customer-" + s);
+        var privateCustomer = new[] { "account", "profile", "orders", "order-details", "order-tracking", "bookings", "booking-details", "reviews", "notifications", "wishlist", "coordinator-messages", "messages", "payment-methods", "settings", "wallet", "addresses", "ai-studio" }.Any(s => page == "customer-" + s);
         if (!publicPage && (Site != SiteAreas.Customer || privateCustomer))
         {
             Response.Headers.CacheControl = "no-store";
             var accounts = HttpContext.RequestServices.GetRequiredService<AccountService>();
             var user = await accounts.CurrentAsync(HttpContext, Site);
-            if (user == null) { context.Result = Redirect(Site.PageUrl(Site.LoginPage)); return; }
+            if (user == null)
+            {
+                // The sign-in page checks this address and opens it after a successful customer sign-in.
+                var back = Site == SiteAreas.Customer ? "?returnUrl=" + Uri.EscapeDataString(Request.Path + Request.QueryString) : "";
+                context.Result = Redirect(Site.PageUrl(Site.LoginPage) + back);
+                return;
+            }
             HttpContext.Items["Elora.CurrentPageUser"] = user;
             if (Site == SiteAreas.Coordinator && user.AccountApprovalStatus != "Approved" && page != "coordinator-pending-approval")
             { context.Result = Redirect(Site.PageUrl("coordinator-pending-approval")); return; }
@@ -101,9 +107,14 @@ public sealed class PageStateFilter : IAsyncResultFilter
         string[]? specific = page switch
         {
             "customer-ai-studio" => [],
-            "customer-profile" or "customer-settings" or "customer-account" => [],
-            "customer-orders" => [], // customer-orders-paged.js requests one page
-            "customer-order-tracking" => ["eb.orders"],
+            "customer-profile" => [],
+            "customer-settings" => ["customerSettings"],
+            // The account overview counts and previews the customer's own records.
+            "customer-account" => ["eb.orders", "eb.bookings", "customerReminders", "customerRecipients", "wishlist"],
+            // customer-orders-paged.js requests its orders one page at a time. The review invitation still needs
+            // to know which deliveries were already reviewed or dismissed.
+            "customer-orders" => ["reviews", "deliveryReviewPrompts"],
+            "customer-order-tracking" => ["eb.orders", "reviews", "deliveryReviewPrompts"],
             "customer-bookings" or "customer-booking-details" => ["eb.bookings", "eventCoordinatorServices", "shopServices"],
             "customer-reviews" => ["reviews", "eb.bookings", "eb.orders", "eventCoordinatorServices", "shopProducts"],
             "customer-notifications" => [],
@@ -135,8 +146,15 @@ public sealed class PageStateFilter : IAsyncResultFilter
                 ? cachedUser as EventBox.Web.Data.Entities.ApplicationUser
                 : await services.GetRequiredService<AccountService>().CurrentAsync(HttpContext, Site);
             var sync = services.GetRequiredService<SyncService>();
-            var scopedKeys = PageDataKeys.For(page, user, sync);
-            if (page == "shopowner-ai-studio") scopedKeys = ["eb.users.v1"];
+            // The shared pop-up host shows other detail pages of the same area, so it needs the data of the requested page.
+            var screen = page;
+            if (page is "admin-product-details" or "shopowner-product-details" && Uri.TryCreate(Request.Query["ebTarget"].ToString(), UriKind.Absolute, out var target))
+            {
+                var requested = Path.GetFileNameWithoutExtension(target.AbsolutePath).ToLowerInvariant();
+                if (requested.StartsWith(Site.PagePrefix, StringComparison.Ordinal)) screen = requested;
+            }
+            var scopedKeys = PageDataKeys.For(screen, user, sync);
+            if (page == "shopowner-ai-studio") scopedKeys = ["eb.users.v1", "eb.notifications.v1", "eb.orders"];
             IEnumerable<string>? keys = scopedKeys;
             if (Site == SiteAreas.Customer && page is ("customer-login" or "customer-register" or "customer-forgot-password" or "customer-reset-password"))
                 keys = Array.Empty<string>();

@@ -118,7 +118,7 @@ public sealed class ProductsSync : ISyncHandler
             .Where(p => p.ArchivedAt == null && !SyncHelpers.HiddenProductStatuses.Contains(p.Status)
                         && p.ShopOwner.AccountApprovalStatus == "Approved" && p.ShopOwner.AccountAccessStatus == "Active" && p.ShopOwner.DeletedAt == null)
             .ToListAsync();
-        return Json.ToArray(visible.Select(p => ProductProjector.Project(p)));
+        return Json.ToArray(visible.Select(p => ProductProjector.Project(p).Without("adminNote"))); // the admin's note is for the shop only
     }
 
     public async Task ApplyAsync(SyncContext ctx, string key, JsonArray incoming)
@@ -222,6 +222,12 @@ public sealed class ProductsSync : ISyncHandler
         if (r.ContainsKey("imageUrl")) r["imageUrl"] = p.ImageUrl;
         if (r.ContainsKey("adminNote") && ctx.IsAdmin) p.AdminNote = r.Str("adminNote", 1000);
         var archived = status == "Archived" || r.Bool("archived");
+        // A product the admin hides stays hidden until the admin shows it again. Kept in ClientJson as "adminHold".
+        var hides = archived || SyncHelpers.HiddenProductStatuses.Contains(status);
+        var wasHidden = p.ArchivedAt != null || SyncHelpers.HiddenProductStatuses.Contains(p.Status);
+        var hold = !isNew && Json.Parse(p.ClientJson).Bool("adminHold");
+        if (ctx.IsAdmin) hold = !isNew && hides && (hold || !wasHidden);
+        else SyncHelpers.Require(!hold || hides, $"\"{p.Name}\" was hidden by the Élora team. Contact support to show it again.");
         p.Status = status;
         p.ArchivedAt = archived ? p.ArchivedAt ?? DateTime.UtcNow : null;
         p.UpdatedAt = DateTime.UtcNow;
@@ -284,7 +290,8 @@ public sealed class ProductsSync : ISyncHandler
         }
 
         var stored = (JsonObject)r.DeepClone();
-        foreach (var k in new[] { "stockAdjustmentHistory", "__source", "password" }) stored.Remove(k);
+        foreach (var k in new[] { "stockAdjustmentHistory", "__source", "password", "adminHold" }) stored.Remove(k);
+        if (hold) stored["adminHold"] = true;
         p.ClientJson = stored.ToJsonString();
     }
 }

@@ -35,6 +35,12 @@ public sealed class SiteKnowledgeService(AppDbContext db, SupportKnowledge suppo
         (["توصيل"], "delivery shipping"),
         (["اشتراك"], "subscription")
     ];
+    /// <summary>Services a customer can request now: published, from an approved provider with an active subscription.</summary>
+    public static readonly System.Linq.Expressions.Expression<Func<CoordinatorService, bool>> BookableService = s =>
+        s.ArchivedAt == null && s.Status == "Active" && s.Provider.AppRole == AppRoles.EventCoordinator
+        && s.Provider.DeletedAt == null && s.Provider.AccountApprovalStatus == "Approved" && s.Provider.AccountAccessStatus == "Active"
+        && (s.Provider.ProviderProfile == null || s.Provider.ProviderProfile.ListingStatus != "Hidden")
+        && s.Provider.SubscriptionStatus == "Active" && s.Provider.SubscriptionExpiresAt > DateTime.UtcNow;
     static HashSet<string> Words(string text)
     {
         var folded = ArabicText.Fold(text);
@@ -68,15 +74,13 @@ public sealed class SiteKnowledgeService(AppDbContext db, SupportKnowledge suppo
                     p.Name, p.Category + ". " + Short(p.Description, 700), "/Customer/customer-product-details?id=" + Uri.EscapeDataString(p.ClientId))));
             }
             var services = await db.CoordinatorServices.AsNoTracking()
-                .Where(s => s.ArchivedAt == null && s.Status == "Active" && s.Provider.AppRole == AppRoles.EventCoordinator
-                    && s.Provider.DeletedAt == null && s.Provider.AccountApprovalStatus == "Approved" && s.Provider.AccountAccessStatus == "Active"
-                    && s.Provider.SubscriptionStatus == "Active" && s.Provider.SubscriptionExpiresAt > DateTime.UtcNow)
-                .OrderBy(s => s.Id).Select(s => new { s.Id, s.Name, s.Category, s.City, s.Description,
+                .Where(BookableService)
+                .OrderBy(s => s.Id).Select(s => new { s.Id, s.ClientId, s.Name, s.Category, s.City, s.Description,
                     ProviderKey = s.Provider.ProviderProfile != null && s.Provider.ProviderProfile.ProviderKey != ""
                         ? s.Provider.ProviderProfile.ProviderKey : s.ProviderId }).ToListAsync(ct);
             list.AddRange(services.Select(s => new SiteSource("service-" + s.Id,
                 s.Name, (s.Category ?? "") + " " + (s.City ?? "") + ". " + Short(s.Description, 700),
-                "/Customer/customer-coordinator-details?id=" + Uri.EscapeDataString(s.ProviderKey))));
+                "/Customer/customer-coordinator-details?id=" + Uri.EscapeDataString(s.ProviderKey) + "&service=" + Uri.EscapeDataString(s.ClientId))));
             return list;
         }
     }

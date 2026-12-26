@@ -53,7 +53,7 @@
       if (!row || !Number.isFinite(row.price) || row.price < 0) complete = false;
       else total += row.price;
     });
-    $('#packageTotal').textContent = total.toFixed(2) + ' JD';
+    $('#packageTotal').textContent = total.toFixed(2) + ' JOD';
     $('#addPackage').disabled = !complete;
   }
   function renderVariant(category) {
@@ -71,7 +71,7 @@
       variants(product).forEach(variant => {
         const option = document.createElement('option');
         option.value = String(variant.id);
-        option.textContent = `${variant.name || variant.label || variant.color || 'Option'} · ${Number(variant.price ?? product.price).toFixed(2)} JD`;
+        option.textContent = `${variant.name || variant.label || variant.color || 'Option'} · ${Number(variant.price ?? product.price).toFixed(2)} JOD`;
         select.append(option);
       });
       label.append(select); host.append(label);
@@ -92,7 +92,7 @@
   }
   function renderSlot(category) {
     const rows = products.filter(product => normalizeCategory(product.category) === category);
-    return `<section class="package-slot"><div class="package-slot-head"><i class="fa-solid ${icons[category]}" aria-hidden="true"></i><div><h3>Choose ${category.toLowerCase()}</h3><small>${rows.length} available ${rows.length === 1 ? 'product' : 'products'} from EventBox shops</small></div></div>${rows.length ? `<div class="package-options">${rows.map(product => `<label class="package-option"><input type="radio" name="package-${category}" value="${esc(product.id)}" data-source="${esc(product.__source)}"><img src="${esc(safeImage(product.image || product.imageUrl || product.images?.[0], category))}" alt=""><strong>${esc(product.name)}</strong><span>${esc(product.providerName || '')}</span><span class="package-price">From ${Number(product.price).toFixed(2)} JD</span></label>`).join('')}</div><div id="variantHost-${category}"></div>` : `<p class="package-empty">No ${category.toLowerCase()} are available right now. This package can be ordered when a shop adds them.</p>`}</section>`;
+    return `<section class="package-slot"><div class="package-slot-head"><i class="fa-solid ${icons[category]}" aria-hidden="true"></i><div><h3>Choose ${category.toLowerCase()}</h3><small>${rows.length} available ${rows.length === 1 ? 'product' : 'products'} from EventBox shops</small></div></div>${rows.length ? `<div class="package-options">${rows.map(product => `<label class="package-option"><input type="radio" name="package-${category}" value="${esc(product.id)}" data-source="${esc(product.__source)}"><img src="${esc(safeImage(product.image || product.imageUrl || product.images?.[0], category))}" alt=""><strong>${esc(product.name)}</strong><span>${esc(product.providerName || '')}</span><span class="package-price">From ${Number(product.price).toFixed(2)} JOD</span></label>`).join('')}</div><div id="variantHost-${category}"></div>` : `<p class="package-empty">No ${category.toLowerCase()} are available right now. This package can be ordered when a shop adds them.</p>`}</section>`;
   }
   function open(id, restore) {
     template = templates.find(item => item.id === id);

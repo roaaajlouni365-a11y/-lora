@@ -43,7 +43,7 @@ public sealed class SubscriptionPlansSync : ISyncHandler
             var status = o.Str("status", 12) ?? "Active";
             var audience = o.Str("audience", 16) ?? "Provider";
             SyncHelpers.Require(!string.IsNullOrWhiteSpace(name), "Every plan needs a name.");
-            SyncHelpers.Require(price is >= 0 and <= 10000, "Plan prices must be between 0 and 10000 JD.");
+            SyncHelpers.Require(price is >= 0 and <= 10000, "Plan prices must be between 0 and 10000 JOD.");
             SyncHelpers.Require(days is >= 1 and <= 3660, "Plan duration must be between 1 and 3660 days.");
             SyncHelpers.Require(status is "Active" or "Inactive" or "Archived", "Plan status must be Active, Inactive or Archived.");
             SyncHelpers.Require(audience is "Provider" or "Customer", "Plan audience must be Provider or Customer.");
@@ -124,7 +124,7 @@ public sealed class CustomerSubscriptionSync : ISyncHandler
     {
         ["id"] = s.ClientId, ["customerId"] = s.CustomerId, ["customerName"] = s.Customer.Name,
         ["plan"] = s.PlanKey == "plus" ? "Plus" : s.Plan.Name, ["planId"] = s.PlanKey, ["planName"] = s.Plan.Name,
-        ["billingCycle"] = s.Plan.DurationDays >= 365 ? "Yearly" : "Monthly", ["price"] = s.Price, ["currency"] = "JD",
+        ["billingCycle"] = s.Plan.DurationDays >= 365 ? "Yearly" : "Monthly", ["price"] = s.Price, ["currency"] = "JOD",
         ["status"] = s.Status == "Active" && s.EndsAt <= DateTime.UtcNow ? "Expired" : s.Status, ["paymentStatus"] = s.PaymentStatus,
         ["autoRenew"] = s.AutoRenew, ["startDate"] = Json.Iso(s.StartsAt), ["startedAt"] = Json.Iso(s.StartsAt), ["endDate"] = Json.Iso(s.EndsAt), ["renewalDate"] = Json.Iso(s.EndsAt), ["createdAt"] = Json.Iso(s.CreatedAt)
     };
@@ -169,7 +169,9 @@ public sealed class PaymentsSync : ISyncHandler
                 ["id"] = p.ClientId, ["ownerId"] = p.PayerUserId, ["customerId"] = p.PayerUserId, ["customerName"] = p.PayerUser.Name,
                 ["source"] = source, ["referenceId"] = p.Order?.ClientId ?? p.ProviderSubscription?.ClientId ?? p.CustomerSubscription?.ClientId,
                 ["subscriptionId"] = p.ProviderSubscription?.ClientId ?? p.CustomerSubscription?.ClientId, ["planId"] = plan?.PlanKey,
-                ["amount"] = p.Amount, ["currency"] = p.Currency, ["method"] = p.Provider == "Stripe" ? "Card (Stripe)" : p.Method,
+                ["amount"] = p.Amount, ["currency"] = p.Currency,
+                // The site's own price, so totals never add dollars to dinars.
+                ["amountJod"] = p.Currency == "JOD" ? p.Amount : p.Order?.Total ?? p.ProviderSubscription?.Amount ?? p.CustomerSubscription?.Price, ["method"] = p.Provider == "Stripe" ? "Card (Stripe)" : p.Method,
                 ["status"] = p.Status, ["transactionId"] = p.TransactionReference, ["failureReason"] = p.FailureReason,
                 ["timestamp"] = Json.Iso(p.CreatedAt), ["confirmedAt"] = Json.Iso(p.PaidAt), ["demo"] = false
             };

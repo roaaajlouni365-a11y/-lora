@@ -83,7 +83,7 @@ document.addEventListener("DOMContentLoaded", function () {
             endDate: "2026-10-31",
             status: "Scheduled",
             description:
-                "Save JD 10 on selected photography service bookings."
+                "Save JOD 10 on selected photography service bookings."
         },
 
         {
@@ -206,7 +206,7 @@ document.addEventListener("DOMContentLoaded", function () {
             "Fixed"
         ) {
 
-            return `JD ${Number(
+            return `JOD ${Number(
                 promotion.value
             ).toFixed(2)} OFF`;
 

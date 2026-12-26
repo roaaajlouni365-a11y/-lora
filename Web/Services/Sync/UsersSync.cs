@@ -72,6 +72,9 @@ public static class UserProjector
         if (u.City != null) o["city"] = u.City;
         if (u.Bio != null) o["bio"] = u.Bio;
         Statuses(o, u);
+        // Account administration details are not part of a public listing.
+        o.Remove("subscriptionExpiresAt");
+        o.Remove("passwordOnboardingStatus");
         if (u.ProviderProfile is { } p) Provider(o, p, includePrivate: false);
         return o;
     }
@@ -181,8 +184,8 @@ public sealed class UsersSync(UserManager<ApplicationUser> users, NotificationSe
             return Json.ToArray(result.Values);
         }
 
-        // Shop owners do not consume other providers' public profiles.
-        if (!ctx.Is(AppRoles.ShopOwner))
+        // Shop owners and coordinators do not consume other providers' public profiles.
+        if (!ctx.Is(AppRoles.ShopOwner) && !ctx.Is(AppRoles.EventCoordinator))
         {
             var providers = await db.Users.Include(u => u.ProviderProfile).AsNoTracking()
                 .Where(u => (u.AppRole == AppRoles.ShopOwner || u.AppRole == AppRoles.EventCoordinator)
@@ -213,6 +216,17 @@ public sealed class UsersSync(UserManager<ApplicationUser> users, NotificationSe
         return Json.ToArray(result.Values);
     }
 
+    /// <summary>A customer's changed fields follow the rules of the profile form; unchanged older values stay accepted.</summary>
+    static void RequireValidProfile(ApplicationUser me, JsonObject mine)
+    {
+        bool Cleared(string field, string? old) => mine.ContainsKey(field) && mine.Str(field) == null && !string.IsNullOrWhiteSpace(old);
+        SyncHelpers.Require(!Cleared("name", me.Name) && !Cleared("firstName", me.FirstName) && !Cleared("lastName", me.LastName), "Please enter your first and last name.");
+        var phone = mine.Str("phone");
+        SyncHelpers.Require(!Cleared("phone", me.PhoneNumber) && (phone == null || phone == me.PhoneNumber || System.Text.RegularExpressions.Regex.IsMatch(phone, @"^[+\d\s()\-]{7,20}$")), "Please enter a valid phone number.");
+        var birth = mine.Str("dateOfBirth");
+        SyncHelpers.Require(birth == null || birth == me.DateOfBirth || DateOnly.TryParseExact(birth, "yyyy-MM-dd", out var date) && date.Year >= 1900 && date <= DateOnly.FromDateTime(DateTime.UtcNow.AddHours(3)), "Please enter a valid date of birth.");
+    }
+
     public async Task ApplyAsync(SyncContext ctx, string key, JsonArray incoming)
     {
         if (ctx.User is null) return;
@@ -230,9 +244,11 @@ public sealed class UsersSync(UserManager<ApplicationUser> users, NotificationSe
                 SyncHelpers.Require(System.Net.Mail.MailAddress.TryCreate(email, out _), "Enter a valid email address.");
                 var other = await users.FindByEmailAsync(email);
                 SyncHelpers.Require(other is null || other.Id == me.Id, "An active account already uses this email.");
-                await users.SetEmailAsync(me, email);
-                await users.SetUserNameAsync(me, email);
+                var changed = await users.SetEmailAsync(me, email);
+                if (changed.Succeeded) changed = await users.SetUserNameAsync(me, email);
+                SyncHelpers.Require(changed.Succeeded, "Enter a valid email address.");
             }
+            if (ctx.Is(AppRoles.Customer)) RequireValidProfile(me, mine);
             UserProjector.ApplySelfEdits(me, mine);
             if (UserProjector.Full(me).ToJsonString() != before) db.AuditLogs.Add(new AuditLog { Type = "PROFILE_UPDATED", ActorId = me.Id, EntityType = "User", EntityId = me.Id });
         }

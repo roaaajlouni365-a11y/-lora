@@ -38,6 +38,9 @@ if (string.IsNullOrWhiteSpace(connectionString))
     return;
 }
 
+// Photos are stored in the rows. Larger network packets make reading them several times faster.
+connectionString = new Microsoft.Data.SqlClient.SqlConnectionStringBuilder(connectionString) { PacketSize = 16383 }.ConnectionString;
+
 // No automatic retry strategy: checkout and sync use explicit transactions, which a retrying strategy rejects.
 builder.Services.AddDbContext<AppDbContext>(o => o.UseSqlServer(connectionString));
 
@@ -45,6 +48,8 @@ builder.Services.AddScoped<IPasskeyHandler<ApplicationUser>, PasskeyHandler<Appl
 builder.Services.AddIdentityCore<ApplicationUser>(o =>
     {
         o.User.RequireUniqueEmail = true;
+        // The username is the email address, so every character an email may contain is allowed.
+        o.User.AllowedUserNameCharacters += "!#$%&'*/=?^`{|}~";
         o.Password.RequiredLength = 8;
         o.Password.RequireDigit = false;
         o.Password.RequireLowercase = false;
@@ -122,7 +127,10 @@ builder.Services.AddRateLimiter(o =>
 builder.Services.AddScoped<NotificationService>();
 var skipStartupJobs = builder.Environment.IsDevelopment() && builder.Configuration.GetValue<bool>("Testing:SkipStartupJobs");
 if (!skipStartupJobs)
+{
     builder.Services.AddHostedService<EventBox.Web.Services.ReminderDeliveryWorker>();
+    builder.Services.AddHostedService<EventBox.Web.Services.Payments.UnpaidCardOrderWorker>();
+}
 builder.Services.AddScoped<AccountService>();
 builder.Services.AddScoped<OrderService>();
 builder.Services.AddScoped<MarketplaceCartService>();
@@ -210,6 +218,15 @@ if (!app.Environment.IsDevelopment())
     app.UseExceptionHandler("/Error");
     app.UseHsts();
 }
+
+// Browser hardening. Pages of this site embed each other (homepage tour, account dialogs), so framing stays same-origin.
+app.Use((ctx, next) =>
+{
+    ctx.Response.Headers["X-Content-Type-Options"] = "nosniff";
+    ctx.Response.Headers["X-Frame-Options"] = "SAMEORIGIN";
+    ctx.Response.Headers["Referrer-Policy"] = "strict-origin-when-cross-origin";
+    return next();
+});
 
 // Old links typed with different casing (/shopowner/...) are redirected to the original folder name,
 // because sign-in cookies are matched case-sensitively by browsers.

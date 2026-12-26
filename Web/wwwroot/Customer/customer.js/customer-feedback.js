@@ -1,6 +1,8 @@
 document.addEventListener(
     "DOMContentLoaded",
     function () {
+    // User-supplied text is shown as text, never as markup.
+    const safeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 
         const currentCustomer =
             JSON.parse(
@@ -392,7 +394,7 @@ document.addEventListener(
                         <div class="history-top">
 
                             <h3>
-                                ${feedback.subject}
+                                ${safeHtml(feedback.subject)}
                             </h3>
 
                             <span class="history-date">
@@ -404,7 +406,7 @@ document.addEventListener(
                         <div class="history-meta">
 
                             <span>
-                                ${feedback.type}
+                                ${safeHtml(feedback.type)}
                             </span>
 
                             <span>
@@ -412,20 +414,20 @@ document.addEventListener(
                             </span>
 
                             <span>
-                                ${feedback.status}
+                                ${safeHtml(feedback.status)}
                             </span>
 
                         </div>
 
                         <p class="history-message">
-                            ${feedback.message}
+                            ${safeHtml(feedback.message)}
                         </p>
                     `;
 
                     if (feedback.adminResponse) {
                         const response = document.createElement("p");
                         response.className = "history-response";
-                        response.textContent = "EventBox response: " + feedback.adminResponse;
+                        response.textContent = "Élora response: " + feedback.adminResponse;
                         card.appendChild(response);
                     }
 

@@ -99,7 +99,7 @@ document.addEventListener("DOMContentLoaded", function () {
     function formatMoney(value) {
         const number = Number(value);
 
-        return "JD " +
+        return "JOD " +
             (Number.isFinite(number) ? number : 0)
                 .toFixed(2);
     }

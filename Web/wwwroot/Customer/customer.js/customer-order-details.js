@@ -559,11 +559,11 @@ document.addEventListener(
                         <div class="item-price">
 
                             <strong>
-                                ${(price * quantity).toFixed(2)} JD
+                                ${(price * quantity).toFixed(2)} JOD
                             </strong>
 
                             <span>
-                                ${price.toFixed(2)} JD each
+                                ${price.toFixed(2)} JOD each
                             </span>
 
                         </div>
@@ -710,21 +710,21 @@ document.addEventListener(
             "subtotal"
         ).textContent =
             subtotal.toFixed(2) +
-            " JD";
+            " JOD";
 
 
         document.getElementById(
             "deliveryFee"
         ).textContent =
             deliveryFee.toFixed(2) +
-            " JD";
+            " JOD";
 
 
         document.getElementById(
             "total"
         ).textContent =
             total.toFixed(2) +
-            " JD";
+            " JOD";
 
 
         if (discount > 0) {
@@ -744,7 +744,7 @@ document.addEventListener(
             ).textContent =
                 "-" +
                 discount.toFixed(2) +
-                " JD";
+                " JOD";
 
         }
 
@@ -769,7 +769,7 @@ document.addEventListener(
         }
 
         cancelOrderBtn.hidden = !canCancelOrder(order);
-        cancelOrderBtn.onclick = function () {
+        cancelOrderBtn.onclick = async function () {
             const latestOrder = window.EventBoxCustomerRecords.orders().find(
                 item => String(getOrderId(item)) === String(requestedId)
             );
@@ -778,7 +778,7 @@ document.addEventListener(
                 renderDetails();
                 return;
             }
-            if (!window.confirm("Cancel this order? The available stock will be restored.")) return;
+            if (!await window.EloraConfirm("Cancel this order? The available stock will be restored.", "Cancel order")) return;
             const result = window.EventBoxTransactions.cancelOrder(requestedId, "Cancelled by customer");
             if (!result.ok) {
                 alert(result.message || "The order could not be cancelled.");

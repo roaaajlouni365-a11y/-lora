@@ -26,7 +26,7 @@ document.addEventListener('DOMContentLoaded', function () {
       if (!cfg) {feedback.textContent='Payment availability could not be verified. Please reload.';return;}
       if (!cfg.cardEnabled) { button.disabled = true; feedback.textContent = 'Card payment is not available yet.'; return; }
       button.disabled=false;
-      if (cfg.currency && cfg.currency !== 'JOD') feedback.textContent = 'You will pay on Stripe\'s secure page. Charged in ' + cfg.currency + ': ' + Number(plan.price).toFixed(2) + ' JD ≈ ' + (Number(plan.price) * Number(cfg.jodRate || 1)).toFixed(2) + ' ' + cfg.currency + '.';
+      if (cfg.currency && cfg.currency !== 'JOD') feedback.textContent = 'You will pay on Stripe\'s secure page. Charged in ' + cfg.currency + ': ' + Number(plan.price).toFixed(2) + ' JOD ≈ ' + (Number(plan.price) * Number(cfg.jodRate || 1)).toFixed(2) + ' ' + cfg.currency + '.';
     }).catch(() => {feedback.textContent='Payment availability could not be verified. Please reload.';});
 
   let busy = false;

@@ -1,4 +1,6 @@
 document.addEventListener("DOMContentLoaded", function () {
+    // User-supplied text is shown as text, never as markup.
+    const safeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 
     const calendarGrid =
         document.getElementById("calendarGrid");
@@ -357,7 +359,7 @@ document.addEventListener("DOMContentLoaded", function () {
                                 <div
                                     class="calendar-event ${getEventClass(booking.status)}"
                                 >
-                                    ${booking.time} ${booking.serviceName}
+                                    ${booking.time} ${safeHtml(booking.serviceName)}
                                 </div>
 
                             `;
@@ -480,7 +482,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     <div class="booking-item-top">
 
                         <h4>
-                            ${booking.serviceName}
+                            ${safeHtml(booking.serviceName)}
                         </h4>
 
                         <span
@@ -493,7 +495,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
                     <p>
                         <i class="fa-solid fa-user"></i>
-                        ${booking.customerName}
+                        ${safeHtml(booking.customerName)}
                     </p>
 
                     <p>

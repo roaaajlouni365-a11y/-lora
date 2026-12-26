@@ -13,11 +13,22 @@ document.addEventListener('DOMContentLoaded',()=>{
     badge.hidden=!n;badge.textContent=n||'';badge.setAttribute('aria-label',ar?'تقييمات بانتظار الموافقة':'Pending reviews');};
   refresh();window.addEventListener('eventbox:data-changed',refresh);window.addEventListener('focus',refresh);
 });
+/* Categories and Feedback are reachable from every Admin page. */
+document.addEventListener('DOMContentLoaded',()=>{
+  const menu=document.querySelector('.sidebar-menu');if(!menu)return;
+  const ar=localStorage.getItem('eb-lang')==='ar',path=(window.EloraPagePath && window.EloraPagePath()) || window.location.pathname;
+  for(const [page,after,icon,label] of [['admin-categories','admin-products','fa-solid fa-tags',ar?'التصنيفات':'Categories'],['admin-feedback','admin-reviews','fa-regular fa-comment-dots',ar?'الملاحظات':'Feedback']]){
+    if(menu.querySelector('a[href*="'+page+'"]'))continue;
+    const link=document.createElement('a');link.href=page+'.html';link.className='nav-item';link.innerHTML='<i class="'+icon+'" aria-hidden="true"></i><span></span>';
+    link.querySelector('span').textContent=label;link.classList.toggle('active',path.endsWith('/'+page+'.html')||path.endsWith('/'+page));
+    const place=menu.querySelector('a[href*="'+after+'"]');if(place)place.after(link);else menu.append(link);
+  }
+});
 /* Common Admin identity, notification controls and responsive navigation. */
 try{if(window.top!==window)document.documentElement.classList.add("eb-in-popup");}catch(_){document.documentElement.classList.add("eb-in-popup");}
 document.addEventListener('DOMContentLoaded',function(){
  const header=document.querySelector('main header'),sidebar=document.querySelector('.sidebar');if(!header||!sidebar)return;
- const menu=sidebar.querySelector('.sidebar-menu');if(menu&&!menu.querySelector('a[href="admin-coordinators.html"]')){const item=document.createElement('a'),icon=document.createElement('i'),label=document.createElement('span'),shops=menu.querySelector('a[href^="admin-providers.html"]');item.className='nav-item';item.href='admin-coordinators.html';icon.className='fa-solid fa-calendar-check';label.textContent='Event Coordinators';item.append(icon,label);if(((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname).toLowerCase().endsWith('/admin-coordinators.html'))item.classList.add('active');if(shops)shops.insertAdjacentElement('afterend',item);else menu.appendChild(item);}
+ const menu=sidebar.querySelector('.sidebar-menu');if(menu&&!menu.querySelector('a[href*="admin-coordinators"]')){const item=document.createElement('a'),icon=document.createElement('i'),label=document.createElement('span'),shops=menu.querySelector('a[href^="admin-providers.html"]');item.className='nav-item';item.href='admin-coordinators.html';icon.className='fa-solid fa-calendar-check';label.textContent='Event Coordinators';item.append(icon,label);if(((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname).toLowerCase().endsWith('/admin-coordinators.html'))item.classList.add('active');if(shops)shops.insertAdjacentElement('afterend',item);else menu.appendChild(item);}
  const previous=header.querySelector('.header-admin, .admin-profile, .admin-info');
  const profile=document.createElement('div');profile.className='header-admin';
  const link=document.createElement('a'),icon=document.createElement('i'),badge=document.createElement('span');badge.hidden=true;link.className='notification';link.href='admin-notifications.html';link.setAttribute('aria-label','Notifications');icon.className='fa-regular fa-bell';link.append(icon,badge);

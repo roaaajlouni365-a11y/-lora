@@ -85,6 +85,140 @@ public sealed class PaymentService(AppDbContext db, StripeGateway stripe, Notifi
         }
     }
 
+    /// <summary>The customer pays an unpaid card order on delivery instead. The open Stripe page is closed first, so the
+    /// same order can never be paid twice; if Stripe says it is already paid, the order stays a paid card order.</summary>
+    public async Task<Start> SwitchToCashAsync(ApplicationUser customer, string orderClientId)
+    {
+        if (customer.AppRole != AppRoles.Customer || customer.AccountAccessStatus != "Active" || customer.DeletedAt != null) return new(false,"An active Customer account is required.");
+        await using var tx = await db.Database.BeginTransactionAsync();
+        await LockOrderAsync(orderClientId);
+        var order = await db.Orders.Include(o => o.Fulfillments).FirstOrDefaultAsync(o => o.ClientId == orderClientId && o.CustomerId == customer.Id);
+        if (order == null) return new(false, "Order not found.");
+        if (order.PaymentMethod == "Cash on Delivery") return new(true, null);
+        if (order.PaymentStatus is "Paid" or "Refunded") return new(false, "This order is already settled.");
+        if (order.Status is "Cancelled" or "Rejected") return new(false, "This order was cancelled and can no longer be paid.");
+        try
+        {
+            if (await CloseSessionsAsync(order)) { await tx.CommitAsync(); return new(false, "This order is already paid. Refresh its details."); }
+        }
+        catch (Exception ex)
+        {
+            log.LogWarning(ex, "Could not close the card page of order {Order}", order.ClientId);
+            return new(false, "Could not verify your existing payment. Please retry later.");
+        }
+        order.PaymentMethod = "Cash on Delivery"; order.UpdatedAt = DateTime.UtcNow;
+        db.AuditLogs.Add(new AuditLog { Type = "ORDER_PAYMENT_METHOD_CHANGED", ActorId = customer.Id, EntityType = "Order", EntityId = order.ClientId });
+        await db.SaveChangesAsync();
+        await tx.CommitAsync();
+        return new(true, null);
+    }
+
+    /// <summary>After an order (or one shop's part of it) was cancelled or rejected: closes the open card page, or tells the
+    /// admins that a card payment has to be refunded. It never moves money and never undoes the cancellation.</summary>
+    public async Task OrderClosedAsync(string orderClientId)
+    {
+        try
+        {
+            db.ChangeTracker.Clear();
+            await using var tx = await db.Database.BeginTransactionAsync();
+            await LockOrderAsync(orderClientId);
+            var order = await db.Orders.Include(o => o.Fulfillments).FirstOrDefaultAsync(o => o.ClientId == orderClientId);
+            if (order == null || order.PaymentMethod != CardMethod) return;
+            if (order.PaymentStatus == "Paid") { await RefundNeededAsync(order); await db.SaveChangesAsync(); }
+            else if (order.Status is "Cancelled" or "Rejected") await CloseSessionsAsync(order);
+            await tx.CommitAsync();
+        }
+        // The order is already closed. If the page is still paid, the return page or webhook records it and informs the admins.
+        catch (Exception ex) { log.LogWarning(ex, "Card payment of closed order {Order} needs a check", orderClientId); }
+        finally { db.ChangeTracker.Clear(); }
+    }
+
+    /// <summary>Closes the card page of an unpaid order. False when it is paid after all, or Stripe can't be asked now.</summary>
+    public async Task<bool> CloseUnpaidAsync(string orderClientId)
+    {
+        try
+        {
+            await using var tx = await db.Database.BeginTransactionAsync();
+            await LockOrderAsync(orderClientId);
+            var order = await db.Orders.Include(o => o.Fulfillments).FirstOrDefaultAsync(o => o.ClientId == orderClientId);
+            if (order == null || order.PaymentMethod != CardMethod || order.PaymentStatus != "Unpaid") return false;
+            var paid = await CloseSessionsAsync(order);
+            await tx.CommitAsync();
+            return !paid;
+        }
+        catch (Exception ex) { log.LogWarning(ex, "Card page of order {Order} could not be closed", orderClientId); return false; }
+        finally { db.ChangeTracker.Clear(); }
+    }
+
+    /// <summary>An admin returns the full card payment of a cancelled or rejected order through Stripe. The idempotency key
+    /// and the order lock make a repeated click harmless.</summary>
+    public async Task<Start> RefundOrderAsync(ApplicationUser admin, string orderClientId)
+    {
+        if (admin.AppRole != AppRoles.Admin || admin.AccountAccessStatus != "Active" || admin.DeletedAt != null) return new(false, "Only an active Admin can refund a payment.");
+        await using var tx = await db.Database.BeginTransactionAsync();
+        await LockOrderAsync(orderClientId);
+        var order = await db.Orders.FirstOrDefaultAsync(o => o.ClientId == orderClientId);
+        if (order == null || order.PaymentMethod != CardMethod) return new(false, "This is not a card order.");
+        if (order.PaymentStatus == "Refunded") return new(true, null);
+        if (order.PaymentStatus != "Paid" || order.Status is not ("Cancelled" or "Rejected")) return new(false, "Only a paid order that was cancelled or rejected can be refunded.");
+        if (!stripe.Options.Configured) return new(false, "Card payment is not configured, so the refund can't be sent.");
+        var paid = await db.Payments.Where(p => p.OrderId == order.Id && p.Provider == "Stripe" && p.Status == "Paid").ToListAsync();
+        if (paid.Count == 0 || paid.Any(p => string.IsNullOrEmpty(p.ProviderPaymentId))) return new(false, "The Stripe payment of this order was not found.");
+        try
+        {
+            foreach (var payment in paid)
+            {
+                await stripe.RefundAsync(payment.ProviderPaymentId!, "refund:" + payment.ClientId);
+                payment.Status = "Refunded"; payment.UpdatedAt = DateTime.UtcNow;
+            }
+        }
+        catch (Exception ex)
+        {
+            log.LogWarning(ex, "Refund of order {Order} failed", order.ClientId);
+            return new(false, "Stripe did not accept the refund. Check the payment in Stripe before trying again.");
+        }
+        order.PaymentStatus = "Refunded"; order.UpdatedAt = DateTime.UtcNow;
+        db.AuditLogs.Add(new AuditLog { Type = "ORDER_REFUNDED", ActorId = admin.Id, EntityType = "Order", EntityId = order.ClientId });
+        await notifications.NotifyAsync(order.CustomerId, AppRoles.Customer, "PAYMENT_REFUNDED", "Payment refunded",
+            $"The card payment of order {order.OrderNumber} was refunded.", order.ClientId, order.ClientId + ":refunded");
+        await db.SaveChangesAsync();
+        await tx.CommitAsync();
+        return new(true, null);
+    }
+
+    Task LockOrderAsync(string orderClientId)
+    {
+        var key = "elora-order-payment:" + orderClientId;
+        return db.Database.ExecuteSqlInterpolatedAsync($"DECLARE @r int; EXEC @r=sys.sp_getapplock @Resource={key},@LockMode='Exclusive',@LockOwner='Transaction',@LockTimeout=10000; IF @r<0 THROW 51000,'Payment is busy. Try again.',1;");
+    }
+
+    /// <summary>Closes every open card page of the order. Returns true when one of them turns out to be paid.</summary>
+    async Task<bool> CloseSessionsAsync(Order order)
+    {
+        if (!stripe.Options.Configured) return false; // no card page can be open without a gateway
+        foreach (var payment in await db.Payments.Where(p => p.OrderId == order.Id && p.Provider == "Stripe" && p.Status == "Pending").ToListAsync())
+        {
+            if (payment.TransactionReference is { } reference)
+            {
+                var session = await stripe.GetCheckoutAsync(reference);
+                if (session.Status == "open") session = await stripe.ExpireCheckoutAsync(reference);
+                if (session.PaymentStatus == "paid") { payment.Order = order; await MarkPaidAsync(payment, session.PaymentIntentId); return true; }
+                if (session.Status != "expired") throw new InvalidOperationException("The card payment is still being verified.");
+            }
+            payment.Status = "Failed"; payment.FailureReason = "Card page closed before payment."; payment.UpdatedAt = DateTime.UtcNow;
+        }
+        await db.SaveChangesAsync();
+        return false;
+    }
+
+    async Task RefundNeededAsync(Order order)
+    {
+        foreach (var admin in await notifications.ActiveAdminIdsAsync())
+            foreach (var f in order.Fulfillments.Where(f => f.Status is "Cancelled" or "Rejected"))
+                await notifications.NotifyAsync(admin, AppRoles.Admin, "REFUND_NEEDED", "Refund needed",
+                    $"Order {order.OrderNumber} was paid by card, and {f.StoreName} is {f.Status.ToLowerInvariant()}. {(order.Status is "Cancelled" or "Rejected" ? "Use the Refund button in Orders." : "Refund this part from the Stripe dashboard.")}", order.ClientId, $"{order.ClientId}:refund:{f.ShopOwnerId}:{admin}");
+    }
+
     /// <summary>What a confirmed Stripe session paid for: an order (Id = order id) or a subscription (Id = subscription id).</summary>
     public sealed record Confirmed(string Kind, string Id, string? PayerRole);
 
@@ -135,14 +269,15 @@ public sealed class PaymentService(AppDbContext db, StripeGateway stripe, Notifi
 
     async Task MarkPaidAsync(Payment payment, string? paymentIntentId)
     {
-        if (payment.Status == "Paid") return;
+        if (payment.Status is "Paid" or "Refunded") return; // a late webhook must not reopen a refunded payment
         var order = payment.Order!;
         payment.Status = "Paid"; payment.ProviderPaymentId = paymentIntentId; payment.PaidAt = DateTime.UtcNow; payment.UpdatedAt = DateTime.UtcNow;
         order.PaymentStatus = "Paid";
         order.UpdatedAt = DateTime.UtcNow;
         await notifications.NotifyAsync(order.CustomerId, AppRoles.Customer, "PAYMENT_RECEIVED", "Payment received",
             $"We received your card payment for order {order.OrderNumber}.", order.ClientId, $"{payment.ClientId}:paid:customer");
-        foreach (var shop in order.Fulfillments.Select(f => f.ShopOwnerId).Distinct())
+        await RefundNeededAsync(order); // only when the order was closed while the customer was paying
+        foreach (var shop in order.Fulfillments.Where(f => f.Status is not ("Cancelled" or "Rejected")).Select(f => f.ShopOwnerId).Distinct())
             await notifications.NotifyAsync(shop, AppRoles.ShopOwner, "ORDER_PAID", "Order paid",
                 $"Order {order.OrderNumber} was paid by card.", order.ClientId, $"{payment.ClientId}:paid:{shop}");
         await db.SaveChangesAsync();

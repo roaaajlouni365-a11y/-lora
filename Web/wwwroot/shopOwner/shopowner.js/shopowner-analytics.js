@@ -7,92 +7,10 @@ document.addEventListener("DOMContentLoaded", function () {
         document.getElementById("revenueChart");
 
 
-    const defaultAnalyticsHistory = [
-        {
-            date: "2026-10-01",
-            revenue: 40
-        },
-        {
-            date: "2026-10-03",
-            revenue: 75
-        },
-        {
-            date: "2026-10-05",
-            revenue: 55
-        },
-        {
-            date: "2026-10-07",
-            revenue: 120
-        },
-        {
-            date: "2026-10-09",
-            revenue: 85
-        },
-        {
-            date: "2026-10-10",
-            revenue: 140
-        },
-        {
-            date: "2026-10-11",
-            revenue: 95
-        }
-    ];
-
-
-    const defaultProducts = [
-        {
-            id: 1,
-            name: "Birthday Gift Box",
-            sold: 24,
-            revenue: 840
-        },
-        {
-            id: 2,
-            name: "Flower Bouquet",
-            sold: 18,
-            revenue: 450
-        },
-        {
-            id: 3,
-            name: "Chocolate Box",
-            sold: 16,
-            revenue: 320
-        },
-        {
-            id: 4,
-            name: "Custom Gift Box",
-            sold: 12,
-            revenue: 540
-        }
-    ];
-
-
-    const defaultServices = [
-        {
-            id: 1,
-            name: "Event Photography",
-            bookings: 14,
-            revenue: 980
-        },
-        {
-            id: 2,
-            name: "Birthday Decoration",
-            bookings: 11,
-            revenue: 1100
-        },
-        {
-            id: 3,
-            name: "Custom Gift Service",
-            bookings: 9,
-            revenue: 405
-        },
-        {
-            id: 4,
-            name: "Wedding Photography",
-            bookings: 6,
-            revenue: 900
-        }
-    ];
+    // User-supplied text is shown as text, never as markup.
+    const safeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+    const emptyNote = text => `<p class="analytics-empty">${text}</p>`;
+    const isClosed = status => ["Cancelled", "Rejected"].includes(status);
 
 
     function getStorageArray(key) {
@@ -112,48 +30,27 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    function getAnalyticsHistory() {
-
-        let history =
-            getStorageArray(
-                "shopOwnerAnalyticsHistory"
-            );
-
-
-        if (history.length === 0) {
-
-            history =
-                defaultAnalyticsHistory;
-
-
-            localStorage.setItem(
-                "shopOwnerAnalyticsHistory",
-                JSON.stringify(history)
-            );
-
-        }
-
-
-        return history;
-
-    }
-
-
     function formatMoney(value) {
 
-        return `JD ${Number(
+        return `JOD ${Number(
             value || 0
         ).toFixed(2)}`;
 
     }
 
 
+    // The shop's own part of each order, the same list the dashboard and orders pages use.
+    let shopOrders = null;
+
     function getOrders() {
-
-        return getStorageArray(
-            "shopOwnerOrders"
-        );
-
+        if (!shopOrders) {
+            try {
+                shopOrders = EventBoxShopOrders.list(EventBoxShopProducts.account().id);
+            } catch (error) {
+                shopOrders = [];
+            }
+        }
+        return shopOrders;
     }
 
 
@@ -178,7 +75,7 @@ document.addEventListener("DOMContentLoaded", function () {
     function getReviews() {
 
         return getStorageArray(
-            "shopOwnerReviews"
+            "shopOwnerFeedback"
         );
 
     }
@@ -329,163 +226,40 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
+    const dayKey = date => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+
+    // Completed sales only, so the chart agrees with Total Revenue. Long periods are grouped by month.
     function renderRevenueChart() {
+        const days = Number(periodFilter.value);
+        const start = new Date();
+        start.setHours(0, 0, 0, 0);
+        start.setDate(start.getDate() - days + 1);
+        const byMonth = days > 31;
+        const totals = new Map();
 
-        const days =
-            Number(
-                periodFilter.value
-            );
+        const add = (value, amount) => {
+            const date = new Date(/^\d{4}-\d{2}-\d{2}$/.test(value) ? `${value}T00:00:00` : value);
+            if (Number.isNaN(date.getTime()) || date < start) return;
+            const key = byMonth ? dayKey(date).slice(0, 7) : dayKey(date);
+            totals.set(key, (totals.get(key) || 0) + Number(amount || 0));
+        };
+        getOrders().filter(order => ["Completed", "Delivered"].includes(order.status)).forEach(order => add(order.date, calculateOrderTotal(order)));
+        getBookings().filter(booking => booking.status === "Completed").forEach(booking => add(booking.date, booking.price || booking.amount));
 
+        const points = [...totals].sort((a, b) => a[0].localeCompare(b[0]));
+        const maximum = Math.max(...points.map(point => point[1]), 1);
 
-        const history =
-            getAnalyticsHistory();
-
-
-        const now =
-            new Date();
-
-
-        const startDate =
-            new Date(now);
-
-
-        startDate.setDate(
-            now.getDate() - days
-        );
-
-
-        let filtered =
-            history.filter(
-                function (item) {
-
-                    return (
-                        new Date(
-                            `${item.date}T00:00:00`
-                        )
-                        >=
-                        startDate
-                    );
-
-                }
-            );
-
-
-        if (filtered.length === 0) {
-
-            filtered =
-                history;
-
-        }
-
-
-        revenueChart.innerHTML =
-            "";
-
-
-        const maximum =
-            Math.max(
-                ...filtered.map(
-                    function (item) {
-
-                        return Number(
-                            item.revenue || 0
-                        );
-
-                    }
-                ),
-                1
-            );
-
-
-        let periodRevenue =
-            0;
-
-
-        filtered.forEach(
-            function (item) {
-
-                const revenue =
-                    Number(
-                        item.revenue || 0
-                    );
-
-
-                periodRevenue +=
-                    revenue;
-
-
-                const height =
-                    Math.max(
-                        5,
-                        revenue /
-                        maximum *
-                        100
-                    );
-
-
-                const column =
-                    document.createElement(
-                        "div"
-                    );
-
-
-                column.className =
-                    "chart-column";
-
-
-                const date =
-                    new Date(
-                        `${item.date}T00:00:00`
-                    );
-
-
-                const label =
-                    date.toLocaleDateString(
-                        "en-US",
-                        {
-                            month: "short",
-                            day: "numeric"
-                        }
-                    );
-
-
-                column.innerHTML = `
-
-                    <div class="chart-value">
-                        ${revenue > 0 ? `JD ${revenue}` : ""}
-                    </div>
-
-                    <div class="chart-bar-space">
-
-                        <div
-                            class="chart-bar"
-                            style="height:${height}%"
-                        ></div>
-
-                    </div>
-
-                    <div class="chart-label">
-                        ${label}
-                    </div>
-
-                `;
-
-
-                revenueChart.appendChild(
-                    column
-                );
-
-            }
-        );
-
-
-        document.getElementById(
-            "periodRevenue"
-        ).textContent =
-            formatMoney(
-                periodRevenue
-            );
-
+        document.getElementById("periodRevenue").textContent =
+            formatMoney(points.reduce((sum, point) => sum + point[1], 0));
+        revenueChart.innerHTML = points.length ? points.map(([key, revenue]) => {
+            const label = new Date(`${byMonth ? key + "-01" : key}T00:00:00`).toLocaleDateString("en-US", byMonth ? { month: "short", year: "numeric" } : { month: "short", day: "numeric" });
+            return `
+                <div class="chart-column">
+                    <div class="chart-value">${revenue > 0 ? formatMoney(revenue) : ""}</div>
+                    <div class="chart-bar-space"><div class="chart-bar" style="height:${Math.max(5, revenue / maximum * 100)}%"></div></div>
+                    <div class="chart-label">${label}</div>
+                </div>`;
+        }).join("") : emptyNote("No completed sales in this period.");
     }
 
 
@@ -514,7 +288,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
         const bookingPercentage =
-            100 - orderPercentage;
+            total > 0 ? 100 - orderPercentage : 0;
 
 
         document.getElementById(
@@ -539,8 +313,8 @@ document.addEventListener("DOMContentLoaded", function () {
             "salesDonut"
         ).style.background = `
             conic-gradient(
-                #700B12 0% ${orderPercentage}%,
-                #DEBAB6 ${orderPercentage}% 100%
+                var(--donut-orders, #700B12) 0% ${orderPercentage}%,
+                var(--donut-bookings, #DEBAB6) ${orderPercentage}% 100%
             )
         `;
 
@@ -550,7 +324,7 @@ document.addEventListener("DOMContentLoaded", function () {
     function getProductPerformance() {
 
         const orders =
-            getOrders();
+            getOrders().filter(order => ["Completed", "Delivered"].includes(order.status));
 
 
         const map =
@@ -617,9 +391,7 @@ document.addEventListener("DOMContentLoaded", function () {
             Object.values(map);
 
 
-        return data.length > 0
-            ? data
-            : defaultProducts;
+        return data;
 
     }
 
@@ -648,7 +420,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
         container.innerHTML =
-            "";
+            products.length ? "" : emptyNote("No products sold yet.");
 
 
         products.forEach(
@@ -673,7 +445,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     <div class="rank-info">
 
                         <strong>
-                            ${product.name}
+                            ${safeHtml(product.name)}
                         </strong>
 
                         <span>
@@ -710,7 +482,7 @@ document.addEventListener("DOMContentLoaded", function () {
     function getServicePerformance() {
 
         const bookings =
-            getBookings();
+            getBookings().filter(booking => !isClosed(booking.status));
 
 
         const map =
@@ -758,9 +530,7 @@ document.addEventListener("DOMContentLoaded", function () {
             Object.values(map);
 
 
-        return data.length > 0
-            ? data
-            : defaultServices;
+        return data;
 
     }
 
@@ -789,7 +559,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
         container.innerHTML =
-            "";
+            services.length ? "" : emptyNote("No services booked yet.");
 
 
         services.forEach(
@@ -814,7 +584,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     <div class="rank-info">
 
                         <strong>
-                            ${service.name}
+                            ${safeHtml(service.name)}
                         </strong>
 
                         <span>
@@ -941,11 +711,11 @@ document.addEventListener("DOMContentLoaded", function () {
     function renderPerformanceSummary() {
 
         const orders =
-            getOrders();
+            getOrders().filter(order => !isClosed(order.status));
 
 
         const bookings =
-            getBookings();
+            getBookings().filter(booking => booking.price != null && !isClosed(booking.status));
 
 
         const reviews =

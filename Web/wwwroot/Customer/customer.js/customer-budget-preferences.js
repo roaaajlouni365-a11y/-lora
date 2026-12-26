@@ -98,7 +98,7 @@ document.addEventListener("DOMContentLoaded", function () {
         ["occasion", "budget", "recipientAge", "relationship", "interests"].forEach(clearError);
         if (!p.occasion) fail("occasion", "Choose the occasion.", $("occasionChips"));
         else if (p.occasion === "Other" && p.occasionOther.length < 2) fail("occasion", "Describe the occasion.", $("occasionOther"));
-        if (!Number.isFinite(p.budget) || p.budget < 1 || p.budget > 5000) fail("budget", "Enter a budget between 1 and 5000 JD.", $("budget"));
+        if (!Number.isFinite(p.budget) || p.budget < 1 || p.budget > 5000) fail("budget", "Enter a budget between 1 and 5000 JOD.", $("budget"));
         if (p.recipientAge !== null && (!Number.isInteger(p.recipientAge) || p.recipientAge < 1 || p.recipientAge > 110)) fail("recipientAge", t("Enter an age from 1 to 110.", "أدخل عمرًا من ١ إلى ١١٠."), $("recipientAge"));
         if (!p.relationship) fail("relationship", "Choose your relationship.", $("relationship"));
         else if (p.relationship === "Other" && p.relationshipOther.length < 2) fail("relationship", "Describe your relationship.", $("relationshipOther"));
@@ -167,7 +167,7 @@ document.addEventListener("DOMContentLoaded", function () {
         '<div id="interpretResult" class="gift-describe-result" role="status" aria-live="polite" hidden></div>';
     fields[0].querySelector("legend").after(ask);
     ask.querySelector("label span").textContent = t("Describe the gift in your own words (optional)", "صف الهدية بكلماتك (اختياري)");
-    $("giftRequestText").placeholder = t("e.g. A birthday gift for my sister, around 30 JD, no chocolate", "مثال: بدي هدية لأختي بعيد ميلادها بحدود 30 دينار وبدون شوكولاتة");
+    $("giftRequestText").placeholder = t("e.g. A birthday gift for my sister, around 30 JOD, no chocolate", "مثال: بدي هدية لأختي بعيد ميلادها بحدود 30 دينار وبدون شوكولاتة");
     $("interpretBtn").querySelector("span").textContent = t("Fill the form for me", "عبّئ النموذج من وصفي");
     $("giftRequestText").addEventListener("input", () => { $("requestCount").textContent = $("giftRequestText").value.length; });
     $("giftRequestText").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("interpretBtn").click(); } });
@@ -191,7 +191,7 @@ document.addEventListener("DOMContentLoaded", function () {
         if (x.budget != null) {
             const mine = $("budget").value;
             if (mine === "") { $("budget").value = x.budget; filled.push(t("budget", "الميزانية")); }
-            else if (Number(mine) !== Number(x.budget)) keep(t("Budget", "الميزانية"), mine + " JD", x.budget + " JD");
+            else if (Number(mine) !== Number(x.budget)) keep(t("Budget", "الميزانية"), mine + " JOD", x.budget + " JOD");
         }
         if (x.recipientAge != null) {
             const mine = $("recipientAge").value;
@@ -241,7 +241,7 @@ document.addEventListener("DOMContentLoaded", function () {
         r.clashes.forEach(c => line(t(`"${c}" is selected but your text excludes it. Please review.`, `«${show(c)}» محدد لكن وصفك يستثنيه. يرجى المراجعة.`), "warn"));
         const names = { occasion: t("occasion", "المناسبة"), relationship: t("relationship", "العلاقة"), budget: t("budget", "الميزانية"), interests: t("interests", "الاهتمامات") };
         const missing = (x.missing || []).filter(m => m === "occasion" ? !state.occasion : m === "relationship" ? !$("relationship").value : m === "budget" ? $("budget").value === "" : !state.interests.size);
-        if (x.unsupportedCurrency) line(t(`Budgets are in Jordanian dinars (JD). The amount in ${x.unsupportedCurrency} was not converted or used. Please enter your budget in JD.`, `الميزانية بالدينار الأردني. لم نحوّل المبلغ المكتوب بعملة ${x.unsupportedCurrency} ولم نستخدمه. يرجى إدخال الميزانية بالدينار.`), "warn");
+        if (x.unsupportedCurrency) line(t(`Budgets are in Jordanian dinars (JOD). The amount in ${x.unsupportedCurrency} was not converted or used. Please enter your budget in JOD.`, `الميزانية بالدينار الأردني. لم نحوّل المبلغ المكتوب بعملة ${x.unsupportedCurrency} ولم نستخدمه. يرجى إدخال الميزانية بالدينار.`), "warn");
         if (missing.length) line(t("Still needed: ", "ما زال مطلوبًا: ") + missing.map(m => names[m] || m).join(isAr() ? "، " : ", "));
         if (x.allergy) line(t("Allergies are not certified by this catalogue. We cannot guarantee allergen safety.", "الكتالوج لا يوثق سلامة الحساسية. لا يمكن ضمان خلو المنتجات من مسببات الحساسية."), "warn");
     });

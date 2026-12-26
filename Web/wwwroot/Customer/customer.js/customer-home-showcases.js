@@ -208,7 +208,7 @@
             + '<h3 class="fb-name notranslate" dir="auto">' + escapeHTML(name) + '</h3><span class="fb-handle">Élora customer</span>'
             + '<p class="fb-quote notranslate" dir="auto">“' + escapeHTML(String(r.comment).trim()) + '”</p>'
             + '<div class="fb-stars" role="img" aria-label="Rated ' + rating + ' out of 5">' + '★'.repeat(rating) + '<i>' + '★'.repeat(5 - rating) + '</i></div>'
-            + (p ? '<a class="fb-product" draggable="false" href="customer-product-details.html?id=' + encodeURIComponent(p.id) + '">' + (src ? '<img src="' + src + '" alt="" loading="lazy" draggable="false">' : '<span></span>') + '<strong class="notranslate" dir="auto">' + escapeHTML(p.name) + '</strong><em class="notranslate" dir="ltr">' + Number(p.price).toFixed(2).replace(/\.00$/, '') + ' JD</em></a>' : '')
+            + (p ? '<a class="fb-product" draggable="false" href="customer-product-details.html?id=' + encodeURIComponent(p.id) + '">' + (src ? '<img src="' + src + '" alt="" loading="lazy" draggable="false">' : '<span></span>') + '<strong class="notranslate" dir="auto">' + escapeHTML(p.name) + '</strong><em class="notranslate" dir="ltr">' + Number(p.price).toFixed(2) + ' JOD</em></a>' : '')
             + '</article>';
     }
 

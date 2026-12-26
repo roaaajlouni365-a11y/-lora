@@ -34,7 +34,8 @@ public sealed class ServicesSync(string key, string role) : ISyncHandler
         else if (ctx.User != null && !ctx.IsAdmin && ctx.User.AppRole != AppRoles.Customer) return new JsonArray();
         else if (!ctx.IsAdmin)
             q = q.Where(s => s.ArchivedAt == null && s.Status == "Active" && s.Provider.AccountApprovalStatus == "Approved"
-                             && s.Provider.AccountAccessStatus == "Active" && s.Provider.DeletedAt == null);
+                             && s.Provider.AccountAccessStatus == "Active" && s.Provider.DeletedAt == null
+                             && (s.Provider.ProviderProfile == null || s.Provider.ProviderProfile.ListingStatus != "Hidden"));
         // Fetch only the provider fields the service cards use. ProfileJson may contain megabytes of photos.
         var list = await q.OrderBy(s => s.CreatedAt).Select(s => new
         {
@@ -118,6 +119,14 @@ public sealed class ServicesSync(string key, string role) : ISyncHandler
                 }
             }
             SyncHelpers.Require(priceType == "Custom" || price is >= 0, "Enter a valid service price.");
+            // A service the admin stops stays stopped until the admin activates it again. Kept in ClientJson as "adminHold".
+            var isNew = s.Id == 0;
+            var stops = status != "Active" || o.Bool("archived");
+            var hold = !isNew && Json.Parse(s.ClientJson).Bool("adminHold");
+            if (ctx.IsAdmin) hold = !isNew && stops && (hold || (s.ArchivedAt == null && s.Status == "Active"));
+            else SyncHelpers.Require(!hold || stops, $"\"{s.Name}\" was stopped by the Élora team. Contact support to activate it again.");
+            o.Remove("adminHold");
+            if (hold) o["adminHold"] = true;
             ServiceGallery.Resolve(o, Json.Parse(s.ClientJson), id);
             o["name"] = name;
             if (o.ContainsKey("serviceName")) o["serviceName"] = name;
@@ -183,21 +192,25 @@ public sealed class BookingsSync(NotificationService notifications) : ISyncHandl
         return rows.Any(x => x.StartAt < end && EndOf(x) > start);
     }
 
+    static readonly TimeZoneInfo Amman = TimeZoneInfo.FindSystemTimeZoneById("Asia/Amman");
+
+    static DateOnly AmmanDay(DateTime utc) => DateOnly.FromDateTime(TimeZoneInfo.ConvertTimeFromUtc(DateTime.SpecifyKind(utc, DateTimeKind.Utc), Amman));
+
     static int? Clock(string? hhmm) =>
         hhmm is { Length: >= 5 } && int.TryParse(hhmm[..2], out var h) && int.TryParse(hhmm[3..5], out var m) ? h * 60 + m : null;
 
     /// <summary>Checks a requested time against the coordinator's published availability and existing bookings
     /// (the same rules the booking form shows, enforced again here so they can't be skipped).</summary>
-    static async Task ValidateSlotAsync(Data.AppDbContext db, CoordinatorService service, DateTime startAt, DateTime endAt, string? localDate, string? localTime)
+    static async Task ValidateSlotAsync(Data.AppDbContext db, CoordinatorService service, DateTime startAt, DateTime endAt)
     {
         var owner = await db.Users.FirstAsync(u => u.Id == service.ProviderId);
         ProviderSubscriptionAccess.Require(owner);
         var minutes = (endAt - startAt).TotalMinutes;
         SyncHelpers.Require(minutes >= 15 && minutes <= 24 * 60, "Choose a valid booking duration.");
         SyncHelpers.Require(Math.Abs(minutes - (service.DurationMinutes is > 0 ? service.DurationMinutes.Value : 60)) < 0.01, "The booking duration must match the selected service.");
-        // Weekly hours are in the coordinator's local time; the booking form sends the local date and time.
-        var localStart = localDate is { Length: 10 } && Clock(localTime) is { } startClock && DateTime.TryParse(localDate, out var day)
-            ? day.Date.AddMinutes(startClock) : startAt;
+        // Weekly hours are in the coordinator's local time (Jordan). It is derived from the booked instant itself,
+        // so a request cannot claim a different date or time from the one it reserves.
+        var localStart = TimeZoneInfo.ConvertTimeFromUtc(DateTime.SpecifyKind(startAt, DateTimeKind.Utc), Amman);
         var localEnd = localStart.AddMinutes(minutes);
         var dateKey = localStart.ToString("yyyy-MM-dd");
 
@@ -223,10 +236,23 @@ public sealed class BookingsSync(NotificationService notifications) : ISyncHandl
     public async Task<JsonNode> ProjectAsync(SyncContext ctx, string key)
     {
         if (ctx.User == null || ctx.Is(AppRoles.ShopOwner)) return new JsonArray();
-        var q = Query(ctx).AsNoTracking().AsSplitQuery();
+        // Provider profiles and services hold megabytes of photos, so only the fields a booking shows are read.
+        var db = ctx.Db;
+        var q = db.Bookings.AsNoTracking().AsSplitQuery().Include(b => b.History).AsQueryable();
         if (ctx.Is(AppRoles.Customer)) q = q.Where(b => b.CustomerId == ctx.UserId);
         else if (ctx.Is(AppRoles.EventCoordinator)) q = q.Where(b => b.ProviderId == ctx.UserId);
         var list = await q.OrderBy(b => b.CreatedAt).ToListAsync();
+        var providerIds = list.Select(b => b.ProviderId).Distinct().ToList();
+        var providers = await db.Users.AsNoTracking().Where(u => providerIds.Contains(u.Id)).Select(u => new ApplicationUser
+        {
+            Id = u.Id, Name = u.Name, AppRole = u.AppRole, AccountApprovalStatus = u.AccountApprovalStatus, AccountAccessStatus = u.AccountAccessStatus,
+            DeletedAt = u.DeletedAt, SubscriptionStatus = u.SubscriptionStatus, SubscriptionExpiresAt = u.SubscriptionExpiresAt,
+            ProviderProfile = u.ProviderProfile == null ? null : new ProviderProfile { ProviderKey = u.ProviderProfile.ProviderKey, BusinessName = u.ProviderProfile.BusinessName }
+        }).ToDictionaryAsync(u => u.Id);
+        var serviceIds = list.Select(b => b.ServiceId).Distinct().ToList();
+        var services = await db.CoordinatorServices.AsNoTracking().Where(s => serviceIds.Contains(s.Id))
+            .Select(s => new CoordinatorService { Id = s.Id, ClientId = s.ClientId, Name = s.Name }).ToDictionaryAsync(s => s.Id);
+        foreach (var b in list) { b.Provider = providers[b.ProviderId]; b.Service = services[b.ServiceId]; }
         return Json.ToArray(list.Select(Project));
     }
 
@@ -260,6 +286,8 @@ public sealed class BookingsSync(NotificationService notifications) : ISyncHandl
                 SyncHelpers.Require(b.Status is not ("Cancelled" or "Rejected" or "Completed"), "This booking is already closed.");
                 SyncHelpers.Require(AllowedTransitions.TryGetValue(b.Status, out var next) && next.Contains(status), "Invalid booking status transition.");
                 SyncHelpers.Require(!ctx.Is(AppRoles.Customer) || b.Status is "Pending" or "Confirmed", "This booking can no longer be cancelled.");
+                SyncHelpers.Require(status != "Completed" || b.StartAt <= DateTime.UtcNow, "A booking can be completed only after its start time.");
+                SyncHelpers.Require(status != "In Progress" || AmmanDay(b.StartAt) <= AmmanDay(DateTime.UtcNow), "A service can be started only from the day of the booking.");
                 // A coordinator can't confirm two bookings for the same time.
                 if (status == "Confirmed")
                 {
@@ -282,12 +310,24 @@ public sealed class BookingsSync(NotificationService notifications) : ISyncHandl
                 SyncHelpers.Require(price is null or >= 0, "Enter a valid price.");
                 b.Price = price;
             }
-            if(o["attachment"] is JsonObject attachment){var data=attachment.Str("dataUrl");SyncHelpers.Require(data!=null&&data.Length<1_500_000,"Attachment must be under 1 MB.");var comma=data!.IndexOf(',');SyncHelpers.Require(comma>0&&data[..comma].EndsWith(";base64"),"Invalid attachment encoding.");var mime=data[5..comma].Replace(";base64","");SyncHelpers.Require(new[]{"image/png","image/jpeg","image/webp","image/gif","application/pdf","text/plain","text/csv","application/msword","application/vnd.openxmlformats-officedocument.wordprocessingml.document","application/vnd.ms-excel","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet","application/vnd.ms-powerpoint","application/vnd.openxmlformats-officedocument.presentationml.presentation"}.Contains(mime),"Unsupported attachment type.");byte[] bytes;try{bytes=Convert.FromBase64String(data[(comma+1)..]);}catch{throw new SyncRejectedException("Invalid attachment content.");}SyncHelpers.Require(bytes.Length<=1024*1024,"Attachment must be under 1 MB.");}
-            var stored = (JsonObject)o.DeepClone();
+            SyncHelpers.RequireSafeAttachment(o["attachment"] as JsonObject);
+            // Fields missing from this update keep their saved value.
             var prior = Json.Parse(b.ClientJson);
+            var stored = (JsonObject)prior.DeepClone();
+            foreach (var (k, value) in o) stored[k] = value?.DeepClone();
             stored["quote"] = prior["quote"]?.DeepClone();
+            // An offer nobody answered closes together with its request.
+            if (b.Status is "Rejected" or "Cancelled" && stored["quote"] is JsonObject open && open.Str("status") == "Offered") open["status"] = "Closed";
             stored["quoteHistory"] = prior["quoteHistory"]?.DeepClone();
             stored.Remove("bookingAction");
+            // Once the request is sent, its date, place, guest count and requirements change only through the
+            // customer's RescheduleRequest. The coordinator can't rewrite them either.
+            if (!ctx.IsAdmin)
+                foreach (var k in new[] { "bookingDate", "bookingTime", "startAt", "endAt", "location", "guestCount", "notes", "price", "customerName", "customerEmail", "customerPhone" })
+                {
+                    stored.Remove(k);
+                    if (prior[k] is { } kept) stored[k] = kept.DeepClone();
+                }
             foreach (var k in new[] { "customerId", "providerId", "coordinatorId", "serviceId", "shopOwnerId" }) stored.Remove(k);
             b.ClientJson = stored.ToJsonString();
             b.UpdatedAt = DateTime.UtcNow;
@@ -311,7 +351,7 @@ public sealed class BookingsSync(NotificationService notifications) : ISyncHandl
             SyncHelpers.Require(price is > 0 and <= 1000000 && decimal.Round(price.Value, 2) == price, "Enter a valid final price with up to two decimal places.");
             SyncHelpers.Require(!string.IsNullOrWhiteSpace(terms), "Describe what the final offer includes.");
             SyncHelpers.Require(b.StartAt > DateTime.UtcNow, "Choose a new future date before sending an offer.");
-            await ValidateSlotAsync(ctx.Db, b.Service, b.StartAt, EndOf(b), stored.Str("bookingDate", 10), stored.Str("bookingTime", 5));
+            await ValidateSlotAsync(ctx.Db, b.Service, b.StartAt, EndOf(b));
             quote = new JsonObject { ["id"] = Guid.NewGuid().ToString("N"), ["status"] = "Offered", ["price"] = Json.Node(price), ["terms"] = terms, ["sentAt"] = Json.Iso(DateTime.UtcNow), ["sentBy"] = ctx.UserId, ["startAt"] = Json.Iso(b.StartAt), ["endAt"] = Json.Iso(EndOf(b)) };
             stored["quote"] = quote;
             b.Price = null;
@@ -325,7 +365,7 @@ public sealed class BookingsSync(NotificationService notifications) : ISyncHandl
             if (action == "AcceptQuote")
             {
                 SyncHelpers.Require(b.StartAt > DateTime.UtcNow, "This time is no longer available. Select another date and resend your request.");
-                await ValidateSlotAsync(ctx.Db, b.Service, b.StartAt, EndOf(b), stored.Str("bookingDate", 10), stored.Str("bookingTime", 5));
+                await ValidateSlotAsync(ctx.Db, b.Service, b.StartAt, EndOf(b));
                 quote!["status"] = "Accepted";
                 quote["acceptedAt"] = Json.Iso(DateTime.UtcNow);
                 quote["acceptedBy"] = ctx.UserId;
@@ -353,17 +393,18 @@ public sealed class BookingsSync(NotificationService notifications) : ISyncHandl
             var start = input.Date("startAt");
             SyncHelpers.Require(start != null && start > DateTime.UtcNow, "Select a future available date.");
             var end = start!.Value.AddMinutes(b.Service.DurationMinutes is > 0 ? b.Service.DurationMinutes.Value : 60);
-            await ValidateSlotAsync(ctx.Db, b.Service, start.Value, end, input.Str("bookingDate", 10), input.Str("bookingTime", 5));
+            await ValidateSlotAsync(ctx.Db, b.Service, start.Value, end);
             var guests = input.Int("guestCount");
             var capacity = Json.Parse(b.Service.ClientJson).Int("maxGuestCapacity");
             SyncHelpers.Require(guests is > 0 && (capacity is not > 0 || guests <= capacity), "Enter a guest count within service capacity.");
+            var moved = b.StartAt != start.Value;
             b.StartAt = start.Value; b.EndAt = end; b.Price = null;
             b.Location = input.Str("location", 300); b.Notes = input.Str("notes", 2000);
             stored["bookingDate"] = input.Str("bookingDate", 10); stored["bookingTime"] = input.Str("bookingTime", 5);
             stored["guestCount"] = guests; stored["location"] = b.Location; stored["notes"] = b.Notes;
             if (quote != null) quote["status"] = "Superseded";
             stored["quote"] = null;
-            reason = "Customer selected a new available date and resent the request. A new offer is required.";
+            reason = moved ? "Customer selected a new available date and resent the request. A new offer is required." : "Customer changed the request details and resent it. A new offer is required.";
             eventType = "BOOKING_RESUBMITTED"; title = "Booking request resubmitted"; recipient = b.ProviderId; role = AppRoles.EventCoordinator;
         }
         else throw new SyncRejectedException("Unknown booking action.");
@@ -387,19 +428,18 @@ public sealed class BookingsSync(NotificationService notifications) : ISyncHandl
         SyncHelpers.Require(service != null && service.ArchivedAt == null && service.Status == "Active" && SyncHelpers.ActiveApproved(service.Provider),
             "This service is unavailable or its identity needs review.");
         SyncHelpers.Require(service!.Provider.AppRole == AppRoles.EventCoordinator, "Appointment bookings are available only for event coordinator services. Contact the shop for service inquiries.");
+        SyncHelpers.Require(SyncHelpers.Listed(service.Provider), "This provider is not taking new requests right now.");
         ProviderSubscriptionAccess.Require(service.Provider);
-        if (o["guestCount"] != null)
-        {
-            var guests = o.Int("guestCount");
-            var capacity = Json.Parse(service.ClientJson).Int("maxGuestCapacity");
-            SyncHelpers.Require(guests is > 0 && (capacity is not > 0 || guests <= capacity), "Enter a guest count within service capacity.");
-        }
+        var guests = o.Int("guestCount");
+        var capacity = Json.Parse(service.ClientJson).Int("maxGuestCapacity");
+        SyncHelpers.Require(guests is > 0 && (capacity is not > 0 || guests <= capacity), "Enter a guest count within service capacity.");
         var startAt = o.Date("startAt");
         SyncHelpers.Require(startAt != null && startAt > DateTime.UtcNow.AddMinutes(-5), "Choose an available future date and time.");
-        var duplicate = await db.Bookings.AnyAsync(b => b.CustomerId == ctx.UserId && b.ServiceId == service!.Id && b.StartAt == startAt && (b.Status == "Pending" || b.Status == "Confirmed"));
+        var duplicate = db.Bookings.Local.Any(b => b.CustomerId == ctx.UserId && b.ServiceId == service!.Id && b.StartAt == startAt && b.Id == 0)
+            || await db.Bookings.AnyAsync(b => b.CustomerId == ctx.UserId && b.ServiceId == service!.Id && b.StartAt == startAt && (b.Status == "Pending" || b.Status == "Confirmed"));
         if (duplicate) return;
         var endAt = o.Date("endAt") ?? startAt!.Value.AddMinutes(service!.DurationMinutes is > 0 ? service.DurationMinutes.Value : 60);
-        await ValidateSlotAsync(db, service!, startAt!.Value, endAt, o.Str("bookingDate", 10), o.Str("bookingTime", 5));
+        await ValidateSlotAsync(db, service!, startAt!.Value, endAt);
         o["endAt"] = Json.Iso(endAt);
         var b = new Booking
         {
@@ -462,14 +502,15 @@ public sealed class MessagesSync(NotificationService notifications) : ISyncHandl
                 continue;
             }
             if (o.Str("senderId") != ctx.UserId) continue; // a browser only sends its own messages
-            var body = o.Str("body", 4000);
-            SyncHelpers.Require(body != null, "Write a message first.");
+            var body = o.Str("body", 4000) ?? ""; // a picture or file can be sent without text, as in the shop chat
+            SyncHelpers.Require(!string.IsNullOrWhiteSpace(body) || o["attachment"] is JsonObject, "Write a message first.");
+            SyncHelpers.RequireSafeAttachment(o["attachment"] as JsonObject);
             var conversation = await ResolveConversation(ctx, o);
             if (conversation == null) continue;
             var stored = (JsonObject)o.DeepClone();
             var message = new Message
             {
-                ClientId = id, Conversation = conversation, SenderId = ctx.UserId!, Body = body!,
+                ClientId = id, Conversation = conversation, SenderId = ctx.UserId!, Body = body,
                 AttachmentJson = o["attachment"]?.ToJsonString() ?? o["zoomMeeting"]?.ToJsonString(),
                 ReadByCustomer = ctx.Is(AppRoles.Customer), ReadByCoordinator = ctx.Is(AppRoles.EventCoordinator), ClientJson = stored.ToJsonString()
             };
@@ -483,7 +524,7 @@ public sealed class MessagesSync(NotificationService notifications) : ISyncHandl
     /// Created here, on the server, because a browser may not write notifications for another account.</summary>
     async Task NotifyRecipient(SyncContext ctx, Conversation conversation, Message message)
     {
-        var preview = message.Body.Length > 120 ? message.Body[..120] + "…" : message.Body;
+        var preview = message.Body.Length == 0 ? "Sent an attachment." : message.Body.Length > 120 ? message.Body[..120] + "…" : message.Body;
         if (ctx.Is(AppRoles.Customer))
         {
             var from = string.IsNullOrWhiteSpace(ctx.User!.Name) ? "A customer" : ctx.User.Name.Trim();

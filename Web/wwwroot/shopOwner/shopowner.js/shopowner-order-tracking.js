@@ -168,14 +168,11 @@ document.addEventListener("DOMContentLoaded", function () {
                     <div class="timeline-content">
 
                         <strong>
-                            ${entry.status}
+                            
                         </strong>
 
                         <p>
-                            ${
-                                entry.note ||
-                                "Status updated."
-                            }
+                            
                         </p>
 
                         <span>
@@ -186,6 +183,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 `;
 
+
+                // Notes can be written by the customer, so they are added as text, never as HTML.
+                item.querySelector('strong').textContent = entry.status;
+                item.querySelector('p').textContent = entry.note && entry.note !== 'Not provided' ? entry.note : 'Status updated.';
 
                 trackingTimeline.appendChild(
                     item
@@ -200,7 +201,7 @@ document.addEventListener("DOMContentLoaded", function () {
     function displayOrder(order) {
 
         orderNumber.textContent =
-            `#${order.id}`;
+            `#${order.orderNumber}`;
 
 
         customerName.textContent =
@@ -218,7 +219,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
         orderTotal.textContent =
-            `JD ${calculateTotal(order).toFixed(2)}`;
+            `JOD ${calculateTotal(order).toFixed(2)}`;
 
 
         repo.options(trackingStatus,order.status);

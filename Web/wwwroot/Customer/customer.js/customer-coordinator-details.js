@@ -7,7 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const rescheduleId=params.get('reschedule');
   const rescheduleBooking=rescheduleId?(EventBoxAuth.read('eb.bookings',[])||[]).find(b=>String(b.id)===rescheduleId&&String(b.customerId)===String(EventBoxAuth.current()?.id)&&b.status==='Pending'):null;
   const person = EventBoxMarketplace.coordinators().find(
-    coordinator => String(coordinator.id) === String(coordinatorId)
+    coordinator => [coordinator.id, coordinator.canonicalOwnerId].some(id => id != null && String(id) === String(coordinatorId))
   );
 
   const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({
@@ -52,12 +52,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const portfolioMarkup = portfolio.length
     ? portfolio.map((item, index) => item.kind === "video"
       ? `<video class="portfolio-video" data-media-kind="video" controls preload="metadata" src="${escapeHtml(item.src)}" aria-label="Portfolio video ${index + 1}"></video>`
-      : `<button type="button" class="portfolio-photo" data-media-kind="photo" data-photo="${mediaUrl(item.src)}" aria-label="Open portfolio photo ${index + 1}"><img loading="lazy" src="${mediaUrl(item.src)}" alt="${escapeHtml(item.name || "Coordinator portfolio photo")}"></button>`
+      : `<button type="button" class="portfolio-photo" data-media-kind="photo" data-photo="${mediaUrl(item.src)}" aria-label="Open portfolio photo ${index + 1}"><img loading="lazy" src="${mediaUrl(item.src)}" alt="${escapeHtml(item.name || EventBoxMarketplace.providerText("Coordinator portfolio photo",person))}"></button>`
     ).join("")
     : `<p class="muted portfolio-empty">No portfolio media has been shared yet.</p>`;
 
   const serviceAr=localStorage.getItem('eb-lang')==='ar';
-  const serviceLabel=(en,ar)=>serviceAr?ar:en;
+  const providerText=text=>EventBoxMarketplace.providerText(text,person);
+  const serviceLabel=(en,ar)=>providerText(serviceAr?ar:en);
   const presentation=window.EloraCoordinatorPublicData.presentation(person.providerSubtype,serviceAr);
   host.dataset.providerType=presentation.type;
   document.title=person.businessName+" | Élora";
@@ -77,7 +78,8 @@ document.addEventListener("DOMContentLoaded", () => {
     </article>`;
   }).join(''):`<div class="coordinator-review-empty"><h3>${serviceLabel('No reviews yet','لا توجد تقييمات بعد')}</h3><p>${serviceLabel('Published customer reviews will appear here.','ستظهر هنا تقييمات العملاء المنشورة.')}</p></div>`;
   const priceLabel=service=>service.startingPrice!=null?serviceLabel('Starting at ','يبدأ من ')+Number(service.startingPrice).toFixed(2)+' JOD':Number(service.price)>0?Number(service.price).toFixed(2)+' JOD':serviceLabel('Request a quote','طلب عرض سعر');
-  const serviceFacts=service=>`<div class="event-service-facts"><span><i class="fa-solid fa-coins" aria-hidden="true"></i><strong>${escapeHtml(priceLabel(service))}</strong></span>${Number(service.durationMinutes)>0?'<span><i class="fa-regular fa-clock" aria-hidden="true"></i>'+escapeHtml(service.durationMinutes/60)+' '+serviceLabel('hours','ساعات')+'</span>':''}${Number(service.maxGuestCapacity)>0?'<span><i class="fa-solid fa-users" aria-hidden="true"></i>'+serviceLabel('Up to ','حتى ')+escapeHtml(service.maxGuestCapacity)+' '+serviceLabel('guests','ضيف')+'</span>':''}</div>`;
+  const hoursText=n=>serviceAr?(n===1?'ساعة واحدة':n===2?'ساعتان':n+(Number.isInteger(n)&&n<=10?' ساعات':' ساعة')):n+(n===1?' hour':' hours');
+  const serviceFacts=service=>`<div class="event-service-facts"><span><i class="fa-solid fa-coins" aria-hidden="true"></i><strong>${escapeHtml(priceLabel(service))}</strong></span>${Number(service.durationMinutes)>0?'<span><i class="fa-regular fa-clock" aria-hidden="true"></i>'+escapeHtml(hoursText(service.durationMinutes/60))+'</span>':''}${Number(service.maxGuestCapacity)>0?'<span><i class="fa-solid fa-users" aria-hidden="true"></i>'+serviceLabel('Up to ','حتى ')+escapeHtml(service.maxGuestCapacity)+' '+serviceLabel('guests','ضيف')+'</span>':''}</div>`;
   const servicesMarkup=services.length?services.map(service=>`<article class="public-service"><img src="${escapeHtml(mediaUrl(service.image))}" alt="${escapeHtml(service.name)}" loading="lazy"><div class="public-service-body"><h3>${escapeHtml(service.name)}</h3><p class="event-service-summary">${escapeHtml(service.description||'')}</p>${serviceFacts(service)}</div><a class="btn event-view-service" href="customer-coordinator-details.html?id=${encodeURIComponent(person.id)}&amp;service=${encodeURIComponent(service.id)}">${serviceLabel('View Service →','عرض الخدمة ←')}</a></article>`).join(''):`<div class="panel service-empty">${serviceLabel('No active services published yet.','لم يتم نشر خدمات فعّالة بعد.')}</div>`;
 
   const serviceOptions = services.map(service => `
@@ -103,8 +105,9 @@ document.addEventListener("DOMContentLoaded", () => {
       </div>
     </section>
 
-    <nav class="coordinator-profile-tabs notranslate" translate="no" aria-label="Coordinator profile sections">
+    <nav class="coordinator-profile-tabs notranslate" translate="no" aria-label="${serviceLabel("Coordinator profile sections","أقسام ملف المنسّق")}">
       <a href="#services">${serviceLabel("Services","الخدمات")}</a>
+      ${presentation.type==="Photographer"?`<a href="#portfolio">${serviceLabel("Portfolio","معرض الأعمال")}</a>`:""}
       <a href="#overview">${serviceLabel("About","نبذة")}</a>
       <a href="#reviews">${serviceLabel("Reviews","التقييمات")} (${stats.reviewCount})</a>
     </nav>
@@ -114,7 +117,7 @@ document.addEventListener("DOMContentLoaded", () => {
       <div>
         <span class="eyebrow">${serviceLabel("GET TO KNOW THE PROVIDER","تعرّف على مقدم الخدمة")}</span>
         <h2>${serviceLabel("About","نبذة")}</h2>
-        <p>${escapeHtml(person.description || "Tell us about your event and the coordinator will help you plan the next steps.")}</p>
+        <p>${escapeHtml(person.description || serviceLabel("Tell us about your event and the coordinator will help you plan the next steps.","احكي لنا عن مناسبتك، والمنسّق بيساعدك بالخطوات التالية."))}</p>
       </div>
       <div class="coordinator-about-meta">
         <span><i class="fa-solid fa-location-dot" aria-hidden="true"></i> ${escapeHtml(person.city || "Location not provided")}</span>
@@ -130,7 +133,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <div>
           <span class="eyebrow">${serviceLabel("REAL WORK","أعمال سابقة")}</span>
           <h2>${serviceLabel("Portfolio","معرض الأعمال")}</h2>
-          <p class="muted">${portfolio.length ? `${portfolio.length} ${portfolio.length === 1 ? "item" : "items"} from previous events shared by this coordinator.` : "Photos and videos shared by this coordinator."}</p>
+          <p class="muted">${portfolio.length ? providerText(`${portfolio.length} ${portfolio.length === 1 ? "item" : "items"} from previous events shared by this coordinator.`) : serviceLabel("Photos and videos shared by this coordinator.","صور وفيديوهات شاركها هذا المنسّق.")}</p>
         </div>
         <div class="portfolio-filters" role="group" aria-label="Filter portfolio media">
           <button type="button" data-portfolio-filter="all" aria-pressed="true">All</button>
@@ -149,7 +152,7 @@ document.addEventListener("DOMContentLoaded", () => {
     </section>
 
     <dialog class="coordinator-dialog" id="contactDialog" aria-labelledby="contactDialogTitle">
-      <div class="coordinator-dialog-head"><div><span class="eyebrow">START A CONVERSATION</span><h2 id="contactDialogTitle">Contact the Coordinator</h2></div><button type="button" class="dialog-close" data-close-dialog aria-label="Close contact form">&times;</button></div>
+      <div class="coordinator-dialog-head"><div><span class="eyebrow">START A CONVERSATION</span><h2 id="contactDialogTitle">${serviceLabel("Contact the Coordinator","تواصلي مع المنسّق")}</h2></div><button type="button" class="dialog-close" data-close-dialog aria-label="Close contact form">&times;</button></div>
       <p class="muted">Share the occasion and ask any questions before you book.</p>
       <form id="contactForm">
         <div class="field"><label for="contactMessage">Your message <span aria-hidden="true">*</span></label><textarea id="contactMessage" name="body" maxlength="2000" required placeholder="We are planning a birthday for about 30 guests…"></textarea></div>
@@ -176,10 +179,10 @@ document.addEventListener("DOMContentLoaded", () => {
           <input id="bookingTime" name="bookingTime" type="hidden">
         </section>
         <div class="field"><label for="bookingLocation">${serviceLabel("Location or venue","الموقع أو القاعة")}</label><input id="bookingLocation" name="location" maxlength="300" placeholder="${serviceLabel('City or venue','المدينة أو القاعة')}"></div>
-        <div class="field"><label for="bookingNotes">${serviceLabel("Additional requirements (optional)","متطلبات إضافية (اختياري)")}</label><textarea id="bookingNotes" name="notes" maxlength="2000" placeholder="${serviceLabel('Anything the coordinator should know.','أي تفاصيل تحتاجين إخبار المنسّق بها.')}"></textarea></div>
+        <div class="field"><label for="bookingNotes">${serviceLabel("Additional requirements (optional)","متطلبات إضافية (اختياري)")}</label><textarea id="bookingNotes" name="notes" maxlength="2000" placeholder="${serviceLabel('Anything the coordinator should know.','أي تفاصيل تحتاجين إخبار المنسّق بها.')}" aria-describedby="bookingImagesHint"></textarea><small id="bookingImagesHint" class="muted">${serviceLabel('Have reference images? Send them in the chat after you send the request.','عندك صور مرجعية؟ ابعتيها بالمحادثة بعد إرسال الطلب.')}</small></div>
         <div id="bookingSelectionSummary" class="booking-selection-summary" aria-live="polite" hidden></div>
         <p id="bookingError" class="form-error" role="alert"></p>
-        <div class="dialog-actions"><button class="btn" type="submit"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> ${serviceLabel("Send booking request","إرسال طلب الحجز")}</button></div><p class="booking-confirmation-note">${serviceLabel("Your booking is confirmed only after provider approval.","يتم تأكيد الحجز بعد موافقة مقدم الخدمة.")}</p>
+        <div class="dialog-actions"><button class="btn" type="submit"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> ${EventBoxAuth.customerLoggedIn()?serviceLabel("Send booking request","إرسال طلب الحجز"):serviceLabel("Sign in to send request","تسجيل الدخول لإرسال الطلب")}</button></div><p class="booking-confirmation-note">${serviceLabel("Your booking is confirmed only after provider approval.","يتم تأكيد الحجز بعد موافقة مقدم الخدمة.")}</p>
       </form>
     </dialog>`;
 
@@ -254,7 +257,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const next=document.createElement('button');next.type='button';next.className='btn';next.textContent=serviceLabel('Continue to event details →','متابعة إلى تفاصيل المناسبة ←');next.onclick=()=>{refreshBookingAvailability();if(!next.disabled)setBookingStep(2);};footer.prepend(cancel,back,next);
   let wizardStep=1;
   const validSelection=()=>{const service=activeService(),date=dateInput.value?new Date(dateInput.value+'T12:00:00'):null,{records,settings}=coordinatorSettings();return !!(service&&date&&timeInput.value&&records.length===1&&slotsForDate(service,settings,date).some(slot=>slot.value===timeInput.value));};
-  const syncWizard=()=>{const service=activeService();next.disabled=!validSelection();const guests=host.querySelector('#bookingGuests');if(service?.maxGuestCapacity)guests.max=service.maxGuestCapacity;else guests.removeAttribute('max');summaryPanel.innerHTML=service?'<img src="'+escapeHtml(mediaUrl(service.image))+'" alt=""><h3>'+escapeHtml(service.name)+'</h3>'+serviceFacts(service):'<p>'+serviceLabel('Select a service','اختاري الخدمة')+'</p>';const summary=host.querySelector('#bookingSelectionSummary');if(summary&&!summary.hidden&&service)summary.textContent=service.name+' · '+summary.textContent;};
+  const syncWizard=()=>{const service=activeService();next.disabled=!validSelection();const guests=host.querySelector('#bookingGuests');if(service?.maxGuestCapacity)guests.max=service.maxGuestCapacity;else guests.removeAttribute('max');summaryPanel.innerHTML=service?(mediaUrl(service.image)?'<img src="'+escapeHtml(mediaUrl(service.image))+'" alt="">':'')+'<h3>'+escapeHtml(service.name)+'</h3>'+serviceFacts(service):'<p>'+serviceLabel('Select a service','اختاري الخدمة')+'</p>';const summary=host.querySelector('#bookingSelectionSummary');if(summary&&!summary.hidden&&service)summary.textContent=service.name+' · '+summary.textContent;};
   function setBookingStep(step){wizardStep=step;serviceSelect.closest('.field').hidden=step!==1;stepOne.hidden=step!==1;stepTwo.hidden=step!==2;next.hidden=step!==1;send.hidden=step!==2;back.hidden=step!==2;cancel.hidden=step!==1;host.querySelector('#bookingGuests').disabled=step!==2;host.querySelector('#bookingLocation').disabled=step!==2;host.querySelector('#bookingNotes').disabled=step!==2;progress.querySelectorAll('[data-step-label]').forEach(label=>{label.classList.toggle('is-active',Number(label.dataset.stepLabel)===step);label.setAttribute('aria-current',Number(label.dataset.stepLabel)===step?'step':'false');});if(step===2)host.querySelector('#bookingGuests').focus();}
   setBookingStep(1);
   bookingDialog.addEventListener('close',()=>setBookingStep(1));
@@ -504,7 +507,7 @@ document.addEventListener("DOMContentLoaded", () => {
       dialog.className = "portfolio-lightbox";
       const photos = [...host.querySelectorAll(".portfolio-grid [data-photo]")].filter(el => !el.hidden && el.offsetParent !== null).map(el => el.dataset.photo);
       let index = Math.max(0, photos.indexOf(photoButton.dataset.photo));
-      dialog.innerHTML = `<button type="button" class="lb-close" aria-label="Close photo">&times;</button><button type="button" class="lb-prev" aria-label="Previous photo">&#8249;</button><img alt="Coordinator portfolio photo"><button type="button" class="lb-next" aria-label="Next photo">&#8250;</button><span class="lb-count"></span>`;
+      dialog.innerHTML = `<button type="button" class="lb-close" aria-label="Close photo">&times;</button><button type="button" class="lb-prev" aria-label="Previous photo">&#8249;</button><img alt="${providerText("Coordinator portfolio photo")}"><button type="button" class="lb-next" aria-label="Next photo">&#8250;</button><span class="lb-count"></span>`;
       const show = () => { dialog.querySelector("img").src = photos[index]; dialog.querySelector(".lb-count").textContent = `${index + 1} / ${photos.length}`; };
       const step = d => { index = (index + d + photos.length) % photos.length; show(); };
       document.body.append(dialog);
@@ -522,6 +525,28 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (event.target.matches("dialog.coordinator-dialog")) event.target.close();
   });
+
+  // Text typed before sign-in is kept in this tab only, so the visitor does not fill the form twice.
+  const draftKey = "eb.coordinatorDraft";
+  const saveDraft = draft => { if (EventBoxAuth.customerLoggedIn()) return; try { sessionStorage.setItem(draftKey, JSON.stringify({ ...draft, personId: String(person.id), savedAt: Date.now() })); } catch (_) {} };
+  async function restoreDraft() {
+    if (!EventBoxAuth.customerLoggedIn()) return;
+    let draft = null;
+    try { draft = JSON.parse(sessionStorage.getItem(draftKey) || "null"); sessionStorage.removeItem(draftKey); } catch (_) {}
+    if (!draft || draft.personId !== String(person.id) || Date.now() - draft.savedAt > 30 * 60 * 1000) return;
+    if (!canBook || rescheduleId || !draft.booking || !services.some(item => String(item.id) === String(draft.booking.serviceId))) return;
+    const saved = draft.booking;
+    serviceSelect.value = saved.serviceId;
+    dateInput.value = saved.bookingDate || "";
+    timeInput.value = saved.bookingTime || "";
+    host.querySelector("#bookingGuests").value = saved.guestCount || "";
+    host.querySelector("#bookingLocation").value = saved.location || "";
+    host.querySelector("#bookingNotes").value = saved.notes || "";
+    const day = new Date(saved.bookingDate + "T12:00:00");
+    if (Number.isFinite(day.getTime())) visibleMonth = new Date(day.getFullYear(), day.getMonth(), 1);
+    openDialog("bookingDialog");
+    if (await loadBusyTimes() && validSelection()) setBookingStep(2);
+  }
 
   function sendMessage(body) {
     if (!EventBoxAuth.requireCustomer(((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname).split("/").pop() + location.search)) return false;
@@ -562,13 +587,14 @@ document.addEventListener("DOMContentLoaded", () => {
     if(bookingForm.dataset.submitting==='true')return;
     if(wizardStep!==2){next.click();return;}
     if(!bookingForm.reportValidity())return;
+    saveDraft({ booking: Object.fromEntries(new FormData(bookingForm)) });
     if (!EventBoxAuth.requireCustomer(((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname).split("/").pop() + location.search)) return;
 
     const data = Object.fromEntries(new FormData(event.currentTarget));
     const service = services.find(item => String(item.id) === String(rescheduleBooking?rescheduleBooking.serviceId:data.serviceId));
     const error = host.querySelector("#bookingError");
     if (!service) {
-      error.textContent = "Choose one of this coordinator’s available services.";
+      error.textContent = serviceLabel("Choose one of this coordinator’s available services.","اختاري إحدى خدمات هذا المنسّق المتاحة.");
       return;
     }
 
@@ -605,19 +631,20 @@ document.addEventListener("DOMContentLoaded", () => {
     const result=rescheduleId?(!rescheduleBooking||String(service.id)!==String(rescheduleBooking.serviceId)?{ok:false,message:serviceLabel("This request cannot be rescheduled.","لا يمكن تغيير موعد هذا الطلب.")}:window.EventBoxTransactions.bookingAction(rescheduleId,"RescheduleRequest",bookingInput)):EventBoxAuth.createBooking(bookingInput);
     if (!result.ok) {
       delete bookingForm.dataset.submitting;send.disabled=false;
-      error.textContent = result.message;
+      error.textContent = providerText(result.message);
       return;
     }
 
     alert(result.alreadySaved
       ? "You already have this request recorded."
-      : "Request sent. It will show as pending until the coordinator confirms it.");
-    location.href = rescheduleBooking?"customer-booking-details.html?id="+encodeURIComponent(rescheduleBooking.id):"customer-bookings.html";
+      : serviceLabel("Request sent. It will show as pending until the coordinator confirms it.","تم إرسال الطلب. سيبقى قيد الانتظار حتى يؤكده المنسّق."));
+    location.href = rescheduleBooking?"customer-booking-details.html?id="+encodeURIComponent(rescheduleBooking.id):result.booking?.id?"customer-booking-details.html?id="+encodeURIComponent(result.booking.id):"customer-bookings.html";
   });
   if(rescheduleBooking){serviceSelect.value=rescheduleBooking.serviceId;const submit=bookingForm.querySelector('[type=submit]');if(submit)submit.textContent=serviceLabel('Resend booking request','إعادة إرسال طلب الحجز');openDialog('bookingDialog');}
+  else restoreDraft();
 
 });
 
-;document.addEventListener('DOMContentLoaded',()=>{const host=document.getElementById('coordinatorProfile');if(!host?.querySelector('.coordinator-public-hero'))return;document.body.classList.add('coordinator-refined');const services=host.querySelector('#services');host.querySelector('.coordinator-profile-tabs').after(services);const portfolio=host.querySelector('#portfolio');if(portfolio)host.querySelector('#overview').append(portfolio);const back=document.createElement('a');const labels=window.EloraCoordinatorPublicData.presentation(host.dataset.providerType,localStorage.getItem('eb-lang')==='ar');back.href='customer-coordinators.html?type='+encodeURIComponent(labels.type);back.className='coordinator-back';back.textContent=(localStorage.getItem('eb-lang')==='ar'?'→ ':'← ')+labels.back;host.prepend(back);host.querySelectorAll('img').forEach(img=>{if(!img.getAttribute('src')){img.hidden=true;if(img.classList.contains('coordinator-avatar')){const initials=document.createElement('span');initials.className='coordinator-avatar coordinator-initials';initials.textContent=host.querySelector('h1').textContent.trim().split(/\s+/).slice(0,2).map(p=>p[0]).join('');img.after(initials)}}else img.onerror=()=>{img.hidden=true;if(img.classList.contains('coordinator-avatar')){const initials=document.createElement('span');initials.className='coordinator-avatar coordinator-initials';initials.textContent=host.querySelector('h1').textContent.trim().split(/\s+/).slice(0,2).map(p=>p[0]).join('');img.after(initials)}}});const links=[...host.querySelectorAll('.coordinator-profile-tabs a')];const tablist=host.querySelector('.coordinator-profile-tabs');tablist.setAttribute('role','tablist');
-const activate=(id,updateUrl=false)=>{if(!['services','reviews','overview'].includes(id))id='services';links.forEach((link,index)=>{const selected=link.hash==='#'+id,panel=host.querySelector(link.hash);link.id='coordinator-tab-'+index;link.setAttribute('role','tab');link.setAttribute('aria-controls',panel.id);link.setAttribute('aria-selected',String(selected));link.tabIndex=selected?0:-1;link.toggleAttribute('aria-current',selected);panel.setAttribute('role','tabpanel');panel.setAttribute('aria-labelledby',link.id);panel.hidden=!selected;if(!selected)panel.querySelectorAll('video').forEach(video=>video.pause());});if(updateUrl)history.replaceState(null,'',((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname)+location.search+'#'+id);};
+;document.addEventListener('DOMContentLoaded',()=>{const host=document.getElementById('coordinatorProfile');if(!host?.querySelector('.coordinator-public-hero'))return;document.body.classList.add('coordinator-refined');const services=host.querySelector('#services');host.querySelector('.coordinator-profile-tabs').after(services);const portfolio=host.querySelector('#portfolio');if(portfolio&&!host.querySelector('.coordinator-profile-tabs a[href="#portfolio"]'))host.querySelector('#overview').append(portfolio);const back=document.createElement('a');const labels=window.EloraCoordinatorPublicData.presentation(host.dataset.providerType,localStorage.getItem('eb-lang')==='ar');back.href='customer-coordinators.html?type='+encodeURIComponent(labels.type);back.className='coordinator-back';back.textContent=(localStorage.getItem('eb-lang')==='ar'?'→ ':'← ')+labels.back;host.prepend(back);host.querySelectorAll('img').forEach(img=>{if(!img.getAttribute('src')){img.hidden=true;if(img.classList.contains('coordinator-avatar')){const initials=document.createElement('span');initials.className='coordinator-avatar coordinator-initials';initials.textContent=host.querySelector('h1').textContent.trim().split(/\s+/).slice(0,2).map(p=>p[0]).join('');img.after(initials)}}else img.onerror=()=>{img.hidden=true;if(img.classList.contains('coordinator-avatar')){const initials=document.createElement('span');initials.className='coordinator-avatar coordinator-initials';initials.textContent=host.querySelector('h1').textContent.trim().split(/\s+/).slice(0,2).map(p=>p[0]).join('');img.after(initials)}}});const links=[...host.querySelectorAll('.coordinator-profile-tabs a')];const tablist=host.querySelector('.coordinator-profile-tabs');tablist.setAttribute('role','tablist');
+const activate=(id,updateUrl=false)=>{if(!links.some(link=>link.hash==='#'+id))id='services';links.forEach((link,index)=>{const selected=link.hash==='#'+id,panel=host.querySelector(link.hash);link.id='coordinator-tab-'+index;link.setAttribute('role','tab');link.setAttribute('aria-controls',panel.id);link.setAttribute('aria-selected',String(selected));link.tabIndex=selected?0:-1;link.toggleAttribute('aria-current',selected);panel.setAttribute('role','tabpanel');panel.setAttribute('aria-labelledby',link.id);panel.hidden=!selected;if(!selected)panel.querySelectorAll('video').forEach(video=>video.pause());});if(updateUrl)history.replaceState(null,'',((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname)+location.search+'#'+id);};
 links.forEach((link,index)=>{link.addEventListener('click',event=>{event.preventDefault();activate(link.hash.slice(1),true);});link.addEventListener('keydown',event=>{const rtl=document.documentElement.dir==='rtl';let next;if(event.key==='Home')next=0;else if(event.key==='End')next=links.length-1;else if(event.key==='ArrowRight')next=(index+(rtl?-1:1)+links.length)%links.length;else if(event.key==='ArrowLeft')next=(index+(rtl?1:-1)+links.length)%links.length;else return;event.preventDefault();activate(links[next].hash.slice(1),true);links[next].focus();});});activate(location.hash.slice(1));window.addEventListener('hashchange',()=>activate(location.hash.slice(1)));document.documentElement.dir=localStorage.getItem('eb-lang')==='ar'?'rtl':'ltr';});

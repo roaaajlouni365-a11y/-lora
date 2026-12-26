@@ -7,6 +7,17 @@
         return c ? decodeURIComponent(c.split("=").slice(1).join("=")) : "";
     }
 
+    // A private page opened while signed out arrives here as returnUrl. Only customer pages of this site are accepted.
+    function rememberReturnUrl() {
+        const value = new URLSearchParams(location.search).get("returnUrl");
+        if (!value || !window.EventBoxAuth) return;
+        try {
+            const target = new URL(value, location.origin);
+            if (target.origin !== location.origin || !target.pathname.startsWith("/Customer/") || /customer-(login|register|forgot-password|reset-password)/.test(target.pathname)) return;
+            EventBoxAuth.write("eb.pendingCustomerAction", { returnUrl: target.pathname + target.search });
+        } catch (_) {}
+    }
+
     async function customerContinue(user) {
         try{await window.EloraCommerce?.merge();}catch(e){alert(e.message);location.assign('customer-cart.html');return;}
         const pending = EventBoxAuth.read("eb.pendingShopping", null);
@@ -89,6 +100,7 @@
         const form = document.getElementById("customerLoginForm");
         if (!form || form.dataset.bound) return;
         form.dataset.bound = "1";
+        rememberReturnUrl();
         const toggle = document.getElementById("togglePassword"), pass = document.getElementById("password");
         const errorBox = document.getElementById("loginError"), button = form.querySelector(".login-btn");
         const setBusy = busy => {
@@ -96,7 +108,7 @@
             form.setAttribute('aria-busy', String(busy));
             document.querySelectorAll('[name="accountRole"], #language, #passkeyLogin').forEach(el => el.disabled = busy);
         };
-        const showError = msg => { if(window.EloraUnifiedLogin?.language()==='ar'){const messages={"Enter your email and password.":"أدخل البريد الإلكتروني وكلمة المرور.","Invalid email or password.":"البريد الإلكتروني أو كلمة المرور غير صحيحة.","This account cannot sign in here. Use the sign-in page for its role.":"اختر نوع الحساب الصحيح من الخيارات أدناه.","Too many attempts. Please wait a minute and try again.":"محاولات كثيرة. انتظر دقيقة وحاول مجددًا.","We couldn't reach Élora. Check your connection and try again.":"تعذر الاتصال بإيلورا. تحقق من اتصالك وحاول مجددًا."};msg=messages[msg]||msg;} if (errorBox) { errorBox.textContent = msg; errorBox.hidden = false; } else alert(msg); };
+        const showError = msg => { const paused = msg === "Invalid email or password."; if(window.EloraUnifiedLogin?.language()==='ar'){const messages={"Enter your email and password.":"أدخل البريد الإلكتروني وكلمة المرور.","Invalid email or password.":"البريد الإلكتروني أو كلمة المرور غير صحيحة.","This account cannot sign in here. Use the sign-in page for its role.":"اختر نوع الحساب الصحيح من الخيارات أدناه.","Too many attempts. Please wait a minute and try again.":"محاولات كثيرة. انتظر دقيقة وحاول مجددًا.","We couldn't reach Élora. Check your connection and try again.":"تعذر الاتصال بإيلورا. تحقق من اتصالك وحاول مجددًا."};msg=messages[msg]||msg;} if (paused) msg += window.EloraUnifiedLogin?.language() === "ar" ? " بعد 5 محاولات خاطئة، انتظر 10 دقائق." : " After 5 wrong attempts, wait 10 minutes."; if (errorBox) { errorBox.textContent = msg; errorBox.hidden = false; } else alert(msg); };
         if (!window.EloraUnifiedLogin && toggle && pass) toggle.addEventListener("click", function () {
             pass.type = pass.type === "password" ? "text" : "password";
             toggle.textContent = pass.type === "password" ? "Show" : "Hide";

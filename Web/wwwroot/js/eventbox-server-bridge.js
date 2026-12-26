@@ -232,7 +232,7 @@
     if (!local || local.id !== serverUser.id || expired) establish(A, serverUser);
   }
   function result(r, fallback) {
-    if (!r.ok || !r.data) return { ok: false, message: (r.status === 429 ? 'Too many attempts. Please wait a minute and try again.' : fallback) || 'The server could not be reached. Please try again.' };
+    if (!r.ok || !r.data) return { ok: false, message: (r.status === 429 ? 'Too many attempts. Please wait a minute and try again.' : (r.data && r.data.message) || (r.status === 400 || r.status === 401 ? 'Your session needs refreshing. Reload the page and sign in again.' : fallback)) || 'The server could not be reached. Please try again.' };
     if (r.data.keys) applyKeys(r.data.keys, true);
     return r.data;
   }

@@ -1,0 +1,111 @@
+/* Side menu shared by the Shop Owner and Coordinator pages (see elora-provider-nav.js).
+   Icons keep one column: 11px menu padding + 18px item padding + half a 20px icon = the middle of the 78px rail. */
+@media(min-width:901px){
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup){--epn-w:240px;--owner-sidebar-width:var(--epn-w);--eb-sb-w:var(--epn-w)}
+html.epn.epn-collapsed:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup){--epn-w:78px}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body.shopowner-shell{--owner-sidebar-width:var(--epn-w)}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body .coordinator-shell{--eb-sb-w:var(--epn-w)}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body .epn-side.epn-side{display:flex!important;flex-direction:column!important;width:var(--epn-w)!important;min-width:0!important;padding:0 10px 10px!important;overflow:hidden auto!important;overscroll-behavior:contain;direction:inherit!important;scrollbar-width:none!important}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body .epn-side.epn-side::-webkit-scrollbar{display:none}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body.shopowner-shell .epn-side.epn-side{position:fixed!important;top:14px!important;bottom:14px!important;height:auto!important}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body .epn-side.epn-side>*{flex-shrink:0!important}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body .epn-side.epn-side .epn-head{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:56px 1fr;align-items:center;height:70px;margin:0 0 6px;overflow:hidden;background:inherit}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body .epn-side.epn-side .epn-toggle{display:grid!important;place-items:center!important;align-self:center!important;justify-self:center!important;width:42px!important;height:42px!important;margin:0!important;padding:0!important;border:0!important;border-radius:50%!important;background:transparent!important;color:inherit!important;box-shadow:none!important;font-size:18px!important;cursor:pointer}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body .epn-side.epn-side .epn-toggle:hover{background:color-mix(in srgb,currentColor 10%,transparent)!important}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body .epn-side.epn-side .epn-toggle i{color:inherit!important;font-size:18px!important}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body .epn-side.epn-side .epn-head :is(.logo,.brand){display:block!important;margin:0!important;padding:0!important;white-space:nowrap}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body .epn-side.epn-side .epn-head .logo h2{margin:0!important;line-height:1!important}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body .epn-side.epn-side .epn-head .eb-wordmark{font-size:38px!important;line-height:1.1!important}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body .epn-side.epn-side .epn-head .logo>span{margin:0!important;font-size:12px!important;line-height:1.2!important}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body .epn-side.epn-side .side-label{display:none!important}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body .epn-side.epn-side :is(.eb-sidebar-label-toggle,.eb-sidebar-label-panel){display:none!important}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body .epn-side.epn-side nav{display:flex!important;flex-direction:column!important;flex:1 0 auto!important;gap:4px!important;margin:0!important;padding:0!important;overflow:visible!important}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body .epn-side.epn-side :is(nav a,.logout-btn,.theme-toggle,.logout){position:relative!important;display:flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:flex-start!important;gap:14px!important;width:100%!important;height:42px!important;min-height:0!important;max-height:none!important;margin:0!important;padding:0 18px!important;box-sizing:border-box!important;border:0!important;border-radius:12px!important;overflow:hidden;text-align:start!important;font-size:14px!important;font-weight:500!important;white-space:nowrap!important}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body .epn-side.epn-side :is(.logout-btn,.theme-toggle,.logout){margin-top:4px!important;background:transparent!important;color:inherit!important;box-shadow:none!important}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body .epn-side.epn-side :is(.logout-btn,.theme-toggle,.logout):hover{background:color-mix(in srgb,currentColor 10%,transparent)!important}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body .epn-side.epn-side nav+:is(.logout-btn,.theme-toggle,.logout){margin-top:10px!important}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body .epn-side.epn-side :is(nav a,.logout-btn,.theme-toggle,.logout) i{flex:0 0 20px!important;width:20px!important;font-size:16px!important;text-align:center!important}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body .epn-side.epn-side :is(.logout-btn,.theme-toggle,.logout) i{color:inherit!important}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body .epn-side.epn-side :is(nav a,.logout-btn,.theme-toggle,.logout)>span:not(.nav-count){display:block!important;flex:1 1 auto!important;overflow:hidden;text-overflow:clip;text-align:start!important;opacity:1}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body .epn-side.epn-side :is(.nav-count,.owner-pending-orders-badge){position:absolute!important;top:50%!important;inset-inline-end:10px!important;margin:0!important;transform:translateY(-50%)}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body .epn-side.epn-side :is(nav a,.logout-btn,.theme-toggle,.logout):focus-visible{outline-offset:-3px!important}
+html.epn.epn-collapsed:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body .epn-side.epn-side :is(nav a,.logout-btn,.theme-toggle,.logout)>span:not(.nav-count){opacity:0}
+html.epn.epn-collapsed:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body .epn-side.epn-side .epn-head :is(.logo,.brand){opacity:0;pointer-events:none;visibility:hidden}
+html.epn.epn-collapsed:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body .epn-side.epn-side :is(.nav-count,.owner-pending-orders-badge){top:-1px!important;inset-inline-end:-1px!important;min-width:16px!important;height:16px!important;padding:0 3px!important;font-size:9px!important;transform:none}
+html.epn.epn-animate:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn) body .epn-side.epn-side,html.epn.epn-animate:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn) body .coordinator-shell,html.epn.epn-animate:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn) body.shopowner-shell :is(main,.payment-page){transition:width .24s cubic-bezier(.2,0,0,1),margin .24s cubic-bezier(.2,0,0,1),grid-template-columns .24s cubic-bezier(.2,0,0,1)!important}
+html.epn.epn-animate:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn) body .epn-side.epn-side :is(nav a>span,.logout-btn>span,.theme-toggle>span,.logout>span,.epn-head .logo,.epn-head .brand){transition:opacity .16s ease!important}
+/* The language and theme buttons sit on the right, clear of Sign out. */
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body:has(.coordinator-shell) :is(.eb-theme-toggle,.eb-lang-toggle){left:auto!important;right:18px!important}
+}
+@media(min-width:901px) and (max-height:760px){
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body .epn-side.epn-side .epn-head{height:58px;margin-bottom:2px}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body .epn-side.epn-side nav{gap:2px!important}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body .epn-side.epn-side :is(nav a,.logout-btn,.theme-toggle,.logout){height:36px!important}
+}
+@media(max-width:900px){
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body .epn-side.epn-side .epn-head{display:contents}
+}
+@media(prefers-reduced-motion:reduce){html.epn.epn-animate:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn) body *{transition:none!important}}
+
+/* ===== Shop Owner pages: the title shares the first row with the account chip, content starts right under it ===== */
+@media(min-width:901px){
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body.shopowner-shell>.dashboard-layout>main{margin-left:calc(var(--epn-w) + 28px)!important;width:calc(100% - var(--epn-w) - 28px)!important}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body.so-has-header.shopowner-shell main:not(#so-x){padding-top:16px!important}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body.shopowner-shell main :is(header.page-header,header.top-header,.categories-page-header):has(h1),html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body.shopowner-shell .studio-intro{display:flex!important;align-items:center!important;justify-content:space-between;gap:16px;min-height:58px!important;margin:0 0 16px!important;padding:0!important;border:0!important}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body.so-has-header.shopowner-shell main :is(header.page-header,header.top-header,.categories-page-header):has(h1),html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body.shopowner-shell .studio-intro{padding-inline-end:236px!important}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body.shopowner-shell main :is(header.page-header,header.top-header,.categories-page-header,.studio-intro) h1{margin:0!important;font-size:36px!important;line-height:1.2!important}
+}
+/* Unread notices: white row with a coloured edge instead of a solid pink block. Only the chosen tab is filled. */
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-dark) body .notification-item.unread{background:#fff!important;border-inline-start:3px solid #A65B60!important;box-shadow:none!important}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-dark) body .notification-item.unread:hover{background:#FCF6F4!important}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-dark) body .notification-item.nt-row{border-bottom:1px solid #EFE3DD!important}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-dark) body :is(.nt-chip,.pf-tab):not(.is-active){background:#fff!important;border:1px solid #E5D5CE!important;color:#700B12!important}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-dark) body :is(.nt-chip,.pf-tab):not(.is-active) i{color:inherit!important}
+/* My Profile fits an ordinary laptop screen. */
+@media(min-width:1201px){
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body.shopowner-shell .pf-layout{grid-template-columns:340px minmax(0,1fr)!important;gap:18px!important}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body.shopowner-shell .pf-preview{padding:0 24px 16px!important;top:0!important}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body .pf-banner{height:84px!important;margin:0 -24px!important}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body.shopowner-shell .pf-avatar{width:96px!important;height:96px!important;margin:-56px auto 8px!important;font-size:34px!important;border-width:4px!important}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body .pf-preview h2{margin:0 0 4px!important;font-size:24px!important;line-height:1.2!important}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body .pf-pill{margin:0 0 8px!important;padding:3px 12px!important;font-size:13px!important}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body .pf-desc{margin:0 0 10px!important;font-size:13px!important;line-height:1.5!important}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body .pf-info{gap:7px!important;margin:0 0 10px!important;padding:0 0 10px!important;font-size:14px}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body.shopowner-shell .pf-status{margin:0!important;padding:8px 14px!important}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body.shopowner-shell .pf-card{padding:14px 24px 16px!important}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body .pf-tabs{padding-bottom:10px!important;margin-bottom:12px!important}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body .pf-tab{padding:9px 20px!important}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body .pf-panel h2{font-size:24px!important;line-height:1.2!important}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body .pf-panel-sub{margin:0 0 12px!important}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body .pf-card .form-grid{gap:12px 28px!important}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body .pf-card .form-group{gap:6px!important;margin:0!important}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body .pf-card .form-group label{margin:0!important}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body .pf-card .error:empty{display:none!important}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body .pf-card :is(input,select){height:44px!important}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body.shopowner-shell .pf-actions{padding-top:12px!important;margin-top:auto!important}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body .pf-actions button{height:44px!important;min-height:0!important}
+}
+/* ===== Coordinator: the Shop Owner colours ===== */
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-dark) body .coordinator-shell .epn-side :is(.brand,.eb-wordmark){color:#000!important}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-dark) body .coordinator-shell .epn-side nav a:not(.active):not(:hover),html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-dark) body .coordinator-shell .epn-side nav a i{color:#A65B60!important}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-dark) body .coordinator-shell .epn-side{border-color:#E5D5CE!important;box-shadow:0 10px 30px rgba(75,0,0,.07)!important}
+@media(min-width:901px){
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body:has(.coordinator-shell) :is(.eb-theme-toggle,.eb-lang-toggle){width:40px!important;height:40px!important;bottom:18px!important;border-radius:12px!important}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body:has(.coordinator-shell) .eb-lang-toggle{right:66px!important}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body .epn-side.epn-side .epn-head .eb-wordmark{font-size:33px!important;line-height:1.35!important}
+}
+@media(min-width:901px){
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body .epn-side.epn-side .epn-head{height:76px!important;padding-top:6px;box-sizing:border-box}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body .epn-side.epn-side .epn-head :is(.logo,.brand,h2){overflow:visible!important}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body .epn-side.epn-side :is(.logout-btn,.theme-toggle,.logout) :is(i,span){margin:0!important;padding:0!important}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body.shopowner-shell main:not(#so-x):not(#so-y){margin-left:calc(var(--epn-w) + 28px)!important;width:calc(100% - var(--epn-w) - 28px)!important}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body.shopowner-shell .studio-panel{max-width:none!important}
+}
+@media(min-width:901px){
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body .coordinator-shell>main{padding:16px 30px 40px!important}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body .coordinator-shell>main>.topbar{min-height:58px!important;margin-top:0!important;margin-bottom:16px!important;padding:0 0 8px!important;box-sizing:border-box}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body[data-page=messages] .coordinator-shell>main{padding-bottom:16px!important}
+html.epn:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):not(.eb-in-popup) body[data-page=messages] .chat-compose{padding-right:112px!important}
+}
+html.epn.eb-in-popup:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn) body :is(.sidebar,.side,.eb-theme-toggle,.eb-lang-toggle,.so-header){display:none!important}
+html.epn.eb-in-popup:is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn):is(html,#epn) body main:not(#so-x):not(#so-y){margin:0!important;width:100%!important;padding:12px!important}

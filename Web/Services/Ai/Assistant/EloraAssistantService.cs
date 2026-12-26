@@ -18,13 +18,14 @@ namespace EventBox.Web.Services.Ai.Assistant;
 // cancelled, refunded or changed here: cards link to the existing product, cart, wishlist, order and messaging flows.
 
 /// <summary>Bounded conversation context sent back by the browser: the products last shown (≤ 6 ids) and the last topic.
-/// It is untrusted; every id is re-validated (format + catalogue visibility) before use.</summary>
-public sealed record AssistantChatContext(List<string>? Products, string? Topic);
+/// It is untrusted; every id is re-validated (format + catalogue visibility) before use. The last request (its words, budget,
+/// exclusions and what was already shown) lets the customer refine it: "cheaper", "under 20 JOD", "show me others".</summary>
+public sealed record AssistantChatContext(List<string>? Products, string? Topic, string? Request = null, decimal? Budget = null, List<string>? Avoid = null, List<string>? Seen = null);
 public sealed record AssistantChatInput(string? Text, string? Language, string? ProductId, AssistantChatContext? Context);
-public sealed record AssistantCard(string ProductId, string Name, string Category, string? Shop, decimal Price, string Stock, bool Available, bool HasOptions, string? ImageUrl, string Why);
+public sealed record AssistantCard(string ProductId, string Name, string Category, string? Shop, decimal Price, string Stock, bool Available, bool HasOptions, string? ImageUrl, string Why, string Type = "product", string? Href = null);
 public sealed record AssistantChip(string Label, string Prompt);
 public sealed record AssistantLink(string Label, string Href, string? SupportChat = null);
-/// <summary><see cref="Kind"/>: menu, products, product, compare, orders, bookings, support, clarify, unsupported, text.
+/// <summary><see cref="Kind"/>: menu, products, services, product, compare, orders, bookings, support, clarify, unsupported, text.
 /// <see cref="Verified"/>: the reply is built from database records or quoted site text.</summary>
 public sealed record AssistantChatResponse(string Kind, string Reply, List<AssistantCard> Cards, JsonObject? Data, List<AssistantChip> Chips,
     List<AssistantLink> Links, bool Verified, bool AiUsed, string? Notice, string? Tool, string SelectedBy, AssistantChatContext Context, string RequestId, long DurationMs);
@@ -63,6 +64,8 @@ public sealed partial class EloraAssistantService(AssistantToolService tools, Ai
         if (HasArabic(text)) language = "ar"; else if (text.Any(char.IsAsciiLetter)) language = "en";
         ar = language == "ar";
         var f = ArabicText.Fold(text);
+        // "I want to buy a gift for my mother" is a search; "buy it for me" is an order the assistant never places.
+        if (GiftLexicon.AnyTerm(f, BuyWishTerms)) { text = BuyWord().Replace(text, " "); f = ArabicText.Fold(text); }
         var overview = ServicesQuestions.Any(q => ArabicText.Fold(q) == f);
         var ctxProducts = overview ? [] : await ContextProductsAsync(context?.Products, ct);
         var current = overview ? null : await tools.CurrentProductAsync(productId, ct);
@@ -72,6 +75,8 @@ public sealed partial class EloraAssistantService(AssistantToolService tools, Ai
         bool Has(string[] terms) => GiftLexicon.AnyTerm(f, terms);
         var refundOrCancel = Has(RefundTerms) || Has(CancelTerms);
         var compare = Has(CompareTerms);
+        var prior = PriorAsk(context);
+        var gift = GiftRequestRules.Extract(text, language, []);
 
         if (overview) result = ServicesOverview(ar);
         else if (IsGreeting(f)) result = Menu(ar);
@@ -80,27 +85,37 @@ public sealed partial class EloraAssistantService(AssistantToolService tools, Ai
             result = KnowledgeReply(studioAnswer, ar);
         else if (refundOrCancel || (Has(SupportTerms) && !compare && !Has(ShoppingTerms))) result = Support(text, f, ar, refundOrCancel);
         else if (compare) result = await CompareAsync(user, text, f, language, ctxProducts, rid, ct);
+        else if (prior != null && !Has(CheapestTerms) && await RefineAsync(prior, text, f, language, gift, ctxProducts, ct) is { } refined)
+            result = ServiceNeed(ArabicText.Fold(refined.Text)) is { } again ? await ServicesAsync(refined, again, language, ct) : await DiscoverAsync(user, refined, language, rid, ct);
         else if (ctxProducts.Count > 0 && Pick(f, ctxProducts) is { } picked) result = await ProductQuestionAsync(user, f, language, picked, rid, ct);
         else
         {
             var categories = await db.Categories.AsNoTracking().Select(c => c.Name).OrderBy(n => n).ToListAsync(ct);
             var names = await tools.VisibleProductNamesAsync(ct);
             var rules = AssistantToolService.Route(text, language, categories, names, current != null);
-            if (rules.Action == "no_action" && !Has(ShoppingTerms) &&
-                await knowledge.AnswerAsync(text, language, ct, useModel) is { } siteAnswer)
+            var need = rules.Action == "unsupported" || Has(OwnBookingTerms) ? null : ServiceNeed(f);
+            // An answer to "what's the occasion and budget?" keeps the budget and exclusions given before it.
+            var open = context?.Topic == "clarify" ? prior : null;
+            var request = new Ask(text, rules.Args.MaxPrice ?? open?.Budget, Merge(open?.Avoid, gift.Exclusions), []);
+            if (need != null) result = await ServicesAsync(request, need, language, ct);
+            else if (rules.Action == "no_action" && !Has(ShoppingTerms) && (Has(QuestionTerms) || gift.Occasion == null && gift.Relationship == null) &&
+                await knowledge.AnswerAsync(text, language, ct, useModel) is { } siteAnswer && (siteAnswer.AiUsed || !siteAnswer.Sources[0].Id.StartsWith("product-", StringComparison.Ordinal))) // a product is shown as a card, not quoted
                 result = KnowledgeReply(siteAnswer, ar);
             else if (rules.Action == "call_tool" && rules.Tool == SearchProductsTool.ToolName || rules.Action == "no_action")
-                result = await DiscoverAsync(user, text, f, language, rules, rid, ct);
+                result = await DiscoverAsync(user, request, language, rid, ct);
             else
             {
                 // Product, order and booking lookups: the Phase 6 flow (rules + validated model proposal → dispatcher).
                 var trace = await tools.HandleCoreAsync(user, text, language, productId, ct, useModel);
                 result = await FromTraceAsync(user, trace, language, ct);
+                if (result.Kind == "unsupported" && Has(BuyTerms) && !Has(OwnOrderTerms)) await ShowToBuyAsync(result, f, ar, ct);
             }
         }
 
-        var ctxOut = new AssistantChatContext(result.Cards.Count > 0 ? result.Cards.Select(c => c.ProductId).Take(MaxContextProducts).ToList()
-            : result.KeepContext ? ctxProducts.Select(p => p.ClientId).ToList() : [], result.Kind);
+        var shown = result.Cards.Where(c => c.Type == "product").Select(c => c.ProductId).Take(MaxContextProducts).ToList();
+        var asked = result.Asked ?? prior;
+        var ctxOut = new AssistantChatContext(shown.Count > 0 ? shown : result.KeepContext ? ctxProducts.Select(p => p.ClientId).ToList() : [], result.Kind,
+            asked?.Text, asked?.Budget, asked?.Avoid, asked == null ? null : result.Asked == null ? asked.Seen : Merge(asked.Seen, result.Cards.Select(c => c.ProductId)).TakeLast(MaxSeen).ToList());
         log.LogInformation("Élora assistant: request {RequestId} kind {Kind} tool {Tool} by {Source}, cards {Cards}, {Ms} ms", rid, result.Kind, result.Tool, result.SelectedBy, result.Cards.Count, sw.ElapsedMilliseconds);
         return new(result.Kind, result.Reply, result.Cards, result.Data, result.Chips, result.Links, result.Verified, result.AiUsed, result.Notice, result.Tool,
             result.SelectedBy, ctxOut, rid, sw.ElapsedMilliseconds);
@@ -110,7 +125,7 @@ public sealed partial class EloraAssistantService(AssistantToolService tools, Ai
     {
         public string Kind = kind, Reply = reply, SelectedBy = selectedBy; public bool Verified = verified, AiUsed, KeepContext;
         public List<AssistantCard> Cards = []; public JsonObject? Data; public List<AssistantChip> Chips = []; public List<AssistantLink> Links = [];
-        public string? Notice, Tool;
+        public string? Notice, Tool; public Ask? Asked;
     }
 
     static R KnowledgeReply(SiteAnswer answer, bool ar)
@@ -138,17 +153,17 @@ public sealed partial class EloraAssistantService(AssistantToolService tools, Ai
 
     static R Menu(bool ar)
     {
-        var r = new R("menu", ar ? "أهلًا! أنا مساعد إيلورا. أستطيع مساعدتك في إيجاد الهدايا والمنتجات ومقارنتها، والتحقق من الأسعار والتوفر، ومتابعة طلباتك وحجوزاتك، والإجابة عن أسئلة الاستخدام والسياسات."
-            : "Hi! I'm the Élora assistant. I can find and compare gifts and products, check prices and availability, track your orders and bookings, and answer questions about using Élora and its policies.", false, "Rules");
+        var r = new R("menu", ar ? "أهلًا! أنا مساعد إيلورا. أستطيع مساعدتك في إيجاد الهدايا والمنتجات وخدمات المناسبات، ومقارنة المنتجات، والتحقق من الأسعار والتوفر، ومتابعة طلباتك وحجوزاتك، والإجابة عن أسئلة الاستخدام والسياسات."
+            : "Hi! I'm the Élora assistant. I can find gifts, products and event services, compare products, check prices and availability, track your orders and bookings, and answer questions about using Élora and its policies.", false, "Rules");
         r.Chips.AddRange(StarterChips(ar));
         return r;
     }
 
     public static List<AssistantChip> StarterChips(bool ar) => ar
         ? [new("ابحث لي عن هدية", "بدي هدية حلوة"), new("ساعدني أختار منتج", "ساعدني أختار هدية تحت 30 دينار"), new("قارن المنتجات", "قارن بينهم"),
-           new("وين طلبي؟", "وين صار طلبي؟"), new("حالة حجزي", "شو وضع حجزي؟"), new("كيف أستخدم إيلورا؟", "كيف ألغي طلب؟")]
-        : [new("Find me a gift", "Find me a gift"), new("Help me choose a product", "Help me choose a gift under 30 JD"), new("Compare products", "Compare them"),
-           new("Track my order", "Where is my order?"), new("Check my booking", "What's the status of my booking?"), new("Help me use Élora", "How do I cancel an order?")];
+           new("بدي مصوّر", "بدي مصور"), new("وين طلبي؟", "وين صار طلبي؟"), new("حالة حجزي", "شو وضع حجزي؟"), new("كيف أستخدم إيلورا؟", "كيف ألغي طلب؟")]
+        : [new("Find me a gift", "Find me a gift"), new("Help me choose a product", "Help me choose a gift under 30 JOD"), new("Compare products", "Compare them"),
+           new("Find a photographer", "I need a photographer"), new("Track my order", "Where is my order?"), new("Check my booking", "What's the status of my booking?"), new("Help me use Élora", "How do I cancel an order?")];
 
     static bool IsGreeting(string f)
     {
@@ -190,30 +205,34 @@ public sealed partial class EloraAssistantService(AssistantToolService tools, Ai
 
     // ---------- shopping discovery (semantic search over purchasable products) ----------
 
-    async Task<R> DiscoverAsync(ApplicationUser user, string text, string f, string language, ToolDecision rules, string rid, CancellationToken ct)
+    async Task<R> DiscoverAsync(ApplicationUser user, Ask ask, string language, string rid, CancellationToken ct)
     {
         var ar = language == "ar";
-        var a = rules.Args;
-        var searchText = text.Length > 60 ? text[..60] : text;
+        var categories = await db.Categories.AsNoTracking().Select(c => c.Name).OrderBy(n => n).ToListAsync(ct);
+        var gift = GiftRequestRules.Extract(ask.Text, language, categories);
+        // What the customer ruled out ("بدون شوكولاتة") is never searched for.
+        var f = gift.Wanted;
+        var searchText = SearchWords(gift.Exclusions.Count > 0 ? f : ask.Text, gift);
         // Only a category the customer actually named filters; a concept ("بوكس", "ورد") ranks through search instead.
         // "Gifts" is every product here ("gift" also matches it by typo tolerance), so it never filters.
-        var named = a.Category != null && a.Category != "Gifts" && ArabicText.ContainsTerm(f, ArabicText.Fold(a.Category)) ? a.Category : null;
-        // "Find me a gift (under 30 JD)" says nothing to search for: with a budget list what fits it, otherwise ask.
-        var generic = f.Split(' ', StringSplitOptions.RemoveEmptyEntries).All(w => GenericWords.Contains(w.Trim('?', '؟', '.', '!', ',')) || w.All(char.IsDigit));
-        if (generic && a.MaxPrice == null && named == null)
+        var named = categories.FirstOrDefault(c => c != "Gifts" && ArabicText.ContainsTerm(f, c));
+        // "Find me a gift (under 30 JOD)" says nothing to search for: with a budget list what fits it, otherwise ask.
+        var generic = Generic(f);
+        var foreign = gift.ForeignCurrency != null;
+        if (generic && ask.Budget == null && named == null)
         {
-            var ask = new R("clarify", ar ? "أكيد! لأي مناسبة أو شو نوع الهدية، وكم ميزانيتك تقريبًا؟" : "Happy to help! What's the occasion or type of gift, and roughly what budget?", false);
-            if (rules.Conflicts.Any(c => c.StartsWith("currency"))) ask.Notice = ar ? "الأسعار في إيلورا بالدينار الأردني فقط؛ لم أطبّق ميزانيتك بعملة أخرى." : "Élora prices are in JOD only; your budget in another currency was not applied.";
-            ask.Chips.AddRange(ar ? [new("ورد", "بدي ورد"), new("شوكولاتة", "بدي شوكولاتة"), new("كيك", "بدي كيك"), new("تحت 25 دينار", "بدي هدية تحت 25 دينار")]
-                : [new AssistantChip("Flowers", "Flowers"), new("Chocolate", "Chocolate"), new("Cakes", "Cakes"), new("Under 25 JD", "Gift under 25 JD")]);
-            ask.Links.Add(new(ar ? "مساعد الهدايا الذكي" : "Smart Gift Finder", "customer-ai-recommendation.html"));
-            return ask;
+            var q = new R("clarify", ar ? "أكيد! لأي مناسبة أو شو نوع الهدية، وكم ميزانيتك تقريبًا؟" : "Happy to help! What's the occasion or type of gift, and roughly what budget?", false) { Asked = ask };
+            if (foreign) q.Notice = ar ? "الأسعار في إيلورا بالدينار الأردني فقط؛ لم أطبّق ميزانيتك بعملة أخرى." : "Élora prices are in JOD only; your budget in another currency was not applied.";
+            q.Chips.AddRange(ar ? [new("ورد", "بدي ورد"), new("شوكولاتة", "بدي شوكولاتة"), new("كيك", "بدي كيك"), new("تحت 25 دينار", "بدي هدية تحت 25 دينار")]
+                : [new AssistantChip("Flowers", "Flowers"), new("Chocolate", "Chocolate"), new("Cakes", "Cakes"), new("Under 25 JOD", "Gift under 25 JOD")]);
+            q.Links.Add(new(ar ? "مساعد الهدايا الذكي" : "Smart Gift Finder", "customer-ai-recommendation.html"));
+            return q;
         }
-        var args = new JsonObject { ["searchText"] = generic ? null : searchText, ["category"] = named, ["maxPrice"] = a.MaxPrice, ["limit"] = 3 };
+        var args = new JsonObject { ["searchText"] = generic ? null : searchText, ["category"] = named, ["maxPrice"] = ask.Budget, ["limit"] = 3 };
         var exec = await dispatcher.DispatchAsync(new AiToolCall(SearchProductsTool.ToolName, args, "Rules"), new AiToolContext(user, language, rid), ct);
-        var budget = a.MaxPrice;
-        var r = new R("products", "", true) { Tool = exec.Tool };
-        if (rules.Conflicts.FirstOrDefault(c => c.StartsWith("currency")) is { } cur)
+        var budget = ask.Budget;
+        var r = new R("products", "", true) { Tool = exec.Tool, Asked = ask };
+        if (foreign)
             r.Notice = ar ? "الأسعار في إيلورا بالدينار الأردني فقط؛ لم أطبّق ميزانيتك بعملة أخرى." : "Élora prices are in JOD only; your budget in another currency was not applied.";
         if (exec.Status != AiToolStatus.Ok || exec.Data?["results"] is not JsonArray results)
         {
@@ -222,7 +241,28 @@ public sealed partial class EloraAssistantService(AssistantToolService tools, Ai
             return r;
         }
         var semantic = generic || exec.Data["mode"]?.GetValue<string>() == "hybrid";
-        if (rules.Action == "no_action" && results.Count == 0)
+        var ids = results.OfType<JsonObject>().Select(o => o["productId"]!.GetValue<string>()).ToList();
+        var total = exec.Data["count"]?.GetValue<int>() ?? ids.Count;
+        // Exclusions, allergies and products already shown narrow the same search.
+        var narrowed = ask.Avoid.Count > 0 || gift.Allergy || ask.Seen.Count > 0;
+        var limits = new GiftPreferences("Just Because", budget ?? 0, null, "Other", [], [], gift.Allergy ? ask.Text : "", language, Exclusions: ask.Avoid);
+        async Task<List<SearchHit>> Hits(string words, decimal? max) => (await search.SearchAsync(words, new SearchFilters(named, max), 200, ct)).Hits
+            .Where(h => GiftEvidence.Allowed($"{h.Product.Name} {h.Product.Description} {h.Product.Category.Name}", h.Product.Category.Name, limits)).ToList();
+        if (narrowed)
+        {
+            var left = (await Hits(generic ? "" : searchText, budget)).Where(h => !ask.Seen.Contains(h.Product.ClientId)).ToList();
+            ids = left.Take(3).Select(h => h.Product.ClientId).ToList(); total = left.Count;
+        }
+        if (gift.Allergy) r.Notice = (r.Notice == null ? "" : r.Notice + " ") + (ar ? "لا أستطيع تأكيد خلو أي منتج من مسببات الحساسية؛ اسأل المتجر قبل الشراء." : "I can't confirm that any product is allergen-free; please ask the shop before buying.");
+        // A gift for someone or for an occasion that no product names still gets the gifts available, and says so.
+        var open = false;
+        var about = gift.Interests.Count == 0 && gift.Categories.Count == 0 && named == null && (gift.Occasion != null || gift.Relationship != null || GiftLexicon.AnyTerm(f, GiftWords));
+        if (ids.Count == 0 && about && !generic)
+        {
+            var all = (await Hits("", budget)).Where(h => !ask.Seen.Contains(h.Product.ClientId)).ToList();
+            ids = all.Take(3).Select(h => h.Product.ClientId).ToList(); total = all.Count; open = ids.Count > 0;
+        }
+        if (ids.Count == 0 && !about && ask.Seen.Count == 0 && budget == null && gift.Interests.Count == 0 && gift.Categories.Count == 0 && !GiftLexicon.AnyTerm(f, ShoppingTerms))
         {
             var menu = Menu(ar);
             menu.Reply = ar ? "لم أفهم طلبك تمامًا. أستطيع البحث عن المنتجات، ومتابعة طلباتك وحجوزاتك، والإجابة عن أسئلة الاستخدام. جرّب أحد الاقتراحات:"
@@ -230,31 +270,154 @@ public sealed partial class EloraAssistantService(AssistantToolService tools, Ai
             menu.Kind = "clarify";
             return menu;
         }
-        r.Cards = await CardsAsync(results.OfType<JsonObject>().Select(o => o["productId"]!.GetValue<string>()).ToList(), f, budget, named, semantic, ct);
+        r.Cards = await CardsAsync(ids, f, ask.Below == null ? budget : null, named, exec.Data["mode"]?.GetValue<string>() == "hybrid" && !open, ct);
         if (!semantic) r.Notice = (r.Notice == null ? "" : r.Notice + " ") + (ar ? "بحث بالكلمات فقط (البحث الذكي غير متاح حاليًا)." : "Keyword search only (smart search is unavailable right now).");
         if (r.Cards.Count == 0)
         {
             r.Kind = "text";
-            r.Reply = budget != null
-                ? (ar ? $"لم أجد منتجًا مناسبًا بسعر {budget:0.##} دينار أو أقل." : $"I couldn't find a matching product at {budget:0.##} JD or less.")
+            r.Reply = ask.Below != null ? (ar ? $"ما في خيار أرخص من {ask.Below:0.##} دينار لهذا الطلب." : $"There's nothing cheaper than {ask.Below:0.##} JOD for this request.")
+                : ask.Seen.Count > 0 ? (ar ? "هذه كل الخيارات المتاحة لهذا الطلب." : "Those were all the available options for this request.")
+                : budget != null
+                ? (ar ? $"لم أجد منتجًا مناسبًا بسعر {budget:0.##} دينار أو أقل." : $"I couldn't find a matching product at {budget:0.##} JOD or less.")
                 : (ar ? "لم أجد منتجًا مطابقًا. جرّب كلمات أخرى." : "I couldn't find a matching product. Try different words.");
-            if (budget != null)
+            if (budget != null && ask.Below == null && ask.Seen.Count == 0)
             {
-                var wider = await search.SearchAsync(searchText, new SearchFilters(named), 50, ct);
-                if (wider.Hits.MinBy(x => x.Price) is { } h)
-                    r.Reply += ar ? $" أقرب خيار متاح: {h.Product.Name} بسعر {h.Price:0.##} دينار. هل تريد رفع الميزانية؟" : $" The closest available option is {h.Product.Name} at {h.Price:0.##} JD. Would you like to raise your budget?";
+                var wider = await Hits(generic || about ? "" : searchText, null);
+                if (wider.MinBy(x => x.Price) is { } h)
+                {
+                    r.Chips.Add(new(ar ? $"حتى {Math.Ceiling(h.Price):0} دينار" : $"Up to {Math.Ceiling(h.Price):0} JOD", ar ? $"تحت {Math.Ceiling(h.Price):0} دينار" : $"under {Math.Ceiling(h.Price):0} JOD"));
+                    r.Reply += ar ? $" أقرب خيار متاح: {h.Product.Name} بسعر {h.Price:0.##} دينار. هل تريد رفع الميزانية؟" : $" The closest available option is {h.Product.Name} at {h.Price:0.##} JOD. Would you like to raise your budget?";
+                }
             }
             r.Chips.Add(new(ar ? "اكتشف الهدايا" : "Open Smart Gift Finder", ar ? "بدي هدية" : "Find me a gift"));
             r.Links.Add(new(ar ? "مساعد الهدايا الذكي" : "Smart Gift Finder", "customer-ai-recommendation.html"));
             return r;
         }
-        var total = exec.Data["count"]?.GetValue<int>() ?? r.Cards.Count;
-        r.Reply = ar
-            ? $"وجدت {total} منتج{(budget != null ? $" بسعر {budget:0.##} دينار أو أقل" : "")}. هذه أنسبها؛ الأسعار والتوفر من المتجر الآن:"
-            : $"I found {total} product{(total == 1 ? "" : "s")}{(budget != null ? $" at {budget:0.##} JD or less" : "")}. Here are the closest matches — prices and availability are live from the store:";
-        r.Chips.Add(new(ar ? "قارن أول اثنين" : "Compare the first two", ar ? "قارن بين الأول والتاني" : "Compare the first and second"));
-        r.Chips.Add(new(ar ? "الأرخص؟" : "Which is cheapest?", ar ? "شو الأرخص؟" : "Which one is the cheapest?"));
-        if (total > r.Cards.Count) r.Links.Add(new(ar ? "عرض كل النتائج" : "See all results", "customer-search-results.html?q=" + Uri.EscapeDataString(searchText)));
+        var limit = ask.Below != null ? (ar ? $" أرخص من {ask.Below:0.##} دينار" : $" cheaper than {ask.Below:0.##} JOD") : budget != null ? (ar ? $" بسعر {budget:0.##} دينار أو أقل" : $" at {budget:0.##} JOD or less") : "";
+        r.Reply = open ? (ar ? $"لم أجد منتجًا يذكر هذا الطلب بالتحديد، فهذه هدايا متاحة{limit}. الأسعار والتوفر من المتجر الآن:"
+                : $"No product mentions this request exactly, so these are available gifts{limit}. Prices and availability are live from the store:")
+            : ar
+            ? $"وجدت {ArabicCount(total, "منتجًا واحدًا", "منتجين", "منتجات", "منتجًا")}{limit}. هذه أنسبها؛ الأسعار والتوفر من المتجر الآن:"
+            : $"I found {total} product{(total == 1 ? "" : "s")}{limit}. Here are the closest matches — prices and availability are live from the store:";
+        if (r.Cards.Count > 1) r.Chips.Add(new(ar ? "قارن أول اثنين" : "Compare the first two", ar ? "قارن بين الأول والتاني" : "Compare the first and second"));
+        if (r.Cards.Count > 1) r.Chips.Add(new(ar ? "الأرخص؟" : "Which is cheapest?", ar ? "شو الأرخص؟" : "Which one is the cheapest?"));
+        if (total > r.Cards.Count) r.Chips.Add(new(ar ? "اعرض غيرهم" : "Show others", ar ? "اعرض غيرهم" : "Show me others"));
+        if (total > r.Cards.Count && !narrowed && !open) r.Links.Add(new(ar ? "عرض كل النتائج" : "See all results", "customer-search-results.html?q=" + Uri.EscapeDataString(searchText)));
+        return r;
+    }
+
+    // ---------- the current request and how the customer refines it ----------
+
+    /// <summary>What is being looked for. <see cref="Below"/>: only options cheaper than those shown.</summary>
+    sealed record Ask(string Text, decimal? Budget, List<string> Avoid, List<string> Seen, decimal? Below = null);
+
+    static List<string> Merge(IEnumerable<string>? a, IEnumerable<string>? b) => (a ?? []).Concat(b ?? []).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+
+    /// <summary>The last request as the browser sent it back: cleaned and bounded like a new message.</summary>
+    static Ask? PriorAsk(AssistantChatContext? c)
+    {
+        var text = GiftRequestInterpreter.Clean(c?.Request);
+        return text.Length < 2 ? null : new(text, c!.Budget is >= 1 and <= 5000 ? c.Budget : null,
+            (c.Avoid ?? []).Where(x => x != null).Select(GiftRequestInterpreter.Clean).Where(x => x.Length is > 1 and <= 60).Take(12).ToList(),
+            (c.Seen ?? []).Where(x => x is { Length: > 0 and <= 64 }).Take(MaxSeen).ToList());
+    }
+
+    static string ArabicCount(decimal n, string one, string two, string few, string many) => n == 1 ? one : n == 2 ? two : $"{n:0.#} {(n is >= 3 and <= 10 && n == Math.Floor(n) ? few : many)}";
+
+    static bool Generic(string f) => f.Split(' ', StringSplitOptions.RemoveEmptyEntries).All(w => GenericWords.Contains(w.Trim('?', '؟', '.', '!', ',')) || w.All(char.IsDigit));
+
+    /// <summary>"cheaper", "show me others", "under 20 JOD", "without chocolate" or "I prefer flowers" → the last request, adjusted.
+    /// Null when the message is a request of its own.</summary>
+    async Task<Ask?> RefineAsync(Ask prior, string text, string f, string language, GiftRequestRules gift, List<Product> shown, CancellationToken ct)
+    {
+        if (GiftLexicon.AnyTerm(f, OwnBookingTerms) || GiftLexicon.AnyTerm(f, OwnOrderTerms)) return null;
+        var avoid = Merge(prior.Avoid, gift.Exclusions);
+        var budget = gift.ForeignCurrency == null ? gift.Budget : null;
+        var says = gift.Interests.Count > 0 || gift.Occasion != null || gift.Relationship != null || ServiceNeed(f) != null;
+        if (says) return GiftLexicon.AnyTerm(f, PreferTerms) ? new(text, budget ?? prior.Budget, avoid, []) : null;
+        if (GiftLexicon.AnyTerm(f, CheaperTerms) && budget == null)
+        {
+            var prices = shown.Select(GiftRecommendationService.PurchasePrice).Where(p => p > 0).ToList();
+            if (prices.Count == 0) prices = (await Services(s => prior.Seen.Contains(s.ClientId), ct)).Where(s => s.Price > 0).Select(s => s.Price!.Value).ToList();
+            if (prices.Count > 0 && prices.Min() > 1) return prior with { Budget = prices.Min() - 0.01m, Below = prices.Min(), Avoid = avoid, Seen = [] };
+        }
+        if (GiftLexicon.AnyTerm(f, OtherTerms)) return prior with { Budget = budget ?? prior.Budget, Avoid = avoid };
+        // A message that only adds a budget or an exclusion; "a gift under 20 JOD" is a new request.
+        return (budget != null || gift.Exclusions.Count > 0) && Generic(gift.Wanted) && !GiftLexicon.AnyTerm(gift.Wanted, GiftWords)
+            ? prior with { Budget = budget ?? prior.Budget, Avoid = avoid, Seen = [] } : null;
+    }
+
+    /// <summary>The search tool reads 60 characters: a longer request is reduced to what describes the gift.</summary>
+    static string SearchWords(string text, GiftRequestRules gift)
+    {
+        if (text.Length <= 60) return text;
+        var words = gift.Interests.Concat(gift.Categories).Append(gift.Occasion == "Other" ? gift.OccasionOther : gift.Occasion).Where(w => w != null)
+            .Concat(ArabicText.Fold(text).Split(' ').Where(w => w.Length > 3 && !GenericWords.Contains(w))).Distinct();
+        var result = "";
+        foreach (var w in words) if (result.Length + w!.Length < 60) result = (result + " " + w).Trim();
+        return result.Length > 0 ? result : text[..60];
+    }
+
+    // ---------- event services ----------
+
+    sealed record ServiceRow(string ClientId, string Name, string? Category, string? Description, string? City, int? Minutes, decimal? Price, string ProviderKey, string Provider, string? Type, JsonObject Data);
+
+    /// <summary>The kind of provider a message asks for, or null. A gift "for a photographer" is a product request.</summary>
+    static string? ServiceNeed(string f) => GiftLexicon.AnyTerm(f, GiftWords) ? null : ServiceTerms.FirstOrDefault(x => GiftLexicon.AnyTerm(f, x.Terms)).Type;
+
+    async Task<List<ServiceRow>> Services(System.Linq.Expressions.Expression<Func<CoordinatorService, bool>> only, CancellationToken ct)
+    {
+        var rows = await db.CoordinatorServices.AsNoTracking().Where(SiteKnowledgeService.BookableService).Where(only).OrderBy(s => s.Id).Take(500)
+            .Select(s => new { s.ClientId, s.Name, s.Category, s.Description, s.City, s.DurationMinutes, s.Price, s.ClientJson, s.ProviderId, Owner = s.Provider.Name,
+                Key = s.Provider.ProviderProfile == null ? null : s.Provider.ProviderProfile.ProviderKey, Shop = s.Provider.ProviderProfile == null ? null : s.Provider.ProviderProfile.BusinessName,
+                Type = s.Provider.ProviderProfile == null ? null : s.Provider.ProviderProfile.ProviderType }).ToListAsync(ct);
+        return rows.Select(s => { var data = Json.Parse(s.ClientJson); return new ServiceRow(s.ClientId, s.Name, s.Category, s.Description, s.City, s.DurationMinutes, data.Dec("startingPrice") ?? s.Price,
+            string.IsNullOrEmpty(s.Key) ? s.ProviderId : s.Key, string.IsNullOrEmpty(s.Shop) ? s.Owner : s.Shop, s.Type, data); }).ToList();
+    }
+
+    /// <summary>Published services of one kind of provider. Each card opens the service page, where the customer picks a date and sends the request.</summary>
+    async Task<R> ServicesAsync(Ask ask, string type, string language, CancellationToken ct)
+    {
+        var ar = language == "ar";
+        var f = ArabicText.Fold(ask.Text);
+        var occasion = GiftRequestRules.Extract(ask.Text, language, []).Occasion;
+        var all = (await Services(s => true, ct)).Where(s => type == "EventCoordinator" ? s.Type is not ("Photographer" or "ActivityProvider") : s.Type == type).ToList();
+        var terms = ServiceTerms.First(x => x.Type == type).Terms.Select(ArabicText.Fold).ToHashSet();
+        var words = f.Split(' ', StringSplitOptions.RemoveEmptyEntries).Where(w => w.Length > 3 && !GenericWords.Contains(w) && !terms.Contains(w)).Distinct().ToList();
+        int Fit(ServiceRow s)
+        {
+            var text = ArabicText.Fold($"{s.Name} {s.Category} {s.Description} {s.City} {s.Provider}");
+            return (occasion is not (null or "Other") && GiftEvidence.Matches(text, occasion) ? 3 : 0) + words.Count(w => ArabicText.ContainsTerm(text, w));
+        }
+        var found = all.Where(s => !ask.Seen.Contains(s.ClientId) && (ask.Budget == null || (s.Price == null ? ask.Below == null : s.Price <= ask.Budget)))
+            .OrderByDescending(Fit).ThenBy(s => s.Price ?? decimal.MaxValue).ToList();
+        var kind = type switch { "Photographer" => ar ? "خدمات التصوير" : "photography services", "ActivityProvider" => ar ? "الأنشطة وورش العمل" : "activities and workshops", _ => ar ? "خدمات تنسيق المناسبات" : "event coordination services" };
+        var r = new R("services", "", true) { Asked = ask };
+        foreach (var s in found.Take(3))
+        {
+            ServiceGallery.Compact(s.Data, s.ClientId, "/Customer/api/service-images/");
+            var why = new List<string>();
+            if (occasion is not (null or "Other") && GiftEvidence.Matches($"{s.Name} {s.Category} {s.Description}", occasion)) why.Add((ar ? "يطابق: " : "Matches: ") + (ar ? GiftEvidence.Arabic(occasion) : occasion));
+            if (ask.Budget != null && ask.Below == null && s.Price != null) why.Add(ar ? $"ضمن ميزانيتك ({ask.Budget:0.##} د.أ)" : $"Within your {ask.Budget:0.##} JOD budget");
+            if (s.Minutes > 0) why.Add(ar ? "المدة: " + ArabicCount(s.Minutes.Value / 60m, "ساعة واحدة", "ساعتان", "ساعات", "ساعة") : $"Duration: {s.Minutes / 60m:0.#} h");
+            if (!string.IsNullOrWhiteSpace(s.City)) why.Add(s.City);
+            r.Cards.Add(new(s.ClientId, s.Name, s.Category ?? "", s.Provider, s.Price ?? 0, s.Provider, true, false, s.Data.Str("image"), string.Join(" · ", why), "service",
+                "customer-coordinator-details.html?id=" + Uri.EscapeDataString(s.ProviderKey) + "&service=" + Uri.EscapeDataString(s.ClientId)));
+        }
+        var limit = ask.Below != null ? (ar ? $" أرخص من {ask.Below:0.##} دينار" : $" cheaper than {ask.Below:0.##} JOD") : ask.Budget != null ? (ar ? $" بسعر يبدأ من {ask.Budget:0.##} دينار أو أقل" : $" starting at {ask.Budget:0.##} JOD or less") : "";
+        if (r.Cards.Count > 0)
+            r.Reply = ar ? $"هذه {kind} المتاحة{limit}. افتح الخدمة لاختيار الموعد وإرسال الطلب؛ السعر النهائي بالاتفاق مع مقدّم الخدمة:"
+                : $"These are the available {kind}{limit}. Open one to choose a date and send a request; the final price is agreed with the provider:";
+        else
+        {
+            r.Kind = "text";
+            r.Reply = ask.Seen.Count > 0 && all.Count > 0 ? (ar ? "هذه كل الخيارات المتاحة لهذا الطلب." : "Those were all the available options for this request.")
+                : ar ? $"لا تتوفر {kind}{limit} حاليًا." : $"There are no {kind}{limit} available right now.";
+            if (ask.Budget != null && ask.Below == null && all.Where(s => s.Price > 0).MinBy(s => s.Price) is { } near)
+                r.Reply += ar ? $" أقرب خيار: {near.Name} ويبدأ من {near.Price:0.##} دينار." : $" The closest option is {near.Name}, starting at {near.Price:0.##} JOD.";
+        }
+        if (found.Count > r.Cards.Count) r.Chips.Add(new(ar ? "اعرض غيرهم" : "Show others", ar ? "اعرض غيرهم" : "Show me others"));
+        r.Links.Add(new(ar ? "تصفّح كل مقدّمي الخدمة" : "Browse all providers", "customer-coordinators.html?type=" + type));
         return r;
     }
 
@@ -286,7 +449,7 @@ public sealed partial class EloraAssistantService(AssistantToolService tools, Ai
         if (matched.Count > 0) parts.Add((ar ? "يطابق: " : "Matches: ") + string.Join(ar ? "، " : ", ", matched));
         else if (category != null && p.Category.Name == category) parts.Add(ar ? $"من فئة {category}" : $"In {category}");
         else if (semantic) parts.Add(ar ? "قريب من معنى طلبك" : "Close in meaning to your request");
-        if (budget != null) parts.Add(ar ? $"ضمن ميزانيتك ({budget:0.##} د.أ)" : $"Within your {budget:0.##} JD budget");
+        if (budget != null) parts.Add(ar ? $"ضمن ميزانيتك ({budget:0.##} د.أ)" : $"Within your {budget:0.##} JOD budget");
         if (p.Variants.Count > 0) parts.Add(ar ? "له خيارات" : "Has options");
         return string.Join(" · ", parts);
     }
@@ -358,8 +521,19 @@ public sealed partial class EloraAssistantService(AssistantToolService tools, Ai
         if (r.Cards.Count < 2) { r.Kind = "text"; r.Reply = ar ? "تعذر جلب بيانات المنتجات للمقارنة." : "I couldn't load those products to compare."; return r; }
         var cheapest = r.Cards.MinBy(c => c.Price)!;
         r.Reply = ar ? $"مقارنة {r.Cards.Count} منتجات من بيانات المتجر الحالية. الأقل سعرًا: {cheapest.Name} ({cheapest.Price:0.##} دينار)."
-                     : $"Comparing {r.Cards.Count} products from current store data. Lowest price: {cheapest.Name} ({cheapest.Price:0.##} JD).";
+                     : $"Comparing {r.Cards.Count} products from current store data. Lowest price: {cheapest.Name} ({cheapest.Price:0.##} JOD).";
         return r;
+    }
+
+    /// <summary>"Buy the rose bouquet for me": the refusal stays, with the product's card so the customer can add it to the cart.</summary>
+    async Task ShowToBuyAsync(R r, string f, bool ar, CancellationToken ct)
+    {
+        var words = string.Join(' ', f.Split(' ', StringSplitOptions.RemoveEmptyEntries).Where(w => !GenericWords.Contains(w) && !BuyTerms.Any(b => ArabicText.ContainsTerm(w, b))));
+        if (words.Length < 3) return;
+        var hits = (await search.SearchAsync(words, null, 50, ct, useSemantic: false)).Hits;
+        if (hits.Count == 0 || hits[0].Keyword < 0.5) return;
+        r.Cards = await CardsAsync(hits.Where(h => h.Keyword >= hits[0].Keyword).Take(3).Select(h => h.Product.ClientId).ToList(), f, null, null, false, ct);
+        if (r.Cards.Count > 0) r.Reply += ar ? "\nيمكنك إضافته إلى السلة من هنا:" : "\nYou can add it to your cart here:";
     }
 
     // ---------- Phase 6 lookups (product / order / booking) ----------
@@ -423,6 +597,7 @@ public sealed partial class EloraAssistantService(AssistantToolService tools, Ai
 
     static readonly string[] GreetingTerms = ["hi", "hello", "hey", "good morning", "good evening", "مرحبا", "مرحبتين", "اهلا", "هلا", "السلام عليكم", "صباح الخير", "مساء الخير", "كيفك"];
     static readonly HashSet<string> GenericWords = new[] { "find", "me", "a", "an", "the", "i", "want", "need", "buy", "get", "gift", "gifts", "present", "something", "nice", "good", "for", "help", "choose", "please", "under", "below", "less", "than", "jd", "jod", "dinar", "dinars", "dollar", "dollars", "usd", "product", "products", "some", "show", "in", "budget", "of",
+        "but", "with", "no", "بس", "لكن", "بحدود", "حدود", "ميزانية", "ميزانيتي", "خليها", "make", "it", "my", "is", "maximum", "max", "around", "about", "up", "to",
         "بدي", "اريد", "ابغى", "هدية", "هدايا", "حلوة", "حلو", "مرتبة", "ساعدني", "اختار", "منتج", "منتجات", "تحت", "اقل", "من", "دينار", "دنانير", "دولار", "اشي", "شي", "لو", "سمحت", "ابحث", "لي", "عن", "ب", "على" }.Select(ArabicText.Fold).ToHashSet();
     static readonly string[] MenuTerms = ["what can you do", "help me use", "how do you work", "شو بتقدر", "شو بتعمل", "ساعدني استخدم", "ساعدني باستخدام", "كيف استخدم"];
     static readonly string[] RefundTerms = ["refund", "money back", "return policy", "استرجاع", "استرداد", "ارجاع", "رجعولي", "مصاري", "مرتجع"];
@@ -431,6 +606,24 @@ public sealed partial class EloraAssistantService(AssistantToolService tools, Ai
         "سياسة", "كيف", "تواصل", "الدعم", "تأجيل", "اأجل", "اغير موعد", "طريقة الدفع", "حسابي", "كلمة السر", "مساعدة"];
     static readonly string[] ShoppingTerms = ["gift", "buy", "price", "cheap", "recommend", "suggest", "product", "هدية", "هديه", "سعر", "ارخص", "اقترح", "منتج", "بدي"];
     static readonly string[] CompareTerms = ["compare", "comparison", "difference between", "which is better", "vs", "versus", "قارن", "مقارنة", "الفرق بين", "ايهما", "مين احسن", "اي واحد احسن", "اشي احسن"];
+    const int MaxSeen = 24;
+    static readonly string[] GiftWords = ["gift", "gifts", "present", "product", "products", "هدية", "هدايا", "منتج", "منتجات"];
+    static readonly string[] BuyTerms = ["buy", "purchase", "add to cart", "اشتري", "اشتريلي", "اشتريه", "اشتريها", "اشتريهم", "اطلبلي"];
+    static readonly string[] BuyWishTerms = ["want to buy", "need to buy", "like to buy", "looking to buy", "going to buy", "can i buy", "بدي اشتري", "حابة اشتري", "حاب اشتري", "اريد ان اشتري", "اريد اشتري", "بقدر اشتري", "ممكن اشتري"];
+    static readonly string[] QuestionTerms = ["what", "how", "when", "where", "why", "who", "do you", "does", "can i", "شو", "كيف", "وين", "ليش", "هل", "متى", "مين", "ما هي"];
+    static readonly string[] OwnBookingTerms = ["my booking", "my bookings", "my reservation", "my appointment", "booking status", "status", "حجزي", "حجوزاتي", "موعدي", "وضع", "وين صار"];
+    static readonly string[] OwnOrderTerms = ["order", "orders", "delivery", "طلبي", "طلباتي", "طلبيتي", "توصيل"];
+    static readonly string[] CheaperTerms = ["cheaper", "less expensive", "lower price", "too expensive", "ارخص", "غالي", "غالية", "غاليين"];
+    static readonly string[] OtherTerms = ["others", "other options", "other ideas", "something else", "something different", "another", "another one", "show me more", "more options", "not these", "don't like",
+        "غيرهم", "غيرها", "غيره", "غيرهن", "غير هيك", "شي تاني", "اشي تاني", "شي ثاني", "خيارات تانية", "خيارات ثانية", "خيارات اخرى", "ما عجبوني", "ما عجبني", "مش عاجبني", "ما حبيتهم"];
+    static readonly string[] PreferTerms = ["prefer", "instead", "rather", "بفضل", "افضل", "بدالها", "بداله", "بدالهم", "خليها", "خليه"];
+    static readonly (string Type, string[] Terms)[] ServiceTerms =
+    [
+        ("Photographer", ["photographer", "photographers", "photography", "photo session", "photoshoot", "photo shoot", "videographer", "مصور", "مصوّر", "مصورة", "مصورين", "تصوير", "جلسة تصوير"]),
+        ("ActivityProvider", ["workshop", "workshops", "activity", "activities", "ورشة", "ورش", "ورشات", "نشاط", "انشطة", "أنشطة", "نشاطات"]),
+        ("EventCoordinator", ["coordinator", "coordinators", "event planner", "party planner", "wedding planner", "event planning", "party planning", "wedding planning", "event organizer",
+            "منسق", "منسقة", "منسقين", "منسق حفلات", "تنسيق حفلة", "تنسيق حفلات", "تنسيق مناسبة", "تنسيق مناسبات", "تنسيق عرس", "تنسيق زفاف", "منظم حفلات"]),
+    ];
     static readonly string[] CheapestTerms = ["cheapest", "lowest price", "least expensive", "الارخص", "ارخص واحد", "اقل سعر"];
     static readonly string[] PriciestTerms = ["most expensive", "priciest", "الاغلى", "اغلى واحد"];
     static readonly string[] ThisTerms = ["this one", "it", "that one", "هذا", "هاد", "هاي", "هذه", "هالمنتج"];
@@ -454,5 +647,6 @@ public sealed partial class EloraAssistantService(AssistantToolService tools, Ai
 
     static bool HasArabic(string s) => s.Any(ch => ch is >= '\u0600' and <= '\u06FF');
 
+    [GeneratedRegex(@"(?<!\p{L})(?:buy|[أا]شتري)(?!\p{L})", RegexOptions.IgnoreCase)] private static partial Regex BuyWord();
     [GeneratedRegex("^prd_[A-Za-z0-9-]{3,64}$")] private static partial Regex ProductId();
 }

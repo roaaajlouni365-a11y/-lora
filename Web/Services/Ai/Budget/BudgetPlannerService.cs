@@ -38,7 +38,7 @@ public sealed class BudgetPlannerService(AppDbContext db, SemanticProductSearch 
     {
         var ar = input.Language == "ar";
         if (input.Budget < MinBudget || input.Budget > MaxBudget)
-            throw new BudgetPlanException(ar ? $"أدخل ميزانية بين {MinBudget:0} و{MaxBudget:0} دينار." : $"Enter a budget between {MinBudget:0} and {MaxBudget:0} JD.");
+            throw new BudgetPlanException(ar ? $"أدخل ميزانية بين {MinBudget:0} و{MaxBudget:0} دينار." : $"Enter a budget between {MinBudget:0} and {MaxBudget:0} JOD.");
         if (input.Guests is < 1 or > 2000) throw new BudgetPlanException(ar ? "أدخل عدد ضيوف بين 1 و2000." : "Enter between 1 and 2000 guests.");
         var budget = Math.Round(input.Budget, 2);
 
@@ -101,7 +101,7 @@ public sealed class BudgetPlannerService(AppDbContext db, SemanticProductSearch 
                 else
                 {
                     shortBy = pool[c].Min(x => x.Price) * q - (budget - spent);
-                    note = ar ? $"أرخص خيار يحتاج {shortBy:0.##} دينار إضافية فوق المتبقي." : $"The lowest-priced option needs {shortBy:0.##} JD more than what is left.";
+                    note = ar ? $"أرخص خيار يحتاج {shortBy:0.##} دينار إضافية فوق المتبقي." : $"The lowest-priced option needs {shortBy:0.##} JOD more than what is left.";
                 }
             }
             else if (pick.Price * q > allocation[c]) note = ar ? "تجاوز حصة الفئة، وغُطي الفرق من الفئات الأخرى." : "Above this category's share; covered by what other categories left.";
@@ -118,7 +118,7 @@ public sealed class BudgetPlannerService(AppDbContext db, SemanticProductSearch 
     {
         var rows = await db.CoordinatorServices.AsNoTracking().Include(s => s.Provider).ThenInclude(u => u.ProviderProfile)
             .Where(s => s.ArchivedAt == null && s.Status == "Active" && s.Provider.AppRole == AppRoles.EventCoordinator && s.Provider.DeletedAt == null).ToListAsync(ct);
-        var list = rows.Where(s => SyncHelpers.ActiveApproved(s.Provider)).ToList();
+        var list = rows.Where(s => SyncHelpers.ActiveApproved(s.Provider) && SyncHelpers.Listed(s.Provider)).ToList();
         if (!string.IsNullOrWhiteSpace(city))
         {
             var local = list.Where(s => string.Equals((s.City ?? s.Provider.ProviderProfile?.City ?? "").Trim(), city.Trim(), StringComparison.OrdinalIgnoreCase)).ToList();

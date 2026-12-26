@@ -1,4 +1,6 @@
 document.addEventListener("DOMContentLoaded", function () {
+    // User-supplied text is shown as text, never as markup.
+    const safeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 
     const conversationList =
         document.getElementById("conversationList");
@@ -310,7 +312,7 @@ document.addEventListener("DOMContentLoaded", function () {
                         <div class="conversation-top">
 
                             <h3>
-                                ${conversation.customerName}
+                                ${safeHtml(conversation.customerName)}
                             </h3>
 
                             <span>

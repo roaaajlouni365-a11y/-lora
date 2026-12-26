@@ -26,6 +26,16 @@ public sealed class NotificationsSync : ISyncHandler
         return Json.ToArray(list.Select(Project));
     }
 
+    /// <summary>True when ReminderDeliveryWorker already announced this occasion for the same year and number of days.</summary>
+    static bool AlreadyReminded(JsonObject o, IEnumerable<Notification> sent)
+    {
+        var reminder = o.Str("relatedEntityId", 80);
+        var prefix = $"app_event_annual_reminder_{reminder}_";
+        if (reminder == null || o.Str("id") is not { } id || !id.StartsWith(prefix, StringComparison.Ordinal)) return false;
+        var parts = id[prefix.Length..].Split('_');
+        return parts.Length > 1 && sent.Any(n => n.EventKey != null && n.EventKey.StartsWith($"occasion:{reminder}:{parts[0]}-", StringComparison.Ordinal) && n.EventKey.EndsWith(":" + parts[1], StringComparison.Ordinal));
+    }
+
     public async Task ApplyAsync(SyncContext ctx, string key, JsonArray incoming)
     {
         if (ctx.User == null) return;
@@ -36,6 +46,7 @@ public sealed class NotificationsSync : ISyncHandler
             if (id == null) continue;
             if (mine.TryGetValue(id, out var n))
             {
+                if (o.Str("id") != id) continue; // announced again under its full id: an answered reminder stays read
                 var read = o.Bool("read") || o.Bool("isRead");
                 if (read && n.ReadAt == null) n.ReadAt = DateTime.UtcNow;
                 if (!read && n.ReadAt != null && o.ContainsKey("read")) n.ReadAt = null;
@@ -46,6 +57,7 @@ public sealed class NotificationsSync : ISyncHandler
                 var eventKey = o.Str("eventKey", 200);
                 if (eventKey != null && await ctx.Db.Notifications.AnyAsync(x => x.RecipientId == ctx.UserId && x.EventKey == eventKey)) continue;
                 if (await ctx.Db.Notifications.AnyAsync(x => x.ClientId == id)) continue;
+                if (type == "REMINDER" && (AlreadyReminded(o, mine.Values) || !await NotificationService.WantsAsync(ctx.Db, ctx.UserId!, type))) continue;
                 ctx.Db.Notifications.Add(new Notification
                 {
                     ClientId = id, RecipientId = ctx.UserId!, RecipientRole = ctx.User.AppRole, Type = type,

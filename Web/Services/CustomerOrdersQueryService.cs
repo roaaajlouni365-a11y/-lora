@@ -64,6 +64,17 @@ public sealed class CustomerOrdersQueryService(AppDbContext db)
     public async Task<JsonObject?> DetailsAsync(string customerId,string id,CancellationToken ct=default)
     {
         var order=await Load(db.Orders.Where(o=>o.CustomerId==customerId && o.ClientId==id)).SingleOrDefaultAsync(ct);
-        return order==null?null:Project(order);
+        if(order==null) return null;
+        var value=Project(order);
+        // Two display steps after Delivered. They are read from the payment and the review, and are not order statuses.
+        if(order.Status=="Delivered" && order.PaymentStatus=="Paid")
+        {
+            var delivered=order.History.Where(h=>h.Status=="Delivered").Select(h=>(DateTime?)h.Timestamp).Max() ?? order.UpdatedAt;
+            var paid=await db.Payments.Where(p=>p.OrderId==order.Id && p.Status=="Paid").MaxAsync(p=>p.PaidAt,ct);
+            value["completedAt"]=Json.Iso(paid>delivered?paid.Value:delivered);
+        }
+        var reviewed=await db.Reviews.Where(r=>r.OrderId==order.Id && r.CustomerId==customerId && r.Status!="Removed").MinAsync(r=>(DateTime?)r.CreatedAt,ct);
+        if(reviewed!=null) value["reviewedAt"]=Json.Iso(reviewed.Value);
+        return value;
     }
 }

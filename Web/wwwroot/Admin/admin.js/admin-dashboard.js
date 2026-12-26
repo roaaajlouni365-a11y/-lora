@@ -105,7 +105,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const activity = [];
       for (const user of [...shopOwners, ...coordinators]) if (user.createdAt) activity.push({ at: user.createdAt, label: `${user.role === 'EventCoordinator' ? 'Coordinator' : 'Shop owner'} application received`, detail: user.businessName || user.name || user.email, href: user.role === 'EventCoordinator' ? 'admin-coordinators.html' : 'admin-providers.html?view=shop-owners' });
-      for (const order of orders) if (order.createdAt || order.date) activity.push({ at: order.createdAt || order.date, label: 'Order activity', detail: `${order.id || 'Order'} · ${order.status || 'Pending'}`, href: 'admin-orders.html' });
+      for (const order of orders) if (order.createdAt || order.date) activity.push({ at: order.createdAt || order.date, label: 'Order activity', detail: `${order.orderNumber || order.id || 'Order'} · ${order.status || 'Pending'}`, href: 'admin-orders.html' });
       for (const booking of bookings) if (booking.createdAt || booking.date || booking.bookingDate) activity.push({ at: booking.createdAt || booking.date || booking.bookingDate, label: 'Booking activity', detail: `${booking.serviceName || 'Event booking'} · ${booking.status || 'Pending'}`, href: 'admin-bookings.html' });
       activity.sort((a, b) => (Date.parse(b.at) || 0) - (Date.parse(a.at) || 0));
       const activityList = $('recentAdminActivity');

@@ -13,6 +13,8 @@ const previewCategory=document.getElementById('previewCategory');
 const previewName=document.getElementById('previewName');
 const previewDescription=document.getElementById('previewDescription');
 const previewPrice=document.getElementById('previewPrice');
+const productOccasions=document.getElementById('productOccasions');
+const chosenOccasions=()=>productOccasions?[...productOccasions.selectedOptions].map(option=>option.value):[];
 const pageTitle=document.getElementById('pageTitle');
 const saveProductBtn=document.getElementById('saveProductBtn');
 const logoutBtn=document.getElementById('logoutBtn');
@@ -57,7 +59,7 @@ function updatePreview(){
     previewName.textContent=productName.value.trim()||'Product Name';
     previewCategory.textContent=productCategory.value||'Category';
     previewDescription.textContent=productDescription.value.trim()||'Product description will appear here...';
-    previewPrice.textContent=(Number(productPrice.value)||0).toFixed(2)+' JD';
+    previewPrice.textContent=(Number(productPrice.value)||0).toFixed(2)+' JOD';
     displayPreviewImage(selectedImage);
 }
 
@@ -99,6 +101,7 @@ if(editingProduct){
     productPrice.value=editingProduct.price??editingProduct.productPrice??'';
     productStock.value=repo.stock(editingProduct)??'';
     productDescription.value=editingProduct.description||'';
+    if(productOccasions)for(const option of productOccasions.options)option.selected=(editingProduct.occasions||[]).includes(option.value);
     selectedImage=editingProduct.image??editingProduct.imageUrl??'🎁';
     productPhotos=[...new Set([selectedImage,...(editingProduct.images||[]).map(photo=>typeof photo==='string'?photo:photo?.url||photo?.src)].filter(photo=>photo&&photo!=='🎁'))];
     updatePreview();
@@ -153,7 +156,7 @@ productImage.addEventListener('change',async function(){
     finally{imageLoading=false;productImage.disabled=false;saveProductBtn.disabled=false;productImage.value='';renderGallery();}
 });
 
-initialFields={name:productName.value,category:productCategory.value,price:productPrice.value,stock:productStock.value,description:productDescription.value};
+initialFields={name:productName.value,category:productCategory.value,price:productPrice.value,stock:productStock.value,description:productDescription.value,occasions:chosenOccasions().join('|')};
 productForm.addEventListener('submit',function(event){
     event.preventDefault();
     if(saving)return;
@@ -170,10 +173,11 @@ productForm.addEventListener('submit',function(event){
                 const value=field==='price'?productPrice.value:fields[field];
                 if(String(value)!==String(initialFields[field]))patch[field]=fields[field];
             }
+            if(chosenOccasions().join('|')!==initialFields.occasions)patch.occasions=chosenOccasions();
             if(imageChanged){patch.image=productPhotos[0]||'';patch.images=[...productPhotos];}
             const stockChanged=String(productStock.value)!==String(initialFields.stock);
             repo.update(editProductId,patch,stockChanged?{stock:productStock.value,reason:'Product editor stock adjustment'}:{},ownerId);
-        }else repo.create({...fields,image:productPhotos[0]||'',images:[...productPhotos]},productStock.value,ownerId);
+        }else repo.create({...fields,...(chosenOccasions().length?{occasions:chosenOccasions()}:{}),image:productPhotos[0]||'',images:[...productPhotos]},productStock.value,ownerId);
         if(window.top!==window){
             try{
                 const closeButton=window.top.document.querySelector('#eventboxPageDialog.is-open .eb-dialog-close');

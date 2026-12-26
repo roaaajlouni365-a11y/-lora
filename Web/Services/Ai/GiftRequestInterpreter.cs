@@ -32,7 +32,7 @@ public sealed record GiftRequestRules(
     string? Occasion, string? OccasionOther, string? Relationship, string? RelationshipOther,
     decimal? Budget, string? BudgetKind, List<decimal> NumbersInText, string? PriceHint, int? RecipientAge, string? AgeGroup,
     List<string> Interests, List<string> Categories, List<string> Exclusions, bool Surprise, bool NotSure, bool Allergy,
-    List<string> NegatedKeys, string? ForeignCurrency = null, List<decimal>? ForeignAmounts = null)
+    List<string> NegatedKeys, string? ForeignCurrency = null, List<decimal>? ForeignAmounts = null, string Wanted = "")
 {
     public static GiftRequestRules Extract(string text, string language, IReadOnlyCollection<string> categories)
     {
@@ -109,7 +109,8 @@ public sealed record GiftRequestRules(
             rel.Relationship, rel.Relationship == "Other" ? (ar ? rel.OtherAr : rel.OtherEn) : null,
             budget, kind, mentions.Select(m => m.Value).Distinct().ToList(), priceHint, age, ageGroup,
             interests.Distinct().ToList(), cats.Distinct().ToList(), exclusions.Distinct(StringComparer.OrdinalIgnoreCase).Take(12).ToList(),
-            surprise, notSure, allergy, negatedKeys.Distinct().ToList(), foreignCurrency, foreignAmounts);
+            surprise, notSure, allergy, negatedKeys.Distinct().ToList(), foreignCurrency, foreignAmounts,
+            string.Join(' ', new string(f.Select((c, i) => Negated(i) ? ' ' : c).ToArray()).Split(' ', StringSplitOptions.RemoveEmptyEntries)));
     }
 }
 

@@ -26,17 +26,34 @@ public sealed class NotificationService
         || type is "PAYMENT_RECEIVED" or "NEW_ORDER" or "NEW_BOOKING" or "PROVIDER_APPLICATION" or "COORDINATOR_APPLICATION"
         || type.StartsWith("SUBSCRIPTION_", StringComparison.Ordinal) || type.StartsWith("APPLICATION_", StringComparison.Ordinal);
 
+    /// <summary>The switch on the customer's Settings page that covers this event; null when it is always sent
+    /// (order receipts, payments, messages and answers).</summary>
+    static string? Preference(string type) =>
+        type.StartsWith("ORDER_", StringComparison.Ordinal) && type != "ORDER_CREATED" ? "orderUpdates"
+        : type.StartsWith("BOOKING_", StringComparison.Ordinal) ? "bookingUpdates"
+        : type.StartsWith("SUBSCRIPTION_", StringComparison.Ordinal) ? "subscriptionUpdates"
+        : type.Contains("REMINDER", StringComparison.Ordinal) ? "reminderUpdates" : null;
+
+    /// <summary>Settings the customer switched off. A setting that was never saved counts as on.</summary>
+    static Task<List<string>> SwitchedOffAsync(AppDbContext db, string customerId) =>
+        db.UserSettings.AsNoTracking().Where(s => s.UserId == customerId && s.Value == "false").Select(s => s.Key).ToListAsync();
+
+    public static async Task<bool> WantsAsync(AppDbContext db, string customerId, string type) =>
+        Preference(type) is not { } key || !(await SwitchedOffAsync(db, customerId)).Contains(key);
+
     public async Task NotifyAsync(string recipientId, string role, string type, string title, string message, string? relatedEntityId, string eventKey)
     {
         if (string.IsNullOrEmpty(recipientId)) return;
         var pending = db.ChangeTracker.Entries<Notification>().Any(e => e.Entity.RecipientId == recipientId && e.Entity.EventKey == eventKey);
         if (pending || await db.Notifications.AnyAsync(n => n.RecipientId == recipientId && n.EventKey == eventKey)) return;
+        var off = role == AppRoles.Customer ? await SwitchedOffAsync(db, recipientId) : [];
+        if (Preference(type) is { } preference && off.Contains(preference)) return;
         db.Notifications.Add(new Notification
         {
             ClientId = Json.NewId("ntf"), RecipientId = recipientId, RecipientRole = role, Type = type,
             Title = Trim(title, 180), Message = Trim(message, 1000), RelatedEntityId = relatedEntityId, EventKey = Trim(eventKey, 200)
         });
-        if (Emailed(type))
+        if (Emailed(type) && !off.Contains("emailNotifications"))
         {
             // Looked up now (inside the request) so sending after the save never touches the DbContext.
             var p = await db.Users.AsNoTracking().Where(u => u.Id == recipientId && u.DeletedAt == null)

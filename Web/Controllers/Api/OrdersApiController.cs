@@ -18,7 +18,7 @@ public sealed class TransitionRequest
 
 /// <summary>Checkout and order status changes (server-side prices, stock and ownership checks).</summary>
 [Route("{areaPrefix:regex(^(Customer|shopOwner|EventCoordinator|Admin)$)}/api/orders")]
-public sealed class OrdersApiController(AccountService accounts, SyncService sync, IAntiforgery antiforgery, OrderService orders, EventBox.Web.Data.AppDbContext db)
+public sealed class OrdersApiController(AccountService accounts, SyncService sync, IAntiforgery antiforgery, OrderService orders, EventBox.Web.Services.Payments.PaymentService payments, EventBox.Web.Data.AppDbContext db)
     : AreaApiController(accounts, sync, antiforgery)
 {
     async Task<IActionResult> Reply(ApplicationUser user, OrderService.Result result)
@@ -73,13 +73,26 @@ public sealed class OrdersApiController(AccountService accounts, SyncService syn
         return await Reply(user,await orders.CollectCashAsync(user,id,request.Reason));
     }
 
+    /// <summary>Sends the card payment of a cancelled or rejected order back to the customer.</summary>
+    [HttpPost("{id}/refund")]
+    public async Task<IActionResult> Refund(string id)
+    {
+        if (Area != SiteAreas.Admin) return NotFound();
+        var user = await CurrentUserAsync();
+        if (user == null || user.AppRole != AppRoles.Admin) return Unauthorized();
+        var result = await payments.RefundOrderAsync(user, id);
+        return Ok(new { ok = result.Ok, message = result.Message });
+    }
+
     [HttpPost("{id}/transition")]
     public async Task<IActionResult> Transition(string id, [FromBody] TransitionRequest request)
     {
         var user = await CurrentUserAsync();
         if (user == null) return Ok(new { ok = false, message = "An active account is required." });
         if (string.IsNullOrWhiteSpace(request.Status)) return Ok(new { ok = false, message = "Invalid order status transition." });
-        return await Reply(user, await orders.TransitionAsync(user, id, request.ProviderId, request.Status, request.Reason, request.TrackingNumber));
+        var result = await orders.TransitionAsync(user, id, request.ProviderId, request.Status, request.Reason, request.TrackingNumber);
+        if (result.Ok && request.Status is "Rejected" or "Cancelled") await payments.OrderClosedAsync(id);
+        return await Reply(user, result);
     }
 
     [HttpPost("{id}/cancel")]
@@ -88,6 +101,8 @@ public sealed class OrdersApiController(AccountService accounts, SyncService syn
         if (Area != SiteAreas.Customer) return NotFound();
         var user = await CurrentUserAsync();
         if (user == null) return Ok(new { ok = false, message = "An active Customer session is required." });
-        return await Reply(user, await orders.CancelAsync(user, id, request.Reason));
+        var result = await orders.CancelAsync(user, id, request.Reason);
+        if (result.Ok) await payments.OrderClosedAsync(id);
+        return await Reply(user, result);
     }
 }

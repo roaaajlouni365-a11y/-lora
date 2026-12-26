@@ -103,6 +103,7 @@ document.addEventListener('DOMContentLoaded', function () {
       ['shopowner-orders.html', 'Orders', 'fa-solid fa-cart-shopping'],
       ['shopowner-messages.html', 'Messages', 'fa-regular fa-comments'],
       ['shopowner-reviews.html', 'Reviews', 'fa-solid fa-star'],
+      ['shopowner-analytics.html', 'Analytics', 'fa-solid fa-chart-line'],
       ['shopowner-notifications.html', 'Notifications', 'fa-solid fa-bell'],
       ['shopowner-subscription.html', 'Subscription', 'fa-solid fa-repeat'],
       ['shopowner-profile.html', 'Profile', 'fa-solid fa-user']
@@ -124,6 +125,7 @@ document.addEventListener('DOMContentLoaded', function () {
       'shopowner-settings.html': 'shopowner-profile.html'
     })[page] || page;
 
+    window.EloraProviderNav?.remember(items);
     nav.setAttribute('aria-label', 'Shop owner navigation');
     nav.innerHTML = items.map(([href, label, icon]) => {
       const active = href === activePage;
@@ -137,7 +139,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const badge = document.createElement('b');
     badge.className = 'owner-pending-orders-badge notranslate';
     badge.hidden = true;
-    badge.style.cssText = 'margin-inline-start:auto;flex:0 0 auto;min-width:22px;height:22px;padding:0 6px;box-sizing:border-box;border-radius:20px;background:#700B12;color:#fff!important;display:inline-flex;align-items:center;justify-content:center;font:700 12px Arial,sans-serif;';
+    badge.style.cssText = 'margin-inline-start:auto;flex:0 0 auto;min-width:22px;height:22px;padding:0 6px;box-sizing:border-box;border-radius:20px;background:#700B12;color:#fff;display:inline-flex;align-items:center;justify-content:center;font:700 12px Arial,sans-serif;';
     ordersLink.append(badge);
     function refreshOrderBadge() {
       try {
@@ -200,7 +202,8 @@ document.addEventListener('DOMContentLoaded', function () {
 /* Desktop rail preference stays in the browser, outside server-synced business data. */
 document.addEventListener('DOMContentLoaded', function () {
   const side = document.querySelector('body.shopowner-shell .sidebar');
-  if (!side || side.querySelector('.owner-collapse-toggle')) return;
+  if (!side || side.dataset.foldReady) return;
+  side.dataset.foldReady = '1';
   const nav = side.querySelector('nav');
   if (!nav) return;
   nav.id = 'owner-sidebar-navigation';
@@ -213,14 +216,18 @@ document.addEventListener('DOMContentLoaded', function () {
       logout.prepend(icon);
     }
   }
-  const button = document.createElement('button');
-  button.type = 'button'; button.className = 'owner-collapse-toggle';
+  // elora-provider-nav.js may already have drawn the button during the first paint.
+  const drawn = side.querySelector('.owner-collapse-toggle');
+  const button = drawn || document.createElement('button');
+  button.type = 'button'; button.classList.add('owner-collapse-toggle');
   button.setAttribute('aria-controls', nav.id);
   button.innerHTML = '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
-  side.prepend(button);
+  if (!drawn) side.prepend(button);
+  window.EloraProviderNav?.layout(side, button, side.querySelector('.logo, .sidebar-logo'));
   let collapsed = false;
   try { collapsed = localStorage.getItem('eb.ui.ownerSidebarCollapsed') === 'true'; } catch (_) {}
-  function apply() {
+  function apply(animate) {
+    window.EloraProviderNav?.set(collapsed, animate);
     document.body.classList.toggle('owner-sidebar-collapsed', collapsed);
     button.setAttribute('aria-expanded', String(!collapsed));
     const ar = document.documentElement.lang.startsWith('ar');
@@ -232,7 +239,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
   button.addEventListener('click', () => {
-    collapsed = !collapsed; apply();
+    collapsed = !collapsed; apply(true);
     try { localStorage.setItem('eb.ui.ownerSidebarCollapsed', String(collapsed)); } catch (_) {}
   });
   apply();
@@ -254,11 +261,12 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!document.body.classList.contains('shopowner-shell')) return;
     const sidebar = document.querySelector('.sidebar');
     const logout = sidebar && sidebar.querySelector('.logout-btn');
-    if (sidebar && !sidebar.querySelector('[data-theme-toggle]')) {
-      const btn = document.createElement('button');
+    if (sidebar) {
+      const drawn = sidebar.querySelector('[data-theme-toggle]');
+      const btn = drawn || document.createElement('button');
       btn.type = 'button'; btn.className = 'theme-toggle'; btn.setAttribute('data-theme-toggle', '');
       btn.addEventListener('click', toggle);
-      logout ? sidebar.insertBefore(btn, logout) : sidebar.appendChild(btn);
+      if (!drawn) logout ? sidebar.insertBefore(btn, logout) : sidebar.appendChild(btn);
     }
     const bar = document.querySelector('.dashboard-topbar .topbar-new');
     if (bar && !document.querySelector('.dashboard-topbar [data-theme-toggle]')) {

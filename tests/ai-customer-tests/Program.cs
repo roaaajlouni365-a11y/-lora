@@ -311,7 +311,7 @@ async Task AssistantTests()
     var kb = sp.GetRequiredService<SupportKnowledge>();
     Check(kb.Entries.Count(e => e.Id.StartsWith("faq")) == 8 && kb.Entries.Count(e => e.Id.StartsWith("policy")) == 5, "A00 verified support text parsed from the existing pages (8 FAQ, 5 policy sections)", string.Join(" | ", kb.Entries.Select(e => e.Title)));
     var r = await Ask(custA, "مرحبا");
-    Check(r.Kind == "menu" && r.Chips.Count == 6 && r.Tool == null, "A01 greeting → capabilities + 6 suggested prompts, no lookup");
+    Check(r.Kind == "menu" && r.Chips.Count == 7 && r.Tool == null, "A01 greeting → capabilities + 7 suggested prompts, no lookup");
     var gifts = await Ask(custA, "بدي بوكس هدايا لصاحبتي تحت 25 دينار");
     Check(gifts.Kind == "products" && gifts.Cards.Count > 0 && gifts.Cards.All(c => c.Price <= 25) && await PricesReal(gifts) && NoHidden(gifts) && gifts.Verified, "A02 Jordanian gift request under 25 JD → real visible products, checkout prices ≤ 25");
     r = await Ask(custA, "Affordable chocolate gift under 20 JD");
@@ -349,7 +349,7 @@ async Task AssistantTests()
     r = await Ask(custA, "laptop charger");
     Check(r.Cards.Count == 0, "A17 unrelated product → no forced products", r.Kind);
     r = await Ask(custA, "chocolate gift under 2 JD");
-    Check(r.Cards.Count == 0 && r.Reply.Contains("JD") && r.Reply.Contains("closest available option"), "A18 budget too low → no products, real closest option and price offered");
+    Check(r.Cards.Count == 0 && r.Reply.Contains("JOD") && r.Reply.Contains("closest available option"), "A18 budget too low → no products, real closest option and price offered");
     r = await Ask(custA, "the first one", new AssistantChatContext([greenBox], "products"));
     Check(r.Cards.All(c => c.ProductId != greenBox) && NoHidden(r), "A19 hidden (rejected-shop) product id injected in context → ignored");
     r = await Ask(custA, "gift under 20 dollars");

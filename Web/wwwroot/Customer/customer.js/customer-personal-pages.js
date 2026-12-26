@@ -88,7 +88,8 @@
             const reminderSummary = section.querySelector('#reminderSummary')?.parentElement; if (reminderSummary) reminderSummary.hidden = true;
             const bar = document.createElement('div');
             bar.className = 'reminder-controls';
-            section.before(bar);
+            // Above the calendar too, so the view buttons stay in place when the view changes.
+            (document.querySelector('.occasion-calendar') || section).before(bar);
             bar.append(controls, filters);
             search.placeholder = 'Search a reminder…';
             search.setAttribute('aria-label', 'Search reminders');

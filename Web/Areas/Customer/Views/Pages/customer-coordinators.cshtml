@@ -10,7 +10,7 @@
 <script src="../../js/eventbox-server-bridge.js?v=marketplace-guest-6&amp;mvc=1"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Event Box | Find Event Coordinators</title>
+  <title>Élora | Find Event Coordinators</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" media="print" data-async-stylesheet>
   <link rel="stylesheet" href="../../EventCoordinator/coordinator.css/coordinator.css?v=2-b2">
   <link rel="stylesheet" href="../../Share/eventbox-brand.css?v=navcompact-20261202">
@@ -22,12 +22,13 @@
 <link rel="stylesheet" href="/Customer/customer.css/customer-commerce.css?v=marketplace-6">
 <link rel="stylesheet" href="/Customer/customer.css/customer-glass-surfaces.css?v=solid-home-2">
 <link rel="stylesheet" href="/Customer/customer.css/customer-owner-colors.css?v=ivory-1">
-<link rel="stylesheet" href="/Share/elora-dark-theme.css?v=midnight-3">
+<link rel="stylesheet" href="/Share/elora-dark-theme.css?v=midnight-7">
 <link rel="stylesheet" href="../customer.css/customer-directory-layout.css?v=2">
 
 <link rel="stylesheet" href="/Share/fonts/elora-fonts.css?v=1">
 <link rel="stylesheet" href="/Share/elora-typography.css?v=6">
-<link rel="stylesheet" href="/Customer/customer.css/customer-palette.css?v=6">
+<link rel="stylesheet" href="/Customer/customer.css/customer-palette.css?v=7">
+<link rel="stylesheet" href="/Customer/customer.css/customer-ui.css?v=8">
 </head>
 <body class="el-customer-glass" data-page="customer-directory">
   @await Html.PartialAsync("~/Areas/Customer/Views/Shared/_CustomerNavbar.cshtml")
@@ -41,7 +42,7 @@
     <section class="coordinator-discovery" aria-label="Find and filter coordinators">
       <div class="directory-search-row">
         <label class="directory-search" for="coordinatorSearch"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="coordinatorSearch" type="search" placeholder="Search coordinators, services, or city" aria-label="Search coordinators"></label>
-        <button class="filter-toggle" id="coordinatorFilterToggle" type="button" aria-expanded="false" aria-controls="coordinatorFilters"><i class="fa-solid fa-sliders" aria-hidden="true"></i><span>Filters</span><span class="filter-count" id="coordinatorFilterCount" hidden>0</span></button>
+        <button class="filter-toggle" id="coordinatorFilterToggle" type="button" aria-label="Filters" aria-expanded="false" aria-controls="coordinatorFilters"><i class="fa-solid fa-sliders" aria-hidden="true"></i><span>Filters</span><span class="filter-count" id="coordinatorFilterCount" hidden>0</span></button>
       </div>
       <div class="filter-panel" id="coordinatorFilters" hidden>
         <label>City<select id="coordinatorCity" aria-label="Filter by city"><option value="">All cities</option></select></label>
@@ -53,11 +54,12 @@
     </div>
     <div id="coordinatorDirectory" class="public-services" aria-live="polite"></div>
   </main>
-  <script src="../../js/eventbox-core.js?v=marketplace-guest-6&amp;mvc=1"></script>
+  <script src="../../js/eventbox-core.js?v=marketplace-guest-6-ux1-p1-pend1&amp;mvc=1"></script>
   <script src="/Share/eventbox-categories.js?v=chocolate-3&amp;mvc=1"></script>
-<script src="../../js/eventbox-marketplace.js?v=chocolate-1&amp;mvc=1"></script>
-  <script src="../customer.js/customer-coordinators.js?v=provider-filter-1&amp;mvc=1"></script>
-  <script src="../../js/eventbox-brand.js?v=no-contact-1&amp;mvc=1"></script>
+<script src="../../js/eventbox-marketplace.js?v=chocolate-1-photo1-act2&amp;mvc=1"></script>
+  <script src="../customer.js/customer-coordinators.js?v=provider-filter-1-photo1-act2&amp;mvc=1"></script>
+<script src="/Customer/customer.js/customer-ui.js?v=2-photo1-act2"></script>
+  <script src="../../js/eventbox-brand.js?v=ar-labels-3-ai5&amp;mvc=1"></script>
 <script src="/Customer/customer.js/customer-commerce.js?v=chocolate-1&amp;mvc=1"></script>
 </body>
 </html>

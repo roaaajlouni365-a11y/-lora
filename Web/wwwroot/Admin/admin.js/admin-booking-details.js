@@ -96,7 +96,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function formatMoney(value) {
 
-        return `JD ${Number(
+        return `JOD ${Number(
             value || 0
         ).toFixed(2)}`;
 
@@ -265,7 +265,7 @@ document.addEventListener("DOMContentLoaded", function () {
         document.getElementById(
             "bookingTitle"
         ).textContent =
-            `Booking #${booking.id}`;
+            `Booking #${booking.bookingNumber || booking.id}`;
 
 
         document.getElementById(

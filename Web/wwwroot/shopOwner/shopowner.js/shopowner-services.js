@@ -364,7 +364,7 @@ document.addEventListener(
                             service.price ??
                             0
                         ).toFixed(2) +
-                        " JD";
+                        " JOD";
 
 
                     priceBox.appendChild(

@@ -210,6 +210,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function calculateOrderTotal(order) {
 
+        // The saved total includes delivery, exactly as the customer sees it.
+        if (Number(order.total) > 0) {
+
+            return Number(order.total);
+
+        }
+
+
         if (
             Array.isArray(
                 order.items
@@ -278,7 +286,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function formatMoney(value) {
 
-        return `JD ${Number(
+        return `JOD ${Number(
             value || 0
         ).toFixed(2)}`;
 
@@ -287,38 +295,20 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function formatDate(value) {
 
-        if (!value) {
-
-            return "-";
-
-        }
-
-
         const date =
-            new Date(
-                `${value}T00:00:00`
+            new Date(value || NaN);
+
+
+        return Number.isNaN(date.getTime())
+            ? "-"
+            : date.toLocaleDateString(
+                "en-GB",
+                {
+                    day: "2-digit",
+                    month: "short",
+                    year: "numeric"
+                }
             );
-
-
-        if (
-            Number.isNaN(
-                date.getTime()
-            )
-        ) {
-
-            return "-";
-
-        }
-
-
-        return date.toLocaleDateString(
-            "en-GB",
-            {
-                day: "2-digit",
-                month: "short",
-                year: "numeric"
-            }
-        );
 
     }
 
@@ -411,7 +401,7 @@ document.addEventListener("DOMContentLoaded", function () {
                             href="admin-order-details.html?id=${order.id}"
                             class="order-id"
                         >
-                            #${order.id}
+                            #${escapeHtml(order.orderNumber || order.id)}
                         </a>
 
                     </td>
@@ -430,6 +420,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
                             <span>
                                 ${escapeHtml(
+                                    order.customerPhone ||
                                     order.phone ||
                                     "-"
                                 )}
@@ -632,9 +623,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
                     const matchesSearch =
 
-                        String(
-                            order.id || ""
-                        )
+                        `${order.orderNumber || ""} ${order.id || ""}`
+                            .toLowerCase()
                             .includes(search)
 
                         ||
@@ -648,7 +638,7 @@ document.addEventListener("DOMContentLoaded", function () {
                         ||
 
                         String(
-                            order.phone || ""
+                            order.customerPhone || order.phone || ""
                         )
                             .toLowerCase()
                             .includes(search)
@@ -828,7 +818,12 @@ document.addEventListener("DOMContentLoaded", function () {
                         ||
 
                         order.status ===
-                        "Shipped"
+                        "Ready"
+
+                        ||
+
+                        order.status ===
+                        "Out for Delivery"
 
                         ||
 
@@ -849,8 +844,7 @@ document.addEventListener("DOMContentLoaded", function () {
                             order.paymentStatus ===
                             "Paid"
                             &&
-                            order.status !==
-                            "Cancelled"
+                            !["Cancelled", "Rejected"].includes(order.status)
                         );
 
                     }

@@ -487,7 +487,7 @@
             "orderTotal"
         ).textContent =
             total.toFixed(2) +
-            " JD";
+            " JOD";
 
 
         document.getElementById(
@@ -529,10 +529,10 @@
           document.querySelector('.left-column')?.remove();const legacySummary=document.querySelector('.right-column');if(legacySummary)legacySummary.hidden=true;
         }
         document.getElementById('trackingProductCount').textContent=itemQuantity;
-        document.getElementById('trackingActualTotal').textContent=total.toFixed(2)+' JD';
+        document.getElementById('trackingActualTotal').textContent=total.toFixed(2)+' JOD';
         document.getElementById('trackingPayment').textContent=order.paymentMethod||'—';
         const productsRoot=document.getElementById('trackingProducts');productsRoot.replaceChildren();
-        for(const item of items){const row=document.createElement('article');row.className='tracking-product';const image=document.createElement('img');const raw=String(item.image||'');try{const u=new URL(raw,location.href);if(raw&&['http:','https:'].includes(u.protocol))image.src=u.href;}catch(_){}image.alt=item.name||item.productName||'Product';image.addEventListener('error',()=>image.hidden=true,{once:true});const info=document.createElement('div'),name=document.createElement('h3'),qty=document.createElement('p'),price=document.createElement('strong');name.textContent=item.name||item.productName||'Product';qty.textContent='Quantity: '+item.quantity;price.textContent=(Number(item.price)*Number(item.quantity)).toFixed(2)+' JD';info.append(name,qty);row.append(image,info,price);productsRoot.append(row);}
+        for(const item of items){const row=document.createElement('article');row.className='tracking-product';const image=document.createElement('img');const raw=String(item.image||'');try{const u=new URL(raw,location.href);if(raw&&['http:','https:'].includes(u.protocol))image.src=u.href;}catch(_){}image.alt=item.name||item.productName||'Product';image.addEventListener('error',()=>image.hidden=true,{once:true});const info=document.createElement('div'),name=document.createElement('h3'),qty=document.createElement('p'),price=document.createElement('strong');name.textContent=item.name||item.productName||'Product';qty.textContent='Quantity: '+item.quantity;price.textContent=(Number(item.price)*Number(item.quantity)).toFixed(2)+' JOD';info.append(name,qty);row.append(image,info,price);productsRoot.append(row);}
 
         // =========================
         // ESTIMATED DELIVERY

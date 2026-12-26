@@ -23,6 +23,7 @@ public sealed class ServiceAvailabilityController(AppDbContext db) : ControllerB
             .Where(s => s.ClientId == id && s.Status == "Active" && s.ArchivedAt == null &&
                 s.Provider.AppRole == EventBox.Web.Data.Entities.AppRoles.EventCoordinator &&
                 s.Provider.AccountApprovalStatus == "Approved" && s.Provider.AccountAccessStatus == "Active" &&
+                (s.Provider.ProviderProfile == null || s.Provider.ProviderProfile.ListingStatus != "Hidden") &&
                 s.Provider.DeletedAt == null && s.Provider.SubscriptionStatus == "Active" && s.Provider.SubscriptionExpiresAt > DateTime.UtcNow)
             .Select(s => new { s.ProviderId }).FirstOrDefaultAsync(ct);
         if (service == null) return NotFound();

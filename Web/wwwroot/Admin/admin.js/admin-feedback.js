@@ -35,11 +35,6 @@ document.addEventListener("DOMContentLoaded", function () {
             "feedbackModal"
         );
 
-    const deleteModal =
-        document.getElementById(
-            "deleteModal"
-        );
-
     const toast =
         document.getElementById(
             "toast"
@@ -55,131 +50,6 @@ document.addEventListener("DOMContentLoaded", function () {
         null;
 
 
-    let deletingFeedbackId =
-        null;
-
-
-    const defaultFeedback = [
-        {
-            id: 20001,
-
-            customerId: 5001,
-            customerName: "Sarah Ahmad",
-
-            type: "Suggestion",
-
-            subject: "Gift reminder improvements",
-
-            message:
-                "It would be useful if reminders could be sent earlier and allow me to choose how many days before the occasion.",
-
-            rating: 5,
-
-            status: "New",
-
-            adminResponse: "",
-
-            createdAt:
-                "2026-10-12T10:20:00"
-        },
-
-        {
-            id: 20002,
-
-            customerId: 5002,
-            customerName: "Omar Ali",
-
-            type: "Compliment",
-
-            subject: "Great booking experience",
-
-            message:
-                "The service booking process was simple and the provider information was very clear.",
-
-            rating: 5,
-
-            status: "Reviewed",
-
-            adminResponse:
-                "Thank you for sharing your experience.",
-
-            createdAt:
-                "2026-10-11T15:40:00"
-        },
-
-        {
-            id: 20003,
-
-            customerId: 5003,
-            customerName: "Lina Mohammad",
-
-            type: "Experience",
-
-            subject: "Search results",
-
-            message:
-                "Search works well, but I would like more filters for price and location.",
-
-            rating: 4,
-
-            status: "In Progress",
-
-            adminResponse:
-                "Sent to the product team for review.",
-
-            createdAt:
-                "2026-10-10T12:15:00"
-        },
-
-        {
-            id: 20004,
-
-            customerId: 5004,
-            customerName: "Noor Khaled",
-
-            type: "Issue",
-
-            subject: "Notification arrived late",
-
-            message:
-                "The booking reminder arrived after the time I expected.",
-
-            rating: 2,
-
-            status: "Resolved",
-
-            adminResponse:
-                "Notification timing was reviewed and the case was resolved.",
-
-            createdAt:
-                "2026-10-09T17:25:00"
-        },
-
-        {
-            id: 20005,
-
-            customerId: 5001,
-            customerName: "Sarah Ahmad",
-
-            type: "Suggestion",
-
-            subject: "Favorite providers",
-
-            message:
-                "Please add an option to save favorite providers so they are easier to find again.",
-
-            rating: 4,
-
-            status: "New",
-
-            adminResponse: "",
-
-            createdAt:
-                "2026-10-08T09:50:00"
-        }
-    ];
-
-
     function readFeedbackRows(key) {
 
         try {
@@ -192,46 +62,9 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
+    // Only what customers really sent, from the database.
     function getFeedback() {
-
-        const migrationKey = "eb.feedbackMigration.v1";
-        let feedback = readFeedbackRows("customerFeedback");
-
-        if (localStorage.getItem(migrationKey) !== "1") {
-            const legacy = readFeedbackRows("adminFeedback");
-            const byId = new Map();
-
-            feedback.forEach(item => {
-                const key = item?.id == null ? "row:" + JSON.stringify(item) : String(item.id);
-                byId.set(key, item);
-            });
-
-            legacy.forEach(item => {
-                const key = item?.id == null ? "row:" + JSON.stringify(item) : String(item.id);
-                if (!byId.has(key)) byId.set(key, {
-                    ...item,
-                    adminResponse: item.adminResponse || item.response || "",
-                    isDemo: item.isDemo === true || [20001, 20002, 20003, 20004, 20005].includes(Number(item.id))
-                });
-            });
-
-            if (!byId.size) {
-                defaultFeedback.forEach(item => byId.set(String(item.id), {...item, isDemo:true}));
-            }
-
-            feedback = [...byId.values()];
-            localStorage.setItem("customerFeedback", JSON.stringify(feedback));
-            localStorage.setItem("adminFeedback", JSON.stringify(feedback));
-            localStorage.setItem(migrationKey, "1");
-            return feedback;
-        }
-
-        if (!feedback.length && localStorage.getItem("customerFeedback") === null) {
-            feedback = readFeedbackRows("adminFeedback");
-        }
-
-        return feedback;
-
+        return readFeedbackRows("customerFeedback");
     }
 
 
@@ -239,18 +72,16 @@ document.addEventListener("DOMContentLoaded", function () {
         getFeedback();
 
 
+    // False when the server refused; the server's message is already shown and the page returns to the saved data.
     function saveFeedback() {
-
-        localStorage.setItem(
-            "customerFeedback",
-            JSON.stringify(
-                feedback
-            )
-        );
-
-        localStorage.setItem("adminFeedback", JSON.stringify(feedback));
-        localStorage.setItem("eb.feedbackMigration.v1", "1");
-
+        try {
+            localStorage.setItem("customerFeedback", JSON.stringify(feedback));
+        } catch (_) {
+            feedback = getFeedback();
+            return false;
+        }
+        feedback = getFeedback();
+        return true;
     }
 
 
@@ -321,7 +152,7 @@ document.addEventListener("DOMContentLoaded", function () {
                                 </h3>
 
                                 <p>
-                                    Feedback #${item.id}
+                                    Feedback #${escapeHtml(item.id)}
                                 </p>
 
                             </div>
@@ -407,20 +238,10 @@ document.addEventListener("DOMContentLoaded", function () {
                             <button
                                 type="button"
                                 class="action-btn view-btn"
-                                data-id="${item.id}"
+                                data-id="${escapeHtml(item.id)}"
                                 title="View Feedback"
                             >
                                 <i class="fa-solid fa-eye"></i>
-                            </button>
-
-
-                            <button
-                                type="button"
-                                class="action-btn delete-btn"
-                                data-id="${item.id}"
-                                title="Delete Feedback"
-                            >
-                                <i class="fa-solid fa-trash"></i>
                             </button>
 
                         </div>
@@ -457,33 +278,7 @@ document.addEventListener("DOMContentLoaded", function () {
                         function () {
 
                             openFeedbackModal(
-                                Number(
-                                    this.dataset.id
-                                )
-                            );
-
-                        }
-                    );
-
-                }
-            );
-
-
-        document
-            .querySelectorAll(
-                ".delete-btn"
-            )
-            .forEach(
-                function (button) {
-
-                    button.addEventListener(
-                        "click",
-                        function () {
-
-                            openDeleteModal(
-                                Number(
-                                    this.dataset.id
-                                )
+                                String(this.dataset.id)
                             );
 
                         }
@@ -502,13 +297,9 @@ document.addEventListener("DOMContentLoaded", function () {
                 function (feedbackItem) {
 
                     return (
-                        Number(
-                            feedbackItem.id
-                        )
+                        String(feedbackItem.id)
                         ===
-                        Number(
-                            id
-                        )
+                        String(id)
                     );
 
                 }
@@ -689,8 +480,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
 
-        saveFeedback();
-
+        if (!saveFeedback()) return;
 
         closeFeedbackModal();
 
@@ -702,75 +492,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
         showToast(
             "Feedback updated successfully."
-        );
-
-    }
-
-
-    function openDeleteModal(id) {
-
-        deletingFeedbackId =
-            id;
-
-
-        deleteModal.classList.add(
-            "show"
-        );
-
-    }
-
-
-    function closeDeleteModal() {
-
-        deletingFeedbackId =
-            null;
-
-
-        deleteModal.classList.remove(
-            "show"
-        );
-
-    }
-
-
-    function confirmDelete() {
-
-        if (
-            deletingFeedbackId ===
-            null
-        ) {
-
-            return;
-
-        }
-
-
-        feedback =
-            feedback.filter(
-                function (item) {
-
-                    return (
-                        String(item.id) !==
-                        String(deletingFeedbackId)
-                    );
-
-                }
-            );
-
-
-        saveFeedback();
-
-
-        closeDeleteModal();
-
-
-        updateStatistics();
-
-        filterFeedback();
-
-
-        showToast(
-            "Feedback deleted successfully."
         );
 
     }
@@ -1257,22 +978,6 @@ document.addEventListener("DOMContentLoaded", function () {
     );
 
 
-    document.getElementById(
-        "cancelDeleteBtn"
-    ).addEventListener(
-        "click",
-        closeDeleteModal
-    );
-
-
-    document.getElementById(
-        "confirmDeleteBtn"
-    ).addEventListener(
-        "click",
-        confirmDelete
-    );
-
-
     feedbackModal.addEventListener(
         "click",
         function (event) {
@@ -1283,23 +988,6 @@ document.addEventListener("DOMContentLoaded", function () {
             ) {
 
                 closeFeedbackModal();
-
-            }
-
-        }
-    );
-
-
-    deleteModal.addEventListener(
-        "click",
-        function (event) {
-
-            if (
-                event.target ===
-                deleteModal
-            ) {
-
-                closeDeleteModal();
 
             }
 

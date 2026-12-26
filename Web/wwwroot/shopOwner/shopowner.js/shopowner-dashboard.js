@@ -35,7 +35,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const parsed = parseDate(value);
         return parsed ? parsed.toLocaleDateString('en-GB', {day:'2-digit', month:'short', year:'numeric'}) : '—';
     };
-    const money = value => `${number(value).toFixed(2)} JD`;
+    const money = value => `${number(value).toFixed(2)} JOD`;
 
     function renderRecentOrders() {
         const query = (search?.value || '').trim().toLowerCase();
@@ -149,7 +149,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const grid = [0, 1, 2, 3, 4].map(index => {
             const y = top + index * plotHeight / 4;
             const amount = maxAxis * (1 - index / 4);
-            return `<line class="revenue-grid-line" x1="${left}" y1="${y}" x2="${width - right}" y2="${y}"/><text class="revenue-axis-label" x="1" y="${y + 3}">${amount.toFixed(0)} JD</text>`;
+            return `<line class="revenue-grid-line" x1="${left}" y1="${y}" x2="${width - right}" y2="${y}"/><text class="revenue-axis-label" x="1" y="${y + 3}">${amount.toFixed(0)} JOD</text>`;
         }).join('');
         const step = buckets.length > 1 ? plotWidth / (buckets.length - 1) : 0;
         const points = buckets.map((bucket, index) => ({

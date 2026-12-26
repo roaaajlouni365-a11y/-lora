@@ -1,4 +1,6 @@
 document.addEventListener("DOMContentLoaded", function () {
+    // User-supplied text is shown as text, never as markup.
+    const safeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 
     const productContainer =
         document.getElementById("productContainer");
@@ -85,7 +87,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function formatMoney(value) {
 
-        return `JD ${Number(
+        return `JOD ${Number(
             value || 0
         ).toFixed(2)}`;
 
@@ -875,7 +877,7 @@ document.addEventListener("DOMContentLoaded", function () {
                         </td>
 
                         <td>
-                            ${order.customerName || "-"}
+                            ${safeHtml(order.customerName || "-")}
                         </td>
 
                         <td>

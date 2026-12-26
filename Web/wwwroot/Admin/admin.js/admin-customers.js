@@ -153,7 +153,10 @@ document.addEventListener("DOMContentLoaded", function () {
     ];
 
 
-    function getCustomers() { return EventBoxMarketplace.customers(); }
+    function getCustomers() {
+        const monthAgo = Date.now() - 30 * 864e5;
+        return EventBoxMarketplace.customers().map(customer => ({ ...customer, type: Date.parse(customer.joinedAt) > monthAgo ? "New" : customer.type }));
+    }
 
 
     let customers =
@@ -174,7 +177,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function formatMoney(value) {
 
-        return `JD ${Number(
+        return `JOD ${Number(
             value || 0
         ).toFixed(2)}`;
 
@@ -190,7 +193,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const date =
             new Date(
-                `${value}T00:00:00`
+                String(value).length > 10 ? value : `${value}T00:00:00`
             );
 
 

@@ -200,3 +200,13 @@ html.elora-midnight:not(.eb-dark):is(#elora-dark-scope,html):is(#elora-dark-scop
 html.elora-midnight:not(.eb-dark):is(#elora-dark-scope,html):is(#elora-dark-scope,html):is(#elora-dark-scope,html):is(#elora-dark-scope,html):is(#elora-dark-scope,html) body#elora-home-scroll {
   background: #fbf6ee !important;
 }
+
+/* Count badges: white numbers on burgundy in the account menu and the account sidebar. */
+html.elora-midnight:is(#elora-dark-scope,html):is(#elora-dark-scope,html):is(#elora-dark-scope,html):is(#elora-dark-scope,html):is(#elora-dark-scope,html) body {
+  & .el-account-shortcut :is(.el-badge,#customerNotificationBadge),
+  & .account-sidebar nav a .account-nav-count {
+    background: #700b12 !important;
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+  }
+}

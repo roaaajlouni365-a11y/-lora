@@ -35,6 +35,17 @@ public sealed class PaymentsApiController(AccountService accounts, SyncService s
         return Ok(new { ok = result.Ok, message = result.Message, url = result.Url });
     }
 
+    /// <summary>Changes an unpaid card order to Cash on Delivery, after a failed or cancelled card payment.</summary>
+    [HttpPost("pay-on-delivery")]
+    public async Task<IActionResult> PayOnDelivery([FromBody] CheckoutRequest request)
+    {
+        var user = await CurrentUserAsync();
+        if (user == null) return Ok(new { ok = false, message = "Please sign in to pay for your order." });
+        if (string.IsNullOrWhiteSpace(request.OrderId)) return Ok(new { ok = false, message = "Order not found." });
+        var result = await payments.SwitchToCashAsync(user, request.OrderId);
+        return Ok(new { ok = result.Ok, message = result.Message });
+    }
+
     /// <summary>Stripe sends the customer back here; the session is verified with Stripe before anything is recorded.</summary>
     [HttpGet("return")]
     public async Task<IActionResult> Return([FromQuery(Name = "session_id")] string? sessionId)

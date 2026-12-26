@@ -13,7 +13,7 @@ document.addEventListener("DOMContentLoaded", function () {
     let current = null;
     let generating=false;
 
-    const locale=localStorage.getItem("eb-lang")==="ar"?"ar-JO":"en-JO"; const tr=(en,ar)=>locale==="ar-JO"?ar:en; const money = n => new Intl.NumberFormat(locale,{style:"currency",currency:"JOD",maximumFractionDigits:2}).format(Number(n));
+    const locale=localStorage.getItem("eb-lang")==="ar"?"ar-JO":"en-JO"; const tr=(en,ar)=>locale==="ar-JO"?ar:en; const money = n => Number(n).toFixed(2) + " JOD";
     const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
     const FALLBACK_IMG = { Gifts: "gifts", Flowers: "flowers", Cakes: "cakes" };
     /* Display names only: canonical values (sent back to the server) stay English. Custom values are shown as typed. */
@@ -55,7 +55,7 @@ document.addEventListener("DOMContentLoaded", function () {
         img.onerror = () => { img.onerror = null; img.src = `../../Share/${FALLBACK_IMG[r.category] || "gifts"}.png`; };
         media.appendChild(img);
         if (r.bestMatch) media.appendChild(el("span", "best-badge", tr("Best Match", "أفضل تطابق")));
-        if (r.matchLabel) {
+        else if (r.matchLabel) {
             const score = el("span", "score-badge");
             score.innerHTML = `<strong></strong>`;
             score.querySelector("strong").textContent = r.matchLabel;

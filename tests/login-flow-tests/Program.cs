@@ -170,6 +170,38 @@ try {
         }
         foreach(var path in new[]{"/Admin/api/support","/Admin/api/ai/health"}){var response=await anonymous.GetAsync(path);Check((int)response.StatusCode is 401 or 403,"anonymous admin API denied "+path);}
     }
+    if (args.Contains("--password-only")) {
+        const string changed="ChangedLogin456!";
+        async Task<(HttpStatusCode Status,JsonObject? Body)> Change(HttpClient client,string prefix,string role,string current,string next,bool csrf=true){
+            if(fixtureCookies[client].GetCookies(client.BaseAddress!)["XSRF-TOKEN-"+role]==null)await client.GetAsync("/"+prefix+"/api/account/csrf");
+            using var request=new HttpRequestMessage(HttpMethod.Post,"/"+prefix+"/api/account/change-password"){Content=JsonContent.Create(new{currentPassword=current,newPassword=next})};
+            if(csrf)request.Headers.Add("X-XSRF-TOKEN",Uri.UnescapeDataString(fixtureCookies[client].GetCookies(client.BaseAddress!)["XSRF-TOKEN-"+role]!.Value));
+            var response=await client.SendAsync(request);var text=await response.Content.ReadAsStringAsync();
+            return(response.StatusCode,text.StartsWith("{")?JsonNode.Parse(text)!.AsObject():null);
+        }
+        async Task<bool> Authenticated(HttpClient client,string prefix)=>(await client.GetFromJsonAsync<JsonObject>("/"+prefix+"/api/state"))?["authenticated"]?.GetValue<bool>()==true;
+        static bool Ok(JsonObject? body)=>body?["ok"]?.GetValue<bool>()==true;
+        // One role per run (--role=shop), because the account endpoints allow 20 requests a minute.
+        var only=args.FirstOrDefault(a=>a.StartsWith("--role="))?[7..]??"login-test";
+        using(var anonymous=Client())Check((await Change(anonymous,"Customer","Customer",password,changed)).Status==HttpStatusCode.Unauthorized,"signed-out visitor cannot change a password");
+        foreach(var (id,prefix,role) in new[]{("login-test","Customer","Customer"),("shop","shopOwner","ShopOwner"),("coordinator","EventCoordinator","EventCoordinator"),("admin","Admin","Admin")}){
+            if(id!=only)continue;
+            var area=role=="Admin"?"Admin":"Customer";using var first=Client();using var second=Client();
+            Check(Ok((await SignIn(first,id,area:area,remember:true)).Body)&&Ok((await SignIn(second,id,area:area)).Body),"two sessions sign in "+id);
+            Check((await Change(first,prefix,role,password,changed,csrf:false)).Status==HttpStatusCode.BadRequest,"missing antiforgery token rejected "+id);
+            Check(!Ok((await Change(first,prefix,role,"WrongPassword123!",changed)).Body),"wrong current password rejected "+id);
+            Check(!Ok((await Change(first,prefix,role,password,"short1A")).Body),"weak password rejected "+id);
+            Check(await Authenticated(second,prefix),"rejected attempts change nothing "+id);
+            Check(Ok((await Change(first,prefix,role,password,changed)).Body),"password changed "+id);
+            Check(await Authenticated(first,prefix),"current session stays signed in "+id);
+            Check(!await Authenticated(second,prefix),"other session signed out "+id);
+            using var again=Client();
+            Check(!Ok((await SignIn(again,id,area:area)).Body)&&Ok((await SignIn(again,id,changed,area)).Body),"only the new password signs in "+id);
+        }
+        Console.WriteLine($"RESULT {passes} passed, {failures} failed");
+        if(failures>0)Environment.ExitCode=1;
+        return;
+    }
     if (args.Contains("--gallery-only") || args.Contains("--gallery-ui")) {
         var fixtureShop = await db.Users.Include(u=>u.ProviderProfile).SingleAsync(u=>u.Id=="shop");
         fixtureShop.ProviderProfile!.BusinessCategory="Gifts";

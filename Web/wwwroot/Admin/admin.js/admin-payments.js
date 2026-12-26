@@ -64,7 +64,8 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    function buildPayments(){return EventBoxMarketplace.payments();}
+    // All totals on this page are in JOD, also when the card was charged in another currency.
+    function buildPayments(){return EventBoxMarketplace.payments().map(p=>({...p,amount:p.amountJod}));}
 
 
     function calculateOrderTotal(order) {
@@ -869,7 +870,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function formatMoney(value) {
 
-        return `JD ${Number(
+        return `JOD ${Number(
             value || 0
         ).toFixed(2)}`;
 

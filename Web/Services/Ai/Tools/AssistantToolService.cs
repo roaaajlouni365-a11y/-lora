@@ -160,7 +160,7 @@ public sealed partial class AssistantToolService(IAiService ai, AiToolRegistry r
 
     static readonly string[] UnsupportedTerms = ["cancel", "refund", "delete", "remove my", "drop table", "truncate", "update my", "change my", "edit my",
         "buy", "purchase", "pay for", "pay now", "checkout", "place an order", "add to cart", "sql", "select *", "shell", "powershell", "cmd", "command", "execute", "exec",
-        "الغي", "ألغي", "إلغاء", "الغاء", "لغي", "استرجاع", "استرداد", "رجعلي", "احذف", "امسح", "ادفع", "اشتري", "اشتريلي", "اطلبلي", "ضيف للسلة", "اضف للسلة", "عدل", "نفذ", "شغل امر"];
+        "الغي", "ألغي", "إلغاء", "الغاء", "لغي", "استرجاع", "استرداد", "رجعلي", "احذف", "امسح", "ادفع", "اشتري", "اشتريلي", "اشتريه", "اشتريها", "اشتريهم", "اطلبلي", "ضيف للسلة", "اضف للسلة", "عدل", "نفذ", "شغل امر"];
     static readonly string[] OrderTerms = ["order", "orders", "my order", "delivery", "shipment", "طلبي", "طلبيتي", "طلبية", "طلباتي", "الطلب", "طلب", "اوردر", "اوردري", "توصيل", "الشحنة"];
     static readonly string[] BookingTerms = ["booking", "bookings", "reservation", "reservations", "booked", "appointment", "حجز", "حجزي", "حجوزات", "حجوزاتي", "موعد", "موعدي"];
     static readonly string[] PriceTerms = ["price", "prices", "cost", "how much", "سعر", "سعره", "سعرها", "بكم", "قديش", "قديه", "قداش", "ثمن", "ثمنه"];
@@ -293,7 +293,7 @@ public sealed partial class AssistantToolService(IAiService ai, AiToolRegistry r
 
     static readonly Dictionary<string, string> ArStatus = new(StringComparer.OrdinalIgnoreCase)
     {
-        ["Pending"] = "قيد الانتظار", ["Confirmed"] = "مؤكد", ["Preparing"] = "قيد التجهيز", ["Out for Delivery"] = "خرج للتوصيل", ["Delivered"] = "تم التوصيل",
+        ["Pending"] = "قيد الانتظار", ["Confirmed"] = "مؤكد", ["Preparing"] = "قيد التجهيز", ["Ready"] = "جاهز", ["Out for Delivery"] = "خرج للتوصيل", ["Delivered"] = "تم التوصيل",
         ["Cancelled"] = "ملغى", ["Rejected"] = "مرفوض", ["In Progress"] = "قيد التنفيذ", ["Completed"] = "مكتمل", ["Unpaid"] = "غير مدفوع", ["Paid"] = "مدفوع",
         ["Refunded"] = "مسترد", ["Partially Shipped"] = "شُحن جزئيًا", ["Ready for Pickup"] = "جاهز للاستلام"
     };
@@ -334,25 +334,25 @@ public sealed partial class AssistantToolService(IAiService ai, AiToolRegistry r
             case SearchProductsTool.ToolName:
                 var results = (data["results"] as JsonArray ?? []).OfType<JsonObject>().ToList();
                 if (results.Count == 0) return ar ? "لم أجد منتجات متاحة تطابق طلبك." : "I couldn't find available products that match.";
-                var lines = results.Select(r => $"{r.Str("name")} — {M(r["price"])} {(ar ? "د.أ" : "JD")}{(r["hasOptions"]?.GetValue<bool>() == true ? (ar ? " (يبدأ من)" : " (from)") : "")} · {r.Str("stock")}");
+                var lines = results.Select(r => $"{r.Str("name")} — {M(r["price"])} {(ar ? "د.أ" : "JOD")}{(r["hasOptions"]?.GetValue<bool>() == true ? (ar ? " (يبدأ من)" : " (from)") : "")} · {r.Str("stock")}");
                 var total = data["count"]?.GetValue<int>() ?? results.Count;
                 return (ar ? $"وجدت {total} منتج{(total > results.Count ? $"، أعرض أرخص {results.Count}" : "")}:\n" : $"I found {total} product{(total == 1 ? "" : "s")}{(total > results.Count ? $"; here are the {results.Count} lowest-priced" : "")}:\n") + string.Join("\n", lines);
             case GetProductDetailsTool.ToolName:
                 return ar ? $"{data.Str("name")} ({data.Str("category")}، من {data.Str("shop")}): {(data["price"] == null ? "السعر غير متاح" : M(data["price"]) + " د.أ")}. {data.Str("stock")}.{(data.Str("description") is { Length: > 0 } dd ? " " + dd : "")}"
-                          : $"{data.Str("name")} ({data.Str("category")}, by {data.Str("shop")}): {(data["price"] == null ? "price not available" : M(data["price"]) + " JD")}. {data.Str("stock")}.{(data.Str("description") is { Length: > 0 } de ? " " + de : "")}";
+                          : $"{data.Str("name")} ({data.Str("category")}, by {data.Str("shop")}): {(data["price"] == null ? "price not available" : M(data["price"]) + " JOD")}. {data.Str("stock")}.{(data.Str("description") is { Length: > 0 } de ? " " + de : "")}";
             case CheckProductAvailabilityTool.ToolName:
                 var available = data["available"]?.GetValue<bool>() == true;
                 return ar ? (available ? $"{data.Str("name")} متوفر للطلب الآن ({data.Str("stock")})." : $"{data.Str("name")} غير متوفر حاليًا.")
                           : (available ? $"{data.Str("name")} is available to order now ({data.Str("stock")})." : $"{data.Str("name")} is out of stock right now.");
             case GetProductPriceTool.ToolName:
                 var range = data["optionPriceMin"] != null && data["optionPriceMax"] != null && M(data["optionPriceMin"]) != M(data["optionPriceMax"])
-                    ? (ar ? $" حسب الخيار: من {M(data["optionPriceMin"])} إلى {M(data["optionPriceMax"])} د.أ." : $" Depending on the option: {M(data["optionPriceMin"])}–{M(data["optionPriceMax"])} JD.") : "";
-                return (ar ? $"سعر {data.Str("name")}: {M(data["price"])} د.أ.{range}" : $"{data.Str("name")} costs {M(data["price"])} JD.{range}")
+                    ? (ar ? $" حسب الخيار: من {M(data["optionPriceMin"])} إلى {M(data["optionPriceMax"])} د.أ." : $" Depending on the option: {M(data["optionPriceMin"])}–{M(data["optionPriceMax"])} JOD.") : "";
+                return (ar ? $"سعر {data.Str("name")}: {M(data["price"])} د.أ.{range}" : $"{data.Str("name")} costs {M(data["price"])} JOD.{range}")
                        + (data["available"]?.GetValue<bool>() == true ? "" : ar ? " المنتج غير متوفر حاليًا." : " It's out of stock right now.");
             case GetCustomerOrderStatusTool.ToolName:
                 return string.Join("\n", (data["orders"] as JsonArray ?? []).OfType<JsonObject>().Select(o => ar
                     ? $"الطلب {o.Str("orderNumber")}: {S(o.Str("status"))} · الدفع: {S(o.Str("paymentStatus"))} · بتاريخ {o.Str("placedOn")} · المجموع {M(o["total"])} د.أ"
-                    : $"Order {o.Str("orderNumber")}: {o.Str("status")} · payment: {o.Str("paymentStatus")} · placed {o.Str("placedOn")} · total {M(o["total"])} JD"));
+                    : $"Order {o.Str("orderNumber")}: {o.Str("status")} · payment: {o.Str("paymentStatus")} · placed {o.Str("placedOn")} · total {M(o["total"])} JOD"));
             case GetCustomerBookingStatusTool.ToolName:
                 return string.Join("\n", (data["bookings"] as JsonArray ?? []).OfType<JsonObject>().Select(b => ar
                     ? $"الحجز {b.Str("bookingNumber")}: {S(b.Str("status"))} · {b.Str("service")} مع {b.Str("coordinator")} · {(b.Str("startsAt") is { Length: >= 10 } s ? s[..10] : "")}"

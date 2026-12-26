@@ -166,7 +166,7 @@ document.addEventListener("DOMContentLoaded", function () {
         } else {
 
             servicePrice.textContent =
-                `JD ${Number(
+                `JOD ${Number(
                     service.price || 0
                 ).toFixed(2)}`;
 

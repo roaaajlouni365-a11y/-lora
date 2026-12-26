@@ -1,4 +1,6 @@
 document.addEventListener("DOMContentLoaded", function () {
+    // User-supplied text is shown as text, never as markup.
+    const safeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 
     const feedbackList =
         document.getElementById("feedbackList");
@@ -353,11 +355,11 @@ document.addEventListener("DOMContentLoaded", function () {
                         <div class="feedback-main">
 
                             <h3>
-                                ${item.customerName}
+                                ${safeHtml(item.customerName)}
                             </h3>
 
                             <p>
-                                ${item.message}
+                                ${safeHtml(item.message)}
                             </p>
 
                             <div class="feedback-meta">
@@ -432,9 +434,7 @@ document.addEventListener("DOMContentLoaded", function () {
                         function () {
 
                             openFeedback(
-                                Number(
-                                    this.dataset.id
-                                )
+                                this.dataset.id
                             );
 
                         }
@@ -453,8 +453,8 @@ document.addEventListener("DOMContentLoaded", function () {
                 function (feedbackItem) {
 
                     return (
-                        Number(feedbackItem.id) ===
-                        Number(id)
+                        String(feedbackItem.id) ===
+                        String(id)
                     );
 
                 }
@@ -754,10 +754,8 @@ document.addEventListener("DOMContentLoaded", function () {
                         function (item) {
 
                             return (
-                                Number(item.id) ===
-                                Number(
-                                    selectedFeedbackId
-                                )
+                                String(item.id) ===
+                                String(selectedFeedbackId)
                             );
 
                         }

@@ -1,4 +1,6 @@
 document.addEventListener("DOMContentLoaded", function () {
+    // User-supplied text is shown as text, never as markup.
+    const safeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 
     const orderNumber =
         document.getElementById("orderNumber");
@@ -180,8 +182,8 @@ document.addEventListener("DOMContentLoaded", function () {
                     item.image
                         ? `
                             <img
-                                src="${item.image}"
-                                alt="${item.name}"
+                                src="${safeHtml(item.image)}"
+                                alt="${safeHtml(item.name)}"
                             >
                         `
                         : `
@@ -201,7 +203,7 @@ document.addEventListener("DOMContentLoaded", function () {
                         <div class="item-info">
 
                             <h4>
-                                ${item.name}
+                                ${safeHtml(item.name)}
                             </h4>
 
                             <p>
@@ -210,11 +212,13 @@ document.addEventListener("DOMContentLoaded", function () {
                             </p>
 
                             <p>
-                                JD ${Number(
+                                JOD ${Number(
                                     item.price
                                 ).toFixed(2)}
                                 each
                             </p>
+
+                            ${item.options?.giftMessage ? `<p>Gift message: ${safeHtml(item.options.giftMessage)}</p>` : ''}
 
                         </div>
 
@@ -223,7 +227,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
                     <div class="item-price">
 
-                        JD ${(
+                        JOD ${(
                             Number(item.price) *
                             Number(item.quantity)
                         ).toFixed(2)}
@@ -252,7 +256,7 @@ document.addEventListener("DOMContentLoaded", function () {
     function displayOrder(order) {
 
         orderNumber.textContent =
-            `#${order.id}`;
+            `#${order.orderNumber}`;
 
 
         orderDate.textContent =
@@ -284,15 +288,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
         subtotal.textContent =
-            `JD ${orderSubtotal.toFixed(2)}`;
+            `JOD ${orderSubtotal.toFixed(2)}`;
 
 
         deliveryFee.textContent =
-            `JD ${delivery.toFixed(2)}`;
+            `JOD ${delivery.toFixed(2)}`;
 
 
         orderTotal.textContent =
-            `JD ${(orderSubtotal + delivery).toFixed(2)}`;
+            `JOD ${(orderSubtotal + delivery).toFixed(2)}`;
 
 
         customerName.textContent =

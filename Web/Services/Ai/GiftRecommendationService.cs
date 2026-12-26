@@ -71,7 +71,7 @@ public sealed class GiftRecommendationService(AppDbContext db, IAiService ai, Ai
             var other = Clean(input.OccasionOther, 40);
             occasion = other.Length >= 2 ? other : throw new GiftRecommendationException(T("Please describe the occasion.", "يرجى وصف المناسبة."));
         }
-        if (input.Budget is not { } budget || budget < 1 || budget > 5000) throw new GiftRecommendationException(T("Enter a budget between 1 and 5000 JD.", "أدخل ميزانية بين 1 و5000 دينار."));
+        if (input.Budget is not { } budget || budget < 1 || budget > 5000) throw new GiftRecommendationException(T("Enter a budget between 1 and 5000 JOD.", "أدخل ميزانية بين 1 و5000 دينار."));
         var age = input.RecipientAge;
         if (age is < 1 or > 110) throw new GiftRecommendationException(T("Enter an age from 1 to 110, or leave it blank.", "أدخل عمرًا من 1 إلى 110، أو اترك الحقل فارغًا."));
         var ageGroup = input.AgeGroup ?? "Not Sure";
@@ -336,7 +336,7 @@ public sealed class GiftRecommendationService(AppDbContext db, IAiService ai, Ai
         {
             var anyProducts = await Eligible().AnyAsync(ct);
             summary = anyProducts
-                ? $"We couldn't find an available gift within {prefs.Budget:0.##} JD. Try a higher budget or other categories."
+                ? $"We couldn't find an available gift within {prefs.Budget:0.##} JOD. Try a higher budget or other categories."
                 : "There are no gifts available in the shop right now. Please check back soon.";
             return await SaveAsync(customer, prefs, "Database", null, summary, [], [], 0, "No AI recommendation was generated because there were no eligible catalogue matches.", watch, ct);
         }
@@ -367,7 +367,7 @@ public sealed class GiftRecommendationService(AppDbContext db, IAiService ai, Ai
                 _ => "The AI answer could not be verified. These suggestions are matched by our catalogue filters, not by AI."
             };
             picks = candidates.Take(MaxPicks).Select((c, i) => new Pick(i, 0, RuleReason(c, prefs), RuleMatches(c, prefs))).ToList();
-            summary = $"{picks.Count} available gift{(picks.Count == 1 ? "" : "s")} within {prefs.Budget:0.##} JD that match your filters.";
+            summary = $"{picks.Count} available gift{(picks.Count == 1 ? "" : "s")} within {prefs.Budget:0.##} JOD that match your filters.";
         }
 
         if (source == "AI" && picks.Count < Math.Min(MinPicks, candidates.Count))
@@ -381,8 +381,8 @@ public sealed class GiftRecommendationService(AppDbContext db, IAiService ai, Ai
     {
         var hits = p.Interests.Where(i => Words($"{c.Name} {c.Description} {string.Join(' ', c.Tags)}").Overlaps(Words(i))).ToList();
         return hits.Count > 0
-            ? $"Mentions {string.Join(", ", hits)}, and it is in stock within your {p.Budget:0.##} JD budget."
-            : $"An available {c.Category.ToLowerInvariant()} gift within your {p.Budget:0.##} JD budget.";
+            ? $"Mentions {string.Join(", ", hits)}, and it is in stock within your {p.Budget:0.##} JOD budget."
+            : $"An available {c.Category.ToLowerInvariant()} gift within your {p.Budget:0.##} JOD budget.";
     }
 
     static List<string> RuleMatches(Candidate c, GiftPreferences p)

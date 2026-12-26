@@ -33,6 +33,8 @@ document.addEventListener('DOMContentLoaded', () => {
   let data = [];
   if(!document.querySelector('link[href*="customer-directory-layout.css"]')){const style=document.createElement('link');style.rel='stylesheet';style.href='/Customer/customer.css/customer-directory-layout.css?v=2';document.head.append(style);}
   const heading=document.getElementById('directoryTitle');if(heading)heading.textContent=type?directoryName:localStorage.getItem('eb-lang')==='ar'?'اختاري منسّق مناسبتك':'Find your event coordinator';
+  if(type==='Photographer'){document.title='Élora | '+directoryName;search.placeholder=directoryAr?'ابحثي عن مصوّر أو خدمة أو مدينة':'Search photographers, services, or city';search.setAttribute('aria-label',directoryAr?'ابحثي عن مصوّر':'Search photographers');}
+  if(type==='ActivityProvider'){document.title='Élora | '+directoryName;search.placeholder=directoryAr?'ابحثي عن مقدّم نشاط أو خدمة أو مدينة':'Search activity providers, services, or city';search.setAttribute('aria-label',directoryAr?'ابحثي عن مقدّم نشاط':'Search activity providers');}
   const viewKey='elora.coordinator-directory.view';
   const ar=localStorage.getItem('eb-lang')==='ar';
   const switcher=document.createElement('div');switcher.className='directory-view-switch';switcher.setAttribute('role','group');switcher.setAttribute('aria-label',ar?'طريقة العرض':'Display layout');
@@ -79,7 +81,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const activeFilters = Number(Boolean(city.value)) + Number(Boolean(specialty.value)) + Number(Boolean(query));
     filterCount.textContent = String(activeFilters);
     filterCount.hidden = activeFilters === 0;
-    resultCount.textContent = type ? rows.length+' '+directoryName : `${rows.length} ${rows.length === 1 ? 'coordinator' : 'coordinators'}`;
+    resultCount.textContent = type&&!directoryAr&&rows.length===1 ? '1 '+directoryName.slice(0,-1) : type ? rows.length+' '+directoryName : `${rows.length} ${rows.length === 1 ? 'coordinator' : 'coordinators'}`;
 
     if (!rows.length) {
       host.innerHTML = '<section class="directory-empty"><span class="directory-empty-icon"><i class="fa-regular fa-calendar-xmark" aria-hidden="true"></i></span><h2>No coordinators found</h2><p>Try another name, city, or specialty, or clear your filters.</p><button class="clear-empty-filters" type="button">Clear filters</button></section>';
@@ -100,7 +102,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="coordinator-card-content">
           <div class="coordinator-card-heading"><img class="coordinator-avatar" src="${esc(safeImage(person.image))}" alt="" data-directory-image><div class="coordinator-card-name"><h2>${esc(person.businessName)}</h2><p>${esc(person.specialtyName)}</p></div></div>
           <div class="coordinator-card-meta"><span><i class="fa-solid fa-location-dot" aria-hidden="true"></i>${esc(person.city || 'Jordan')}</span><span><i class="fa-regular fa-calendar-check" aria-hidden="true"></i>${person.services.length} ${person.services.length === 1 ? 'service' : 'services'}</span></div>
-          <p class="coordinator-card-description">${esc(person.description || 'Personal event planning and coordination, tailored to your celebration.')}</p>
+          <p class="coordinator-card-description">${esc(person.description || (person.providerSubtype==='Photographer' ? (directoryAr?'تصوير لمناسبتك.':'Photography for your celebration.') : person.providerSubtype==='ActivityProvider' ? (directoryAr?'أنشطة وورش لمناسبتك.':'Activities and workshops for your celebration.') : 'Personal event planning and coordination, tailored to your celebration.'))}</p>
           <div class="coordinator-service-tags">${serviceTags}</div>
           <footer class="coordinator-card-footer"><strong>Discuss your event</strong><a class="btn small" href="${profileUrl}">View profile <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></footer>
         </div>

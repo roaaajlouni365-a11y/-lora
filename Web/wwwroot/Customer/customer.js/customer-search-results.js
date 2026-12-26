@@ -325,7 +325,7 @@ document.addEventListener(
                         name:
                             product.name ||
                             product.productName ||
-                            "Event Box Product",
+                            "Élora Product",
 
                         category:
                             product.category ||
@@ -341,7 +341,7 @@ document.addEventListener(
 
                         description:
                             product.description ||
-                            "Available from an Event Box provider.",
+                            "Available from an Élora provider.",
 
                         image:
                             product.image ||
@@ -751,7 +751,7 @@ document.addEventListener(
                         Number(
                             product.price
                         ).toFixed(2) +
-                        " JD";
+                        " JOD";
 
 
                     const link =
@@ -1101,9 +1101,9 @@ document.addEventListener(
 
 
                     link.href =
-                        "customer-provider-details.html?id=" +
+                        "customer-categories.html?shop=" +
                         encodeURIComponent(
-                            provider.id
+                            provider.name
                         );
 
 
@@ -1176,7 +1176,7 @@ document.addEventListener(
                 document.getElementById(
                     "resultsTitle"
                 ).textContent =
-                    "Explore Event Box";
+                    "Explore Élora";
 
 
                 document.getElementById(

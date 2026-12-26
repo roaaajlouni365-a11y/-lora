@@ -176,7 +176,7 @@ a.recent-item:hover { background: #fff9fa; }
 .dashboard-topbar .header-actions > .btn { min-height: 42px; display: inline-flex; align-items: center; gap: 9px; white-space: nowrap; }
 .dashboard-topbar .header-actions .welcome { margin-left: 2px; }
 .dashboard-page { display: grid; gap: 20px; }
-.dashboard-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.dashboard-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .dashboard-stat { position: relative; display: flex; align-items: center; gap: 14px; min-width: 0; min-height: 126px; padding: 21px 20px; border: 1px solid var(--line); border-radius: 17px; background: #fff; box-shadow: var(--shadow); color: inherit; transition: transform .18s, box-shadow .18s, border-color .18s; }
 .dashboard-stat:hover { transform: translateY(-2px); border-color: #dfbdc5; box-shadow: 0 14px 30px rgba(112,11,18, .09); }
 .dashboard-stat-icon, .dashboard-row-icon { display: grid; flex: 0 0 46px; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: var(--rose-soft); color: var(--rose-dark); font-size: 17px; }
@@ -906,3 +906,8 @@ body[data-page="calendar"] .topbar>div:first-child>p,
 body[data-page="calendar"] #availability>.panel-head,
 body[data-page="calendar"] #availability .av-week .av-card-head p{display:none!important}
 body[data-page="calendar"] #availability .av-week .av-card-head{margin-top:0}
+
+/* Wide tables scroll inside their own box instead of widening the page on phones. */
+.coordinator-shell > .main { min-width: 0; }
+/* A long link in the customer's requirements wraps, so the action buttons stay in view. */
+#bookingRows td:nth-child(3) { min-width: 160px; overflow-wrap: anywhere; }

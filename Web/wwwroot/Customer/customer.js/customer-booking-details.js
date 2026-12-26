@@ -93,7 +93,7 @@ document.addEventListener("DOMContentLoaded", function () {
         if (!b) { content.hidden = true; notFound.hidden = false; return; }
         notFound.hidden = true;
 
-        const ar=localStorage.getItem('eb-lang')==='ar',t=(en,arabic)=>ar?arabic:en;
+        const ar=localStorage.getItem('eb-lang')==='ar',t=(en,arabic)=>window.EventBoxMarketplace.providerText(ar?arabic:en, b.coordinatorId ?? b.providerId);
         const service = (window.EventBoxMarketplace?.services?.(true) || []).find(s => String(s.id) === String(b.serviceId)) || null;
         const coordinator = (auth.users ? auth.users() : []).find(u => u.role === "EventCoordinator" &&
             [u.id, u.providerId].some(id => id != null && String(id) === String(b.coordinatorId ?? b.providerId))) || null;
@@ -102,22 +102,26 @@ document.addEventListener("DOMContentLoaded", function () {
         const end = b.endAt ? new Date(b.endAt) : null;
         const minutes = validDate(start) && validDate(end) ? Math.round((end - start) / 60000) : Number(b.durationMinutes) || 0;
         const s = key(b.status);
-        const price = b.price != null && b.price !== "" && Number(b.price) > 0 ? Number(b.price).toFixed(2) + " JD" : "Price to be agreed with coordinator";
+        const price = b.price != null && b.price !== "" && Number(b.price) > 0 ? Number(b.price).toFixed(2) + " JOD" : t('Price to be agreed with coordinator','السعر بالاتفاق مع المنسق');
         const image = safeImage(service?.image || service?.imageUrl || (Array.isArray(service?.images) ? service.images[0] : ""));
         const reviewed = (auth.read("reviews", []) || []).some(r => String(r.customerId) === String(customer.id) && String(r.bookingId || "") === String(b.id) && !r.isDemo);
+        // Saved automatically when nobody wrote a reason; it tells the reader nothing.
+        const written = reason => reason && reason !== 'Booking details updated';
         const quote=b.quote;
         const rescheduleUrl='customer-coordinator-details.html?id='+encodeURIComponent(coordinator?.providerId||b.providerId)+'&service='+encodeURIComponent(b.serviceId)+'&reschedule='+encodeURIComponent(b.id);
+        const offersSent = (Array.isArray(b.quoteHistory) ? b.quoteHistory : []).filter(h=>h.action==='SendQuote' && h.timestamp);
         const history = [
-            ...(Array.isArray(b.statusHistory) ? b.statusHistory : []),
-            ...(Array.isArray(b.quoteHistory) ? b.quoteHistory.filter(h=>h.action==='SendQuote' && h.timestamp).map(h=>({
+            // An offer is saved in both lists; show it once, as in Request history.
+            ...(Array.isArray(b.statusHistory) ? b.statusHistory : []).filter(h=>h.status!=='Pending' || !h.reason || !offersSent.some(q=>Math.abs(Date.parse(q.timestamp)-Date.parse(h.timestamp))<2000)),
+            ...offersSent.map(h=>({
                 ...h, label:t('Price offer sent','تم إرسال عرض السعر')
-            })) : [])
+            }))
         ].sort((a,b)=>Date.parse(a.timestamp)-Date.parse(b.timestamp));
         const statusLabel = value => ({
             Pending:t('Pending','قيد الانتظار'), Confirmed:t('Confirmed','مؤكد'),
             'In Progress':t('In Progress','قيد التنفيذ'), Completed:t('Completed','مكتمل'),
             Rejected:t('Rejected','مرفوض'), Cancelled:t('Cancelled','ملغى'),
-            Offered:t('Offered','عرض مرسل'), Accepted:t('Accepted','مقبول'), Declined:t('Declined','مرفوض')
+            Offered:t('Offered','عرض مرسل'), Accepted:t('Accepted','مقبول'), Declined:t('Declined','مرفوض'), Closed:t('Closed','مغلق')
         })[value] || value;
         const row = (label,value,icon) => `<div class="booking-info-row"><i class="${icon}" aria-hidden="true"></i><span>${label}</span><strong>${value}</strong></div>`;
         const offered = quote?.status === 'Offered' && b.status === 'Pending';
@@ -149,7 +153,7 @@ document.addEventListener("DOMContentLoaded", function () {
                   <div class="request-history-entry">
                     <div class="request-history-title"><h2>${esc(h.title)}</h2>${i===entries.length-1?`<span class="booking-heading-status">${esc(statusLabel(b.status))}</span>`:''}</div>
                     <time>${esc(fmtStamp(h.timestamp))}</time>
-                    ${h.action==='SendQuote' && h.quote?.price!=null ? `<div class="history-offer"><strong>${esc(Number(h.quote.price).toFixed(2))} JOD</strong><span dir="auto">${esc(h.quote.terms||'')}</span></div>` : h.reason?`<p dir="auto">${esc(h.reason)}</p>`:''}
+                    ${h.action==='SendQuote' && h.quote?.price!=null ? `<div class="history-offer"><strong>${esc(Number(h.quote.price).toFixed(2))} JOD</strong><span dir="auto">${esc(h.quote.terms||'')}</span></div>` : written(h.reason)?`<p dir="auto">${esc(h.reason)}</p>`:''}
                   </div>
                 </li>`).join('')}</ol>` : `<p>${t('No history recorded yet.','لا يوجد سجل بعد.')}</p>`}
                 ${offered?`<p class="history-awaiting">${t('Awaiting your response','بانتظار ردك')}</p>`:''}
@@ -189,12 +193,13 @@ document.addEventListener("DOMContentLoaded", function () {
           ${offered ? `<div class="price-offer-actions">
             <button class="price-offer-accept" type="button" id="acceptPriceOffer" ${b.subscriptionPaused?'disabled':''}><i class="fa-solid fa-check" aria-hidden="true"></i> ${t('Accept offer & confirm','قبول العرض وتأكيد الحجز')}</button>
             <button class="price-offer-decline" type="button" id="declinePriceOffer"><i class="fa-solid fa-xmark" aria-hidden="true"></i> ${t('Decline offer','رفض العرض')}</button>
+            <button class="price-offer-decline" type="button" id="requestOfferChanges"><i class="fa-solid fa-pen" aria-hidden="true"></i> ${t('Request changes','طلب تعديل')}</button>
             <p>${t('Availability is checked again before confirmation.','يُعاد التحقق من توفر الموعد قبل التأكيد.')}</p>
           </div>` : ''}
           <p id="quoteActionFeedback" role="status" aria-live="polite"></p>
           <a class="history-back" href="${esc(historyUrl.href)}"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> ${t('Request history','سجل الطلب')}</a>
           ${b.notes ? `<section class="booking-event-card"><h2>${t('Your event details','تفاصيل مناسبتك')}</h2><p dir="auto">${esc(b.notes)}</p></section>` : ''}
-          ${history.length ? `<section class="booking-timeline"><h2>${t('Status history','سجل الحالة')}</h2><ol>${history.map(h=>`<li><strong>${esc(h.label || statusLabel(h.status))}</strong><span>${esc(fmtStamp(h.timestamp))}</span>${h.reason?`<p dir="auto">${esc(h.reason)}</p>`:''}</li>`).join('')}</ol></section>` : ''}
+          ${history.length ? `<section class="booking-timeline"><h2>${t('Status history','سجل الحالة')}</h2><ol>${history.map(h=>`<li><strong>${esc(h.label || statusLabel(h.status))}</strong><span>${esc(fmtStamp(h.timestamp))}</span>${written(h.reason)?`<p dir="auto">${esc(h.reason)}</p>`:''}</li>`).join('')}</ol></section>` : ''}
           <div class="booking-actions details-actions">
             ${coordinatorId ? `<a class="action-secondary" href="customer-coordinator-messages.html?coordinator=${encodeURIComponent(coordinatorId)}&booking=${encodeURIComponent(b.id)}">${t('Message Coordinator','مراسلة المنسق')}</a>` : ''}
             ${s==='completed'&&!reviewed ? `<a class="action-secondary" href="customer-reviews.html?providerId=${encodeURIComponent(coordinatorId||'')}&bookingId=${encodeURIComponent(b.id)}&serviceId=${encodeURIComponent(b.serviceId||'')}">${t('Leave a Review','إضافة تقييم')}</a>` : ''}
@@ -210,13 +215,14 @@ document.addEventListener("DOMContentLoaded", function () {
             reason: decline, submit: decline?t('Decline offer','رفض العرض'):t('Accept offer & confirm','قبول العرض وتأكيد الحجز')
           });
           if (answer === null) return;
-          const buttons = content.querySelectorAll('#acceptPriceOffer,#declinePriceOffer');
+          const buttons = content.querySelectorAll('#acceptPriceOffer,#declinePriceOffer,#requestOfferChanges');
           buttons.forEach(button=>button.disabled=true);
           const result = window.EventBoxTransactions.bookingAction(b.id,action,{quoteId:quote.id,quoteResponseReason:answer});
           if(result.ok) render();
           else { $('quoteActionFeedback').textContent=result.message+' '+t('If unavailable, choose another date below.','إذا تعذر الموعد، اختاري موعداً آخر أدناه.'); buttons.forEach(button=>button.disabled=false); }
         };
         $('acceptPriceOffer')?.addEventListener('click',()=>respond('AcceptQuote'));
+        $('requestOfferChanges')?.addEventListener('click',()=>{ location.href=rescheduleUrl; });
         $('declinePriceOffer')?.addEventListener('click',()=>respond('DeclineQuote'));
         $('cancelThisBooking')?.addEventListener('click',async()=>{
           const reason=await bookingDialog(t,{title:t('Cancel booking','إلغاء الحجز'),message:t('Provide a reason for cancellation.','اكتبي سبب الإلغاء.'),reason:true,submit:t('Cancel booking','إلغاء الحجز')});

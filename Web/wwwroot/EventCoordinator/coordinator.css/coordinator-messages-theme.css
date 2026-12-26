@@ -136,7 +136,7 @@ body[data-page="messages"] .conversation-panel{border-inline-end:1px solid var(-
 body[data-page="messages"] .chat-thread-head{background:transparent;min-height:80px;padding:14px 18px;border-color:var(--inbox-border)}
 body[data-page="messages"] .chat-messages{background:transparent;padding:20px;gap:12px}
 body[data-page="messages"] .bubble{width:fit-content;max-width:min(72%,540px);border:1px solid var(--inbox-border);background:var(--inbox-card);color:var(--inbox-text);font:400 14px/1.6 'DM Sans',sans-serif;border-radius:18px 18px 18px 5px}
-body[data-page="messages"] .bubble.mine{background:var(--inbox-field);color:var(--inbox-text);border-radius:18px 18px 5px 18px;margin-inline-start:auto;margin-left:0}
+body[data-page="messages"] .bubble.mine{background:var(--inbox-field);color:var(--inbox-text);border-radius:18px 18px 5px 18px;margin-left:auto;margin-right:0}
 body[data-page="messages"] .bubble small,body[data-page="messages"] .bubble.mine small{color:#766765;text-align:end;opacity:1}
 body[data-page="messages"] .chat-date span{background:transparent;color:#766765;font-weight:400}
 body[data-page="messages"] .chat-compose{background:transparent;border-color:var(--inbox-border);min-height:76px;padding:12px 16px;gap:10px}

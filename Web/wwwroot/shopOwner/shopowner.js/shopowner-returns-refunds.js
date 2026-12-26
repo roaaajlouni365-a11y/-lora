@@ -1,4 +1,6 @@
 document.addEventListener("DOMContentLoaded", function () {
+    // User-supplied text is shown as text, never as markup.
+    const safeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 
     const returnsTableBody =
         document.getElementById("returnsTableBody");
@@ -34,132 +36,14 @@ document.addEventListener("DOMContentLoaded", function () {
     let selectedRequestId = null;
 
 
-    const defaultRequests = [
-        {
-            id: 4001,
-
-            customerName: "Sarah Ahmad",
-            phone: "0790000001",
-
-            orderId: 1001,
-
-            product: "Birthday Gift Box",
-
-            type: "Return",
-
-            amount: 35,
-
-            reason: "The product arrived damaged and I would like to return it.",
-
-            date: "2026-10-09",
-
-            status: "Pending",
-
-            shopNote: ""
-        },
-
-        {
-            id: 4002,
-
-            customerName: "Omar Ali",
-            phone: "0790000002",
-
-            orderId: 1002,
-
-            product: "Flower Bouquet",
-
-            type: "Refund",
-
-            amount: 25,
-
-            reason: "The order was cancelled before delivery.",
-
-            date: "2026-10-10",
-
-            status: "Approved",
-
-            shopNote: "Refund approved after reviewing the order."
-        },
-
-        {
-            id: 4003,
-
-            customerName: "Lina Mohammad",
-            phone: "0790000003",
-
-            orderId: 1003,
-
-            product: "Custom Gift Box",
-
-            type: "Refund",
-
-            amount: 45,
-
-            reason: "The item did not match the requested customization.",
-
-            date: "2026-10-11",
-
-            status: "Refunded",
-
-            shopNote: "Customer refund completed."
-        },
-
-        {
-            id: 4004,
-
-            customerName: "Noor Khaled",
-            phone: "0790000004",
-
-            orderId: 1004,
-
-            product: "Chocolate Box",
-
-            type: "Return",
-
-            amount: 20,
-
-            reason: "Customer changed their mind after delivery.",
-
-            date: "2026-10-12",
-
-            status: "Rejected",
-
-            shopNote: "Return policy does not cover change of mind after opening."
-        }
-    ];
-
-
+    // Real requests from the server; a shop without requests sees the empty state.
     function getRequests() {
-
-        const stored =
-            localStorage.getItem(
-                "shopOwnerReturnsRefunds"
-            );
-
-
-        if (!stored) {
-
-            localStorage.setItem(
-                "shopOwnerReturnsRefunds",
-                JSON.stringify(defaultRequests)
-            );
-
-
-            return defaultRequests;
-
-        }
-
-
         try {
-
-            return JSON.parse(stored);
-
+            const list = JSON.parse(localStorage.getItem("shopOwnerReturnsRefunds") || "[]");
+            return Array.isArray(list) ? list : [];
         } catch (error) {
-
             return [];
-
         }
-
     }
 
 
@@ -179,7 +63,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function formatMoney(value) {
 
-        return `JD ${Number(
+        return `JOD ${Number(
             value || 0
         ).toFixed(2)}`;
 
@@ -281,7 +165,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
                     <td>
                         <span class="request-number">
-                            #${request.id}
+                            #${safeHtml(request.id)}
                         </span>
                     </td>
 
@@ -291,11 +175,11 @@ document.addEventListener("DOMContentLoaded", function () {
                         <div class="customer-cell">
 
                             <strong>
-                                ${request.customerName}
+                                ${safeHtml(request.customerName)}
                             </strong>
 
                             <span>
-                                ${request.phone || "-"}
+                                ${safeHtml(request.phone || "-")}
                             </span>
 
                         </div>
@@ -304,12 +188,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
                     <td>
-                        #${request.orderId}
+                        #${safeHtml(request.orderId || "-")}
                     </td>
 
 
                     <td>
-                        ${request.product}
+                        ${safeHtml(request.product || "-")}
                     </td>
 
 
@@ -344,7 +228,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
                         <button
                             class="view-btn"
-                            data-id="${request.id}"
+                            data-id="${safeHtml(request.id)}"
                             title="View details"
                         >
                             <i class="fa-solid fa-eye"></i>
@@ -382,9 +266,7 @@ document.addEventListener("DOMContentLoaded", function () {
                         function () {
 
                             openRequestDetails(
-                                Number(
-                                    this.dataset.id
-                                )
+                                this.dataset.id
                             );
 
                         }
@@ -419,8 +301,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
                     const matchesSearch =
 
-                        request.customerName
-                            .toLowerCase()
+                        String(request.customerName || "").toLowerCase()
                             .includes(search)
 
                         ||
@@ -431,8 +312,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
                         ||
 
-                        request.product
-                            .toLowerCase()
+                        String(request.product || "").toLowerCase()
                             .includes(search)
 
                         ||
@@ -488,8 +368,8 @@ document.addEventListener("DOMContentLoaded", function () {
                 function (item) {
 
                     return (
-                        Number(item.id) ===
-                        Number(id)
+                        String(item.id) ===
+                        String(id)
                     );
 
                 }
@@ -695,10 +575,8 @@ document.addEventListener("DOMContentLoaded", function () {
                         function (item) {
 
                             return (
-                                Number(item.id) ===
-                                Number(
-                                    selectedRequestId
-                                )
+                                String(item.id) ===
+                                String(selectedRequestId)
                             );
 
                         }

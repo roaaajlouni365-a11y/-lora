@@ -1,6 +1,8 @@
 document.addEventListener(
     "DOMContentLoaded",
     function () {
+    // User-supplied text is shown as text, never as markup.
+    const safeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 
         const currentCustomer =
             JSON.parse(
@@ -181,7 +183,7 @@ document.addEventListener(
             availableGiftProducts.forEach((product, index) => {
                 const option = document.createElement("option");
                 option.value = String(index);
-                option.textContent = `${product.name} — ${Number(product.price).toFixed(2)} JD`;
+                option.textContent = `${product.name} — ${Number(product.price).toFixed(2)} JOD`;
                 giftProductSelect.appendChild(option);
             });
             updateGiftVariants();
@@ -198,7 +200,7 @@ document.addEventListener(
             variants.filter(variant => variant.available !== false && Number(variant.stockQuantity ?? variant.stock) > 0).forEach(variant => {
                 const option = document.createElement("option");
                 option.value = String(variant.id);
-                option.textContent = `${variant.name || variant.label || variant.value || "Option"} — ${Number(variant.price ?? product.price).toFixed(2)} JD`;
+                option.textContent = `${variant.name || variant.label || variant.value || "Option"} — ${Number(variant.price ?? product.price).toFixed(2)} JOD`;
                 giftVariantSelect.appendChild(option);
             });
             giftVariantGroup.hidden = !giftPlanEnabled.checked || !variants.length;
@@ -696,11 +698,11 @@ document.addEventListener(
                                 <div>
 
                                     <h3>
-                                        ${reminder.occasion}
+                                        ${safeHtml(reminder.occasion)}
                                     </h3>
 
                                     <span class="recipient-name">
-                                        For ${reminder.recipientName}
+                                        For ${safeHtml(reminder.recipientName)}
                                     </span>
 
                                 </div>
@@ -757,7 +759,7 @@ document.addEventListener(
                                     <strong>
                                         ${
                                             budget > 0
-                                                ? budget.toFixed(2) + " JD"
+                                                ? budget.toFixed(2) + " JOD"
                                                 : "Not set"
                                         }
                                     </strong>
@@ -1324,6 +1326,12 @@ document.addEventListener(
 
                     valid = false;
 
+                }
+
+
+                if (parsedDate && !repeatYearly.checked && parsedDate < new Date(new Date().setHours(0, 0, 0, 0))) {
+                    document.getElementById("dateError").textContent = "Choose today or a future date, or repeat this reminder every year.";
+                    valid = false;
                 }
 
 
@@ -2052,11 +2060,11 @@ document.addEventListener(
  const modal=document.getElementById('reminderModal'),card=modal.querySelector('.modal-card'),form=document.getElementById('reminderForm'),footer=form.querySelector('.modal-actions');card.setAttribute('role','dialog');card.setAttribute('aria-modal','true');card.setAttribute('aria-labelledby','modalTitle');const body=document.createElement('div');body.className='reminder-body';while(form.firstChild)body.append(form.firstChild);form.append(body,footer);
  const heading=(text)=>{const h=document.createElement('h3');h.className='form-section-title';h.textContent=text;return h};body.prepend(heading('Occasion Details'));
  const repeat=body.querySelector('.setting-box'),days=body.querySelector('.reminder-days'),gift=document.getElementById('giftPlanEnabled').closest('.form-group');gift.before(heading('Reminder Preferences'),repeat,days,heading('Additional Options'));
- const link=body.querySelector('a[href="customer-recipients.html"]');link.textContent='+ Add New Recipient';document.querySelector('label[for="reminderBudget"]').textContent='Gift Budget (JD, optional)';document.getElementById('occasionDate').lang='en';
+ const link=body.querySelector('a[href*="customer-recipients"]');if(link)link.textContent='+ Add New Recipient';document.querySelector('label[for="reminderBudget"]').textContent='Gift Budget (JOD, optional)';document.getElementById('occasionDate').lang='en';
  document.getElementById('closeReminderModal').setAttribute('aria-label','Close reminder');document.getElementById('repeatYearly').setAttribute('aria-label','Repeat every year');
  let previous;new MutationObserver(()=>{if(modal.classList.contains('show')){previous=document.activeElement;body.scrollTop=0;document.getElementById('recipientSelect').focus()}else previous?.focus()}).observe(modal,{attributes:true,attributeFilter:['class']});
  modal.addEventListener('keydown',e=>{if(e.key==='Escape'){document.getElementById('closeReminderModal').click();return}if(e.key==='Tab'){const list=[...modal.querySelectorAll('button,a,input,select,textarea')].filter(el=>!el.disabled&&el.getClientRects().length);const first=list[0],last=list.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
  const walker=document.createTreeWalker(document.querySelector('main'),NodeFilter.SHOW_TEXT);while(walker.nextNode())walker.currentNode.textContent=walker.currentNode.textContent.replaceAll('Event Box','Élora');body.querySelector('.reminder-days h3').textContent='When should Élora remind you?';
  }if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup);else setup();})();
 
-;document.addEventListener('DOMContentLoaded',()=>{const filter=document.getElementById('reminderFilter');if(!filter)return;const option=document.createElement('option');option.value='past';option.textContent='Past occasions';filter.append(option);const calendar=document.querySelector('.occasion-calendar');const section=document.querySelector('.reminders-section');if(!calendar||!section)return;const controls=document.createElement('div');controls.className='occasion-view-controls';controls.setAttribute('role','group');controls.setAttribute('aria-label','Occasion view');for(const name of ['List','Calendar']){const b=document.createElement('button');b.type='button';b.textContent=name+' View';b.setAttribute('aria-pressed',String(name==='List'));b.onclick=()=>{calendar.hidden=name==='List';controls.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelector('.planner-layout').classList.toggle('occasion-list-only',name==='List')};controls.append(b)}section.before(controls);calendar.hidden=true;document.querySelector('.planner-layout').classList.add('occasion-list-only');const dateLabel=document.createElement('span');dateLabel.setAttribute('aria-live','polite');const reset=document.createElement('button');reset.type='button';reset.textContent='Reset Date Filter';reset.onclick=()=>{delete calendar.dataset.selectedDate;dateLabel.textContent='';document.getElementById('reminderSearch').dispatchEvent(new Event('input'));highlight()};controls.append(dateLabel,reset);function highlight(){calendar.querySelectorAll('[data-date]').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.date===calendar.dataset.selectedDate)))}calendar.addEventListener('click',e=>{const cell=e.target.closest('.calendar-grid .has-occasion');if(!cell)return;calendar.dataset.selectedDate=cell.dataset.date;document.getElementById('reminderSearch').value='';filter.value='all';dateLabel.textContent='Selected date: '+cell.dataset.date;document.getElementById('reminderSearch').dispatchEvent(new Event('input'));highlight();});function accessible(){highlight();calendar.querySelectorAll('.has-occasion').forEach(cell=>{cell.tabIndex=0;cell.setAttribute('role','button');cell.setAttribute('aria-label',cell.textContent+': '+cell.title);cell.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();cell.click()}}})}new MutationObserver(accessible).observe(calendar,{childList:true,subtree:true});accessible();});
+;document.addEventListener('DOMContentLoaded',()=>{const filter=document.getElementById('reminderFilter');if(!filter)return;const option=document.createElement('option');option.value='past';option.textContent='Past occasions';filter.append(option);const calendar=document.querySelector('.occasion-calendar');const section=document.querySelector('.reminders-section');if(!calendar||!section)return;const controls=document.createElement('div');controls.className='occasion-view-controls';controls.setAttribute('role','group');controls.setAttribute('aria-label','Occasion view');for(const name of ['List','Calendar']){const b=document.createElement('button');b.type='button';b.textContent=name+' View';b.setAttribute('aria-pressed',String(name==='List'));b.onclick=()=>{calendar.hidden=name==='List';controls.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelector('.planner-layout').classList.toggle('occasion-list-only',name==='List')};controls.append(b)}section.before(controls);calendar.hidden=true;document.querySelector('.planner-layout').classList.add('occasion-list-only');const dateLabel=document.createElement('span');dateLabel.setAttribute('aria-live','polite');const reset=document.createElement('button');reset.type='button';reset.textContent='Reset Date Filter';reset.onclick=()=>{delete calendar.dataset.selectedDate;dateLabel.textContent='';document.getElementById('reminderSearch').dispatchEvent(new Event('input'));highlight()};controls.append(dateLabel,reset);reset.hidden=true;function highlight(){reset.hidden=!calendar.dataset.selectedDate;calendar.querySelectorAll('[data-date]').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.date===calendar.dataset.selectedDate)))}calendar.addEventListener('click',e=>{const cell=e.target.closest('.calendar-grid .has-occasion');if(!cell)return;calendar.dataset.selectedDate=cell.dataset.date;document.getElementById('reminderSearch').value='';filter.value='all';dateLabel.textContent='Selected date: '+cell.dataset.date;document.getElementById('reminderSearch').dispatchEvent(new Event('input'));highlight();});function accessible(){highlight();calendar.querySelectorAll('.has-occasion').forEach(cell=>{cell.tabIndex=0;cell.setAttribute('role','button');cell.setAttribute('aria-label',cell.textContent+': '+cell.title);cell.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();cell.click()}}})}new MutationObserver(accessible).observe(calendar,{childList:true,subtree:true});accessible();});

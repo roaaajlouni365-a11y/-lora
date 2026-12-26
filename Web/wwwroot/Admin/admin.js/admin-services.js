@@ -151,7 +151,10 @@ document.addEventListener("DOMContentLoaded", function () {
     ];
 
 
-    function getServices(){return EventBoxMarketplace.services();}
+    function getServices(){
+        const bookings=EventBoxMarketplace.bookings();
+        return EventBoxMarketplace.services().map(service=>({...service,bookings:bookings.filter(booking=>String(booking.serviceId)===String(service.id)).length}));
+    }
 
 
     let services =
@@ -163,7 +166,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function formatMoney(value) {
 
-        return `JD ${Number(
+        return `JOD ${Number(
             value || 0
         ).toFixed(2)}`;
 
@@ -440,7 +443,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
                                 <strong>
                                     ${formatDuration(
-                                        service.duration
+                                        service.duration || service.durationMinutes
                                     )}
                                 </strong>
 
@@ -482,9 +485,7 @@ document.addEventListener("DOMContentLoaded", function () {
                             <div class="service-price">
 
                                 <strong>
-                                    ${formatMoney(
-                                        service.price
-                                    )}
+                                    ${formatMoney(service.price ?? service.startingPrice)}
                                 </strong>
 
                             </div>
@@ -838,9 +839,9 @@ document.addEventListener("DOMContentLoaded", function () {
                     function (a, b) {
 
                         return (
-                            Number(b.price || 0)
+                            Number((b.price ?? b.startingPrice) || 0)
                             -
-                            Number(a.price || 0)
+                            Number((a.price ?? a.startingPrice) || 0)
                         );
 
                     }
@@ -855,9 +856,9 @@ document.addEventListener("DOMContentLoaded", function () {
                     function (a, b) {
 
                         return (
-                            Number(a.price || 0)
+                            Number((a.price ?? a.startingPrice) || 0)
                             -
-                            Number(b.price || 0)
+                            Number((b.price ?? b.startingPrice) || 0)
                         );
 
                     }

@@ -90,7 +90,7 @@
         panel.lang = ar() ? "ar" : "en";
         if (launcher) launcher.setAttribute("aria-expanded", String(open));
         if (open) { if (!busy) load(); render(); setTimeout(() => input.focus(), 30); }
-        else { if (controller) controller.abort(); if (launcher) launcher.focus(); }
+        else { if (controller) controller.abort(); if (launcher) { launcher.focus(); if (document.activeElement !== launcher) document.querySelector(".el-fab")?.focus(); } }
     }
 
     // ---------- rendering ----------
@@ -110,8 +110,8 @@
         }
         input.disabled = false; send.disabled = busy;
         if (state.messages.length === 0) {
-            const hello = el("div", "elora-ai-msg is-ai", t("Hi! I can help you find gifts and products, compare them, and check your orders and bookings.",
-                "أهلًا! أستطيع مساعدتك في إيجاد الهدايا والمنتجات ومقارنتها، ومتابعة طلباتك وحجوزاتك."));
+            const hello = el("div", "elora-ai-msg is-ai", t("Hi! I can help you find gifts, products and event services, and check your orders and bookings.",
+                "أهلًا! أستطيع مساعدتك في إيجاد الهدايا والمنتجات وخدمات المناسبات، ومتابعة طلباتك وحجوزاتك."));
             log.append(hello, chips(starters()));
         }
         state.messages.forEach(m => log.append(m.role === "user" ? el("div", "elora-ai-msg is-user", m.text) : answer(m.result)));
@@ -123,9 +123,9 @@
     function starters() {
         return ar()
             ? [["ابحث لي عن هدية", "بدي هدية حلوة"], ["ساعدني أختار منتج", "ساعدني أختار هدية تحت 30 دينار"], ["قارن المنتجات", "قارن بينهم"],
-               ["وين طلبي؟", "وين صار طلبي؟"], ["حالة حجزي", "شو وضع حجزي؟"], ["كيف أستخدم إيلورا؟", "شو بتقدر تعمل؟"]].map(([label, prompt]) => ({ label, prompt }))
-            : [["Find me a gift", "Find me a gift"], ["Help me choose a product", "Help me choose a gift under 30 JD"], ["Compare products", "Compare them"],
-               ["Track my order", "Where is my order?"], ["Check my booking", "What's the status of my booking?"], ["Help me use Élora", "What can you do?"]].map(([label, prompt]) => ({ label, prompt }));
+               ["بدي مصوّر", "بدي مصور"], ["وين طلبي؟", "وين صار طلبي؟"], ["حالة حجزي", "شو وضع حجزي؟"], ["كيف أستخدم إيلورا؟", "شو بتقدر تعمل؟"]].map(([label, prompt]) => ({ label, prompt }))
+            : [["Find me a gift", "Find me a gift"], ["Help me choose a product", "Help me choose a gift under 30 JOD"], ["Compare products", "Compare them"],
+               ["Find a photographer", "I need a photographer"], ["Track my order", "Where is my order?"], ["Check my booking", "What's the status of my booking?"], ["Help me use Élora", "What can you do?"]].map(([label, prompt]) => ({ label, prompt }));
     }
 
     function chips(list) {
@@ -166,7 +166,7 @@
         return wrap;
     }
 
-    function money(v) { return Number(v).toFixed(Number(v) % 1 ? 2 : 0) + (ar() ? " د.أ" : " JD"); }
+    function money(v) { return Number(v).toFixed(2) + (ar() ? " د.أ" : " JOD"); }
 
     function compare(rows) {
         const table = el("table", "elora-ai-compare");
@@ -190,19 +190,26 @@
     function inWishlist(id) { const u = customer(); return !!u && EventBoxAuth.getWishlist(u.id).some(x => String(x.id) === String(id)); }
 
     function card(c) {
+        const service = c.type === "service";   // a service opens its own page; it is requested there, not added to the cart
         const box = el("article", "elora-ai-card");
         const img = el("img"); img.alt = ""; img.loading = "lazy";
-        img.src = c.imageUrl || "../../Share/gifts.png";
-        img.onerror = () => { img.onerror = null; img.src = "../../Share/gifts.png"; };
+        const blank = service ? "../../Share/events.png" : "../../Share/gifts.png";
+        img.src = c.imageUrl || blank;
+        img.onerror = () => { img.onerror = null; img.src = blank; };
         const body = el("div");
-        const details = "customer-product-details.html?id=" + encodeURIComponent(c.productId);
+        const details = service && /^customer-coordinator-details\.html\?/.test(c.href || "") ? c.href : "customer-product-details.html?id=" + encodeURIComponent(c.productId);
         const name = el("h4"); const link = el("a", null, c.name); link.href = details; name.append(link);
         const row = el("div", "elora-ai-card-row");
-        row.append(el("span", "elora-ai-price", money(c.price)), el("span", "elora-ai-badge" + (c.available ? " is-verified" : ""), c.stock));
+        row.append(el("span", "elora-ai-price", !service ? money(c.price) : c.price > 0 ? t("From ", "يبدأ من ") + money(c.price) : t("Price on request", "السعر عند الطلب")), el("span", "elora-ai-badge" + (c.available && !service ? " is-verified" : ""), c.stock));
         body.append(name, row);
         if (c.why) body.append(el("p", "elora-ai-why", c.why));
         const actions = el("div", "elora-ai-actions");
         const view = el("a", "elora-ai-btn", t("View Details", "عرض التفاصيل")); view.href = details;
+        if (service) {
+            view.textContent = t("View Service", "عرض الخدمة"); view.classList.add("is-primary");
+            actions.append(view); body.append(actions); box.append(img, body);
+            return box;
+        }
         const heart = el("button", "elora-ai-btn"); heart.type = "button";
         const paint = () => { const on = inWishlist(c.productId); heart.textContent = on ? "♥" : "♡"; heart.setAttribute("aria-pressed", String(on));
             heart.setAttribute("aria-label", on ? t("Remove from wishlist", "إزالة من المفضلة") : t("Add to wishlist", "إضافة إلى المفضلة")); };

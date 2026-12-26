@@ -169,7 +169,7 @@ document.addEventListener(
                 if (!query) {
 
                     faqSummary.textContent =
-                        "Browse common Event Box questions.";
+                        "Browse common Élora questions.";
 
                 } else {
 

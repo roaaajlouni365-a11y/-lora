@@ -34,7 +34,6 @@ body.el-shop-reference-layout .fl-view{grid-column:4;grid-row:1;width:110px}
 @media(max-width:600px){body.el-shop-reference-layout .el-shop-category-row{gap:12px;grid-template-columns:minmax(0,1fr) auto;margin-bottom:22px}body.el-shop-reference-layout .el-shop-category-row #flOpenFilters{min-width:88px;padding-inline:12px!important;font-size:13px}body.el-shop-reference-layout .el-shop-categories button{flex-basis:100px}html body.el-category-shop.el-shop-reference-layout .fl-toolbar{grid-template-columns:minmax(0,1fr) 88px}body.el-shop-reference-layout .el-shop-results-heading{grid-column:1/-1;grid-row:1}body.el-shop-reference-layout .el-shop-results-heading h1{font-size:25px}body.el-shop-reference-layout .fl-search{grid-column:1/-1;grid-row:2}body.el-shop-reference-layout #flSort{grid-column:1;grid-row:3}body.el-shop-reference-layout .fl-view{grid-column:2;grid-row:3;width:88px}}
 /* Categories: keep only search beneath the category/filter row. */
 body.el-shop-reference-layout .el-shop-results-heading,
-body.el-shop-reference-layout #flSort,
 body.el-shop-reference-layout .fl-view{display:none!important}
 html body.el-category-shop.el-shop-reference-layout .fl-toolbar{display:flex!important;justify-content:flex-start;align-items:center;margin-bottom:24px!important}
 body.el-shop-reference-layout .fl-search{width:min(100%,560px);max-width:560px;flex:0 1 560px;margin:0}
@@ -55,3 +54,15 @@ html body.el-category-shop.el-shop-reference-layout .fl-search:focus-within{bord
 
 body.el-category-shop .el-build-package-link{display:block;width:fit-content;margin:0 0 14px auto;color:var(--customer-brand,#700B12);font:600 14px 'DM Sans',sans-serif;text-decoration:underline;text-underline-offset:4px}
 html[dir=rtl] body.el-category-shop .el-build-package-link{margin-inline-start:auto;margin-inline-end:0}
+
+/* Sorting sits beside the search field, and below it on phones. */
+html body.el-category-shop.el-shop-reference-layout .fl-toolbar{flex-direction:row!important;flex-wrap:nowrap}
+html body.el-category-shop.el-shop-reference-layout .fl-search{flex:1 1 0!important}
+html body.el-category-shop.el-shop-reference-layout #flSort{flex:0 0 200px;width:200px!important;min-height:48px;border-radius:999px!important;background-color:var(--customer-card,#FAF6F0)!important;border-color:var(--customer-border,#E5D5CE)!important;color:var(--customer-brand,#700B12);font-size:14px}
+@media(max-width:600px){html body.el-category-shop.el-shop-reference-layout .fl-toolbar{flex-wrap:wrap}html body.el-category-shop.el-shop-reference-layout .fl-search{flex-basis:100%!important}html body.el-category-shop.el-shop-reference-layout #flSort{flex:1 1 100%;width:100%!important;max-width:none}}
+
+/* The open occasions above the products. */
+body.el-category-shop .fl-active-occasions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+body.el-category-shop .fl-active-occasions[hidden]{display:none}
+body.el-category-shop .fl-active-occasions button{display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:0 16px;border:1px solid var(--customer-border,#E5D5CE);border-radius:999px;background:var(--customer-card,#FAF6F0);color:var(--customer-brand,#700B12);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+body.el-category-shop .fl-active-occasions button:is(:hover,:focus-visible){border-color:var(--customer-brand,#700B12)}

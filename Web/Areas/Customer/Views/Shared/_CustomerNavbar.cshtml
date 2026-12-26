@@ -195,12 +195,3 @@
 
     </header>
 <script src="../customer.js/customer-navbar-unified.js?v=customer-flow-7" defer></script>
-@{
-    var accountPage = ViewData["EloraPageName"]?.ToString()?.Replace("customer-", "");
-    var accountPages = new[] { "notifications", "account", "profile", "orders", "bookings", "wishlist", "coordinator-messages", "reminders", "recipients", "subscription", "payment-methods", "reviews", "settings", "order-details", "order-tracking", "booking-details", "recipient-details" };
-}
-@if (accountPages.Contains(accountPage)) {
-    <script src="/Customer/customer.js/customer-account-shell.js?v=studio-nav-1" defer></script>
-}
-
-

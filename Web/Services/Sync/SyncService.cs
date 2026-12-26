@@ -56,6 +56,7 @@ public sealed class SyncService(AppDbContext db, IEnumerable<ISyncHandler> handl
         if (handler == null && !ClientStore.Handles(key)) return (false, "This data is not stored on the server.");
         if (handler is IObjectSyncHandler) { if (value is not JsonObject) return (false, "Saved data must be an object."); }
         else if (handler != null && value is not JsonArray) return (false, "Saved data must be a list.");
+        if (value is JsonArray sent && sent.Objects().Any(o => o.Str("id")?.IndexOfAny(['<', '>', '"', '\'', '`']) >= 0)) return (false, "This record has an invalid id.");
         var ctx = new SyncContext(db, area, user);
         // Booking writes run one at a time so two requests can't both take the same time slot.
         var gate = key == "eb.bookings" ? BookingGate : key == "reviews" ? ReviewGate : null;

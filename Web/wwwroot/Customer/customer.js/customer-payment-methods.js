@@ -1,6 +1,8 @@
 document.addEventListener(
     "DOMContentLoaded",
     function () {
+    // User-supplied text is shown as text, never as markup.
+    const safeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 
         const currentCustomer =
             JSON.parse(
@@ -729,7 +731,7 @@ document.addEventListener(
                         <div class="card-top">
 
                             <span class="card-brand">
-                                ${method.brand || "Card"}
+                                ${safeHtml(method.brand || "Card")}
                             </span>
 
                             ${
@@ -746,7 +748,7 @@ document.addEventListener(
 
 
                         <div class="card-number">
-                            •••• •••• •••• ${method.last4}
+                            •••• •••• •••• ${safeHtml(method.last4)}
                         </div>
 
 
@@ -759,7 +761,7 @@ document.addEventListener(
                                 </span>
 
                                 <strong>
-                                    ${method.cardholderName}
+                                    ${safeHtml(method.cardholderName)}
                                 </strong>
 
                             </div>

@@ -71,7 +71,7 @@ function valid(){
   return named&&few;
  }
  const amount=Number(field('budget').value);
- return fault('budget',amount>=1&&amount<=5000?'':say('Enter a budget between 1 and 5000 JD.','أدخل ميزانية بين ١ و٥٠٠٠ دينار.'))||void field('budget').focus();
+ return fault('budget',amount>=1&&amount<=5000?'':say('Enter a budget between 1 and 5000 JOD.','أدخل ميزانية بين ١ و٥٠٠٠ دينار.'))||void field('budget').focus();
 }
 function save(){try{sessionStorage.setItem(KEY,JSON.stringify({who:field('who').value,age:field('age').value,occasion:field('occasion').value,picked:chips.filter(chip=>chip.getAttribute('aria-pressed')==='true').map(chip=>chip.dataset.value),more:field('more').value,budget:field('budget').value,step}));}catch(_){}}
 function restore(){

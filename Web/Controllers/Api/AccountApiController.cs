@@ -4,6 +4,7 @@ using EventBox.Web.Infrastructure;
 using EventBox.Web.Services;
 using EventBox.Web.Services.Sync;
 using Microsoft.AspNetCore.Antiforgery;
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
 
@@ -11,6 +12,8 @@ namespace EventBox.Web.Controllers.Api;
 
 public sealed class ForgotPasswordRequest { public string? Email { get; set; } }
 public sealed class ResetPasswordRequest { public string? UserId { get; set; } public string? Code { get; set; } public string? Password { get; set; } }
+
+public sealed class ChangePasswordRequest { public string? CurrentPassword { get; set; } public string? NewPassword { get; set; } }
 
 public sealed class LoginRequest
 {
@@ -90,6 +93,22 @@ public sealed class AccountApiController(AccountService accounts, SyncService sy
     public async Task<IActionResult> ResetPassword([FromBody] ResetPasswordRequest request, [FromServices] PasswordResetService reset)
     {
         var (ok, message) = await reset.ResetAsync(request.UserId, request.Code, request.Password);
+        return Ok(new { ok, message });
+    }
+
+    /// <summary>Changes the signed-in user's own password. Other sessions are signed out; this one stays signed in.</summary>
+    [HttpPost("change-password")]
+    public async Task<IActionResult> ChangePassword([FromBody] ChangePasswordRequest request, [FromServices] PasswordResetService reset)
+    {
+        var user = await CurrentUserAsync();
+        if (user == null) return Unauthorized(new { ok = false, message = "Your session has expired. Please sign in again." });
+        var remember = (await HttpContext.AuthenticateAsync(Area.Scheme)).Properties?.IsPersistent == true;
+        var (ok, message) = await reset.ChangeAsync(user, request.CurrentPassword, request.NewPassword);
+        if (ok)
+        {
+            await Accounts.SignInAsync(HttpContext, Area, user, remember);
+            IssueXsrfToken();
+        }
         return Ok(new { ok, message });
     }
 

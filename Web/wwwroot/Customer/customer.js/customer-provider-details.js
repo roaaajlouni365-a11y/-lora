@@ -20,7 +20,7 @@ document.addEventListener(
             bookingError.textContent = '';
             document.getElementById('serviceBookingDateError').textContent = '';
             document.getElementById('serviceBookingTimeError').textContent = '';
-            document.getElementById('serviceBookingSummary').textContent = service.serviceName + ' — ' + service.providerName + (service.price > 0 ? ' — ' + service.price.toFixed(2) + ' JD' : ' — Price to be agreed');
+            document.getElementById('serviceBookingSummary').textContent = service.serviceName + ' — ' + service.providerName + (service.price > 0 ? ' — ' + service.price.toFixed(2) + ' JOD' : ' — Price to be agreed');
             bookingPanel.hidden = false;
             bookingPanel.scrollIntoView({block:'start',behavior:'smooth'});
         }
@@ -462,7 +462,7 @@ document.addEventListener(
 
                     priceElement.textContent =
                         price.toFixed(2) +
-                        " JD";
+                        " JOD";
 
 
                     const link =
@@ -689,7 +689,7 @@ document.addEventListener(
                     price.textContent =
                         servicePrice > 0
                             ? servicePrice.toFixed(2) +
-                              " JD"
+                              " JOD"
                             : "Contact for price";
 
 
@@ -883,7 +883,7 @@ document.addEventListener(
                         customer.textContent =
                             review.customerName ||
                             review.userName ||
-                            "Event Box Customer";
+                            "Élora Customer";
 
 
                         const rating =

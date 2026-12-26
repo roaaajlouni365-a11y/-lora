@@ -29,12 +29,6 @@ document.addEventListener("DOMContentLoaded", function () {
         );
 
 
-    const passwordForm =
-        document.getElementById(
-            "passwordForm"
-        );
-
-
     const fullName =
         document.getElementById(
             "fullName"
@@ -68,12 +62,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const profileActions =
         document.getElementById(
             "profileActions"
-        );
-
-
-    const passwordError =
-        document.getElementById(
-            "passwordError"
         );
 
 
@@ -554,100 +542,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    function updatePassword(event) {
-
-        event.preventDefault();
-
-
-        clearPasswordError();
-
-
-        const currentPassword =
-            document.getElementById(
-                "currentPassword"
-            )
-                .value
-                .trim();
-
-
-        const newPassword =
-            document.getElementById(
-                "newPassword"
-            )
-                .value
-                .trim();
-
-
-        const confirmPassword =
-            document.getElementById(
-                "confirmPassword"
-            )
-                .value
-                .trim();
-
-
-        if (
-            !currentPassword
-            ||
-            !newPassword
-            ||
-            !confirmPassword
-        ) {
-
-            showPasswordError(
-                "Please complete all password fields."
-            );
-
-            return;
-
-        }
-
-
-        if (
-            newPassword.length <
-            8
-        ) {
-
-            showPasswordError(
-                "New password must be at least 8 characters."
-            );
-
-            return;
-
-        }
-
-
-        if (
-            newPassword !==
-            confirmPassword
-        ) {
-
-            showPasswordError(
-                "New password and confirmation do not match."
-            );
-
-            return;
-
-        }
-
-
-        localStorage.setItem(
-            "adminPasswordLastChanged",
-            new Date()
-                .toISOString()
-        );
-
-
-        passwordForm.reset();
-
-
-        showToast(
-            "Password updated successfully."
-        );
-
-    }
-
-
     function togglePassword(button) {
 
         const targetId =
@@ -816,34 +710,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    function showPasswordError(
-        message
-    ) {
-
-        passwordError.textContent =
-            message;
-
-
-        passwordError.classList.add(
-            "show"
-        );
-
-    }
-
-
-    function clearPasswordError() {
-
-        passwordError.textContent =
-            "";
-
-
-        passwordError.classList.remove(
-            "show"
-        );
-
-    }
-
-
     function showToast(message) {
 
         toastMessage.textContent =
@@ -892,12 +758,6 @@ document.addEventListener("DOMContentLoaded", function () {
     profileForm.addEventListener(
         "submit",
         saveProfile
-    );
-
-
-    passwordForm.addEventListener(
-        "submit",
-        updatePassword
     );
 
 

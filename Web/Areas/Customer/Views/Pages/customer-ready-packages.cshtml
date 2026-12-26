@@ -22,19 +22,20 @@
 <link rel="stylesheet" href="/Customer/customer.css/customer-commerce.css?v=marketplace-6">
 <link rel="stylesheet" href="/Customer/customer.css/customer-glass-surfaces.css?v=solid-home-2">
 <link rel="stylesheet" href="/Customer/customer.css/customer-owner-colors.css?v=ivory-1">
-<link rel="stylesheet" href="/Customer/customer.css/elora-ai.css?v=ai-6">
+<link rel="stylesheet" href="/Customer/customer.css/elora-ai.css?v=ai-7">
 <link rel="stylesheet" href="/Customer/customer.css/customer-package-builder.css?v=no-inner-scroll-3">
-<link rel="stylesheet" href="/Share/elora-dark-theme.css?v=midnight-3">
+<link rel="stylesheet" href="/Share/elora-dark-theme.css?v=midnight-7">
 
 <link rel="stylesheet" href="/Share/fonts/elora-fonts.css?v=1">
 <link rel="stylesheet" href="/Share/elora-typography.css?v=6">
-<link rel="stylesheet" href="/Customer/customer.css/customer-palette.css?v=6">
+<link rel="stylesheet" href="/Customer/customer.css/customer-palette.css?v=7">
+<link rel="stylesheet" href="/Customer/customer.css/customer-ui.css?v=8">
 </head>
 <body class="el-customer-glass">
   @await Html.PartialAsync("~/Areas/Customer/Views/Shared/_CustomerNavbar.cshtml")
   <main class="pb-page notranslate" translate="no">
     <nav class="pb-breadcrumb" aria-label="Breadcrumb"><a href="/Customer/customer-categories" data-en="Shop" data-ar="المتجر">Shop</a><span aria-hidden="true">/</span><span data-en="Build Your Package" data-ar="صمّم باكجك">Build Your Package</span></nav>
-    <header class="pb-heading"><h1 data-en="Build your gift package" data-ar="صمّم باكج هديتك">Build your gift package</h1><p data-en="Choose your cake, flowers and little extras. Your total updates as you go." data-ar="اختَر الكيك والورد والإضافات. مجموع اختياراتك بيتحدّث أولاً بأول.">Choose your cake, flowers and little extras. Your total updates as you go.</p></header>
+    <header class="pb-heading"><h1 data-en="Build your gift package" data-ar="صمّم باكج هديتك">Build your gift package</h1><p data-en="Choose your cake, flowers and little extras. Your total updates as you go." data-ar="اختَر الكيك والورد والإضافات. مجموع اختياراتك بيتحدّث أولاً بأول.">Choose your cake, flowers and little extras. Your total updates as you go.</p><p><a href="/Customer/customer-coordinators?type=EventCoordinator" data-en="Want something custom? Ask a coordinator" data-ar="بدك شي مخصص؟ اسأل منسّق">Want something custom? Ask a coordinator</a></p></header>
     <div class="pb-layout">
       <section class="pb-catalogue" aria-label="Choose products">
         <div id="packageTabs" class="pb-tabs" role="tablist" aria-label="Product categories"></div>
@@ -58,14 +59,15 @@
     <details class="pb-budget"><summary data-en="Need help choosing within a budget?" data-ar="بدك مساعدة تختار حسب ميزانيتك؟">Need help choosing within a budget?</summary><section id="budgetPlanner" class="elora-ai-budget" aria-label="Budget planner"></section></details>
     <dialog id="packageOptionDialog" class="pb-option-dialog" aria-labelledby="packageOptionTitle"><form method="dialog"><button type="submit" class="pb-close" aria-label="Close">×</button></form><h2 id="packageOptionTitle"></h2><p id="packageOptionDescription"></p><label for="packageVariant" data-en="Choose an available option" data-ar="اختَر خياراً متوفراً">Choose an available option</label><select id="packageVariant"></select><p id="packageVariantPrice" role="status"></p><button type="button" id="packageConfirmOption" class="pb-primary" data-en="Confirm selection" data-ar="تأكيد الاختيار">Confirm selection</button></dialog>
   </main>
-  <script src="../../js/eventbox-core.js?v=marketplace-guest-6&amp;mvc=1"></script>
+  <script src="../../js/eventbox-core.js?v=marketplace-guest-6-ux1-p1-pend1&amp;mvc=1"></script>
   <script src="../../js/eventbox-marketplace.js?v=chocolate-1&amp;mvc=1"></script>
-  <script src="../../js/eventbox-transactions.js?v=marketplace-guest-6&amp;mvc=1"></script>
+  <script src="../../js/eventbox-transactions.js?v=marketplace-guest-6-ux1&amp;mvc=1"></script>
 <script src="/Customer/customer.js/customer-commerce.js?v=chocolate-1&amp;mvc=1"></script>
   <script src="../../Share/eventbox-categories.js?v=chocolate-3&amp;mvc=1"></script>
   <script src="../customer.js/customer-package-builder.js?v=summary-flow-4&amp;mvc=1"></script>
-  <script src="../customer.js/customer-budget-planner.js?v=bp-1&amp;mvc=1"></script>
-  <script src="../../js/eventbox-brand.js?v=no-contact-1&amp;mvc=1"></script>
+  <script src="../customer.js/customer-budget-planner.js?v=bp-1-ux1&amp;mvc=1"></script>
+<script src="/Customer/customer.js/customer-ui.js?v=2"></script>
+  <script src="../../js/eventbox-brand.js?v=ar-labels-3-ai5&amp;mvc=1"></script>
 </body>
 </html>
 

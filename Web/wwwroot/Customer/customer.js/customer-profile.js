@@ -587,6 +587,14 @@ document.addEventListener(
                     isValid = false;
 
                 }
+                // Same rule as checkout. A number saved before this rule stays accepted.
+                else if (phoneValue !== currentCustomer.phone && !/^[+\d\s()\-]{7,20}$/.test(phoneValue)) {
+
+                    phoneError.textContent = "Please enter a valid phone number.";
+                    phone.classList.add("field-error");
+                    isValid = false;
+
+                }
 
 
                 const customers =

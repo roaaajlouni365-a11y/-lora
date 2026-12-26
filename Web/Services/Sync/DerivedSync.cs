@@ -74,18 +74,19 @@ public sealed class CategoriesSync : ISyncHandler
     public async Task ApplyAsync(SyncContext ctx, string key, JsonArray incoming)
     {
         if (!ctx.IsAdmin) return;
+        // The product categories are fixed: shop approvals, the customer pages and the assistant all rely on them.
+        // Description and icon can be edited; anything else is refused instead of being dropped silently.
         var cats = await ctx.Db.Categories.ToListAsync();
-        foreach (var o in incoming.Objects())
+        var sent = incoming.Objects().ToList();
+        SyncHelpers.Require(cats.All(c => sent.Any(o => o.Str("id", 64) == "cat_" + c.Id)), "Product categories cannot be deleted. Products and shops use them.");
+        foreach (var o in sent)
         {
-            var name = o.Str("name", 24);
-            var c = cats.FirstOrDefault(x => "cat_" + x.Id == o.Str("id", 64)) ?? cats.FirstOrDefault(x => string.Equals(x.Name, name, StringComparison.OrdinalIgnoreCase));
-            if (c == null)
-            {
-                if (string.IsNullOrWhiteSpace(name)) continue;
-                c = new Category { Name = name.Trim() };
-                ctx.Db.Categories.Add(c); cats.Add(c);
-            }
-            c.Description = o.Str("description", 200); c.Icon = o.Str("icon", 40);
+            var name = o.Str("name", 24)?.Trim();
+            var c = cats.FirstOrDefault(x => "cat_" + x.Id == o.Str("id", 64));
+            SyncHelpers.Require(c != null, "New product categories cannot be added. Use Gifts, Flowers, Cakes or Chocolate.");
+            SyncHelpers.Require(name == null || name == c!.Name, "The category name cannot be changed. You can edit its description and icon.");
+            SyncHelpers.Require(o.Str("status") is null or "Active", "Product categories are always active. Make the products inactive instead.");
+            c!.Description = o.Str("description", 200); c.Icon = o.Str("icon", 40);
         }
     }
 }

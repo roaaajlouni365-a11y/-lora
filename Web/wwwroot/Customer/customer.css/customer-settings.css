@@ -329,6 +329,7 @@ select {
 }
 
 
+.form-group input[type="password"],
 .form-group select {
     width: 100%;
 
@@ -350,8 +351,20 @@ select {
 }
 
 
+.form-group input[type="password"]:focus,
 .form-group select:focus {
     border-color: var(--accent);
+}
+
+
+.settings-layout {
+    row-gap: 16px;
+}
+
+
+.password-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    margin-bottom: 16px;
 }
 
 

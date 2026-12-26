@@ -226,7 +226,7 @@ document.addEventListener(
 
 
                 currentPlanDescription.textContent =
-                    "You are currently using the free Event Box plan.";
+                    "You are currently using the free Élora plan.";
 
 
                 subscriptionStatus.textContent =
@@ -280,7 +280,7 @@ document.addEventListener(
             // =========================
 
             currentPlanName.textContent =
-                "Event Box Plus";
+                "Élora Plus";
 
 
             currentPlanDescription.textContent =

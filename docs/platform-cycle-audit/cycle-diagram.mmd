@@ -1,0 +1,31 @@
+flowchart TD
+P["ÉLORA Platform"] --> R{"User role"}
+R --> CU["Customer"]
+R --> SO["Shop Owner"]
+R --> EC["Event Coordinator<br/>types: Coordinator, Photographer, Activity Provider"]
+R --> AD["Admin"]
+AD -. "approves accounts" .-> SO
+AD -. "approves accounts" .-> EC
+CU --> SH["Shopping"]
+CU --> SV["Services and Experiences"]
+CU --> AI["AI Assistant"]
+CU --> AC["My Account"]
+AI -.-> SH
+AI -.-> SV
+SH --> OR["Order"]
+OR --> OM["Order management by each shop owner"]
+SO --> OM
+AD -. "oversees and confirms cash" .-> OM
+SV --> RQ["Booking request"]
+RQ --> OF["Price offer by the provider"]
+EC --> OF
+OF --> AQ{"Customer accepts?"}
+AQ -- "Yes" --> BM["Booking management"]
+AQ -- "No" --> X["Rejected or cancelled, with a reason"]
+OM --> X
+OM --> UP["Customer updates"]
+BM --> UP
+X --> UP
+UP --> CO["Completion: Delivered or Completed"]
+CO --> FB["Customer review"]
+FB --> MO["Admin approves the review"]

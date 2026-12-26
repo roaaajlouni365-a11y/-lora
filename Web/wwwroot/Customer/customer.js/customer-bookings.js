@@ -56,10 +56,13 @@ document.addEventListener("DOMContentLoaded", function () {
                 image: safeImage(service?.image || service?.imageUrl || (Array.isArray(service?.images) ? service.images[0] : "") || b.serviceImage),
                 coordinatorId: coordinator?.id ?? b.coordinatorId ?? b.providerId,
                 coordinatorName: coordinator?.name || "",
-                businessName: coordinator?.businessName || b.providerName || "Event coordinator",
+                businessName: coordinator?.businessName || b.providerName || window.EventBoxMarketplace.providerText("Event coordinator", coordinator),
+                text: value => window.EventBoxMarketplace.providerText(value, coordinator),
                 start, end, minutes,
                 location: b.location || "",
                 price: b.price != null && b.price !== "" && Number(b.price) > 0 ? Number(b.price) : null,
+                // Same condition as the details page, where the customer accepts or declines the offer.
+                offer: b.quote?.status === "Offered" && b.status === "Pending" ? Number(b.quote.price) : null,
                 createdAt: Date.parse(b.createdAt) || 0
             };
         });
@@ -106,11 +109,12 @@ document.addEventListener("DOMContentLoaded", function () {
             </div>
             <div class="booking-side">
                 <span class="booking-status status-${esc(s)}"><i class="fa-solid ${statusIcon[s] || "fa-circle"}" aria-hidden="true"></i> ${esc(b.status)}</span>
-                <strong class="booking-price${b.price == null ? " tba" : ""}">${b.price == null ? "Price to be agreed with coordinator" : b.price.toFixed(2) + " JD"}</strong>
+                ${b.offer != null ? `<span class="booking-status status-in-progress"><i class="fa-solid fa-tag" aria-hidden="true"></i> ${localStorage.getItem("eb-lang") === "ar" ? "وصلك عرض سعر" : "Price offer received"}</span>` : ""}
+                <strong class="booking-price${(b.offer ?? b.price) == null ? " tba" : ""}">${(b.offer ?? b.price) == null ? b.text("Price to be agreed with coordinator") : (b.offer ?? b.price).toFixed(2) + " JOD"}</strong>
             </div>
             <div class="booking-actions">
                     <a class="action-primary" href="customer-booking-details.html?id=${encodeURIComponent(b.id)}"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> View Details</a>
-                    ${b.coordinatorId ? `<a class="action-secondary" href="${messageUrl}"><i class="fa-regular fa-comments" aria-hidden="true"></i> Message Coordinator</a>` : ""}
+                    ${b.coordinatorId ? `<a class="action-secondary" href="${messageUrl}"><i class="fa-regular fa-comments" aria-hidden="true"></i> ${b.text("Message Coordinator")}</a>` : ""}
                     ${canReview ? `<a class="action-secondary" href="${reviewUrl}"><i class="fa-regular fa-star" aria-hidden="true"></i> Leave a Review</a>` : ""}
                     ${canCancel ? `<button type="button" class="action-danger" data-cancel="${esc(b.id)}"><i class="fa-solid fa-xmark" aria-hidden="true"></i> Cancel Booking</button>` : ""}
             </div>
@@ -129,7 +133,7 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
         const query = search.value.trim().toLowerCase();
-        const signature = JSON.stringify([bookings.map(b => [b.id, b.status, b.price, b.raw.updatedAt]), query, selectedStatus]);
+        const signature = JSON.stringify([bookings.map(b => [b.id, b.status, b.price, b.offer, b.raw.updatedAt]), query, selectedStatus]);
         if (!force && signature === lastSignature) return;
         lastSignature = signature;
         loading.hidden = true; errorBox.hidden = true;
@@ -165,7 +169,8 @@ document.addEventListener("DOMContentLoaded", function () {
     list.addEventListener("click", event => {
         const button = event.target.closest("[data-cancel]");
         if (!button) return;
-        const reason = window.prompt("Why are you cancelling this booking? The coordinator will see your reason.");
+        const booking = window.EventBoxCustomerRecords.bookings().find(b => String(b.id) === button.dataset.cancel);
+        const reason = window.prompt(window.EventBoxMarketplace.providerText("Why are you cancelling this booking? The coordinator will see your reason.", booking?.coordinatorId ?? booking?.providerId));
         if (reason == null) return;
         if (!reason.trim()) { window.alert("Please enter a reason to cancel the booking."); return; }
         button.disabled = true;

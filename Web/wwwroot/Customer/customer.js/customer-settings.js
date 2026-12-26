@@ -355,12 +355,38 @@ document.addEventListener(
             personalizedRecommendations.checked =
                 settings.personalizedRecommendations;
 
+            // The floating buttons change the same two preferences, so show what is really active.
+            try {
+                languageSelect.value = localStorage.getItem("eb-lang") === "ar" ? "Arabic" : "English";
+                const savedTheme = localStorage.getItem("eb-theme");
+                if (settings.theme !== "System" || savedTheme) {
+                    themeSelect.value = window.EloraTheme?.get() === "dark" ? "Dark" : "Light";
+                }
+            } catch (_) { }
+
         }
 
 
         // =========================
         // SAVE
         // =========================
+
+        function applyPreferences(settings) {
+
+            const dark = settings.theme === "Dark" ||
+                (settings.theme === "System" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+
+            window.EloraTheme?.set(dark ? "dark" : "light");
+
+            const arabic = localStorage.getItem("eb-lang") === "ar";
+
+            // The shared language button stores the choice and reloads the page.
+            if ((settings.language === "Arabic") !== arabic) {
+                setTimeout(() => document.querySelector(".eb-lang-toggle")?.click(), 900);
+            }
+
+        }
+
 
         settingsForm.addEventListener(
             "submit",
@@ -408,13 +434,15 @@ document.addEventListener(
 
                 addNotification(
                     "Settings Updated",
-                    "Your Event Box account settings were updated successfully."
+                    "Your Élora account settings were updated successfully."
                 );
 
 
                 showToast(
                     "Settings saved successfully."
                 );
+
+                applyPreferences(settings);
 
             }
         );

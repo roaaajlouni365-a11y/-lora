@@ -105,7 +105,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function formatMoney(value) {
 
-        return `JD ${Number(
+        return `JOD ${Number(
             value || 0
         ).toFixed(2)}`;
 
@@ -121,7 +121,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const date =
             new Date(
-                `${value}T00:00:00`
+                String(value).length > 10 ? value : `${value}T00:00:00`
             );
 
 

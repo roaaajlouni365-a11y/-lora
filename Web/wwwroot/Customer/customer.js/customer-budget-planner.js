@@ -8,7 +8,7 @@
     const t = (en, a) => (ar() ? a : en);
     const LABEL = { Flowers: "ورد", Cakes: "كيك", Chocolate: "شوكولاتة", Gifts: "هدايا" };
     const label = c => (ar() && LABEL[c]) || c;
-    const money = v => Number(v).toFixed(2) + (ar() ? " د.أ" : " JD");
+    const money = v => Number(v).toFixed(2) + (ar() ? " د.أ" : " JOD");
     function el(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
     function token() { const c = document.cookie.split("; ").find(x => x.startsWith("XSRF-TOKEN-Customer=")); return c ? decodeURIComponent(c.split("=")[1]) : ""; }
 
@@ -55,7 +55,7 @@
         if (busy) return;
         if (!(window.EventBoxAuth && EventBoxAuth.customerLoggedIn())) { message(t("Please sign in to plan your budget.", "يرجى تسجيل الدخول لتخطيط ميزانيتك."), "customer-login.html"); return; }
         const value = Number(budget.value);
-        if (!budget.value || !Number.isFinite(value) || value < 5 || value > 20000) { budget.setAttribute("aria-invalid", "true"); message(t("Enter a budget between 5 and 20000 JD.", "أدخل ميزانية بين 5 و20000 دينار.")); budget.focus(); return; }
+        if (!budget.value || !Number.isFinite(value) || value < 5 || value > 20000) { budget.setAttribute("aria-invalid", "true"); message(t("Enter a budget between 5 and 20000 JOD.", "أدخل ميزانية بين 5 و20000 دينار.")); budget.focus(); return; }
         budget.removeAttribute("aria-invalid");
         const g = guests.value ? Number(guests.value) : null;
         if (g !== null && (!Number.isInteger(g) || g < 1 || g > 2000)) { message(t("Enter between 1 and 2000 guests.", "أدخل عدد ضيوف بين 1 و2000.")); guests.focus(); return; }

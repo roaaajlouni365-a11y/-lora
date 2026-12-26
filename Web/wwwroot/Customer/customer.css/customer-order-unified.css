@@ -59,3 +59,9 @@ html body.el-customer-glass.el-account-shell.el-order-unified main.account-conte
 html body.el-customer-glass.el-account-shell.el-order-unified footer.unified-actions{background:transparent!important;color:var(--text)!important;border:0!important;padding:0!important;min-height:0;width:100%;text-align:start;box-shadow:none}html body.el-customer-glass.el-account-shell.el-order-unified main>a.account-page-back{display:inline-flex;float:none;position:static;margin:0 0 8px;padding:4px 0;background:transparent;border:0;color:#700B12;text-decoration:none;font-size:12px}html body.el-customer-glass.el-account-shell.el-order-unified :is(a,button,summary):focus-visible{outline:2px solid #A65B60;outline-offset:3px}
 
 @media(min-width:1101px) and (max-height:800px){html body.el-customer-glass.el-account-shell.el-order-unified .unified-timeline time{font-size:8px}html body.el-customer-glass.el-account-shell.el-order-unified .unified-order-header h1{font-size:24px;line-height:1.2}html body.el-customer-glass.el-account-shell.el-order-unified .unified-item>strong{font-size:12px}html body.el-customer-glass.el-account-shell.el-order-unified .unified-grid{gap:10px}html body.el-customer-glass.el-account-shell.el-order-unified .unified-grid>section{padding:10px}}
+
+/* The actions sit in a <footer>, so the site footer's pale link colour reached this link. */
+html body.el-customer-glass.el-account-shell.el-order-unified .unified-actions a:not(.primary-btn){color:var(--customer-ink,#2F2119)!important;-webkit-text-fill-color:currentColor}
+
+/* The order buttons are not the page footer, so the account menu margin does not apply to them. */
+html body.el-customer-glass.el-account-shell.el-order-unified.el-account-shell.el-account-shell.el-account-shell footer.unified-actions.unified-actions{margin-inline-start:0}

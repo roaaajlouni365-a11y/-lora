@@ -254,7 +254,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function formatMoney(value) {
 
-        return `JD ${Number(
+        return `JOD ${Number(
             value || 0
         ).toFixed(2)}`;
 
@@ -433,7 +433,7 @@ document.addEventListener("DOMContentLoaded", function () {
                             href="admin-booking-details.html?id=${booking.id}"
                             class="booking-id"
                         >
-                            #${booking.id}
+                            #${escapeHtml(booking.bookingNumber || booking.id)}
                         </a>
 
                     </td>
@@ -519,7 +519,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
                     <td>
                         ${formatTime(
-                            booking.time
+                            booking.startAt
+                                ? new Date(booking.startAt).toTimeString().slice(0, 5)
+                                : booking.time || booking.bookingTime
                         )}
                     </td>
 
@@ -677,7 +679,7 @@ document.addEventListener("DOMContentLoaded", function () {
         document.getElementById(
             "modalBookingId"
         ).textContent =
-            `Booking #${booking.id}`;
+            `Booking #${booking.bookingNumber || booking.id}`;
 
 
         newStatus.value =
@@ -736,9 +738,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
                     const matchesSearch =
 
-                        String(
-                            booking.id || ""
-                        )
+                        `${booking.bookingNumber || ""} ${booking.id || ""}`
+                            .toLowerCase()
                             .includes(search)
 
                         ||
@@ -855,11 +856,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
                         return (
                             new Date(
-                                `${a.date}T${a.time || "00:00"}`
+                                a.startAt || a.date
                             )
                             -
                             new Date(
-                                `${b.date}T${b.time || "00:00"}`
+                                b.startAt || b.date
                             )
                         );
 

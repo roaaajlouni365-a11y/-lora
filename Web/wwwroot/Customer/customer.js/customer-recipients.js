@@ -1,6 +1,8 @@
 document.addEventListener(
     "DOMContentLoaded",
     function () {
+    // User-supplied text is shown as text, never as markup.
+    const safeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 
         const currentCustomer =
             JSON.parse(
@@ -445,15 +447,15 @@ document.addEventListener(
                     card.addEventListener('click',event=>{if(event.target.closest('.details-btn')) localStorage.setItem('giftRecipientContext',JSON.stringify({recipientId:recipient.id,recipientName:name,relationship:recipient.relationship||null,age:recipient.age||null,gender:recipient.gender||null,interests:interestList,birthday:recipient.birthday||null}));});
                     card.innerHTML = `
                         <div class="recipient-avatar">
-                            ${initials(name)}
+                            ${safeHtml(initials(name))}
                         </div>
 
                         <h3>
-                            ${name}
+                            ${safeHtml(name)}
                         </h3>
 
                         <span class="relationship">
-                            ${recipient.relationship || "Other"}
+                            ${safeHtml(recipient.relationship || "Other")}
                         </span>
 
 
@@ -476,7 +478,7 @@ document.addEventListener(
 
 
                         <p class="interests">
-                            ${interestText}
+                            ${safeHtml(interestText)}
                         </p>
 
 

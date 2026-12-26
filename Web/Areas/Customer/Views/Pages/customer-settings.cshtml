@@ -3,6 +3,7 @@
 
 <head>
 <link rel="stylesheet" href="/Customer/customer.css/customer-account-shell.css?v=stable-nav-1">
+<script src="/Customer/customer.js/customer-account-shell.js?v=fixed-nav-2" defer blocking="render"></script>
 <base href="@ViewData["EloraBaseUrl"]">
 <script src="/Share/elora-mvc-navigation.js?v=2"></script>
 <script type="application/json" id="elora-page-state">@Html.Raw(ViewData["EloraPageState"])</script>
@@ -18,11 +19,11 @@
         content="width=device-width, initial-scale=1.0"
     >
 
-    <title>Event Box | Settings</title>
+    <title>Élora | Settings</title>
 
     <link
         rel="stylesheet"
-        href="../customer.css/customer-settings.css?v=b2"
+        href="../customer.css/customer-settings.css?v=pw-1"
     >
 
 
@@ -35,11 +36,12 @@
 <link rel="stylesheet" href="/Customer/customer.css/customer-commerce.css?v=marketplace-6">
 <link rel="stylesheet" href="/Customer/customer.css/customer-glass-surfaces.css?v=solid-home-2">
 <link rel="stylesheet" href="/Customer/customer.css/customer-owner-colors.css?v=ivory-1">
-<link rel="stylesheet" href="/Share/elora-dark-theme.css?v=midnight-3">
+<link rel="stylesheet" href="/Share/elora-dark-theme.css?v=midnight-7">
 
 <link rel="stylesheet" href="/Share/fonts/elora-fonts.css?v=1">
 <link rel="stylesheet" href="/Share/elora-typography.css?v=6">
-<link rel="stylesheet" href="/Customer/customer.css/customer-palette.css?v=6">
+<link rel="stylesheet" href="/Customer/customer.css/customer-palette.css?v=7">
+<link rel="stylesheet" href="/Customer/customer.css/customer-ui.css?v=8">
 </head>
 
 <body class="el-customer-glass">
@@ -63,54 +65,12 @@
                 Settings
             </h1>
 
-            <p>
-                Manage your Event Box preferences
-                and notification settings.
-            </p>
-
         </section>
 
 
         <!-- SETTINGS -->
 
         <section class="settings-layout">
-
-            <!-- SIDEBAR -->
-
-            <aside class="settings-menu">
-
-                <a
-                    href="/Customer/customer-profile"
-                >
-                    Profile
-                </a>
-
-                <a
-                    href="/Customer/customer-notifications"
-                >
-                    Notifications
-                </a>
-
-                <a
-                    href="/Customer/customer-payment-methods"
-                >
-                    Payment Methods
-                </a>
-
-                <a
-                    href="/Customer/customer-subscription"
-                >
-                    Subscription
-                </a>
-
-                <a
-                    href="/Customer/customer-settings"
-                    class="active"
-                >
-                    Settings
-                </a>
-
-            </aside>
 
 
             <!-- FORM -->
@@ -132,11 +92,6 @@
                             <h2>
                                 General Preferences
                             </h2>
-
-                            <p>
-                                Customize how Event Box
-                                works for you.
-                            </p>
 
                         </div>
 
@@ -176,6 +131,10 @@
                                         Light
                                     </option>
 
+                                    <option value="Dark">
+                                        Dark
+                                    </option>
+
                                     <option value="System">
                                         System Default
                                     </option>
@@ -203,11 +162,6 @@
                                 Notification Preferences
                             </h2>
 
-                            <p>
-                                Choose which updates
-                                you want to receive.
-                            </p>
-
                         </div>
 
 
@@ -220,7 +174,7 @@
                                 </h3>
 
                                 <p>
-                                    Receive Event Box updates
+                                    Receive Élora updates
                                     through your email address.
                                 </p>
 
@@ -337,7 +291,7 @@
 
                                 <p>
                                     Receive information about
-                                    your Event Box subscription.
+                                    your Élora subscription.
                                 </p>
 
                             </div>
@@ -366,7 +320,7 @@
 
                                 <p>
                                     Receive promotions,
-                                    offers and Event Box news.
+                                    offers and Élora news.
                                 </p>
 
                             </div>
@@ -400,11 +354,6 @@
                             <h2>
                                 Recommendation Preferences
                             </h2>
-
-                            <p>
-                                Control how saved Event Box
-                                information is used for recommendations.
-                            </p>
 
                         </div>
 
@@ -466,6 +415,39 @@
 
             </section>
 
+
+            <!-- PASSWORD -->
+
+            <section class="settings-card" data-change-password="Customer">
+
+                <div class="section-header">
+                    <span class="section-label">SECURITY</span>
+                    <h2>Change Password</h2>
+                </div>
+
+                <div class="form-grid password-grid">
+                        <div class="form-group">
+                            <label for="currentPassword">Current Password</label>
+                            <input type="password" id="currentPassword" autocomplete="current-password">
+                        </div>
+                        <div class="form-group">
+                            <label for="newPassword">New Password</label>
+                            <input type="password" id="newPassword" autocomplete="new-password">
+                        </div>
+                        <div class="form-group">
+                            <label for="confirmPassword">Confirm New Password</label>
+                            <input type="password" id="confirmPassword" autocomplete="new-password">
+                        </div>
+                </div>
+
+                <p data-password-message role="status"></p>
+
+                <div class="settings-actions">
+                    <button type="button" class="primary-btn" data-password-submit>Change Password</button>
+                </div>
+
+            </section>
+
         </section>
 
     </main>
@@ -485,7 +467,7 @@
             </h2>
 
             <p>
-                Your Event Box preferences will
+                Your Élora preferences will
                 return to the default settings.
             </p>
 
@@ -526,13 +508,15 @@
 
 
 
-<script src="../../js/eventbox-core.js?v=marketplace-guest-6&amp;mvc=1"></script>
+<script src="../../js/eventbox-core.js?v=marketplace-guest-6-ux1-p1-pend1&amp;mvc=1"></script>
 <script src="/Share/eventbox-categories.js?v=chocolate-3&amp;mvc=1"></script>
 <script src="../../js/eventbox-marketplace.js?v=chocolate-1&amp;mvc=1"></script>
-<script src="../../js/eventbox-transactions.js?v=marketplace-guest-6&amp;mvc=1"></script>
+<script src="../../js/eventbox-transactions.js?v=marketplace-guest-6-ux1&amp;mvc=1"></script>
 <script src="/Customer/customer.js/customer-commerce.js?v=chocolate-1&amp;mvc=1"></script>
-<script src="../customer.js/customer-settings.js?v=b2&amp;mvc=1"></script>
-<script src="../../js/eventbox-brand.js?v=no-contact-1&amp;mvc=1"></script>
+<script src="/Share/elora-change-password.js?v=1"></script>
+<script src="../customer.js/customer-settings.js?v=b2-ux1&amp;mvc=1"></script>
+<script src="/Customer/customer.js/customer-ui.js?v=3"></script>
+<script src="../../js/eventbox-brand.js?v=ar-labels-3-ai5&amp;mvc=1"></script>
 </body>
 
 </html>

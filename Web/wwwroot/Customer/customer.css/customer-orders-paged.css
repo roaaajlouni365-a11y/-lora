@@ -66,3 +66,9 @@ html body.el-orders-paged.el-account-shell .account-shared-back{position:absolut
 html body.el-orders-paged.el-account-shell .orders-head{padding:0 0 16px!important;margin:0!important;min-height:0!important}
 html body.el-orders-paged.el-account-shell .orders-head h1{margin:0!important}
 @media(min-width:1201px){body.el-orders-paged .orders-query{grid-template-columns:minmax(160px,1.8fr) minmax(126px,1fr) minmax(126px,1fr) repeat(2,minmax(120px,1fr)) minmax(128px,1fr) auto;gap:8px}body.el-orders-paged .orders-query :is(input[type=date],select){font-size:12px}}
+
+/* The old side menu moved to the account shell, so its empty 300px column must not squeeze the orders. */
+html body.el-orders-paged.el-account-shell .account-page .profile-layout{display:block}
+body.el-orders-paged .orders-query button{min-width:84px;white-space:nowrap}
+body.el-orders-paged .order-content{gap:28px}
+body.el-orders-paged .order-content>.order-product-list{flex:1;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:14px 24px}

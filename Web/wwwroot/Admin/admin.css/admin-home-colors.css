@@ -69,7 +69,7 @@ html.elora-admin body aside.sidebar .logo h2{line-height:1.05!important;font-siz
 html.elora-admin body aside.sidebar .logo .eb-wordmark{font-size:clamp(38px,6.5vh,58px)!important;line-height:1!important;margin:0!important}
 html.elora-admin body aside.sidebar .logo img.eb-brand-image{height:clamp(38px,6.5vh,58px)!important;width:150px!important}
 html.elora-admin body aside.sidebar .logo>span{font-size:12px!important;margin-top:4px!important;line-height:1.2!important}
-html.elora-admin body aside.sidebar nav{flex:1 1 0!important;min-height:0!important;gap:2px!important;justify-content:space-between!important;overflow:visible!important}
+html.elora-admin body aside.sidebar nav{flex:1 1 0!important;min-height:0!important;gap:2px!important;justify-content:space-between!important;overflow:hidden auto!important;scrollbar-width:thin}
 html.elora-admin body aside.sidebar nav a.nav-item{flex:0 0 auto!important;height:clamp(29px,4.4vh,40px)!important;min-height:clamp(29px,4.4vh,40px)!important;padding:5px 12px!important;font-size:13px!important;line-height:1.15!important;gap:10px!important}
 html.elora-admin body aside.sidebar nav a.nav-item i{font-size:13px!important}
 html.elora-admin body aside.sidebar .logout-btn{flex:none!important;min-height:32px!important;height:34px!important;margin-top:10px!important;padding:7px 12px!important;font-size:13px!important;line-height:1.2!important}

@@ -97,7 +97,7 @@ document.addEventListener("DOMContentLoaded", function () {
             startDate: "2026-10-05",
             endDate: "2026-10-25",
             status: "Active",
-            description: "JD 10 discount on qualifying gift box orders.",
+            description: "JOD 10 discount on qualifying gift box orders.",
             createdAt: "2026-10-02T12:00:00"
         },
 
@@ -1913,7 +1913,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function formatMoney(value) {
 
-        return `JD ${Number(
+        return `JOD ${Number(
             value || 0
         ).toFixed(2)}`;
 

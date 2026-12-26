@@ -20,11 +20,6 @@ document.addEventListener("DOMContentLoaded", function () {
             "categoryModal"
         );
 
-    const deleteModal =
-        document.getElementById(
-            "deleteModal"
-        );
-
     const categoryForm =
         document.getElementById(
             "categoryForm"
@@ -79,9 +74,6 @@ document.addEventListener("DOMContentLoaded", function () {
     let editingCategoryId =
         null;
 
-    let deletingCategoryId =
-        null;
-
 
     const defaultCategories = []; // No generated business records; SQL categories are authoritative.
 
@@ -130,59 +122,22 @@ document.addEventListener("DOMContentLoaded", function () {
         getCategories();
 
 
+    // False when the server refused; the page returns to the saved data.
     function saveCategories() {
-
-        localStorage.setItem(
-            "adminCategories",
-            JSON.stringify(
-                categories
-            )
-        );
-
-    }
-
-
-    function getProducts() {
-
         try {
-
-            return JSON.parse(
-                localStorage.getItem(
-                    "adminProducts"
-                ) || "[]"
-            );
-
+            localStorage.setItem("adminCategories", JSON.stringify(categories));
         } catch (error) {
-
-            return [];
-
+            categories = getCategories();
+            showError(error.message);
+            return false;
         }
-
+        categories = getCategories();
+        return true;
     }
 
 
-    function getProductCount(
-        categoryNameValue
-    ) {
-
-        return getProducts().filter(
-            function (product) {
-
-                return (
-                    String(
-                        product.category || ""
-                    )
-                        .toLowerCase()
-                    ===
-                    String(
-                        categoryNameValue || ""
-                    )
-                        .toLowerCase()
-                );
-
-            }
-        ).length;
-
+    function getProductCount(categoryNameValue) {
+        return Number(categories.find(category => category.name === categoryNameValue)?.productCount) || 0;
     }
 
 
@@ -274,16 +229,6 @@ document.addEventListener("DOMContentLoaded", function () {
                                 <i class="fa-solid fa-pen"></i>
                             </button>
 
-
-                            <button
-                                type="button"
-                                class="icon-btn delete delete-category-btn"
-                                data-id="${category.id}"
-                                title="Delete Category"
-                            >
-                                <i class="fa-solid fa-trash"></i>
-                            </button>
-
                         </div>
 
                     </div>
@@ -352,33 +297,7 @@ document.addEventListener("DOMContentLoaded", function () {
                         function () {
 
                             openEditModal(
-                                Number(
-                                    this.dataset.id
-                                )
-                            );
-
-                        }
-                    );
-
-                }
-            );
-
-
-        document
-            .querySelectorAll(
-                ".delete-category-btn"
-            )
-            .forEach(
-                function (button) {
-
-                    button.addEventListener(
-                        "click",
-                        function () {
-
-                            openDeleteModal(
-                                Number(
-                                    this.dataset.id
-                                )
+                                String(this.dataset.id)
                             );
 
                         }
@@ -389,43 +308,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
-
-    function openAddModal() {
-
-        editingCategoryId =
-            null;
-
-
-        document.getElementById(
-            "categoryModalTitle"
-        ).textContent =
-            "Add Category";
-
-
-        categoryForm.reset();
-
-
-        categoryStatus.value =
-            "Active";
-
-
-        categoryIcon.value =
-            "fa-gift";
-
-
-        updateDescriptionCount();
-
-        clearError();
-
-
-        categoryModal.classList.add(
-            "show"
-        );
-
-
-        categoryName.focus();
-
-    }
 
 
     function openEditModal(id) {
@@ -435,8 +317,8 @@ document.addEventListener("DOMContentLoaded", function () {
                 function (item) {
 
                     return (
-                        Number(item.id) ===
-                        Number(id)
+                        String(item.id) ===
+                        String(id)
                     );
 
                 }
@@ -501,36 +383,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    function generateCategoryId() {
-
-        if (
-            categories.length === 0
-        ) {
-
-            return 8001;
-
-        }
-
-
-        return (
-            Math.max(
-                ...categories.map(
-                    function (category) {
-
-                        return Number(
-                            category.id || 0
-                        );
-
-                    }
-                )
-            )
-            +
-            1
-        );
-
-    }
-
-
     function categoryNameExists(
         value
     ) {
@@ -546,8 +398,8 @@ document.addEventListener("DOMContentLoaded", function () {
                         .toLowerCase()
 
                     &&
-                    Number(category.id) !==
-                    Number(editingCategoryId)
+                    String(category.id) !==
+                    String(editingCategoryId)
                 );
 
             }
@@ -559,6 +411,7 @@ document.addEventListener("DOMContentLoaded", function () {
     function saveCategory(
         event
     ) {
+        let done = "";
 
         event.preventDefault();
 
@@ -606,7 +459,7 @@ document.addEventListener("DOMContentLoaded", function () {
             categories.push(
                 {
                     id:
-                        generateCategoryId(),
+                        "cat_new",
 
                     name:
                         name,
@@ -630,9 +483,7 @@ document.addEventListener("DOMContentLoaded", function () {
             );
 
 
-            showToast(
-                "Category added successfully."
-            );
+            done = "Category added successfully.";
 
         } else {
 
@@ -641,8 +492,8 @@ document.addEventListener("DOMContentLoaded", function () {
                     function (category) {
 
                         return (
-                            Number(category.id) ===
-                            Number(editingCategoryId)
+                            String(category.id) ===
+                            String(editingCategoryId)
                         );
 
                     }
@@ -658,8 +509,6 @@ document.addEventListener("DOMContentLoaded", function () {
             }
 
 
-            const oldName =
-                categories[index].name;
 
 
             categories[index] = {
@@ -686,22 +535,17 @@ document.addEventListener("DOMContentLoaded", function () {
             };
 
 
-            updateProductsCategory(
-                oldName,
-                name
-            );
 
 
-            showToast(
-                "Category updated successfully."
-            );
+            done = "Category updated successfully.";
 
         }
 
 
-        saveCategories();
+        if (!saveCategories()) return;
 
         closeCategoryModal();
+        showToast(done);
 
         updateStatistics();
 
@@ -709,192 +553,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
-
-    function updateProductsCategory(
-        oldName,
-        newName
-    ) {
-
-        const products =
-            getProducts();
-
-
-        let changed =
-            false;
-
-
-        products.forEach(
-            function (product) {
-
-                if (
-                    String(
-                        product.category || ""
-                    )
-                        .toLowerCase()
-                    ===
-                    String(oldName)
-                        .toLowerCase()
-                ) {
-
-                    product.category =
-                        newName;
-
-
-                    changed =
-                        true;
-
-                }
-
-            }
-        );
-
-
-        if (changed) {
-
-            localStorage.setItem(
-                "adminProducts",
-                JSON.stringify(
-                    products
-                )
-            );
-
-        }
-
-    }
-
-
-    function openDeleteModal(id) {
-
-        const category =
-            categories.find(
-                function (item) {
-
-                    return (
-                        Number(item.id) ===
-                        Number(id)
-                    );
-
-                }
-            );
-
-
-        if (!category) {
-            return;
-        }
-
-
-        deletingCategoryId =
-            category.id;
-
-
-        const count =
-            getProductCount(
-                category.name
-            );
-
-
-        document.getElementById(
-            "deleteMessage"
-        ).textContent =
-            count > 0
-                ? `This category is linked to ${count} product${count === 1 ? "" : "s"}. Remove or move those products before deleting it.`
-                : `The category "${category.name}" will be permanently removed.`;
-
-
-        document.getElementById(
-            "confirmDeleteBtn"
-        ).disabled =
-            count > 0;
-
-
-        deleteModal.classList.add(
-            "show"
-        );
-
-    }
-
-
-    function closeDeleteModal() {
-
-        deletingCategoryId =
-            null;
-
-
-        deleteModal.classList.remove(
-            "show"
-        );
-
-    }
-
-
-    function deleteCategory() {
-
-        if (
-            deletingCategoryId ===
-            null
-        ) {
-
-            return;
-
-        }
-
-
-        const category =
-            categories.find(
-                function (item) {
-
-                    return (
-                        Number(item.id) ===
-                        Number(deletingCategoryId)
-                    );
-
-                }
-            );
-
-
-        if (!category) {
-            return;
-        }
-
-
-        if (
-            getProductCount(
-                category.name
-            ) > 0
-        ) {
-
-            return;
-
-        }
-
-
-        categories =
-            categories.filter(
-                function (item) {
-
-                    return (
-                        Number(item.id) !==
-                        Number(deletingCategoryId)
-                    );
-
-                }
-            );
-
-
-        saveCategories();
-
-        closeDeleteModal();
-
-        updateStatistics();
-
-        filterCategories();
-
-
-        showToast(
-            "Category deleted successfully."
-        );
-
-    }
 
 
     function filterCategories() {
@@ -1000,7 +658,7 @@ document.addEventListener("DOMContentLoaded", function () {
         document.getElementById(
             "linkedProducts"
         ).textContent =
-            getProducts().length;
+            categories.reduce((total, category) => total + getProductCount(category.name), 0);
 
     }
 
@@ -1157,34 +815,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     document.getElementById(
-        "addCategoryBtn"
-    ).addEventListener(
-        "click",
-        openAddModal
-    );
-
-
-    document.getElementById(
         "closeCategoryModal"
     ).addEventListener(
         "click",
         closeCategoryModal
-    );
-
-
-    document.getElementById(
-        "cancelDeleteBtn"
-    ).addEventListener(
-        "click",
-        closeDeleteModal
-    );
-
-
-    document.getElementById(
-        "confirmDeleteBtn"
-    ).addEventListener(
-        "click",
-        deleteCategory
     );
 
 
@@ -1222,23 +856,6 @@ document.addEventListener("DOMContentLoaded", function () {
             ) {
 
                 closeCategoryModal();
-
-            }
-
-        }
-    );
-
-
-    deleteModal.addEventListener(
-        "click",
-        function (event) {
-
-            if (
-                event.target ===
-                deleteModal
-            ) {
-
-                closeDeleteModal();
 
             }
 

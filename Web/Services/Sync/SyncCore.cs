@@ -44,6 +44,23 @@ public interface IObjectSyncHandler : ISyncHandler
 
 public static class SyncHelpers
 {
+    /// <summary>Attachments sent by a browser: a permitted document or image type, valid base64 and at most 1 MB.</summary>
+    public static void RequireSafeAttachment(JsonObject? attachment)
+    {
+        if (attachment == null) return;
+        var data=attachment.Str("dataUrl", 1_500_000);
+        Require(data!=null&&data.Length<1_500_000,"Attachment must be under 1 MB.");
+        var comma=data!.IndexOf(',');
+        Require(comma>0&&data[..comma].EndsWith(";base64"),"Invalid attachment encoding.");
+        var mime=data[5..comma].Replace(";base64","");
+        Require(new[]{"image/png","image/jpeg","image/webp","image/gif","application/pdf","text/plain","text/csv","application/msword","application/vnd.openxmlformats-officedocument.wordprocessingml.document","application/vnd.ms-excel","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet","application/vnd.ms-powerpoint","application/vnd.openxmlformats-officedocument.presentationml.presentation"}.Contains(mime),"Unsupported attachment type.");
+        byte[] bytes;
+        try { bytes=Convert.FromBase64String(data[(comma+1)..]); } catch { throw new SyncRejectedException("Invalid attachment content."); }
+        Require(bytes.Length<=1024*1024,"Attachment must be under 1 MB.");
+        // The declared type is not trusted: pictures, PDF and text must really be that type, as in the shop chat.
+        if (mime.StartsWith("image/") || mime.StartsWith("text/") || mime == "application/pdf") Threads.ValidateFile(bytes, mime);
+    }
+
     public static IEnumerable<JsonObject> Objects(this JsonArray array) => array.OfType<JsonObject>();
 
     public static void Require(bool condition, string message)
@@ -52,6 +69,9 @@ public static class SyncHelpers
     }
 
     public static readonly string[] HiddenProductStatuses = ["Archived", "Deleted", "Hidden", "Inactive", "Rejected", "Draft", "Pending"];
+
+    /// <summary>False when the admin removed this provider from the customer directory ("Unlist").</summary>
+    public static bool Listed(ApplicationUser u) => u.ProviderProfile?.ListingStatus != "Hidden";
 
     public static bool ActiveApproved(ApplicationUser u) =>
         u.AccountApprovalStatus == "Approved" && u.AccountAccessStatus == "Active" && u.DeletedAt == null;

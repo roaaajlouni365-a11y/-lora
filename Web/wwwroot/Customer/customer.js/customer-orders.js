@@ -522,7 +522,7 @@ document.addEventListener(
                                 </div>
                                 <div class="order-side">
                                     <span class="status-badge ${getStatusClass(order.status)}"><i class="fa-solid ${statusIcon}" aria-hidden="true"></i> ${order.status}</span>
-                                    <strong class="order-total">Total: ${order.total.toFixed(2)} JD</strong>
+                                    <strong class="order-total">Total: ${order.total.toFixed(2)} JOD</strong>
                                     <span class="order-meta">${order.paymentMethod || "Payment not specified"}${order.paymentMethod === "Card" ? " · " + (order.paymentStatus === "Paid" ? "Paid" : "Not paid yet") : ""} · ${order.items.length || order.quantity || 1} item(s)</span>
                                 </div>
                             </div>

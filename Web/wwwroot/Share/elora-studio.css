@@ -11,3 +11,12 @@ body{margin:0}*{box-sizing:border-box}.studio-header{display:flex;align-items:ce
 .studio-category input[type=number]{width:70px;padding:5px 8px}
 .studio-card select{margin-top:8px}
 .studio button:disabled{cursor:default}
+
+/* Shop owner: the same colours and fonts as the other owner pages. */
+.studio[data-role=ShopOwner]{--accent:var(--tulip-red,#a65b60);--bg:var(--tulip-white,#fff);--panel:var(--tulip-white,#fff);--ink:var(--tulip-ink,#1f1a1a);--muted:var(--tulip-text,#6b6260);--line:var(--tulip-line,#ecdfdd);font-family:inherit}
+.eb-dark .studio[data-role=ShopOwner]{--accent:#e6c59f;--on:#182332;--bg:#101b29;--panel:#19283a;--ink:#f4f2ef;--muted:#b8c8d9;--line:#354960}
+.studio[data-role=ShopOwner] .studio-eyebrow,.studio[data-role=ShopOwner] .studio-intro p{display:none}
+.studio[data-role=ShopOwner] .studio-intro{margin:0 0 18px}
+.studio[data-role=ShopOwner] main h1{margin:0;font-size:clamp(28px,3vw,36px)}
+.studio[data-role=ShopOwner] .studio-panel{margin:0;max-width:1100px}
+.studio[data-role=ShopOwner] #make-copy{margin-bottom:16px}

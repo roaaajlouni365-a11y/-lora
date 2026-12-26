@@ -52,8 +52,8 @@ public sealed partial class AccountService(AppDbContext db, UserManager<Applicat
     {
         if (user.AppRole != area.Role) return new(false, "This account cannot sign in here. Use the sign-in page for its role.", Code: "ROLE_MISMATCH");
         if (user.DeletedAt != null || user.AccountAccessStatus == "Deleted") return new(false, "This account has been deleted.", Code: "ACCESS_BLOCKED");
-        if (user.AccountAccessStatus == "Suspended") return new(false, "This account is suspended. Contact Event Box support.", Code: "ACCESS_BLOCKED");
-        if (user.AccountAccessStatus != "Active") return new(false, "This account is not active. Contact Event Box support.", Code: "ACCESS_BLOCKED");
+        if (user.AccountAccessStatus == "Suspended") return new(false, "This account is suspended. Contact Élora support.", Code: "ACCESS_BLOCKED");
+        if (user.AccountAccessStatus != "Active") return new(false, "This account is not active. Contact Élora support.", Code: "ACCESS_BLOCKED");
         await db.Entry(user).Reference(u => u.ProviderProfile).LoadAsync();
 
         string? next = null;
@@ -127,6 +127,8 @@ public sealed partial class AccountService(AppDbContext db, UserManager<Applicat
         var password = data["password"]?.GetValueKind() == System.Text.Json.JsonValueKind.String ? data["password"]!.GetValue<string>() : null;
         var name = data.Str("name", 160) ?? string.Join(' ', new[] { data.Str("firstName", 80), data.Str("lastName", 80) }.Where(s => s != null));
         if (!ValidEmail(email) || string.IsNullOrEmpty(password) || string.IsNullOrWhiteSpace(name)) return new(false, "Name, email and password are required.");
+        // Same rule as the registration page and password recovery.
+        if (!PasswordResetService.StrongEnough(password)) return new(false, PasswordResetService.WeakPassword);
         var user = new ApplicationUser
         {
             Id = Json.NewId("usr"), UserName = email, Email = email, AppRole = AppRoles.Customer, Name = name,

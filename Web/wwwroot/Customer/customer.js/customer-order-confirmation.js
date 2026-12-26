@@ -68,13 +68,13 @@ if (order) {
 
     // Prices
     confirmationSubtotal.textContent =
-        order.subtotal + " JD";
+        Number(order.subtotal).toFixed(2) + " JOD";
 
     confirmationDelivery.textContent =
-        order.deliveryPrice + " JD";
+        Number(order.deliveryPrice).toFixed(2) + " JOD";
 
     confirmationTotal.textContent =
-        order.total + " JD";
+        Number(order.total).toFixed(2) + " JOD";
 
 
     // Address
@@ -129,13 +129,13 @@ if (order) {
         if (item.options?.packageId) {
             const label = document.createElement('small');
             label.className = 'confirmation-package-label';
-            label.textContent = `${item.options.packageName || 'Ready Package'} · ${item.options.packagePart || 'Item'}${item.options.variantName ? ' · ' + item.options.variantName : ''}${item.options.preferredColor ? ' · Preferred color: ' + item.options.preferredColor + ' (request)' : ''}`;
+            label.textContent = `${item.options.packageName || 'Ready Package'} · ${item.options.packagePart || 'Item'}${item.options.variantName ? ' · ' + item.options.variantName : ''}${item.options.preferredColor ? ' · Preferred color: ' + item.options.preferredColor + ' (request)' : ''}${item.options.giftMessage ? ' · Gift message: ' + item.options.giftMessage : ''}`;
             info.append(label);
         }
         info.append(quantity);
         const price = document.createElement('strong');
         price.className = 'confirmation-item-price';
-        price.textContent = (item.price * item.quantity) + ' JD';
+        price.textContent = (item.price * item.quantity).toFixed(2) + ' JOD';
         product.append(thumbnail, info, price);
 
         confirmationItems.appendChild(
@@ -165,24 +165,46 @@ document.addEventListener("DOMContentLoaded", function () {
     const orderId = new URLSearchParams(location.search).get("id") || "";
     const actual = window.EventBoxCustomerRecords?.orders().find(o=>String(o.id)===String(orderId));
     if(state==='success' && actual?.paymentStatus!=='Paid')state='pending';
+    // An old link: the order was paid, changed to cash or closed after this address was made.
+    if(state!=='success' && actual){
+        if(actual.paymentStatus==='Paid')state='success';
+        else if(actual.paymentMethod!=='Card'||['Cancelled','Rejected'].includes(actual.status))return;
+    }
     const box = document.createElement("div");
     box.className = "payment-result payment-" + state;
     box.setAttribute("role", "status");
     const text = { pending: "Payment is awaiting confirmation. Your order is saved.", success: "Payment received. Thank you!", cancelled: "Payment was cancelled. Your order is saved and not paid yet.", failed: "The payment page could not be opened. Your order is saved and not paid yet." }[state];
     if (!text) return;
+    if (state !== "success" && actual) {
+        card.querySelector(".success-icon").hidden = true;
+        card.querySelector(".section-label").textContent = "ORDER SAVED";
+        card.querySelector("h1").textContent = "Complete Your Payment";
+        card.querySelector(".confirmation-message").textContent = "Your order is saved. The shop starts preparing it after payment.";
+    }
     box.innerHTML = '<i class="fa-solid ' + (state === "success" ? "fa-circle-check" : "fa-circle-exclamation") + '" aria-hidden="true"></i><span></span>';
     box.querySelector("span").textContent = text;
     if (state !== "success" && actual?.paymentMethod === "Card" && !["Cancelled","Rejected"].includes(actual.status) && orderId && window.EventBoxPayments) {
         const btn = document.createElement("button");
         btn.type = "button"; btn.className = "pay-again-btn"; btn.textContent = "Pay now";
         btn.addEventListener("click", async function () {
-            btn.disabled = true;
+            btn.disabled = cash.disabled = true;
             const r = await window.EventBoxPayments.startOrderCheckout(orderId);
             if (r.ok && r.url) { location.href = r.url; return; }
-            alert(r.message || "The payment page could not be opened. Please try again.");
-            btn.disabled = false;
+            fail(r);
         });
-        box.appendChild(btn);
+        const cash = document.createElement("button");
+        cash.type = "button"; cash.className = "pay-again-btn pay-cash-btn"; cash.textContent = "Pay on delivery instead";
+        cash.addEventListener("click", async function () {
+            btn.disabled = cash.disabled = true;
+            const r = await window.EventBoxPayments.payOnDelivery(orderId);
+            if (r.ok) { location.replace("customer-order-confirmation.html?id=" + encodeURIComponent(orderId)); return; }
+            fail(r);
+        });
+        const fail = function (r) {
+            box.querySelector("span").textContent = r.message || "The payment page could not be opened. Please try again.";
+            btn.disabled = cash.disabled = false;
+        };
+        box.append(btn, cash);
     }
     card.prepend(box);
 });

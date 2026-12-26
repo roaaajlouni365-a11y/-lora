@@ -59,7 +59,7 @@ public sealed class EloraStudioService(AppDbContext db, BudgetPlannerService bud
             requestedTime = t;
         }
         if (input.Budget > 20000 || input.Reserve < 0 || input.Budget - input.Reserve < 5)
-            throw new ArgumentException("Keep at least 5 JD for products after the coordinator reserve.");
+            throw new ArgumentException("Keep at least 5 JOD for products after the coordinator reserve.");
         BudgetPlan plan;
         try
         {
@@ -74,7 +74,7 @@ public sealed class EloraStudioService(AppDbContext db, BudgetPlannerService bud
         var services = await db.CoordinatorServices.AsNoTracking().Include(s => s.Provider).ThenInclude(u => u.ProviderProfile)
             .Where(s => s.ArchivedAt == null && s.Status == "Active" && s.Provider.AppRole == AppRoles.EventCoordinator && s.Provider.DeletedAt == null)
             .ToListAsync(ct);
-        var providers = services.Where(s => SyncHelpers.ActiveApproved(s.Provider) && s.Provider.ProviderProfile?.AcceptBookings == true
+        var providers = services.Where(s => SyncHelpers.ActiveApproved(s.Provider) && SyncHelpers.Listed(s.Provider) && s.Provider.ProviderProfile?.AcceptBookings == true
                 && s.Provider.SubscriptionStatus == "Active" && s.Provider.SubscriptionExpiresAt > DateTime.UtcNow)
             .Where(s => city.Length == 0 || string.Equals(s.City ?? s.Provider.ProviderProfile?.City, city, StringComparison.OrdinalIgnoreCase)).ToList();
         var ids = providers.Select(s => s.ProviderId).Distinct().ToList();
@@ -85,7 +85,7 @@ public sealed class EloraStudioService(AppDbContext db, BudgetPlannerService bud
                 && b.StartAt > selectedDay.AddDays(-3).ToDateTime(TimeOnly.MinValue))
                 .Select(b => new { b.ProviderId, b.StartAt, b.EndAt }).ToListAsync(ct)
             : [];
-        var ratings = await db.Reviews.AsNoTracking().Where(r => r.ProviderId != null && ids.Contains(r.ProviderId) && r.Status == "Approved")
+        var ratings = await db.Reviews.AsNoTracking().Where(r => r.ProviderId != null && ids.Contains(r.ProviderId) && (r.Status == "Published" || r.Status == "Approved"))
             .GroupBy(r => r.ProviderId).Select(g => new { Id = g.Key, Rating = g.Average(r => (double)r.Rating) }).ToListAsync(ct);
         var matches = providers.Select(s => {
             var r = rules.Where(r => r.ProviderId == s.ProviderId).ToList();

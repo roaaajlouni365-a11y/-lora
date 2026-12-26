@@ -537,7 +537,7 @@ document.addEventListener(
             ).textContent =
                 price > 0
                     ? price.toFixed(2) +
-                      " JD"
+                      " JOD"
                     : "Not set";
 
 
@@ -597,7 +597,7 @@ document.addEventListener(
             ).textContent =
                 price > 0
                     ? price.toFixed(2) +
-                      " JD"
+                      " JOD"
                     : "Not set";
 
 

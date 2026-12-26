@@ -27,7 +27,7 @@ const BAG='M5.500 8h13l1 12h-15ZM9 10V7a3 3 0 0 1 6 0v3';
 const QUOTE='M4 18V11.500C4 8 6 5.800 9.500 5v2.400C7.900 8 7.200 9 7.200 10.500H10V18Zm10 0V11.500C14 8 16 5.800 19.500 5v2.400c-1.600.6-2.300 1.600-2.300 3.100H20V18Z';
 // A few records hold their name typed twice in a row; show it once.
 function cleanName(value){const name=String(value||'').trim(),half=name.length/2;return half>3&&Number.isInteger(half)&&name.slice(0,half)===name.slice(half)?name.slice(0,half):name;}
-function safeUrl(raw){try{const url=new URL(raw,location.href);return ['http:','https:'].includes(url.protocol)||/^data:image\/(png|jpeg|webp);base64,/i.test(raw)?url.href:'';}catch(_){return '';}}
+function safeUrl(raw){if(!raw)return '';try{const url=new URL(raw,location.href);return ['http:','https:'].includes(url.protocol)||/^data:image\/(png|jpeg|webp);base64,/i.test(raw)?url.href:'';}catch(_){return '';}}
 const sample=record=>record.isDemo||/^demo_/.test(String(record.id));
 
 // ---------- 02: the activity circle shows an activity customers can really open ----------
@@ -79,7 +79,7 @@ function productCard(p){
  if(!p.variants?.length){action=el('button',{type:'button',class:'eh-add','aria-label':t('Add '+name+' to cart','إضافة '+name+' إلى السلة')},icon(BAG));action.onclick=()=>add(p,action);}
  return el('li',{class:'eh-item'},
   el('a',{class:'eh-photo',href:url,tabindex:-1,'aria-hidden':'true'},image),heart,
-  el('div',{class:'eh-item-row'},el('div',{},el('h3',{class:'notranslate',translate:'no'},el('a',{href:url},name)),el('p',{class:'eh-price notranslate',translate:'no',dir:'ltr'},Number(p.price).toFixed(2)+' JD')),action));
+  el('div',{class:'eh-item-row'},el('div',{},el('h3',{class:'notranslate',translate:'no'},el('a',{href:url},name)),el('p',{class:'eh-price notranslate',translate:'no',dir:'ltr'},Number(p.price).toFixed(2)+' JOD')),action));
 }
 function syncArrows(){
  const max=track.scrollWidth-track.clientWidth,at=Math.abs(track.scrollLeft);

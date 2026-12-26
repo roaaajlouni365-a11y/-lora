@@ -218,40 +218,40 @@ body.shopowner-shell .gauge-foot b{color:#4B0000}
 
 /* Shop Owner dark mode */
 body.shopowner-shell.shop-dark{
-  --bg-outer:#4B0000;--bg-main:#4B0000;--sidebar-bg:#4B0000;--card-bg:#4B0000;--primary:#948580;--primary-light:#C4B1CE;--active-menu:#58080E;
-  --text-primary:#F6E9E5;--text-secondary:#DEBAB6;--border-color:#700B12;--primary-soft:#4B0000;
-  --eb-sidebar-bg:#4B0000;--eb-main-bg:#4B0000;--eb-card-bg:#4B0000;--eb-soft-blush:#58080E;--eb-soft-gray:#700B12;--eb-text-primary:#F6E9E5;--eb-text-secondary:#DEBAB6;
+  --bg-outer:var(--dark-card);--bg-main:var(--dark-card);--sidebar-bg:var(--dark-card);--card-bg:var(--dark-card);--primary:var(--dark-gold);--primary-light:var(--dark-gold);--active-menu:var(--dark-hover);
+  --text-primary:var(--dark-text);--text-secondary:var(--dark-muted);--border-color:var(--dark-border);--primary-soft:var(--dark-card);
+  --eb-sidebar-bg:var(--dark-card);--eb-main-bg:var(--dark-card);--eb-card-bg:var(--dark-card);--eb-soft-blush:var(--dark-hover);--eb-soft-gray:var(--dark-border);--eb-text-primary:var(--dark-text);--eb-text-secondary:var(--dark-muted);
   --dash-shadow:0 1px 2px rgba(0,0,0,.3),0 10px 26px rgba(0,0,0,.35);
-  background:#4B0000!important;color:#F6E9E5
+  background:var(--dark-card)!important;color:var(--dark-text)
 }
-html:has(body.shopowner-shell.shop-dark){background:#4B0000!important}
-body.shopowner-shell.shop-dark :is(.sidebar,.dashboard-panel,.stat-card,.small-stat-card,.card,.panel,.dashboard-card,.content-card,.chart-card,.table-card,.form-card,.products-section,.recent-orders,.review-card,.order-card,.quick-action,.dashboard-topbar .owner-profile,.modal,.modal-content,.product-card,.inventory-card,.filters,.toolbar,.page-header,.top-header,.topbar){background:#4B0000!important;border-color:#700B12!important;color:#F6E9E5!important}
-body.shopowner-shell.shop-dark :is(h1,h2,h3,h4,strong,label,th){color:#F6E9E5!important}
-body.shopowner-shell.shop-dark :is(p,span,small,td,li){color:#DEBAB6}
-body.shopowner-shell.shop-dark table th{background:#4B0000!important}
-body.shopowner-shell.shop-dark table td{border-color:#700B12!important}
-body.shopowner-shell.shop-dark table tbody tr:hover td{background:#4B0000}
-body.shopowner-shell.shop-dark :is(input:not([type=checkbox]):not([type=radio]),select,textarea){background:#4B0000!important;color:#F6E9E5!important;border-color:#58080E!important}
-body.shopowner-shell.shop-dark .sidebar nav a.active,body.shopowner-shell.shop-dark .sidebar .nav-item.active{background:#58080E!important;color:#F6E9E5!important}
-body.shopowner-shell.shop-dark .sidebar nav a,body.shopowner-shell.shop-dark .sidebar .nav-item{color:#DEBAB6!important}
-body.shopowner-shell.shop-dark .sidebar nav a i,body.shopowner-shell.shop-dark .sidebar .nav-item i{color:#DEBAB6!important}
-body.shopowner-shell.shop-dark .sidebar .logout-btn{background:transparent!important;color:#F6E9E5!important;border-color:#58080E!important}
-body.shopowner-shell.shop-dark :is(.stat-icon,.panel-symbol,.action-icon,.quick-action span){background:#4B0000!important;color:#DEBAB6!important}
-body.shopowner-shell.shop-dark :is(.stat-icon,.panel-symbol) i{color:#DEBAB6!important}
-body.shopowner-shell.shop-dark .gauge-panel path:first-of-type{stroke:#700B12}
-body.shopowner-shell.shop-dark :is(.dashboard-layout,main,.dashboard-main,.shop-dashboard-main,.main-content,.page-content){background:#4B0000!important}
-body.shopowner-shell.shop-dark .sidebar :is(nav a.active,.nav-item.active,a[aria-current=page]){background:#58080E!important;color:#F6E9E5!important}
-body.shopowner-shell.shop-dark .sidebar .logout-btn,body.shopowner-shell.shop-dark .sidebar .theme-toggle{background:#4B0000!important;color:#F6E9E5!important;border-color:#58080E!important}
-body.shopowner-shell.shop-dark :is(.metric-chip,.status-pill,.revenue-total span,.top-products-list li span:last-child,.badge,.status-badge,.revenue-tabs,.owner-profile,.notification){background:#4B0000!important;color:#F6E9E5!important;border-color:#58080E!important}
-body.shopowner-shell.shop-dark .revenue-tabs button{color:#DEBAB6!important;background:transparent!important}
-body.shopowner-shell.shop-dark .revenue-tabs button.active{background:#A65B60!important;color:#F6E9E5!important}
-body.shopowner-shell.shop-dark .top-products-list li :is(.product-icon,span:first-child){background:#4B0000!important}
-body.shopowner-shell.shop-dark .owner-avatar{background:#58080E!important;color:#F6E9E5!important}
+html:has(body.shopowner-shell.shop-dark){background:var(--dark-card)!important}
+body.shopowner-shell.shop-dark :is(.sidebar,.dashboard-panel,.stat-card,.small-stat-card,.card,.panel,.dashboard-card,.content-card,.chart-card,.table-card,.form-card,.products-section,.recent-orders,.review-card,.order-card,.quick-action,.dashboard-topbar .owner-profile,.modal,.modal-content,.product-card,.inventory-card,.filters,.toolbar,.page-header,.top-header,.topbar){background:var(--dark-card)!important;border-color:var(--dark-border)!important;color:var(--dark-text)!important}
+body.shopowner-shell.shop-dark :is(h1,h2,h3,h4,strong,label,th){color:var(--dark-text)!important}
+body.shopowner-shell.shop-dark :is(p,span,small,td,li){color:var(--dark-muted)}
+body.shopowner-shell.shop-dark table th{background:var(--dark-card)!important}
+body.shopowner-shell.shop-dark table td{border-color:var(--dark-border)!important}
+body.shopowner-shell.shop-dark table tbody tr:hover td{background:var(--dark-card)}
+body.shopowner-shell.shop-dark :is(input:not([type=checkbox]):not([type=radio]),select,textarea){background:var(--dark-card)!important;color:var(--dark-text)!important;border-color:var(--dark-hover)!important}
+body.shopowner-shell.shop-dark .sidebar nav a.active,body.shopowner-shell.shop-dark .sidebar .nav-item.active{background:var(--dark-hover)!important;color:var(--dark-text)!important}
+body.shopowner-shell.shop-dark .sidebar nav a,body.shopowner-shell.shop-dark .sidebar .nav-item{color:var(--dark-muted)!important}
+body.shopowner-shell.shop-dark .sidebar nav a i,body.shopowner-shell.shop-dark .sidebar .nav-item i{color:var(--dark-muted)!important}
+body.shopowner-shell.shop-dark .sidebar .logout-btn{background:transparent!important;color:var(--dark-text)!important;border-color:var(--dark-hover)!important}
+body.shopowner-shell.shop-dark :is(.stat-icon,.panel-symbol,.action-icon,.quick-action span){background:var(--dark-card)!important;color:var(--dark-muted)!important}
+body.shopowner-shell.shop-dark :is(.stat-icon,.panel-symbol) i{color:var(--dark-muted)!important}
+body.shopowner-shell.shop-dark .gauge-panel path:first-of-type{stroke:var(--dark-border)}
+body.shopowner-shell.shop-dark :is(.dashboard-layout,main,.dashboard-main,.shop-dashboard-main,.main-content,.page-content){background:var(--dark-card)!important}
+body.shopowner-shell.shop-dark .sidebar :is(nav a.active,.nav-item.active,a[aria-current=page]){background:var(--dark-hover)!important;color:var(--dark-text)!important}
+body.shopowner-shell.shop-dark .sidebar .logout-btn,body.shopowner-shell.shop-dark .sidebar .theme-toggle{background:var(--dark-card)!important;color:var(--dark-text)!important;border-color:var(--dark-hover)!important}
+body.shopowner-shell.shop-dark :is(.metric-chip,.status-pill,.revenue-total span,.top-products-list li span:last-child,.badge,.status-badge,.revenue-tabs,.owner-profile,.notification){background:var(--dark-card)!important;color:var(--dark-text)!important;border-color:var(--dark-hover)!important}
+body.shopowner-shell.shop-dark .revenue-tabs button{color:var(--dark-muted)!important;background:transparent!important}
+body.shopowner-shell.shop-dark .revenue-tabs button.active{background:var(--dark-gold)!important;color:var(--dark-on-gold)!important}
+body.shopowner-shell.shop-dark .top-products-list li :is(.product-icon,span:first-child){background:var(--dark-card)!important}
+body.shopowner-shell.shop-dark .owner-avatar{background:var(--dark-hover)!important;color:var(--dark-text)!important}
 body.shopowner-shell.shop-dark .sidebar .logo :is(img,.eb-brand-image){filter:brightness(1.6) saturate(.6)!important}
-body.shopowner-shell.shop-dark .chart-empty,body.shopowner-shell.shop-dark .revenue-chart text{color:#DEBAB6;fill:#DEBAB6}
-body.shopowner-shell.shop-dark .owner-profile :is(strong,#ownerName,.owner-copy strong){color:#F6E9E5!important}body.shopowner-shell.shop-dark .owner-profile :is(span,i){color:#DEBAB6!important}
+body.shopowner-shell.shop-dark .chart-empty,body.shopowner-shell.shop-dark .revenue-chart text{color:var(--dark-muted);fill:var(--dark-muted)}
+body.shopowner-shell.shop-dark .owner-profile :is(strong,#ownerName,.owner-copy strong){color:var(--dark-text)!important}body.shopowner-shell.shop-dark .owner-profile :is(span,i){color:var(--dark-muted)!important}
 body.shopowner-shell .dashboard-topbar .topbar-new{margin-left:auto}
-html body.shopowner-shell.shop-dark aside.sidebar nav.sidebar-menu a.nav-item.active,html body.shopowner-shell.shop-dark aside.sidebar nav a.active{background:#58080E!important;color:#F2DFDB!important}html body.shopowner-shell.shop-dark aside.sidebar nav a.active i{color:#DEBAB6!important}html body.shopowner-shell.shop-dark aside.sidebar button.logout-btn{background:#4B0000!important;color:#F2DFDB!important;border:1px solid #58080E!important}
+html body.shopowner-shell.shop-dark aside.sidebar nav.sidebar-menu a.nav-item.active,html body.shopowner-shell.shop-dark aside.sidebar nav a.active{background:var(--dark-hover)!important;color:var(--dark-text)!important}html body.shopowner-shell.shop-dark aside.sidebar nav a.active i{color:var(--dark-muted)!important}html body.shopowner-shell.shop-dark aside.sidebar button.logout-btn{background:var(--dark-card)!important;color:var(--dark-text)!important;border:1px solid var(--dark-hover)!important}
 
 /* ===== Shop Owner palette: dusty blue + warm beige (reference image) ===== */
 body.shopowner-shell:not(.shop-dark){

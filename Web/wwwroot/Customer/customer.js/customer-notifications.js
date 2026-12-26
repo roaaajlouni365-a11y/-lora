@@ -47,6 +47,9 @@ document.addEventListener(
 
 
         let deletingId = null;
+
+        // Newest notification id -> every id shown in its card.
+        let groupedIds = new Map();
         document.body.classList.add('el-notifications-designed');
         const notificationArabic = localStorage.getItem('eb-lang') === 'ar';
         const nt = (en, ar) => notificationArabic ? ar : en;
@@ -200,10 +203,11 @@ document.addEventListener(
             notification
         ) {
             if(/^SUPPORT_/.test(notification.eventType||notification.type||"")){const ref=notification.referenceId||notification.relatedEntityId;return notification.link||"customer-coordinator-messages.html?supportChat="+encodeURIComponent(ref||"");}
+            if((notification.eventType||notification.type)==='FEEDBACK_REPLY')return 'customer-feedback.html';
             const category=categoryOf(notification.eventType||notification.type);
             if(category==='Messages')return 'customer-coordinator-messages.html';
             if(category==='Reminders')return 'customer-reminders.html';
-            if(category==='Payments')return notification.link||'customer-orders.html';
+            if(category==='Payments'){const order=/^PAYMENT_(RECEIVED|REFUNDED)$/.test(notification.eventType||'')&&(notification.referenceId||notification.relatedEntityId);return order?'customer-order-tracking.html?id='+encodeURIComponent(order):notification.link||'customer-orders.html';}
 
             const type =
                 String(
@@ -486,8 +490,15 @@ document.addEventListener(
                 "none";
 
 
+            // One card per order or booking: the newest update, with the earlier ones inside it.
+            const threads=new Map(),latest=[];
+            for(const item of filtered){const ref=item.referenceId||item.relatedEntityId,kind=categoryOf(item.eventType||item.type);const thread=ref&&['Orders','Bookings'].includes(kind)?kind+':'+ref:null;if(thread&&threads.has(thread)){threads.get(thread).push(item);continue;}if(thread)threads.set(thread,[]);latest.push(item);}
+            const earlierUpdates=item=>threads.get(categoryOf(item.eventType||item.type)+':'+(item.referenceId||item.relatedEntityId))||[];
+
+            groupedIds=new Map(latest.map(item=>[String(item.id),[item,...earlierUpdates(item)].map(x=>String(x.id))]));
+
             let previousGroup='';
-            filtered.forEach(
+            latest.forEach(
                 function (notification) {
 
                     const stamp=new Date(notification.timestamp||notification.createdAt);const today=new Date();today.setHours(0,0,0,0);const yesterday=new Date(today);yesterday.setDate(yesterday.getDate()-1);const group=stamp>=today?'Today':stamp>=yesterday?'Yesterday':'Earlier';if(group!==previousGroup){const heading=document.createElement('h2');heading.className='notification-day-heading';heading.textContent=group;notificationsList.append(heading);previousGroup=group;}
@@ -561,7 +572,7 @@ document.addEventListener(
                         <div class="notification-actions">
 
                             ${
-                                !isRead(notification)
+                                [notification, ...earlierUpdates(notification)].some(item => !isRead(item))
                                     ? `
                                         <button
                                             type="button"
@@ -600,6 +611,7 @@ document.addEventListener(
                     `;
 
 
+                    const earlier=earlierUpdates(notification);if(earlier.length){const more=document.createElement('details');more.className='notification-earlier';more.innerHTML='<summary>'+(notificationArabic?'تحديثات سابقة ('+earlier.length+')':earlier.length+' earlier update'+(earlier.length===1?'':'s'))+'</summary><ul>'+earlier.map(x=>'<li><strong>'+safeText(x.title||'Élora Update')+'</strong> <span>'+safeText(x.message||'')+'</span> <time>'+formatDate(x.timestamp||x.createdAt)+'</time></li>').join('')+'</ul>';card.querySelector('.notification-content').append(more);if(earlier.some(x=>!isRead(x)))card.classList.add('unread');}
                     notificationsList.appendChild(
                         card
                     );
@@ -688,6 +700,7 @@ document.addEventListener(
                         new Date()
                             .toISOString();
 
+                    markEarlierRead(notifications, id);
 
                     const target =
                         getNotificationLink(
@@ -744,6 +757,19 @@ document.addEventListener(
         // MARK READ
         // =========================
 
+        // Reading a card reads the earlier updates inside it.
+        function markEarlierRead(notifications, id) {
+            const ids = groupedIds.get(String(id)) || [];
+            for (const item of notifications) {
+                if (ids.includes(String(item.id)) && !isRead(item)) {
+                    item.read = true;
+                    item.isRead = true;
+                    item.readAt = new Date().toISOString();
+                }
+            }
+        }
+
+
         function markAsRead(id) {
 
             const notifications =
@@ -781,6 +807,8 @@ document.addEventListener(
                 new Date()
                     .toISOString();
 
+
+            markEarlierRead(notifications, id);
 
             saveNotifications(
                 notifications
@@ -887,7 +915,8 @@ document.addEventListener(
                 }
 
 
-                EventBoxMarketplace.dismissNotification(deletingId);
+                const removing = groupedIds.get(String(deletingId)) || [String(deletingId)];
+                removing.forEach(id => EventBoxMarketplace.dismissNotification(id));
                 let notifications =
                     getNotifications();
 
@@ -895,12 +924,7 @@ document.addEventListener(
                 notifications =
                     notifications.filter(
                         notification =>
-                            String(
-                                notification.id
-                            ) !==
-                            String(
-                                deletingId
-                            )
+                            !removing.includes(String(notification.id))
                     );
 
 

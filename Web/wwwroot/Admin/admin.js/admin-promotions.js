@@ -119,7 +119,7 @@ document.addEventListener("DOMContentLoaded", function () {
             status: "Scheduled",
 
             description:
-                "Save JD 20 on selected photography services.",
+                "Save JOD 20 on selected photography services.",
 
             createdAt:
                 "2026-10-09T10:30:00"
@@ -1759,7 +1759,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
 
-        return `JD ${Number(
+        return `JOD ${Number(
             promotion.discountValue || 0
         ).toFixed(2)} OFF`;
 

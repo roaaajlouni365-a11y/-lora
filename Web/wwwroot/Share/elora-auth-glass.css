@@ -84,6 +84,7 @@ html.elora-auth body.elora-auth-page {
 .elora-auth-page :is(.status,.form-alert,.co-error,.form-message,.form-error):not(:empty) {padding:10px 12px;border:1px solid var(--auth-selected);border-radius:10px;background:var(--auth-soft)!important}
 .elora-auth-page :is(.error-message,.form-alert):empty {display:none!important}
 .elora-auth-page :is(.form-alert.success,.success-box,.co-receipt) {background:var(--auth-success)!important;color:#000!important;border-color:var(--auth-success)!important}
+.elora-auth-page.auth-recovery .success-box {background:transparent!important;color:var(--auth-ink)!important}
 .elora-auth-page .co-receipt {width:100%;padding:32px;border-radius:24px}
 .elora-auth-page .co-documents {border:1px solid var(--auth-line);background:var(--auth-field);border-radius:14px;padding:18px}
 /* Account choices preserve native radios and the existing destinations. */

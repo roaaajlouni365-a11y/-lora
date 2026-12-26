@@ -88,6 +88,13 @@ public sealed class StripeGateway(HttpClient http, Microsoft.Extensions.Options.
         return ToSession(await SendAsync(req));
     }
 
+    /// <summary>Closes an open hosted page, so it can no longer be paid. Stripe refuses this when it is not open.</summary>
+    public async Task<Session> ExpireCheckoutAsync(string sessionId)
+    {
+        using var req = Request(HttpMethod.Post, "checkout/sessions/" + Uri.EscapeDataString(sessionId) + "/expire");
+        return ToSession(await SendAsync(req));
+    }
+
     /// <summary>Full refund of a captured payment.</summary>
     public async Task<string> RefundAsync(string paymentIntentId, string idempotencyKey)
     {

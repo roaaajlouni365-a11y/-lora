@@ -851,3 +851,8 @@ body {
     }
 
 }
+/* Few sales: bars keep a normal width. Nothing yet: a short note. */
+.revenue-chart{justify-content:center}
+.revenue-chart .chart-column{max-width:110px}
+.analytics-empty{margin:auto;padding:24px;text-align:center;color:var(--eb-text-secondary,#6B6260)}
+html.eb-dark.elora-midnight:is(#elora-dark-scope,html):is(#elora-dark-scope,html):is(#elora-dark-scope,html):is(#elora-dark-scope,html):is(#elora-dark-scope,html):is(#elora-dark-scope,html):is(#elora-dark-scope,html):is(#elora-dark-scope,html):is(#elora-dark-scope,html):is(#elora-dark-scope,html):is(#elora-dark-scope,html):is(#elora-dark-scope,html) body .analytics-empty{color:var(--dark-muted)!important}

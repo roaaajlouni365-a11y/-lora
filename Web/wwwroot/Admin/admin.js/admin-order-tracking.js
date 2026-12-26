@@ -33,39 +33,16 @@ document.addEventListener("DOMContentLoaded", function () {
     const statusOrder = [
         "Pending",
         "Confirmed",
-        "Processing",
-        "Shipped",
+        "Preparing",
+        "Ready",
+        "Out for Delivery",
         "Delivered"
     ];
 
 
     function getOrders() {
 
-        try {
-
-            return JSON.parse(
-                localStorage.getItem(
-                    "adminOrders"
-                ) || "[]"
-            );
-
-        } catch (error) {
-
-            return [];
-
-        }
-
-    }
-
-
-    function saveOrders(orders) {
-
-        localStorage.setItem(
-            "adminOrders",
-            JSON.stringify(
-                orders
-            )
-        );
+        return EventBoxMarketplace.orders();
 
     }
 
@@ -102,8 +79,8 @@ document.addEventListener("DOMContentLoaded", function () {
             function (order) {
 
                 return (
-                    Number(order.id) ===
-                    Number(id)
+                    String(order.id) ===
+                    String(id)
                 );
 
             }
@@ -225,7 +202,7 @@ document.addEventListener("DOMContentLoaded", function () {
         document.getElementById(
             "orderNumber"
         ).textContent =
-            `Order #${order.id}`;
+            `Order #${order.orderNumber || order.id}`;
 
 
         document.getElementById(
@@ -274,6 +251,7 @@ document.addEventListener("DOMContentLoaded", function () {
         document.getElementById(
             "customerPhone"
         ).textContent =
+            order.customerPhone ||
             order.phone ||
             "-";
 
@@ -294,7 +272,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
         const trackingValue =
-            order.trackingNumber ||
+            order.trackingNumber
+            ||
+            Object.values(order.fulfillments || {})
+                .map(part => part.trackingNumber)
+                .filter(Boolean)
+                .join(", ")
+            ||
             "Not assigned";
 
 
@@ -311,6 +295,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
         const city =
+            order.delivery?.city
+
+            ||
+
             order.deliveryCity
             ||
             order.city
@@ -319,6 +307,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
         const address =
+            [order.delivery?.address, order.delivery?.area].filter(Boolean).join(", ")
+
+            ||
+
             order.deliveryAddress
             ||
             order.address
@@ -350,12 +342,6 @@ document.addEventListener("DOMContentLoaded", function () {
             address;
 
 
-        document.getElementById(
-            "estimatedDelivery"
-        ).textContent =
-            formatDate(
-                order.estimatedDelivery
-            );
 
 
         document.getElementById(
@@ -394,8 +380,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
         if (
-            order.status ===
-            "Cancelled"
+            ["Cancelled", "Rejected"].includes(order.status)
         ) {
 
             const cancelledItem =
@@ -416,16 +401,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 <div class="timeline-content">
 
-                    <h3>Order Cancelled</h3>
+                    <h3>Order ${escapeHtml(order.status)}</h3>
 
                     <p>
-                        This order has been cancelled.
+                        This order was ${escapeHtml(order.status.toLowerCase())}.
                     </p>
 
                     <span>
                         ${escapeHtml(
-                            order.statusNote ||
-                            "Order cancelled"
+                            getTrackingHistory(order).at(-1)?.note ||
+                            order.cancellationReason ||
+                            "-"
                         )}
                     </span>
 
@@ -464,15 +450,22 @@ document.addEventListener("DOMContentLoaded", function () {
                 description: "The provider has confirmed the order."
             },
             {
-                status: "Processing",
+                status: "Preparing",
                 icon: "fa-box",
                 title: "Preparing Order",
                 description: "The order is being prepared."
             },
             {
-                status: "Shipped",
+                status: "Ready",
+                icon: "fa-box-open",
+                title: "Ready",
+                description: "The order is packed and ready."
+            },
+
+            {
+                status: "Out for Delivery",
                 icon: "fa-truck",
-                title: "Order Shipped",
+                title: "Out for Delivery",
                 description: "The order is on the way to the customer."
             },
             {
@@ -611,7 +604,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 break;
 
 
-            case "Processing":
+            case "Preparing":
 
                 icon.innerHTML =
                     '<i class="fa-solid fa-box"></i>';
@@ -622,13 +615,35 @@ document.addEventListener("DOMContentLoaded", function () {
                 break;
 
 
-            case "Shipped":
+            case "Ready":
+
+                icon.innerHTML =
+                    '<i class="fa-solid fa-box-open"></i>';
+
+                description.textContent =
+                    "The order is packed and ready.";
+
+                break;
+
+
+            case "Rejected":
+
+                icon.innerHTML =
+                    '<i class="fa-solid fa-xmark"></i>';
+
+                description.textContent =
+                    "The shop could not accept this order.";
+
+                break;
+
+
+            case "Out for Delivery":
 
                 icon.innerHTML =
                     '<i class="fa-solid fa-truck"></i>';
 
                 description.textContent =
-                    "The order has been shipped and is on the way.";
+                    "The order is on the way to the customer.";
 
                 break;
 
@@ -670,18 +685,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function getTrackingHistory(order) {
 
-        if (
-            Array.isArray(
-                order.trackingHistory
-            )
-        ) {
-
-            return order.trackingHistory;
-
-        }
-
-
-        return [];
+        return (Array.isArray(order.statusHistory) ? order.statusHistory : [])
+            .map(
+                entry => ({
+                    status: entry.status,
+                    note: entry.reason,
+                    updatedAt: entry.timestamp
+                })
+            );
 
     }
 
@@ -799,48 +810,26 @@ document.addEventListener("DOMContentLoaded", function () {
     function openTrackingModal() {
 
         if (!currentOrder) {
-
             return;
-
         }
 
+        document.getElementById("modalOrderNumber").textContent =
+            `Order #${currentOrder.orderNumber || currentOrder.id}`;
 
-        document.getElementById(
-            "modalOrderNumber"
-        ).textContent =
-            `Order #${currentOrder.id}`;
-
-
-        document.getElementById(
-            "newTrackingStatus"
-        ).value =
-            currentOrder.status ||
-            "Pending";
-
-
-        document.getElementById(
-            "newTrackingNumber"
-        ).value =
-            currentOrder.trackingNumber ||
-            "";
-
-
-        document.getElementById(
-            "estimatedDeliveryInput"
-        ).value =
-            currentOrder.estimatedDelivery ||
-            "";
-
-
-        document.getElementById(
-            "trackingNote"
-        ).value =
-            "";
-
-
-        trackingModal.classList.add(
-            "show"
+        // Offers only the next allowed steps, per shop.
+        EventBoxTransactions.prepareOrderStatus(
+            document.getElementById("newTrackingStatus"),
+            currentOrder,
+            trackingModal
         );
+
+        document.getElementById("newTrackingNumber").value =
+            currentOrder.trackingNumber || "";
+
+        document.getElementById("trackingNote").value =
+            "";
+
+        trackingModal.classList.add("show");
 
     }
 
@@ -857,158 +846,34 @@ document.addEventListener("DOMContentLoaded", function () {
     function saveTrackingUpdate() {
 
         if (!currentOrder) {
-
             return;
-
         }
 
+        const select =
+            document.getElementById("newTrackingStatus");
 
-        const orders =
-            getOrders();
-
-
-        const index =
-            orders.findIndex(
-                function (order) {
-
-                    return (
-                        Number(order.id) ===
-                        Number(currentOrder.id)
-                    );
-
-                }
+        const result =
+            EventBoxTransactions.transitionOrder(
+                currentOrder.id,
+                select.value,
+                document.getElementById("trackingNote").value.trim(),
+                select._storeSelect?.value,
+                document.getElementById("newTrackingNumber").value.trim()
             );
 
-
-        if (
-            index === -1
-        ) {
-
+        if (!result.ok) {
+            showToast(result.message);
             return;
-
         }
-
-
-        const newStatus =
-            document.getElementById(
-                "newTrackingStatus"
-            ).value;
-
-
-        const newTrackingNumber =
-            document.getElementById(
-                "newTrackingNumber"
-            )
-                .value
-                .trim();
-
-
-        const estimatedDelivery =
-            document.getElementById(
-                "estimatedDeliveryInput"
-            ).value;
-
-
-        const note =
-            document.getElementById(
-                "trackingNote"
-            )
-                .value
-                .trim();
-
-
-        if (
-            newStatus ===
-            "Shipped"
-            &&
-            !newTrackingNumber
-        ) {
-
-            alert(
-                "Please enter a tracking number for shipped orders."
-            );
-
-            return;
-
-        }
-
-
-        const trackingHistory =
-            Array.isArray(
-                orders[index].trackingHistory
-            )
-                ? [
-                    ...orders[index].trackingHistory
-                ]
-                : [];
-
-
-        trackingHistory.push(
-            {
-                status:
-                    newStatus,
-
-                note:
-                    note
-                    ||
-                    `Order status updated to ${newStatus}.`,
-
-                updatedAt:
-                    new Date()
-                        .toISOString()
-            }
-        );
-
-
-        orders[index].status =
-            newStatus;
-
-
-        orders[index].trackingNumber =
-            newTrackingNumber;
-
-
-        orders[index].estimatedDelivery =
-            estimatedDelivery;
-
-
-        orders[index].statusNote =
-            note
-            ||
-            orders[index].statusNote
-            ||
-            "";
-
-
-        orders[index].trackingHistory =
-            trackingHistory;
-
-
-        orders[index].updatedAt =
-            new Date()
-                .toISOString();
-
-
-        saveOrders(
-            orders
-        );
-
 
         currentOrder =
-            orders[index];
-
+            findOrder();
 
         closeTrackingModal();
 
+        renderOrder(currentOrder);
 
-        renderOrder(
-            currentOrder
-        );
-
-
-        showToast(
-            "Tracking updated successfully."
-        );
+        showToast("Tracking updated successfully.");
 
     }
 
@@ -1201,6 +1066,22 @@ document.addEventListener("DOMContentLoaded", function () {
 
     renderOrder(
         currentOrder
+    );
+
+
+    window.addEventListener(
+        "eventbox:data-changed",
+        function () {
+
+            const updated =
+                findOrder();
+
+            if (updated) {
+                currentOrder = updated;
+                renderOrder(currentOrder);
+            }
+
+        }
     );
 
 });

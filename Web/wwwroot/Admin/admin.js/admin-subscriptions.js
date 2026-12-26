@@ -810,7 +810,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    function formatMoney(value){return value==null||value===''?'Not recorded':'JD '+Number(value).toFixed(2);}
+    function formatMoney(value){return value==null||value===''?'Not recorded':'JOD '+Number(value).toFixed(2);}
 
 
     function formatDate(value) {

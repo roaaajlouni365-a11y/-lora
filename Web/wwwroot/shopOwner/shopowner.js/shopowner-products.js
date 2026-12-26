@@ -165,7 +165,7 @@ document.addEventListener('DOMContentLoaded', function () {
             makeCell(row, makeProductInfo(product));
             makeCell(row, product.id);
             makeCell(row, product.category);
-            makeCell(row, Number(product.price).toFixed(2) + ' JD');
+            makeCell(row, Number(product.price).toFixed(2) + ' JOD');
             makeCell(row, product.stock === null ? '—' : String(product.stock));
             makeCell(row, makeStatus(product));
             makeCell(row, makeActions(product));
@@ -202,7 +202,7 @@ document.addEventListener('DOMContentLoaded', function () {
             body.appendChild(iconLine('fa-solid ' + (categoryIcons[String(product.category).toLowerCase()] || 'fa-tag'), product.category, 'product-row-category'));
             const price = document.createElement('strong');
             price.className = 'product-card-price';
-            price.textContent = Number(product.price).toFixed(2) + ' JD';
+            price.textContent = Number(product.price).toFixed(2) + ' JOD';
             body.appendChild(price);
             body.appendChild(iconLine('fa-solid fa-cube', 'Stock: ' + (product.stock === null ? '—' : product.stock), 'product-card-stock'));
             const actions = makeActions(product);

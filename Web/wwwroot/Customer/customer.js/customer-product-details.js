@@ -1,4 +1,4 @@
-// Event Box: shared demo product catalogue (frontend only).
+// Élora: shared demo product catalogue (frontend only).
 document.addEventListener("DOMContentLoaded", () => {
   const $ = (id) => document.getElementById(id);
   const params = new URLSearchParams(location.search);
@@ -18,8 +18,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const price = Number(product.price ?? product.productPrice ?? 0);
   $("productName").textContent = name;
   $("productCategory").textContent = category;
-  $("productDescription").textContent = product.description || "Available at Event Box.";
-  $("productPrice").textContent = price.toFixed(2) + " JD";
+  $("productDescription").textContent = product.description || "Available at Élora.";
+  $("productPrice").textContent = price.toFixed(2) + " JOD";
   const holder = $("productImage");
   holder.textContent = "";
   const img = document.createElement("img");

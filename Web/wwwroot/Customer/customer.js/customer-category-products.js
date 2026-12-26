@@ -108,13 +108,13 @@ document.addEventListener("DOMContentLoaded", function () {
         return source.map(function (product, index) {
             return {
                 id: product.id ?? product.productId ?? index + 1,
-                name: product.name || product.productName || "Event Box Product",
+                name: product.name || product.productName || "Élora Product",
                 category: categoryApi
                     ? categoryApi.normalizeProductCategory(product.category || product.categoryName || "Gifts")
                     : product.category || product.categoryName || "Gifts",
                 price: Number(product.price || product.productPrice || 0),
-                providerName: product.providerName || product.shopName || product.businessName || "Event Box Provider",
-                description: product.description || "Available from an Event Box provider.",
+                providerName: product.providerName || product.shopName || product.businessName || "Élora Provider",
+                description: product.description || "Available from an Élora provider.",
                 image: product.image || product.imageUrl || getCategoryImage(product.category)
             };
         }).filter((product, index, all) =>
@@ -143,7 +143,7 @@ document.addEventListener("DOMContentLoaded", function () {
     productsTitle.textContent = serviceBrowseCategory ? `${category} Services` : `${category} Products`;
     categoryDescription.textContent = info.description;
     categoryIcon.textContent = info.icon;
-    document.title = `Event Box | ${category}`;
+    document.title = `Élora | ${category}`;
     if (serviceBrowseCategory) {
         document.querySelector(".category-meta .meta-pill").lastChild.textContent = " services available";
         searchInput.placeholder = `Search ${category.toLowerCase()} services...`;
@@ -153,14 +153,11 @@ document.addEventListener("DOMContentLoaded", function () {
         const marketplace = window.EventBoxMarketplace;
         const coordinators = marketplace?.coordinators?.() || [];
         const services = marketplace?.services?.(true) || [];
-        const isVenue = value => /venue|hall|event space|location/i.test(String(value || ""));
-        const isPhoto = value => /photo|photograph|photography/i.test(String(value || ""));
         const isHandmade = value => /handcraft|handmade|craft|workshop/i.test(String(value || ""));
         const matchesCategory = service => {
-            const type = `${service.category || ""} ${service.name || ""}`;
-            if (category === "Venues") return isVenue(type);
-            if (category === "Photography") return isPhoto(type);
-            return !isVenue(type) && !isPhoto(type);
+            const group = marketplace.serviceGroup(service);
+            if (category === "Venues" || category === "Photography") return group === category;
+            return group !== "Venues" && group !== "Photography";
         };
         categoryProducts = services.filter(matchesCategory).map(service => {
             const coordinator = coordinators.find(person => String(person.canonicalOwnerId) === String(service.coordinatorId || service.providerId));
@@ -170,7 +167,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 category: service.category || (isHandmade(service.name) ? "Handcraft Activities" : category),
                 price: Number(service.price) || 0,
                 providerName: coordinator?.businessName || service.providerName || "Event Coordinator",
-                description: service.description || "Contact the coordinator to discuss this service.",
+                description: service.description || marketplace.providerText("Contact the coordinator to discuss this service.", coordinator),
                 image: service.image || coordinator?.image || getCategoryImage(category),
                 coordinatorId: coordinator?.id || service.providerId || service.coordinatorId,
                 priceType: service.priceType || "Fixed"
@@ -245,9 +242,9 @@ document.addEventListener("DOMContentLoaded", function () {
                     <p class="product-description">${escapeHtml(product.description)}</p>
 
                     <div class="product-bottom">
-                        <span class="product-price">${serviceBrowseCategory ? "Discuss with coordinator" : `${Number(product.price).toFixed(2)} JD`}</span>
+                        <span class="product-price">${serviceBrowseCategory ? window.EventBoxMarketplace.providerText("Discuss with coordinator", product.coordinatorId) : `${Number(product.price).toFixed(2)} JOD`}</span>
                         <a class="view-btn" href="${serviceBrowseCategory ? `customer-coordinator-details.html?id=${encodeURIComponent(product.coordinatorId)}` : `customer-product-details.html?id=${encodeURIComponent(product.id)}`}">
-                            ${serviceBrowseCategory ? "View coordinator" : "View Details"}
+                            ${serviceBrowseCategory ? window.EventBoxMarketplace.providerText("View coordinator", product.coordinatorId) : "View Details"}
                             <i class="fa-solid fa-arrow-right"></i>
                         </a>
                     </div>

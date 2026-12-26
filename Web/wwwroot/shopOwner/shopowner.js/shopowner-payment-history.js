@@ -201,7 +201,7 @@ document.addEventListener(
 
             return (
                 amount.toFixed(2) +
-                " JD"
+                " JOD"
             );
 
         }

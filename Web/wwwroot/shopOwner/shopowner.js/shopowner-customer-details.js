@@ -1,4 +1,6 @@
 document.addEventListener("DOMContentLoaded", function () {
+    // User-supplied text is shown as text, never as markup.
+    const safeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 
     const customerContainer =
         document.getElementById("customerContainer");
@@ -6,172 +8,22 @@ document.addEventListener("DOMContentLoaded", function () {
     const notFound =
         document.getElementById("notFound");
 
-    const noteModal =
-        document.getElementById("noteModal");
-
-    const noteText =
-        document.getElementById("noteText");
-
-    const noteCount =
-        document.getElementById("noteCount");
-
-    const toast =
-        document.getElementById("toast");
-
-    const toastMessage =
-        document.getElementById("toastMessage");
-
-
     let currentCustomer = null;
 
 
-    const defaultCustomers = [
-        {
-            id: 6001,
-            name: "Sarah Ahmad",
-            email: "sarah@email.com",
-            phone: "0790000001",
-            location: "Amman - Khalda",
-            orders: 5,
-            bookings: 2,
-            totalSpent: 235,
-            joinedAt: "2026-08-12",
-            type: "VIP",
-            notes: [
-                {
-                    text: "Prefers gift wrapping in soft pink colors.",
-                    date: "2026-10-02"
-                }
-            ]
-        },
-
-        {
-            id: 6002,
-            name: "Omar Ali",
-            email: "omar@email.com",
-            phone: "0790000002",
-            location: "Amman - Sweifieh",
-            orders: 3,
-            bookings: 1,
-            totalSpent: 125,
-            joinedAt: "2026-09-01",
-            type: "Returning",
-            notes: []
-        },
-
-        {
-            id: 6003,
-            name: "Lina Mohammad",
-            email: "lina@email.com",
-            phone: "0790000003",
-            location: "Irbid",
-            orders: 1,
-            bookings: 0,
-            totalSpent: 45,
-            joinedAt: "2026-10-04",
-            type: "New",
-            notes: []
-        },
-
-        {
-            id: 6004,
-            name: "Noor Khaled",
-            email: "noor@email.com",
-            phone: "0790000004",
-            location: "Amman - Abdoun",
-            orders: 2,
-            bookings: 2,
-            totalSpent: 190,
-            joinedAt: "2026-09-18",
-            type: "Returning",
-            notes: []
-        },
-
-        {
-            id: 6005,
-            name: "Ahmad Sami",
-            email: "ahmad@email.com",
-            phone: "0790000005",
-            location: "Zarqa",
-            orders: 1,
-            bookings: 1,
-            totalSpent: 85,
-            joinedAt: "2026-10-10",
-            type: "New",
-            notes: []
-        },
-
-        {
-            id: 6006,
-            name: "Rana Hani",
-            email: "rana@email.com",
-            phone: "0790000006",
-            location: "Amman",
-            orders: 7,
-            bookings: 3,
-            totalSpent: 410,
-            joinedAt: "2026-06-25",
-            type: "VIP",
-            notes: []
-        }
-    ];
-
-
-    function getCustomers() {
-
-        const stored =
-            localStorage.getItem("shopOwnerCustomers");
-
-
-        if (!stored) {
-
-            localStorage.setItem(
-                "shopOwnerCustomers",
-                JSON.stringify(defaultCustomers)
-            );
-
-            return defaultCustomers;
-        }
-
-
+    // The server supplies the shop's own customers, orders and bookings.
+    function readList(key) {
         try {
-
-            const parsed =
-                JSON.parse(stored);
-
-
-            return parsed.map(function (customer) {
-
-                return {
-                    ...customer,
-
-                    location:
-                        customer.location || "Not provided",
-
-                    notes:
-                        Array.isArray(customer.notes)
-                            ? customer.notes
-                            : []
-                };
-
-            });
-
+            const list = JSON.parse(localStorage.getItem(key) || "[]");
+            return Array.isArray(list) ? list : [];
         } catch (error) {
-
-            return defaultCustomers;
-
+            return [];
         }
-
     }
 
 
-    function saveCustomers(customers) {
-
-        localStorage.setItem(
-            "shopOwnerCustomers",
-            JSON.stringify(customers)
-        );
-
+    function getCustomers() {
+        return readList("shopOwnerCustomers");
     }
 
 
@@ -189,40 +41,19 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     function findCustomer() {
+        const id = getCustomerId();
 
-        const customers =
-            getCustomers();
-
-
-        const id =
-            getCustomerId();
-
-
-        if (!id) {
-
-            return customers.length
-                ? customers[0]
-                : null;
-        }
-
-
-        return customers.find(
-            function (customer) {
-
-                return (
-                    Number(customer.id) ===
-                    Number(id)
-                );
-
-            }
-        );
-
+        return id
+            ? getCustomers().find(function (customer) {
+                return String(customer.id) === String(id);
+            })
+            : null;
     }
 
 
     function formatMoney(value) {
 
-        return `JD ${Number(
+        return `JOD ${Number(
             value || 0
         ).toFixed(2)}`;
 
@@ -295,91 +126,27 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
+    function belongsTo(customer) {
+        return function (record) {
+            return String(record.customerId || "") === String(customer.id);
+        };
+    }
+
+
     function getCustomerOrders(customer) {
-
-        const stored =
-            localStorage.getItem(
-                "shopOwnerOrders"
-            );
-
-
-        if (!stored) {
-            return [];
-        }
-
-
-        try {
-
-            const orders =
-                JSON.parse(stored);
-
-
-            return orders.filter(
-                function (order) {
-
-                    return (
-                        String(order.phone || "") ===
-                        String(customer.phone || "")
-                        ||
-                        String(order.customerName || "")
-                            .toLowerCase() ===
-                        String(customer.name || "")
-                            .toLowerCase()
-                    );
-
-                }
-            );
-
-        } catch (error) {
-
-            return [];
-
-        }
-
+        return readList("eb.orders")
+            .filter(belongsTo(customer))
+            .map(function (order) {
+                return { ...order, date: String(order.createdAt || order.date || "").slice(0, 10) };
+            })
+            .sort(function (a, b) { return b.date.localeCompare(a.date); });
     }
 
 
     function getCustomerBookings(customer) {
-
-        const stored =
-            localStorage.getItem(
-                "shopOwnerBookings"
-            );
-
-
-        if (!stored) {
-            return [];
-        }
-
-
-        try {
-
-            const bookings =
-                JSON.parse(stored);
-
-
-            return bookings.filter(
-                function (booking) {
-
-                    return (
-                        String(booking.phone || "") ===
-                        String(customer.phone || "")
-                        ||
-                        String(booking.customerName || "")
-                            .toLowerCase() ===
-                        String(customer.name || "")
-                            .toLowerCase()
-                    );
-
-                }
-            );
-
-        } catch (error) {
-
-            return [];
-
-        }
-
+        return readList("shopOwnerBookings")
+            .filter(belongsTo(customer))
+            .sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
     }
 
 
@@ -494,9 +261,6 @@ document.addEventListener("DOMContentLoaded", function () {
         );
 
 
-        renderNotes(
-            customer.notes || []
-        );
 
     }
 
@@ -673,7 +437,7 @@ document.addEventListener("DOMContentLoaded", function () {
                             <div>
 
                                 <strong>
-                                    ${serviceName}
+                                    ${safeHtml(serviceName)}
                                 </strong>
 
                                 <span>
@@ -725,93 +489,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    function renderNotes(notes) {
-
-        const container =
-            document.getElementById(
-                "notesList"
-            );
-
-
-        container.innerHTML = "";
-
-
-        if (notes.length === 0) {
-
-            container.innerHTML = `
-                <p class="empty-notes">
-                    No notes added yet.
-                </p>
-            `;
-
-            return;
-        }
-
-
-        notes
-            .slice()
-            .reverse()
-            .forEach(
-                function (note) {
-
-                    const item =
-                        document.createElement(
-                            "div"
-                        );
-
-
-                    item.className =
-                        "note-item";
-
-
-                    item.innerHTML = `
-
-                        <p>
-                            ${note.text}
-                        </p>
-
-                        <span>
-                            ${formatDate(note.date)}
-                        </span>
-
-                    `;
-
-
-                    container.appendChild(
-                        item
-                    );
-
-                }
-            );
-
-    }
-
-
-    function showToast(message) {
-
-        toastMessage.textContent =
-            message;
-
-
-        toast.classList.add(
-            "show"
-        );
-
-
-        setTimeout(
-            function () {
-
-                toast.classList.remove(
-                    "show"
-                );
-
-            },
-            2000
-        );
-
-    }
-
-
     document
         .getElementById(
             "messageCustomerBtn"
@@ -825,178 +502,17 @@ document.addEventListener("DOMContentLoaded", function () {
                 }
 
 
-                window.location.href =
-                    `shopowner-messages.html?customer=${currentCustomer.id}`;
+                window.top.location.href =
+                    `/shopOwner/shopowner.html/shopowner-messages.html?customer=${encodeURIComponent(currentCustomer.id)}`;
 
             }
         );
 
 
-    document
-        .getElementById(
-            "addNoteBtn"
-        )
-        .addEventListener(
-            "click",
-            function () {
-
-                noteText.value = "";
-
-                noteCount.textContent =
-                    "0 / 500";
-
-
-                noteModal.classList.add(
-                    "show"
-                );
-
-
-                noteText.focus();
-
-            }
-        );
-
-
-    document
-        .getElementById(
-            "closeNoteModal"
-        )
-        .addEventListener(
-            "click",
-            function () {
-
-                noteModal.classList.remove(
-                    "show"
-                );
-
-            }
-        );
-
-
-    noteModal.addEventListener(
-        "click",
-        function (event) {
-
-            if (
-                event.target ===
-                noteModal
-            ) {
-
-                noteModal.classList.remove(
-                    "show"
-                );
-
-            }
-
-        }
-    );
-
-
-    noteText.addEventListener(
-        "input",
-        function () {
-
-            noteCount.textContent =
-                `${noteText.value.length} / 500`;
-
-        }
-    );
-
-
-    document
-        .getElementById(
-            "saveNoteBtn"
-        )
-        .addEventListener(
-            "click",
-            function () {
-
-                const text =
-                    noteText.value.trim();
-
-
-                if (!text) {
-
-                    alert(
-                        "Please write a note first."
-                    );
-
-                    return;
-
-                }
-
-
-                const customers =
-                    getCustomers();
-
-
-                const index =
-                    customers.findIndex(
-                        function (customer) {
-
-                            return (
-                                Number(customer.id) ===
-                                Number(currentCustomer.id)
-                            );
-
-                        }
-                    );
-
-
-                if (index === -1) {
-                    return;
-                }
-
-
-                if (
-                    !Array.isArray(
-                        customers[index].notes
-                    )
-                ) {
-
-                    customers[index].notes =
-                        [];
-
-                }
-
-
-                customers[index].notes.push(
-                    {
-                        text: text,
-
-                        date:
-                            new Date()
-                                .toISOString()
-                                .split("T")[0]
-                    }
-                );
-
-
-                saveCustomers(
-                    customers
-                );
-
-
-                currentCustomer =
-                    customers[index];
-
-
-                renderNotes(
-                    currentCustomer.notes
-                );
-
-
-                noteModal.classList.remove(
-                    "show"
-                );
-
-
-                showToast(
-                    "Customer note added successfully."
-                );
-
-            }
-        );
+    // Customer notes have no database table, so nothing typed here could be saved.
+    document.getElementById("addNoteBtn").hidden = true;
+    document.getElementById("addNoteBtn").style.display = "none";
+    document.getElementById("notesList").closest(".card").style.display = "none";
 
 
     function loadOwnerInfo() {

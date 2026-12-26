@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 960" font-family="Segoe UI, Arial, sans-serif"><title>ÉLORA platform cycle</title><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#700B12"/></marker></defs><rect width="1160" height="960" fill="#fff"/>
+<path d="M580 62V92" fill="none" stroke="#700B12" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M580 138V157H150V176" fill="none" stroke="#700B12" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M580 138V157H440V176" fill="none" stroke="#700B12" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M580 138V157H730V176" fill="none" stroke="#700B12" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M580 138V157H1020V166" fill="none" stroke="#700B12" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M440 222V251H300V280" fill="none" stroke="#700B12" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M440 222V251H480V280" fill="none" stroke="#700B12" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M440 222V251H660V280" fill="none" stroke="#700B12" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M440 222V251H875V280" fill="none" stroke="#700B12" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M300 326V364" fill="none" stroke="#700B12" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M300 410V448" fill="none" stroke="#700B12" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M875 326V364" fill="none" stroke="#700B12" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M875 410V448" fill="none" stroke="#700B12" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M100 222V479H150" fill="none" stroke="#700B12" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M1080 232V479H970" fill="none" stroke="#700B12" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M875 510V548" fill="none" stroke="#700B12" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M875 594V632" fill="none" stroke="#700B12" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M780 571H700" fill="none" stroke="#700B12" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M400 510V563H480" fill="none" stroke="#700B12" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M300 510V655H480" fill="none" stroke="#700B12" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M780 655H700" fill="none" stroke="#700B12" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M590 594V632" fill="none" stroke="#700B12" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M590 678V716" fill="none" stroke="#700B12" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M590 778V814" fill="none" stroke="#700B12" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M590 860V896" fill="none" stroke="#700B12" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="470" y="16" width="220" height="46" rx="10" fill="#700B12" stroke="#700B12" stroke-width="1.4"/><text x="580" y="44" fill="#fff" font-size="15" font-weight="600" text-anchor="middle">ÉLORA Platform</text>
+<rect x="490" y="92" width="180" height="46" rx="23" fill="#E9CFC4" stroke="#700B12" stroke-width="1.4"/><text x="580" y="120" fill="#3a1a1a" font-size="15" font-weight="600" text-anchor="middle">User role</text>
+<rect x="40" y="176" width="220" height="46" rx="10" fill="#700B12" stroke="#700B12" stroke-width="1.4"/><text x="150" y="204" fill="#fff" font-size="15" font-weight="600" text-anchor="middle">Shop Owner</text>
+<rect x="330" y="176" width="220" height="46" rx="10" fill="#700B12" stroke="#700B12" stroke-width="1.4"/><text x="440" y="204" fill="#fff" font-size="15" font-weight="600" text-anchor="middle">Customer</text>
+<rect x="620" y="176" width="220" height="46" rx="10" fill="#700B12" stroke="#700B12" stroke-width="1.4"/><text x="730" y="204" fill="#fff" font-size="15" font-weight="600" text-anchor="middle">Admin</text>
+<rect x="900" y="166" width="240" height="66" rx="10" fill="#700B12" stroke="#700B12" stroke-width="1.4"/><text x="1020" y="195" fill="#fff" font-size="15" font-weight="600" text-anchor="middle">Event Coordinator</text><text x="1020" y="215" fill="#fff" font-size="12" font-weight="400" text-anchor="middle">Coordinator, Photographer, Activity</text>
+<rect x="220" y="280" width="160" height="46" rx="10" fill="#FBF1EC" stroke="#700B12" stroke-width="1.4"/><text x="300" y="308" fill="#3a1a1a" font-size="15" font-weight="600" text-anchor="middle">Shopping</text>
+<rect x="400" y="280" width="160" height="46" rx="10" fill="#FBF1EC" stroke="#700B12" stroke-width="1.4"/><text x="480" y="308" fill="#3a1a1a" font-size="15" font-weight="600" text-anchor="middle">AI Assistant</text>
+<rect x="580" y="280" width="160" height="46" rx="10" fill="#FBF1EC" stroke="#700B12" stroke-width="1.4"/><text x="660" y="308" fill="#3a1a1a" font-size="15" font-weight="600" text-anchor="middle">My Account</text>
+<rect x="760" y="280" width="230" height="46" rx="10" fill="#FBF1EC" stroke="#700B12" stroke-width="1.4"/><text x="875" y="308" fill="#3a1a1a" font-size="15" font-weight="600" text-anchor="middle">Services &amp; Experiences</text>
+<rect x="220" y="364" width="160" height="46" rx="10" fill="#FBF1EC" stroke="#700B12" stroke-width="1.4"/><text x="300" y="392" fill="#3a1a1a" font-size="15" font-weight="600" text-anchor="middle">Order</text>
+<rect x="780" y="364" width="190" height="46" rx="10" fill="#FBF1EC" stroke="#700B12" stroke-width="1.4"/><text x="875" y="392" fill="#3a1a1a" font-size="15" font-weight="600" text-anchor="middle">Booking request</text>
+<rect x="150" y="448" width="300" height="62" rx="10" fill="#FBF1EC" stroke="#700B12" stroke-width="1.4"/><text x="300" y="475" fill="#3a1a1a" font-size="15" font-weight="600" text-anchor="middle">Order management</text><text x="300" y="495" fill="#3a1a1a" font-size="12" font-weight="400" text-anchor="middle">each shop owner; Admin oversees, confirms cash</text>
+<rect x="780" y="448" width="190" height="62" rx="10" fill="#FBF1EC" stroke="#700B12" stroke-width="1.4"/><text x="875" y="475" fill="#3a1a1a" font-size="15" font-weight="600" text-anchor="middle">Price offer</text><text x="875" y="495" fill="#3a1a1a" font-size="12" font-weight="400" text-anchor="middle">by the provider</text>
+<rect x="780" y="548" width="190" height="46" rx="23" fill="#E9CFC4" stroke="#700B12" stroke-width="1.4"/><text x="875" y="576" fill="#3a1a1a" font-size="15" font-weight="600" text-anchor="middle">Customer accepts?</text>
+<rect x="480" y="532" width="220" height="62" rx="10" fill="#fff" stroke="#700B12" stroke-width="1.4"/><text x="590" y="559" fill="#700B12" font-size="15" font-weight="600" text-anchor="middle">Rejected or cancelled</text><text x="590" y="579" fill="#700B12" font-size="12" font-weight="400" text-anchor="middle">with a reason</text>
+<rect x="780" y="632" width="190" height="46" rx="10" fill="#FBF1EC" stroke="#700B12" stroke-width="1.4"/><text x="875" y="660" fill="#3a1a1a" font-size="15" font-weight="600" text-anchor="middle">Booking management</text>
+<rect x="480" y="632" width="220" height="46" rx="10" fill="#FBF1EC" stroke="#700B12" stroke-width="1.4"/><text x="590" y="660" fill="#3a1a1a" font-size="15" font-weight="600" text-anchor="middle">Customer updates</text>
+<rect x="480" y="716" width="220" height="62" rx="10" fill="#FBF1EC" stroke="#700B12" stroke-width="1.4"/><text x="590" y="743" fill="#3a1a1a" font-size="15" font-weight="600" text-anchor="middle">Completion</text><text x="590" y="763" fill="#3a1a1a" font-size="12" font-weight="400" text-anchor="middle">Delivered or Completed</text>
+<rect x="480" y="814" width="220" height="46" rx="10" fill="#FBF1EC" stroke="#700B12" stroke-width="1.4"/><text x="590" y="842" fill="#3a1a1a" font-size="15" font-weight="600" text-anchor="middle">Customer review</text>
+<rect x="480" y="896" width="220" height="46" rx="10" fill="#FBF1EC" stroke="#700B12" stroke-width="1.4"/><text x="590" y="924" fill="#3a1a1a" font-size="15" font-weight="600" text-anchor="middle">Admin approves the review</text>
+<text x="740" y="562" fill="#700B12" font-size="13" font-weight="600" text-anchor="middle">No</text><text x="893" y="617" fill="#700B12" font-size="13" font-weight="600" text-anchor="middle">Yes</text>
+<text x="890" y="770" fill="#3a1a1a" font-size="13" font-weight="400" text-anchor="middle">Admin also approves shop owner and</text><text x="890" y="790" fill="#3a1a1a" font-size="13" font-weight="400" text-anchor="middle">coordinator accounts before they can work.</text></svg>

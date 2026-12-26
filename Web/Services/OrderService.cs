@@ -33,7 +33,25 @@ public sealed class OrderService(AppDbContext db, NotificationService notificati
 
     public sealed record Result(bool Ok, string? Message, Order? Order = null, bool AlreadySaved = false);
 
-    public async Task<Result> CreateAsync(ApplicationUser customer, JsonObject input)
+    /// <summary>Two order writes at the same moment can deadlock in SQL Server, which rolls one of them back completely.
+    /// That one is run again from the start, so it sees the saved result of the other instead of failing with an error.</summary>
+    async Task<Result> RetryDeadlockAsync(Func<Task<Result>> write)
+    {
+        for (var attempt = 1; ; attempt++)
+        {
+            try { return await write(); }
+            catch (Exception ex) when (ex.GetBaseException() is Microsoft.Data.SqlClient.SqlException { Number: 1205 })
+            {
+                db.ChangeTracker.Clear();
+                if (attempt == 5) return new(false, "This order is being updated. Please try again.");
+                await Task.Delay(Random.Shared.Next(20, 80) * attempt);
+            }
+        }
+    }
+
+    public Task<Result> CreateAsync(ApplicationUser customer, JsonObject input) => RetryDeadlockAsync(() => CreateCoreAsync(customer, input));
+
+    async Task<Result> CreateCoreAsync(ApplicationUser customer, JsonObject input)
     {
         if (customer.AppRole != AppRoles.Customer || !SyncHelpers.ActiveApproved(customer)) return new(false, "An active Customer session is required.");
         var paymentMethod = input.Str("paymentMethod", 40) ?? "Cash on Delivery";
@@ -128,8 +146,10 @@ public sealed class OrderService(AppDbContext db, NotificationService notificati
         order.History.Add(new OrderStatusHistory { Status = "Pending", ActorId = customer.Id, Reason = "Order placed" });
         db.Orders.Add(order);
 
-        // The cart is cleared by a successful order (same as the existing checkout).
-        db.CartItems.RemoveRange(db.CartItems.Where(c => c.CustomerId == customer.Id));
+        // Ordered products leave the cart. Anything added in another tab after checkout was opened stays.
+        var orderedProducts = order.Items.Select(i => i.Product.Id).Distinct().ToList();
+        var cartLines = await db.CartItems.Where(c => c.CustomerId == customer.Id && orderedProducts.Contains(c.ProductId)).ToListAsync();
+        db.CartItems.RemoveRange(cartLines.Where(c => order.Items.Any(i => i.Product.Id == c.ProductId && i.Variant?.Id == c.VariantId)));
 
         // Each shop is told only about its own part of the order (its own items' total, never other shops').
         var customerName = string.IsNullOrWhiteSpace(customer.Name) ? "a customer" : customer.Name.Trim();
@@ -137,7 +157,7 @@ public sealed class OrderService(AppDbContext db, NotificationService notificati
         {
             var shopTotal = decimal.Round(order.Items.Where(i => i.Product.ShopOwnerId == f.ShopOwnerId).Sum(i => i.UnitPrice * i.Quantity), 2);
             await notifications.NotifyAsync(f.ShopOwnerId, AppRoles.ShopOwner, "NEW_ORDER", "New Order Received",
-                $"You have received a new order from {customerName}. Order {order.OrderNumber} · Total JD {shopTotal.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)}",
+                $"You have received a new order from {customerName}. Order {order.OrderNumber} · Total {shopTotal.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)} JOD",
                 order.ClientId, $"{order.ClientId}:new:{f.ShopOwnerId}");
         }
         await notifications.NotifyAsync(customer.Id, AppRoles.Customer, "ORDER_CREATED", "Order placed", order.OrderNumber, order.ClientId, order.ClientId + ":customer");
@@ -177,7 +197,10 @@ public sealed class OrderService(AppDbContext db, NotificationService notificati
         .Include(o => o.History).AsSplitQuery();
 
     /// <summary>Status change of one shop's fulfilment (Shop Owner for its own shop, Admin, or Customer cancelling).</summary>
-    public async Task<Result> TransitionAsync(ApplicationUser actor, string orderClientId, string? shopOwnerId, string status, string? reason, string? trackingNumber)
+    public Task<Result> TransitionAsync(ApplicationUser actor, string orderClientId, string? shopOwnerId, string status, string? reason, string? trackingNumber) =>
+        RetryDeadlockAsync(() => TransitionCoreAsync(actor, orderClientId, shopOwnerId, status, reason, trackingNumber));
+
+    async Task<Result> TransitionCoreAsync(ApplicationUser actor, string orderClientId, string? shopOwnerId, string status, string? reason, string? trackingNumber)
     {
         if ((reason?.Length ?? 0) > 1000 || (trackingNumber?.Trim().Length ?? 0) > 80) return new(false,"The status note or tracking number is too long.");
         if (actor.AccountAccessStatus != "Active" || actor.DeletedAt != null) return new(false, "An active account is required.");
@@ -195,6 +218,8 @@ public sealed class OrderService(AppDbContext db, NotificationService notificati
 
         var pickup = System.Text.RegularExpressions.Regex.IsMatch(Json.Parse(order.DeliveryJson).FirstStr("method", "type") ?? "", "pickup", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
         if (!Next(f.Status, pickup).Contains(status)) return new(false, "Invalid order status transition.");
+        if (status == "Confirmed" && order.PaymentMethod == "Card" && order.PaymentStatus != "Paid")
+            return new(false, "This order is waiting for the customer's card payment. It can be accepted after it is paid.");
         reason = reason?.Trim();
         if (status is "Rejected" or "Cancelled" && string.IsNullOrEmpty(reason)) return new(false, "A rejection or cancellation reason is required.");
 
@@ -212,7 +237,9 @@ public sealed class OrderService(AppDbContext db, NotificationService notificati
     }
 
     /// <summary>Customer cancels every still-open fulfilment (allowed while Pending or Confirmed).</summary>
-    public async Task<Result> CancelAsync(ApplicationUser customer, string orderClientId, string? reason)
+    public Task<Result> CancelAsync(ApplicationUser customer, string orderClientId, string? reason) => RetryDeadlockAsync(() => CancelCoreAsync(customer, orderClientId, reason));
+
+    async Task<Result> CancelCoreAsync(ApplicationUser customer, string orderClientId, string? reason)
     {
         if(customer.AppRole!=AppRoles.Customer || !SyncHelpers.ActiveApproved(customer)) return new(false,"An active Customer session is required.");
         if((reason?.Length??0)>1000)return new(false,"Cancellation reason is too long.");

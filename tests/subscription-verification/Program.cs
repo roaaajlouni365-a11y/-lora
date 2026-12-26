@@ -206,6 +206,8 @@ foreach(var type in new[]{"coordinator","photographer","activity"}){
     Check((await Apply("customer","eb.bookings",new(new JsonObject {["id"]=id,["bookingAction"]="AcceptQuote",["quoteId"]=quote}))).ok,type+" renewal permits pending confirmation");
     await SetExpiry(type,false);
     Check((await Apply(type,"eb.bookings",new(new JsonObject {["id"]=id,["status"]="In Progress"}))).ok,type+" expired provider starts confirmed booking");
+    Check(!(await Apply(type,"eb.bookings",new(new JsonObject {["id"]=id,["status"]="Completed"}))).ok,type+" cannot complete a booking before its start time");
+    await using(var db=Open()){var started=await db.Bookings.SingleAsync(x=>x.ClientId==id);Check(started.Status=="In Progress",type+" early completion leaves the status unchanged");started.StartAt=DateTime.UtcNow.AddHours(-2);started.EndAt=DateTime.UtcNow.AddHours(-1);await db.SaveChangesAsync();}
     Check((await Apply(type,"eb.bookings",new(new JsonObject {["id"]=id,["status"]="Completed"}))).ok,type+" expired provider completes booking");
     await using(var db=Open()){
         Check(await db.Notifications.AnyAsync(n=>n.RecipientId==type && n.Type=="NEW_BOOKING" && n.RelatedEntityId==id),type+" provider booking notification");
