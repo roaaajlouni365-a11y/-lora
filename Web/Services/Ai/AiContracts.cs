@@ -8,6 +8,7 @@ public static class AiFeatures
     public const string GiftRecommendation = "GiftRecommendation";
     public const string GiftRequestInterpretation = "GiftRequestInterpretation";
     public const string AssistantTools = "AssistantTools";
+    public const string GiftPersonality = "GiftPersonality";
 }
 
 /// <summary>Why a model call produced no usable answer. Callers choose their fallback from this.</summary>

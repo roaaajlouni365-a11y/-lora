@@ -40,7 +40,7 @@ fake.Mode="ok";
 var healthService=new AiHealthService(client,provider.GetRequiredService<AiRequestGate>(),provider.GetRequiredService<AiMetrics>(),provider.GetRequiredService<AiPromptManager>(),provider.GetRequiredService<IOptions<AiOptions>>(),Microsoft.Extensions.Logging.Abstractions.NullLogger<AiHealthService>.Instance);
 var healthReport=await healthService.CheckAsync(true,default);
 Check(healthReport.GenerationOk==true && fake.Body!["generationConfig"]!["maxOutputTokens"]!.GetValue<int>()==256,"Gemini health probe has enough tokens for a complete structured answer");
-var assistant = new EventBox.Web.Services.Ai.Assistant.EloraAssistantService(null!,null!,null!,null!,null!,null!,null!,Microsoft.Extensions.Logging.Abstractions.NullLogger<EventBox.Web.Services.Ai.Assistant.EloraAssistantService>.Instance);
+var assistant = new EventBox.Web.Services.Ai.Assistant.EloraAssistantService(null!,null!,null!,null!,null!,null!,null!,null!,Microsoft.Extensions.Logging.Abstractions.NullLogger<EventBox.Web.Services.Ai.Assistant.EloraAssistantService>.Instance);
 foreach (var question in new[]{"شو خدمات إيلورا؟", "شو خدمات ايلورا", "what services does Elora offer?"}) {
     var overview = await assistant.ChatCoreAsync(new EventBox.Web.Data.Entities.ApplicationUser(),question,"en",null,null,default,useModel:false);
     Check(overview.Verified && !overview.AiUsed && overview.Kind=="support" && overview.Links.Count==2, "site services answered without Google or database: "+question);

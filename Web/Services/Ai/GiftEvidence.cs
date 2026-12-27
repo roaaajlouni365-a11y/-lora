@@ -70,9 +70,10 @@ public static class GiftEvidence
     public static string Reason(string name, string text, string category, GiftPreferences p)
     {
         var hits = MatchesFor(text, category, p);
-        var rel = Arabic(p.Relationship); var occ = Arabic(p.Occasion);
+        var rel = Arabic(p.Relationship); var occ = Arabic(p.Occasion); var known = p.Relationship is not ("Other" or "Recipient");
+        var ar = string.Join(" و", hits.Take(3).Select(Arabic)); var en = string.Join(" and ", hits.Take(3));
         return p.Language == "ar"
-            ? hits.Count > 0 ? $"لـ {rel} بمناسبة {occ}: معلومات المنتج تتضمن {string.Join("، ", hits.Take(3).Select(Arabic))}. راجع التفاصيل للتأكد من ملاءمته." : $"خيار ضمن ميزانيتك لـ {rel} بمناسبة {occ}. لا تتوفر معلومات تؤكد تطابق الاهتمامات."
-            : hits.Count > 0 ? $"For your {p.Relationship.ToLowerInvariant()} on {p.Occasion}: product information supports {string.Join(", ", hits.Take(3))}. Review details for suitability." : $"An option within your budget for your {p.Relationship.ToLowerInvariant()} on {p.Occasion}. No specific interest match is documented.";
+            ? hits.Count > 0 ? $"اخترته{(known ? $" لـ{rel}" : "")} لأن وصفه بيذكر {ar}، من اللي طلبته." : $"خيار ضمن ميزانيتك{(known ? $" لـ{rel}" : "")}{(p.Occasion == "Just Because" ? "" : $" بمناسبة {occ}")}، بس وصفه ما بيذكر الاهتمامات اللي كتبتها."
+            : hits.Count > 0 ? $"Chosen{(known ? $" for your {p.Relationship.ToLowerInvariant()}" : "")} because its details mention {en}, as you asked." : $"An option within your budget{(known ? $" for your {p.Relationship.ToLowerInvariant()}" : "")}, although its details do not mention the interests you wrote.";
     }
 }

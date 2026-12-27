@@ -89,7 +89,7 @@ function signIn(){
 async function find(){
  if(!signedIn()){signIn();return;}
  const person=who(field('who').value),event=occasion(field('occasion').value),likes=chosen();
- busy=true;next.disabled=back.disabled=true;status.textContent=say('Finding gifts that fit. This can take up to 40 seconds…','نبحث عن هدايا مناسبة. قد يستغرق ذلك حتى ٤٠ ثانية…');
+ busy=true;next.disabled=back.disabled=true;status.textContent=say('Finding gifts that fit. This usually takes a few seconds…','نبحث عن هدايا مناسبة. عادةً خلال ثوانٍ قليلة…');
  let reply;
  try{
   reply=await window.EventBoxGiftAI.recommend({occasion:event,occasionOther:event==='Other'?field('occasion').value.trim():'',relationship:person,relationshipOther:person==='Other'?field('who').value.trim():'',

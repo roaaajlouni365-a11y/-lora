@@ -2,9 +2,10 @@
 // Only an isolated fixture site (tests/login-flow-tests --auth-ui) is accepted, never the development port. No AI model is needed: without one the
 // assistant answers from its fixed rules, which is what this file checks. Start the site with Ai__Features__AssistantTools__RequestsPerWindow=1000.
 // Usage: node tests/ai-assistant-cycle/ai.cjs http://127.0.0.1:PORT DATABASE
+// Gift Finder with a model answer that leaves products out: add --fake PORT (fake-ollama.cjs on that port, site started with LocalInference__BaseUrl set to it and Ai__RankGiftsWithModel=true).
 'use strict';
 const { execFileSync } = require('node:child_process');
-const [, , base, database] = process.argv;
+const [, , base, database, mode, fakePort] = process.argv;
 if (!/^http:\/\/127\.0\.0\.1:\d+$/.test(base || '') || base.endsWith(':5050')) throw Error('Only an isolated site on 127.0.0.1 is allowed.');
 if (!/^EloraLoginTest_[0-9a-f]{32}$/.test(database || '')) throw Error('Only an isolated login test database is allowed.');
 const PASSWORD = 'IsolatedLogin123!'; // fixture value from tests/login-flow-tests
@@ -61,13 +62,26 @@ async function seed() {
   const names = r => r.cards.map(k => k.name), brief = r => ({ kind: r.kind, reply: r.reply.slice(0, 160), cards: names(r) });
   const has = (id, title, r, list, extra = true) => check(id, title, extra && r.cards.length === list.length && list.every(n => names(r).includes(n)), brief(r));
   let r;
+  // Gift Finder when the model leaves out a product that matches the request
+  if (mode === '--fake') {
+    const tell = (path, value) => fetch(`http://127.0.0.1:${fakePort}/${path}`, { method: 'POST', body: JSON.stringify(value) });
+    const finder = async more => { const r = await c.api('ai/gift-recommendations', 'POST', { occasion: 'Birthday', relationship: 'Mother', budget: 30, interests: ['Flowers'], categories: [], exclusions: [], notes: '', language: 'ar', ...more }); return { ...r.json?.result, list: (r.json?.result?.recommendations || []).map(x => x.name), status: r.status }; };
+    await tell('skip', []); await tell('limit', 6); let g = await finder({}); check('GF-10', 'model answer used', g.source === 'AI' && g.list[0] === 'Red Rose Bouquet', g);
+    await tell('skip', ['Red Rose Bouquet']);
+    for (const [title, more] of [['Arabic', {}], ['English', { language: 'en' }], ['Arabic word for the interest', { interests: ['ورد'] }]]) { g = await finder(more); check('GF-11', 'flowers left out by the model are still first: ' + title, g.source === 'AI' && g.list[0] === 'Red Rose Bouquet' && g.recommendations[0].bestMatch && g.list.length <= 6 && new Set(g.list).size === g.list.length, g.list); }
+    g = await finder({ exclusions: ['Flowers'] }); check('GF-12', 'excluded flowers are not brought back', g.source === 'AI' && g.list.length > 0 && !g.list.includes('Red Rose Bouquet'), g.list);
+    g = await finder({ budget: 15 }); check('GF-12', 'over budget is not brought back', g.source === 'AI' && g.list.length > 0 && !g.list.includes('Red Rose Bouquet'), g.list);
+    await tell('skip', ['Dark Chocolate Box']); g = await finder({ interests: ['Flowers', 'Chocolate'] }); check('GF-13', 'every interest is represented', g.list.includes('Red Rose Bouquet') && g.list.includes('Dark Chocolate Box'), g.list);
+    await tell('skip', ['Red Rose Bouquet']); await tell('limit', 1); g = await finder({ interests: ['Football'], occasion: 'Just Because' }); check('GF-14', 'nothing is added when no product matches', g.list.length === 1 && !g.list.includes('Red Rose Bouquet'), g.list);
+    console.log(`RESULT ${passed} passed, ${failed} failed`); process.exitCode = failed ? 1 : 0; return;
+  }
   // describe, occasion, recipient, budget
   r = await say('I need a birthday gift for my mother who loves flowers, under 30 JOD'); has('AI-02', 'English request: flowers within 30', r, ['Red Rose Bouquet'], r.cards[0]?.price === 20 && r.cards[0].available);
   r = await say('بدي هدية عيد ميلاد لأمي بتحب الورد بحدود ٣٠ دينار'); has('AI-02', 'Arabic request with Arabic digits', r, ['Red Rose Bouquet'], /[؀-ۿ]/.test(r.reply));
   r = await say('My best friend is graduating very soon and I would really like to surprise her with chocolate'); check('AI-03', 'long request keeps its last words', r.cards.length === 2 && r.cards.every(k => k.category === 'Chocolate'), brief(r));
   r = await say('Find me a gift'); check('AI-04', 'missing details: asks occasion and budget', r.kind === 'clarify' && /occasion/i.test(r.reply), brief(r));
   r = await say('without chocolate', r); r = await say('under 40 JOD', r); check('AI-04', 'answers after the question are combined', r.cards.length === 3 && r.cards.every(k => k.price <= 40 && k.category !== 'Chocolate'), brief(r));
-  r = await say('cheap gift for my friend'); check('AI-05', 'recipient only: available gifts, said openly', r.cards.length === 3 && /exactly/.test(r.reply), brief(r));
+  r = await say('cheap gift for my friend'); check('AI-05', 'recipient only: available gifts, said openly', r.cards.length === 3 && /most tastes/.test(r.reply), brief(r));
   r = await say('هدية لأختي بمناسبة زواجها تحت 25 دينار'); check('AI-05', 'occasion without a named match, Arabic', r.cards.length === 3 && r.cards.every(k => k.price <= 25), brief(r));
   r = await say('gift for 25 dollars'); check('AI-06', 'other currency not used as JOD', r.context.budget == null && /JOD only/.test(r.notice || ''), brief(r));
   r = await say('gift under 2 JOD'); check('AI-07', 'budget too low: closest price offered', !r.cards.length && /Handmade Scented Candle at 12/.test(r.reply) && r.chips.some(k => k.prompt === 'under 12 JOD'), brief(r));
@@ -123,6 +137,27 @@ async function seed() {
   r = await chat('cheaper', { products: ['prd_none', "x' OR 1=1"], topic: 'products', request: 'x'.repeat(900), budget: -5, avoid: ['a'.repeat(200), null], seen: [null, 'y'.repeat(500)] }); check('AI-33', 'altered context is harmless', r.status === 200 && r.json.ok, r);
   r = await say('asdkjh qwe'); check('AI-34', 'unclear text: suggestions', r.kind === 'clarify' && r.chips.length > 0, brief(r));
   r = await say('What services do you offer?'); check('AI-34', 'overview', r.kind === 'support' && r.links.length === 2, brief(r));
+  // questions about a damaged order and about joining as a provider
+  const entry = r => r.data?.entry, joins = r => r.kind === 'support' && r.links.some(l => /customer-create-account/.test(l.href));
+  for (const text of ['كيف برجّع طلب وصلني خربان؟', 'وصلني الطلب مكسور', 'بدي أرجع الطلب لأنه تالف', 'How do I return a damaged order?', 'My order arrived broken', 'The product I received is defective']) {
+    r = await say(text); check('AI-40', 'damaged order: refund policy, orders and support: ' + text, entry(r) === 'policy-refunds' && /support|الدعم/i.test(r.reply) && r.links.some(l => /customer-orders/.test(l.href)) && r.links.some(l => l.supportChat), { ...brief(r), entry: entry(r) });
+  }
+  for (const text of ['كيف برجع طلب؟', 'بدي أرجع الطلب', 'How do I return an order?']) { r = await say(text); check('AI-41', 'return: refund answer, not tracking: ' + text, r.kind === 'support' && /refund|استرداد/i.test(r.reply) && entry(r) !== 'faq-1', { ...brief(r), entry: entry(r) }); }
+  for (const text of ['How do I become a provider on Elora?', 'How can I sell my products on Élora?', 'I want to register my shop', 'Can I join as a photographer?', 'كيف بصير مقدم خدمة على إيلورا؟', 'كيف أبيع منتجاتي عندكم؟', 'بدي افتح متجر على إيلورا', 'كيف أسجل كمصور؟']) {
+    r = await say(text); check('AI-42', 'joining: how to create a provider account: ' + text, joins(r) && !/cancel an order|ألغي|إلغاء/i.test(r.reply) && /[؀-ۿ]/.test(r.reply) === /[؀-ۿ]/.test(text), brief(r));
+  }
+  for (const [text, id] of [['How can I track my order?', 'faq-1'], ['Can I cancel or reschedule a booking?', 'faq-2']]) { r = await say(text); check('AI-43', 'unchanged: ' + text, entry(r) === id, { ...brief(r), entry: entry(r) }); }
+  for (const text of ['وين طلبي؟', 'Where is my order?', 'شو وضع حجزي؟', 'بدي مصور', 'I need a photographer', 'gift for a shop owner under 40 JOD', 'هدية لصاحب متجر', 'هدية لصديقي قلبه مكسور', 'How do I contact a provider?', 'هل بقدر أراسل المتجر؟', 'كيف بسجل حجز مع مصور؟', 'Which shop sells flowers?', 'افتح صفحة المتجر']) { r = await say(text); check('AI-43', 'not taken for a return or a sign-up: ' + text, entry(r) !== 'policy-refunds' && !joins(r), { ...brief(r), entry: entry(r) }); }
+  // a described person, from the word list alone
+  r = await say('أختي هادية وبتحب البساطة، هدية تحت 30 دينار'); check('AI-44', 'character from plain words without the model', r.data?.people[0].traits.includes('calm') && names(r)[0] === 'Handmade Scented Candle' && !r.aiUsed, brief(r));
+  r = await say('gift for my sister, she is not quiet, under 30 JOD'); check('AI-44', 'a denied trait is not used', !/calm/.test(r.reply), brief(r));
+  r = await say('أختي ما بتحب القهوة، بس هادية. هدية تحت 30 دينار'); check('AI-44', 'a disliked thing is not a trait', r.data?.people[0].traits.join() === 'calm', brief(r));
+  r = await say('My sister is not very quiet but she is romantic, gift under 30 JOD'); check('AI-44', 'denied and said in one sentence', r.data?.people[0].traits.includes('romantic') && !/calm/.test(r.reply), brief(r));
+  for (const text of ['ما هي سياسة الاسترجاع؟', 'هل بقدر ألغي طلبي؟', 'What are the delivery fees?']) { r = await say(text); check('AI-45', 'a question is not a character: ' + text, !r.data?.people, brief(r)); }
+  for (const text of ['كم رسوم التوصيل؟', 'قديش التوصيل؟', 'What are the delivery fees?', 'how much is shipping?']) { r = await say(text); check('AI-46', 'the real delivery price: ' + text, r.kind === 'support' && /\b3\b/.test(r.reply), brief(r)); }
+  r = await say('وين طلبي؟'); check('AI-46', 'tracking is not a fee question', !/رسوم/.test(r.reply), brief(r));
+  r = await say('My sister is a photographer'); check('AI-47', 'a job is not a request for a photographer', !/photograph/i.test(r.reply) || r.cards.some(k => k.type === 'product'), brief(r));
+  r = await say('بدي مصور لعرس أختي'); check('AI-47', 'a photographer for a sister is still a service', r.kind !== 'products', brief(r));
   // Gift Finder form
   const form = (more, who = c) => who.api('ai/gift-recommendations', 'POST', { occasion: 'Birthday', relationship: 'Mother', budget: 30, interests: ['Flowers'], categories: [], exclusions: [], notes: '', language: 'en', ...more });
   r = await form({}); const run = r.json.result; check('GF-01', 'form: best match is flowers, all within budget', run.recommendations[0]?.name === 'Red Rose Bouquet' && run.recommendations.every(x => x.price <= 30 && x.available), run.recommendations.map(x => x.name));

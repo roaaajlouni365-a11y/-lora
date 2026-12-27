@@ -65,7 +65,9 @@ body:has(.elora-ai-panel:not([hidden])) .el-fab { display: none; }
 .elora-ai-msg.is-error { background: var(--ai-err-bg); color: var(--ai-err); border-color: transparent; }
 .elora-ai-msg .elora-ai-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 .elora-ai-msg a:not(.elora-ai-btn) { color: inherit; font-weight: 600; }
-.elora-ai-msg a.elora-ai-btn.is-primary, .elora-ai-msg button.elora-ai-btn.is-primary { color: var(--ai-on-primary); }
+/* The page palette colours every link (body a:not(...)), so the buttons that are links state their colour more strongly. */
+html body a.elora-ai-btn.elora-ai-btn.elora-ai-btn { color: var(--ai-text); }
+html body a.elora-ai-btn.is-primary.elora-ai-btn, html body .elora-ai-msg button.elora-ai-btn.is-primary { color: var(--ai-on-primary); }
 
 .elora-ai-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .elora-ai-chip { padding: 6px 11px; border-radius: 999px; border: 1px solid var(--ai-border); background: var(--ai-surface-solid); color: var(--ai-text);

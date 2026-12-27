@@ -302,6 +302,8 @@ public sealed partial class AssistantToolService(IAiService ai, AiToolRegistry r
     {
         var ar = language == "ar";
         string S(string? status) => status == null ? "" : ar && ArStatus.TryGetValue(status, out var t) ? t : status;
+        // "25/12/2026" keeps its order inside an Arabic line; "2026-12-25" is shown turned round.
+        string Day(string? date) => date is { Length: >= 10 } && DateOnly.TryParseExact(date[..10], "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var day) ? day.ToString("dd/MM/yyyy", CultureInfo.InvariantCulture) : date ?? "";
         string M(JsonNode? n) => n is JsonValue v && v.TryGetValue<decimal>(out var m) ? m.ToString("0.##", CultureInfo.InvariantCulture) : "";
         switch (d.Action)
         {
@@ -350,13 +352,23 @@ public sealed partial class AssistantToolService(IAiService ai, AiToolRegistry r
                 return (ar ? $"سعر {data.Str("name")}: {M(data["price"])} د.أ.{range}" : $"{data.Str("name")} costs {M(data["price"])} JOD.{range}")
                        + (data["available"]?.GetValue<bool>() == true ? "" : ar ? " المنتج غير متوفر حاليًا." : " It's out of stock right now.");
             case GetCustomerOrderStatusTool.ToolName:
-                return string.Join("\n", (data["orders"] as JsonArray ?? []).OfType<JsonObject>().Select(o => ar
-                    ? $"الطلب {o.Str("orderNumber")}: {S(o.Str("status"))} · الدفع: {S(o.Str("paymentStatus"))} · بتاريخ {o.Str("placedOn")} · المجموع {M(o["total"])} د.أ"
-                    : $"Order {o.Str("orderNumber")}: {o.Str("status")} · payment: {o.Str("paymentStatus")} · placed {o.Str("placedOn")} · total {M(o["total"])} JOD"));
+                var orders = (data["orders"] as JsonArray ?? []).OfType<JsonObject>().ToList();
+                if (orders.Count == 1)
+                    return orders.Select(o => ar
+                        ? $"الطلب {o.Str("orderNumber")}: {S(o.Str("status"))}\n• المجموع: {M(o["total"])} د.أ\n• الدفع: {S(o.Str("paymentStatus"))}\n• التاريخ: {Day(o.Str("placedOn"))}"
+                        : $"Order {o.Str("orderNumber")}: {o.Str("status")}\n• Total: {M(o["total"])} JOD\n• Payment: {o.Str("paymentStatus")}\n• Placed: {Day(o.Str("placedOn"))}").First();
+                return string.Join("\n\n", orders.Select((o, i) => ar
+                    ? $"{i + 1}. {S(o.Str("status"))}\n{M(o["total"])} د.أ · {S(o.Str("paymentStatus"))} · {Day(o.Str("placedOn"))}\nرقم الطلب: {o.Str("orderNumber")}"
+                    : $"{i + 1}. {o.Str("status")}\n{M(o["total"])} JOD · {o.Str("paymentStatus")} · {Day(o.Str("placedOn"))}\nOrder number: {o.Str("orderNumber")}"));
             case GetCustomerBookingStatusTool.ToolName:
-                return string.Join("\n", (data["bookings"] as JsonArray ?? []).OfType<JsonObject>().Select(b => ar
-                    ? $"الحجز {b.Str("bookingNumber")}: {S(b.Str("status"))} · {b.Str("service")} مع {b.Str("coordinator")} · {(b.Str("startsAt") is { Length: >= 10 } s ? s[..10] : "")}"
-                    : $"Booking {b.Str("bookingNumber")}: {b.Str("status")} · {b.Str("service")} with {b.Str("coordinator")} · {(b.Str("startsAt") is { Length: >= 10 } s2 ? s2[..10] : "")}"));
+                var bookings = (data["bookings"] as JsonArray ?? []).OfType<JsonObject>().ToList();
+                if (bookings.Count == 1)
+                    return bookings.Select(b => ar
+                        ? $"الحجز {b.Str("bookingNumber")}: {S(b.Str("status"))}\n• الخدمة: {b.Str("service")}\n• المنسق: {b.Str("coordinator")}\n• الموعد: {Day(b.Str("startsAt"))}"
+                        : $"Booking {b.Str("bookingNumber")}: {b.Str("status")}\n• Service: {b.Str("service")}\n• Coordinator: {b.Str("coordinator")}\n• Date: {Day(b.Str("startsAt"))}").First();
+                return string.Join("\n\n", bookings.Select((b, i) => ar
+                    ? $"{i + 1}. {S(b.Str("status"))}\n{b.Str("service")} · {b.Str("coordinator")} · {Day(b.Str("startsAt"))}\nرقم الحجز: {b.Str("bookingNumber")}"
+                    : $"{i + 1}. {b.Str("status")}\n{b.Str("service")} · {b.Str("coordinator")} · {Day(b.Str("startsAt"))}\nBooking number: {b.Str("bookingNumber")}"));
         }
         return ar ? "تم." : "Done.";
     }

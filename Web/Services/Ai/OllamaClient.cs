@@ -64,7 +64,7 @@ public sealed class OllamaClient(HttpClient http, IOptions<AiOptions> options, I
         if (r.ContextLength is { } ctx) modelOptions["num_ctx"] = ctx;
         var body = new JsonObject
         {
-            ["model"] = r.Model, ["stream"] = false, ["options"] = modelOptions,
+            ["model"] = r.Model, ["stream"] = false, ["keep_alive"] = options.Value.KeepAliveMinutes * 60, ["options"] = modelOptions,
             ["messages"] = new JsonArray(r.Messages.Select(m => (JsonNode)new JsonObject { ["role"] = m.Role, ["content"] = m.Content }).ToArray())
         };
         if (r.Format != null) body["format"] = r.Format.DeepClone();

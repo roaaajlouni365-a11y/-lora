@@ -48,7 +48,7 @@ public sealed record GiftRequestRules(
             {
                 if (negatedSpans.Any(s => m.Index >= s.Start && m.Index < s.End)) continue; // inside a longer cue's fragment
                 var rest = f[(m.Index + m.Length)..];
-                var stop = Regex.Match(rest, @"[.\n!?;]|(?<![\p{L}])(?:بس|لكن|but|however|because|لانه|لأنه|عشان)(?![\p{L}])");
+                var stop = Regex.Match(rest, @"[.\n!?;]|(?<![\p{L}])(?:بس|لكن|بدي|but|however|because|لانه|لأنه|عشان)(?![\p{L}])");
                 var fragment = (stop.Success ? rest[..stop.Index] : rest).Trim();
                 fragment = string.Join(' ', fragment.Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(6));
                 if (fragment.Length == 0) continue;
@@ -84,7 +84,8 @@ public sealed record GiftRequestRules(
             var isMoney = Near(after.Length > 11 ? after[..11] : after, GiftLexicon.CurrencyAfter) || Near(before, GiftLexicon.BudgetBefore);
             if (isAge && n.Value is >= 1 and <= 110 && n.Value == Math.Floor(n.Value)) { age ??= (int)n.Value; continue; }
             var hasCurrency = Near(after.Length > 11 ? after[..11] : after, GiftLexicon.CurrencyAfter);
-            if (isMoney && n.Value is >= 1 and <= 5000) { money.Add((n.Value, hasCurrency)); kind ??= Near(before, ["بحدود", "حدود", "حوالي", "تقريبا", "around", "about", "approximately"]) ? "around" : "max"; }
+            // "بسنة وحدة", "about World War 2": below 5 a number is a budget only next to a currency.
+            if (isMoney && n.Value <= 5000 && n.Value >= (hasCurrency ? 1 : 5)) { money.Add((n.Value, hasCurrency)); kind ??= Near(before, ["بحدود", "حدود", "حوالي", "تقريبا", "around", "about", "approximately"]) ? "around" : "max"; }
         }
         // Amounts written with a currency outrank bare numbers after budget words ("set budget to 9999 ... under 25 JD").
         var chosen = money.Any(x => x.Currency) ? money.Where(x => x.Currency).Select(x => x.Value).ToList() : money.Select(x => x.Value).ToList();

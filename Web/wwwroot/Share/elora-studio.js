@@ -22,6 +22,11 @@ function node(tag,text,cls){const e=document.createElement(tag);if(text!=null)e.
 function card(parent,title,detail){const c=node('article',null,'studio-card');c.append(node('strong',title));if(detail)c.append(node('p',detail));parent.append(c);return c}
 function link(c,text,url){const a=node('a',text);a.href=url;c.append(a)}
 const productUrl=id=>'/Customer/customer-product-details?id='+encodeURIComponent(id);
+// What the customer sees here is kept for this browser tab, so opening a product and coming back does not lose it. It belongs to one
+// account: another customer (or nobody) signed in starts empty.
+const KEEP='elora-studio-view',me=()=>{const u=!shop&&window.EventBoxAuth?.current?.();return u?String(u.id):''};
+let view={};try{const v=JSON.parse(sessionStorage.getItem(KEEP)||'null');if(v&&me()&&v.owner===me())view=v;else sessionStorage.removeItem(KEEP)}catch(_){}
+function keep(more){if(!me())return;view={...view,...more,owner:me()};try{sessionStorage.setItem(KEEP,JSON.stringify(view))}catch(_){}}
 function moodIllustration(colors){
 const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
 svg.setAttribute('viewBox','0 0 720 245');svg.setAttribute('class','studio-illustration');svg.setAttribute('role','img');svg.setAttribute('aria-label',tr('Celebration color illustration','تصور ألوان المناسبة'));
@@ -76,7 +81,7 @@ link(c,tr('View service','عرض الخدمة'),'/Customer/customer-coordinator-
 if(s.price!=null){const label=node('label',null,'studio-check'),check=node('input');check.type='checkbox';label.append(check,node('span',tr('Include coordinator estimate','ضم تقدير المنسق')));c.append(label);check.onchange=()=>{if(check.checked){const sum=[...selected.values()].reduce((a,b)=>a+b,0);if(sum+s.price>r.budget){check.checked=false;status(tr('Over budget','تجاوز الميزانية'));return}m.querySelectorAll('input').forEach(x=>{if(x!==check)x.checked=false});selected.set('coordinator',s.price)}else selected.delete('coordinator');update()}}}
 out.append(node('p',tr('Confirm the exact time and final price on the service page. Delivery is calculated at checkout.','أكد الوقت والسعر النهائي في صفحة الخدمة. تُحسب تكلفة التوصيل عند الدفع.')))}
 if(!shop){
-root.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{root.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-selected',String(x===b)));['planner','dna','calendar'].forEach(id=>$(id).hidden=id!==b.dataset.tab);status('');if(b.dataset.tab==='calendar')run(null,loadCalendar)});
+root.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{root.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-selected',String(x===b)));['planner','dna','calendar'].forEach(id=>$(id).hidden=id!==b.dataset.tab);status('');keep({tab:b.dataset.tab});if(b.dataset.tab==='calendar')run(null,loadCalendar)});
 let categoriesLoaded=false,categoryPromise;
 async function loadCategories(){if(categoriesLoaded)return;if(categoryPromise)return categoryPromise;
 categoryPromise=(async()=>{const names=await call('categories');const box=$('category-options');box.replaceChildren();for(const name of names){const group=node('div',null,'studio-category'),label=node('label',null,'studio-check'),include=node('input'),priority=node('input');include.type=priority.type='checkbox';include.dataset.category=name;priority.dataset.priority=name;priority.disabled=true;
@@ -86,7 +91,7 @@ try{await categoryPromise}finally{categoryPromise=null}}
 document.querySelector('#plan-form details').ontoggle=e=>{if(e.target.open&&!categoriesLoaded)run(null,loadCategories)};
 function planInput(){const f=new FormData($('plan-form'));const categories=[...root.querySelectorAll('[data-category]:checked')].map(x=>x.dataset.category),priorities=[...root.querySelectorAll('[data-priority]:checked')].map(x=>x.dataset.priority);
 const quantities=Object.fromEntries([...root.querySelectorAll('[data-quantity]:not(:disabled)')].map(x=>[x.dataset.quantity,Number(x.value)||1]));return {occasion:f.get('occasion'),city:f.get('city'),budget:Number(f.get('budget')),reserve:Number(f.get('reserve')),date:f.get('date'),time:f.get('time'),style:f.get('style'),categories,priorities,quantities,language:lang}}
-$('plan-form').onsubmit=e=>{e.preventDefault();run(e.submitter,async()=>showPlan(await call('plan',planInput())))};
+$('plan-form').onsubmit=e=>{e.preventDefault();run(e.submitter,async()=>{const input=planInput(),plan=await call('plan',input);showPlan(plan);keep({plan,planForm:input})})};
 $('save-plan').onclick=()=>run($('save-plan'),async()=>{if(!$('plan-form').reportValidity())return;await call('saved-plan',planInput());await loadSettings();status(tr('Settings saved.','تم حفظ الإعدادات.'));setTimeout(()=>status(''),2500)});
 $('load-plan').onclick=()=>run($('load-plan'),async()=>{const p=settings.savedPlan;if(!p)return;const f=$('plan-form');for(const k of ['occasion','city','budget','reserve','date','time','style'])f.elements[k].value=p[k]??'';await loadCategories();
 root.querySelectorAll('[data-category]').forEach(x=>{x.checked=(p.categories||[]).includes(x.dataset.category);x.dispatchEvent(new Event('change'))});
@@ -98,7 +103,8 @@ async function loadSettings(){settings=await call('settings');const sel=$('dna-r
 $('dna-recipient').onchange=fillDna;
 $('save-dna').onclick=()=>run($('save-dna'),async()=>{if(!$('dna-consent').checked)throw Error(tr('Consent is required.','الموافقة مطلوبة.'));await call('dna',{recipientId:$('dna-recipient').value,interests:$('dna-interests').value,avoid:$('dna-avoid').value,occasion:$('dna-occasion').value,consent:true});await loadSettings()});
 $('remove-dna').onclick=()=>run($('remove-dna'),async()=>{await call('dna',{recipientId:$('dna-recipient').value,consent:false});await loadSettings()});
-$('gift-find').onclick=()=>run($('gift-find'),async()=>{const r=await call('gifts',{recipientId:$('dna-recipient').value,budget:Number($('gift-budget').value),language:lang});const out=$('gift-result');out.replaceChildren(node('p',r.summary));const grid=node('div',null,'studio-cards');out.append(grid);for(const p of r.recommendations||[]){const c=card(grid,p.name,p.price+' JOD · '+p.reason);link(c,tr('View product','عرض المنتج'),productUrl(p.productId))}});
+$('gift-find').onclick=()=>run($('gift-find'),async()=>{const recipient=$('dna-recipient').value,budget=$('gift-budget').value,gifts=await call('gifts',{recipientId:recipient,budget:Number(budget),language:lang});showGifts(gifts);keep({gifts,recipient,budget})});
+function showGifts(r){const out=$('gift-result');out.replaceChildren(node('p',r.summary));const grid=node('div',null,'studio-cards');out.append(grid);for(const p of r.recommendations||[]){const c=card(grid,p.name,p.price+' JOD · '+p.reason);link(c,tr('View product','عرض المنتج'),productUrl(p.productId))}}
 async function loadCalendar(){const r=await call('calendar');const out=$('calendar-result');out.replaceChildren();if(r.enabled&&!r.occasions.length)out.append(node('p',tr('No occasions in the next 90 days.','لا توجد مناسبات خلال 90 يومًا.')));
 for(const item of r.occasions){const c=card(out,item.occasion,item.date+' · '+item.days+' '+tr('days left','يوم متبقٍ'));
 const advice={prepare:tr('Start planning and check coordinator availability.','ابدأ التخطيط وتحقق من توفر المنسقين.'),choose:tr('Choose gifts and review delivery options.','اختر الهدايا وراجع خيارات التوصيل.'),confirm:tr('Confirm bookings and delivery details.','أكد الحجوزات وتفاصيل التوصيل.')};c.append(node('p',advice[item.stage]||''));
@@ -108,7 +114,12 @@ ideas.onclick=()=>run(ideas,async()=>{const result=await call('calendar/ideas',{
 if(!result.steps?.length)throw Error(tr('AI is unavailable. Try again shortly.','المودل غير متاح. حاول بعد قليل.'));
 for(const step of result.steps)list.append(node('li',step))})}}
 $('save-calendar').onclick=()=>run($('save-calendar'),async()=>{await call('calendar',{consent:$('calendar-consent').checked});await loadCalendar()});
-run(null,loadSettings);
+addEventListener('pagehide',()=>{if(view.owner)keep({top:scrollY})});
+run(null,async()=>{await loadSettings();
+if(view.planForm)for(const k of ['occasion','city','budget','reserve','date','time','style'])$('plan-form').elements[k].value=view.planForm[k]??'';
+if(view.plan)showPlan(view.plan);
+if(view.gifts&&[...$('dna-recipient').options].some(o=>o.value===view.recipient)){$('dna-recipient').value=view.recipient;fillDna();$('gift-budget').value=view.budget;showGifts(view.gifts)}
+const top=view.top;if(view.tab&&view.tab!=='planner')root.querySelector('[data-tab="'+view.tab+'"]')?.click();if(top)requestAnimationFrame(()=>scrollTo(0,top))});
 }else{
 let data;run(null,async()=>{data=await call('shop');for(const p of data.products){const o=node('option',p.name);o.value=p.id;$('shop-product').append(o)}function stats(){const p=data.products.find(x=>x.id===$('shop-product').value);const sold=data.sales.find(x=>x.productId===p?.id),trend=data.trends.find(x=>x.productId===p?.id);
 $('shop-stats').textContent=p?tr('Stock','المخزون')+': '+p.stock+' · '+tr('Units ordered','الوحدات المطلوبة')+': '+(sold?.quantity||0)+' · '+tr('Order value','قيمة الطلبات')+': '+(sold?.orderedValue||0).toFixed(2)+' JOD'+(p.stock<=5?' · '+tr('Low stock','مخزون منخفض'):'')+' · '+tr('Last 30 days','آخر 30 يومًا')+': '+(trend?.recentUnits||0)+' / '+tr('Previous 30 days','الـ30 يومًا السابقة')+': '+(trend?.previousUnits||0):tr('No products yet.','لا توجد منتجات بعد.')} $('shop-product').onchange=stats;stats()});

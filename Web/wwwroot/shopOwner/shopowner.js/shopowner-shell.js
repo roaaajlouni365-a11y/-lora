@@ -170,6 +170,39 @@ document.addEventListener('DOMContentLoaded', function () {
     window.addEventListener('focus',refreshOrderBadge);
   }
 
+  // Unread messages and notifications, counted like the customer account menu.
+  if (nav?.querySelector('a[href="shopowner-messages.html"]')) {
+    const unreadBadge = (href, words) => {
+      const link = nav?.querySelector('a[href="' + href + '"]');
+      if (!link) return () => {};
+      const badge = document.createElement('b');
+      badge.className = 'nav-count notranslate'; badge.hidden = true; link.append(badge);
+      return count => {
+        badge.hidden = !count; badge.style.display = count ? 'inline-flex' : 'none';
+        badge.textContent = count > 99 ? '99+' : String(count);
+        const label = count + ' ' + words[document.documentElement.lang.startsWith('ar') ? 1 : 0];
+        badge.setAttribute('aria-label', label); badge.title = label;
+      };
+    };
+    const showMessages = unreadBadge('shopowner-messages.html', ['unread messages', 'رسائل غير مقروءة']);
+    const showNotifications = unreadBadge('shopowner-notifications.html', ['unread notifications', 'إشعارات غير مقروءة']);
+    const unreadThreads = rows => (Array.isArray(rows) ? rows : []).reduce((sum, thread) => sum + Math.max(0, Number(thread.unread) || 0), 0);
+    function refreshUnread() {
+      const user = window.EventBoxAuth?.current();
+      if (user?.role !== 'ShopOwner') { showMessages(0); showNotifications(0); return; }
+      try { showNotifications(window.EventBoxMarketplace ? window.EventBoxMarketplace.notifications().filter(note => !note.read).length : window.EventBoxAuth.unreadCount(user.id)); } catch (_) { showNotifications(0); }
+      // Most pages open without the conversations; the count then comes from the request below.
+      try { const stored = localStorage.getItem('shopOwnerMessages'); if (stored !== null) showMessages(unreadThreads(JSON.parse(stored))); } catch (_) { showMessages(0); }
+    }
+    refreshUnread();
+    ['eventbox:data-changed', 'storage', 'focus', 'pageshow'].forEach(name => window.addEventListener(name, refreshUnread));
+    if (window.EventBoxAuth?.current()?.role === 'ShopOwner') {
+      fetch('/shopOwner/api/state/refresh?keys=shopOwnerMessages', { credentials: 'same-origin', cache: 'no-store' })
+        .then(response => response.json()).then(data => { const rows = data.keys?.shopOwnerMessages; if (Array.isArray(rows)) showMessages(unreadThreads(rows)); })
+        .catch(() => { /* The badge is only a hint; the page works without it. */ });
+    }
+  }
+
   const header = document.querySelector('main header, .payment-header');
   if (!header || header.querySelector('.owner-menu-toggle')) return;
 

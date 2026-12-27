@@ -277,3 +277,45 @@ The style changes in `customer-orders-paged.css`, `customer-order-unified.css`, 
 - An occasion is announced once, and a reminder that was read stays read.
 - Profile phone and birth date are checked, and payment notifications open the order.
 - Report: `docs/my-account-cycle-audit/REPORT.md`.
+
+## AI answers with the model running (26 December 2026)
+
+- Gift Finder: a product that matches the customer's interest is shown even when the model leaves it out.
+- Assistant: damaged or returned orders get the refund answer, and "How do I become a provider?" explains how to create a provider account.
+- Test: `tests/ai-assistant-cycle/ai.cjs`, with `fake-ollama.cjs`. Report: `docs/ai-assistant-cycle-audit/REPORT.md`.
+
+## Gifts chosen by personality (26 December 2026)
+
+- Assistant and Gift Finder: describe the person ("هادية وبتحب البساطة") and the AI reads the character, then real products are ranked by their own descriptions, with the reason shown. Usually about 3 seconds.
+- Assistant: "كم رسوم التوصيل؟" gives the checkout price. Empty gift boxes and children's cakes are not offered to adults.
+- Texts: the waiting messages say "a few seconds", and the Gift Finder's last field invites character words.
+- Settings: `Ai:Features:GiftPersonality`, `Ai:RankGiftsWithModel` (off), `Ai:KeepAliveMinutes`. Restart the site.
+- Test: `tests/ai-assistant-cycle/personality.cjs`. Report: `docs/ai-assistant-cycle-audit/REPORT.md`.
+- Second round: the character is read right for 28 of 30 unseen descriptions (24 before), traits are rarely added, disliked things are not traits, and the model is prepared when the site starts.
+- Third round: 25 characters instead of 15, the person's hobby is noticed, a hobby with no product is said plainly, no lilies for homes with cats, no sweets for someone on a diet. A described person takes about 4 seconds.
+- Assistant colours: the text of link buttons such as "Sign in" is readable again (white on burgundy), in both themes. The page palette was overriding it.
+
+## Better answers, coming back to the chat, and provider menus (26 December 2026)
+
+- Assistant: several people in one message are read and served one by one, with a reason for each product in natural sentences. "ليش اخترتهم؟" explains the choice. If nothing has a coffee flavour within the budget, the answer says so.
+- Message limits per 10 minutes: Gift Finder 8 to 100, reading a gift request 20 to 200, assistant 20 to 300 (`appsettings.json`).
+- Coming back from a product: the assistant opens again with the same conversation at the same place, and the Celebration Studio keeps its tab, form and results (browser session only, per signed-in customer).
+- Celebration Studio, Gift DNA: the relationship saved with the recipient is used, and the reasons are plain sentences ("اخترته لأختك لأن وصفه بيذكر الشوكولاتة").
+- Shop Owner and Coordinator side menus have the colours of the customer account menu, in both themes, with round count badges. The Shop Owner menu now also counts unread messages and notifications.
+- Files: `GiftVoice.cs` (new), `GiftPersonality.cs`, `GiftEvidence.cs`, `EloraAssistantService.cs`, `EloraStudioService.cs`, `elora-assistant.js`, `elora-studio.js`, `eventbox-brand.js`, `elora-provider-nav.css`, `shopowner-shell.js`. Restart the site.
+
+## Everyday questions and a stronger reading of people (26 December 2026)
+
+- Assistant: payment, delivery, discounts, wrapping, address, password, best sellers, contact and small talk are answered from what the site really does, in Arabic or English. Unusual wording is understood by meaning.
+- Personality: the model compares each person with three similar examples. New descriptions read right: 25 of 30. "Cheaper" with no cheaper product keeps the products on the screen.
+- Files: `EloraAssistantService.Everyday.cs`, `QuestionMeaning.cs`, `SupportArabic.cs`, `PersonExamples.cs` (new), `EloraAssistantService.cs`, `SiteKnowledgeService.cs`, `GiftPersonality.cs`, `appsettings.json`. Restart the site and give it about two minutes to prepare the model.
+- Test: `tests/ai-assistant-cycle/personality.cjs everyday`. Report: `docs/ai-assistant-cycle-audit/REPORT.md`.
+
+## Clear answers to every question (27 December 2026)
+
+- Assistant: 14 new subjects are answered (pick-up, sending to someone else, changing an order, allergies, custom designs, abroad, invoices, large quantities, booking, reminders and more), in short lines.
+- The model never writes text about the site; it only chooses the meaning or the page. This removed an invented answer about a showroom.
+- Files: `EloraAssistantService.Everyday.cs`, `EloraAssistantService.cs`, `QuestionMeaning.cs`, `SiteKnowledgeService.cs`, `SupportArabic.cs`, `AiOptions.cs`. Restart the site and wait about two minutes.
+- Test: `tests/ai-assistant-cycle/personality.cjs everyday` (400 questions). Report: `docs/ai-assistant-cycle-audit/REPORT.md`.
+- "Did you mean ...?" buttons and a support link appear when the assistant is not sure of a question. About 370 more phrasings are known. Tests: `personality.cjs buttons` and `personality.cjs everyday` (559 questions).
+- The assistant refuses requests for passwords or other customers' data, explains how it chooses, and reads two people in one message. Discussion questions: `docs/ai-assistant-cycle-audit/DISCUSSION-QUESTIONS.md`. Test: `personality.cjs everyday:discussion`.

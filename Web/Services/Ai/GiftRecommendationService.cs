@@ -7,6 +7,7 @@ using EventBox.Web.Data.Entities;
 using EventBox.Web.Infrastructure;
 using EventBox.Web.Services.Sync;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 
 namespace EventBox.Web.Services.Ai;
 
@@ -44,9 +45,11 @@ public sealed class GiftRecommendationException(string message, int status = 400
     public int Status { get; } = status;
 }
 
-/// <summary>Personalised gift recommendations: the database selects eligible candidates, the local Ollama model only
-/// ranks and explains them, and every pick is validated against the database again before it is shown.</summary>
-public sealed class GiftRecommendationService(AppDbContext db, IAiService ai, AiMetrics metrics, ILogger<GiftRecommendationService> log)
+/// <summary>Personalised gift recommendations: the local Ollama model reads the person's character, the database selects
+/// eligible products, and they are ranked from their own descriptions (or by the model, see RankGiftsWithModel). Every pick
+/// is validated against the database again before it is shown.</summary>
+public sealed class GiftRecommendationService(AppDbContext db, IAiService ai, AiMetrics metrics, ILogger<GiftRecommendationService> log,
+    GiftPersonality? personality = null, IOptions<AiOptions>? aiOptions = null)
 {
     public static readonly string[] Occasions = ["Birthday", "Graduation", "Wedding", "Anniversary", "Engagement", "Mother's Day", "Congratulations", "Thank You", "Just Because", "Other"];
     public static readonly string[] Relationships = ["Friend", "Mother", "Father", "Sister", "Brother", "Partner", "Colleague", "Other"];
@@ -151,7 +154,7 @@ public sealed class GiftRecommendationService(AppDbContext db, IAiService ai, Ai
                                                  ?? users.FirstOrDefault(u => u.Id == id)?.Name ?? "Élora shop");
     }
 
-    async Task<(List<Candidate> Candidates, int BudgetMatches)> CandidatesAsync(GiftPreferences prefs, string customerId, CancellationToken ct, IReadOnlyCollection<string>? excludedProducts = null)
+    async Task<(List<Candidate> Candidates, int BudgetMatches)> CandidatesAsync(GiftPreferences prefs, string customerId, CancellationToken ct, IReadOnlyCollection<string>? excludedProducts = null, IReadOnlyList<string>? traits = null)
     {
         var budget = prefs.Budget;
         var rows = await Eligible().Select(p=>new { p.Id,p.ClientId,p.Name,Category=p.Category.Name,p.Description,
@@ -176,6 +179,15 @@ public sealed class GiftRecommendationService(AppDbContext db, IAiService ai, Ai
         }).Where(c=>c.Price<=budget).ToList();
         var previous = string.IsNullOrEmpty(prefs.PreviousRunId)?null:await GetAsync(new ApplicationUser{Id=customerId},prefs.PreviousRunId,ct);
         var old=previous?.Recommendations.Select(r=>r.ProductId).ToHashSet()??[];
+        if (traits != null)
+        {
+            var about = AboutPerson(prefs);
+            var wanted = prefs.Categories.Count > 0;
+            var suited = GiftPersonality.Rank(GiftPersonality.HasCat(about) && all.Any(c => !GiftPersonality.HasLily($"{c.Name} {c.Description}")) ? all.Where(c => !GiftPersonality.HasLily($"{c.Name} {c.Description}")) : all, traits, prefs.Occasion, GiftPersonality.Age(prefs.AgeGroup, traits, about),
+                c => (c.Name, $"{c.Name} {c.Description} {c.Category} {string.Join(' ', c.Tags)}", c.Category),
+                c => GiftPersonality.Tact($"{c.Name} {c.Description}", c.Price, prefs.Budget, GiftVoice.OfRelationship(prefs.Relationship, about), traits, prefs.Interests.Any(i => i.Contains("Flower", StringComparison.OrdinalIgnoreCase)) || prefs.Categories.Contains("Flowers")) + InterestWorth * InterestsOf(c, prefs) + 2 * (c.Relevance - InterestsOf(c, prefs)) - (old.Contains(c.ClientId) ? 6 : 0), mix: !wanted);
+            return (suited.Select(r => r.Item with { Relevance = Math.Round(r.Score, 2) }).Take(MaxCandidates).ToList(), all.Count);
+        }
         var ranked=all.OrderByDescending(c=>c.Relevance).ThenBy(c=>old.Contains(c.ClientId)).ThenBy(c=>c.Price).ToList();
         var selected=new List<Candidate>();
         while(ranked.Count>0&&selected.Count<MaxCandidates){
@@ -185,6 +197,13 @@ public sealed class GiftRecommendationService(AppDbContext db, IAiService ai, Ai
         }
         return (selected,all.Count);
     }
+
+    /// <summary>A stated interest ("Flowers") outweighs any single trait match.</summary>
+    const double InterestWorth = 9;
+    static int InterestsOf(Candidate c, GiftPreferences prefs) => prefs.Interests.Count(i => GiftEvidence.Matches($"{c.Name} {c.Description} {c.Category} {string.Join(' ', c.Tags)}", i));
+
+    /// <summary>What the form says about the person, in the customer's own words where there are any.</summary>
+    static string AboutPerson(GiftPreferences p) => string.Join(", ", p.Interests.Where(i => i != "Not Sure").Append(p.Notes).Where(x => x.Length > 0));
 
     static string? Short(string? s, int max)
     {
@@ -326,7 +345,11 @@ public sealed class GiftRecommendationService(AppDbContext db, IAiService ai, Ai
         catch (AiRequestRejectedException) { throw new GiftRecommendationException(prefs.Language == "ar" ? "طلبت اقتراحات كثيرة خلال وقت قصير. حاول مرة أخرى بعد بضع دقائق." : "You've asked for many recommendations in a short time. Please wait a few minutes and try again.", 429); }
         using var _ = lease;
         var watch = Stopwatch.StartNew();
-        var (candidates, budgetMatches) = await CandidatesAsync(prefs, customer.Id, ct, excludedProducts);
+        var rank = personality != null && aiOptions is { Value.RankGiftsWithModel: false };
+        // Only the person's description is read; without one there is nothing to analyse and nothing is claimed.
+        var about = AboutPerson(prefs);
+        var person = rank && about.Length > 0 ? await personality!.ReadAsync($"{prefs.Relationship}{(prefs.AgeGroup == "Not Sure" ? "" : ", " + prefs.AgeGroup)}: {about}", ct) : GiftPersonality.Reading.None;
+        var (candidates, budgetMatches) = await CandidatesAsync(prefs, customer.Id, ct, excludedProducts, rank ? person.Traits : null);
 
         string source = "AI", summary;
         string? model = null, notice = null;
@@ -341,6 +364,17 @@ public sealed class GiftRecommendationService(AppDbContext db, IAiService ai, Ai
             return await SaveAsync(customer, prefs, "Database", null, summary, [], [], 0, "No AI recommendation was generated because there were no eligible catalogue matches.", watch, ct);
         }
 
+        if (rank)
+        {
+            var best = candidates.Max(c => c.Relevance);
+            picks = candidates.Select((c, i) => new Pick(i, 0, "", RuleMatches(c, prefs))).Where((p, i) => i < MinPicks || candidates[i].Relevance >= best * 0.4).Take(MaxPicks).ToList();
+            summary = $"{picks.Count} available gift{(picks.Count == 1 ? "" : "s")} within {prefs.Budget:0.##} JOD.";
+            var why = person.AiUsed ? null : about.Length == 0 ? "No interests or character were given, so these gifts are chosen by occasion and budget, not by AI."
+                : "The AI assistant is unavailable. These suggestions are matched by catalogue filters, not by AI.";
+            if (!person.AiUsed && about.Length > 0) metrics.RecordFallback(Feature);
+            return await SaveAsync(customer, prefs, person.AiUsed ? "AI" : "Database", person.Model, summary, candidates, picks, budgetMatches, why, watch, ct, person.Traits);
+        }
+
         // Central AI service: prompt assembly, generation slot, bounded retries (one extra attempt for an invalid answer,
         // as before), timeouts, logging and metrics. Parse is this feature's own contract validation.
         var request = new AiRequest(Feature, Prompts.GiftRecommendationPrompt.Instruction, PromptData(prefs, candidates)) { Language = prefs.Language };
@@ -350,6 +384,9 @@ public sealed class GiftRecommendationService(AppDbContext db, IAiService ai, Ai
             model = answer.Model;
             summary = answer.Value!.Value.Summary;
             picks = answer.Value.Value.Picks.Select(p => new Pick(p.CandidateIndex, p.Score, p.Reason, p.Matched)).ToList();
+            var chosen = picks.Count;
+            picks = KeepMatches(picks, candidates, prefs);
+            if (picks.Any(p => p.Score < 0)) log.LogInformation("Gift AI answer {RequestId}: {Added} matching product(s) added to {Count} pick(s)", answer.RequestId, picks.Count(p => p.Score < 0), chosen);
             if (answer.Value.Warnings.Count > 0) log.LogInformation("Gift AI answer {RequestId} accepted with {Count} semantic correction(s): {Warnings}", answer.RequestId, answer.Value.Warnings.Count, string.Join("; ", answer.Value.Warnings));
         }
         else
@@ -377,6 +414,26 @@ public sealed class GiftRecommendationService(AppDbContext db, IAiService ai, Ai
         return await SaveAsync(customer, prefs, source, model, summary, candidates, picks, budgetMatches, notice, watch, ct);
     }
 
+    /// <summary>The model may leave out a product that documents what the customer asked for (seen with Arabic requests).
+    /// Such a product is added when one of its interests has no pick yet, or when a weaker match was picked. Candidates are
+    /// already within budget, in stock and free of exclusions. Added picks have score -1; the page never shows scores.</summary>
+    static List<Pick> KeepMatches(List<Pick> picks, List<Candidate> candidates, GiftPreferences prefs)
+    {
+        List<string> Interests(Candidate c) => prefs.Interests.Where(i => GiftEvidence.Matches($"{c.Name} {c.Description} {c.Category} {string.Join(' ', c.Tags)}", i)).ToList();
+        var covered = picks.SelectMany(p => Interests(candidates[p.CandidateIndex])).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var weakest = picks.Min(p => candidates[p.CandidateIndex].Relevance);
+        var result = picks.ToList();
+        for (var i = 0; i < candidates.Count; i++)
+        {
+            if (picks.Any(p => p.CandidateIndex == i)) continue;
+            var interests = Interests(candidates[i]);
+            if (interests.Count == 0 || interests.All(covered.Contains) && candidates[i].Relevance <= weakest) continue;
+            covered.UnionWith(interests);
+            result.Add(new Pick(i, -1, "", RuleMatches(candidates[i], prefs)));
+        }
+        return result.OrderByDescending(p => candidates[p.CandidateIndex].Relevance).ThenByDescending(p => Interests(candidates[p.CandidateIndex]).Count).Take(MaxPicks).ToList();
+    }
+
     static string RuleReason(Candidate c, GiftPreferences p)
     {
         var hits = p.Interests.Where(i => Words($"{c.Name} {c.Description} {string.Join(' ', c.Tags)}").Overlaps(Words(i))).ToList();
@@ -394,14 +451,15 @@ public sealed class GiftRecommendationService(AppDbContext db, IAiService ai, Ai
     }
 
     async Task<GiftRecommendationResult> SaveAsync(ApplicationUser customer, GiftPreferences prefs, string source, string? model, string summary,
-        List<Candidate> candidates, List<Pick> picks, int budgetMatches, string? notice, Stopwatch watch, CancellationToken ct)
+        List<Candidate> candidates, List<Pick> picks, int budgetMatches, string? notice, Stopwatch watch, CancellationToken ct, IReadOnlyList<string>? traits = null)
     {
-        picks=picks.OrderByDescending(p=>candidates[p.CandidateIndex].Relevance).ToList();
+        if (traits == null) picks=picks.OrderByDescending(p=>candidates[p.CandidateIndex].Relevance).ToList();
         var stored = new JsonObject
         {
             ["summary"] = summary,
             ["notice"] = notice,
-            ["contract"] = source == "AI" ? $"{AnswerContractName}/1" : null,
+            ["contract"] = source != "AI" ? null : traits == null ? $"{AnswerContractName}/1" : GiftPersonality.Contract.Name + "/3",
+            ["traits"] = traits == null ? null : new JsonArray(traits.Select(t => (JsonNode)t!).ToArray()),
             ["budgetMatches"] = budgetMatches,
             ["recommendations"] = new JsonArray(picks.Select(p => (JsonNode)new JsonObject
             {
@@ -439,6 +497,8 @@ public sealed class GiftRecommendationService(AppDbContext db, IAiService ai, Ai
         var prefs = JsonSerializer.Deserialize<GiftPreferences>(run.PreferencesJson)!;
         if (language is "ar" or "en") prefs = prefs with { Language = language };
         var stored = JsonNode.Parse(run.ResultJson) as JsonObject ?? new JsonObject();
+        var traits = AiJson.Strings(stored["traits"]).Where(t => GiftPersonality.Find(t) != null).ToList();
+        var arabic = prefs.Language == "ar";
         var entries = (stored["recommendations"] as JsonArray ?? []).OfType<JsonObject>().ToList();
         var ids = entries.Select(e => e["productId"]?.GetValue<string>()).Where(i => i != null).Select(i => i!).ToList();
 
@@ -447,6 +507,7 @@ public sealed class GiftRecommendationService(AppDbContext db, IAiService ai, Ai
             .Where(p=>ids.Contains(p.ClientId)).ToListAsync(ct);
         var shops = await ShopNamesAsync(products.Select(p => p.ShopOwnerId), ct);
         var items = new List<GiftRecommendationItem>();
+        var who = GiftVoice.OfRelationship(prefs.Relationship, AboutPerson(prefs)); var used = new HashSet<string>();
         foreach (var e in entries)
         {
             var p = products.FirstOrDefault(x => x.ClientId == e["productId"]?.GetValue<string>());
@@ -456,16 +517,24 @@ public sealed class GiftRecommendationService(AppDbContext db, IAiService ai, Ai
             var price = PurchasePrice(p,prefs);
             var evidenceText=$"{p.Name} {p.Description} {p.Category.Name} {string.Join(' ',TagsOf(p.ClientJson))}";
             if (!available || price>prefs.Budget || (prefs.RestrictCategories&&!prefs.Categories.Contains(p.Category.Name,StringComparer.OrdinalIgnoreCase)) || !GiftEvidence.Allowed(evidenceText,p.Category.Name,prefs)) continue;
-            items.Add(new(p.ClientId, p.Name, p.Category.Name, shops[p.ShopOwnerId], Short(p.Description, 400), price, null,
+            var evidence = GiftEvidence.MatchesFor($"{p.Name} {p.Description} {p.Category.Name}",p.Category.Name,prefs);
+            var reason = GiftEvidence.Reason(GiftVoice.Once(p.Name),$"{p.Name} {p.Description} {p.Category.Name}",p.Category.Name,prefs);
+            var signs = GiftPersonality.Score(evidenceText, traits).Signs;
+            if (signs.Count > 0)
+            {
+                reason = (GiftVoice.Reason(traits, signs, who, arabic, used) is { Length: > 0 } said ? said : GiftPersonality.Why(traits, signs, arabic)) + "." + (evidence.Count == 0 ? "" : arabic ? $" ويطابق طلبك: {string.Join("، ", evidence.Take(3).Select(GiftEvidence.Arabic))}." : $" It also matches: {string.Join(", ", evidence.Take(3))}.");
+                evidence = [.. evidence, .. GiftPersonality.Matching(traits, signs).Select(t => GiftPersonality.Names([t], arabic))];
+            }
+            items.Add(new(p.ClientId, GiftVoice.Once(p.Name), p.Category.Name, shops[p.ShopOwnerId], Short(p.Description, 400), price, null,
                 ImageOf(p.ImageUrl), available, Math.Max(0, p.StockQuantity),
                 !available ? "Out of Stock" : p.StockQuantity <= 5 ? $"Only {p.StockQuantity} left" : "In Stock",
-                null, GiftEvidence.Reason(p.Name,$"{p.Name} {p.Description} {p.Category.Name}",p.Category.Name,prefs),
-                GiftEvidence.MatchesFor($"{p.Name} {p.Description} {p.Category.Name}",p.Category.Name,prefs),
-                false, price <= prefs.Budget, p.Variants.Count > 0, GiftEvidence.Label(GiftEvidence.MatchesFor($"{p.Name} {p.Description} {p.Category.Name}",p.Category.Name,prefs).Count,prefs.Language), GiftEvidence.MatchesFor($"{p.Name} {p.Description} {p.Category.Name}",p.Category.Name,prefs)));
+                null, reason, evidence,
+                false, price <= prefs.Budget, p.Variants.Count > 0, GiftEvidence.Label(evidence.Count,prefs.Language), evidence));
         }
         var best = items.FirstOrDefault(i => i.Available && i.WithinBudget);
         if (best != null) items[items.IndexOf(best)] = best with { BestMatch = true };
-        return new(run.ClientId, run.Source, run.Model, prefs.Language=="ar"?$"{items.Count} اقتراحات من المنتجات المتاحة ضمن ميزانيتك. رسوم التوصيل غير مشمولة.":$"{items.Count} suggestions from available products within your budget. Delivery is excluded.", prefs, run.CandidateCount, items,
+        var character = traits.Count == 0 ? "" : arabic ? $"الشخصية من وصفك: {GiftPersonality.Names(traits, true)}. " : $"What we read about this person: {GiftPersonality.Names(traits, false)}. ";
+        return new(run.ClientId, run.Source, run.Model, character + (prefs.Language=="ar"?$"{items.Count} اقتراحات من المنتجات المتاحة ضمن ميزانيتك. رسوم التوصيل غير مشمولة.":$"{items.Count} suggestions from available products within your budget. Delivery is excluded."), prefs, run.CandidateCount, items,
             (prefs.Language=="ar"?(run.Source=="AI"?"التفسير وتسميات المطابقة مبنية على معلومات موثقة؛ راجع التفاصيل للتأكد من الملاءمة.":"اقتراحات حسب فلاتر الكتالوج، وليست نتيجة ذكاء اصطناعي. لا يمكن ضمان سلامة الحساسية."):stored["notice"]?.GetValue<string>()), DateTime.SpecifyKind(run.CreatedAt, DateTimeKind.Utc), stored["contract"]?.GetValue<string>());
     }
 

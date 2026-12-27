@@ -249,7 +249,8 @@ public sealed class EloraStudioService(AppDbContext db, BudgetPlannerService bud
     {
         var row = await Document(user, DnaKey, ct, Clip(id, 64));
         if (row == null) throw new ArgumentException("Save a gift profile first.");
-        if (!await db.Recipients.AnyAsync(r => r.CustomerId == user && r.ClientId == id && r.DeletedAt == null, ct))
+        var recipient = await db.Recipients.AsNoTracking().Where(r => r.CustomerId == user && r.ClientId == id && r.DeletedAt == null).Select(r => new { r.Relationship }).FirstOrDefaultAsync(ct);
+        if (recipient == null)
             throw new ArgumentException("Recipient not found.");
         var dna = JsonSerializer.Deserialize<JsonElement>(row.Json);
         var previous = await db.OrderItems.AsNoTracking().Where(i => i.Order.CustomerId == user && i.Order.Status != "Cancelled")
@@ -257,8 +258,10 @@ public sealed class EloraStudioService(AppDbContext db, BudgetPlannerService bud
         var interests = dna.GetProperty("interests").GetString() ?? "";
         var avoid = dna.TryGetProperty("avoid", out var a) ? a.GetString() ?? "" : "";
         var occasion = dna.TryGetProperty("occasion", out var o) ? o.GetString() : "Just Because";
+        // The relationship saved with the recipient, when it is one the Gift Finder knows.
+        var relationship = GiftRecommendationService.Relationships.FirstOrDefault(r => r != "Other" && r.Equals(recipient.Relationship?.Trim(), StringComparison.OrdinalIgnoreCase));
         var prefs = GiftRecommendationService.Validate(new GiftPreferencesInput {
-            Occasion = occasion, Budget = amount, Relationship = "Other", RelationshipOther = "Recipient",
+            Occasion = occasion, Budget = amount, Relationship = relationship ?? "Other", RelationshipOther = "Recipient",
             Interests = interests.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).Take(8).ToList(),
             Exclusions = avoid.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).Take(12).ToList(), Language = language
         });

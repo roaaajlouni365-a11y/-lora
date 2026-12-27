@@ -134,13 +134,127 @@ public sealed class SiteKnowledgeService(AppDbContext db, SupportKnowledge suppo
         if (!options.Value.Enabled) return;
         await LoadPublicIndexAsync(ct);
         var sources = await Sources(ct, false);
-        var missing = sources.Select(SourceText).Distinct().Where(t => !cache.TryGetValue<float[]>(VectorKey(t), out _)).ToList();
+        var missing = sources.Select(SourceText).Concat(QuestionMeaning.Examples.SelectMany(x => x.Said)).Concat(PersonExamples.All.Select(x => x.Said)).Concat(TalkMeaning.All.SelectMany(x => x.Said)).Distinct().Where(t => !cache.TryGetValue<float[]>(VectorKey(t), out _)).ToList();
         foreach (var batch in missing.Chunk(Math.Max(1, options.Value.BatchSize)))
         {
             var vectors = await embeddings.EmbedAsync(batch, TimeSpan.FromSeconds(options.Value.TimeoutSeconds), ct);
             for (int i = 0; i < batch.Length; i++)
                 cache.Set(VectorKey(batch[i]), vectors[i], TimeSpan.FromMinutes(30));
         }
+    }
+    /// <summary>Measured on the test questions: from here the nearest example was always the right meaning. Below it the language model decides.</summary>
+    const double SameMeaning = 0.86;
+
+    /// <summary>Which everyday question this is, or null when none is close enough, or when it is about shopping, a person or an order.</summary>
+    /// <param name="asks">A question: only a clear request for a gift is not sent to the language model. A plain "بدي شوكولاتة فاخرة" never waits for it.</param>
+    /// <summary>Other meanings the last question may have had, the likeliest first. Empty when the examples agree with the answer:
+    /// on 106 new questions no wrong meaning was ever given while they agreed.</summary>
+    public List<string> Doubts { get; private set; } = [];
+    /// <summary>The meaning last read, also when the assistant answers it elsewhere ("orders") or not at all ("none").</summary>
+    public string? Meant { get; private set; }
+    public async Task<string?> MeaningAsync(string question, bool asks, bool person, CancellationToken ct)
+    {
+        Doubts = []; Meant = null;
+        var wide = await NearestAsync(question, 12, ct); var near = wide.Take(5).ToList();
+        if (near.Count == 0) return null;
+        var (_, meaning, score) = near[0];
+        // A described person is not a question: only what is about sending or making the gift counts, and only when it is clear.
+        if (person)
+        {
+            var like = (await NearestAsync(question, 1, ct, people: true)).FirstOrDefault();
+            if (like.Score < 0.66 || !QuestionMeaning.AboutTheGift.Contains(like.Meaning)) return null;
+        }
+        if (score < SameMeaning)
+        {
+            // Plainly shopping: the closest examples agree, so the model is not asked.
+            var shopping = near.Count(x => x.Meaning is "shop" or "service");
+            if (Names(question) && meaning is ("shop" or "service") && (!asks || shopping >= 2)) return null;
+            if (near.Take(3).All(x => x.Meaning is "shop" or "service") && score >= (asks ? 0.7 : Names(question) ? 0.58 : 0.66)) return null;
+            var named = await NamedAsync(question, near, ct);
+            // The model did not answer in time: a request for a gift is left to the gift search, not guessed to be a question.
+            if (named == null && !asks && Names(question)) return null;
+            meaning = named is not (null or "none") ? named : score >= 0.7 ? meaning : null;
+            Meant = meaning ?? named;
+            if (near[0].Meaning != meaning || score < 0.7 && near.Count(x => x.Meaning == meaning) < 3)
+                Doubts = wide.Select(x => x.Meaning).Distinct().Where(m => m != meaning && QuestionMeaning.Buttons.ContainsKey(m)).Take(3).ToList();
+        }
+        Meant ??= meaning;
+        return meaning == null || QuestionMeaning.Unanswered.Contains(meaning) || QuestionMeaning.SmallTalk.Contains(meaning) && GiftLexicon.AnyTerm(ArabicText.Fold(question).Replace("ما بدي", "").Replace("اللي بدي", ""), ["gift", "هدية", "بدي", "want", "need", "looking for"]) ? null : meaning;
+    }
+    /// <summary>The described people closest in meaning to this one, the closest last. Empty until the start-up indexing is finished.</summary>
+    public async Task<List<(string Said, string Trait)>> SimilarPeopleAsync(string text, int count, CancellationToken ct)
+    {
+        if (!options.Value.Enabled) return [];
+        var known = PersonExamples.All.Select(x => (x.Said, x.Trait, Vector: cache.TryGetValue<float[]>(VectorKey(x.Said), out var v) ? v : null)).Where(x => x.Vector != null).ToList();
+        if (known.Count < PersonExamples.All.Length) return [];
+        try
+        {
+            var asked = (await embeddings.EmbedAsync([text], TimeSpan.FromSeconds(options.Value.QueryTimeoutSeconds), ct)).FirstOrDefault();
+            return asked == null ? [] : known.OrderByDescending(x => Cosine(asked, x.Vector!)).Take(count).Reverse().Select(x => (x.Said, x.Trait)).ToList();
+        }
+        catch (AiProviderException) { return []; }
+    }
+    static bool Names(string question) { var f = ArabicText.Fold(question); return GiftLexicon.AnyTerm(f, ["هدية", "هدايا", "gift", "gifts"]) || GiftLexicon.Topics.Any(t => GiftLexicon.Mentions(f, t)); }
+    /// <summary>The situation of a message that asks the store for nothing ("خطبت اليوم"), or null when it is about a gift, a person or the shop.</summary>
+    /// <param name="slack">How much closer another meaning may be. 0: talk has to be the closest, so questions and described people keep their own
+    /// answers (on 960 messages of the other tests 100 are left for the model to decide). 1: nothing else could answer it.</param>
+    /// <param name="person">Someone else is named: only what touches the customer is talk, the rest describes who gets the gift.</param>
+    public async Task<(string Key, bool AiUsed)?> TalkAsync(string text, IReadOnlyList<string> before, double slack, bool person, CancellationToken ct)
+    {
+        if (!options.Value.Enabled || !ai.IsFeatureEnabled(TalkMeaning.Feature)) return null;
+        var talk = TalkMeaning.All.SelectMany(x => x.Said.Select(s => (Said: s, Meaning: x.Key, Vector: cache.TryGetValue<float[]>(VectorKey(s), out var v) ? v : null))).Where(x => x.Vector != null).ToList();
+        if (talk.Count < TalkMeaning.All.Sum(x => x.Said.Length)) return null;
+        var other = await NearestAsync(text, 4, ct, people: true);
+        float[]? asked;
+        try { asked = (await embeddings.EmbedAsync([text], TimeSpan.FromSeconds(options.Value.QueryTimeoutSeconds), ct)).FirstOrDefault(); }
+        catch (AiProviderException) { return null; }
+        if (asked == null) return null;
+        var near = talk.Select(x => (x.Said, x.Meaning, Score: (double)Cosine(asked, x.Vector!))).OrderByDescending(x => x.Score).Take(5).ToList();
+        var rival = other.Count > 0 ? other[0].Score : 0;
+        // Clearly about a gift, a person or the shop: the model is not asked, so those answers stay as fast as before.
+        if (rival >= SameMeaning && rival > near[0].Score || near[0].Score < rival - slack) return null;
+        bool Fits(string key) => !person || key is "quarrel" or "loss" or "love" or "solved" or "achievement" or "worried" || key == "wedding" && near[0].Score >= rival + 0.1;
+        if (near[0].Score >= SameMeaning && near[0].Score > rival && Fits(near[0].Meaning)) return (near[0].Meaning, false);
+        // The model is off or too slow: a clearly closest example still answers.
+        (string, bool)? Nearest() => near[0].Score >= 0.7 && near[0].Score > rival && Fits(near[0].Meaning) ? (near[0].Meaning, false) : null;
+        var like = near.Concat(other.Take(2).Select(x => (x.Said, Meaning: x.Meaning is "person" or "shop" or "service" ? "gift" : "shop", x.Score)))
+            .OrderBy(x => x.Score).Select(x => (x.Said, x.Meaning));
+        using var limit = CancellationTokenSource.CreateLinkedTokenSource(ct); limit.CancelAfter(TimeSpan.FromSeconds(12));
+        try
+        {
+            var answer = await ai.GenerateAsync(new AiRequest(TalkMeaning.Feature, TalkMeaning.Like(like), new JsonObject { ["before"] = string.Join(" / ", before), ["text"] = Short(text, 300) }), TalkMeaning.Contract, limit.Token);
+            if (!answer.Success) return Nearest();
+            return TalkMeaning.Of(answer.Value!.Value) != null && Fits(answer.Value.Value) ? (answer.Value.Value, true) : null;
+        }
+        catch (OperationCanceledException) when (!ct.IsCancellationRequested) { return Nearest(); }
+    }
+    async Task<string?> NamedAsync(string question, List<(string Said, string Meaning, double Score)> near, CancellationToken ct)
+    {
+        if (!ai.IsFeatureEnabled(QuestionMeaning.Feature)) return null;
+        var key = "elora.meaning." + Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(question)));
+        if (cache.TryGetValue<string>(key, out var known)) return known;
+        using var limit = CancellationTokenSource.CreateLinkedTokenSource(ct); limit.CancelAfter(TimeSpan.FromSeconds(8));
+        try
+        {
+            var answer = await ai.GenerateAsync(new AiRequest(QuestionMeaning.Feature, QuestionMeaning.Like(near.AsEnumerable().Reverse().Select(x => (x.Said, x.Meaning))), new JsonObject { ["text"] = Short(question, 300) }), QuestionMeaning.Contract, limit.Token);
+            if (!answer.Success) return null;
+            cache.Set(key, answer.Value!.Value, TimeSpan.FromMinutes(30));
+            return answer.Value.Value;
+        }
+        catch (OperationCanceledException) when (!ct.IsCancellationRequested) { return null; }
+    }
+    async Task<List<(string Said, string Meaning, double Score)>> NearestAsync(string question, int count, CancellationToken ct, bool people = false)
+    {
+        if (!options.Value.Enabled) return [];
+        var known = QuestionMeaning.Examples.SelectMany(x => x.Said.Select(s => (Said: s, x.Meaning, Vector: cache.TryGetValue<float[]>(VectorKey(s), out var v) ? v : null))).Where(x => x.Vector != null).ToList();
+        if (people) known.AddRange(PersonExamples.All.Select(x => (x.Said, Meaning: "person", Vector: cache.TryGetValue<float[]>(VectorKey(x.Said), out var v) ? v : null)).Where(x => x.Vector != null));
+        // Until the start-up indexing is finished there is nothing to compare with.
+        if (known.Count < QuestionMeaning.Examples.Sum(x => x.Said.Length)) return [];
+        float[]? asked;
+        try { asked = (await embeddings.EmbedAsync([question], TimeSpan.FromSeconds(options.Value.QueryTimeoutSeconds), ct)).FirstOrDefault(); }
+        catch (AiProviderException) { return []; }
+        if (asked == null) return [];
+        return known.Select(x => (x.Said, x.Meaning, Score: (double)Cosine(asked, x.Vector!))).OrderByDescending(x => x.Score).Take(count).ToList();
     }
     async Task<List<(SiteSource Source, double Score)>> Rank(string question, CancellationToken ct, bool useEmbeddings)
     {
@@ -171,35 +285,32 @@ public sealed class SiteKnowledgeService(AppDbContext db, SupportKnowledge suppo
         }).Where(x => x.Score > 0).OrderByDescending(x => x.Score).Take(24).ToList();
         return shortlist;
     }
+    /// <summary>One known page of the site, in the customer's language.</summary>
+    public async Task<SiteAnswer?> PageAsync(string id, string language, CancellationToken ct) => (await Sources(ct, false)).FirstOrDefault(s => s.Id == id) is { } page ? Excerpt(page, language) : null;
     public async Task<SiteAnswer?> AnswerAsync(string question, string language, CancellationToken ct, bool useModel = true)
     {
-        var ranked = await Rank(question, ct, useModel);
+        // A product or a service is shown as a card with its live price, never quoted. Only the site's own pages answer a question.
+        var ranked = (await Rank(question, ct, useModel)).Where(x => !x.Source.Id.StartsWith("product-", StringComparison.Ordinal) && !x.Source.Id.StartsWith("service-", StringComparison.Ordinal) && !x.Source.Id.StartsWith("category-", StringComparison.Ordinal)).ToList();
         if (ranked.Count == 0 || ranked[0].Score < 2) return null;
         var selected = ranked.Take(4).Select(x => x.Source).ToList();
-        if (!useModel) return new(selected[0].Title + Environment.NewLine + selected[0].Text, [selected[0]], false);
-        var data = new JsonObject {
-            ["question"] = Short(question, 500),
-            ["sources"] = JsonSerializer.SerializeToNode(selected.Select(s => new { s.Id, s.Title, s.Text }))
-        };
-        var schema = new JsonObject {
-            ["type"] = "object", ["properties"] = new JsonObject {
-                ["answer"] = new JsonObject { ["type"] = "string" },
-                ["citations"] = new JsonObject { ["type"] = "array", ["items"] = new JsonObject { ["type"] = "string" } }
-            }, ["required"] = new JsonArray("answer", "citations"), ["additionalProperties"] = false
-        };
-        var response = await ai.GenerateJsonAsync(new AiRequest("EloraSiteKnowledge",
-            "Answer the marketplace question using the sources. Include only source IDs that support the answer.", data, schema)
-            { Language = language }, raw => {
-                using var json = JsonDocument.Parse(raw);
-                var answer = json.RootElement.GetProperty("answer").GetString() ?? "";
-                var ids = json.RootElement.GetProperty("citations").EnumerateArray().Select(x => x.GetString() ?? "").Distinct().ToList();
-                if (answer.Length > 2000 || ids.Any(id => !selected.Any(s => s.Id == id))) throw new InvalidDataException();
-                return (Answer: answer, Ids: ids);
-            }, ct);
-        if (response.Success && !string.IsNullOrWhiteSpace(response.Value.Answer) && response.Value.Ids.Count > 0)
-            return new(response.Value.Answer, selected.Where(s => response.Value.Ids.Contains(s.Id)).ToList(), true);
-        // Show a source excerpt when the local model is unavailable.
-        return new(selected[0].Title + Environment.NewLine + selected[0].Text, [selected[0]], false);
+        if (!useModel) return Excerpt(selected[0], language);
+        // The model only chooses the page. What the customer reads is the page's own text, so nothing can be made up.
+        var data = new JsonObject { ["question"] = Short(question, 500), ["pages"] = JsonSerializer.SerializeToNode(selected.Select(s => new { s.Id, s.Title, Text = Short(s.Text, 500) })) };
+        var schema = AiSchema.Object(AiSchema.Props(("page", AiSchema.Enum([.. selected.Select(s => s.Id), "none"]))));
+        var response = await ai.GenerateJsonAsync(new AiRequest("EloraSiteKnowledge", "Which page answers the question?", data, schema) { Language = language }, raw =>
+        {
+            using var json = JsonDocument.Parse(raw);
+            return json.RootElement.GetProperty("page").GetString() ?? "none";
+        }, ct);
+        if (!response.Success) return Excerpt(selected[0], language);
+        return selected.FirstOrDefault(s => s.Id == response.Value) is { } page && Excerpt(page, language) is { } said ? said with { AiUsed = true } : null;
+    }
+    /// <summary>What a page says, in the customer's language. The name of a category answers nothing.</summary>
+    static SiteAnswer? Excerpt(SiteSource source, string language)
+    {
+        if (source.Id.StartsWith("category-", StringComparison.Ordinal)) return null;
+        var (title, text) = language == "ar" && SupportArabic.Of(source.Title) is { } arabic ? arabic : (source.Title, source.Text);
+        return new(title + Environment.NewLine + text, [source], false);
     }
 }
 

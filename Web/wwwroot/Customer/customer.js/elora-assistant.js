@@ -7,6 +7,7 @@
 
     const ENDPOINT = "/Customer/api/ai/assistant/chat";
     const STORE = "elora-ai-chat";
+    const RETURN = "elora-ai-return"; // the page and scroll position to come back to after opening a product from the chat
     const MAX_KEEP = 24;           // messages kept for this browser tab (bounded history)
     const TIMEOUT_MS = 30000;
 
@@ -79,7 +80,19 @@
             "أستطيع البحث والاطلاع فقط، ولا أشتري أو أدفع أو ألغي أو أغيّر أي شيء نيابة عنك."));
         panel.append(head, log, form, foot);
         panel.addEventListener("keydown", e => { if (e.key === "Escape") toggle(false); });
+        // Opening a suggestion must not lose the chat: it opens again, at the same place, when the customer comes back to this page.
+        panel.addEventListener("click", e => {
+            if (!e.target.closest("a[href]")) return;
+            try { sessionStorage.setItem(RETURN, JSON.stringify({ page: location.pathname + location.search, top: log.scrollTop })); } catch (_) { }
+        });
         document.body.appendChild(panel);
+    }
+
+    function comeBack() {
+        let from = null;
+        try { from = JSON.parse(sessionStorage.getItem(RETURN) || "null"); sessionStorage.removeItem(RETURN); } catch (_) { }
+        toggle(true);
+        if (from) log.scrollTop = from.top || 0;
     }
 
     function toggle(open) {
@@ -271,5 +284,5 @@
         if (!panel.hidden) { render(); input.focus(); }
     }
 
-    window.EloraAssistant = { open: () => toggle(true), close: () => toggle(false), toggle: () => toggle(), attach(button) { launcher = button; } };
+    window.EloraAssistant = { open: () => toggle(true), close: () => toggle(false), toggle: () => toggle(), comeBack, attach(button) { launcher = button; } };
 })();

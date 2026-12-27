@@ -185,6 +185,10 @@ public static class GiftLexicon
         new("tech", "Technology", "التكنولوجيا", null, ["technology", "tech", "gadgets", "تكنولوجيا", "تقنية", "الكترونيات"]),
         new("plants", "Plants", "النباتات", null, ["plants", "gardening", "نباتات", "زرع", "حديقة"]),
         new("jewelry", "Jewelry", "المجوهرات", null, ["jewelry", "jewellery", "accessories", "مجوهرات", "اكسسوارات", "إكسسوارات"]),
+        new("candles", "Candles", "الشموع", null, ["candles", "candle", "scented candle", "شموع", "شمعة", "شمع"]),
+        new("teddy", "Teddy bears", "الدباديب", null, ["teddy bears", "teddy", "teddy bear", "دبدوب", "دباديب"]),
+        new("stitch", "Stitch", "ستيتش", null, ["stitch", "ستيتش", "ستتش"]),
+        new("dates", "Dates", "التمر", null, ["dates", "stuffed dates", "تمر", "تمور"]),
         new("kids", "Kids & toys", "ألعاب الأطفال", null, ["kids & toys", "toys", "toy", "ألعاب أطفال", "العاب اطفال", "دمى"])
     ];
 
@@ -211,15 +215,16 @@ public static class GiftLexicon
         ("Mother's Day", null, null, ["mother's day", "mothers day", "mother day", "عيد الام", "عيد الأم"]),
         ("Birthday", null, null, ["birthday", "bday", "b-day", "birth day", "عيد ميلاد", "عيد ميلادها", "عيد ميلاده", "ميلاد", "ميلادها", "ميلاده", "بيرثدي", "برثدي", "بيرثداي"]),
         ("Graduation", null, null, ["graduation", "graduating", "grad", "تخرج", "تخرجها", "تخرجه", "تخريج", "حفلة تخرج"]),
-        ("Wedding", null, null, ["wedding", "marriage", "عرس", "عرسها", "عرسه", "زفاف", "زواج", "جيزة", "جيزتها"]),
+        ("Wedding", null, null, ["wedding", "marriage", "عرس", "عرسها", "عرسه", "زفاف", "زواج", "جيزة", "جيزتها", "عروس", "عرسان", "bride", "newlyweds"]),
         ("Engagement", null, null, ["engagement", "engaged", "خطوبة", "خطوبتها", "خطوبته", "خطبة"]),
         ("Anniversary", null, null, ["anniversary", "ذكرى", "ذكرى زواج", "ذكرى زواجنا", "سنوية"]),
-        ("Congratulations", null, null, ["congratulations", "congrats", "promotion", "new baby", "مبروك", "تهنئة", "نجاح", "نجاحها", "نجاحه", "ترقية", "ترقيتها", "مولود", "مولودة", "بيبي جديد"]),
+        ("Congratulations", null, null, ["congratulations", "congrats", "promotion", "new baby", "مبروك", "تهنئة", "نجح", "نجحت", "نجاح", "نجاحها", "نجاحه", "ترقية", "ترقيتها", "مولود", "مولودة", "بيبي جديد"]),
         ("Thank You", null, null, ["thank you", "thanks", "appreciation", "شكر", "شكرا", "تقدير"]),
         ("Just Because", null, null, ["just because", "no occasion", "no reason", "بدون مناسبة", "بلا مناسبة", "من غير مناسبة", "بدون سبب"]),
         ("Other", "Valentine's Day", "عيد الحب", ["valentine", "valentine's", "valentines", "عيد الحب", "فالنتاين"]),
         ("Other", "Eid", "العيد", ["eid", "ramadan", "عيد الفطر", "عيد الاضحى", "العيد", "عيدية", "رمضان"]),
-        ("Other", "New baby", "مولود جديد", ["baby shower", "استقبال مولود"])
+        ("Other", "New baby", "مولود جديد", ["baby shower", "استقبال مولود"]),
+        ("Other", "Housewarming", "بيت جديد", ["housewarming", "new house", "new home", "بيت جديد", "بيتهم الجديد", "بيتها الجديد", "بيته الجديد"])
     ];
 
     public static readonly (string Relationship, string? OtherEn, string? OtherAr, string[] Terms)[] Relationships =
@@ -228,7 +233,7 @@ public static class GiftLexicon
         ("Father", null, null, ["dad", "father", "daddy", "ابوي", "أبوي", "بابا", "والدي", "ابي", "أبي", "يابا"]),
         ("Sister", null, null, ["sister", "sis", "اختي", "أختي", "خيتي", "اخواتي", "أخواتي"]),
         ("Brother", null, null, ["brother", "bro", "اخوي", "أخوي", "اخي", "أخي", "خيي"]),
-        ("Friend", null, null, ["friend", "friends", "bestie", "bff", "best friend", "bestfriend", "صاحبتي", "صاحبي", "صديقتي", "صديقي", "رفيقتي", "رفيقي", "صحبتي", "صحابي", "اصحابي"]),
+        ("Friend", null, null, ["friend", "friends", "bestie", "bff", "best friend", "bestfriend", "صاحبتي", "صاحبي", "صديقتي", "صديقي", "رفيقتي", "رفيقي", "صحبتي", "صحابي", "اصحابي", "صاحباتي", "صديقاتي", "رفقاتي"]),
         ("Partner", null, null, ["wife", "husband", "fiance", "fiancé", "fiancee", "fiancée", "girlfriend", "boyfriend", "partner", "زوجتي", "زوجي", "مرتي", "جوزي", "خطيبتي", "خطيبي", "حبيبتي", "حبيبي"]),
         ("Colleague", null, null, ["colleague", "coworker", "co-worker", "boss", "manager", "زميلي", "زميلتي", "مديري", "مديرتي", "زملائي"]),
         ("Other", "Grandmother", "جدتي", ["grandma", "grandmother", "جدتي", "ستي", "تيتا"]),
@@ -237,7 +242,7 @@ public static class GiftLexicon
         ("Other", "Son", "ابني", ["son", "ابني", "ولدي"]),
         ("Other", "Aunt", "عمتي/خالتي", ["aunt", "auntie", "عمتي", "خالتي"]),
         ("Other", "Uncle", "عمي/خالي", ["uncle", "عمي", "خالي"]),
-        ("Other", "Teacher", "معلمتي", ["teacher", "معلمتي", "معلمي", "استاذتي", "أستاذتي", "استاذي"])
+        ("Other", "Teacher", "معلمتي", ["teacher", "معلمتي", "معلمي", "استاذتي", "أستاذتي", "استاذي", "مدرس", "مدرسي"])
     ];
 
     /// <summary>Negation/exclusion cues. Only the words that follow a cue are treated as exclusions.</summary>

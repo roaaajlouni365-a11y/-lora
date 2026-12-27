@@ -20,7 +20,7 @@ namespace EventBox.Web.Services.Ai.Assistant;
 /// <summary>Bounded conversation context sent back by the browser: the products last shown (≤ 6 ids) and the last topic.
 /// It is untrusted; every id is re-validated (format + catalogue visibility) before use. The last request (its words, budget,
 /// exclusions and what was already shown) lets the customer refine it: "cheaper", "under 20 JOD", "show me others".</summary>
-public sealed record AssistantChatContext(List<string>? Products, string? Topic, string? Request = null, decimal? Budget = null, List<string>? Avoid = null, List<string>? Seen = null);
+public sealed record AssistantChatContext(List<string>? Products, string? Topic, string? Request = null, decimal? Budget = null, List<string>? Avoid = null, List<string>? Seen = null, List<string>? Before = null);
 public sealed record AssistantChatInput(string? Text, string? Language, string? ProductId, AssistantChatContext? Context);
 public sealed record AssistantCard(string ProductId, string Name, string Category, string? Shop, decimal Price, string Stock, bool Available, bool HasOptions, string? ImageUrl, string Why, string Type = "product", string? Href = null);
 public sealed record AssistantChip(string Label, string Prompt);
@@ -31,7 +31,7 @@ public sealed record AssistantChatResponse(string Kind, string Reply, List<Assis
     List<AssistantLink> Links, bool Verified, bool AiUsed, string? Notice, string? Tool, string SelectedBy, AssistantChatContext Context, string RequestId, long DurationMs);
 
 public sealed partial class EloraAssistantService(AssistantToolService tools, AiToolDispatcher dispatcher, SupportKnowledge support,
-    SemanticProductSearch search, AppDbContext db, IAiService ai, SiteKnowledgeService knowledge, ILogger<EloraAssistantService> log)
+    SemanticProductSearch search, AppDbContext db, IAiService ai, SiteKnowledgeService knowledge, GiftPersonality personality, ILogger<EloraAssistantService> log)
 {
     public const int MaxContextProducts = 6;
 
@@ -66,6 +66,10 @@ public sealed partial class EloraAssistantService(AssistantToolService tools, Ai
         var f = ArabicText.Fold(text);
         // "I want to buy a gift for my mother" is a search; "buy it for me" is an order the assistant never places.
         if (GiftLexicon.AnyTerm(f, BuyWishTerms)) { text = BuyWord().Replace(text, " "); f = ArabicText.Fold(text); }
+        // "وين الكابتن؟" asks about the order on its way.
+        if (WhereDriver().IsMatch(f)) { text = HasArabic(text) ? "وين طلبي؟" : "Where is my order?"; f = ArabicText.Fold(text); }
+        // "وين الورد؟" asks to see the flowers, not where the shop delivers.
+        if (WhereIs().Match(f) is { Success: true } shelf) { text = (HasArabic(text) ? "بدي " : "show me ") + shelf.Groups[1].Value; f = ArabicText.Fold(text); }
         var overview = ServicesQuestions.Any(q => ArabicText.Fold(q) == f);
         var ctxProducts = overview ? [] : await ContextProductsAsync(context?.Products, ct);
         var current = overview ? null : await tools.CurrentProductAsync(productId, ct);
@@ -73,67 +77,138 @@ public sealed partial class EloraAssistantService(AssistantToolService tools, Ai
         R result;
 
         bool Has(string[] terms) => GiftLexicon.AnyTerm(f, terms);
-        var refundOrCancel = Has(RefundTerms) || Has(CancelTerms);
+        // "My wife lights candles and cancels plans" describes her; it cancels nothing.
+        var refundOrCancel = Has(RefundTerms) || Has(CancelTerms) && (!GiftVoice.Of(text).Known || Asks(text) || Has(["order", "booking", "طلب", "طلبي", "حجز", "حجزي", ..OwnOrderTerms]) || !GiftPersonality.Describes(text));
         var compare = Has(CompareTerms);
         var prior = PriorAsk(context);
         var gift = GiftRequestRules.Extract(text, language, []);
 
         if (overview) result = ServicesOverview(ar);
-        else if (IsGreeting(f)) result = Menu(ar);
+        else if (IsGreeting(f) || Only(f, HelpMeTerms, GreetingTerms) && Has(HelpMeTerms)) result = Menu(ar);
         else if (GiftLexicon.AnyTerm(f, ["ai studio", "gift dna", "moodboard", "celebration planner", "استوديو المناسبات", "لوحة الألوان", "مخطط المناسبات", "ذوق الهدايا"]) &&
-                 await knowledge.AnswerAsync(text, language, ct, useModel) is { } studioAnswer)
+                 await knowledge.PageAsync("studio", language, ct) is { } studioAnswer)
             result = KnowledgeReply(studioAnswer, ar);
-        else if (refundOrCancel || (Has(SupportTerms) && !compare && !Has(ShoppingTerms))) result = Support(text, f, ar, refundOrCancel);
+        else if (ChatReply(text, f, ar, prior, ctxProducts) is { } chat) result = chat;
+        else if (AsksToJoin(f)) result = Joining(ar);
+        else if (await EverydayAsync(text, f, ar, ctxProducts, ct) is { } everyday) result = everyday;
+        else if (useModel && !refundOrCancel && !compare && OnlyTalk(text, f, gift) && await TalkReplyAsync(text, ar, context, OwnNews().IsMatch(f) ? 0.2 : context?.Topic?.StartsWith("talk:") == true ? 0.05 : 0, gift.Relationship != null, ct) is { } talk) result = talk;
+        else if (!refundOrCancel && gift.Budget == null && Has(DeliveryTerms) && Has(FeeTerms)) result = DeliveryPrice(ar);
+        else if (!refundOrCancel && Has(MaybePayTerms) && !Has(OwnOrderTerms) && !OrderNumber().IsMatch(text) && (await MeantAsync(text, f, ar, ctxProducts, useModel, ct) ?? (knowledge?.Meant is null or "none" ? await EverydayAsync(text, f, ar, ctxProducts, ct, "pay") : null)) is { } paying) result = paying;
+        else if (Has(DamagedTerms) && Has(ReceivedTerms)) result = Support(text, f, ar, true, damaged: true);
+        else if (refundOrCancel || (Has(SupportTerms) && !compare && !Has(ShoppingTerms) && !GiftPersonality.Habit(text)))
+        {
+            result = (refundOrCancel ? null : await MeantAsync(text, f, ar, ctxProducts, useModel, ct)) ?? Support(text, f, ar, refundOrCancel);
+            // Nothing on the help page matches: the other public pages may still answer it.
+            if (!result.Verified && await knowledge.AnswerAsync(text, language, ct, useModel) is { } elsewhere) result = KnowledgeReply(elsewhere, ar);
+        }
+        // "Who is the best player?" compares nothing in the store.
+        else if (compare && ctxProducts.Count == 0 && await MeantAsync(text, f, ar, ctxProducts, useModel, ct) is { } other) result = other;
         else if (compare) result = await CompareAsync(user, text, f, language, ctxProducts, rid, ct);
+        else if (prior != null && ctxProducts.Count > 0 && Has(WhyTerms) && await ExplainAsync(prior, ctxProducts, ar, ct) is { } reasons) result = reasons;
         else if (prior != null && !Has(CheapestTerms) && await RefineAsync(prior, text, f, language, gift, ctxProducts, ct) is { } refined)
             result = ServiceNeed(ArabicText.Fold(refined.Text)) is { } again ? await ServicesAsync(refined, again, language, ct) : await DiscoverAsync(user, refined, language, rid, ct);
         else if (ctxProducts.Count > 0 && Pick(f, ctxProducts) is { } picked) result = await ProductQuestionAsync(user, f, language, picked, rid, ct);
+        // "World War 2" names no budget: a small number counts as one only next to a currency or "under".
+        else if ((gift.Budget == null || gift.Budget < 5 && !GiftLexicon.AnyTerm(f, ["jod", "jd", "dinar", "dinars", "under", "budget", "دينار", "دنانير", "تحت", "ميزانية", "ميزانيتي", "بحدود"])) && !OrderNumber().IsMatch(text) && await MeantAsync(text, f, ar, ctxProducts, useModel, ct) is { } meant) result = meant;
+        else if (await NotSoldAsync(f, ar, ct) is { } notSold) result = notSold;
+        // "I ordered two days ago and heard nothing": the customer's own orders answer it.
+        else if (knowledge.Meant == "orders" && !Has(OwnOrderTerms) && !Has(OwnBookingTerms) && !OrderNumber().IsMatch(text) && !Has(GiftWords))
+            result = await FromTraceAsync(user, await tools.HandleCoreAsync(user, ar ? "وين طلبي؟" : "Where is my order?", language, null, ct, false), language, ct);
+        // A question the reader finds nothing of the shop in is not answered with the nearest page or product.
+        else if (knowledge.Meant == "none" && Asks(text) && !Has(GiftWords) && !Has(ShoppingTerms) && gift.Interests.Count == 0 && gift.Categories.Count == 0 && gift.Occasion == null && gift.Relationship == null && ServiceNeed(f) == null && !SellQuestion().IsMatch(f)
+            && await EverydayAsync(text, f, ar, ctxProducts, ct, "outside") is { } beyond) result = beyond;
         else
         {
             var categories = await db.Categories.AsNoTracking().Select(c => c.Name).OrderBy(n => n).ToListAsync(ct);
             var names = await tools.VisibleProductNamesAsync(ct);
             var rules = AssistantToolService.Route(text, language, categories, names, current != null);
+            // "My mother-in-law sends back every present we buy her" tells about a person; it orders nothing.
+            var tells = rules.Action == "unsupported" && Has(CancelTerms) && !refundOrCancel || rules.Action == "unsupported" && Has([.. GiftWords, "presents", "هداياها", "هداياه"]) && GiftVoice.Of(text).Known && !Has(OwnOrderTerms) && !text.Contains('?') && !text.Contains('؟') && !Has(OrderForMeTerms) && GiftPersonality.Describes(text);
             var need = rules.Action == "unsupported" || Has(OwnBookingTerms) ? null : ServiceNeed(f);
             // An answer to "what's the occasion and budget?" keeps the budget and exclusions given before it.
             var open = context?.Topic == "clarify" ? prior : null;
             var request = new Ask(text, rules.Args.MaxPrice ?? open?.Budget, Merge(open?.Avoid, gift.Exclusions), []);
-            if (need != null) result = await ServicesAsync(request, need, language, ct);
-            else if (rules.Action == "no_action" && !Has(ShoppingTerms) && (Has(QuestionTerms) || gift.Occasion == null && gift.Relationship == null) &&
-                await knowledge.AnswerAsync(text, language, ct, useModel) is { } siteAnswer && (siteAnswer.AiUsed || !siteAnswer.Sources[0].Id.StartsWith("product-", StringComparison.Ordinal))) // a product is shown as a card, not quoted
+            if (tells) result = await DiscoverAsync(user, request, language, rid, ct);
+            else if (Has(SugarTerms))
+            {
+                // No product says it has no sugar: nothing sweet is offered, and that is said.
+                result = await DiscoverAsync(user, request with { Text = gift.Relationship != null ? text : ar ? "هدية، مش عارف" : "a gift, not sure", Avoid = Merge(request.Avoid, ["Chocolate", "Sweets & cakes", "Dates"]) }, language, rid, ct);
+                if (result.Cards.Count > 0) result.Reply = (ar ? "ما في منتج بالمتجر مكتوب عليه إنه بدون سكر، فالأضمن هدية ما بتنوكل.\n" : "No product in the store says it is sugar-free, so a gift that isn't food is the safest choice.\n") + result.Reply;
+            }
+            else if (request.Budget is > 0 and var whole && Several(f) is { } many && whole / many >= 1)
+            {
+                var part = Math.Floor(whole / many);
+                result = await DiscoverAsync(user, request with { Budget = part }, language, rid, ct, many);
+                result.Reply = (ar ? $"قسمت ميزانيتك ({whole:0.##} دينار) على {(many == 2 ? "هديتين" : many + " هدايا")}، يعني لحد {part:0.##} دينار لكل هدية.\n" : $"I split your {whole:0.##} JOD between {many} gifts, up to {part:0.##} JOD each.\n") + result.Reply;
+            }
+            else if (need != null) result = await ServicesAsync(request, need, language, ct);
+            else if (rules.Action == "no_action" && !Has(ShoppingTerms) && !GiftPersonality.Describes(text) && (Has(QuestionTerms) || gift.Occasion == null && gift.Relationship == null) &&
+                await knowledge.AnswerAsync(text, language, ct, useModel) is { } siteAnswer )
                 result = KnowledgeReply(siteAnswer, ar);
-            else if (rules.Action == "call_tool" && rules.Tool == SearchProductsTool.ToolName || rules.Action == "no_action")
+            else if (rules.Action == "call_tool" && rules.Tool == SearchProductsTool.ToolName || rules.Action == "no_action"
+                || rules.Action == "clarify" && gift.Relationship != null && !text.Contains('?') && !text.Contains('؟') && !Has(OwnOrderTerms) && !Has(OwnBookingTerms) && GiftPersonality.Describes(text))
                 result = await DiscoverAsync(user, request, language, rid, ct);
             else
             {
                 // Product, order and booking lookups: the Phase 6 flow (rules + validated model proposal → dispatcher).
-                var trace = await tools.HandleCoreAsync(user, text, language, productId, ct, useModel);
+                // The customer's own orders and bookings need no model: the rules already read the number, and a refusal stays one.
+                var trace = await tools.HandleCoreAsync(user, text, language, productId, ct, useModel && rules.Action != "unsupported" && rules.Tool is not (GetCustomerOrderStatusTool.ToolName or GetCustomerBookingStatusTool.ToolName));
                 result = await FromTraceAsync(user, trace, language, ct);
                 if (result.Kind == "unsupported" && Has(BuyTerms) && !Has(OwnOrderTerms)) await ShowToBuyAsync(result, f, ar, ct);
             }
         }
 
+        // Nothing answered it: perhaps it was only talk.
+        if (result.Lost && useModel && await TalkReplyAsync(text, ar, context, 1, gift.Relationship != null, ct) is { } chatting) result = chatting;
+        // Not sure of the question: the other likely ones are one press away. A request that found gifts by a clear description needs none.
+        if (result.Topic == null && knowledge?.Doubts.Count > 0 && (result.Kind is "support" or "clarify" or "text" || result.Kind == "products" && result.Data == null && Asks(text)))
+        {
+            var other = knowledge.Doubts.Select(m => QuestionMeaning.Buttons[m]).Select(b => ar ? new AssistantChip("قصدك " + b.Ar + "؟", b.AskAr) : new AssistantChip(b.En + "?", b.AskEn)).ToList();
+            // Whatever the question was, a person can answer it.
+            if (!knowledge.Doubts.Contains("talk") && !result.Links.Any(l => l.SupportChat != null)) result.Links.Add(new(ar ? "اسأل فريق الدعم" : "Ask our support team", "customer-help.html", "Help request"));
+            if (result.Kind == "clarify") result.Chips.Clear();
+            else result.Reply += ar ? "\n\nإذا قصدك إشي ثاني، اختاره من هون:" : "\n\nIf you meant something else, choose it here:";
+            result.Chips.InsertRange(0, other);
+        }
+        // "Nothing cheaper" changes nothing: the products on the screen and the request stay as they were.
+        if (result.Kind == "text" && result.Cards.Count == 0 && result.Asked is { Below: not null }) { result.Asked = null; result.KeepContext = true; }
         var shown = result.Cards.Where(c => c.Type == "product").Select(c => c.ProductId).Take(MaxContextProducts).ToList();
         var asked = result.Asked ?? prior;
-        var ctxOut = new AssistantChatContext(shown.Count > 0 ? shown : result.KeepContext ? ctxProducts.Select(p => p.ClientId).ToList() : [], result.Kind,
-            asked?.Text, asked?.Budget, asked?.Avoid, asked == null ? null : result.Asked == null ? asked.Seen : Merge(asked.Seen, result.Cards.Select(c => c.ProductId)).TakeLast(MaxSeen).ToList());
+        var ctxOut = new AssistantChatContext(shown.Count > 0 ? shown : result.KeepContext ? ctxProducts.Select(p => p.ClientId).ToList() : [], result.Topic ?? result.Kind,
+            asked?.Text, asked?.Budget, asked?.Avoid, asked == null ? null : result.Asked == null ? asked.Seen : Merge(asked.Seen, result.Cards.Select(c => c.ProductId)).TakeLast(MaxSeen).ToList(),
+            [.. Before(context), text.Length <= 160 ? text : text[..160]]);
         log.LogInformation("Élora assistant: request {RequestId} kind {Kind} tool {Tool} by {Source}, cards {Cards}, {Ms} ms", rid, result.Kind, result.Tool, result.SelectedBy, result.Cards.Count, sw.ElapsedMilliseconds);
+        // An Arabic line that starts with an English product name must still read from the right.
+        if (ar) result.Reply = result.Reply.Replace("• ", "\u200F• ");
         return new(result.Kind, result.Reply, result.Cards, result.Data, result.Chips, result.Links, result.Verified, result.AiUsed, result.Notice, result.Tool,
             result.SelectedBy, ctxOut, rid, sw.ElapsedMilliseconds);
     }
 
+    /// <summary>The same everyday answers for a question in other words, understood by meaning.</summary>
+    async Task<R?> MeantAsync(string text, string f, bool ar, List<Product> shown, bool useModel, CancellationToken ct) =>
+        useModel && f.Split(' ').Length is >= 2 and <= 20 && GiftVoice.Split(text).Count < 2
+        && await knowledge.MeaningAsync(text, Asks(text), GiftPersonality.Describes(text) && !Asks(text), ct) is { } meaning
+        // "When will my order arrive?" is answered from the order itself.
+        // "She sends back every present" tells about her; only a question asks about returning.
+        && !(meaning is "return" or "damaged" or "coupon" && GiftPersonality.Describes(text) && !Asks(text) && GiftVoice.Of(text).Known)
+        && !(meaning is "when" or "where" && GiftLexicon.AnyTerm(f, ["طلبي", "طلبيتي", "my order"])) && await EverydayAsync(text, f, ar, shown, ct, meaning) is { } r ? r : null;
+
+    /// <summary>"بدي شوكولاتة فاخرة" is a plain request and never waits for the model; a question may.</summary>
+    static bool Asks(string text) => text.Contains('?') || text.Contains('؟') || GiftLexicon.AnyTerm(ArabicText.Fold(text), ["بقدر", "ممكن", "بصير", "فيني", "can i", "can you", "could you", "is it", "will it", "do you"]);
+
     sealed class R(string kind, string reply, bool verified, string selectedBy = "Rules")
     {
-        public string Kind = kind, Reply = reply, SelectedBy = selectedBy; public bool Verified = verified, AiUsed, KeepContext;
+        public string Kind = kind, Reply = reply, SelectedBy = selectedBy; public bool Verified = verified, AiUsed, KeepContext, Lost; public string? Topic;
         public List<AssistantCard> Cards = []; public JsonObject? Data; public List<AssistantChip> Chips = []; public List<AssistantLink> Links = [];
         public string? Notice, Tool; public Ask? Asked;
     }
 
     static R KnowledgeReply(SiteAnswer answer, bool ar)
     {
-        var r = new R("support", answer.Text, !answer.AiUsed, answer.AiUsed ? "SiteKnowledgeAI" : "SiteKnowledge");
+        var r = new R("support", answer.Text, true, answer.AiUsed ? "SiteKnowledgeAI" : "SiteKnowledge");
         r.AiUsed = answer.AiUsed;
         foreach (var source in answer.Sources)
-            r.Links.Add(new(ar ? "المصدر: " + source.Title : "Source: " + source.Title, source.Url));
+            r.Links.Add(new(ar ? "المصدر: " + (SupportArabic.Of(source.Title)?.Title ?? source.Title) : "Source: " + source.Title, source.Url));
         return r;
     }
 
@@ -168,29 +243,59 @@ public sealed partial class EloraAssistantService(AssistantToolService tools, Ai
     static bool IsGreeting(string f)
     {
         var words = f.Split(' ', StringSplitOptions.RemoveEmptyEntries);
-        return words.Length <= 4 && GiftLexicon.AnyTerm(f, GreetingTerms) || GiftLexicon.AnyTerm(f, MenuTerms);
+        // "مرحبا بدي هدية لأمي" is a request, not only a greeting; "كيفك" gets its own answer.
+        return words.Length <= 6 && Only(f, GreetingTerms, MoodTerms) && !Only(f, MoodTerms) || GiftLexicon.AnyTerm(f, MenuTerms);
     }
 
     // ---------- support (verified Help Center / policy text only) ----------
 
-    R Support(string text, string f, bool ar, bool refundOrCancel)
+    /// <summary>"How do I become a provider?", "كيف أبيع منتجاتي؟". A gift or a booking that mentions a shop or a photographer is not one.</summary>
+    static bool AsksToJoin(string f) => !GiftLexicon.AnyTerm(f, NotJoiningTerms) &&
+        (GiftLexicon.AnyTerm(f, SellTerms) || GiftLexicon.AnyTerm(f, JoinTerms) && GiftLexicon.AnyTerm(f, ProviderTerms));
+
+    /// <summary>The steps are those of the create-account page and its two provider forms; an admin reviews every application.</summary>
+    static R Joining(bool ar)
+    {
+        var r = new R("support", ar
+            ? "للانضمام إلى إيلورا كمقدّم خدمة أو صاحب متجر:\n1. افتح صفحة «إنشاء حساب».\n2. اختر «صاحب متجر» لبيع المنتجات، أو «منسّق مناسبات» لخدمات التنسيق والتصوير والأنشطة.\n3. املأ بيانات نشاطك وأرسل الطلب، باستخدام بريد إلكتروني غير بريد حسابك كعميل.\nيراجع فريق إيلورا الطلب قبل تفعيل الحساب."
+            : "To join Élora as a provider:\n1. Open the Create an account page.\n2. Choose Shop owner to sell products, or Event coordinator to offer coordination, photography or activities.\n3. Fill in your business details and send the application, with a different email from your customer account.\nThe Élora team reviews it before the account is activated.", true);
+        r.Links.Add(new(ar ? "إنشاء حساب" : "Create an account", "customer-create-account.html"));
+        r.Links.Add(new(ar ? "مراسلة الدعم" : "Message support", "customer-help.html", "Help request"));
+        return r;
+    }
+
+    /// <summary>"How much is delivery?": the price the checkout charges, not a model's guess.</summary>
+    static R DeliveryPrice(bool ar)
+    {
+        var r = new R("support", ar
+            ? $"رسوم التوصيل {OrderService.DeliveryFee:0.##} دنانير ثابتة على كل طلب، وتظهر ضمن المجموع قبل تأكيد الطلب."
+            : $"Delivery is a flat {OrderService.DeliveryFee:0.##} JOD per order. It is shown in the total before you place the order.", true, "Rules");
+        r.Links.Add(new(ar ? "السلة" : "Your cart", "customer-cart.html"));
+        return r;
+    }
+
+    R Support(string text, string f, bool ar, bool refundOrCancel, bool damaged = false)
     {
         var extra = SupportMap.Where(kv => GiftLexicon.AnyTerm(f, kv.Value)).Select(kv => kv.Key).ToList();
-        var match = support.Match(text, extra);
+        // A damaged or wrong item is always answered from the refund section, never from order tracking.
+        var match = (damaged || GiftLexicon.AnyTerm(f, RefundTerms) && !GiftLexicon.AnyTerm(f, CancelTerms)) && support.Entries.FirstOrDefault(e => e.Id == "policy-refunds") is { } refunds ? (refunds, 1) : support.Match(text, extra);
         R r;
         if (match is { } m)
         {
-            var e = m.Entry;
-            r = new R("support", (ar ? "من صفحة «" + (e.Page.Contains("refund") ? "سياسة الاسترجاع والإلغاء" : "مركز المساعدة") + "»:\n" : $"From the {e.PageTitle}:\n") + $"{e.Title}\n{e.Text}", true);
+            var e = m.Entry; var (title, body) = ar && SupportArabic.Of(e) is { } arabic ? arabic : (e.Title, e.Text);
+            r = new R("support", (ar ? "من صفحة «" + (e.Page.Contains("refund") ? "سياسة الاسترجاع والإلغاء" : "مركز المساعدة") + "»:\n" : $"From the {e.PageTitle}:\n") + $"{title}\n{body}", true);
             r.Data = new JsonObject { ["source"] = e.PageTitle, ["entry"] = e.Id };
             r.Links.Add(new(ar ? "فتح المصدر" : $"Open {e.PageTitle}", e.Link ?? e.Page));
-            if (e.Link != null && e.LinkLabel != null && e.Link != e.Page) r.Links.Add(new(e.LinkLabel, e.Link));
+            if (e.Link != null && e.LinkLabel != null && e.Link != e.Page) r.Links.Add(new(ar ? "فتح الصفحة" : e.LinkLabel, e.Link));
         }
         else
         {
             r = new R("support", ar ? "ليس لدي معلومات موثّقة عن هذا السؤال. يمكنك مراجعة مركز المساعدة أو مراسلة فريق الدعم."
                 : "I don't have verified information about that. Please check the Help Center or message our support team.", false);
         }
+        if (damaged)
+            r.Reply = (ar ? "نأسف لذلك. راسل فريق الدعم مع رقم الطلب وصور توضّح المشكلة حتى تتم مراجعتها.\n\n"
+                : "Sorry about that. Message our support team with your order number and photos of the problem, so it can be reviewed.\n\n") + r.Reply;
         if (refundOrCancel)
         {
             r.Reply += ar ? "\n\nلا أستطيع إلغاء أي طلب أو حجز أو إصدار استرداد بنفسي. يتم ذلك من صفحة الطلب أو الحجز، وتعتمد الأهلية على حالته."
@@ -205,9 +310,57 @@ public sealed partial class EloraAssistantService(AssistantToolService tools, Ai
 
     // ---------- shopping discovery (semantic search over purchasable products) ----------
 
-    async Task<R> DiscoverAsync(ApplicationUser user, Ask ask, string language, string rid, CancellationToken ct)
+    /// <summary>"Something for my brother … and something for my cousin …": each person is read alone and gets their own gifts and budget.</summary>
+    async Task<R> DiscoverEachAsync(ApplicationUser user, Ask ask, List<string> people, string language, string rid, CancellationToken ct)
     {
         var ar = language == "ar";
+        // A budget changed later ("under 20 JOD", "cheaper") is for everyone; otherwise each person keeps the one said with them.
+        var said = GiftRequestRules.Extract(ask.Text, language, []).Budget == ask.Budget && ask.Below == null;
+        var all = new R("products", "", true) { Asked = ask, SelectedBy = "Personality" };
+        var persons = new JsonArray(); var replies = new List<string>();
+        foreach (var text in people)
+        {
+            var one = await DiscoverAsync(user, ask with { Text = text, Budget = said ? GiftRequestRules.Extract(text, language, []).Budget ?? ask.Budget : ask.Budget }, language, rid, ct, 2, all.Cards.Select(c => c.ProductId).ToList());
+            var label = GiftVoice.For(GiftVoice.Of(text), ar);
+            replies.Add("• " + one.Reply);
+            all.Cards.AddRange(one.Cards.Select(c => label.Length == 0 ? c : c with { Why = (ar ? label : char.ToUpperInvariant(label[0]) + label[1..]) + ": " + c.Why }));
+            foreach (var p in one.Data?["people"] as JsonArray ?? []) persons.Add(p!.DeepClone());
+            all.AiUsed |= one.AiUsed; all.Tool ??= one.Tool;
+            if (one.Notice != null && all.Notice?.Contains(one.Notice) != true) all.Notice = (all.Notice == null ? "" : all.Notice + " ") + one.Notice;
+        }
+        all.Data = new JsonObject { ["people"] = persons };
+        all.Reply = (ar ? "اخترت لكل واحد لحاله:\n" : "I chose for each person separately:\n") + string.Join("\n", replies);
+        if (all.Cards.Count == 0) { all.Kind = "text"; all.Verified = false; }
+        else all.Chips.Add(new(ar ? "اعرض غيرهم" : "Show others", ar ? "اعرض غيرهم" : "Show me others"));
+        return all;
+    }
+
+    /// <summary>"Why these?": what was understood about the person and the reason for each product shown.</summary>
+    async Task<R?> ExplainAsync(Ask prior, List<Product> shown, bool ar, CancellationToken ct)
+    {
+        var texts = GiftVoice.Split(prior.Text) is { Count: > 1 } people ? people : [prior.Text];
+        var lines = new List<string>(); var ai = false; var left = shown.ToList();
+        foreach (var text in texts)
+        {
+            if (!GiftPersonality.Describes(text)) continue;
+            var person = await personality.ReadAsync(text, ct); var who = GiftVoice.Of(text); ai |= person.AiUsed;
+            if (person.Traits.Count == 0) continue;
+            var used = new HashSet<string>();
+            var reasons = left.Take(texts.Count > 1 ? 2 : MaxContextProducts).Select(p => (Product: p, Why: GiftVoice.Reason(person.Traits, GiftPersonality.Score($"{p.Name} {p.Description} {p.Category.Name}", person.Traits).Signs, who, ar, used))).Where(x => x.Why.Length > 0).ToList();
+            left.RemoveAll(p => reasons.Any(x => x.Product == p));
+            if (reasons.Count > 0) lines.Add(GiftVoice.Opening(who, person.Traits, ar) + "\n" + string.Join("\n", reasons.Select(x => $"• {Once(x.Product.Name)}: {x.Why}.")));
+        }
+        if (lines.Count == 0) return null;
+        return new R("text", string.Join("\n\n", lines) + (ar ? "\nكل سبب مأخوذ من وصف المنتج نفسه." : "\nEvery reason comes from the product's own description."), true, "Personality") { AiUsed = ai, KeepContext = true };
+    }
+
+    static string Once(string name) => GiftVoice.Once(name);
+
+    /// <param name="taken">Products already chosen for someone else in the same message.</param>
+    async Task<R> DiscoverAsync(ApplicationUser user, Ask ask, string language, string rid, CancellationToken ct, int show = 3, List<string>? taken = null)
+    {
+        var ar = language == "ar";
+        if (GiftVoice.Split(ask.Text) is { Count: > 1 } people) return await DiscoverEachAsync(user, ask, people, language, rid, ct);
         var categories = await db.Categories.AsNoTracking().Select(c => c.Name).OrderBy(n => n).ToListAsync(ct);
         var gift = GiftRequestRules.Extract(ask.Text, language, categories);
         // What the customer ruled out ("بدون شوكولاتة") is never searched for.
@@ -217,7 +370,7 @@ public sealed partial class EloraAssistantService(AssistantToolService tools, Ai
         // "Gifts" is every product here ("gift" also matches it by typo tolerance), so it never filters.
         var named = categories.FirstOrDefault(c => c != "Gifts" && ArabicText.ContainsTerm(f, c));
         // "Find me a gift (under 30 JOD)" says nothing to search for: with a budget list what fits it, otherwise ask.
-        var generic = Generic(f);
+        var generic = gift.Relationship == null && Generic(f);
         var foreign = gift.ForeignCurrency != null;
         if (generic && ask.Budget == null && named == null)
         {
@@ -241,7 +394,7 @@ public sealed partial class EloraAssistantService(AssistantToolService tools, Ai
             return r;
         }
         var semantic = generic || exec.Data["mode"]?.GetValue<string>() == "hybrid";
-        var ids = results.OfType<JsonObject>().Select(o => o["productId"]!.GetValue<string>()).ToList();
+        var kind = new Dictionary<string, string>(); var ids = results.OfType<JsonObject>().Select(o => o["productId"]!.GetValue<string>()).ToList();
         var total = exec.Data["count"]?.GetValue<int>() ?? ids.Count;
         // Exclusions, allergies and products already shown narrow the same search.
         var narrowed = ask.Avoid.Count > 0 || gift.Allergy || ask.Seen.Count > 0;
@@ -251,27 +404,92 @@ public sealed partial class EloraAssistantService(AssistantToolService tools, Ai
         if (narrowed)
         {
             var left = (await Hits(generic ? "" : searchText, budget)).Where(h => !ask.Seen.Contains(h.Product.ClientId)).ToList();
-            ids = left.Take(3).Select(h => h.Product.ClientId).ToList(); total = left.Count;
+            ids = left.Take(show).Select(h => h.Product.ClientId).ToList(); total = left.Count;
         }
         if (gift.Allergy) r.Notice = (r.Notice == null ? "" : r.Notice + " ") + (ar ? "لا أستطيع تأكيد خلو أي منتج من مسببات الحساسية؛ اسأل المتجر قبل الشراء." : "I can't confirm that any product is allergen-free; please ask the shop before buying.");
+        // A described person: the character is read, and the products are ranked by what suits it.
+        var person = GiftPersonality.Describes(ask.Text) ? await personality.ReadAsync(ask.Text, ct) : GiftPersonality.Reading.None;
+        var asked = ArabicText.Fold(ask.Text); var wish = ask.Seen.Count > 0 ? "" : Wish(asked, ar);
+        // A quarrel says something about the moment, not about the person.
+        var sorry = Sorry(asked) && GiftPersonality.FromWords(ask.Text).Count == 0;
+        if (sorry) person = person with { Traits = [Couples.Contains(GiftVoice.Of(ask.Text).En) ? "romantic" : "caring"], Loves = "" };
+        // A birthday has its own products; for an occasion no product mentions, the choice is made by what suits most people.
+        var hasOwn = gift.Occasion != null && person.Traits.Count == 0 && (await Hits("", null)).Any(h => GiftEvidence.Matches($"{h.Product.Name} {h.Product.Description}", (gift.Occasion == "Other" ? gift.OccasionOther : gift.Occasion) ?? ""));
+        var why = new Dictionary<string, string>(); var aside = ""; var suits = false; var who = GiftVoice.Of(ask.Text); var used = new HashSet<string>();
+        var wantsFlowers = gift.Categories.Contains("Flowers") || gift.Interests.Any(i => i.Contains("Flower", StringComparison.OrdinalIgnoreCase)) || GiftLexicon.AnyTerm(f, ["ورد", "ورود", "زهور", "flowers", "roses"]);
+        if (person.Traits.Count > 0)
+        {
+            var close = ids;
+            var stock = (await Hits("", budget)).Select(h => h.Product).ToList();
+            if (GiftPersonality.Unserved(person, stock.Select(p => $"{p.Name} {p.Description} {p.Category.Name}"), ask.Text))
+                aside = ar ? $" ما عنا هدية عن «{person.Loves}» بالتحديد، فاخترت اللي بيليق بالشخصية." : $" We have nothing about \"{person.Loves}\" itself, so I matched the character.";
+            else if (GiftPersonality.NoCoffee(person, stock.Select(p => $"{p.Name} {p.Description} {p.Category.Name}")))
+                aside = ar ? $" ما في هسا هدية بنكهة القهوة{(budget == null ? "" : " ضمن ميزانيتك")}، فاخترت اللي بيليق بالشخصية." : $" Nothing with a coffee flavour is available{(budget == null ? "" : " within your budget")} now, so I matched the character.";
+            if (GiftPersonality.HasCat(ask.Text) && stock.RemoveAll(p => GiftPersonality.HasLily($"{p.Name} {p.Description}")) > 0)
+                aside += ar ? " وما حطيت أي منتج فيه زنبق، لأنه سام للقطط." : " I left out lilies because they are poisonous to cats.";
+            var fits = GiftPersonality.Rank(stock, person.Traits, gift.Occasion == "Other" ? gift.OccasionOther : gift.Occasion, GiftPersonality.Age(gift.AgeGroup, person.Traits, ask.Text),
+                    p => (p.Name, $"{p.Name} {p.Description} {p.Category.Name} {string.Join(' ', GiftRecommendationService.TagsOf(p.ClientJson))}", p.Category.Name),
+                    p => GiftPersonality.Tact($"{p.Name} {p.Description}", GiftRecommendationService.PurchasePrice(p), budget, who, person.Traits, wantsFlowers) + 9 * gift.Interests.Count(i => GiftEvidence.Matches($"{p.Name} {p.Description} {p.Category.Name}", i)) + (close.IndexOf(p.ClientId) is >= 0 and var at ? 2 - at * 0.5 : 0)
+                         + (gift.Occasion != null && GiftEvidence.Matches($"{p.Name} {p.Description}", gift.Occasion) ? 2 : 0), mix: named == null)
+                .Where(x => x.Signs.Count > 0 && !ask.Seen.Contains(x.Item.ClientId) && taken?.Contains(x.Item.ClientId) != true).ToList();
+            if (fits.Count > 0 || ask.Seen.Count > 0) { ids = fits.Take(show).Select(x => x.Item.ClientId).ToList(); total = fits.Count; }
+            foreach (var x in fits.Take(show)) why[x.Item.ClientId] = GiftVoice.Reason(person.Traits, x.Signs, who, ar, used) is { Length: > 0 } reason ? reason : GiftPersonality.Why(person.Traits, x.Signs, ar);
+            r.AiUsed = person.AiUsed; if (person.AiUsed) r.SelectedBy = "Personality";
+            r.Data = new JsonObject { ["people"] = new JsonArray(new JsonObject { ["who"] = who.En, ["traits"] = new JsonArray(person.Traits.Select(t => (JsonNode)t).ToArray()), ["loves"] = person.Loves }) };
+        }
+        // Someone only named ("a gift for my mother"), or described without a clear character ("he loves sleeping"): varied gifts that suit most people, and no claim about them.
+        else if (gift.Interests.Count == 0 && gift.Categories.Count == 0 && named == null && (GiftPersonality.Describes(ask.Text) || gift.Relationship != null || gift.Occasion != null && !hasOwn || GiftLexicon.AnyTerm(f, [.. GiftLexicon.NotSure, "ما بعرفه", "ما بعرفها", "ما بعرفهم"])))
+        {
+            var stock = (await Hits("", budget)).Select(h => h.Product).ToList();
+            if (GiftPersonality.Unserved(person, stock.Select(p => $"{p.Name} {p.Description} {p.Category.Name}"), ask.Text))
+                aside = ar ? $"ما عنا هدية عن «{person.Loves}» بالتحديد. " : $"We have nothing about \"{person.Loves}\" itself. ";
+            if (GiftPersonality.HasCat(ask.Text)) stock.RemoveAll(p => GiftPersonality.HasLily($"{p.Name} {p.Description}"));
+            var safe = GiftPersonality.Rank(stock, GiftPersonality.SafeTastes(who), gift.Occasion == "Other" ? gift.OccasionOther : gift.Occasion, GiftPersonality.Age(gift.AgeGroup, [], ask.Text),
+                    p => (p.Name, $"{p.Name} {p.Description} {p.Category.Name}", p.Category.Name),
+                    p => GiftPersonality.Tact($"{p.Name} {p.Description}", GiftRecommendationService.PurchasePrice(p), budget, who, [], wantsFlowers) + (gift.Occasion != null && GiftEvidence.Matches($"{p.Name} {p.Description}", gift.Occasion) ? 4 : 0))
+                .Where(x => !ask.Seen.Contains(x.Item.ClientId) && taken?.Contains(x.Item.ClientId) != true).ToList();
+            foreach (var x in safe.Take(show)) if (GiftVoice.Reason(["elegant"], x.Signs, who, ar, used) is { Length: > 0 } reason) kind[x.Item.ClientId] = reason;
+            ids = safe.Take(show).Select(x => x.Item.ClientId).ToList(); total = ids.Count; suits = ids.Count > 0; r.AiUsed = person.AiUsed;
+        }
+        // Only an occasion was named, and some products mention it: those are the answer.
+        else if (hasOwn && gift.Interests.Count == 0 && gift.Categories.Count == 0 && named == null)
+        {
+            var word = (gift.Occasion == "Other" ? gift.OccasionOther : gift.Occasion) ?? "";
+            var fit = (await Hits("", budget)).Select(h => h.Product).Where(p => !ask.Seen.Contains(p.ClientId) && taken?.Contains(p.ClientId) != true && GiftEvidence.Matches($"{p.Name} {p.Description}", word)).ToList();
+            var own = GiftPersonality.Rank(fit, GiftPersonality.SafeTastes(who), word, GiftPersonality.Age(gift.AgeGroup, [], ask.Text), p => (p.Name, $"{p.Name} {p.Description} {p.Category.Name}", p.Category.Name),
+                p => GiftPersonality.Tact($"{p.Name} {p.Description}", GiftRecommendationService.PurchasePrice(p), budget, who, [], wantsFlowers));
+            if (own.Count > 0) { ids = own.Take(show).Select(x => x.Item.ClientId).ToList(); total = own.Count; }
+        }
         // A gift for someone or for an occasion that no product names still gets the gifts available, and says so.
         var open = false;
-        var about = gift.Interests.Count == 0 && gift.Categories.Count == 0 && named == null && (gift.Occasion != null || gift.Relationship != null || GiftLexicon.AnyTerm(f, GiftWords));
+        var about = gift.Interests.Count == 0 && gift.Categories.Count == 0 && named == null && !suits && (gift.Occasion != null || gift.Relationship != null || GiftLexicon.AnyTerm(f, GiftWords));
         if (ids.Count == 0 && about && !generic)
         {
             var all = (await Hits("", budget)).Where(h => !ask.Seen.Contains(h.Product.ClientId)).ToList();
-            ids = all.Take(3).Select(h => h.Product.ClientId).ToList(); total = all.Count; open = ids.Count > 0;
+            ids = GiftPersonality.Rank(all.Select(h => h.Product), GiftPersonality.MostTastes, gift.Occasion == "Other" ? gift.OccasionOther : gift.Occasion, GiftPersonality.Age(gift.AgeGroup, [], ask.Text),
+                    p => (p.Name, $"{p.Name} {p.Description} {p.Category.Name}", p.Category.Name), p => GiftPersonality.Tact($"{p.Name} {p.Description}", GiftRecommendationService.PurchasePrice(p), budget, who, [], wantsFlowers))
+                .Take(show).Select(x => x.Item.ClientId).ToList(); total = all.Count; open = ids.Count > 0;
         }
-        if (ids.Count == 0 && !about && ask.Seen.Count == 0 && budget == null && gift.Interests.Count == 0 && gift.Categories.Count == 0 && !GiftLexicon.AnyTerm(f, ShoppingTerms))
+        // A budget carried over from the last request ("45") is not something this message asks for.
+        if (ids.Count == 0 && !about && (ask.Seen.Count == 0 && budget == null || !ask.Text.Any(char.IsDigit) && !GiftLexicon.AnyTerm(f, [.. OtherTerms, .. CheaperTerms])) && gift.Interests.Count == 0 && gift.Categories.Count == 0 && !GiftLexicon.AnyTerm(f, ShoppingTerms))
         {
             var menu = Menu(ar);
-            menu.Reply = ar ? "لم أفهم طلبك تمامًا. أستطيع البحث عن المنتجات، ومتابعة طلباتك وحجوزاتك، والإجابة عن أسئلة الاستخدام. جرّب أحد الاقتراحات:"
-                            : "I didn't quite get that. I can search products, track your orders and bookings, and answer questions about Élora. Try one of these:";
-            menu.Kind = "clarify";
+            var said = ask.Text.Length <= 40 ? Once(ask.Text.Trim()) : null;
+            menu.Reply = ar ? (said != null ? $"ما فهمت شو قصدك بـ «{said}»، بس" : "ما فهمت عليك تمامًا، بس") + " هاي الأشياء اللي بساعدك فيها:\n• هدية: احكيلي لمين، وشو بيحب، وكم الميزانية.\n• طلباتك وحجوزاتك: اكتب «وين طلبي؟».\n• أسئلة عن الدفع والتوصيل والاسترجاع.\nأو جرّب واحد من هدول:"
+                            : (said != null ? $"I didn't quite get \"{said}\", but" : "I didn't quite get that, but") + " here is what I can help with:\n• A gift: tell me who it is for, what they like and your budget.\n• Your orders and bookings: write \"Where is my order?\"\n• Questions about payment, delivery and returns.\nOr try one of these:";
+            menu.Kind = "clarify"; menu.Lost = true;
             return menu;
         }
+        // A box sold empty "for presenting" a gift is offered only to someone who asks for a box.
+        if (why.Count == 0 && !suits && !open && ids.Count > 0 && !GiftLexicon.AnyTerm(f, BoxTerms) && await db.Products.AnyAsync(p => ids.Contains(p.ClientId) && p.Description.Contains("for presenting"), ct))
+        {
+            var filled = (await Hits(generic ? "" : searchText, budget)).Where(h => !ask.Seen.Contains(h.Product.ClientId) && !h.Product.Description.Contains("for presenting", StringComparison.OrdinalIgnoreCase)).ToList();
+            if (filled.Count > 0) { ids = filled.Take(show).Select(h => h.Product.ClientId).ToList(); total = filled.Count; }
+        }
+        ids = ids.Where(id => taken?.Contains(id) != true).Take(show).ToList();
         r.Cards = await CardsAsync(ids, f, ask.Below == null ? budget : null, named, exec.Data["mode"]?.GetValue<string>() == "hybrid" && !open, ct);
-        if (!semantic) r.Notice = (r.Notice == null ? "" : r.Notice + " ") + (ar ? "بحث بالكلمات فقط (البحث الذكي غير متاح حاليًا)." : "Keyword search only (smart search is unavailable right now).");
+        r.Cards = r.Cards.Select(c => why.TryGetValue(c.ProductId, out var w) || kind.TryGetValue(c.ProductId, out w) ? c with { Why = w + "." } : c).ToList();
+        if (!semantic && why.Count == 0 && !suits) r.Notice = (r.Notice == null ? "" : r.Notice + " ") + (ar ? "بحث بالكلمات فقط (البحث الذكي غير متاح حاليًا)." : "Keyword search only (smart search is unavailable right now).");
         if (r.Cards.Count == 0)
         {
             r.Kind = "text";
@@ -286,25 +504,48 @@ public sealed partial class EloraAssistantService(AssistantToolService tools, Ai
                 if (wider.MinBy(x => x.Price) is { } h)
                 {
                     r.Chips.Add(new(ar ? $"حتى {Math.Ceiling(h.Price):0} دينار" : $"Up to {Math.Ceiling(h.Price):0} JOD", ar ? $"تحت {Math.Ceiling(h.Price):0} دينار" : $"under {Math.Ceiling(h.Price):0} JOD"));
-                    r.Reply += ar ? $" أقرب خيار متاح: {h.Product.Name} بسعر {h.Price:0.##} دينار. هل تريد رفع الميزانية؟" : $" The closest available option is {h.Product.Name} at {h.Price:0.##} JOD. Would you like to raise your budget?";
+                    r.Reply += ar ? $" أقرب خيار متاح: {Once(h.Product.Name)} بسعر {h.Price:0.##} دينار. هل تريد رفع الميزانية؟" : $" The closest available option is {Once(h.Product.Name)} at {h.Price:0.##} JOD. Would you like to raise your budget?";
                 }
             }
             r.Chips.Add(new(ar ? "اكتشف الهدايا" : "Open Smart Gift Finder", ar ? "بدي هدية" : "Find me a gift"));
             r.Links.Add(new(ar ? "مساعد الهدايا الذكي" : "Smart Gift Finder", "customer-ai-recommendation.html"));
             return r;
         }
+        // Close in meaning only: "balloons" must not be answered with "I found 3 products".
+        var unnamed = why.Count == 0 && !suits && !open && !generic && named == null && gift.Occasion == null && gift.Relationship == null && gift.Interests.Count == 0 && gift.Categories.Count == 0 && ask.Seen.Count == 0 && (await Hits(searchText, budget)).Take(3).All(h => h.Keyword < 0.34);
         var limit = ask.Below != null ? (ar ? $" أرخص من {ask.Below:0.##} دينار" : $" cheaper than {ask.Below:0.##} JOD") : budget != null ? (ar ? $" بسعر {budget:0.##} دينار أو أقل" : $" at {budget:0.##} JOD or less") : "";
-        r.Reply = open ? (ar ? $"لم أجد منتجًا يذكر هذا الطلب بالتحديد، فهذه هدايا متاحة{limit}. الأسعار والتوفر من المتجر الآن:"
+        // "For your sister, who loves flowers": said back only when the customer said it.
+        var loves = gift.Interests.Count == 1 && GiftLexicon.AnyTerm(f, ["بتحب", "بيحب", "loves", "likes"]) ? gift.Interests[0] : null;
+        var forWhom = who.Ar.Length < 2 ? "" : ar ? $"{GiftVoice.For(who, true)}{(loves == null ? "" : $" اللي {(who.Gender == 'f' ? "بتحب" : "بيحب")} {(loves == "Flowers" ? "الورد" : GiftEvidence.Arabic(loves))}")}، " : $"For your {who.En}{(loves == null ? "" : $", who loves {loves.ToLowerInvariant()}")}: ";
+        r.Reply = why.Count > 0 ? (ar
+                ? $"{GiftVoice.Opening(who, person.Traits, true)}{aside}{FirstPick(r.Cards, ask.Seen.Count > 0, true)}{Money(budget, ask.Below, r.Cards.Count, true)}"
+                : $"{GiftVoice.Opening(who, person.Traits, false)}{aside}{FirstPick(r.Cards, ask.Seen.Count > 0, false)}{Money(budget, ask.Below, r.Cards.Count, false)}")
+            : suits ? aside + (ar ? $"هاي هدايا بتناسب أغلب الأذواق.{FirstPick(r.Cards, ask.Seen.Count > 0, true)}{Money(budget, ask.Below, r.Cards.Count, true, false)}\nاحكيلي أكثر عن طبع الشخص أو شو بيحب، وبختارلك أدق."
+                : $"These gifts suit most tastes.{FirstPick(r.Cards, ask.Seen.Count > 0, false)}{Money(budget, ask.Below, r.Cards.Count, false, false)}\nTell me more about this person's character and I can choose better.")
+            : open ? (ar ? $"ما في منتج مكتوب عليه هالطلب بالتحديد، بس هاي هدايا بتناسب أغلب الأذواق{limit}، ومتوفرة هسا:"
                 : $"No product mentions this request exactly, so these are available gifts{limit}. Prices and availability are live from the store:")
+            : unnamed ? (ar ? $"ما لقيت إشي بهالاسم بالمتجر هسا. هاي أقرب خيارات{limit}، إذا بتناسبك:" : $"I couldn't find anything by that name in the store right now. These are the nearest options{limit}, in case they suit:")
             : ar
-            ? $"وجدت {ArabicCount(total, "منتجًا واحدًا", "منتجين", "منتجات", "منتجًا")}{limit}. هذه أنسبها؛ الأسعار والتوفر من المتجر الآن:"
-            : $"I found {total} product{(total == 1 ? "" : "s")}{limit}. Here are the closest matches — prices and availability are live from the store:";
+            ? $"{forWhom}وجدت {ArabicCount(total, "منتجًا واحدًا", "منتجين", "منتجات", "منتجًا")}{limit}. هاي أنسبها؛ الأسعار والتوفر من المتجر الآن:"
+            : $"{forWhom}I found {total} product{(total == 1 ? "" : "s")}{limit}. Here are the closest matches — prices and availability are live from the store:";
+        if (sorry && why.Count > 0) r.Reply = (ar ? "للمصالحة بيليق إشي رقيق ومن القلب." : "To make up, something gentle and from the heart works best.") + r.Reply[GiftVoice.Opening(who, person.Traits, ar).Length..];
+        r.Reply = wish + r.Reply;
         if (r.Cards.Count > 1) r.Chips.Add(new(ar ? "قارن أول اثنين" : "Compare the first two", ar ? "قارن بين الأول والتاني" : "Compare the first and second"));
         if (r.Cards.Count > 1) r.Chips.Add(new(ar ? "الأرخص؟" : "Which is cheapest?", ar ? "شو الأرخص؟" : "Which one is the cheapest?"));
+        if (why.Count > 0) r.Chips.Add(new(ar ? "ليش اخترتهم؟" : "Why these?", ar ? "ليش اخترتهم؟" : "Why these?"));
         if (total > r.Cards.Count) r.Chips.Add(new(ar ? "اعرض غيرهم" : "Show others", ar ? "اعرض غيرهم" : "Show me others"));
-        if (total > r.Cards.Count && !narrowed && !open) r.Links.Add(new(ar ? "عرض كل النتائج" : "See all results", "customer-search-results.html?q=" + Uri.EscapeDataString(searchText)));
+        if (total > r.Cards.Count && !narrowed && !open && why.Count == 0) r.Links.Add(new(ar ? "عرض كل النتائج" : "See all results", "customer-search-results.html?q=" + Uri.EscapeDataString(searchText)));
         return r;
     }
+
+    static string FirstPick(List<AssistantCard> cards, bool more, bool ar) => more ? (ar ? "\nهاي أفكار ثانية بنفس الروح." : "\nHere are other ideas in the same spirit.")
+        : cards.Count == 1 ? (ar ? $"\nاختياري: «{cards[0].Name}»." : $"\nMy pick: {cards[0].Name}.")
+        : ar ? $"\nاختياري الأول: «{cards[0].Name}»، ومعه {(cards.Count switch { 2 => "خيار ثاني", 3 => "خيارين", var n => n - 1 + " خيارات" })} بنفس الروح."
+             : $"\nMy first pick is {cards[0].Name}, with {(cards.Count switch { 2 => "one", 3 => "two", var n => (n - 1).ToString() })} more in the same spirit.";
+
+    static string Money(decimal? budget, decimal? below, int count, bool ar, bool invite = true) => below != null ? (ar ? $" {(count == 1 ? "سعره أقل" : "كلها أرخص")} من {below:0.##} دينار." : $" {(count == 1 ? "It costs" : "All cost")} less than {below:0.##} JOD.")
+        : budget != null ? (ar ? $" {(count == 1 ? "ضمن" : "كلها ضمن")} ميزانيتك ({budget:0.##} دينار)، ومتوفرة هسا." : $" {(count == 1 ? "It is" : "All are")} within your {budget:0.##} JOD and in stock now.")
+        : ar ? invite ? " متوفرة هسا، وإذا عندك ميزانية معينة احكيلي." : " متوفرة هسا." : invite ? " In stock now. Tell me your budget if you have one." : " In stock now.";
 
     // ---------- the current request and how the customer refines it ----------
 
@@ -334,6 +575,13 @@ public sealed partial class EloraAssistantService(AssistantToolService tools, Ai
         var avoid = Merge(prior.Avoid, gift.Exclusions);
         var budget = gift.ForeignCurrency == null ? gift.Budget : null;
         var says = gift.Interests.Count > 0 || gift.Occasion != null || gift.Relationship != null || ServiceNeed(f) != null;
+        // "She is quiet and likes simple things" after a gift request describes the same person.
+        if (gift.Relationship == null && gift.Occasion == null && ServiceNeed(f) == null && (GiftPersonality.FromWords(text).Count > 0 || GiftPersonality.Describes(text)) && !GiftLexicon.AnyTerm(f, [.. GiftWords, .. PreferTerms, .. CheaperTerms, .. OtherTerms]))
+            return prior with { Text = GiftRequestInterpreter.Clean(prior.Text + ". " + text), Budget = budget ?? prior.Budget, Avoid = avoid, Seen = [] };
+        // Only the occasion, after a request that had none: the same person, chosen again for it.
+        if (gift.Occasion != null && gift.Relationship == null && gift.Interests.Count == 0 && gift.Categories.Count == 0 && ServiceNeed(f) == null && f.Split(' ').Length <= 4 && !GiftLexicon.AnyTerm(f, [.. GiftWords, .. PreferTerms])
+            && GiftRequestRules.Extract(prior.Text, language, []) is { Occasion: null, Relationship: not null })
+            return prior with { Text = GiftRequestInterpreter.Clean(prior.Text + ". " + text), Budget = budget ?? prior.Budget, Avoid = avoid, Seen = [] };
         if (says) return GiftLexicon.AnyTerm(f, PreferTerms) ? new(text, budget ?? prior.Budget, avoid, []) : null;
         if (GiftLexicon.AnyTerm(f, CheaperTerms) && budget == null)
         {
@@ -363,7 +611,11 @@ public sealed partial class EloraAssistantService(AssistantToolService tools, Ai
     sealed record ServiceRow(string ClientId, string Name, string? Category, string? Description, string? City, int? Minutes, decimal? Price, string ProviderKey, string Provider, string? Type, JsonObject Data);
 
     /// <summary>The kind of provider a message asks for, or null. A gift "for a photographer" is a product request.</summary>
-    static string? ServiceNeed(string f) => GiftLexicon.AnyTerm(f, GiftWords) ? null : ServiceTerms.FirstOrDefault(x => GiftLexicon.AnyTerm(f, x.Terms)).Type;
+    static string? ServiceNeed(string f) => GiftLexicon.AnyTerm(f, GiftWords) || HasJob(f) ? null : ServiceTerms.FirstOrDefault(x => GiftLexicon.AnyTerm(f, x.Terms)).Type;
+
+    /// <summary>"أختي مصورة" and "my sister is a photographer" describe the person; "بدي مصور لأختي" asks for one.</summary>
+    static bool HasJob(string f) => GiftLexicon.Relationships.SelectMany(r => r.Terms).Any(t => ServiceTerms.SelectMany(x => x.Terms)
+        .Any(job => (" " + f + " ").Contains($" {ArabicText.Fold(t)} {ArabicText.Fold(job)} ", StringComparison.Ordinal) || (" " + f + " ").Contains($" {ArabicText.Fold(t)} is a {ArabicText.Fold(job)} ", StringComparison.Ordinal)));
 
     async Task<List<ServiceRow>> Services(System.Linq.Expressions.Expression<Func<CoordinatorService, bool>> only, CancellationToken ct)
     {
@@ -433,7 +685,7 @@ public sealed partial class EloraAssistantService(AssistantToolService tools, Ai
             var price = GiftRecommendationService.PurchasePrice(p);
             if (price <= 0) continue;
             var (available, label) = ProductLookup.Stock(p, HasArabic(f));
-            cards.Add(new(p.ClientId, p.Name, p.Category.Name, ProductLookup.Shop(p), decimal.Round(price, 2), label, available, p.Variants.Count > 0,
+            cards.Add(new(p.ClientId, Once(p.Name), p.Category.Name, ProductLookup.Shop(p), decimal.Round(price, 2), label, available, p.Variants.Count > 0,
                 p.ImageUrl ?? p.Images.OrderBy(i => i.SortOrder).Select(i => i.Url).FirstOrDefault(), Why(p, f, budget, category, semantic, price)));
         }
         return cards;
@@ -561,25 +813,23 @@ public sealed partial class EloraAssistantService(AssistantToolService tools, Ai
                 r.Kind = "orders";
                 var orders = (x.Data["orders"] as JsonArray ?? []).OfType<JsonObject>().ToList();
                 if (x.Data["requested"] == null && orders.Count > 1)
-                {
-                    r.Reply = (ar ? "هذه آخر طلباتك. اختر طلبًا لمعرفة تفاصيله:\n" : "These are your latest orders. Pick one for its details:\n") + r.Reply;
-                    r.Chips.AddRange(orders.Select(o => o.Str("orderNumber")).Where(n => n != null).Select(n => new AssistantChip(n!, (ar ? "حالة الطلب " : "Status of order ") + n)));
-                }
+                    r.Reply = (ar ? "هاي آخر طلباتك، الأحدث أول:\n\n" : "Your latest orders, newest first:\n\n") + r.Reply;
                 // Details links: the page id of the customer's OWN orders only (tool output stays minimised).
                 var onums = orders.Select(o => o.Str("orderNumber")).Where(n => n != null).ToList();
                 var oids = await db.Orders.AsNoTracking().Where(o => o.CustomerId == user.Id && onums.Contains(o.OrderNumber)).Select(o => new { o.OrderNumber, o.ClientId }).ToListAsync(ct);
-                foreach (var o in oids.Take(3))
-                    r.Links.Add(new((ar ? "تفاصيل الطلب " : "Order details ") + o.OrderNumber, "customer-order-details.html?id=" + Uri.EscapeDataString(o.ClientId)));
+                // One button per order, numbered like the list above.
+                foreach (var o in oids.OrderBy(o => onums.IndexOf(o.OrderNumber)))
+                    r.Links.Add(new((ar ? "تفاصيل الطلب" : "Order details") + (onums.Count > 1 ? " " + (onums.IndexOf(o.OrderNumber) + 1) : ""), "customer-order-details.html?id=" + Uri.EscapeDataString(o.ClientId)));
                 break;
             case GetCustomerBookingStatusTool.ToolName:
                 r.Kind = "bookings";
                 var bookings = (x.Data["bookings"] as JsonArray ?? []).OfType<JsonObject>().ToList();
                 if (x.Data["requested"] == null && bookings.Count > 1)
-                    r.Chips.AddRange(bookings.Select(b => b.Str("bookingNumber")).Where(n => n != null).Select(n => new AssistantChip(n!, (ar ? "حالة الحجز " : "Status of booking ") + n)));
+                    r.Reply = (ar ? "هاي حجوزاتك:\n\n" : "Your bookings:\n\n") + r.Reply;
                 var bnums = bookings.Select(b => b.Str("bookingNumber")).Where(n => n != null).ToList();
                 var bids = await db.Bookings.AsNoTracking().Where(b => b.CustomerId == user.Id && bnums.Contains(b.BookingNumber)).Select(b => new { b.BookingNumber, b.ClientId }).ToListAsync(ct);
-                foreach (var b in bids.Take(3))
-                    r.Links.Add(new((ar ? "تفاصيل الحجز " : "Booking details ") + b.BookingNumber, "customer-booking-details.html?id=" + Uri.EscapeDataString(b.ClientId)));
+                foreach (var b in bids.OrderBy(b => bnums.IndexOf(b.BookingNumber)))
+                    r.Links.Add(new((ar ? "تفاصيل الحجز" : "Booking details") + (bnums.Count > 1 ? " " + (bnums.IndexOf(b.BookingNumber) + 1) : ""), "customer-booking-details.html?id=" + Uri.EscapeDataString(b.ClientId)));
                 break;
             case SearchProductsTool.ToolName:
                 r.Kind = "products";
@@ -595,20 +845,31 @@ public sealed partial class EloraAssistantService(AssistantToolService tools, Ai
 
     // ---------- vocabulary (folded; Arabic, Jordanian, English) ----------
 
-    static readonly string[] GreetingTerms = ["hi", "hello", "hey", "good morning", "good evening", "مرحبا", "مرحبتين", "اهلا", "هلا", "السلام عليكم", "صباح الخير", "مساء الخير", "كيفك"];
+    static readonly string[] GreetingTerms = ["هاي", "هلو", "hi", "hello", "hey", "good morning", "good evening", "مرحبا", "مرحبتين", "اهلا", "هلا", "السلام عليكم", "صباح الخير", "مساء الخير", "كيفك"];
     static readonly HashSet<string> GenericWords = new[] { "find", "me", "a", "an", "the", "i", "want", "need", "buy", "get", "gift", "gifts", "present", "something", "nice", "good", "for", "help", "choose", "please", "under", "below", "less", "than", "jd", "jod", "dinar", "dinars", "dollar", "dollars", "usd", "product", "products", "some", "show", "in", "budget", "of",
         "but", "with", "no", "بس", "لكن", "بحدود", "حدود", "ميزانية", "ميزانيتي", "خليها", "make", "it", "my", "is", "maximum", "max", "around", "about", "up", "to",
         "بدي", "اريد", "ابغى", "هدية", "هدايا", "حلوة", "حلو", "مرتبة", "ساعدني", "اختار", "منتج", "منتجات", "تحت", "اقل", "من", "دينار", "دنانير", "دولار", "اشي", "شي", "لو", "سمحت", "ابحث", "لي", "عن", "ب", "على" }.Select(ArabicText.Fold).ToHashSet();
     static readonly string[] MenuTerms = ["what can you do", "help me use", "how do you work", "شو بتقدر", "شو بتعمل", "ساعدني استخدم", "ساعدني باستخدام", "كيف استخدم"];
-    static readonly string[] RefundTerms = ["refund", "money back", "return policy", "استرجاع", "استرداد", "ارجاع", "رجعولي", "مصاري", "مرتجع"];
+    static readonly string[] ReturnTerms = ["ارجع", "برجع", "ارجعه", "ارجعها", "برجعه", "برجعها", "ترجيع", "ترجيعه"];
+    static readonly string[] DeliveryTerms = ["delivery", "shipping", "توصيل", "شحن"];
+    static readonly string[] FeeTerms = ["fee", "fees", "cost", "costs", "charge", "charges", "price", "how much", "free", "رسوم", "كم", "قديش", "سعر", "تكلفة", "اجرة", "مجاني", "بكم"];
+    static readonly string[] DamagedTerms = ["damaged", "broken", "defective", "faulty", "wrong item", "wrong product", "خربان", "خربانة", "مكسور", "مكسورة", "تالف", "تالفة", "معطوب", "معطوبة", "ذبلان", "ذبلانة", "خايس", "مش طازة", "ناقص", "ناقصة", "wilted", "missing item", "not fresh"];
+    static readonly string[] ReceivedTerms = ["order", "orders", "item", "product", "package", "received", "arrived", "delivered", "طلب", "طلبي", "طلبية", "طلبيتي", "منتج", "وصل", "وصلني", "وصلت", "وصلتني"];
+    static readonly string[] JoinTerms = ["become", "join as", "register as", "register my", "sign up as", "apply as", "open a shop", "open a store", "open my shop", "open my store", "بصير", "اصير", "اسجل", "بسجل", "تسجيل", "انضم", "بنضم", "الانضمام", "افتح متجر", "افتح محل", "بفتح متجر"];
+    static readonly string[] ProviderTerms = ["provider", "service provider", "seller", "vendor", "partner", "shop", "shop owner", "store", "coordinator", "photographer",
+        "مقدم خدمة", "مقدمة خدمة", "مقدم خدمات", "مزود خدمة", "بائع", "بائعة", "تاجر", "شريك", "متجر", "متجري", "محل", "محلي", "منسق", "منسقة", "مصور", "مصورة"];
+    static readonly string[] SellTerms = ["sell my", "sell on", "to sell", "can i sell", "offer my services", "ابيع", "اعرض منتجاتي", "اعرض خدماتي"];
+    static readonly string[] NotJoiningTerms = ["gift", "gifts", "present", "book", "booking", "order", "هدية", "هدايا", "حجز", "احجز", "طلبي"];
+    static readonly string[] RefundTerms = ["refund", "money back", "return policy", "return it", "return an", "return my order", "استرجاع", "استرداد", "ارجاع", "رجعولي", "بدي مصاريي", "ترجع المصاري", "بترجعوا المصاري", "ترجعولي", "مرتجع", .. ReturnTerms];
     static readonly string[] CancelTerms = ["cancel", "cancellation", "الغي", "الغاء", "الغيه", "بدي الغي", "كنسل", "انسل"];
     static readonly string[] SupportTerms = ["policy", "how do i", "how can i", "how to", "reschedule", "contact", "support", "payment method", "help center", "account", "password",
         "سياسة", "كيف", "تواصل", "الدعم", "تأجيل", "اأجل", "اغير موعد", "طريقة الدفع", "حسابي", "كلمة السر", "مساعدة"];
     static readonly string[] ShoppingTerms = ["gift", "buy", "price", "cheap", "recommend", "suggest", "product", "هدية", "هديه", "سعر", "ارخص", "اقترح", "منتج", "بدي"];
-    static readonly string[] CompareTerms = ["compare", "comparison", "difference between", "which is better", "vs", "versus", "قارن", "مقارنة", "الفرق بين", "ايهما", "مين احسن", "اي واحد احسن", "اشي احسن"];
+    static readonly string[] CompareTerms = ["compare", "comparison", "difference between", "which is better", "vs", "versus", "قارن", "مقارنة", "الفرق بين", "الفرق بينهم", "الفرق بينها", "فرق بينهم", "شو بيفرقوا", "the difference", "differences", "ايهما", "مين احسن", "اي واحد احسن", "اشي احسن"];
     const int MaxSeen = 24;
     static readonly string[] GiftWords = ["gift", "gifts", "present", "product", "products", "هدية", "هدايا", "منتج", "منتجات"];
     static readonly string[] BuyTerms = ["buy", "purchase", "add to cart", "اشتري", "اشتريلي", "اشتريه", "اشتريها", "اشتريهم", "اطلبلي"];
+    static readonly string[] OrderForMeTerms = ["for me", "add to cart", "purchase", "checkout", "pay", "اشتريلي", "اطلبلي", "ادفع", "ادفعي"];
     static readonly string[] BuyWishTerms = ["want to buy", "need to buy", "like to buy", "looking to buy", "going to buy", "can i buy", "بدي اشتري", "حابة اشتري", "حاب اشتري", "اريد ان اشتري", "اريد اشتري", "بقدر اشتري", "ممكن اشتري"];
     static readonly string[] QuestionTerms = ["what", "how", "when", "where", "why", "who", "do you", "does", "can i", "شو", "كيف", "وين", "ليش", "هل", "متى", "مين", "ما هي"];
     static readonly string[] OwnBookingTerms = ["my booking", "my bookings", "my reservation", "my appointment", "booking status", "status", "حجزي", "حجوزاتي", "موعدي", "وضع", "وين صار"];
@@ -624,6 +885,8 @@ public sealed partial class EloraAssistantService(AssistantToolService tools, Ai
         ("EventCoordinator", ["coordinator", "coordinators", "event planner", "party planner", "wedding planner", "event planning", "party planning", "wedding planning", "event organizer",
             "منسق", "منسقة", "منسقين", "منسق حفلات", "تنسيق حفلة", "تنسيق حفلات", "تنسيق مناسبة", "تنسيق مناسبات", "تنسيق عرس", "تنسيق زفاف", "منظم حفلات"]),
     ];
+    static readonly string[] WhyTerms = ["why these", "why this", "why that", "why did you", "why them", "explain your choice", "ليش هاي", "ليش هاد", "ليش هدول", "ليش هذول", "ليش اخترت", "ليش اخترتهم", "ليش اخترتي", "ليش اقترحت", "ليش اختيارك", "لماذا اخترت", "على اي اساس", "على شو اعتمدت"];
+    static readonly string[] BoxTerms = ["box", "boxes", "بوكس", "بوكسات", "علبة", "صندوق"];
     static readonly string[] CheapestTerms = ["cheapest", "lowest price", "least expensive", "الارخص", "ارخص واحد", "اقل سعر"];
     static readonly string[] PriciestTerms = ["most expensive", "priciest", "الاغلى", "اغلى واحد"];
     static readonly string[] ThisTerms = ["this one", "it", "that one", "هذا", "هاد", "هاي", "هذه", "هالمنتج"];
@@ -640,13 +903,14 @@ public sealed partial class EloraAssistantService(AssistantToolService tools, Ai
     /// <summary>Arabic support words → the English words used in the verified pages.</summary>
     static readonly Dictionary<string, string[]> SupportMap = new()
     {
-        ["cancel"] = ["الغي", "الغاء", "كنسل"], ["refund"] = ["استرجاع", "استرداد", "ارجاع", "مصاري"], ["track"] = ["وين", "تتبع", "اتتبع"],
+        ["cancel"] = ["الغي", "الغاء", "كنسل"], ["refund"] = ["استرجاع", "استرداد", "ارجاع", "مصاري", .. ReturnTerms], ["track"] = ["وين", "تتبع", "اتتبع"],
         ["booking"] = ["حجز", "حجزي"], ["reschedule"] = ["تأجيل", "اأجل", "موعد"], ["payment"] = ["دفع", "الدفع", "بطاقة"], ["account"] = ["حسابي", "حساب"],
-        ["reminder"] = ["تذكير", "تذكيرات"], ["order"] = ["طلب", "طلبي", "طلبيتي", "طلباتي", "الطلب", "اوردر"],
+        ["reminder"] = ["تذكير", "تذكيرات", "يذكرني"], ["subscription"] = ["اشتراك", "اشتراكي", "اشترك"], ["order"] = ["طلب", "طلبي", "طلبيتي", "طلباتي", "الطلب", "اوردر"],
     };
 
     static bool HasArabic(string s) => s.Any(ch => ch is >= '\u0600' and <= '\u06FF');
 
     [GeneratedRegex(@"(?<!\p{L})(?:buy|[أا]شتري)(?!\p{L})", RegexOptions.IgnoreCase)] private static partial Regex BuyWord();
+    [GeneratedRegex(@"\b(?:EV|BK)-\w+", RegexOptions.IgnoreCase)] private static partial Regex OrderNumber();
     [GeneratedRegex("^prd_[A-Za-z0-9-]{3,64}$")] private static partial Regex ProductId();
 }
