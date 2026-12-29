@@ -1,0 +1,238 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 6355" width="1440" height="6355">
+<title>ÉLORA wireframe - Customer - Home</title>
+<rect width="1440" height="6355" fill="#fff"/>
+<rect width="1440" height="56" fill="#333"/><text x="24" y="35" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#fff">Customer / Home</text><text x="1416" y="35" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#ccc">customer-home  |  1440 px desktop</text>
+<g transform="translate(0 56)">
+<rect x="0" y="0" width="1440" height="6298.5" fill="#fafafa"/>
+<rect x="0" y="5879.7" width="1440" height="418.8" fill="#fafafa"/>
+<path d="M0 5879.700000000001L1440 5879.700000000001" stroke="#d0d0d0"/>
+<text x="80" y="5997.9" font-size="60" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="117.8" lengthAdjust="spacingAndGlyphs">Élora</text>
+<text x="80" y="6032.7" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="274.1" lengthAdjust="spacingAndGlyphs">Gifts, flowers, cakes and celebrations from</text>
+<rect x="80" y="6046.4" width="314.2" height="7.7" rx="3" fill="#d9d9d9"/>
+<text x="80" y="6077.5" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="66.3" lengthAdjust="spacingAndGlyphs">one place.</text>
+<text x="488.9" y="5973.1" font-size="18" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="99.5" lengthAdjust="spacingAndGlyphs">Quick Links</text>
+<text x="488.9" y="6020.5" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="38.3" lengthAdjust="spacingAndGlyphs">Home</text>
+<text x="488.9" y="6051.5" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="33.3" lengthAdjust="spacingAndGlyphs">Shop</text>
+<text x="488.9" y="6082.5" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="84.5" lengthAdjust="spacingAndGlyphs">How It Works</text>
+<text x="488.9" y="6113.5" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="59.8" lengthAdjust="spacingAndGlyphs">About Us</text>
+<text x="488.9" y="6144.5" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="122.6" lengthAdjust="spacingAndGlyphs">AI Gift Suggestions</text>
+<text x="488.9" y="6175.5" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="133.6" lengthAdjust="spacingAndGlyphs">Occasion Reminders</text>
+<text x="488.9" y="6206.5" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="89.2" lengthAdjust="spacingAndGlyphs">Subscriptions</text>
+<text x="791.3" y="5973.1" font-size="18" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="68.3" lengthAdjust="spacingAndGlyphs">Services</text>
+<text x="791.3" y="6020.5" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="157" lengthAdjust="spacingAndGlyphs">Activities &amp; Experiences</text>
+<text x="791.3" y="6051.5" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="71.7" lengthAdjust="spacingAndGlyphs">Gift Styling</text>
+<text x="791.3" y="6082.5" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="136.6" lengthAdjust="spacingAndGlyphs">Service Coordinators</text>
+<text x="791.3" y="6113.5" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="164.5" lengthAdjust="spacingAndGlyphs">Professional Photography</text>
+<text x="1093.6" y="5973.1" font-size="18" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="64.4" lengthAdjust="spacingAndGlyphs">Contact</text>
+<text x="1093.6" y="6020.5" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="72.7" lengthAdjust="spacingAndGlyphs">Contact Us</text>
+<text x="1093.6" y="6051.5" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="77.5" lengthAdjust="spacingAndGlyphs">Help Center</text>
+<text x="1093.6" y="6082.5" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="143.7" lengthAdjust="spacingAndGlyphs">Refund &amp; Cancellation</text>
+<path d="M80 6242.799999999999L1360 6242.799999999999" stroke="#d0d0d0"/>
+<text x="622.1" y="6273.7" font-size="13" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="195.8" lengthAdjust="spacingAndGlyphs">© 2026 Élora. All rights reserved.</text>
+<rect x="0" y="0" width="1440" height="900" fill="#fafafa"/>
+<rect x="0" y="0" width="1440" height="900" fill="#efefef" stroke="#bdbdbd"/><path d="M0 0L1440 900M1440 0L0 900" stroke="#cfcfcf"/>
+<rect x="0" y="0" width="1440" height="900" fill="#e4e4e4"/>
+<rect x="0" y="0" width="1440" height="900" fill="#efefef" stroke="#bdbdbd"/><path d="M0 0L1440 900M1440 0L0 900" stroke="#cfcfcf"/>
+<text x="635.6" y="752.8" font-size="14" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="168.7" lengthAdjust="spacingAndGlyphs">01 / THE BOUTIQUE</text>
+<text x="531.6" y="809.1" font-size="44.1" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="376.8" lengthAdjust="spacingAndGlyphs">Welcome to ELORA</text>
+<rect x="700.2" y="831.2" width="39.6" height="39.6" rx="19.8" fill="#fff" stroke="#c9c9c9"/>
+<rect x="0" y="900" width="1440" height="4979.7" rx="28" fill="#fafafa"/>
+<rect x="0" y="900" width="1440" height="757.8" fill="#fafafa"/>
+<text x="593.3" y="1067.3" font-size="43.2" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="253.3" lengthAdjust="spacingAndGlyphs">Discover Our World</text>
+<text x="496.3" y="1125.3" font-size="49" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="447.4" lengthAdjust="spacingAndGlyphs">More Than Just a Gift</text>
+<text x="102.5" y="1509.5" font-size="22" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="238.2" lengthAdjust="spacingAndGlyphs">Activities &amp; Experiences</text>
+<text x="137.3" y="1539.5" font-size="14.5" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="168.7" lengthAdjust="spacingAndGlyphs">Workshops and activities</text>
+<text x="162.9" y="1562" font-size="14.5" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="117.4" lengthAdjust="spacingAndGlyphs">to enjoy together.</text>
+<text x="499.6" y="1509.5" font-size="22" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="108.5" lengthAdjust="spacingAndGlyphs">Gift Styling</text>
+<text x="476.3" y="1539.5" font-size="14.5" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="155.2" lengthAdjust="spacingAndGlyphs">Choose the pieces and</text>
+<text x="475.4" y="1562" font-size="14.5" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="157" lengthAdjust="spacingAndGlyphs">compose your own gift.</text>
+<text x="782.9" y="1509.5" font-size="22" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="206.5" lengthAdjust="spacingAndGlyphs">Service Coordinators</text>
+<text x="814.5" y="1539.5" font-size="14.5" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="143.1" lengthAdjust="spacingAndGlyphs">People who plan your</text>
+<text x="816.3" y="1562" font-size="14.5" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="139.7" lengthAdjust="spacingAndGlyphs">celebration with you.</text>
+<text x="1145.7" y="1509.5" font-size="22" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="145.2" lengthAdjust="spacingAndGlyphs">Photographers</text>
+<text x="1097.4" y="1539.5" font-size="14.5" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="241.8" lengthAdjust="spacingAndGlyphs">Photographs that keep the moment.</text>
+<rect x="0" y="1657.8" width="1440" height="841.8" fill="#fafafa"/>
+<text x="609.1" y="1784.8" font-size="43.2" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="221.8" lengthAdjust="spacingAndGlyphs">The Art of Gifting</text>
+<text x="455.9" y="1842.7" font-size="49" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="528.2" lengthAdjust="spacingAndGlyphs">Our Signature Collection</text>
+<rect x="506.9" y="1877.4" width="426.1" height="8.8" rx="3" fill="#d9d9d9"/>
+<rect x="656.5" y="2409.3" width="127" height="1" fill="#d5d5d5"/>
+<text x="658.5" y="2397.9" font-size="15" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="123" lengthAdjust="spacingAndGlyphs">View All Products</text>
+<rect x="0" y="2499.6" width="1440" height="628.4" fill="#fafafa"/>
+<text x="581.4" y="2626.5" font-size="43.2" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="277.2" lengthAdjust="spacingAndGlyphs">Celebrate Every Moment</text>
+<text x="532.7" y="2684.5" font-size="49" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="374.5" lengthAdjust="spacingAndGlyphs">Shop by Occasion</text>
+<rect x="522" y="2719.2" width="395.9" height="8.8" rx="3" fill="#d9d9d9"/>
+<rect x="160" y="3185.5" width="1120" height="371.5" fill="#efefef" stroke="#bdbdbd"/><path d="M160 3185.5L1280 3557M1280 3185.5L160 3557" stroke="#cfcfcf"/>
+<circle cx="538.7" cy="3684.9" r="20.6" fill="none" stroke="#8a8a8a"/>
+<text x="581.2" y="3708.4" font-size="72" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="344.6" lengthAdjust="spacingAndGlyphs">The Gift Finder</text>
+<rect x="390" y="3762.2" width="660" height="512.8" rx="20" fill="#fff" stroke="#c9c9c9"/>
+<text x="428.4" y="3815.4" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="67.7" lengthAdjust="spacingAndGlyphs">Step 1 of 3</text>
+<text x="543" y="3868" font-size="25.9" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="353.9" lengthAdjust="spacingAndGlyphs">Who are you getting a gift for?</text>
+<text x="428.4" y="3910.8" font-size="15" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="275" lengthAdjust="spacingAndGlyphs">Enter your relationship with the person</text>
+<rect x="428.4" y="3925.2" width="583.1" height="54" rx="10" fill="#fff" stroke="#9a9a9a"/>
+<text x="447.4" y="3957.8" font-size="16" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#8a8a8a">Mother, friend, brother etc.</text>
+<text x="590" y="4043.5" font-size="25.9" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="260" lengthAdjust="spacingAndGlyphs">And how old are they?</text>
+<text x="428.4" y="4086.2" font-size="15" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="110.5" lengthAdjust="spacingAndGlyphs">Select their age</text>
+<rect x="428.4" y="4100.6" width="583.1" height="54" rx="10" fill="#fff" stroke="#c9c9c9"/>
+<rect x="null" y="4100.6" width="7" height="7" fill="#dcdcdc" stroke="#b5b5b5"/>
+<rect x="null" y="4100.6" width="7" height="7" fill="#dcdcdc" stroke="#b5b5b5"/>
+<text x="447.4" y="4133.2" font-size="16" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#8a8a8a">Not sure</text>
+<path d="M993.6 4125.6l4 4 4-4" fill="none" stroke="#777"/>
+<rect x="890.6" y="4186.6" width="121" height="50" rx="25" fill="#cfcfcf" stroke="#8a8a8a"/>
+<text x="919.6" y="4217" font-size="16" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="36" lengthAdjust="spacingAndGlyphs">Next</text>
+<rect x="0" y="4361.5" width="1440" height="1123.7" fill="#fafafa"/>
+<text x="80" y="4476" font-size="28.8" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="122.1" lengthAdjust="spacingAndGlyphs">Service Providers</text>
+<text x="80" y="4522.4" font-size="44" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="403.9" lengthAdjust="spacingAndGlyphs">Crafting Every Detail</text>
+<text x="981.4" y="4485.6" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="296.4" lengthAdjust="spacingAndGlyphs">From thoughtfully curated gifts to memorable</text>
+<rect x="981.4" y="4497.9" width="344.7" height="7.7" rx="3" fill="#d9d9d9"/>
+<text x="1006.3" y="4802.9" font-size="66" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="291.3" lengthAdjust="spacingAndGlyphs">What We Do</text>
+<text x="143.3" y="5218.3" font-size="66" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="289.5" lengthAdjust="spacingAndGlyphs">Made with Care</text>
+<rect x="0" y="5485.2" width="1440" height="394.5" fill="#fafafa"/>
+<rect x="657" y="5574.5" width="126" height="28.2" rx="6" fill="#dcdcdc" stroke="#b5b5b5"/>
+<text x="671" y="5592.4" font-size="13" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="98" lengthAdjust="spacingAndGlyphs">Our Community</text>
+<text x="412.3" y="5660.8" font-size="49" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="615.3" lengthAdjust="spacingAndGlyphs">Words That Mean Everything</text>
+<rect x="480.2" y="5695.5" width="479.7" height="8.8" rx="3" fill="#d9d9d9"/>
+<rect x="399.6" y="5772.9" width="640.8" height="8.8" rx="3" fill="#d9d9d9"/>
+<rect x="89" y="1198.7" width="265.3" height="265.3" rx="132.6" fill="#efefef" stroke="#bdbdbd"/><path d="M89 1198.7L354.3 1464M354.3 1198.7L89 1464" stroke="#cfcfcf"/>
+<rect x="421.2" y="1198.7" width="265.3" height="265.3" rx="132.6" fill="#efefef" stroke="#bdbdbd"/><path d="M421.2 1198.7L686.5 1464M686.5 1198.7L421.2 1464" stroke="#cfcfcf"/>
+<rect x="753.5" y="1198.7" width="265.3" height="265.3" rx="132.6" fill="#efefef" stroke="#bdbdbd"/><path d="M753.5 1198.7L1018.8 1464M1018.8 1198.7L753.5 1464" stroke="#cfcfcf"/>
+<rect x="1085.7" y="1198.7" width="265.3" height="265.3" rx="132.6" fill="#efefef" stroke="#bdbdbd"/><path d="M1085.7 1198.7L1351 1464M1351 1198.7L1085.7 1464" stroke="#cfcfcf"/>
+<rect x="80" y="2788.5" width="170.5" height="250.1" rx="10" fill="#cfcfcf" stroke="#8a8a8a"/>
+<rect x="80" y="2788.5" width="170.5" height="250.1" fill="#efefef" stroke="#bdbdbd"/><path d="M80 2788.5L250.5 3038.6M250.5 2788.5L80 3038.6" stroke="#cfcfcf"/>
+<rect x="264.9" y="2788.5" width="170.5" height="250.1" rx="10" fill="#cfcfcf" stroke="#8a8a8a"/>
+<rect x="264.9" y="2788.5" width="170.5" height="250.1" fill="#efefef" stroke="#bdbdbd"/><path d="M264.9 2788.5L435.4 3038.6M435.4 2788.5L264.9 3038.6" stroke="#cfcfcf"/>
+<rect x="449.8" y="2788.5" width="170.5" height="250.1" rx="10" fill="#cfcfcf" stroke="#8a8a8a"/>
+<rect x="449.8" y="2788.5" width="170.5" height="250.1" fill="#efefef" stroke="#bdbdbd"/><path d="M449.8 2788.5L620.3 3038.6M620.3 2788.5L449.8 3038.6" stroke="#cfcfcf"/>
+<rect x="634.7" y="2788.5" width="170.5" height="250.1" rx="10" fill="#cfcfcf" stroke="#8a8a8a"/>
+<rect x="634.7" y="2788.5" width="170.5" height="250.1" fill="#efefef" stroke="#bdbdbd"/><path d="M634.7 2788.5L805.2 3038.6M805.2 2788.5L634.7 3038.6" stroke="#cfcfcf"/>
+<rect x="819.6" y="2788.5" width="170.5" height="250.1" rx="10" fill="#cfcfcf" stroke="#8a8a8a"/>
+<rect x="819.6" y="2788.5" width="170.5" height="250.1" fill="#efefef" stroke="#bdbdbd"/><path d="M819.6 2788.5L990.1 3038.6M990.1 2788.5L819.6 3038.6" stroke="#cfcfcf"/>
+<rect x="1004.6" y="2788.5" width="170.5" height="250.1" rx="10" fill="#cfcfcf" stroke="#8a8a8a"/>
+<rect x="1004.6" y="2788.5" width="170.5" height="250.1" fill="#efefef" stroke="#bdbdbd"/><path d="M1004.6 2788.5L1175.1 3038.6M1175.1 2788.5L1004.6 3038.6" stroke="#cfcfcf"/>
+<rect x="1189.5" y="2788.5" width="170.5" height="250.1" rx="10" fill="#cfcfcf" stroke="#8a8a8a"/>
+<rect x="1189.5" y="2788.5" width="170.5" height="250.1" fill="#efefef" stroke="#bdbdbd"/><path d="M1189.5 2788.5L1360 3038.6M1360 2788.5L1189.5 3038.6" stroke="#cfcfcf"/>
+<rect x="967.6" y="4210.8" width="15" height="1.6" fill="#d5d5d5"/>
+<rect x="80" y="4581" width="416" height="399.5" rx="8" fill="#cfcfcf" stroke="#8a8a8a"/>
+<rect x="80" y="4581" width="416" height="399.5" fill="#efefef" stroke="#bdbdbd"/><path d="M80 4581L496 4980.5M496 4581L80 4980.5" stroke="#cfcfcf"/>
+<rect x="512" y="4581" width="416" height="399.5" rx="8" fill="#cfcfcf" stroke="#8a8a8a"/>
+<rect x="512" y="4581" width="416" height="399.5" fill="#efefef" stroke="#bdbdbd"/><path d="M512 4581L928 4980.5M928 4581L512 4980.5" stroke="#cfcfcf"/>
+<rect x="512" y="4996.5" width="416" height="399.5" rx="8" fill="#cfcfcf" stroke="#8a8a8a"/>
+<rect x="512" y="4996.5" width="416" height="399.5" fill="#efefef" stroke="#bdbdbd"/><path d="M512 4996.5L928 5396M928 4996.5L512 5396" stroke="#cfcfcf"/>
+<rect x="944" y="4996.5" width="416" height="399.5" rx="8" fill="#cfcfcf" stroke="#8a8a8a"/>
+<rect x="944" y="4996.5" width="416" height="399.5" fill="#efefef" stroke="#bdbdbd"/><path d="M944 4996.5L1360 5396M1360 4996.5L944 5396" stroke="#cfcfcf"/>
+<rect x="80" y="1946.8" width="300.5" height="300.5" rx="4" fill="#fff" stroke="#9a9a9a"/>
+<rect x="80" y="1946.8" width="300.5" height="300.5" fill="#efefef" stroke="#bdbdbd"/><path d="M80 1946.8L380.5 2247.3M380.5 1946.8L80 2247.3" stroke="#cfcfcf"/>
+<text x="80" y="2277.3" font-size="16" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="249.2" lengthAdjust="spacingAndGlyphs">Blush Pink &amp; White Rose Bouquet</text>
+<text x="80" y="2303.8" font-size="15" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="73.6" lengthAdjust="spacingAndGlyphs">22.00 JOD</text>
+<circle cx="366.5" cy="2275.3" r="8.4" fill="none" stroke="#8a8a8a"/>
+<rect x="406.5" y="1946.8" width="300.5" height="300.5" rx="4" fill="#fff" stroke="#9a9a9a"/>
+<rect x="406.5" y="1946.8" width="300.5" height="300.5" fill="#efefef" stroke="#bdbdbd"/><path d="M406.5 1946.8L707 2247.3M707 1946.8L406.5 2247.3" stroke="#cfcfcf"/>
+<text x="406.5" y="2277.3" font-size="16" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="181" lengthAdjust="spacingAndGlyphs">Vintage Raspberry Cake</text>
+<text x="406.5" y="2303.8" font-size="15" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="74.5" lengthAdjust="spacingAndGlyphs">20.00 JOD</text>
+<circle cx="693" cy="2275.3" r="8.4" fill="none" stroke="#8a8a8a"/>
+<rect x="732.9" y="1946.8" width="300.5" height="300.5" rx="4" fill="#fff" stroke="#9a9a9a"/>
+<rect x="732.9" y="1946.8" width="300.5" height="300.5" fill="#efefef" stroke="#bdbdbd"/><path d="M732.9 1946.8L1033.4 2247.3M1033.4 1946.8L732.9 2247.3" stroke="#cfcfcf"/>
+<text x="732.9" y="2277.3" font-size="16" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="162" lengthAdjust="spacingAndGlyphs">Elegant Satin Gift Box</text>
+<text x="732.9" y="2303.8" font-size="15" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="70.2" lengthAdjust="spacingAndGlyphs">15.00 JOD</text>
+<circle cx="1019.5" cy="2275.3" r="8.4" fill="none" stroke="#8a8a8a"/>
+<rect x="1059.4" y="1946.8" width="300.5" height="300.5" rx="4" fill="#fff" stroke="#9a9a9a"/>
+<rect x="1059.4" y="1946.8" width="300.5" height="300.5" fill="#efefef" stroke="#bdbdbd"/><path d="M1059.4 1946.8L1359.9 2247.3M1359.9 1946.8L1059.4 2247.3" stroke="#cfcfcf"/>
+<text x="1059.4" y="2277.3" font-size="16" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="36.1" lengthAdjust="spacingAndGlyphs">FETE</text>
+<text x="1059.4" y="2303.8" font-size="15" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="74.9" lengthAdjust="spacingAndGlyphs">30.00 JOD</text>
+<circle cx="1345.9" cy="2275.3" r="8.4" fill="none" stroke="#8a8a8a"/>
+<rect x="330.5" y="1956.8" width="40" height="40" rx="20" fill="#fff" stroke="#9a9a9a"/>
+<circle cx="350.5" cy="1976.8" r="8.4" fill="none" stroke="#8a8a8a"/>
+<rect x="657" y="1956.8" width="40" height="40" rx="20" fill="#fff" stroke="#9a9a9a"/>
+<circle cx="677" cy="1976.8" r="8.4" fill="none" stroke="#8a8a8a"/>
+<rect x="983.5" y="1956.8" width="40" height="40" rx="20" fill="#fff" stroke="#9a9a9a"/>
+<circle cx="1003.5" cy="1976.8" r="8.4" fill="none" stroke="#8a8a8a"/>
+<rect x="1309.9" y="1956.8" width="40" height="40" rx="20" fill="#fff" stroke="#9a9a9a"/>
+<circle cx="1329.9" cy="1976.8" r="8.4" fill="none" stroke="#8a8a8a"/>
+<text x="92" y="3019.2" font-size="18" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="78.7" lengthAdjust="spacingAndGlyphs">Birthdays</text>
+<text x="276.9" y="3019.2" font-size="18" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="112.5" lengthAdjust="spacingAndGlyphs">Anniversaries</text>
+<text x="461.8" y="3019.3" font-size="18" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="101.1" lengthAdjust="spacingAndGlyphs">Graduations</text>
+<text x="646.7" y="3019.2" font-size="18" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="79.4" lengthAdjust="spacingAndGlyphs">Weddings</text>
+<text x="831.6" y="3019.3" font-size="18" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="123.4" lengthAdjust="spacingAndGlyphs">Valentine's Day</text>
+<text x="1016.6" y="3019.2" font-size="18" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="132.1" lengthAdjust="spacingAndGlyphs">Congratulations</text>
+<text x="1201.5" y="2996.8" font-size="18" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="110.2" lengthAdjust="spacingAndGlyphs">Other Special</text>
+<text x="1201.5" y="3019.3" font-size="18" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="82.8" lengthAdjust="spacingAndGlyphs">Occasions</text>
+<circle cx="128.9" cy="4619" r="10.9" fill="none" stroke="#8a8a8a"/>
+<text x="115.9" y="4669.1" font-size="27" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="290.8" lengthAdjust="spacingAndGlyphs">Activities &amp; Experiences</text>
+<text x="105" y="4934.6" font-size="13.5" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="292.8" lengthAdjust="spacingAndGlyphs">Workshops and activities led by local hosts, for</text>
+<text x="105" y="4954.2" font-size="13.5" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="293" lengthAdjust="spacingAndGlyphs">memories you make together rather than wrap.</text>
+<circle cx="560.9" cy="4619" r="10.9" fill="none" stroke="#8a8a8a"/>
+<text x="547.9" y="4669.1" font-size="27" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="132" lengthAdjust="spacingAndGlyphs">Gift Styling</text>
+<text x="537" y="4934.6" font-size="13.5" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="326.5" lengthAdjust="spacingAndGlyphs">Bring flowers, cakes, chocolates and gifts together in</text>
+<text x="537" y="4954.2" font-size="13.5" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="315.7" lengthAdjust="spacingAndGlyphs">one package, chosen for the person you celebrate.</text>
+<circle cx="560.9" cy="5034.4" r="10.9" fill="none" stroke="#8a8a8a"/>
+<text x="547.9" y="5084.6" font-size="27" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="248.6" lengthAdjust="spacingAndGlyphs">Service Coordinators</text>
+<text x="537" y="5350.1" font-size="13.5" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="324.9" lengthAdjust="spacingAndGlyphs">Talk through your event and date with a coordinator,</text>
+<text x="537" y="5369.7" font-size="13.5" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="173" lengthAdjust="spacingAndGlyphs">and ask for a quote directly.</text>
+<circle cx="992.9" cy="5034.4" r="10.9" fill="none" stroke="#8a8a8a"/>
+<text x="979.9" y="5084.6" font-size="27" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="300.3" lengthAdjust="spacingAndGlyphs">Professional Photography</text>
+<text x="969" y="5350.1" font-size="13.5" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="296" lengthAdjust="spacingAndGlyphs">Sessions and event coverage by photographers</text>
+<text x="969" y="5369.7" font-size="13.5" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="275.1" lengthAdjust="spacingAndGlyphs">whose work you can see before you choose.</text>
+<rect x="1338" y="2080.7" width="44" height="44" rx="22" fill="#fff" stroke="#9a9a9a"/>
+<circle cx="1360" cy="2102.7" r="8.4" fill="none" stroke="#8a8a8a"/>
+<rect x="36" y="16" width="1368" height="60" rx="30" fill="#fafafa" stroke="#d0d0d0"/>
+<text x="68.7" y="60.4" font-size="42" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="82.5" lengthAdjust="spacingAndGlyphs">Élora</text>
+<text x="407" y="51.4" font-size="16" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="45.3" lengthAdjust="spacingAndGlyphs">Home</text>
+<text x="788.4" y="51.4" font-size="16" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="100.4" lengthAdjust="spacingAndGlyphs">How It Works</text>
+<text x="914.8" y="51.4" font-size="16" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="70.6" lengthAdjust="spacingAndGlyphs">About Us</text>
+<circle cx="1255.3" cy="46" r="8.1" fill="none" stroke="#8a8a8a"/>
+<circle cx="1303.3" cy="46" r="8.1" fill="none" stroke="#8a8a8a"/>
+<text x="478.2" y="51.4" font-size="16" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="39.3" lengthAdjust="spacingAndGlyphs">Shop</text>
+<circle cx="531" cy="46" r="5" fill="none" stroke="#8a8a8a"/>
+<text x="562.5" y="51.4" font-size="16" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="181" lengthAdjust="spacingAndGlyphs">Services &amp; Experiences</text>
+<circle cx="756.9" cy="46" r="5" fill="none" stroke="#8a8a8a"/>
+<rect x="1307.3" y="22" width="20" height="20" rx="10" fill="#dcdcdc" stroke="#b5b5b5"/>
+<text x="1314.3" y="37.7" font-size="11" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">1</text>
+<circle cx="1351.3" cy="46" r="9.5" fill="none" stroke="#8a8a8a"/>
+<rect x="18" y="724" width="46" height="46" rx="23" fill="#cfcfcf" stroke="#8a8a8a"/>
+<circle cx="41" cy="747" r="9.7" fill="none" stroke="#8a8a8a"/>
+<rect x="18" y="836" width="46" height="46" rx="23" fill="#fff" stroke="#9a9a9a"/>
+<text x="35.3" y="865.8" font-size="20" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333">☾</text>
+<rect x="18" y="780" width="46" height="46" rx="23" fill="#fff" stroke="#9a9a9a"/>
+<text x="35.8" y="807.6" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">ع</text>
+<a href="customer-categories.svg"><title>customer-categories</title><rect x="488.9" y="6036.8" width="33.3" height="21" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-how-it-works.svg"><title>customer-how-it-works</title><rect x="488.9" y="6067.8" width="84.5" height="21" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-about.svg"><title>customer-about</title><rect x="488.9" y="6098.8" width="59.8" height="21" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-ai-recommendation.svg"><title>customer-ai-recommendation</title><rect x="488.9" y="6129.8" width="122.6" height="21" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-reminders.svg"><title>customer-reminders</title><rect x="488.9" y="6160.8" width="133.6" height="21" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-subscription.svg"><title>customer-subscription</title><rect x="488.9" y="6191.8" width="89.2" height="21" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-services.svg"><title>customer-services</title><rect x="791.3" y="6005.8" width="157" height="21" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-ready-packages.svg"><title>customer-ready-packages</title><rect x="791.3" y="6036.8" width="71.7" height="21" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-coordinators.svg"><title>customer-coordinators</title><rect x="791.3" y="6067.8" width="136.6" height="21" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-services.svg"><title>customer-services</title><rect x="791.3" y="6098.8" width="164.5" height="21" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-about.svg"><title>customer-about</title><rect x="1093.6" y="6005.8" width="72.7" height="21" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-help.svg"><title>customer-help</title><rect x="1093.6" y="6036.8" width="77.5" height="21" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-refund-cancellation-policy.svg"><title>customer-refund-cancellation-policy</title><rect x="1093.6" y="6067.8" width="143.7" height="21" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-services.svg"><title>customer-services</title><rect x="80" y="1189.7" width="283.3" height="378.8" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-ready-packages.svg"><title>customer-ready-packages</title><rect x="412.2" y="1189.7" width="283.3" height="378.8" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-coordinators.svg"><title>customer-coordinators</title><rect x="744.5" y="1189.7" width="283.3" height="378.8" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-coordinators.svg"><title>customer-coordinators</title><rect x="1076.7" y="1189.7" width="283.3" height="378.8" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-categories.svg"><title>customer-categories</title><rect x="656.5" y="2375.8" width="127" height="34.5" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-categories.svg"><title>customer-categories</title><rect x="80" y="2788.5" width="170.5" height="250.1" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-categories.svg"><title>customer-categories</title><rect x="264.9" y="2788.5" width="170.5" height="250.1" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-categories.svg"><title>customer-categories</title><rect x="449.8" y="2788.5" width="170.5" height="250.1" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-categories.svg"><title>customer-categories</title><rect x="634.7" y="2788.5" width="170.5" height="250.1" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-categories.svg"><title>customer-categories</title><rect x="819.6" y="2788.5" width="170.5" height="250.1" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-categories.svg"><title>customer-categories</title><rect x="1004.6" y="2788.5" width="170.5" height="250.1" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-categories.svg"><title>customer-categories</title><rect x="1189.5" y="2788.5" width="170.5" height="250.1" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-services.svg"><title>customer-services</title><rect x="80" y="4581" width="416" height="399.5" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-ready-packages.svg"><title>customer-ready-packages</title><rect x="512" y="4581" width="416" height="399.5" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-coordinators.svg"><title>customer-coordinators</title><rect x="512" y="4996.5" width="416" height="399.5" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-services.svg"><title>customer-services</title><rect x="944" y="4996.5" width="416" height="399.5" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-product-details.svg"><title>customer-product-details</title><rect x="80" y="1946.8" width="300.5" height="300.5" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-product-details.svg"><title>customer-product-details</title><rect x="80" y="2261.3" width="249.2" height="22.4" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-product-details.svg"><title>customer-product-details</title><rect x="406.5" y="1946.8" width="300.5" height="300.5" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-product-details.svg"><title>customer-product-details</title><rect x="406.5" y="2261.3" width="181" height="22.4" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-product-details.svg"><title>customer-product-details</title><rect x="732.9" y="1946.8" width="300.5" height="300.5" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-product-details.svg"><title>customer-product-details</title><rect x="732.9" y="2261.3" width="162" height="22.4" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-product-details.svg"><title>customer-product-details</title><rect x="1059.4" y="1946.8" width="300.5" height="300.5" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-product-details.svg"><title>customer-product-details</title><rect x="1059.4" y="2261.3" width="74.9" height="22.4" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-how-it-works.svg"><title>customer-how-it-works</title><rect x="786.4" y="18" width="104.4" height="56" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-about.svg"><title>customer-about</title><rect x="912.8" y="18" width="74.6" height="56" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-categories.svg"><title>customer-categories</title><rect x="476.2" y="18" width="62.3" height="56" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-services.svg"><title>customer-services</title><rect x="560.5" y="18" width="204" height="56" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+</g>
+</svg>

@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 956" width="1440" height="956">
+<title>ÉLORA wireframe - ShopOwner - Notifications</title>
+<rect width="1440" height="956" fill="#fff"/>
+<rect width="1440" height="56" fill="#333"/><text x="24" y="35" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#fff">Shop owner / Notifications</text><text x="1416" y="35" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#ccc">shopowner-notifications  |  1440 px desktop</text>
+<g transform="translate(0 56)">
+<rect x="0" y="0" width="1440" height="900" fill="#fafafa"/>
+<rect x="0" y="0" width="1440" height="900" fill="#fafafa"/>
+<rect x="268" y="0" width="1172" height="900" fill="#fafafa"/>
+<text x="298" y="57.1" font-size="36" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="186" lengthAdjust="spacingAndGlyphs">Notifications</text>
+<rect x="982.6" y="21.5" width="191.4" height="47" rx="12" fill="#cfcfcf" stroke="#8a8a8a"/>
+<circle cx="1009.6" cy="45" r="7.2" fill="none" stroke="#8a8a8a"/>
+<text x="1026.6" y="50.4" font-size="16" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="127.4" lengthAdjust="spacingAndGlyphs">Mark All as Read</text>
+<rect x="298" y="90" width="1112" height="111" fill="#fff" stroke="#c9c9c9"/>
+<rect x="298" y="90" width="264.5" height="111" rx="18" fill="#fff" stroke="#c9c9c9"/>
+<circle cx="341" cy="145.5" r="13.5" fill="none" stroke="#8a8a8a"/>
+<text x="377" y="127.8" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="26.1" lengthAdjust="spacingAndGlyphs">Total</text>
+<text x="377" y="169.7" font-size="30" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555">1</text>
+<rect x="580.5" y="90" width="264.5" height="111" rx="18" fill="#fff" stroke="#c9c9c9"/>
+<circle cx="623.5" cy="145.5" r="13.5" fill="none" stroke="#8a8a8a"/>
+<text x="659.5" y="127.8" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="42.6" lengthAdjust="spacingAndGlyphs">Unread</text>
+<text x="659.5" y="169.7" font-size="30" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555">1</text>
+<rect x="863" y="90" width="264.5" height="111" rx="18" fill="#fff" stroke="#c9c9c9"/>
+<circle cx="906" cy="145.5" r="13.5" fill="none" stroke="#8a8a8a"/>
+<text x="942" y="127.8" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="41.5" lengthAdjust="spacingAndGlyphs">Orders</text>
+<text x="942" y="169.7" font-size="30" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555">1</text>
+<rect x="1145.5" y="90" width="264.5" height="111" rx="18" fill="#fff" stroke="#c9c9c9"/>
+<circle cx="1188.5" cy="145.5" r="13.5" fill="none" stroke="#8a8a8a"/>
+<text x="1224.5" y="127.8" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="53.9" lengthAdjust="spacingAndGlyphs">Bookings</text>
+<text x="1224.5" y="169.7" font-size="30" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555">0</text>
+<rect x="298" y="219" width="1112" height="667" fill="#fafafa"/>
+<rect x="298" y="219" width="1112" height="667" rx="20" fill="#fafafa" stroke="#d0d0d0"/>
+<text x="317" y="262.1" font-size="18" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="129.5" lengthAdjust="spacingAndGlyphs">All Notifications (</text>
+<text x="446.5" y="262.1" font-size="18" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222">1</text>
+<text x="452.5" y="262.1" font-size="18" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222">)</text>
+<rect x="317" y="290" width="1074" height="42" rx="12" fill="#fff" stroke="#c9c9c9"/>
+<circle cx="341" cy="311" r="6.3" fill="none" stroke="#8a8a8a"/>
+<rect x="360" y="291" width="1014" height="40" rx="14" fill="#fff" stroke="#9a9a9a"/>
+<text x="360" y="315.9" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#8a8a8a">Search notifications...</text>
+<rect x="317" y="346" width="61.5" height="30" rx="15" fill="#cfcfcf" stroke="#8a8a8a"/>
+<text x="331" y="365.3" font-size="12.5" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="33.5" lengthAdjust="spacingAndGlyphs">All (1)</text>
+<rect x="384.5" y="346" width="84.4" height="30" rx="15" fill="#fff" stroke="#9a9a9a"/>
+<text x="398.5" y="365.3" font-size="12.5" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="56.4" lengthAdjust="spacingAndGlyphs">Orders (1)</text>
+<rect x="474.9" y="346" width="98.1" height="30" rx="15" fill="#fff" stroke="#9a9a9a"/>
+<text x="488.9" y="365.3" font-size="12.5" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="70.1" lengthAdjust="spacingAndGlyphs">Bookings (0)</text>
+<rect x="579" y="346" width="91.6" height="30" rx="15" fill="#fff" stroke="#9a9a9a"/>
+<text x="593" y="365.3" font-size="12.5" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="63.6" lengthAdjust="spacingAndGlyphs">Reviews (0)</text>
+<rect x="676.6" y="346" width="116.3" height="30" rx="15" fill="#fff" stroke="#9a9a9a"/>
+<text x="690.6" y="365.3" font-size="12.5" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="88.3" lengthAdjust="spacingAndGlyphs">Subscription (0)</text>
+<rect x="317" y="394" width="1074" height="65" fill="#fff" stroke="#c9c9c9"/>
+<rect x="317" y="394" width="1074" height="65" rx="18" fill="#fff" stroke="#c9c9c9"/>
+<path d="M317 459L1391 459" stroke="#d0d0d0"/>
+<path d="M317 394L317 459" stroke="#d0d0d0"/>
+<rect x="334" y="409" width="34" height="34" rx="17" fill="#fff" stroke="#c9c9c9"/>
+<circle cx="351" cy="426" r="5.9" fill="none" stroke="#8a8a8a"/>
+<text x="380" y="420.3" font-size="14" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="115.5" lengthAdjust="spacingAndGlyphs">New Order Received</text>
+<rect x="380" y="431.6" width="547.9" height="6.9" rx="3" fill="#d9d9d9"/>
+<text x="1255.2" y="415.9" font-size="11.5" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="99.8" lengthAdjust="spacingAndGlyphs">27 Dec 2026, 13:57</text>
+<rect x="1302.3" y="424" width="52.7" height="24" rx="12" fill="#fff" stroke="#c9c9c9"/>
+<text x="1313.3" y="439.9" font-size="11.5" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="30.7" lengthAdjust="spacingAndGlyphs">Order</text>
+<rect x="1367" y="422" width="8" height="8" rx="4" fill="#dcdcdc" stroke="#b5b5b5"/>
+<path d="M317 783L1391 783" stroke="#d0d0d0"/>
+<text x="803.8" y="822.9" font-size="16" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="100.3" lengthAdjust="spacingAndGlyphs">Showing 1 of 1</text>
+<rect x="719" y="841" width="270" height="4" fill="#fff" stroke="#c9c9c9"/>
+<rect x="1280.7" y="238" width="110.3" height="36" fill="#fff" stroke="#c9c9c9"/>
+<rect x="1280.7" y="238" width="110.3" height="36" rx="12" fill="#cfcfcf" stroke="#8a8a8a"/>
+<circle cx="1304.2" cy="256" r="5.9" fill="none" stroke="#8a8a8a"/>
+<text x="1319.7" y="260.4" font-size="13" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="34.3" lengthAdjust="spacingAndGlyphs">Filters</text>
+<circle cx="1368.5" cy="256" r="5" fill="none" stroke="#8a8a8a"/>
+<rect x="1162.8" y="16" width="249.2" height="58" rx="29" fill="#fff" stroke="#c9c9c9"/>
+<rect x="1224.8" y="25" width="40" height="40" rx="20" fill="#fff" stroke="#c9c9c9"/>
+<text x="1239.1" y="50.4" font-size="16" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555">D</text>
+<text x="1276.8" y="41.6" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="83.7" lengthAdjust="spacingAndGlyphs">Demo Shop</text>
+<text x="1276.8" y="59.8" font-size="12.5" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="92.2" lengthAdjust="spacingAndGlyphs">Demo Gift Shop</text>
+<circle cx="1389" cy="45" r="5.4" fill="none" stroke="#8a8a8a"/>
+<rect x="1172.8" y="25" width="40" height="40" rx="20" fill="#fff" stroke="#9a9a9a"/>
+<circle cx="1192.8" cy="45" r="7.7" fill="none" stroke="#8a8a8a"/>
+<rect x="1196.8" y="19" width="22" height="22" rx="11" fill="#dcdcdc" stroke="#b5b5b5"/>
+<text x="1205.1" y="33.2" font-size="11" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">1</text>
+<rect x="14" y="14" width="240" height="872" rx="22" fill="#fff" stroke="#c9c9c9"/>
+<circle cx="53" cy="118" r="7.2" fill="none" stroke="#8a8a8a"/>
+<text x="77" y="122.8" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="67" lengthAdjust="spacingAndGlyphs">Dashboard</text>
+<circle cx="53" cy="164" r="7.2" fill="none" stroke="#8a8a8a"/>
+<text x="77" y="168.8" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="57.1" lengthAdjust="spacingAndGlyphs">AI Studio</text>
+<circle cx="53" cy="210" r="7.2" fill="none" stroke="#8a8a8a"/>
+<text x="77" y="214.8" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="53" lengthAdjust="spacingAndGlyphs">Products</text>
+<circle cx="53" cy="256" r="7.2" fill="none" stroke="#8a8a8a"/>
+<text x="77" y="260.8" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="56.9" lengthAdjust="spacingAndGlyphs">Inventory</text>
+<circle cx="53" cy="302" r="7.2" fill="none" stroke="#8a8a8a"/>
+<text x="77" y="306.8" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="87.9" lengthAdjust="spacingAndGlyphs">Shop Services</text>
+<circle cx="53" cy="348" r="7.2" fill="none" stroke="#8a8a8a"/>
+<text x="77" y="352.8" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="66.5" lengthAdjust="spacingAndGlyphs">Categories</text>
+<circle cx="53" cy="394" r="7.2" fill="none" stroke="#8a8a8a"/>
+<text x="77" y="398.8" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="43.3" lengthAdjust="spacingAndGlyphs">Orders</text>
+<circle cx="53" cy="440" r="7.2" fill="none" stroke="#8a8a8a"/>
+<text x="77" y="444.8" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="59.9" lengthAdjust="spacingAndGlyphs">Messages</text>
+<circle cx="53" cy="486" r="7.2" fill="none" stroke="#8a8a8a"/>
+<text x="77" y="490.8" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="49.3" lengthAdjust="spacingAndGlyphs">Reviews</text>
+<circle cx="53" cy="532" r="7.2" fill="none" stroke="#8a8a8a"/>
+<text x="77" y="536.8" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="54.6" lengthAdjust="spacingAndGlyphs">Analytics</text>
+<rect x="25" y="557" width="218" height="42" rx="12" fill="#fff" stroke="#9a9a9a"/>
+<circle cx="53" cy="578" r="7.2" fill="none" stroke="#8a8a8a"/>
+<text x="77" y="582.8" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="77.2" lengthAdjust="spacingAndGlyphs">Notifications</text>
+<circle cx="53" cy="624" r="7.2" fill="none" stroke="#8a8a8a"/>
+<text x="77" y="628.8" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="76.9" lengthAdjust="spacingAndGlyphs">Subscription</text>
+<circle cx="53" cy="670" r="7.2" fill="none" stroke="#8a8a8a"/>
+<text x="77" y="674.8" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="39.7" lengthAdjust="spacingAndGlyphs">Profile</text>
+<circle cx="53" cy="808" r="7.2" fill="none" stroke="#8a8a8a"/>
+<text x="77" y="812.8" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="68" lengthAdjust="spacingAndGlyphs">Dark mode</text>
+<circle cx="53" cy="854" r="7.2" fill="none" stroke="#8a8a8a"/>
+<text x="77" y="858.8" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="42.1" lengthAdjust="spacingAndGlyphs">Logout</text>
+<rect x="215" y="569" width="18" height="18" rx="9" fill="#dcdcdc" stroke="#b5b5b5"/>
+<text x="222.3" y="580.9" font-size="10" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">1</text>
+<rect x="25" y="15" width="218" height="76" fill="#fff" stroke="#c9c9c9"/>
+<circle cx="53" cy="56" r="8.1" fill="none" stroke="#8a8a8a"/>
+<text x="81" y="61.3" font-size="33" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="64.8" lengthAdjust="spacingAndGlyphs">Élora</text>
+<text x="81" y="86.2" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="59.3" lengthAdjust="spacingAndGlyphs">Shop Owner</text>
+<rect x="1380" y="842" width="40" height="40" rx="12" fill="#cfcfcf" stroke="#8a8a8a"/>
+<text x="1394.3" y="868.3" font-size="20" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333">☾</text>
+<rect x="1332" y="842" width="40" height="40" rx="12" fill="#cfcfcf" stroke="#8a8a8a"/>
+<text x="1346.8" y="866.6" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">ع</text>
+<a href="shopowner-dashboard.svg"><title>shopowner-dashboard</title><rect x="25" y="97" width="218" height="42" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="shopowner-ai-studio.svg"><title>shopowner-ai-studio</title><rect x="25" y="143" width="218" height="42" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="shopowner-products.svg"><title>shopowner-products</title><rect x="25" y="189" width="218" height="42" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="shopowner-inventory.svg"><title>shopowner-inventory</title><rect x="25" y="235" width="218" height="42" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="shopowner-services.svg"><title>shopowner-services</title><rect x="25" y="281" width="218" height="42" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="shopowner-categories.svg"><title>shopowner-categories</title><rect x="25" y="327" width="218" height="42" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="shopowner-orders.svg"><title>shopowner-orders</title><rect x="25" y="373" width="218" height="42" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="shopowner-messages.svg"><title>shopowner-messages</title><rect x="25" y="419" width="218" height="42" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="shopowner-reviews.svg"><title>shopowner-reviews</title><rect x="25" y="465" width="218" height="42" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="shopowner-analytics.svg"><title>shopowner-analytics</title><rect x="25" y="511" width="218" height="42" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="shopowner-subscription.svg"><title>shopowner-subscription</title><rect x="25" y="603" width="218" height="42" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="shopowner-profile.svg"><title>shopowner-profile</title><rect x="25" y="649" width="218" height="42" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+</g>
+</svg>

@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1444" width="1440" height="1444">
+<title>ÉLORA wireframe - Admin - Help</title>
+<rect width="1440" height="1444" fill="#fff"/>
+<rect width="1440" height="56" fill="#333"/><text x="24" y="35" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#fff">Admin / Help</text><text x="1416" y="35" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#ccc">admin-help  |  1440 px desktop</text>
+<g transform="translate(0 56)">
+<rect x="0" y="0" width="1440" height="1387.5" fill="#fafafa"/>
+<rect x="248" y="0" width="1192" height="1387.5" fill="#fafafa"/>
+<text x="278" y="74.6" font-size="38" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="186.6" lengthAdjust="spacingAndGlyphs">Help Center</text>
+<rect x="1288.2" y="44" width="42" height="42" rx="21" fill="#fff" stroke="#c9c9c9"/>
+<text x="1303.9" y="70.4" font-size="16" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555">A</text>
+<text x="1342.2" y="58.4" font-size="14" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="35" lengthAdjust="spacingAndGlyphs">admin</text>
+<text x="1342.2" y="78.2" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="67.8" lengthAdjust="spacingAndGlyphs">Administrator</text>
+<rect x="278" y="128" width="1132" height="268" rx="18" fill="#fff" stroke="#c9c9c9"/>
+<rect x="814" y="164" width="60" height="60" rx="30" fill="#fff" stroke="#c9c9c9"/>
+<circle cx="844" cy="194" r="9.9" fill="none" stroke="#8a8a8a"/>
+<text x="754.5" y="261.5" font-size="25" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="179" lengthAdjust="spacingAndGlyphs">How can we help?</text>
+<rect x="688.1" y="279.9" width="311.8" height="6.1" rx="3" fill="#d9d9d9"/>
+<rect x="278" y="416" width="1132" height="127.5" fill="#fff" stroke="#c9c9c9"/>
+<rect x="278" y="416" width="271.8" height="127.5" rx="14" fill="#fff" stroke="#9a9a9a"/>
+<rect x="297" y="435" width="42" height="42" rx="10" fill="#fff" stroke="#c9c9c9"/>
+<circle cx="318" cy="456" r="7.2" fill="none" stroke="#8a8a8a"/>
+<text x="297" y="501.4" font-size="13" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="36.1" lengthAdjust="spacingAndGlyphs">Orders</text>
+<text x="297" y="520.6" font-size="9" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="163.5" lengthAdjust="spacingAndGlyphs">Manage order status, tracking and refunds.</text>
+<rect x="564.8" y="416" width="271.8" height="127.5" rx="14" fill="#fff" stroke="#9a9a9a"/>
+<rect x="583.8" y="435" width="42" height="42" rx="10" fill="#fff" stroke="#c9c9c9"/>
+<circle cx="604.8" cy="456" r="7.2" fill="none" stroke="#8a8a8a"/>
+<text x="583.8" y="501.4" font-size="13" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="47.3" lengthAdjust="spacingAndGlyphs">Bookings</text>
+<text x="583.8" y="520.6" font-size="9" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="145.9" lengthAdjust="spacingAndGlyphs">Review and manage service bookings.</text>
+<rect x="851.5" y="416" width="271.8" height="127.5" rx="14" fill="#fff" stroke="#9a9a9a"/>
+<rect x="870.5" y="435" width="42" height="42" rx="10" fill="#fff" stroke="#c9c9c9"/>
+<circle cx="891.5" cy="456" r="7.2" fill="none" stroke="#8a8a8a"/>
+<text x="870.5" y="501.4" font-size="13" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="69.8" lengthAdjust="spacingAndGlyphs">Shop Owners</text>
+<text x="870.5" y="520.6" font-size="9" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="142" lengthAdjust="spacingAndGlyphs">Handle shop owners and verification.</text>
+<rect x="1138.3" y="416" width="271.8" height="127.5" rx="14" fill="#fff" stroke="#9a9a9a"/>
+<rect x="1157.3" y="435" width="42" height="42" rx="10" fill="#fff" stroke="#c9c9c9"/>
+<circle cx="1178.3" cy="456" r="7.2" fill="none" stroke="#8a8a8a"/>
+<text x="1157.3" y="501.4" font-size="13" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="41.4" lengthAdjust="spacingAndGlyphs">Settings</text>
+<text x="1157.3" y="520.6" font-size="9" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="158" lengthAdjust="spacingAndGlyphs">Configure platform and business settings.</text>
+<rect x="278" y="563.5" width="1132" height="794" fill="#fafafa"/>
+<rect x="278" y="563.5" width="792" height="794" rx="15" fill="#fafafa" stroke="#d0d0d0"/>
+<path d="M301 644.5L1047 644.5" stroke="#d0d0d0"/>
+<text x="301" y="603.6" font-size="18" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="201.2" lengthAdjust="spacingAndGlyphs">Frequently Asked Questions</text>
+<rect x="301" y="618.2" width="225.9" height="5.5" rx="3" fill="#d9d9d9"/>
+<rect x="301" y="659.5" width="746" height="48" rx="11" fill="#fff" stroke="#c9c9c9"/>
+<rect x="302" y="660.5" width="744" height="46" rx="10" fill="#cfcfcf" stroke="#8a8a8a"/>
+<text x="317" y="687.2" font-size="11" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="172.6" lengthAdjust="spacingAndGlyphs">How do I update an order status?</text>
+<circle cx="1024.3" cy="683.5" r="6" fill="none" stroke="#8a8a8a"/>
+<rect x="301" y="716.5" width="746" height="48" rx="11" fill="#fff" stroke="#c9c9c9"/>
+<rect x="302" y="717.5" width="744" height="46" rx="10" fill="#cfcfcf" stroke="#8a8a8a"/>
+<text x="317" y="744.2" font-size="11" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="192" lengthAdjust="spacingAndGlyphs">How do I create a booking manually?</text>
+<circle cx="1024.3" cy="740.5" r="6" fill="none" stroke="#8a8a8a"/>
+<rect x="301" y="773.5" width="746" height="48" rx="11" fill="#fff" stroke="#c9c9c9"/>
+<rect x="302" y="774.5" width="744" height="46" rx="10" fill="#cfcfcf" stroke="#8a8a8a"/>
+<text x="317" y="801.2" font-size="11" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="166.5" lengthAdjust="spacingAndGlyphs">How do I verify a new provider?</text>
+<circle cx="1024.3" cy="797.5" r="6" fill="none" stroke="#8a8a8a"/>
+<rect x="301" y="830.5" width="746" height="48" rx="11" fill="#fff" stroke="#c9c9c9"/>
+<rect x="302" y="831.5" width="744" height="46" rx="10" fill="#cfcfcf" stroke="#8a8a8a"/>
+<text x="317" y="858.2" font-size="11" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="152.8" lengthAdjust="spacingAndGlyphs">How do I add a new product?</text>
+<circle cx="1024.3" cy="854.5" r="6" fill="none" stroke="#8a8a8a"/>
+<rect x="301" y="887.5" width="746" height="48" rx="11" fill="#fff" stroke="#c9c9c9"/>
+<rect x="302" y="888.5" width="744" height="46" rx="10" fill="#cfcfcf" stroke="#8a8a8a"/>
+<text x="317" y="915.2" font-size="11" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="195.1" lengthAdjust="spacingAndGlyphs">How do I manage service availability?</text>
+<circle cx="1024.3" cy="911.5" r="6" fill="none" stroke="#8a8a8a"/>
+<rect x="301" y="944.5" width="746" height="48" rx="11" fill="#fff" stroke="#c9c9c9"/>
+<rect x="302" y="945.5" width="744" height="46" rx="10" fill="#cfcfcf" stroke="#8a8a8a"/>
+<text x="317" y="972.2" font-size="11" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="223.2" lengthAdjust="spacingAndGlyphs">Where can I review payments and refunds?</text>
+<circle cx="1024.3" cy="968.5" r="6" fill="none" stroke="#8a8a8a"/>
+<rect x="301" y="1001.5" width="746" height="48" rx="11" fill="#fff" stroke="#c9c9c9"/>
+<rect x="302" y="1002.5" width="744" height="46" rx="10" fill="#cfcfcf" stroke="#8a8a8a"/>
+<text x="317" y="1029.2" font-size="11" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="150.8" lengthAdjust="spacingAndGlyphs">How do I send a notification?</text>
+<circle cx="1024.3" cy="1025.5" r="6" fill="none" stroke="#8a8a8a"/>
+<rect x="301" y="1058.5" width="746" height="48" rx="11" fill="#fff" stroke="#c9c9c9"/>
+<rect x="302" y="1059.5" width="744" height="46" rx="10" fill="#cfcfcf" stroke="#8a8a8a"/>
+<text x="317" y="1086.2" font-size="11" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="190.8" lengthAdjust="spacingAndGlyphs">How do I update homepage content?</text>
+<circle cx="1024.3" cy="1082.5" r="6" fill="none" stroke="#8a8a8a"/>
+<rect x="301" y="1115.5" width="746" height="48" rx="11" fill="#fff" stroke="#c9c9c9"/>
+<rect x="302" y="1116.5" width="744" height="46" rx="10" fill="#cfcfcf" stroke="#8a8a8a"/>
+<text x="317" y="1143.2" font-size="11" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="164.9" lengthAdjust="spacingAndGlyphs">How do I change platform fees?</text>
+<circle cx="1024.3" cy="1139.5" r="6" fill="none" stroke="#8a8a8a"/>
+<rect x="301" y="1172.5" width="746" height="48" rx="11" fill="#fff" stroke="#c9c9c9"/>
+<rect x="302" y="1173.5" width="744" height="46" rx="10" fill="#cfcfcf" stroke="#8a8a8a"/>
+<text x="317" y="1200.2" font-size="11" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="162.1" lengthAdjust="spacingAndGlyphs">How do I create an admin role?</text>
+<circle cx="1024.3" cy="1196.5" r="6" fill="none" stroke="#8a8a8a"/>
+<rect x="301" y="1229.5" width="746" height="48" rx="11" fill="#fff" stroke="#c9c9c9"/>
+<rect x="302" y="1230.5" width="744" height="46" rx="10" fill="#cfcfcf" stroke="#8a8a8a"/>
+<text x="317" y="1257.2" font-size="11" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="205.6" lengthAdjust="spacingAndGlyphs">Where can I see platform performance?</text>
+<circle cx="1024.3" cy="1253.5" r="6" fill="none" stroke="#8a8a8a"/>
+<rect x="301" y="1286.5" width="746" height="48" rx="11" fill="#fff" stroke="#c9c9c9"/>
+<rect x="302" y="1287.5" width="744" height="46" rx="10" fill="#cfcfcf" stroke="#8a8a8a"/>
+<text x="317" y="1314.2" font-size="11" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="182" lengthAdjust="spacingAndGlyphs">How do I update my admin profile?</text>
+<circle cx="1024.3" cy="1310.5" r="6" fill="none" stroke="#8a8a8a"/>
+<rect x="1090" y="563.5" width="320" height="238" rx="15" fill="#fff" stroke="#c9c9c9"/>
+<rect x="1221" y="586.5" width="58" height="58" rx="29" fill="#fff" stroke="#c9c9c9"/>
+<circle cx="1250" cy="615.5" r="9" fill="none" stroke="#8a8a8a"/>
+<text x="1190.8" y="674.8" font-size="17" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="118.5" lengthAdjust="spacingAndGlyphs">Need More Help?</text>
+<rect x="1118.7" y="691.2" width="262.6" height="5.5" rx="3" fill="#d9d9d9"/>
+<text x="1228.9" y="713.4" font-size="10" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="42.2" lengthAdjust="spacingAndGlyphs">you need.</text>
+<rect x="1113" y="735.5" width="274" height="43" rx="9" fill="#cfcfcf" stroke="#8a8a8a"/>
+<circle cx="1202.4" cy="757.2" r="6" fill="none" stroke="#8a8a8a"/>
+<text x="1213.1" y="761.5" font-size="13.3" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="91.2" lengthAdjust="spacingAndGlyphs">Contact Support</text>
+<rect x="1090" y="821.5" width="320" height="224" rx="15" fill="#fff" stroke="#c9c9c9"/>
+<path d="M1113 874.5L1387 874.5" stroke="#d0d0d0"/>
+<text x="1113" y="857.8" font-size="14" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="110.6" lengthAdjust="spacingAndGlyphs">System Information</text>
+<path d="M1113 915.5L1387 915.5" stroke="#d0d0d0"/>
+<text x="1113" y="900.1" font-size="9" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="31.1" lengthAdjust="spacingAndGlyphs">Platform</text>
+<text x="1345.1" y="900.1" font-size="9" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="41.9" lengthAdjust="spacingAndGlyphs">Event Box</text>
+<path d="M1113 951.5L1387 951.5" stroke="#d0d0d0"/>
+<text x="1113" y="936.1" font-size="9" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="56.4" lengthAdjust="spacingAndGlyphs">Admin Version</text>
+<text x="1373.6" y="936.1" font-size="9" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="13.4" lengthAdjust="spacingAndGlyphs">1.0</text>
+<path d="M1113 987.5L1387 987.5" stroke="#d0d0d0"/>
+<text x="1113" y="972.1" font-size="9" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="47.1" lengthAdjust="spacingAndGlyphs">Environment</text>
+<text x="1362.5" y="972.1" font-size="9" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="24.5" lengthAdjust="spacingAndGlyphs">Demo</text>
+<text x="1113" y="1008.1" font-size="9" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="29.2" lengthAdjust="spacingAndGlyphs">Storage</text>
+<text x="1332.2" y="1008.1" font-size="9" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="54.8" lengthAdjust="spacingAndGlyphs">LocalStorage</text>
+<rect x="1234.2" y="44" width="42" height="42" rx="12" fill="#fff" stroke="#9a9a9a"/>
+<circle cx="1255.2" cy="65" r="7.2" fill="none" stroke="#8a8a8a"/>
+<rect x="544" y="311" width="600" height="49" rx="14" fill="#fff" stroke="#9a9a9a"/>
+<text x="588" y="340.2" font-size="13.3333" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#8a8a8a">Search help topics...</text>
+<circle cx="567" cy="335.5" r="7.2" fill="none" stroke="#8a8a8a"/>
+<rect x="1260.2" y="38" width="22" height="22" rx="11" fill="#dcdcdc" stroke="#b5b5b5"/>
+<text x="1268.5" y="52.2" font-size="11" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">1</text>
+<rect x="14" y="14" width="220" height="872" rx="22" fill="#fff" stroke="#c9c9c9"/>
+<text x="41" y="79.7" font-size="58" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="139.9" lengthAdjust="spacingAndGlyphs">Élora</text>
+<text x="41" y="106.1" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="69.3" lengthAdjust="spacingAndGlyphs">Admin Panel</text>
+<circle cx="53" cy="141.2" r="5.9" fill="none" stroke="#8a8a8a"/>
+<text x="73" y="144.6" font-size="13" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="59.8" lengthAdjust="spacingAndGlyphs">Dashboard</text>
+<circle cx="53" cy="182.9" r="5.9" fill="none" stroke="#8a8a8a"/>
+<text x="73" y="186.4" font-size="13" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="57.7" lengthAdjust="spacingAndGlyphs">Customers</text>
+<circle cx="53" cy="224.7" r="5.9" fill="none" stroke="#8a8a8a"/>
+<text x="73" y="228.1" font-size="13" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="74.9" lengthAdjust="spacingAndGlyphs">Shop Owners</text>
+<circle cx="53" cy="266.4" r="5.9" fill="none" stroke="#8a8a8a"/>
+<text x="73" y="269.9" font-size="13" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="47" lengthAdjust="spacingAndGlyphs">Products</text>
+<circle cx="53" cy="308.2" r="5.9" fill="none" stroke="#8a8a8a"/>
+<text x="73" y="311.6" font-size="13" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="59.3" lengthAdjust="spacingAndGlyphs">Categories</text>
+<circle cx="53" cy="349.9" r="5.9" fill="none" stroke="#8a8a8a"/>
+<text x="73" y="353.4" font-size="13" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="45.9" lengthAdjust="spacingAndGlyphs">Services</text>
+<circle cx="53" cy="391.7" r="5.9" fill="none" stroke="#8a8a8a"/>
+<text x="73" y="395.1" font-size="13" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="38.5" lengthAdjust="spacingAndGlyphs">Orders</text>
+<circle cx="53" cy="433.4" r="5.9" fill="none" stroke="#8a8a8a"/>
+<text x="73" y="436.9" font-size="13" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="50" lengthAdjust="spacingAndGlyphs">Bookings</text>
+<circle cx="53" cy="475.2" r="5.9" fill="none" stroke="#8a8a8a"/>
+<text x="73" y="478.7" font-size="13" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="50.7" lengthAdjust="spacingAndGlyphs">Payments</text>
+<circle cx="53" cy="517" r="5.9" fill="none" stroke="#8a8a8a"/>
+<text x="73" y="520.4" font-size="13" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="48.3" lengthAdjust="spacingAndGlyphs">Analytics</text>
+<circle cx="53" cy="558.7" r="5.9" fill="none" stroke="#8a8a8a"/>
+<text x="73" y="562.2" font-size="13" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="73.7" lengthAdjust="spacingAndGlyphs">Subscriptions</text>
+<circle cx="53" cy="600.5" r="5.9" fill="none" stroke="#8a8a8a"/>
+<text x="73" y="603.9" font-size="13" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="35" lengthAdjust="spacingAndGlyphs">Profile</text>
+<circle cx="53" cy="642.2" r="5.9" fill="none" stroke="#8a8a8a"/>
+<text x="73" y="645.7" font-size="13" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="42.9" lengthAdjust="spacingAndGlyphs">Settings</text>
+<circle cx="53" cy="684" r="5.9" fill="none" stroke="#8a8a8a"/>
+<text x="73" y="687.4" font-size="13" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="43.5" lengthAdjust="spacingAndGlyphs">Reviews</text>
+<circle cx="53" cy="725.7" r="5.9" fill="none" stroke="#8a8a8a"/>
+<text x="73" y="729.2" font-size="13" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="52.5" lengthAdjust="spacingAndGlyphs">Feedback</text>
+<circle cx="53" cy="767.5" r="5.9" fill="none" stroke="#8a8a8a"/>
+<text x="73" y="770.9" font-size="13" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="104.6" lengthAdjust="spacingAndGlyphs">Event Coordinators</text>
+<circle cx="53" cy="809.2" r="5.9" fill="none" stroke="#8a8a8a"/>
+<text x="73" y="812.7" font-size="13" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="53.3" lengthAdjust="spacingAndGlyphs">Messages</text>
+<rect x="31" y="839" width="186" height="34" rx="10" fill="#cfcfcf" stroke="#8a8a8a"/>
+<circle cx="98.3" cy="855.7" r="5.9" fill="none" stroke="#8a8a8a"/>
+<text x="118.7" y="860.1" font-size="13" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="37.4" lengthAdjust="spacingAndGlyphs">Logout</text>
+<rect x="1376" y="836" width="46" height="46" rx="23" fill="#cfcfcf" stroke="#8a8a8a"/>
+<text x="1393.3" y="865.3" font-size="20" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333">☾</text>
+<rect x="1376" y="780" width="46" height="46" rx="23" fill="#cfcfcf" stroke="#8a8a8a"/>
+<text x="1393.8" y="807.6" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">ع</text>
+<a href="admin-orders.svg"><title>admin-orders</title><rect x="278" y="416" width="271.8" height="127.5" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="admin-bookings.svg"><title>admin-bookings</title><rect x="564.8" y="416" width="271.8" height="127.5" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="admin-providers.svg"><title>admin-providers</title><rect x="851.5" y="416" width="271.8" height="127.5" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="admin-settings.svg"><title>admin-settings</title><rect x="1138.3" y="416" width="271.8" height="127.5" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="admin-notifications.svg"><title>admin-notifications</title><rect x="1234.2" y="44" width="42" height="42" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="admin-dashboard.svg"><title>admin-dashboard</title><rect x="31" y="121.4" width="186" height="39.6" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="admin-customers.svg"><title>admin-customers</title><rect x="31" y="163.1" width="186" height="39.6" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="admin-providers.svg"><title>admin-providers</title><rect x="31" y="204.9" width="186" height="39.6" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="admin-products.svg"><title>admin-products</title><rect x="31" y="246.6" width="186" height="39.6" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="admin-categories.svg"><title>admin-categories</title><rect x="31" y="288.4" width="186" height="39.6" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="admin-services.svg"><title>admin-services</title><rect x="31" y="330.1" width="186" height="39.6" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="admin-orders.svg"><title>admin-orders</title><rect x="31" y="371.9" width="186" height="39.6" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="admin-bookings.svg"><title>admin-bookings</title><rect x="31" y="413.6" width="186" height="39.6" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="admin-payments.svg"><title>admin-payments</title><rect x="31" y="455.4" width="186" height="39.6" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="admin-analytics.svg"><title>admin-analytics</title><rect x="31" y="497.2" width="186" height="39.6" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="admin-subscriptions.svg"><title>admin-subscriptions</title><rect x="31" y="538.9" width="186" height="39.6" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="admin-profile.svg"><title>admin-profile</title><rect x="31" y="580.7" width="186" height="39.6" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="admin-settings.svg"><title>admin-settings</title><rect x="31" y="622.4" width="186" height="39.6" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="admin-reviews.svg"><title>admin-reviews</title><rect x="31" y="664.2" width="186" height="39.6" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="admin-feedback.svg"><title>admin-feedback</title><rect x="31" y="705.9" width="186" height="39.6" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="admin-coordinators.svg"><title>admin-coordinators</title><rect x="31" y="747.7" width="186" height="39.6" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="admin-messages.svg"><title>admin-messages</title><rect x="31" y="789.4" width="186" height="39.6" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+</g>
+</svg>

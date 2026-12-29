@@ -409,3 +409,81 @@ Final build of that update, real model: 597 of 599 questions as run. One of the 
 ### "Where is my order?" (same day)
 
 55. **The orders answer was hard to read**: three orders in run-on lines, two sets of buttons for the same orders, the buttons in the opposite order to the list, and the date turned round in Arabic. Each order is now a short numbered block, newest first, with one button per order ("تفاصيل الطلب 1"). Bookings are written the same way. Status: FIXED & RETESTED in the browser with three sample orders, and with two sample bookings through the API, on a temporary site.
+
+## Update, 27 December 2026: everyday conversation
+
+What changed for the customer:
+
+- Short words ("وين؟", "شو طابخين؟", "اسألني") and ordinary talk ("خطبت اليوم", "سيارتي خربت", "لساتك غبي") get an answer about what was said, not gifts or a help page.
+- 34 situations are understood, each with hand-written answers in Arabic and English. When the talk goes on about the same thing, the wording changes.
+- The model writes what the message says before it names the situation. Its own words are never shown, so it cannot invent a price or a promise. Letting it write the replies was tried first and rejected: the Arabic was wrong or odd.
+
+Bugs found and fixed:
+
+56. **One-word messages** were answered with gifts or an unrelated page.
+57. **"اليوم اخدت درس عن الهدايا" got Help Center text**, and "هل انت ذكي ..." was read as the description of a clever person.
+58. **The first version of this change took over questions and described people** ("can you add a birthday card?", "أبوي مسافر من العصر للجيم"). Talk now has to be the closest meaning, or nothing else could answer.
+59. **When the model was too slow, a request for a gift could get a delivery answer.** It now goes to the gift search, and clear talk is answered from the closest example.
+60. **"هل انت ذكي عم بحكيلك اخذت درس ..." (said again, annoyed) got a cheerful answer**, seen in the browser. It now admits it was not listening and answers the news.
+
+| Test ID | Scenario | Expected Result | Actual Result | Status | Evidence |
+|---|---|---|---|---|---|
+| PC-1 unseen | 40 messages of talk, real model | 9 of 10 fit | 22 on the first run, 36 now | FIXED & RETESTED | personality.cjs chatting |
+| PC-1 second | 40 other messages | 9 of 10 fit | 37 on the first run, 37 now | PASS | personality.cjs chatting:second |
+| PC-2 | 20 requests for a gift or about the shop | Not taken for talk | 18 on the first runs, 20 now | FIXED & RETESTED | personality.cjs chatting |
+| PC-3 | The talk goes on | No sentence twice in a row | 3 different answers | PASS | personality.cjs chatting |
+
+- The fair number for new talk is 37 of 40. The model needs 3 to 7 seconds for a sentence it has not seen, more when the computer is busy.
+- Real model: interview 26 of 26, talk 30 of 30, buttons 62 of 62, fresh 40 of 40 on the final build; the everyday sets, people sets (45 of 60 right, 51 acceptable), chat 60 of 60 and finder 20 of 20 ran just before the fix for bug 59.
+- Known misses: "my sister isn't talking to me" and "بحكي مع أمي عالتلفون" still show gifts.
+- Regression: `ai.cjs` 115 of 115 on the final build. Before the fix for bug 60: Shopping 45 of 45, Gift Styling 38 of 38, Coordinator dashboard 68 of 68, `--fake` 8 of 8, `gemini-tests` 19 of 19, Node 261 of 262 (the old `catalogue-media-http` failure).
+
+### The budget in other words (same day)
+
+61. **"طيب انا الرينج السعر 50" after a list of gifts was answered with the discounts text**, because only "السعر" was recognised. A message that says nothing but an amount to spend is now read as the budget of the last request.
+
+| Test ID | Scenario | Expected Result | Actual Result | Status | Evidence |
+|---|---|---|---|---|---|
+| PM-1 | 19 ways to say a budget, Arabic and English | The same request, within the budget | 19 of 19 | FIXED & RETESTED | personality.cjs budget |
+| PM-2..4 | Discount and delivery questions, a budget alone, a budget inside a request | Each keeps its own answer | 4 of 4 | PASS | personality.cjs budget |
+
+Real model: buttons 62 of 62, finder 20 of 20, `anything` 40 of 40, chatting 13 of 13; `ai.cjs` without the model 115 of 115. Talk gave 29 of 30 twice, with a different miss each time: PT-12 once (it passed on the rerun), then PT-8, whose reply was right but took longer than its 2 seconds.
+
+### The owner's 1000 questions (28 December 2026)
+
+The owner gave 1000 Arabic questions. 300 are single questions about the site; 700 are 32 patterns with a changing occasion, product, city or number. "Teaching" means answers written by hand from what the site really does; the language model itself was not changed.
+
+- `SiteFaq.cs` holds the answers and `SiteFaq.Asked.cs` other wordings of the same questions. `EloraAssistantService.HowTo.cs` answers the patterns from the shop's own products and services.
+- A question is matched by its words first, without the AI, then by its meaning. By meaning it must be clearly nearer than what the assistant already answers, otherwise the older handling goes on and the nearest questions are offered as buttons.
+
+| Test ID | Scenario | Expected Result | Actual Result | Status | Evidence |
+|---|---|---|---|---|---|
+| PQ-1 | The 1000 questions | Its own answer, or for a pattern an answer that is not "not found" | 1000 of 1000 | PASS | questions.cjs asked |
+| PQ-2 | 189 taught rewordings | The answer of the same question | 189 of 189 | PASS | questions.cjs reworded |
+| PQ-3 | 45 new rewordings, never taught, final build | The exact answer | 28 of 45; about 7 more got a correct general answer | KNOWN LIMIT | one-off run |
+
+62. **Matching by meaning first took questions away from the older answers**: "شو أجيب لصاحبي بـ 20 دينار؟" was answered with the delivery fee and "وين صار طلبي" style questions with the text for a waiting order. Found by the everyday sets (56 to 59 of 66 to 68); they are back to 9 of 10 or better. A match by meaning now has to be clearly nearer than the older answers.
+
+- PQ-1 checks the patterns only for a usable answer. Their texts were read in samples, not all 700.
+- Known misses among new rewordings: "بدي أشطب بنت عمي من قائمة المستلمين" shows gifts, "بدي أسكر حسابي للأبد" gets the sign-in help, "المساعد عليه رسوم؟" gets the delivery fee.
+- Regression on the final build: budget 23 of 23, chatting 13 of 13, everyday `lastHeld` and `closing` pass, people `wideHeldOut` 36 of 40, chat 60 of 60 once the site is warm. Just before the last wording was added: buttons 62 of 62, talk 30 of 30, finder 20 of 20, interview 26 of 26, the other everyday sets pass. The people sets lastCheck to `anything` were not run again.
+- After a start the site embeds about 1000 more example sentences, which takes 2 to 4 minutes on this computer; meanwhile described gifts can take over 10 seconds and lose their character (chat 44 and 47 of 60). They were embedded again every 30 minutes; now the fixed sentences are kept until the site stops. That change was made last: chat, reworded and budget ran after it, the 1000 questions just before it. The half-hour itself was not waited for.
+- When the computer is busy the model takes more than 10 seconds and the character is missed: `wideHeldOut` gave 19 of 40 in one such run, and the build before this work also missed the time limit under the same load.
+- `ai.cjs` with the AI switched off: 114 of 115. AI-36 "pay for my order" gets the payment methods; the build before this work fails it too.
+
+### Short messages and held-down letters (29 December 2026)
+
+The customer wrote "هااي" and "اسسمع" and got "I didn't understand". Measured before the change, other one-word messages got random small talk ("مرحباا" was answered as if it were news).
+
+- `EloraAssistantService.Short.cs` reads a word with held-down letters as the usual word, and answers greetings, "listen", "I have a question", "wait" and "are you there?" without the AI.
+- One unknown word is no longer answered with guessed small talk. The "I didn't understand" reply is now one sentence with fewer buttons.
+- `ai.cjs` also found that the 1000-question answers had taken over cancelling a booking, damaged orders, returns and joining (109 of 115). The older, fuller answers are back.
+
+| Test ID | Scenario | Expected Result | Actual Result | Status | Evidence |
+|---|---|---|---|---|---|
+| PE-short | Greetings, calls and stretched words, with "بدي وردد" | The fitting reply | 33 of 33 | PASS | personality.cjs everyday:short |
+| PI-5..7 | "محتارة بدي اشتري لماما هديه", then an answer, a budget or "ما بعرف" | Asks what she likes first, keeps the budget, then shows gifts; a taste already said is not asked again | All pass | PASS | personality.cjs interview |
+| AI-24, 40, 41, 42 | Cancel, damaged, return, join | The full answer with the policy | All pass; `ai.cjs` 114 of 115 with the AI off (AI-36 as before) | PASS | ai.cjs |
+
+- Regression on this build: interview 35 of 35, budget 23 of 23, chatting 13 of 13, buttons 62 of 62, talk 30 of 30, finder 20 of 20, chat 60 of 60, the 1000 questions 1000 of 1000, everyday sets all above their limit (lowest: `lastHeld` 63 of 68). The 189 rewordings passed on the build just before the "محتارة" change.
+- Known miss: "قادر تفهم كلامي؟" gets the support contact.

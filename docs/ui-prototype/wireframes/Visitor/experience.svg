@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 956" width="1440" height="956">
+<title>ÉLORA wireframe - Visitor - Experience</title>
+<rect width="1440" height="956" fill="#fff"/>
+<rect width="1440" height="56" fill="#333"/><text x="24" y="35" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#fff">Visitor / Experience</text><text x="1416" y="35" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#ccc">experience  |  1440 px desktop</text>
+<g transform="translate(0 56)">
+<rect x="0" y="0" width="1440" height="900" fill="#e4e4e4"/>
+<rect x="0" y="0" width="1440" height="900" fill="#efefef" stroke="#bdbdbd"/><path d="M0 0L1440 900M1440 0L0 900" stroke="#cfcfcf"/>
+<rect x="51.8" y="23.4" width="170.8" height="50.7" rx="25.4" fill="#fff" stroke="#9a9a9a"/>
+<text x="69.5" y="60.8" font-size="36.8" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333">∞</text>
+<text x="105.9" y="56.8" font-size="23.8" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="99.2" lengthAdjust="spacingAndGlyphs">ELORA</text>
+<rect x="1225.8" y="26.7" width="162.4" height="44" rx="22" fill="#cfcfcf" stroke="#8a8a8a"/>
+<text x="1243.3" y="53" font-size="14.4" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="108.4" lengthAdjust="spacingAndGlyphs">Skip Experience</text>
+<text x="1358.1" y="53" font-size="14.4" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333">↓</text>
+<text x="635.6" y="752.8" font-size="14" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="168.7" lengthAdjust="spacingAndGlyphs">01 / THE BOUTIQUE</text>
+<text x="531.6" y="809.1" font-size="44.1" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="376.8" lengthAdjust="spacingAndGlyphs">Welcome to ELORA</text>
+<rect x="700.2" y="831.2" width="39.6" height="39.6" rx="19.8" fill="#fff" stroke="#c9c9c9"/>
+<a href="customer-home.svg"><title>customer-home</title><rect x="51.8" y="23.4" width="170.8" height="50.7" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-home.svg"><title>customer-home</title><rect x="1225.8" y="26.7" width="162.4" height="44" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+</g>
+</svg>

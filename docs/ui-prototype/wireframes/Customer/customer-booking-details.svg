@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1044" width="1440" height="1044">
+<title>ÉLORA wireframe - Customer - Booking details</title>
+<rect width="1440" height="1044" fill="#fff"/>
+<rect width="1440" height="56" fill="#333"/><text x="24" y="35" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#fff">Customer / Booking details</text><text x="1416" y="35" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#ccc">customer-booking-details  |  1440 px desktop</text>
+<g transform="translate(0 56)">
+<rect x="0" y="12" width="1440" height="975.7" fill="#fafafa"/>
+<text x="52" y="135.9" font-size="16" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="95" lengthAdjust="spacingAndGlyphs">My Bookings</text>
+<text x="52" y="192.6" font-size="34" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="242.2" lengthAdjust="spacingAndGlyphs">Booking Details</text>
+<rect x="310.2" y="168.4" width="110.9" height="36" rx="18" fill="#fff" stroke="#c9c9c9"/>
+<circle cx="332.2" cy="186.4" r="6.8" fill="none" stroke="#8a8a8a"/>
+<text x="347.8" y="191.6" font-size="15.2" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="58.9" lengthAdjust="spacingAndGlyphs">Pending</text>
+<rect x="52" y="237.8" width="539.5" height="596.9" rx="16" fill="#fff" stroke="#c9c9c9"/>
+<text x="89" y="286.9" font-size="12.2" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="49.3" lengthAdjust="spacingAndGlyphs">EVENT</text>
+<text x="89" y="337.6" font-size="34.6" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="235.3" lengthAdjust="spacingAndGlyphs">Birthday Setup</text>
+<path d="M89 367.3L554.5 367.3" stroke="#d0d0d0"/>
+<circle cx="101" cy="406.3" r="7.2" fill="none" stroke="#8a8a8a"/>
+<text x="125" y="412.2" font-size="16" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="35.4" lengthAdjust="spacingAndGlyphs">Date</text>
+<text x="308.9" y="410.7" font-size="17.3" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="196.2" lengthAdjust="spacingAndGlyphs">Tuesday, 05 January 2027</text>
+<circle cx="101" cy="455.3" r="7.2" fill="none" stroke="#8a8a8a"/>
+<text x="125" y="461.3" font-size="16" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="37" lengthAdjust="spacingAndGlyphs">Time</text>
+<text x="308.9" y="459.7" font-size="17.3" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="63.1" lengthAdjust="spacingAndGlyphs">1:00 pm</text>
+<circle cx="101" cy="504.4" r="7.2" fill="none" stroke="#8a8a8a"/>
+<text x="125" y="510.3" font-size="16" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="53.4" lengthAdjust="spacingAndGlyphs">Guests</text>
+<text x="308.9" y="508.8" font-size="17.3" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="103.1" lengthAdjust="spacingAndGlyphs">Not recorded</text>
+<circle cx="101" cy="553.4" r="7.2" fill="none" stroke="#8a8a8a"/>
+<text x="125" y="559.4" font-size="16" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="64.8" lengthAdjust="spacingAndGlyphs">Duration</text>
+<text x="308.9" y="557.8" font-size="17.3" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="54.5" lengthAdjust="spacingAndGlyphs">Not set</text>
+<circle cx="101" cy="602.5" r="7.2" fill="none" stroke="#8a8a8a"/>
+<text x="125" y="608.4" font-size="16" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="65.4" lengthAdjust="spacingAndGlyphs">Location</text>
+<text x="308.9" y="606.8" font-size="17.3" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="102.3" lengthAdjust="spacingAndGlyphs">Not provided</text>
+<circle cx="101" cy="651.5" r="7.2" fill="none" stroke="#8a8a8a"/>
+<text x="125" y="657.5" font-size="16" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="90.8" lengthAdjust="spacingAndGlyphs">Coordinator</text>
+<text x="308.9" y="655.9" font-size="17.3" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="103.4" lengthAdjust="spacingAndGlyphs">Demo Events</text>
+<circle cx="101" cy="700.6" r="7.2" fill="none" stroke="#8a8a8a"/>
+<text x="125" y="706.5" font-size="16" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="102.9" lengthAdjust="spacingAndGlyphs">Starting price</text>
+<text x="308.9" y="704.9" font-size="17.3" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="102.6" lengthAdjust="spacingAndGlyphs">Not specified</text>
+<circle cx="101" cy="749.6" r="7.2" fill="none" stroke="#8a8a8a"/>
+<text x="125" y="755.5" font-size="16" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="97.5" lengthAdjust="spacingAndGlyphs">Agreed price</text>
+<text x="308.9" y="754" font-size="17.3" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="180.4" lengthAdjust="spacingAndGlyphs">Price to be agreed with</text>
+<text x="308.9" y="779" font-size="17.3" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="94" lengthAdjust="spacingAndGlyphs">coordinator</text>
+<rect x="611.5" y="237.8" width="776.4" height="596.9" rx="16" fill="#fff" stroke="#c9c9c9"/>
+<text x="648.5" y="306.5" font-size="34.6" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="165.9" lengthAdjust="spacingAndGlyphs">Price offer</text>
+<text x="648.5" y="352.2" font-size="16" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="121" lengthAdjust="spacingAndGlyphs">No current offer.</text>
+<circle cx="60" cy="873.2" r="7.2" fill="none" stroke="#8a8a8a"/>
+<text x="78" y="878.6" font-size="16" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="121.2" lengthAdjust="spacingAndGlyphs">Request history</text>
+<rect x="52" y="919.7" width="171.1" height="40" rx="10" fill="#fff" stroke="#9a9a9a"/>
+<text x="67" y="944.5" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="141.1" lengthAdjust="spacingAndGlyphs">Message Coordinator</text>
+<rect x="231.1" y="919.7" width="287" height="40" rx="10" fill="#fff" stroke="#9a9a9a"/>
+<text x="246.1" y="944.5" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="257" lengthAdjust="spacingAndGlyphs">Choose another date &amp; resend request</text>
+<rect x="526.1" y="919.7" width="132.1" height="40" rx="10" fill="#fff" stroke="#9a9a9a"/>
+<text x="541.1" y="944.5" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="102.1" lengthAdjust="spacingAndGlyphs">Cancel booking</text>
+<rect x="36" y="12" width="1368" height="60" rx="30" fill="#fafafa" stroke="#d0d0d0"/>
+<text x="68.7" y="56.4" font-size="42" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="82.5" lengthAdjust="spacingAndGlyphs">Élora</text>
+<text x="407" y="47.4" font-size="16" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="45.3" lengthAdjust="spacingAndGlyphs">Home</text>
+<text x="788.4" y="47.4" font-size="16" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="100.4" lengthAdjust="spacingAndGlyphs">How It Works</text>
+<text x="914.8" y="47.4" font-size="16" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="70.6" lengthAdjust="spacingAndGlyphs">About Us</text>
+<circle cx="1255.3" cy="42" r="8.1" fill="none" stroke="#8a8a8a"/>
+<circle cx="1303.3" cy="42" r="8.1" fill="none" stroke="#8a8a8a"/>
+<text x="478.2" y="47.4" font-size="16" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="39.3" lengthAdjust="spacingAndGlyphs">Shop</text>
+<circle cx="531" cy="42" r="5" fill="none" stroke="#8a8a8a"/>
+<text x="562.5" y="47.4" font-size="16" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="181" lengthAdjust="spacingAndGlyphs">Services &amp; Experiences</text>
+<circle cx="756.9" cy="42" r="5" fill="none" stroke="#8a8a8a"/>
+<rect x="1307.3" y="18" width="20" height="20" rx="10" fill="#dcdcdc" stroke="#b5b5b5"/>
+<text x="1314.3" y="33.7" font-size="11" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">1</text>
+<circle cx="1351.3" cy="42" r="9.5" fill="none" stroke="#8a8a8a"/>
+<rect x="1376" y="724" width="46" height="46" rx="23" fill="#cfcfcf" stroke="#8a8a8a"/>
+<circle cx="1399" cy="747" r="9.7" fill="none" stroke="#8a8a8a"/>
+<rect x="1376" y="836" width="46" height="46" rx="23" fill="#fff" stroke="#9a9a9a"/>
+<text x="1393.3" y="865.8" font-size="20" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333">☾</text>
+<rect x="1376" y="780" width="46" height="46" rx="23" fill="#fff" stroke="#9a9a9a"/>
+<text x="1393.8" y="807.6" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">ع</text>
+<a href="customer-bookings.svg"><title>customer-bookings</title><rect x="52" y="120" width="95" height="21" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-coordinator-messages.svg"><title>customer-coordinator-messages</title><rect x="52" y="919.7" width="171.1" height="40" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-coordinator-details.svg"><title>customer-coordinator-details</title><rect x="231.1" y="919.7" width="287" height="40" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-home.svg"><title>customer-home</title><rect x="68.7" y="20.1" width="88.5" height="43.8" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-home.svg"><title>customer-home</title><rect x="405" y="14" width="49.3" height="56" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-how-it-works.svg"><title>customer-how-it-works</title><rect x="786.4" y="14" width="104.4" height="56" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-about.svg"><title>customer-about</title><rect x="912.8" y="14" width="74.6" height="56" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-categories.svg"><title>customer-categories</title><rect x="476.2" y="14" width="62.3" height="56" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-services.svg"><title>customer-services</title><rect x="560.5" y="14" width="204" height="56" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+</g>
+</svg>

@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 942" width="1440" height="942">
+<title>ÉLORA wireframe - Admin - Reviews</title>
+<rect width="1440" height="942" fill="#fff"/>
+<rect width="1440" height="56" fill="#333"/><text x="24" y="35" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#fff">Admin / Reviews</text><text x="1416" y="35" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#ccc">admin-reviews  |  1440 px desktop</text>
+<g transform="translate(0 56)">
+<rect x="8" y="8" width="1424" height="610.6" fill="#fafafa"/>
+<rect x="256" y="8" width="1176" height="610.6" fill="#fafafa"/>
+<text x="286" y="97.4" font-size="38" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="293.8" lengthAdjust="spacingAndGlyphs">Review Moderation</text>
+<rect x="1280.2" y="64.3" width="42" height="42" rx="21" fill="#fff" stroke="#c9c9c9"/>
+<text x="1295.9" y="90.7" font-size="16" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555">A</text>
+<text x="1334.2" y="78.7" font-size="14" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="35" lengthAdjust="spacingAndGlyphs">admin</text>
+<text x="1334.2" y="98.5" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="67.8" lengthAdjust="spacingAndGlyphs">Administrator</text>
+<rect x="286" y="160.6" width="1116" height="428" fill="#fff" stroke="#c9c9c9"/>
+<rect x="286" y="160.6" width="361.3" height="117" rx="16" fill="#fff" stroke="#c9c9c9"/>
+<rect x="307" y="195.1" width="48" height="48" rx="24" fill="#fff" stroke="#c9c9c9"/>
+<text x="320.3" y="227.8" font-size="25.6" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555">◷</text>
+<text x="373" y="198.5" font-size="16" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="118.6" lengthAdjust="spacingAndGlyphs">Pending approval</text>
+<text x="373" y="243.6" font-size="38.4" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555">0</text>
+<rect x="663.3" y="160.6" width="361.3" height="117" rx="16" fill="#fff" stroke="#c9c9c9"/>
+<rect x="684.3" y="195.1" width="48" height="48" rx="24" fill="#fff" stroke="#c9c9c9"/>
+<text x="698.7" y="228.3" font-size="25.6" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555">✓</text>
+<text x="750.3" y="198.5" font-size="16" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="66" lengthAdjust="spacingAndGlyphs">Published</text>
+<text x="750.3" y="243.6" font-size="38.4" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555">0</text>
+<rect x="1040.7" y="160.6" width="361.3" height="117" rx="16" fill="#fff" stroke="#c9c9c9"/>
+<rect x="1061.7" y="195.1" width="48" height="48" rx="24" fill="#fff" stroke="#c9c9c9"/>
+<text x="1078" y="227.8" font-size="25.6" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555">×</text>
+<text x="1127.7" y="198.5" font-size="16" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="58.3" lengthAdjust="spacingAndGlyphs">Rejected</text>
+<text x="1127.7" y="243.6" font-size="38.4" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555">0</text>
+<rect x="286" y="301.6" width="1116" height="287" rx="18" fill="#fff" stroke="#c9c9c9"/>
+<text x="315" y="361" font-size="32" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="175.6" lengthAdjust="spacingAndGlyphs">Review queue</text>
+<rect x="315" y="388.6" width="837.2" height="47" rx="14" fill="#fff" stroke="#9a9a9a"/>
+<text x="327" y="417.7" font-size="16" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#8a8a8a">Search customer, service or booking reference…</text>
+<text x="1166.2" y="417.5" font-size="16" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="39" lengthAdjust="spacingAndGlyphs">Status</text>
+<rect x="1210" y="387.6" width="163" height="49" rx="14" fill="#fff" stroke="#9a9a9a"/>
+<text x="1222" y="417.7" font-size="16" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#8a8a8a">Pending approval</text>
+<path d="M1355 410.1l4 4 4-4" fill="none" stroke="#777"/>
+<text x="750.5" y="513.5" font-size="16" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="187" lengthAdjust="spacingAndGlyphs">No reviews match this view.</text>
+<rect x="1224.2" y="63.3" width="44" height="44" rx="12" fill="#fff" stroke="#9a9a9a"/>
+<circle cx="1246.2" cy="85.3" r="7.2" fill="none" stroke="#8a8a8a"/>
+<rect x="1252.2" y="57.3" width="22" height="22" rx="11" fill="#dcdcdc" stroke="#b5b5b5"/>
+<text x="1260.5" y="71.5" font-size="11" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">1</text>
+<rect x="14" y="14" width="220" height="872" rx="22" fill="#fff" stroke="#c9c9c9"/>
+<text x="41" y="79.7" font-size="58" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="139.9" lengthAdjust="spacingAndGlyphs">Élora</text>
+<text x="41" y="106.1" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="69.3" lengthAdjust="spacingAndGlyphs">Admin Panel</text>
+<circle cx="53" cy="141.2" r="5.9" fill="none" stroke="#8a8a8a"/>
+<text x="73" y="144.6" font-size="13" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="59.8" lengthAdjust="spacingAndGlyphs">Dashboard</text>
+<circle cx="53" cy="182.9" r="5.9" fill="none" stroke="#8a8a8a"/>
+<text x="73" y="186.4" font-size="13" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="57.7" lengthAdjust="spacingAndGlyphs">Customers</text>
+<circle cx="53" cy="224.7" r="5.9" fill="none" stroke="#8a8a8a"/>
+<text x="73" y="228.1" font-size="13" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="74.9" lengthAdjust="spacingAndGlyphs">Shop Owners</text>
+<circle cx="53" cy="266.4" r="5.9" fill="none" stroke="#8a8a8a"/>
+<text x="73" y="269.9" font-size="13" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="47" lengthAdjust="spacingAndGlyphs">Products</text>
+<circle cx="53" cy="308.2" r="5.9" fill="none" stroke="#8a8a8a"/>
+<text x="73" y="311.6" font-size="13" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="59.3" lengthAdjust="spacingAndGlyphs">Categories</text>
+<circle cx="53" cy="349.9" r="5.9" fill="none" stroke="#8a8a8a"/>
+<text x="73" y="353.4" font-size="13" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="45.9" lengthAdjust="spacingAndGlyphs">Services</text>
+<circle cx="53" cy="391.7" r="5.9" fill="none" stroke="#8a8a8a"/>
+<text x="73" y="395.1" font-size="13" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="38.5" lengthAdjust="spacingAndGlyphs">Orders</text>
+<circle cx="53" cy="433.4" r="5.9" fill="none" stroke="#8a8a8a"/>
+<text x="73" y="436.9" font-size="13" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="50" lengthAdjust="spacingAndGlyphs">Bookings</text>
+<circle cx="53" cy="475.2" r="5.9" fill="none" stroke="#8a8a8a"/>
+<text x="73" y="478.7" font-size="13" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="50.7" lengthAdjust="spacingAndGlyphs">Payments</text>
+<circle cx="53" cy="517" r="5.9" fill="none" stroke="#8a8a8a"/>
+<text x="73" y="520.4" font-size="13" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="48.3" lengthAdjust="spacingAndGlyphs">Analytics</text>
+<circle cx="53" cy="558.7" r="5.9" fill="none" stroke="#8a8a8a"/>
+<text x="73" y="562.2" font-size="13" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="73.7" lengthAdjust="spacingAndGlyphs">Subscriptions</text>
+<circle cx="53" cy="600.5" r="5.9" fill="none" stroke="#8a8a8a"/>
+<text x="73" y="603.9" font-size="13" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="35" lengthAdjust="spacingAndGlyphs">Profile</text>
+<circle cx="53" cy="642.2" r="5.9" fill="none" stroke="#8a8a8a"/>
+<text x="73" y="645.7" font-size="13" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="42.9" lengthAdjust="spacingAndGlyphs">Settings</text>
+<rect x="31" y="664.2" width="186" height="39.6" rx="12" fill="#fff" stroke="#9a9a9a"/>
+<circle cx="53" cy="684" r="5.9" fill="none" stroke="#8a8a8a"/>
+<text x="73" y="687.4" font-size="13" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="43.5" lengthAdjust="spacingAndGlyphs">Reviews</text>
+<circle cx="53" cy="725.7" r="5.9" fill="none" stroke="#8a8a8a"/>
+<text x="73" y="729.2" font-size="13" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="52.5" lengthAdjust="spacingAndGlyphs">Feedback</text>
+<circle cx="53" cy="767.5" r="5.9" fill="none" stroke="#8a8a8a"/>
+<text x="73" y="770.9" font-size="13" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="104.6" lengthAdjust="spacingAndGlyphs">Event Coordinators</text>
+<circle cx="53" cy="809.2" r="5.9" fill="none" stroke="#8a8a8a"/>
+<text x="73" y="812.7" font-size="13" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="53.3" lengthAdjust="spacingAndGlyphs">Messages</text>
+<rect x="31" y="839" width="186" height="34" rx="10" fill="#cfcfcf" stroke="#8a8a8a"/>
+<circle cx="103.3" cy="855.7" r="5.9" fill="none" stroke="#8a8a8a"/>
+<text x="113.7" y="860.1" font-size="13" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="37.4" lengthAdjust="spacingAndGlyphs">Logout</text>
+<rect x="1376" y="836" width="46" height="46" rx="23" fill="#cfcfcf" stroke="#8a8a8a"/>
+<text x="1393.3" y="865.3" font-size="20" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333">☾</text>
+<rect x="1376" y="780" width="46" height="46" rx="23" fill="#cfcfcf" stroke="#8a8a8a"/>
+<text x="1393.8" y="807.6" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">ع</text>
+<a href="admin-notifications.svg"><title>admin-notifications</title><rect x="1224.2" y="63.3" width="44" height="44" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="admin-dashboard.svg"><title>admin-dashboard</title><rect x="31" y="121.4" width="186" height="39.6" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="admin-customers.svg"><title>admin-customers</title><rect x="31" y="163.1" width="186" height="39.6" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="admin-providers.svg"><title>admin-providers</title><rect x="31" y="204.9" width="186" height="39.6" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="admin-products.svg"><title>admin-products</title><rect x="31" y="246.6" width="186" height="39.6" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="admin-categories.svg"><title>admin-categories</title><rect x="31" y="288.4" width="186" height="39.6" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="admin-services.svg"><title>admin-services</title><rect x="31" y="330.1" width="186" height="39.6" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="admin-orders.svg"><title>admin-orders</title><rect x="31" y="371.9" width="186" height="39.6" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="admin-bookings.svg"><title>admin-bookings</title><rect x="31" y="413.6" width="186" height="39.6" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="admin-payments.svg"><title>admin-payments</title><rect x="31" y="455.4" width="186" height="39.6" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="admin-analytics.svg"><title>admin-analytics</title><rect x="31" y="497.2" width="186" height="39.6" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="admin-subscriptions.svg"><title>admin-subscriptions</title><rect x="31" y="538.9" width="186" height="39.6" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="admin-profile.svg"><title>admin-profile</title><rect x="31" y="580.7" width="186" height="39.6" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="admin-settings.svg"><title>admin-settings</title><rect x="31" y="622.4" width="186" height="39.6" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="admin-feedback.svg"><title>admin-feedback</title><rect x="31" y="705.9" width="186" height="39.6" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="admin-coordinators.svg"><title>admin-coordinators</title><rect x="31" y="747.7" width="186" height="39.6" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="admin-messages.svg"><title>admin-messages</title><rect x="31" y="789.4" width="186" height="39.6" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+</g>
+</svg>

@@ -1,0 +1,366 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1834" width="1440" height="1834">
+<title>ÉLORA wireframe - Coordinator - Calendar</title>
+<rect width="1440" height="1834" fill="#fff"/>
+<rect width="1440" height="56" fill="#333"/><text x="24" y="35" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#fff">Coordinator / Calendar</text><text x="1416" y="35" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#ccc">coordinator-calendar  |  1440 px desktop</text>
+<g transform="translate(0 56)">
+<rect x="0" y="0" width="1440" height="1778.3" fill="#fafafa"/>
+<rect x="0" y="0" width="1440" height="1778.3" fill="#fafafa"/>
+<rect x="0" y="0" width="1440" height="1778.3" fill="#fafafa"/>
+<rect x="268" y="0" width="1172" height="1778.3" fill="#fafafa"/>
+<path d="M298 81L1410 81" stroke="#d0d0d0"/>
+<text x="298" y="57" font-size="40" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="375.2" lengthAdjust="spacingAndGlyphs">Calendar &amp; Availability</text>
+<path d="M1251.3 16L1251.3 72" stroke="#d0d0d0"/>
+<rect x="1252.3" y="16" width="56" height="56" rx="28" fill="#fff" stroke="#c9c9c9"/>
+<text x="1274.8" y="49.1" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">D</text>
+<text x="1318.3" y="38.3" font-size="14" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="84.8" lengthAdjust="spacingAndGlyphs">Demo Events</text>
+<text x="1318.3" y="59.6" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="91.7" lengthAdjust="spacingAndGlyphs">Event Coordinator</text>
+<rect x="298" y="97" width="1112" height="903" rx="18" fill="#fafafa" stroke="#d0d0d0"/>
+<rect x="323" y="122" width="40" height="40" rx="20" fill="#fff" stroke="#c9c9c9"/>
+<circle cx="343" cy="142" r="7.2" fill="none" stroke="#8a8a8a"/>
+<text x="375" y="148.1" font-size="18" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="166.1" lengthAdjust="spacingAndGlyphs">Weekly Working Hours</text>
+<rect x="323" y="176" width="1062" height="40" rx="10" fill="#fff" stroke="#c9c9c9"/>
+<text x="339" y="200.4" font-size="13" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="24.4" lengthAdjust="spacingAndGlyphs">Day</text>
+<text x="624.7" y="200.4" font-size="13" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="80.1" lengthAdjust="spacingAndGlyphs">Working Day</text>
+<text x="861" y="200.4" font-size="13" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="32.6" lengthAdjust="spacingAndGlyphs">From</text>
+<text x="1122" y="200.4" font-size="13" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555">To</text>
+<path d="M1385 216L1385 615" stroke="#d0d0d0"/>
+<path d="M323 615L1385 615" stroke="#d0d0d0"/>
+<path d="M323 216L323 615" stroke="#d0d0d0"/>
+<path d="M324 273L1384 273" stroke="#d0d0d0"/>
+<text x="340" y="248.8" font-size="14" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="50.4" lengthAdjust="spacingAndGlyphs">Sunday</text>
+<rect x="861" y="223" width="200" height="42" rx="10" fill="#fff" stroke="#c9c9c9"/>
+<text x="940.3" y="248.8" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="41.3" lengthAdjust="spacingAndGlyphs">Closed</text>
+<rect x="1121.5" y="223" width="200" height="42" rx="10" fill="#fff" stroke="#c9c9c9"/>
+<text x="1200.8" y="248.8" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="41.3" lengthAdjust="spacingAndGlyphs">Closed</text>
+<path d="M324 330L1384 330" stroke="#d0d0d0"/>
+<text x="340" y="305.8" font-size="14" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="54.3" lengthAdjust="spacingAndGlyphs">Monday</text>
+<rect x="861" y="280" width="200" height="42" rx="10" fill="#fff" stroke="#c9c9c9"/>
+<text x="940.3" y="305.8" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="41.3" lengthAdjust="spacingAndGlyphs">Closed</text>
+<rect x="1121.5" y="280" width="200" height="42" rx="10" fill="#fff" stroke="#c9c9c9"/>
+<text x="1200.8" y="305.8" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="41.3" lengthAdjust="spacingAndGlyphs">Closed</text>
+<path d="M324 387L1384 387" stroke="#d0d0d0"/>
+<text x="340" y="362.8" font-size="14" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="56.7" lengthAdjust="spacingAndGlyphs">Tuesday</text>
+<rect x="861" y="337" width="200" height="42" rx="10" fill="#fff" stroke="#c9c9c9"/>
+<text x="940.3" y="362.8" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="41.3" lengthAdjust="spacingAndGlyphs">Closed</text>
+<rect x="1121.5" y="337" width="200" height="42" rx="10" fill="#fff" stroke="#c9c9c9"/>
+<text x="1200.8" y="362.8" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="41.3" lengthAdjust="spacingAndGlyphs">Closed</text>
+<path d="M324 444L1384 444" stroke="#d0d0d0"/>
+<text x="340" y="419.8" font-size="14" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="79.8" lengthAdjust="spacingAndGlyphs">Wednesday</text>
+<rect x="861" y="394" width="200" height="42" rx="10" fill="#fff" stroke="#c9c9c9"/>
+<text x="940.3" y="419.8" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="41.3" lengthAdjust="spacingAndGlyphs">Closed</text>
+<rect x="1121.5" y="394" width="200" height="42" rx="10" fill="#fff" stroke="#c9c9c9"/>
+<text x="1200.8" y="419.8" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="41.3" lengthAdjust="spacingAndGlyphs">Closed</text>
+<path d="M324 501L1384 501" stroke="#d0d0d0"/>
+<text x="340" y="476.8" font-size="14" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="63.1" lengthAdjust="spacingAndGlyphs">Thursday</text>
+<rect x="861" y="451" width="200" height="42" rx="10" fill="#fff" stroke="#c9c9c9"/>
+<text x="940.3" y="476.8" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="41.3" lengthAdjust="spacingAndGlyphs">Closed</text>
+<rect x="1121.5" y="451" width="200" height="42" rx="10" fill="#fff" stroke="#c9c9c9"/>
+<text x="1200.8" y="476.8" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="41.3" lengthAdjust="spacingAndGlyphs">Closed</text>
+<path d="M324 558L1384 558" stroke="#d0d0d0"/>
+<text x="340" y="533.8" font-size="14" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="42.1" lengthAdjust="spacingAndGlyphs">Friday</text>
+<rect x="861" y="508" width="200" height="42" rx="10" fill="#fff" stroke="#c9c9c9"/>
+<text x="940.3" y="533.8" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="41.3" lengthAdjust="spacingAndGlyphs">Closed</text>
+<rect x="1121.5" y="508" width="200" height="42" rx="10" fill="#fff" stroke="#c9c9c9"/>
+<text x="1200.8" y="533.8" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="41.3" lengthAdjust="spacingAndGlyphs">Closed</text>
+<text x="340" y="590.8" font-size="14" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="61.1" lengthAdjust="spacingAndGlyphs">Saturday</text>
+<rect x="861" y="565" width="200" height="42" rx="10" fill="#fff" stroke="#c9c9c9"/>
+<text x="940.3" y="590.8" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="41.3" lengthAdjust="spacingAndGlyphs">Closed</text>
+<rect x="1121.5" y="565" width="200" height="42" rx="10" fill="#fff" stroke="#c9c9c9"/>
+<text x="1200.8" y="590.8" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="41.3" lengthAdjust="spacingAndGlyphs">Closed</text>
+<rect x="323" y="639" width="519" height="171" rx="14" fill="#fff" stroke="#c9c9c9"/>
+<rect x="344" y="661.5" width="40" height="40" rx="20" fill="#fff" stroke="#c9c9c9"/>
+<circle cx="364" cy="681.5" r="7.2" fill="none" stroke="#8a8a8a"/>
+<text x="396" y="677.1" font-size="18" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="62.8" lengthAdjust="spacingAndGlyphs">Days Off</text>
+<rect x="396" y="689.8" width="283" height="7.2" rx="3" fill="#d9d9d9"/>
+<rect x="344" y="724" width="349.1" height="28" rx="14" fill="#fff" stroke="#9a9a9a"/>
+<rect x="703.1" y="717" width="117.9" height="42" rx="10" fill="#cfcfcf" stroke="#8a8a8a"/>
+<text x="722.1" y="742.8" font-size="14" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="79.9" lengthAdjust="spacingAndGlyphs">Add Day Off</text>
+<text x="344" y="784.3" font-size="12.5" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="102.9" lengthAdjust="spacingAndGlyphs">No days off added.</text>
+<rect x="866" y="639" width="519" height="171" rx="14" fill="#fff" stroke="#c9c9c9"/>
+<rect x="887" y="661.5" width="40" height="40" rx="20" fill="#fff" stroke="#c9c9c9"/>
+<circle cx="907" cy="681.5" r="7.2" fill="none" stroke="#8a8a8a"/>
+<text x="939" y="677.1" font-size="18" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="82.3" lengthAdjust="spacingAndGlyphs">Busy Hours</text>
+<rect x="939" y="689.8" width="289.5" height="7.2" rx="3" fill="#d9d9d9"/>
+<rect x="887" y="724" width="127.4" height="28" rx="14" fill="#fff" stroke="#9a9a9a"/>
+<rect x="1024.4" y="724" width="106.1" height="28" rx="14" fill="#fff" stroke="#9a9a9a"/>
+<rect x="1140.5" y="724" width="106.2" height="28" rx="14" fill="#fff" stroke="#9a9a9a"/>
+<rect x="1256.7" y="717" width="107.3" height="42" rx="10" fill="#cfcfcf" stroke="#8a8a8a"/>
+<text x="1275.7" y="742.8" font-size="14" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="69.3" lengthAdjust="spacingAndGlyphs">Block Time</text>
+<text x="887" y="784.3" font-size="12.5" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="117" lengthAdjust="spacingAndGlyphs">No busy times added.</text>
+<rect x="327" y="837" width="13" height="13" rx="2" fill="#fff" stroke="#8a8a8a"/>
+<text x="347.2" y="849.8" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="175" lengthAdjust="spacingAndGlyphs">Accept new booking requests</text>
+<rect x="897.5" y="944.8" width="323.9" height="8.3" rx="3" fill="#d9d9d9"/>
+<rect x="1221.4" y="923" width="163.6" height="42" rx="10" fill="#cfcfcf" stroke="#8a8a8a"/>
+<circle cx="1245.5" cy="944" r="6.3" fill="none" stroke="#8a8a8a"/>
+<text x="1263.7" y="948.8" font-size="14" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="103.3" lengthAdjust="spacingAndGlyphs">Save Availability</text>
+<rect x="298" y="1024" width="697" height="694.3" rx="18" fill="#fff" stroke="#c9c9c9"/>
+<rect x="329" y="1055" width="38" height="38" rx="10" fill="#fff" stroke="#9a9a9a"/>
+<text x="340.5" y="1079.1" font-size="15" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333">←</text>
+<text x="569" y="1082.8" font-size="26" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="154.9" lengthAdjust="spacingAndGlyphs">December 2026</text>
+<rect x="926" y="1055" width="38" height="38" rx="10" fill="#fff" stroke="#9a9a9a"/>
+<text x="937.5" y="1079.1" font-size="15" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333">→</text>
+<text x="350" y="1127.1" font-size="13.5" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="25.9" lengthAdjust="spacingAndGlyphs">Busy</text>
+<text x="411.9" y="1127.1" font-size="13.5" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="40.7" lengthAdjust="spacingAndGlyphs">Day off</text>
+<text x="488.6" y="1127.1" font-size="13.5" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="51.5" lengthAdjust="spacingAndGlyphs">Available</text>
+<text x="576.2" y="1127.1" font-size="13.5" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="48.8" lengthAdjust="spacingAndGlyphs">Selected</text>
+<rect x="329" y="1144" width="635" height="543.3" rx="12" fill="#fff" stroke="#c9c9c9"/>
+<rect x="330" y="1145" width="90.4" height="39" fill="#fff" stroke="#c9c9c9"/>
+<path d="M420.4 1145L420.4 1184" stroke="#d0d0d0"/>
+<path d="M330 1184L420.4 1184" stroke="#d0d0d0"/>
+<text x="364" y="1168.1" font-size="12" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="21.3" lengthAdjust="spacingAndGlyphs">Sun</text>
+<rect x="420.4" y="1145" width="90.4" height="39" fill="#fff" stroke="#c9c9c9"/>
+<path d="M510.9 1145L510.9 1184" stroke="#d0d0d0"/>
+<path d="M420.4 1184L510.9 1184" stroke="#d0d0d0"/>
+<text x="452.8" y="1168.1" font-size="12" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="24.7" lengthAdjust="spacingAndGlyphs">Mon</text>
+<rect x="510.9" y="1145" width="90.4" height="39" fill="#fff" stroke="#c9c9c9"/>
+<path d="M601.3 1145L601.3 1184" stroke="#d0d0d0"/>
+<path d="M510.9 1184L601.3 1184" stroke="#d0d0d0"/>
+<text x="545.8" y="1168.1" font-size="12" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="19.6" lengthAdjust="spacingAndGlyphs">Tue</text>
+<rect x="601.3" y="1145" width="90.4" height="39" fill="#fff" stroke="#c9c9c9"/>
+<path d="M691.7 1145L691.7 1184" stroke="#d0d0d0"/>
+<path d="M601.3 1184L691.7 1184" stroke="#d0d0d0"/>
+<text x="632.9" y="1168.1" font-size="12" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="26.1" lengthAdjust="spacingAndGlyphs">Wed</text>
+<rect x="691.7" y="1145" width="90.4" height="39" fill="#fff" stroke="#c9c9c9"/>
+<path d="M782.1 1145L782.1 1184" stroke="#d0d0d0"/>
+<path d="M691.7 1184L782.1 1184" stroke="#d0d0d0"/>
+<text x="726.2" y="1168.1" font-size="12" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="20.5" lengthAdjust="spacingAndGlyphs">Thu</text>
+<rect x="782.1" y="1145" width="90.4" height="39" fill="#fff" stroke="#c9c9c9"/>
+<path d="M872.6 1145L872.6 1184" stroke="#d0d0d0"/>
+<path d="M782.1 1184L872.6 1184" stroke="#d0d0d0"/>
+<text x="819.5" y="1168.1" font-size="12" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="14.6" lengthAdjust="spacingAndGlyphs">Fri</text>
+<rect x="872.6" y="1145" width="90.4" height="39" fill="#fff" stroke="#c9c9c9"/>
+<path d="M963 1145L963 1184" stroke="#d0d0d0"/>
+<path d="M872.6 1184L963 1184" stroke="#d0d0d0"/>
+<text x="908.4" y="1168.1" font-size="12" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="17.8" lengthAdjust="spacingAndGlyphs">Sat</text>
+<rect x="330" y="1184" width="90.4" height="80" fill="#fff" stroke="#c9c9c9"/>
+<path d="M420.4 1184L420.4 1264" stroke="#d0d0d0"/>
+<path d="M330 1264L420.4 1264" stroke="#d0d0d0"/>
+<text x="340" y="1210.1" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">29</text>
+<rect x="420.4" y="1184" width="90.4" height="80" fill="#fff" stroke="#c9c9c9"/>
+<path d="M510.9 1184L510.9 1264" stroke="#d0d0d0"/>
+<path d="M420.4 1264L510.9 1264" stroke="#d0d0d0"/>
+<text x="430.4" y="1210.1" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">30</text>
+<rect x="510.9" y="1184" width="90.4" height="80" fill="#fff" stroke="#c9c9c9"/>
+<path d="M601.3 1184L601.3 1264" stroke="#d0d0d0"/>
+<path d="M510.9 1264L601.3 1264" stroke="#d0d0d0"/>
+<text x="520.9" y="1210.1" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">1</text>
+<rect x="601.3" y="1184" width="90.4" height="80" fill="#fff" stroke="#c9c9c9"/>
+<path d="M691.7 1184L691.7 1264" stroke="#d0d0d0"/>
+<path d="M601.3 1264L691.7 1264" stroke="#d0d0d0"/>
+<text x="611.3" y="1210.1" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">2</text>
+<rect x="691.7" y="1184" width="90.4" height="80" fill="#fff" stroke="#c9c9c9"/>
+<path d="M782.1 1184L782.1 1264" stroke="#d0d0d0"/>
+<path d="M691.7 1264L782.1 1264" stroke="#d0d0d0"/>
+<text x="701.7" y="1210.1" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">3</text>
+<rect x="782.1" y="1184" width="90.4" height="80" fill="#fff" stroke="#c9c9c9"/>
+<path d="M872.6 1184L872.6 1264" stroke="#d0d0d0"/>
+<path d="M782.1 1264L872.6 1264" stroke="#d0d0d0"/>
+<text x="792.1" y="1210.1" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">4</text>
+<rect x="872.6" y="1184" width="90.4" height="80" fill="#fff" stroke="#c9c9c9"/>
+<path d="M963 1184L963 1264" stroke="#d0d0d0"/>
+<path d="M872.6 1264L963 1264" stroke="#d0d0d0"/>
+<text x="882.6" y="1210.1" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">5</text>
+<rect x="330" y="1264" width="90.4" height="80" fill="#fff" stroke="#c9c9c9"/>
+<path d="M420.4 1264L420.4 1344" stroke="#d0d0d0"/>
+<path d="M330 1344L420.4 1344" stroke="#d0d0d0"/>
+<text x="340" y="1290.1" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">6</text>
+<rect x="420.4" y="1264" width="90.4" height="80" fill="#fff" stroke="#c9c9c9"/>
+<path d="M510.9 1264L510.9 1344" stroke="#d0d0d0"/>
+<path d="M420.4 1344L510.9 1344" stroke="#d0d0d0"/>
+<text x="430.4" y="1290.1" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">7</text>
+<rect x="510.9" y="1264" width="90.4" height="80" fill="#fff" stroke="#c9c9c9"/>
+<path d="M601.3 1264L601.3 1344" stroke="#d0d0d0"/>
+<path d="M510.9 1344L601.3 1344" stroke="#d0d0d0"/>
+<text x="520.9" y="1290.1" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">8</text>
+<rect x="601.3" y="1264" width="90.4" height="80" fill="#fff" stroke="#c9c9c9"/>
+<path d="M691.7 1264L691.7 1344" stroke="#d0d0d0"/>
+<path d="M601.3 1344L691.7 1344" stroke="#d0d0d0"/>
+<text x="611.3" y="1290.1" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">9</text>
+<rect x="691.7" y="1264" width="90.4" height="80" fill="#fff" stroke="#c9c9c9"/>
+<path d="M782.1 1264L782.1 1344" stroke="#d0d0d0"/>
+<path d="M691.7 1344L782.1 1344" stroke="#d0d0d0"/>
+<text x="701.7" y="1290.1" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">10</text>
+<rect x="782.1" y="1264" width="90.4" height="80" fill="#fff" stroke="#c9c9c9"/>
+<path d="M872.6 1264L872.6 1344" stroke="#d0d0d0"/>
+<path d="M782.1 1344L872.6 1344" stroke="#d0d0d0"/>
+<text x="792.1" y="1290.1" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">11</text>
+<rect x="872.6" y="1264" width="90.4" height="80" fill="#fff" stroke="#c9c9c9"/>
+<path d="M963 1264L963 1344" stroke="#d0d0d0"/>
+<path d="M872.6 1344L963 1344" stroke="#d0d0d0"/>
+<text x="882.6" y="1290.1" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">12</text>
+<rect x="330" y="1344" width="90.4" height="80" fill="#fff" stroke="#c9c9c9"/>
+<path d="M420.4 1344L420.4 1424" stroke="#d0d0d0"/>
+<path d="M330 1424L420.4 1424" stroke="#d0d0d0"/>
+<text x="340" y="1370.1" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">13</text>
+<rect x="420.4" y="1344" width="90.4" height="80" fill="#fff" stroke="#c9c9c9"/>
+<path d="M510.9 1344L510.9 1424" stroke="#d0d0d0"/>
+<path d="M420.4 1424L510.9 1424" stroke="#d0d0d0"/>
+<text x="430.4" y="1370.1" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">14</text>
+<rect x="510.9" y="1344" width="90.4" height="80" fill="#fff" stroke="#c9c9c9"/>
+<path d="M601.3 1344L601.3 1424" stroke="#d0d0d0"/>
+<path d="M510.9 1424L601.3 1424" stroke="#d0d0d0"/>
+<text x="520.9" y="1370.1" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">15</text>
+<rect x="601.3" y="1344" width="90.4" height="80" fill="#fff" stroke="#c9c9c9"/>
+<path d="M691.7 1344L691.7 1424" stroke="#d0d0d0"/>
+<path d="M601.3 1424L691.7 1424" stroke="#d0d0d0"/>
+<text x="611.3" y="1370.1" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">16</text>
+<rect x="691.7" y="1344" width="90.4" height="80" fill="#fff" stroke="#c9c9c9"/>
+<path d="M782.1 1344L782.1 1424" stroke="#d0d0d0"/>
+<path d="M691.7 1424L782.1 1424" stroke="#d0d0d0"/>
+<text x="701.7" y="1370.1" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">17</text>
+<rect x="782.1" y="1344" width="90.4" height="80" fill="#fff" stroke="#c9c9c9"/>
+<path d="M872.6 1344L872.6 1424" stroke="#d0d0d0"/>
+<path d="M782.1 1424L872.6 1424" stroke="#d0d0d0"/>
+<text x="792.1" y="1370.1" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">18</text>
+<rect x="872.6" y="1344" width="90.4" height="80" fill="#fff" stroke="#c9c9c9"/>
+<path d="M963 1344L963 1424" stroke="#d0d0d0"/>
+<path d="M872.6 1424L963 1424" stroke="#d0d0d0"/>
+<text x="882.6" y="1370.1" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">19</text>
+<rect x="330" y="1424" width="90.4" height="80" fill="#fff" stroke="#c9c9c9"/>
+<path d="M420.4 1424L420.4 1504" stroke="#d0d0d0"/>
+<path d="M330 1504L420.4 1504" stroke="#d0d0d0"/>
+<text x="340" y="1450.1" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">20</text>
+<rect x="420.4" y="1424" width="90.4" height="80" fill="#fff" stroke="#c9c9c9"/>
+<path d="M510.9 1424L510.9 1504" stroke="#d0d0d0"/>
+<path d="M420.4 1504L510.9 1504" stroke="#d0d0d0"/>
+<text x="430.4" y="1450.1" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">21</text>
+<rect x="510.9" y="1424" width="90.4" height="80" fill="#fff" stroke="#c9c9c9"/>
+<path d="M601.3 1424L601.3 1504" stroke="#d0d0d0"/>
+<path d="M510.9 1504L601.3 1504" stroke="#d0d0d0"/>
+<text x="520.9" y="1450.1" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">22</text>
+<rect x="601.3" y="1424" width="90.4" height="80" fill="#fff" stroke="#c9c9c9"/>
+<path d="M691.7 1424L691.7 1504" stroke="#d0d0d0"/>
+<path d="M601.3 1504L691.7 1504" stroke="#d0d0d0"/>
+<text x="611.3" y="1450.1" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">23</text>
+<rect x="691.7" y="1424" width="90.4" height="80" fill="#fff" stroke="#c9c9c9"/>
+<path d="M782.1 1424L782.1 1504" stroke="#d0d0d0"/>
+<path d="M691.7 1504L782.1 1504" stroke="#d0d0d0"/>
+<text x="701.7" y="1450.1" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">24</text>
+<rect x="782.1" y="1424" width="90.4" height="80" fill="#fff" stroke="#c9c9c9"/>
+<path d="M872.6 1424L872.6 1504" stroke="#d0d0d0"/>
+<path d="M782.1 1504L872.6 1504" stroke="#d0d0d0"/>
+<text x="792.1" y="1450.1" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">25</text>
+<rect x="872.6" y="1424" width="90.4" height="80" fill="#fff" stroke="#c9c9c9"/>
+<path d="M963 1424L963 1504" stroke="#d0d0d0"/>
+<path d="M872.6 1504L963 1504" stroke="#d0d0d0"/>
+<text x="882.6" y="1450.1" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">26</text>
+<rect x="420.4" y="1504" width="90.4" height="80" fill="#fff" stroke="#c9c9c9"/>
+<path d="M510.9 1504L510.9 1584" stroke="#d0d0d0"/>
+<path d="M420.4 1584L510.9 1584" stroke="#d0d0d0"/>
+<text x="430.4" y="1530.1" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">28</text>
+<rect x="510.9" y="1504" width="90.4" height="80" fill="#fff" stroke="#c9c9c9"/>
+<path d="M601.3 1504L601.3 1584" stroke="#d0d0d0"/>
+<path d="M510.9 1584L601.3 1584" stroke="#d0d0d0"/>
+<text x="520.9" y="1530.1" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">29</text>
+<rect x="601.3" y="1504" width="90.4" height="80" fill="#fff" stroke="#c9c9c9"/>
+<path d="M691.7 1504L691.7 1584" stroke="#d0d0d0"/>
+<path d="M601.3 1584L691.7 1584" stroke="#d0d0d0"/>
+<text x="611.3" y="1530.1" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">30</text>
+<rect x="691.7" y="1504" width="90.4" height="80" fill="#fff" stroke="#c9c9c9"/>
+<path d="M782.1 1504L782.1 1584" stroke="#d0d0d0"/>
+<path d="M691.7 1584L782.1 1584" stroke="#d0d0d0"/>
+<text x="701.7" y="1530.1" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">31</text>
+<rect x="782.1" y="1504" width="90.4" height="80" fill="#fff" stroke="#c9c9c9"/>
+<path d="M872.6 1504L872.6 1584" stroke="#d0d0d0"/>
+<path d="M782.1 1584L872.6 1584" stroke="#d0d0d0"/>
+<text x="792.1" y="1530.1" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">1</text>
+<rect x="872.6" y="1504" width="90.4" height="80" fill="#fff" stroke="#c9c9c9"/>
+<path d="M963 1504L963 1584" stroke="#d0d0d0"/>
+<path d="M872.6 1584L963 1584" stroke="#d0d0d0"/>
+<text x="882.6" y="1530.1" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">2</text>
+<rect x="330" y="1584" width="90.4" height="102.3" fill="#fff" stroke="#c9c9c9"/>
+<path d="M420.4 1584L420.4 1686.3" stroke="#d0d0d0"/>
+<path d="M330 1686.3L420.4 1686.3" stroke="#d0d0d0"/>
+<text x="340" y="1610.1" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">3</text>
+<rect x="420.4" y="1584" width="90.4" height="102.3" fill="#fff" stroke="#c9c9c9"/>
+<path d="M510.9 1584L510.9 1686.3" stroke="#d0d0d0"/>
+<path d="M420.4 1686.3L510.9 1686.3" stroke="#d0d0d0"/>
+<text x="430.4" y="1610.1" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">4</text>
+<rect x="510.9" y="1584" width="90.4" height="102.3" fill="#fff" stroke="#c9c9c9"/>
+<path d="M601.3 1584L601.3 1686.3" stroke="#d0d0d0"/>
+<path d="M510.9 1686.3L601.3 1686.3" stroke="#d0d0d0"/>
+<text x="520.9" y="1610.1" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">5</text>
+<rect x="520.9" y="1620" width="57.7" height="21.3" rx="10.6" fill="#fff" stroke="#c9c9c9"/>
+<circle cx="533.9" cy="1630.6" r="4.5" fill="none" stroke="#8a8a8a"/>
+<text x="543.9" y="1634.4" font-size="11.5" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="26.7" lengthAdjust="spacingAndGlyphs">Busy</text>
+<text x="520.9" y="1657.2" font-size="11.5" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="48.4" lengthAdjust="spacingAndGlyphs">1 booking</text>
+<rect x="601.3" y="1584" width="90.4" height="102.3" fill="#fff" stroke="#c9c9c9"/>
+<path d="M691.7 1584L691.7 1686.3" stroke="#d0d0d0"/>
+<path d="M601.3 1686.3L691.7 1686.3" stroke="#d0d0d0"/>
+<text x="611.3" y="1610.1" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">6</text>
+<rect x="691.7" y="1584" width="90.4" height="102.3" fill="#fff" stroke="#c9c9c9"/>
+<path d="M782.1 1584L782.1 1686.3" stroke="#d0d0d0"/>
+<path d="M691.7 1686.3L782.1 1686.3" stroke="#d0d0d0"/>
+<text x="701.7" y="1610.1" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">7</text>
+<rect x="782.1" y="1584" width="90.4" height="102.3" fill="#fff" stroke="#c9c9c9"/>
+<path d="M872.6 1584L872.6 1686.3" stroke="#d0d0d0"/>
+<path d="M782.1 1686.3L872.6 1686.3" stroke="#d0d0d0"/>
+<text x="792.1" y="1610.1" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">8</text>
+<rect x="872.6" y="1584" width="90.4" height="102.3" fill="#fff" stroke="#c9c9c9"/>
+<path d="M963 1584L963 1686.3" stroke="#d0d0d0"/>
+<path d="M872.6 1686.3L963 1686.3" stroke="#d0d0d0"/>
+<text x="882.6" y="1610.1" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">9</text>
+<rect x="1015" y="1024" width="395" height="694.3" rx="18" fill="#fff" stroke="#c9c9c9"/>
+<text x="1046" y="1079.3" font-size="26" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="187.5" lengthAdjust="spacingAndGlyphs">December 27, 2026</text>
+<text x="1046" y="1109.1" font-size="15" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="199.1" lengthAdjust="spacingAndGlyphs">0 bookings · No manual blocks</text>
+<circle cx="1212.5" cy="1197.3" r="12.6" fill="none" stroke="#8a8a8a"/>
+<text x="1074.8" y="1244.4" font-size="15" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="275.4" lengthAdjust="spacingAndGlyphs">No bookings or blocked times for this date.</text>
+<rect x="1046" y="1328.3" width="154.3" height="46" rx="12" fill="#fff" stroke="#9a9a9a"/>
+<text x="1064" y="1356.4" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="118.3" lengthAdjust="spacingAndGlyphs">Mark this day off</text>
+<rect x="1209.3" y="1328.3" width="139.2" height="46" rx="12" fill="#fff" stroke="#9a9a9a"/>
+<text x="1227.3" y="1356.4" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="103.2" lengthAdjust="spacingAndGlyphs">Set busy hours</text>
+<rect x="14" y="14" width="240" height="872" rx="22" fill="#fff" stroke="#c9c9c9"/>
+<rect x="1195.3" y="23" width="42" height="42" rx="12" fill="#fff" stroke="#9a9a9a"/>
+<circle cx="1216.3" cy="44" r="8.1" fill="none" stroke="#8a8a8a"/>
+<rect x="625.1" y="231" width="46" height="26" rx="13" fill="#fff" stroke="#c9c9c9"/>
+<rect x="625.1" y="288" width="46" height="26" rx="13" fill="#fff" stroke="#c9c9c9"/>
+<rect x="625.1" y="345" width="46" height="26" rx="13" fill="#fff" stroke="#c9c9c9"/>
+<rect x="625.1" y="402" width="46" height="26" rx="13" fill="#fff" stroke="#c9c9c9"/>
+<rect x="625.1" y="459" width="46" height="26" rx="13" fill="#fff" stroke="#c9c9c9"/>
+<rect x="625.1" y="516" width="46" height="26" rx="13" fill="#fff" stroke="#c9c9c9"/>
+<rect x="625.1" y="573" width="46" height="26" rx="13" fill="#fff" stroke="#c9c9c9"/>
+<circle cx="53" cy="118" r="7.2" fill="none" stroke="#8a8a8a"/>
+<text x="77" y="122.8" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="67" lengthAdjust="spacingAndGlyphs">Dashboard</text>
+<circle cx="53" cy="164" r="7.2" fill="none" stroke="#8a8a8a"/>
+<text x="77" y="168.8" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="51.9" lengthAdjust="spacingAndGlyphs">Services</text>
+<circle cx="53" cy="210" r="7.2" fill="none" stroke="#8a8a8a"/>
+<text x="77" y="214.8" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="56.6" lengthAdjust="spacingAndGlyphs">Bookings</text>
+<rect x="25" y="235" width="218" height="42" rx="12" fill="#fff" stroke="#9a9a9a"/>
+<circle cx="53" cy="256" r="7.2" fill="none" stroke="#8a8a8a"/>
+<text x="77" y="260.8" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="140.5" lengthAdjust="spacingAndGlyphs">Calendar &amp; Availability</text>
+<circle cx="53" cy="302" r="7.2" fill="none" stroke="#8a8a8a"/>
+<text x="77" y="306.8" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="59.9" lengthAdjust="spacingAndGlyphs">Messages</text>
+<circle cx="53" cy="348" r="7.2" fill="none" stroke="#8a8a8a"/>
+<text x="77" y="352.8" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="49.3" lengthAdjust="spacingAndGlyphs">Reviews</text>
+<circle cx="53" cy="394" r="7.2" fill="none" stroke="#8a8a8a"/>
+<text x="77" y="398.8" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="77.2" lengthAdjust="spacingAndGlyphs">Notifications</text>
+<circle cx="53" cy="440" r="7.2" fill="none" stroke="#8a8a8a"/>
+<text x="77" y="444.8" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="76.9" lengthAdjust="spacingAndGlyphs">Subscription</text>
+<circle cx="53" cy="486" r="7.2" fill="none" stroke="#8a8a8a"/>
+<text x="77" y="490.8" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="39.7" lengthAdjust="spacingAndGlyphs">Profile</text>
+<circle cx="53" cy="854" r="7.2" fill="none" stroke="#8a8a8a"/>
+<text x="77" y="858.8" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="51.2" lengthAdjust="spacingAndGlyphs">Sign out</text>
+<rect x="25" y="15" width="218" height="76" fill="#fff" stroke="#c9c9c9"/>
+<circle cx="53" cy="56" r="8.1" fill="none" stroke="#8a8a8a"/>
+<text x="81" y="67.4" font-size="33" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="64.8" lengthAdjust="spacingAndGlyphs">Élora</text>
+<rect x="330" y="1504" width="90.4" height="80" fill="#fff" stroke="#c9c9c9"/>
+<path d="M420.4 1504L420.4 1584" stroke="#d0d0d0"/>
+<path d="M330 1584L420.4 1584" stroke="#d0d0d0"/>
+<text x="340" y="1530.1" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">27</text>
+<rect x="1382" y="842" width="40" height="40" rx="12" fill="#cfcfcf" stroke="#8a8a8a"/>
+<text x="1396.3" y="868.3" font-size="20" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333">☾</text>
+<rect x="1334" y="842" width="40" height="40" rx="12" fill="#cfcfcf" stroke="#8a8a8a"/>
+<text x="1348.8" y="866.6" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">ع</text>
+<a href="coordinator-profile.svg"><title>coordinator-profile</title><rect x="1251.3" y="16" width="158.7" height="56" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="coordinator-notifications.svg"><title>coordinator-notifications</title><rect x="1195.3" y="23" width="42" height="42" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="coordinator-dashboard.svg"><title>coordinator-dashboard</title><rect x="25" y="97" width="218" height="42" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="coordinator-services.svg"><title>coordinator-services</title><rect x="25" y="143" width="218" height="42" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="coordinator-bookings.svg"><title>coordinator-bookings</title><rect x="25" y="189" width="218" height="42" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="coordinator-messages.svg"><title>coordinator-messages</title><rect x="25" y="281" width="218" height="42" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="coordinator-reviews.svg"><title>coordinator-reviews</title><rect x="25" y="327" width="218" height="42" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="coordinator-notifications.svg"><title>coordinator-notifications</title><rect x="25" y="373" width="218" height="42" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="coordinator-subscription.svg"><title>coordinator-subscription</title><rect x="25" y="419" width="218" height="42" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="coordinator-profile.svg"><title>coordinator-profile</title><rect x="25" y="465" width="218" height="42" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="coordinator-dashboard.svg"><title>coordinator-dashboard</title><rect x="81" y="30.7" width="162" height="50.5" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+</g>
+</svg>

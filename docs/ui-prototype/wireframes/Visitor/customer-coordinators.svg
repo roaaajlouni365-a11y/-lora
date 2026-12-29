@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1345" width="1440" height="1345">
+<title>ÉLORA wireframe - Visitor - Coordinators</title>
+<rect width="1440" height="1345" fill="#fff"/>
+<rect width="1440" height="56" fill="#333"/><text x="24" y="35" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#fff">Visitor / Coordinators</text><text x="1416" y="35" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#ccc">customer-coordinators  |  1440 px desktop</text>
+<g transform="translate(0 56)">
+<rect x="0" y="12" width="1440" height="1277" fill="#fafafa"/>
+<text x="48" y="237.1" font-size="40" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="510.1" lengthAdjust="spacingAndGlyphs">Find your event coordinator</text>
+<rect x="48" y="280" width="1033.3" height="52" rx="14" fill="#fff" stroke="#c9c9c9"/>
+<circle cx="73.5" cy="306" r="6.8" fill="none" stroke="#8a8a8a"/>
+<rect x="93" y="282" width="970.3" height="48" fill="#fff" stroke="#9a9a9a"/>
+<text x="93" y="311.3" font-size="15" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#8a8a8a">Search coordinators, services, or city</text>
+<rect x="1093.3" y="280" width="132" height="52" rx="14" fill="#fff" stroke="#9a9a9a"/>
+<circle cx="1133.9" cy="306" r="6.3" fill="none" stroke="#8a8a8a"/>
+<text x="1149.9" y="310.8" font-size="14" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="41.8" lengthAdjust="spacingAndGlyphs">Filters</text>
+<rect x="1237.3" y="280" width="154.7" height="52" rx="12" fill="#fff" stroke="#c9c9c9"/>
+<rect x="1242.3" y="285" width="71.8" height="42" rx="8" fill="#cfcfcf" stroke="#8a8a8a"/>
+<circle cx="1261" cy="306" r="5.9" fill="none" stroke="#8a8a8a"/>
+<text x="1274.7" y="310.4" font-size="13" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="26.4" lengthAdjust="spacingAndGlyphs">Grid</text>
+<circle cx="1337.6" cy="306" r="5.9" fill="none" stroke="#8a8a8a"/>
+<text x="1352.1" y="310.4" font-size="13" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="21.9" lengthAdjust="spacingAndGlyphs">List</text>
+<text x="48" y="357.9" font-size="13" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="90.3" lengthAdjust="spacingAndGlyphs">4 coordinators</text>
+<rect x="48" y="375" width="661" height="405" rx="16" fill="#fff" stroke="#c9c9c9"/>
+<circle cx="73.5" cy="605" r="5.4" fill="none" stroke="#8a8a8a"/>
+<text x="84" y="609.1" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="41.3" lengthAdjust="spacingAndGlyphs">Amman</text>
+<circle cx="146.6" cy="605" r="5.4" fill="none" stroke="#8a8a8a"/>
+<text x="157.8" y="609.1" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="54" lengthAdjust="spacingAndGlyphs">0 services</text>
+<rect x="69" y="630.1" width="395.3" height="7.7" rx="3" fill="#d9d9d9"/>
+<rect x="69" y="679" width="92" height="30" rx="15" fill="#fff" stroke="#c9c9c9"/>
+<text x="78" y="694.7" font-size="11" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="74" lengthAdjust="spacingAndGlyphs">Event Planning</text>
+<rect x="567.9" y="721" width="120.1" height="40" rx="10" fill="#cfcfcf" stroke="#8a8a8a"/>
+<text x="581.9" y="745.4" font-size="13" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="72.7" lengthAdjust="spacingAndGlyphs">View profile</text>
+<circle cx="668.3" cy="741" r="5.9" fill="none" stroke="#8a8a8a"/>
+<rect x="731" y="375" width="661" height="405" rx="16" fill="#fff" stroke="#c9c9c9"/>
+<circle cx="756.5" cy="605" r="5.4" fill="none" stroke="#8a8a8a"/>
+<text x="767" y="609.1" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="36.7" lengthAdjust="spacingAndGlyphs">Jordan</text>
+<circle cx="825" cy="605" r="5.4" fill="none" stroke="#8a8a8a"/>
+<text x="836.2" y="609.1" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="54" lengthAdjust="spacingAndGlyphs">0 services</text>
+<rect x="752" y="630.1" width="295.9" height="7.7" rx="3" fill="#d9d9d9"/>
+<rect x="752" y="679" width="92" height="30" rx="15" fill="#fff" stroke="#c9c9c9"/>
+<text x="761" y="694.7" font-size="11" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="74" lengthAdjust="spacingAndGlyphs">Event Planning</text>
+<rect x="1250.9" y="721" width="120.1" height="40" rx="10" fill="#cfcfcf" stroke="#8a8a8a"/>
+<text x="1264.9" y="745.4" font-size="13" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="72.7" lengthAdjust="spacingAndGlyphs">View profile</text>
+<circle cx="1351.3" cy="741" r="5.9" fill="none" stroke="#8a8a8a"/>
+<rect x="48" y="802" width="661" height="405" rx="16" fill="#fff" stroke="#c9c9c9"/>
+<circle cx="73.5" cy="1032" r="5.4" fill="none" stroke="#8a8a8a"/>
+<text x="84" y="1036.1" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="36.7" lengthAdjust="spacingAndGlyphs">Jordan</text>
+<circle cx="142" cy="1032" r="5.4" fill="none" stroke="#8a8a8a"/>
+<text x="153.2" y="1036.1" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="54" lengthAdjust="spacingAndGlyphs">0 services</text>
+<rect x="69" y="1057.1" width="295.9" height="7.7" rx="3" fill="#d9d9d9"/>
+<rect x="69" y="1106" width="92" height="30" rx="15" fill="#fff" stroke="#c9c9c9"/>
+<text x="78" y="1121.7" font-size="11" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="74" lengthAdjust="spacingAndGlyphs">Event Planning</text>
+<rect x="567.9" y="1148" width="120.1" height="40" rx="10" fill="#cfcfcf" stroke="#8a8a8a"/>
+<text x="581.9" y="1172.4" font-size="13" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="72.7" lengthAdjust="spacingAndGlyphs">View profile</text>
+<circle cx="668.3" cy="1168" r="5.9" fill="none" stroke="#8a8a8a"/>
+<rect x="731" y="802" width="661" height="405" rx="16" fill="#fff" stroke="#c9c9c9"/>
+<circle cx="756.5" cy="1032" r="5.4" fill="none" stroke="#8a8a8a"/>
+<text x="767" y="1036.1" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="36.7" lengthAdjust="spacingAndGlyphs">Jordan</text>
+<circle cx="825" cy="1032" r="5.4" fill="none" stroke="#8a8a8a"/>
+<text x="836.2" y="1036.1" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="54" lengthAdjust="spacingAndGlyphs">0 services</text>
+<text x="752" y="1065.8" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="216.6" lengthAdjust="spacingAndGlyphs">Photography for your celebration.</text>
+<rect x="752" y="1106" width="92" height="30" rx="15" fill="#fff" stroke="#c9c9c9"/>
+<text x="761" y="1121.7" font-size="11" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="74" lengthAdjust="spacingAndGlyphs">Event Planning</text>
+<rect x="1250.9" y="1148" width="120.1" height="40" rx="10" fill="#cfcfcf" stroke="#8a8a8a"/>
+<text x="1264.9" y="1172.4" font-size="13" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="72.7" lengthAdjust="spacingAndGlyphs">View profile</text>
+<circle cx="1351.3" cy="1168" r="5.9" fill="none" stroke="#8a8a8a"/>
+<rect x="49" y="376" width="659" height="170" fill="#fff" stroke="#c9c9c9"/>
+<rect x="49" y="376" width="659" height="170" fill="#efefef" stroke="#bdbdbd"/><path d="M49 376L708 546M708 376L49 546" stroke="#cfcfcf"/>
+<rect x="732" y="376" width="659" height="170" fill="#fff" stroke="#c9c9c9"/>
+<rect x="732" y="376" width="659" height="170" fill="#efefef" stroke="#bdbdbd"/><path d="M732 376L1391 546M1391 376L732 546" stroke="#cfcfcf"/>
+<rect x="49" y="803" width="659" height="170" fill="#fff" stroke="#c9c9c9"/>
+<rect x="49" y="803" width="659" height="170" fill="#efefef" stroke="#bdbdbd"/><path d="M49 803L708 973M708 803L49 973" stroke="#cfcfcf"/>
+<rect x="732" y="803" width="659" height="170" fill="#fff" stroke="#c9c9c9"/>
+<rect x="732" y="803" width="659" height="170" fill="#efefef" stroke="#bdbdbd"/><path d="M732 803L1391 973M1391 803L732 973" stroke="#cfcfcf"/>
+<rect x="63" y="390" width="90.3" height="28" rx="14" fill="#fff" stroke="#c9c9c9"/>
+<circle cx="79.5" cy="404" r="5" fill="none" stroke="#8a8a8a"/>
+<text x="91" y="407.7" font-size="11" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="51.3" lengthAdjust="spacingAndGlyphs">Approved</text>
+<rect x="746" y="390" width="90.3" height="28" rx="14" fill="#fff" stroke="#c9c9c9"/>
+<circle cx="762.5" cy="404" r="5" fill="none" stroke="#8a8a8a"/>
+<text x="774" y="407.7" font-size="11" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="51.3" lengthAdjust="spacingAndGlyphs">Approved</text>
+<rect x="63" y="817" width="90.3" height="28" rx="14" fill="#fff" stroke="#c9c9c9"/>
+<circle cx="79.5" cy="831" r="5" fill="none" stroke="#8a8a8a"/>
+<text x="91" y="834.7" font-size="11" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="51.3" lengthAdjust="spacingAndGlyphs">Approved</text>
+<rect x="746" y="817" width="90.3" height="28" rx="14" fill="#fff" stroke="#c9c9c9"/>
+<circle cx="762.5" cy="831" r="5" fill="none" stroke="#8a8a8a"/>
+<text x="774" y="834.7" font-size="11" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="51.3" lengthAdjust="spacingAndGlyphs">Approved</text>
+<rect x="69" y="523" width="62" height="62" rx="31" fill="#fff" stroke="#c9c9c9"/>
+<rect x="69" y="523" width="62" height="62" rx="31" fill="#efefef" stroke="#bdbdbd"/><path d="M69 523L131 585M131 523L69 585" stroke="#cfcfcf"/>
+<text x="144" y="562.9" font-size="23" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="137.6" lengthAdjust="spacingAndGlyphs">Demo Events</text>
+<text x="144" y="585.5" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="80.7" lengthAdjust="spacingAndGlyphs">Event Planning</text>
+<rect x="752" y="523" width="62" height="62" rx="31" fill="#fff" stroke="#c9c9c9"/>
+<rect x="752" y="523" width="62" height="62" rx="31" fill="#efefef" stroke="#bdbdbd"/><path d="M752 523L814 585M814 523L752 585" stroke="#cfcfcf"/>
+<text x="827" y="562.9" font-size="23" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="158.6" lengthAdjust="spacingAndGlyphs">Fixture activity</text>
+<text x="827" y="585.5" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="80.7" lengthAdjust="spacingAndGlyphs">Event Planning</text>
+<rect x="69" y="950" width="62" height="62" rx="31" fill="#fff" stroke="#c9c9c9"/>
+<rect x="69" y="950" width="62" height="62" rx="31" fill="#efefef" stroke="#bdbdbd"/><path d="M69 950L131 1012M131 950L69 1012" stroke="#cfcfcf"/>
+<text x="144" y="989.9" font-size="23" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="161.5" lengthAdjust="spacingAndGlyphs">Fixture expired</text>
+<text x="144" y="1012.5" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="80.7" lengthAdjust="spacingAndGlyphs">Event Planning</text>
+<rect x="752" y="950" width="62" height="62" rx="31" fill="#fff" stroke="#c9c9c9"/>
+<rect x="752" y="950" width="62" height="62" rx="31" fill="#efefef" stroke="#bdbdbd"/><path d="M752 950L814 1012M814 950L752 1012" stroke="#cfcfcf"/>
+<text x="827" y="989.9" font-size="23" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="227.5" lengthAdjust="spacingAndGlyphs">Fixture photographer</text>
+<text x="827" y="1012.5" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="80.7" lengthAdjust="spacingAndGlyphs">Event Planning</text>
+<rect x="36" y="12" width="1368" height="60" rx="30" fill="#fafafa" stroke="#d0d0d0"/>
+<text x="68.7" y="56.4" font-size="42" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="82.5" lengthAdjust="spacingAndGlyphs">Élora</text>
+<rect x="1282.4" y="18" width="88.9" height="48" rx="24" fill="#cfcfcf" stroke="#8a8a8a"/>
+<text x="1306.4" y="47.4" font-size="16" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="40.9" lengthAdjust="spacingAndGlyphs">Login</text>
+<text x="382.5" y="47.4" font-size="16" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="45.3" lengthAdjust="spacingAndGlyphs">Home</text>
+<text x="764" y="47.4" font-size="16" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="100.4" lengthAdjust="spacingAndGlyphs">How It Works</text>
+<text x="890.4" y="47.4" font-size="16" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="70.6" lengthAdjust="spacingAndGlyphs">About Us</text>
+<circle cx="1206.4" cy="42" r="8.1" fill="none" stroke="#8a8a8a"/>
+<circle cx="1254.4" cy="42" r="8.1" fill="none" stroke="#8a8a8a"/>
+<text x="453.8" y="47.4" font-size="16" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="39.3" lengthAdjust="spacingAndGlyphs">Shop</text>
+<circle cx="506.5" cy="42" r="5" fill="none" stroke="#8a8a8a"/>
+<text x="538" y="47.4" font-size="16" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="181" lengthAdjust="spacingAndGlyphs">Services &amp; Experiences</text>
+<circle cx="732.5" cy="42" r="5" fill="none" stroke="#8a8a8a"/>
+<rect x="18" y="724" width="46" height="46" rx="23" fill="#cfcfcf" stroke="#8a8a8a"/>
+<circle cx="41" cy="747" r="9.7" fill="none" stroke="#8a8a8a"/>
+<rect x="18" y="836" width="46" height="46" rx="23" fill="#fff" stroke="#9a9a9a"/>
+<text x="35.3" y="865.8" font-size="20" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333">☾</text>
+<rect x="18" y="780" width="46" height="46" rx="23" fill="#fff" stroke="#9a9a9a"/>
+<text x="35.8" y="807.6" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">ع</text>
+<a href="customer-coordinator-details.svg"><title>customer-coordinator-details</title><rect x="567.9" y="721" width="120.1" height="40" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-coordinator-details.svg"><title>customer-coordinator-details</title><rect x="1250.9" y="721" width="120.1" height="40" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-coordinator-details.svg"><title>customer-coordinator-details</title><rect x="567.9" y="1148" width="120.1" height="40" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-coordinator-details.svg"><title>customer-coordinator-details</title><rect x="1250.9" y="1148" width="120.1" height="40" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-home.svg"><title>customer-home</title><rect x="68.7" y="20.1" width="88.5" height="43.8" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-login.svg"><title>customer-login</title><rect x="1282.4" y="18" width="88.9" height="48" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-home.svg"><title>customer-home</title><rect x="380.5" y="14" width="49.3" height="56" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-how-it-works.svg"><title>customer-how-it-works</title><rect x="762" y="14" width="104.4" height="56" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-about.svg"><title>customer-about</title><rect x="888.4" y="14" width="74.6" height="56" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-categories.svg"><title>customer-categories</title><rect x="451.8" y="14" width="62.3" height="56" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-services.svg"><title>customer-services</title><rect x="536" y="14" width="204" height="56" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+</g>
+</svg>

@@ -1,0 +1,255 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 2434" width="1440" height="2434">
+<title>ÉLORA wireframe - Visitor - Search results</title>
+<rect width="1440" height="2434" fill="#fff"/>
+<rect width="1440" height="56" fill="#333"/><text x="24" y="35" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#fff">Visitor / Search results</text><text x="1416" y="35" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#ccc">customer-search-results  |  1440 px desktop</text>
+<g transform="translate(0 56)">
+<rect x="0" y="12" width="1440" height="2365.9" fill="#fafafa"/>
+<text x="632.4" y="168.7" font-size="11" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="175.2" lengthAdjust="spacingAndGlyphs">FIND WHAT YOU NEED</text>
+<text x="539.9" y="238.3" font-size="64" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="360.2" lengthAdjust="spacingAndGlyphs">Search Élora</text>
+<rect x="360" y="281" width="720" height="58" rx="15" fill="#fff" stroke="#c9c9c9"/>
+<rect x="368" y="289" width="592.6" height="42" fill="#fff" stroke="#9a9a9a"/>
+<text x="382" y="315.6" font-size="16" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#8a8a8a">Search gifts, cakes, venues, photography...</text>
+<rect x="968.6" y="289" width="103.4" height="42" rx="10" fill="#cfcfcf" stroke="#8a8a8a"/>
+<text x="993.6" y="314.9" font-size="16" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="53.4" lengthAdjust="spacingAndGlyphs">Search</text>
+<text x="130" y="488.7" font-size="11" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="142" lengthAdjust="spacingAndGlyphs">SEARCH RESULTS</text>
+<text x="130" y="532.7" font-size="36" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="218.9" lengthAdjust="spacingAndGlyphs">Explore Élora</text>
+<text x="130" y="561.9" font-size="16" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="229.5" lengthAdjust="spacingAndGlyphs">39 items and providers available</text>
+<rect x="1132" y="523" width="178" height="43" rx="10" fill="#fff" stroke="#9a9a9a"/>
+<text x="1146" y="550.1" font-size="16" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#8a8a8a">Most Relevant</text>
+<path d="M1292 542.5l4 4 4-4" fill="none" stroke="#777"/>
+<path d="M130 643L1310 643" stroke="#d0d0d0"/>
+<path d="M130 642L268.9 642" stroke="#d0d0d0"/>
+<text x="147" y="622.9" font-size="16" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="69.3" lengthAdjust="spacingAndGlyphs">Products</text>
+<rect x="226.8" y="611" width="25.1" height="17" rx="8.5" fill="#fff" stroke="#c9c9c9"/>
+<text x="233.8" y="622.9" font-size="10" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">37</text>
+<text x="293.9" y="622.9" font-size="16" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="73.8" lengthAdjust="spacingAndGlyphs">Providers</text>
+<rect x="378.2" y="611" width="19.6" height="17" rx="8.5" fill="#fff" stroke="#c9c9c9"/>
+<text x="385.2" y="622.9" font-size="10" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">2</text>
+<rect x="130" y="673" width="280" height="510.3" rx="16" fill="#fff" stroke="#c9c9c9"/>
+<rect x="131" y="674" width="278" height="220" fill="#fff" stroke="#c9c9c9"/>
+<rect x="131" y="674" width="278" height="220" fill="#efefef" stroke="#bdbdbd"/><path d="M131 674L409 894M409 674L131 894" stroke="#cfcfcf"/>
+<text x="150" y="921.9" font-size="10" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="71.6" lengthAdjust="spacingAndGlyphs">CHOCOLATE</text>
+<text x="150" y="948.8" font-size="20" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="56" lengthAdjust="spacingAndGlyphs">FETE</text>
+<text x="150" y="974.1" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="224.8" lengthAdjust="spacingAndGlyphs">A selection of assorted chocolate bonbons</text>
+<rect x="150" y="985.9" width="236.8" height="6.6" rx="3" fill="#d9d9d9"/>
+<text x="150" y="1012.5" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="234.1" lengthAdjust="spacingAndGlyphs">variety of shapes and textures. Presented in</text>
+<rect x="150" y="1024.2" width="228.8" height="6.6" rx="3" fill="#d9d9d9"/>
+<text x="150" y="1050.8" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="229.5" lengthAdjust="spacingAndGlyphs">birthdays, anniversaries, Mother's Day, and</text>
+<rect x="150" y="1062.6" width="232.8" height="6.6" rx="3" fill="#d9d9d9"/>
+<text x="150" y="1089.2" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="136.1" lengthAdjust="spacingAndGlyphs">away from direct sunlight.</text>
+<text x="150" y="1131.4" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="72.5" lengthAdjust="spacingAndGlyphs">30.00 JOD</text>
+<rect x="302" y="1111.3" width="88" height="30" rx="8" fill="#cfcfcf" stroke="#8a8a8a"/>
+<text x="314" y="1130.1" font-size="11" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="64" lengthAdjust="spacingAndGlyphs">View Details</text>
+<rect x="430" y="673" width="280" height="510.3" rx="16" fill="#fff" stroke="#c9c9c9"/>
+<rect x="431" y="674" width="278" height="220" fill="#fff" stroke="#c9c9c9"/>
+<rect x="431" y="674" width="278" height="220" fill="#efefef" stroke="#bdbdbd"/><path d="M431 674L709 894M709 674L431 894" stroke="#cfcfcf"/>
+<text x="450" y="921.9" font-size="10" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="71.6" lengthAdjust="spacingAndGlyphs">CHOCOLATE</text>
+<text x="450" y="948.8" font-size="20" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="177.9" lengthAdjust="spacingAndGlyphs">Reine des Rêves -</text>
+<text x="450" y="970.8" font-size="20" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="233.8" lengthAdjust="spacingAndGlyphs">Chocolate Truffles Box</text>
+<text x="450" y="996.1" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="216.8" lengthAdjust="spacingAndGlyphs">An elegant gift box containing 9 assorted</text>
+<text x="450" y="1015.3" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="195.9" lengthAdjust="spacingAndGlyphs">chocolate truffles with cocoa dusting,</text>
+<text x="450" y="1034.5" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="226.8" lengthAdjust="spacingAndGlyphs">chocolate drizzle, and decorative toppings.</text>
+<text x="450" y="1053.6" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="214.8" lengthAdjust="spacingAndGlyphs">Presented in a luxurious olive-green and</text>
+<text x="450" y="1072.8" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="206.1" lengthAdjust="spacingAndGlyphs">gold box with a satin ribbon, perfect for</text>
+<text x="450" y="1092" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="156.1" lengthAdjust="spacingAndGlyphs">gifting and special occasions.</text>
+<text x="450" y="1134.2" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="72.5" lengthAdjust="spacingAndGlyphs">20.00 JOD</text>
+<rect x="602" y="1114.1" width="88" height="30" rx="8" fill="#cfcfcf" stroke="#8a8a8a"/>
+<text x="614" y="1132.9" font-size="11" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="64" lengthAdjust="spacingAndGlyphs">View Details</text>
+<rect x="730" y="673" width="280" height="510.3" rx="16" fill="#fff" stroke="#c9c9c9"/>
+<rect x="731" y="674" width="278" height="220" fill="#fff" stroke="#c9c9c9"/>
+<rect x="731" y="674" width="278" height="220" fill="#efefef" stroke="#bdbdbd"/><path d="M731 674L1009 894M1009 674L731 894" stroke="#cfcfcf"/>
+<text x="750" y="921.9" font-size="10" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="71.6" lengthAdjust="spacingAndGlyphs">CHOCOLATE</text>
+<text x="750" y="948.8" font-size="20" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="135.7" lengthAdjust="spacingAndGlyphs">Élora Golden</text>
+<text x="750" y="970.8" font-size="20" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="146.8" lengthAdjust="spacingAndGlyphs">Chocolate Box</text>
+<text x="750" y="996.1" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="205.5" lengthAdjust="spacingAndGlyphs">A luxurious chocolate gift box featuring</text>
+<text x="750" y="1015.3" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="213.5" lengthAdjust="spacingAndGlyphs">individually wrapped chocolate pieces in</text>
+<text x="750" y="1034.5" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="168.1" lengthAdjust="spacingAndGlyphs">elegant gold foil. Presented in a</text>
+<text x="750" y="1053.6" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="224.1" lengthAdjust="spacingAndGlyphs">sophisticated brown and gold drawer-style</text>
+<text x="750" y="1072.8" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="213.4" lengthAdjust="spacingAndGlyphs">box, perfect for birthdays, anniversaries,</text>
+<text x="750" y="1092" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="214.8" lengthAdjust="spacingAndGlyphs">corporate gifts, and special celebrations.</text>
+<text x="750" y="1134.2" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="72.5" lengthAdjust="spacingAndGlyphs">25.00 JOD</text>
+<rect x="902" y="1114.1" width="88" height="30" rx="8" fill="#cfcfcf" stroke="#8a8a8a"/>
+<text x="914" y="1132.9" font-size="11" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="64" lengthAdjust="spacingAndGlyphs">View Details</text>
+<rect x="1030" y="673" width="280" height="510.3" rx="16" fill="#fff" stroke="#c9c9c9"/>
+<rect x="1031" y="674" width="278" height="220" fill="#fff" stroke="#c9c9c9"/>
+<rect x="1031" y="674" width="278" height="220" fill="#efefef" stroke="#bdbdbd"/><path d="M1031 674L1309 894M1309 674L1031 894" stroke="#cfcfcf"/>
+<text x="1050" y="921.9" font-size="10" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="71.6" lengthAdjust="spacingAndGlyphs">CHOCOLATE</text>
+<text x="1050" y="948.8" font-size="20" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="161.7" lengthAdjust="spacingAndGlyphs">FETE Signature</text>
+<text x="1050" y="970.8" font-size="20" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="211.6" lengthAdjust="spacingAndGlyphs">Chocolate Collection</text>
+<text x="1050" y="996.1" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="233.5" lengthAdjust="spacingAndGlyphs">An elegant assortment of artisan chocolates</text>
+<text x="1050" y="1015.3" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="202.8" lengthAdjust="spacingAndGlyphs">featuring decorative toppings, intricate</text>
+<rect x="1050" y="1027.1" width="239.5" height="6.6" rx="3" fill="#d9d9d9"/>
+<rect x="1050" y="1046.2" width="230.1" height="6.6" rx="3" fill="#d9d9d9"/>
+<text x="1050" y="1072.8" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="182.1" lengthAdjust="spacingAndGlyphs">floral details, perfect for weddings,</text>
+<text x="1050" y="1092" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="221.5" lengthAdjust="spacingAndGlyphs">anniversaries, corporate gifts, and special</text>
+<text x="1050" y="1111.2" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="68" lengthAdjust="spacingAndGlyphs">celebrations.</text>
+<text x="1050" y="1153.4" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="72.5" lengthAdjust="spacingAndGlyphs">40.00 JOD</text>
+<rect x="1202" y="1133.3" width="88" height="30" rx="8" fill="#cfcfcf" stroke="#8a8a8a"/>
+<text x="1214" y="1152.1" font-size="11" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="64" lengthAdjust="spacingAndGlyphs">View Details</text>
+<rect x="130" y="1203.3" width="280" height="491.1" rx="16" fill="#fff" stroke="#c9c9c9"/>
+<rect x="131" y="1204.3" width="278" height="220" fill="#fff" stroke="#c9c9c9"/>
+<rect x="131" y="1204.3" width="278" height="220" fill="#efefef" stroke="#bdbdbd"/><path d="M131 1204.3L409 1424.3M409 1204.3L131 1424.3" stroke="#cfcfcf"/>
+<text x="150" y="1452.2" font-size="10" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="71.6" lengthAdjust="spacingAndGlyphs">CHOCOLATE</text>
+<text x="150" y="1479.1" font-size="20" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="199.7" lengthAdjust="spacingAndGlyphs">FETE Classic Cocoa</text>
+<text x="150" y="1501.1" font-size="20" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="81.9" lengthAdjust="spacingAndGlyphs">Truffles</text>
+<text x="150" y="1526.4" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="219.9" lengthAdjust="spacingAndGlyphs">Classic chocolate truffles coated in cocoa</text>
+<text x="150" y="1545.6" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="230.9" lengthAdjust="spacingAndGlyphs">powder and presented in an elegant golden</text>
+<text x="150" y="1564.8" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="224.8" lengthAdjust="spacingAndGlyphs">box with a transparent lid. A perfect choice</text>
+<rect x="150" y="1576.6" width="231.5" height="6.6" rx="3" fill="#d9d9d9"/>
+<text x="150" y="1603.1" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="56.7" lengthAdjust="spacingAndGlyphs">occasions.</text>
+<text x="150" y="1645.4" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="72.5" lengthAdjust="spacingAndGlyphs">22.00 JOD</text>
+<rect x="302" y="1625.3" width="88" height="30" rx="8" fill="#cfcfcf" stroke="#8a8a8a"/>
+<text x="314" y="1644" font-size="11" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="64" lengthAdjust="spacingAndGlyphs">View Details</text>
+<rect x="430" y="1203.3" width="280" height="491.1" rx="16" fill="#fff" stroke="#c9c9c9"/>
+<rect x="431" y="1204.3" width="278" height="220" fill="#fff" stroke="#c9c9c9"/>
+<rect x="431" y="1204.3" width="278" height="220" fill="#efefef" stroke="#bdbdbd"/><path d="M431 1204.3L709 1424.3M709 1204.3L431 1424.3" stroke="#cfcfcf"/>
+<text x="450" y="1452.2" font-size="10" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="71.6" lengthAdjust="spacingAndGlyphs">CHOCOLATE</text>
+<text x="450" y="1479.1" font-size="20" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="229.2" lengthAdjust="spacingAndGlyphs">FETE Assorted Truffle</text>
+<text x="450" y="1501.1" font-size="20" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="104.4" lengthAdjust="spacingAndGlyphs">Collection</text>
+<text x="450" y="1526.4" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="171.5" lengthAdjust="spacingAndGlyphs">A 250g assortment of chocolate,</text>
+<text x="450" y="1545.6" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="227.9" lengthAdjust="spacingAndGlyphs">champagne, and praline truffles, presented</text>
+<text x="450" y="1564.8" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="227.5" lengthAdjust="spacingAndGlyphs">in an elegant round blush-pink gift box with</text>
+<text x="450" y="1584" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="188.1" lengthAdjust="spacingAndGlyphs">gold detailing. Perfect for birthdays,</text>
+<text x="450" y="1603.1" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="198.8" lengthAdjust="spacingAndGlyphs">anniversaries, and special occasions.</text>
+<text x="450" y="1645.4" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="72.5" lengthAdjust="spacingAndGlyphs">30.00 JOD</text>
+<rect x="602" y="1625.3" width="88" height="30" rx="8" fill="#cfcfcf" stroke="#8a8a8a"/>
+<text x="614" y="1644" font-size="11" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="64" lengthAdjust="spacingAndGlyphs">View Details</text>
+<rect x="730" y="1203.3" width="280" height="491.1" rx="16" fill="#fff" stroke="#c9c9c9"/>
+<rect x="731" y="1204.3" width="278" height="220" fill="#fff" stroke="#c9c9c9"/>
+<rect x="731" y="1204.3" width="278" height="220" fill="#efefef" stroke="#bdbdbd"/><path d="M731 1204.3L1009 1424.3M1009 1204.3L731 1424.3" stroke="#cfcfcf"/>
+<text x="750" y="1452.2" font-size="10" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="71.6" lengthAdjust="spacingAndGlyphs">CHOCOLATE</text>
+<text x="750" y="1479.1" font-size="20" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="201.5" lengthAdjust="spacingAndGlyphs">FETE Cocoa Dusted</text>
+<text x="750" y="1501.1" font-size="20" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="159.1" lengthAdjust="spacingAndGlyphs">Chocolate Bites</text>
+<text x="750" y="1526.4" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="207.5" lengthAdjust="spacingAndGlyphs">Delicious cocoa-dusted chocolate bites</text>
+<text x="750" y="1545.6" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="234.1" lengthAdjust="spacingAndGlyphs">presented in an elegant caramel-colored gift</text>
+<text x="750" y="1564.8" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="216.1" lengthAdjust="spacingAndGlyphs">box with gold detailing and a brown satin</text>
+<text x="750" y="1584" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="188.8" lengthAdjust="spacingAndGlyphs">ribbon. Perfect for chocolate lovers,</text>
+<text x="750" y="1603.1" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="205.5" lengthAdjust="spacingAndGlyphs">thoughtful gifts, and special occasions.</text>
+<text x="750" y="1645.4" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="72.5" lengthAdjust="spacingAndGlyphs">16.00 JOD</text>
+<rect x="902" y="1625.3" width="88" height="30" rx="8" fill="#cfcfcf" stroke="#8a8a8a"/>
+<text x="914" y="1644" font-size="11" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="64" lengthAdjust="spacingAndGlyphs">View Details</text>
+<rect x="1030" y="1203.3" width="280" height="491.1" rx="16" fill="#fff" stroke="#c9c9c9"/>
+<rect x="1031" y="1204.3" width="278" height="220" fill="#fff" stroke="#c9c9c9"/>
+<rect x="1031" y="1204.3" width="278" height="220" fill="#efefef" stroke="#bdbdbd"/><path d="M1031 1204.3L1309 1424.3M1309 1204.3L1031 1424.3" stroke="#cfcfcf"/>
+<text x="1050" y="1452.2" font-size="10" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="71.6" lengthAdjust="spacingAndGlyphs">CHOCOLATE</text>
+<text x="1050" y="1479.1" font-size="20" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="215.2" lengthAdjust="spacingAndGlyphs">FETE Luxury Stuffed</text>
+<text x="1050" y="1501.1" font-size="20" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="102.9" lengthAdjust="spacingAndGlyphs">Dates Box</text>
+<text x="1050" y="1526.4" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="201.3" lengthAdjust="spacingAndGlyphs">An exquisite selection of stuffed dates</text>
+<text x="1050" y="1545.6" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="202.8" lengthAdjust="spacingAndGlyphs">featuring assorted nut and fruit fillings,</text>
+<text x="1050" y="1564.8" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="220.8" lengthAdjust="spacingAndGlyphs">beautifully arranged in an olive-green and</text>
+<text x="1050" y="1584" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="219.5" lengthAdjust="spacingAndGlyphs">gold gift box with a luxurious satin ribbon.</text>
+<text x="1050" y="1603.1" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="223.5" lengthAdjust="spacingAndGlyphs">Ideal for Ramadan, Eid, family gatherings,</text>
+<text x="1050" y="1622.3" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="101.4" lengthAdjust="spacingAndGlyphs">and elegant gifting.</text>
+<text x="1050" y="1664.5" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="72.5" lengthAdjust="spacingAndGlyphs">25.00 JOD</text>
+<rect x="1202" y="1644.4" width="88" height="30" rx="8" fill="#cfcfcf" stroke="#8a8a8a"/>
+<text x="1214" y="1663.2" font-size="11" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="64" lengthAdjust="spacingAndGlyphs">View Details</text>
+<rect x="130" y="1714.4" width="280" height="529.5" rx="16" fill="#fff" stroke="#c9c9c9"/>
+<rect x="131" y="1715.4" width="278" height="220" fill="#fff" stroke="#c9c9c9"/>
+<rect x="131" y="1715.4" width="278" height="220" fill="#efefef" stroke="#bdbdbd"/><path d="M131 1715.4L409 1935.4M409 1715.4L131 1935.4" stroke="#cfcfcf"/>
+<text x="150" y="1963.3" font-size="10" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="71.6" lengthAdjust="spacingAndGlyphs">CHOCOLATE</text>
+<text x="150" y="1990.2" font-size="20" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="227" lengthAdjust="spacingAndGlyphs">FETE Royal Chocolate</text>
+<text x="150" y="2012.2" font-size="20" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="70.6" lengthAdjust="spacingAndGlyphs">Platter</text>
+<text x="150" y="2037.5" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="194.1" lengthAdjust="spacingAndGlyphs">An elegant assortment of chocolates</text>
+<text x="150" y="2056.7" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="234.8" lengthAdjust="spacingAndGlyphs">featuring gold and light blue wrapped pieces</text>
+<text x="150" y="2075.9" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="201.5" lengthAdjust="spacingAndGlyphs">alongside textured chocolate pralines.</text>
+<text x="150" y="2095.1" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="230.8" lengthAdjust="spacingAndGlyphs">Beautifully arranged in a white serving bowl</text>
+<text x="150" y="2114.3" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="218.1" lengthAdjust="spacingAndGlyphs">with a golden base, perfect for weddings,</text>
+<text x="150" y="2133.5" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="220.2" lengthAdjust="spacingAndGlyphs">engagements, newborn celebrations, and</text>
+<text x="150" y="2152.6" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="70.7" lengthAdjust="spacingAndGlyphs">luxury gifting.</text>
+<text x="150" y="2194.9" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="72.5" lengthAdjust="spacingAndGlyphs">37.00 JOD</text>
+<rect x="302" y="2174.8" width="88" height="30" rx="8" fill="#cfcfcf" stroke="#8a8a8a"/>
+<text x="314" y="2193.5" font-size="11" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="64" lengthAdjust="spacingAndGlyphs">View Details</text>
+<rect x="430" y="1714.4" width="280" height="529.5" rx="16" fill="#fff" stroke="#c9c9c9"/>
+<rect x="431" y="1715.4" width="278" height="220" fill="#fff" stroke="#c9c9c9"/>
+<rect x="431" y="1715.4" width="278" height="220" fill="#efefef" stroke="#bdbdbd"/><path d="M431 1715.4L709 1935.4M709 1715.4L431 1935.4" stroke="#cfcfcf"/>
+<text x="450" y="1963.3" font-size="10" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="71.6" lengthAdjust="spacingAndGlyphs">CHOCOLATE</text>
+<text x="450" y="1990.2" font-size="20" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="160.1" lengthAdjust="spacingAndGlyphs">FETE Ramadan</text>
+<text x="450" y="2012.2" font-size="20" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="177.8" lengthAdjust="spacingAndGlyphs">Chocolate Platter</text>
+<text x="450" y="2037.5" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="232.1" lengthAdjust="spacingAndGlyphs">A festive assortment of chocolates featuring</text>
+<text x="450" y="2056.7" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="184.1" lengthAdjust="spacingAndGlyphs">crescent-shaped white chocolates,</text>
+<text x="450" y="2075.9" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="213.5" lengthAdjust="spacingAndGlyphs">chocolate-coated treats, and individually</text>
+<text x="450" y="2095.1" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="200.8" lengthAdjust="spacingAndGlyphs">wrapped chocolate pieces. Beautifully</text>
+<text x="450" y="2114.3" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="206.1" lengthAdjust="spacingAndGlyphs">arranged in a decorative ivory tray with</text>
+<text x="450" y="2133.5" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="215.4" lengthAdjust="spacingAndGlyphs">traditional geometric patterns, perfect for</text>
+<text x="450" y="2152.6" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="227.5" lengthAdjust="spacingAndGlyphs">Ramadan, Eid, Iftar gatherings, and festive</text>
+<text x="450" y="2171.8" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="35.4" lengthAdjust="spacingAndGlyphs">gifting.</text>
+<text x="450" y="2214" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="72.5" lengthAdjust="spacingAndGlyphs">42.00 JOD</text>
+<rect x="602" y="2193.9" width="88" height="30" rx="8" fill="#cfcfcf" stroke="#8a8a8a"/>
+<text x="614" y="2212.7" font-size="11" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="64" lengthAdjust="spacingAndGlyphs">View Details</text>
+<rect x="730" y="1714.4" width="280" height="529.5" rx="16" fill="#fff" stroke="#c9c9c9"/>
+<rect x="731" y="1715.4" width="278" height="220" fill="#fff" stroke="#c9c9c9"/>
+<rect x="731" y="1715.4" width="278" height="220" fill="#efefef" stroke="#bdbdbd"/><path d="M731 1715.4L1009 1935.4M1009 1715.4L731 1935.4" stroke="#cfcfcf"/>
+<text x="750" y="1963.3" font-size="10" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="57" lengthAdjust="spacingAndGlyphs">FLOWERS</text>
+<text x="750" y="1990.2" font-size="20" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="200.8" lengthAdjust="spacingAndGlyphs">Blush Pink &amp; White</text>
+<text x="750" y="2012.2" font-size="20" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="142.7" lengthAdjust="spacingAndGlyphs">Rose Bouquet</text>
+<text x="750" y="2037.5" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="230.1" lengthAdjust="spacingAndGlyphs">A charming bouquet of pink and ivory roses</text>
+<text x="750" y="2056.7" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="201.5" lengthAdjust="spacingAndGlyphs">complemented by delicate purple filler</text>
+<text x="750" y="2075.9" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="192.6" lengthAdjust="spacingAndGlyphs">flowers and lush greenery. Elegantly</text>
+<text x="750" y="2095.1" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="218.8" lengthAdjust="spacingAndGlyphs">wrapped in blush-pink paper and finished</text>
+<text x="750" y="2114.3" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="214.8" lengthAdjust="spacingAndGlyphs">with a cream ribbon and a greeting card.</text>
+<rect x="750" y="2126.1" width="223.5" height="6.6" rx="3" fill="#d9d9d9"/>
+<text x="772.7" y="2152.6" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="153.4" lengthAdjust="spacingAndGlyphs">gifts, and romantic surprises.</text>
+<text x="750" y="2194.9" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="72.5" lengthAdjust="spacingAndGlyphs">22.00 JOD</text>
+<rect x="902" y="2174.8" width="88" height="30" rx="8" fill="#cfcfcf" stroke="#8a8a8a"/>
+<text x="914" y="2193.5" font-size="11" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="64" lengthAdjust="spacingAndGlyphs">View Details</text>
+<rect x="1030" y="1714.4" width="280" height="529.5" rx="16" fill="#fff" stroke="#c9c9c9"/>
+<rect x="1031" y="1715.4" width="278" height="220" fill="#fff" stroke="#c9c9c9"/>
+<rect x="1031" y="1715.4" width="278" height="220" fill="#efefef" stroke="#bdbdbd"/><path d="M1031 1715.4L1309 1935.4M1309 1715.4L1031 1935.4" stroke="#cfcfcf"/>
+<text x="1050" y="1963.3" font-size="10" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="57" lengthAdjust="spacingAndGlyphs">FLOWERS</text>
+<text x="1050" y="1990.2" font-size="20" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="181" lengthAdjust="spacingAndGlyphs">Sweet Blush Rose</text>
+<text x="1050" y="2012.2" font-size="20" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="87.3" lengthAdjust="spacingAndGlyphs">Bouquet</text>
+<text x="1050" y="2037.5" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="201.5" lengthAdjust="spacingAndGlyphs">An elegant bouquet of soft pink roses,</text>
+<rect x="1050" y="2049.3" width="239.8" height="6.6" rx="3" fill="#d9d9d9"/>
+<text x="1050" y="2075.9" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="206.8" lengthAdjust="spacingAndGlyphs">flowers. Beautifully arranged in layered</text>
+<text x="1050" y="2095.1" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="231.5" lengthAdjust="spacingAndGlyphs">blush-pink and ivory wrapping, finished with</text>
+<rect x="1050" y="2106.9" width="237.5" height="6.6" rx="3" fill="#d9d9d9"/>
+<text x="1050" y="2133.5" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="222.8" lengthAdjust="spacingAndGlyphs">birthdays, graduations, anniversaries, and</text>
+<text x="1050" y="2152.6" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="72.8" lengthAdjust="spacingAndGlyphs">Mother's Day.</text>
+<text x="1050" y="2194.9" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="72.5" lengthAdjust="spacingAndGlyphs">30.00 JOD</text>
+<rect x="1202" y="2174.8" width="88" height="30" rx="8" fill="#cfcfcf" stroke="#8a8a8a"/>
+<text x="1214" y="2193.5" font-size="11" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="64" lengthAdjust="spacingAndGlyphs">View Details</text>
+<text x="658.2" y="2279.9" font-size="16" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="123.7" lengthAdjust="spacingAndGlyphs">Showing 12 of 37</text>
+<rect x="585" y="2295.9" width="270" height="4" fill="#fff" stroke="#c9c9c9"/>
+<rect x="633" y="2311.9" width="174" height="44" rx="22" fill="#fff" stroke="#9a9a9a"/>
+<text x="667" y="2338.9" font-size="16" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="80.9" lengthAdjust="spacingAndGlyphs">Show more</text>
+<text x="764" y="2337.9" font-size="16" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333">⌄</text>
+<rect x="36" y="12" width="1368" height="60" rx="30" fill="#fafafa" stroke="#d0d0d0"/>
+<text x="68.7" y="56.4" font-size="42" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="82.5" lengthAdjust="spacingAndGlyphs">Élora</text>
+<rect x="1282.4" y="18" width="88.9" height="48" rx="24" fill="#cfcfcf" stroke="#8a8a8a"/>
+<text x="1306.4" y="47.4" font-size="16" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="40.9" lengthAdjust="spacingAndGlyphs">Login</text>
+<text x="382.5" y="47.4" font-size="16" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="45.3" lengthAdjust="spacingAndGlyphs">Home</text>
+<text x="764" y="47.4" font-size="16" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="100.4" lengthAdjust="spacingAndGlyphs">How It Works</text>
+<text x="890.4" y="47.4" font-size="16" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="70.6" lengthAdjust="spacingAndGlyphs">About Us</text>
+<circle cx="1206.4" cy="42" r="8.1" fill="none" stroke="#8a8a8a"/>
+<circle cx="1254.4" cy="42" r="8.1" fill="none" stroke="#8a8a8a"/>
+<text x="453.8" y="47.4" font-size="16" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="39.3" lengthAdjust="spacingAndGlyphs">Shop</text>
+<circle cx="506.5" cy="42" r="5" fill="none" stroke="#8a8a8a"/>
+<text x="538" y="47.4" font-size="16" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="181" lengthAdjust="spacingAndGlyphs">Services &amp; Experiences</text>
+<circle cx="732.5" cy="42" r="5" fill="none" stroke="#8a8a8a"/>
+<rect x="18" y="724" width="46" height="46" rx="23" fill="#cfcfcf" stroke="#8a8a8a"/>
+<circle cx="41" cy="747" r="9.7" fill="none" stroke="#8a8a8a"/>
+<rect x="18" y="836" width="46" height="46" rx="23" fill="#fff" stroke="#9a9a9a"/>
+<text x="35.3" y="865.8" font-size="20" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333">☾</text>
+<rect x="18" y="780" width="46" height="46" rx="23" fill="#fff" stroke="#9a9a9a"/>
+<text x="35.8" y="807.6" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">ع</text>
+<a href="customer-product-details.svg"><title>customer-product-details</title><rect x="302" y="1111.3" width="88" height="30" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-product-details.svg"><title>customer-product-details</title><rect x="602" y="1114.1" width="88" height="30" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-product-details.svg"><title>customer-product-details</title><rect x="902" y="1114.1" width="88" height="30" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-product-details.svg"><title>customer-product-details</title><rect x="1202" y="1133.3" width="88" height="30" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-product-details.svg"><title>customer-product-details</title><rect x="302" y="1625.3" width="88" height="30" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-product-details.svg"><title>customer-product-details</title><rect x="602" y="1625.3" width="88" height="30" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-product-details.svg"><title>customer-product-details</title><rect x="902" y="1625.3" width="88" height="30" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-product-details.svg"><title>customer-product-details</title><rect x="1202" y="1644.4" width="88" height="30" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-product-details.svg"><title>customer-product-details</title><rect x="302" y="2174.8" width="88" height="30" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-product-details.svg"><title>customer-product-details</title><rect x="602" y="2193.9" width="88" height="30" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-product-details.svg"><title>customer-product-details</title><rect x="902" y="2174.8" width="88" height="30" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-product-details.svg"><title>customer-product-details</title><rect x="1202" y="2174.8" width="88" height="30" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-home.svg"><title>customer-home</title><rect x="68.7" y="20.1" width="88.5" height="43.8" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-login.svg"><title>customer-login</title><rect x="1282.4" y="18" width="88.9" height="48" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-home.svg"><title>customer-home</title><rect x="380.5" y="14" width="49.3" height="56" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-how-it-works.svg"><title>customer-how-it-works</title><rect x="762" y="14" width="104.4" height="56" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-about.svg"><title>customer-about</title><rect x="888.4" y="14" width="74.6" height="56" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-categories.svg"><title>customer-categories</title><rect x="451.8" y="14" width="62.3" height="56" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-services.svg"><title>customer-services</title><rect x="536" y="14" width="204" height="56" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+</g>
+</svg>

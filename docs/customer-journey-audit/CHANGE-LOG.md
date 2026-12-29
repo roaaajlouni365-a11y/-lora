@@ -319,3 +319,12 @@ The style changes in `customer-orders-paged.css`, `customer-order-unified.css`, 
 - Test: `tests/ai-assistant-cycle/personality.cjs everyday` (400 questions). Report: `docs/ai-assistant-cycle-audit/REPORT.md`.
 - "Did you mean ...?" buttons and a support link appear when the assistant is not sure of a question. About 370 more phrasings are known. Tests: `personality.cjs buttons` and `personality.cjs everyday` (559 questions).
 - The assistant refuses requests for passwords or other customers' data, explains how it chooses, and reads two people in one message. Discussion questions: `docs/ai-assistant-cycle-audit/DISCUSSION-QUESTIONS.md`. Test: `personality.cjs everyday:discussion`.
+
+## Everyday conversation, 27 Dec 2026
+
+| Files | Change |
+|---|---|
+| `Web/Services/Ai/Assistant/TalkMeaning.cs`, `EloraAssistantService.Chat.cs`, `EloraAssistantService.cs`, `SiteKnowledgeService.cs` | Ordinary talk and one-word messages are understood and answered; the last two messages help to understand the next one |
+| `Web/appsettings.json`, `Web/Services/Ai/AiOptions.cs`, `GiftPersonality.cs` | The new `EloraTalk` feature is registered and warmed up |
+| `tests/ai-assistant-cycle/talk.json`, `personality.cjs`, `everyday.json` | 80 messages of talk and 20 requests that must stay requests |
+| `EloraAssistantService.Chat.cs`, `EloraAssistantService.cs`, `GiftLexicon.cs`, `personality.cjs` | A message that only tells the budget ("الرينج 50", "معي خمسين", "my range is 50") adjusts the last request |

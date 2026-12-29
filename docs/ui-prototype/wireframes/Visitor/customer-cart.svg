@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 958" width="1440" height="958">
+<title>ÉLORA wireframe - Visitor - Cart</title>
+<rect width="1440" height="958" fill="#fff"/>
+<rect width="1440" height="56" fill="#333"/><text x="24" y="35" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#fff">Visitor / Cart</text><text x="1416" y="35" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#ccc">customer-cart  |  1440 px desktop</text>
+<g transform="translate(0 56)">
+<rect x="0" y="12" width="1440" height="890" fill="#fafafa"/>
+<text x="86.4" y="176.6" font-size="57.6" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="255.4" lengthAdjust="spacingAndGlyphs">Your Cart</text>
+<text x="86.4" y="221.1" font-size="20" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="272.5" lengthAdjust="spacingAndGlyphs">You have 0 items in your cart.</text>
+<rect x="43.2" y="271.3" width="860.5" height="476.2" rx="22" fill="#fff" stroke="#c9c9c9"/>
+<rect x="44.2" y="272.3" width="858.5" height="86" fill="#fff" stroke="#c9c9c9"/>
+<circle cx="86.2" cy="315.3" r="14.4" fill="none" stroke="#8a8a8a"/>
+<text x="114.2" y="325.1" font-size="28.8" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="139.7" lengthAdjust="spacingAndGlyphs">Cart Items</text>
+<text x="267.9" y="325.1" font-size="28.8" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="34.8" lengthAdjust="spacingAndGlyphs">(0)</text>
+<circle cx="781" cy="315.3" r="7.2" fill="none" stroke="#8a8a8a"/>
+<text x="796" y="320.8" font-size="16" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="78.6" lengthAdjust="spacingAndGlyphs">Clear Cart</text>
+<rect x="64.2" y="418.3" width="818.5" height="96" fill="#fff" stroke="#c9c9c9"/>
+<text x="432.2" y="486.2" font-size="60" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555">🛒</text>
+<text x="369.2" y="562.3" font-size="25" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="208.4" lengthAdjust="spacingAndGlyphs">Your cart is empty</text>
+<rect x="277" y="592.4" width="392.8" height="8.8" rx="3" fill="#d9d9d9"/>
+<rect x="379.4" y="634.9" width="188.1" height="51.6" rx="11" fill="#cfcfcf" stroke="#8a8a8a"/>
+<text x="399.4" y="665.9" font-size="16" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="148.1" lengthAdjust="spacingAndGlyphs">Explore Categories</text>
+<rect x="931.7" y="271.3" width="465.1" height="472.8" rx="22" fill="#fff" stroke="#c9c9c9"/>
+<rect x="932.7" y="272.3" width="463.1" height="86" fill="#fff" stroke="#c9c9c9"/>
+<circle cx="972.7" cy="315.3" r="14.4" fill="none" stroke="#8a8a8a"/>
+<text x="1002.7" y="325.1" font-size="28.8" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="216.7" lengthAdjust="spacingAndGlyphs">Order Summary</text>
+<rect x="932.7" y="358.3" width="463.1" height="384.8" fill="#fff" stroke="#c9c9c9"/>
+<path d="M956.7 437.7L1371.8 437.7" stroke="#d0d0d0"/>
+<text x="956.7" y="414.7" font-size="17" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="142.3" lengthAdjust="spacingAndGlyphs">Subtotal (0 items)</text>
+<text x="1285.3" y="415.3" font-size="19" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="86.5" lengthAdjust="spacingAndGlyphs">0.00 JOD</text>
+<path d="M956.7 493.1L1371.8 493.1" stroke="#d0d0d0"/>
+<text x="956.7" y="470.1" font-size="17" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="63.2" lengthAdjust="spacingAndGlyphs">Delivery</text>
+<text x="1285.3" y="470.7" font-size="19" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="86.5" lengthAdjust="spacingAndGlyphs">0.00 JOD</text>
+<rect x="956.7" y="511.1" width="415.1" height="66" rx="12" fill="#fff" stroke="#c9c9c9"/>
+<text x="972.7" y="552.6" font-size="25" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="59.3" lengthAdjust="spacingAndGlyphs">Total</text>
+<text x="1237.5" y="553" font-size="26" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="118.3" lengthAdjust="spacingAndGlyphs">0.00 JOD</text>
+<rect x="956.7" y="601.1" width="415.1" height="54" rx="14" fill="#cfcfcf" stroke="#8a8a8a"/>
+<circle cx="1062.9" cy="628.1" r="9" fill="none" stroke="#8a8a8a"/>
+<text x="1086.2" y="633.9" font-size="17" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="161.2" lengthAdjust="spacingAndGlyphs">Sign in to Checkout</text>
+<circle cx="1268.1" cy="628.1" r="9" fill="none" stroke="#8a8a8a"/>
+<rect x="956.7" y="669.1" width="415.1" height="50" rx="14" fill="#fff" stroke="#9a9a9a"/>
+<circle cx="1077.6" cy="694.1" r="7.7" fill="none" stroke="#8a8a8a"/>
+<text x="1099" y="699.3" font-size="17" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="159.3" lengthAdjust="spacingAndGlyphs">Continue Shopping</text>
+<rect x="36" y="12" width="1368" height="60" rx="30" fill="#fafafa" stroke="#d0d0d0"/>
+<text x="68.7" y="56.4" font-size="42" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="82.5" lengthAdjust="spacingAndGlyphs">Élora</text>
+<rect x="1282.4" y="18" width="88.9" height="48" rx="24" fill="#cfcfcf" stroke="#8a8a8a"/>
+<text x="1306.4" y="47.4" font-size="16" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="40.9" lengthAdjust="spacingAndGlyphs">Login</text>
+<circle cx="1206.4" cy="42" r="8.1" fill="none" stroke="#8a8a8a"/>
+<circle cx="1254.4" cy="42" r="8.1" fill="none" stroke="#8a8a8a"/>
+<rect x="18" y="724" width="46" height="46" rx="23" fill="#cfcfcf" stroke="#8a8a8a"/>
+<circle cx="41" cy="747" r="9.7" fill="none" stroke="#8a8a8a"/>
+<rect x="18" y="836" width="46" height="46" rx="23" fill="#fff" stroke="#9a9a9a"/>
+<text x="35.3" y="865.8" font-size="20" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333">☾</text>
+<rect x="18" y="780" width="46" height="46" rx="23" fill="#fff" stroke="#9a9a9a"/>
+<text x="35.8" y="807.6" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">ع</text>
+<a href="customer-categories.svg"><title>customer-categories</title><rect x="379.4" y="634.9" width="188.1" height="51.6" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-categories.svg"><title>customer-categories</title><rect x="956.7" y="669.1" width="415.1" height="50" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-home.svg"><title>customer-home</title><rect x="68.7" y="20.1" width="88.5" height="43.8" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-login.svg"><title>customer-login</title><rect x="1282.4" y="18" width="88.9" height="48" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+</g>
+</svg>

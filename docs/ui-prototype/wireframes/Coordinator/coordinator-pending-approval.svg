@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 956" width="1440" height="956">
+<title>ÉLORA wireframe - Coordinator - Pending approval</title>
+<rect width="1440" height="956" fill="#fff"/>
+<rect width="1440" height="56" fill="#333"/><text x="24" y="35" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#fff">Coordinator / Pending approval</text><text x="1416" y="35" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#ccc">coordinator-pending-approval  |  1440 px desktop</text>
+<g transform="translate(0 56)">
+<rect x="0" y="0" width="1440" height="900" fill="#fafafa"/>
+<rect x="0" y="0" width="1440" height="900" fill="#fafafa"/>
+<rect x="0" y="0" width="1440" height="900" fill="#fafafa"/>
+<rect x="40" y="24" width="1360" height="79.6" fill="#fafafa"/>
+<path d="M40 103.6L1400 103.6" stroke="#d0d0d0"/>
+<rect x="40" y="32.3" width="85.2" height="38" rx="19" fill="#fff" stroke="#9a9a9a"/>
+<circle cx="62.1" cy="51.3" r="6.3" fill="none" stroke="#8a8a8a"/>
+<text x="76.3" y="56.1" font-size="14" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="33" lengthAdjust="spacingAndGlyphs">Back</text>
+<text x="145.2" y="70.4" font-size="54" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="106" lengthAdjust="spacingAndGlyphs">Élora</text>
+<rect x="1135.3" y="27.3" width="48" height="48" rx="24" fill="#fff" stroke="#c9c9c9"/>
+<circle cx="1159.3" cy="51.3" r="11.3" fill="none" stroke="#8a8a8a"/>
+<text x="1195.3" y="45.7" font-size="16" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="61.5" lengthAdjust="spacingAndGlyphs">pending</text>
+<text x="1195.3" y="68.7" font-size="13" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="74.8" lengthAdjust="spacingAndGlyphs">Photographer</text>
+<rect x="1288.1" y="31.3" width="111.9" height="40" rx="20" fill="#cfcfcf" stroke="#8a8a8a"/>
+<circle cx="1312.1" cy="51.3" r="6.3" fill="none" stroke="#8a8a8a"/>
+<text x="1327.1" y="56.1" font-size="14" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="55.9" lengthAdjust="spacingAndGlyphs">Sign Out</text>
+<rect x="180" y="147.6" width="1080" height="500.9" rx="18" fill="#fafafa" stroke="#d0d0d0"/>
+<rect x="624.1" y="192.6" width="191.8" height="34" rx="17" fill="#fff" stroke="#c9c9c9"/>
+<text x="644.1" y="213.7" font-size="12" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="151.8" lengthAdjust="spacingAndGlyphs">APPLICATION STATUS</text>
+<text x="440" y="287.6" font-size="44" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="560" lengthAdjust="spacingAndGlyphs">Your application is under review</text>
+<rect x="310.6" y="322.7" width="818.8" height="9.4" rx="3" fill="#d9d9d9"/>
+<rect x="523.6" y="350.7" width="392.8" height="9.4" rx="3" fill="#d9d9d9"/>
+<rect x="653" y="389.5" width="133.9" height="40" rx="20" fill="#fff" stroke="#c9c9c9"/>
+<circle cx="682.5" cy="409.5" r="8.6" fill="none" stroke="#8a8a8a"/>
+<text x="702" y="415.3" font-size="17" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="64.9" lengthAdjust="spacingAndGlyphs">Pending</text>
+<rect x="217" y="455.5" width="1006" height="82" rx="18" fill="#fff" stroke="#c9c9c9"/>
+<circle cx="247" cy="496.5" r="8.6" fill="none" stroke="#8a8a8a"/>
+<text x="273" y="501.4" font-size="17" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="65.3" lengthAdjust="spacingAndGlyphs">pending</text>
+<path d="M537.6 475.5L537.6 517.5" stroke="#d0d0d0"/>
+<circle cx="568.6" cy="496.5" r="8.6" fill="none" stroke="#8a8a8a"/>
+<text x="594.6" y="500.4" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="151.4" lengthAdjust="spacingAndGlyphs">pending@example.invalid</text>
+<path d="M922.4 475.5L922.4 517.5" stroke="#d0d0d0"/>
+<circle cx="953.4" cy="496.5" r="8.6" fill="none" stroke="#8a8a8a"/>
+<text x="979.4" y="500.4" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="63.7" lengthAdjust="spacingAndGlyphs">Submitted:</text>
+<text x="1047.3" y="500.4" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="79.5" lengthAdjust="spacingAndGlyphs">27 Dec 2026</text>
+<rect x="217" y="563.5" width="495" height="54" rx="12" fill="#cfcfcf" stroke="#8a8a8a"/>
+<circle cx="413.2" cy="590.5" r="8.6" fill="none" stroke="#8a8a8a"/>
+<text x="434.7" y="595.6" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="90.7" lengthAdjust="spacingAndGlyphs">Check Status</text>
+<rect x="728" y="563.5" width="495" height="54" rx="12" fill="#fff" stroke="#9a9a9a"/>
+<circle cx="912.6" cy="590.5" r="8.6" fill="none" stroke="#8a8a8a"/>
+<text x="934.1" y="595.6" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="113.8" lengthAdjust="spacingAndGlyphs">Contact Support</text>
+<rect x="18" y="836" width="46" height="46" rx="23" fill="#cfcfcf" stroke="#8a8a8a"/>
+<text x="35.3" y="865.3" font-size="20" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333">☾</text>
+<rect x="18" y="780" width="46" height="46" rx="23" fill="#cfcfcf" stroke="#8a8a8a"/>
+<text x="35.8" y="807.6" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">ع</text>
+<a href="../Customer/customer-home.svg"><title>customer-home</title><rect x="40" y="32.3" width="85.2" height="38" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="../Customer/customer-home.svg"><title>customer-home</title><rect x="145.2" y="24" width="112" height="54.6" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+</g>
+</svg>

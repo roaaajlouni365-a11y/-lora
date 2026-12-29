@@ -1,0 +1,371 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1778" width="1440" height="1778">
+<title>ÉLORA Coordinator - Calendar</title>
+<style>@import url("https://fonts.googleapis.com/css2?family=Antic+Didone&amp;family=Antic+Slab&amp;family=Cormorant+Garamond:ital,wght@0,400..700;1,400..700&amp;family=DM+Sans:wght@400..700&amp;family=Great+Vibes&amp;family=Inter:wght@400..700&amp;family=Jost:wght@400..700&amp;family=Playfair+Display:ital,wght@0,400..700;1,400..700&amp;family=Waterfall&amp;display=swap");</style><defs><image id="p0" width="24" height="24" preserveAspectRatio="none" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAF/klEQVR4AexYz48UVRCu6tldd3r4MTPhAsYIGjhoUGLUhIMYowfRCxg03kBIjAezO4sgfwOIMLvxYEyA5apGuBg8aAxcSJQY/HkAFQwBLmRmQGZmZXe6/L7XPe4uy8z09szGkGzn1XtV1VXf96pfT7+e9uQ+PxYL+L8XcHEFFlegyyuweAt1eQG7Tu/ZCuwQGRzK5F8u+Pnxgp+7BGkUMnlz4ucasOHLjzOGsV3PPALouoB3B5evwaSPZP1cFWCnRGW7qK6GwIxYVD1xPtnuiZxiLHOYG0UkHoCXLHdEJF3I5D7oS6X+FJWdophkXCjGIoe5xCBW3NS74xIVUBjMrjY/f0ZE98iMw8z+ELF9wdTUukq1lC5WS0qhTh/PhTEzkoBBLGLO9MbV511AIZPdIJ6eEZWnmyRm8r2JPTlaK68tVssHxv65dXFcZKJ5njp9PMcYxjKned5hAdNh/+eMp8yrgPcGsw+beJ+K6kOEx9WcFAt2XauVNo5Wyz/BZ5BOzRjLHOY6DGYAk9jkoBlXYhewT3LLp1LeERVZG4LbDTV9vlirHP1MpBH6pvuRgdz6YT/3O4X69JlQYw5ziSFiN+glNjn2gYt2HIlbgE74ugcEL4agVtGg8WqxXjob2nP7oF9eUdVHKdTnRoQeYhBLxCr0kINc0KGi79BiFTDkL38KOLshgiU3C/Sdw/Vb39HuhRCLmIYjwtsdcUZm6yFOAeqJ95aq+A5G9fN6vfSF03vYOUxgE5Jc5ITecRU6FoDNZrWIbhEeZnc0kMOfiEzS7KUQk9hY4jshrm4JuUOrVd+xgJSn60XlQQKY6LdaL52nvhBCbHI4bHA6bme07joWoKIvTafbicMi9Wm7t1qIbSeaqLO5m97ZY9sCsM1mTPUxl2I2ZYH86vQF7ByH2RQpyM05UG8lbQswWZpG4kqIYGlveBJco76QQg5yRRwrozlE5tyhbQENv9GPH9WSMM3uiDeZ6PZRkzd3P7B0XYjToXcc4GKY2RI3B+otpG0BLXLiuU3d7uqCVTc0Un2/DGdye98W6Xe+HnVeO5xULTUpqrfDGB2QoJ+3VGh26PGuM25BMIy9aZKhqtqPH+UB38+dbvvm6TjAFSbddnOg3kLaFqDyN2+Z68xVsRWBeKuoxxG+64zWK2Ma2DrchtOvHKobzdMLw+ns0OsiqbuxyEGuyH89mkNkzh3aFnBQpKpmv7k01T5syY87fR5dcaJy+Wqt/Nyc1fC80VV+Hv8uZ4M5DnDRS27OgXoraVsAk/Du/jXHUHRrkn9PrVYDt1c1xA37EFu3hpbgyWczuJve2WPHAhqB/Qykq0zD0r5g6fwG6kmkuRqByGbK9XoZtU0jEZsczmNy1XE7o3XXsYCPJm5exrU46SBUB8yTkW6eJJhxY6xa+opC3eGiIyax8dAYgIlmJ0NuqG1axwKQi80xOGYmNeioxbal0/nXnN7DzmGabSMkuQIJjkE3SNsWpwAZq938ASiHILhAqurZxyPpZc/S7oUQi5hA1gjvUMQZma2HWAUg3QZrdhCX4xvoaJo1L/VlIZ3fCKOrRgxiiWhWcJCDXKGKvkOLW4Dsl/LNvkawCwQXQ0xdYWqnC352572e52FM6545zCWGiK4QHMQmB7lgxmqxCyDahxOVv1SCN7AxXaGNJe8X9Y7geX4WrwlPwKeQTk0Zyxzmqmq/SzC7QmxyODtmN68CiFmsVs5LYJvwaD1Hm6Iqz6joj/gCcbGQyb0/9MCytdihBnmOQp0+nmMMY5nDc05MzhHTYTtH/G7eBRCaz3OtlTbhkYSNkp5QFF8hRHS/19d3IZvJ1wvRx13q9PFcGCMzDjtILGLOcMZWExVAdP57wpe2vVONxiNYjaO4rQL6Y4lZwBzmEoNYsfLuEZS4gCYWNptLxVppV6VWzqCCzZjYcRRzGQIzinITNvjkOJybGcsc5kYRiYeuC2gyu++f2GExsR3FWnkNJFWMPu463flKO7gDM7aZ1+3YswK6nUjS/IUpIOlsEuQtFpDgovU0ZXEFeno5E4Dd9yvwLwAAAP//eD1XcAAAAAZJREFUAwBd04l/KjF41wAAAABJRU5ErkJggg=="/><image id="p1" width="24" height="24" preserveAspectRatio="none" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAADA0lEQVR4AexYsW7UQBCdce4icUYiDikQQjTQUCAogII+EvAByQekRlz4AISoqIgRdT4g+QBASo8QUIAoaKBBFBQhDhI+UC7xsM97K06nUzx3u7kQxZaevbvzPG/e7tryXURH/KgNHPYC1itQr4DnDNRbyHMCvW/3XoHl6eTyvVbyGUC7qiJwwAXQruJXxb0NFE26w8wXALSrBMEBF0C7il8V9zZQJXDQ8eNl4O6J2XPtOFlrt5K9djwrABM/drOMNsb2AzhD+WXOZA0aLq65qlegPX3yUsT0logXiFl9H2mPMicvQANa2ttUhTwkakiz+YCZzmgTj8uDBrSgqckRaUhZHJ9moRsabggOtKCpyaUywCKREDU0CUNwoAVNTa5IQ/qfObWBw16dkVdARL6S/Dmb5lscEshZ5h5xRkYwMGLmCdFrA26i8WmMT2SgHc9cdePuijHEAHDduO812Arg05h7n9VEvLHcOnWNeodt84aLg9sLeV+CGZgieUkkm7YinhOOXqBwAG0inqPykE3LLTvep2AGnuTbH1iK2/0mCopeAdRXPDjgUqAjmAHUs9L5+Q4FOhNmyzQBxDCGGDi2H+Yc1ABKQoHmfb5kIOgDaBssIYZ+SAQ3gD1vZn3VgF2haBusIubGQl2DGkCB/Q+smfUuYIv992DbfphzMAP345kr/cVjz0dU3ATQtuVaE+Davv85mIE94ls08LbBngfw8PabsFwKcgQzEHXpudkuXwBT7DwKdxXatswjBoDrYr7XYAZWdrKPTzvZRSDNt98PFoYxxABwB+Pj9oMZGLcA3/tUBoS5MO/EXStmHkRpnLftcGcpc9rPDWhBU5NdZSDJ8x/C9AYJmanFUeP1fn9ejRNDTuSGBrSgiXYVVAbMfzS73O0+EqHvVQl949CAFjQ1uVQGkCjd+fWpELpu3jDrJFJgLCjKnLIODWhpc6sNIOGz31vf0jxbTDvZVBr4N7HNmS1CA1pajGRAm3SSvIMxMEEHtYEJTvZQqXoFhk7LBAeP/Ar8BQAA///Rdge9AAAABklEQVQDAMPqxHCJfByGAAAAAElFTkSuQmCC"/><image id="p2" width="21" height="21" preserveAspectRatio="none" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACoAAAAqCAYAAADFw8lbAAABt0lEQVR4AeyWu0rEQBSGE3sRGwUfwd7GystbqJW1jQiCNioWYmEh9nb6DFp4qWzsfQdtLHyA+P2SAQnJzCQzk2VhlvMnczbn8u1JMuxMMSWfDBr7RuWJ5onGnkDsevkZzRONPYHY9Sb2jFZVtYy20IrPj5oIKHC7wL2gO/RY+yy7bXTQGuoCpAUkm+ewiqw2KmgLpOC+Obwhq40G2gH5A911WZa3nK02CqgF8grIMythfTE5KJA79DpH5plkWWiS3pBK8AKlWa+tRIUl8gR5yXoJGesNqUQnKM02CHxA2kqe8E9YO424aJBq5gQlaA0tItkshwMgrLBcjwpJz8IH9JXAT2TMCpsCUo2doLyVzwSeoi9kTLD7QB2aL3TGjz5J1ZWcoAoCVvvcEev/sHP4x8D9wXJOBkkfr1uvuMIBe0NQlLebOq3mNVGTaYHdIyZ4C6JGp/UCVZUOWF0yGrRPmuSuc29QFbLAJoFUz0GgSmyBTQapfoNBlVzDrrPeRpv4Xn8wiO1tQaDqBtwHukfv8lMpGDQVWLNuBm1OJNTPEw2dYDM/T7Q5kVA/TzR0gs38PNHmREL9XwAAAP//1lfRhAAAAAZJREFUAwCX2ZlVry8o5AAAAABJRU5ErkJggg=="/><image id="p3" width="15" height="15" preserveAspectRatio="none" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAACCElEQVR4AeyVO0tcQRiGc2tyIVXSJJCQIkmZFKmS/IUEQprcIJA2vYVg5W+wtBGvqAj6F9TKwkYQRVREUbQQUWxEfZ5FYceZOTuLizbK+5yZ8837vZ8czu7euXVNfzeDr+zBN/uob/OfPYMv8Bt+gHtrnnFbptLB94n7B1uwDuPQCwPg3ppnevRSrlbJ4DdETEM3PIWcPNOj156cr1ZvNPgDril4D6XSa4+92Z6qwS/p6ocncFEnFP6f4Z5tIHvsNSM4OL/JDb6HoQNeQ0prFMfOcM82kr1mmBUd5ga/w/kTLiszzIpycoP9iDyI3M0XzDAr6kwNfojrM7RKZpkZ5KUGP8LxClols8wM8lKDrSVfiLrOu+xlk7UN9iAns8wMzqMCp8dwBFV6zmEXuA6xvgXfcpZIZpkZHKQG7+NYhkb6imEOfHO3Wb9DO1yUWWYG9dTgAxyTUKLHmPyiGGZ9AT5+lkBmmRkUU4M1jHDZhVJ9w7gCnVAvM8yqr9X2ucHznI7CZWWGWVFObrAvhP/9YtRRXrDXDLOirtxgjatcfsEONCt77DUj2Vs12IYZLp9gFkql1x57sz2NBtu4wOUj/IUlyMkzPXrtyflq9ZLBGg+59IA/dX5p+Bn+w72fYffWPNOjl6NqlQ4+T/FHf4ObCeiDQXBvzTNuy9Ts4LLUAtfN4IKH1BrLKQAAAP//h0yzRwAAAAZJREFUAwD4G1M9LD1bMQAAAABJRU5ErkJggg=="/><image id="p4" width="42" height="42" preserveAspectRatio="none" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFQAAABUCAYAAAAcaxDBAAADtklEQVR4AeyasW4TQRRF31tHVAEhOpqEjoqgNKQDIdEANYjsyrER38BXIPEHSAmJDQoFogAaJES60KDwBVDRUUCBFIyHeXEUraPsxjO+Wa+ja3mU3Xn77p45HjmW5UT4gBqgUKhOEQqlULABcBx3KIWCDYDjuEMpFGwAHMcdSqFgA+A47lAKBRsAx8XsUDDC6YqbiNDu8spCN23t+NHzY8fOx9VqGXtZaQuWGcNUudDNe48uuCTZENUFPxp+LNi5zccswHqs1zIsyw9IpuXGjMqF9mb+XhZx88Owbn4wPzw76tmgF5s56r0PX1e5UG0kM+qGv+Wyc5s/DDfqufVaRv56O7f5/FwVx5ULrWJRk7wHhYLtU2jdhToR7aQrNztp61Mna//qZm2XH87Jlv9PPCv5h+qszeevCzm23lEzjWmPzTMaax4DcQzdofbxpZu13oomH1T1uoqcRUAiM4zJ2MQzGqsxI/NhQg2sd+bfOxW9rSKwXORi81kqkqhnNWZjz9fGOYYt3IM99iBLfkzbc2mfHcINEfriQfuS/7DeLCGqeck1B2sYHxMi1Km75kQvjo8zmQRjtzUg7g4R6t+NFlUEk4VYVWCGimdPdDGw7cjLp1bCkaupwSSFgl8ECqVQsAFwHHcohYINgOO4Q6dFqP8G6E3aWdU6DmMDezyI4w49UIE5qLNQzAorTqFQsHAKpVCwAXAcdyiFgg2A47hDKRRsABzHHUqhYAPgOO5QCgUbAMedth0K1hMeR6Hhzko7KLRUT3iRQsOdlXZQaKme8CKFhjsr7aDQUj3hRQoNd1baQaGlesKLFBrurLSDQkv1hBcpNNxZaQeFipQKCi1SaKixY64/MaEqbu51u33+mPtXXjYmYzupG2OE9t0XJ9LPQzrVq3923dONrH1ls9mcq8MwFmMytiFWY/dryM/FHkOEqtPP/lX/kYdQkURUHyYiX3v9xvc6DGMRz6Ti2XKwxm5ryE1FH/p7RPceNC6/XP0mousytQ9dH6xh/AVAhBrGzG7jif+77ce0Pbf32SHcMKH3Xz376cHuOHHvD7+fQkjBIcZorMZs7Kh4mFADMrC0s3ZXXP+Wc27LQ/+2+ToNYzI2YzRWY0byQYUamIq4rPv8Y9Zdu5F1Vs+lNftZuDHtsXlGYzVm5IALRcJNYxaFgl81Co0TWthFoYVq4goUGuetsItCC9XEFSg0zlthF4UWqokrUGict8IuCi1UE1eg0DhvhV0UWqgmrkChcd4Kuyi0UE1c4T8AAAD//6Pke9YAAAAGSURBVAMAwqkex23OQ8AAAAAASUVORK5CYII="/><image id="p5" width="27" height="27" preserveAspectRatio="none" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADYAAAA2CAYAAACMRWrdAAAFQklEQVR4AexZXWwUVRQ+587utqS0FnkgAqIkpAbRRtEYgon4pkGNJtiyf/0hktaIb7yY6Asv+EBSjSKGjciudHZL18QfHkBjIikxiiIxEqIxkcQQrT5IbRVad3bu4dxpZ7pNyrAzs1MK2cmevefce8+933fP7P1bAbfoUyd2swW2HrF6xBbJCNRfxUUSiKphLEjEBlOplnyip1NP9vQNd3WtqRpdgIqhExvu6LsNIfoZCDyKiAcNKU4yubUBMFflGjoxs6HUjkT32WgQcK1his22HVYaOrGwgF+v3dCIHUmn1+VTve+QhCIgLp0DBHG/nuod4t/cQwSAEMJTc2KF+I479WTvCU1qPzPelxj2Ck7nfJhJK8t2/s2dKSR7zuUT3e1zKtTAqCmxfGLHFqnJ04jwBCBqVeFD3ACI33D0Xqhl9GpGrJDufZwEfYyAdziEiEpA9DVI2M0dPSIB2omon4COc/6kUw9xCQIcKCR6ep28gAr3F7AFdh/a3t0mJWQZXCvMPieFCfcm87nNyUJ2IK5nv0vr2XOpfC6T0nNbCYxVADTIBE3LBTFGAgfUAFl2wK/AxA729UVNTezh1+8uhYUAJEflUOul5ifjR3O/qrz5JJXPjyX0XDcB7mZyJVVHDQxJ2qfWPmUHkcDEWq6UNiHQ0zYI1j9ZNtaya+vxt/+3866VMhFK5rNvAcKbMPMQ4sZyxIjPmO6JS2lgYlLS8zAznfNv52805d5qSNmYFDmQ0QGO2nmVx7YApG3qTVC2XxF+HZWfemUYiLOLYH0kPnTke1XmRZKF9/5i3yHHB+H+ZZOTqx3bhxKIGDRO3s7RqgCAXzBA8oGDA4Zn2HFK+XLkm8vlSKDNciBiJmmrGdHSaTAwxdP6BaX7ESHN35DgX+WLgE2EsmLAVK43CUSssive6JZRg8uVeV50EbN8DS8+bnVrRsytkxtRVic236iTCcs5v5EFCHlhNmVZ6bURvCdIO8EiJqiNZ8WIAoCE/0Ui9LvSfcnUknEA+qPC9+4K3bPqmxhPzci9bWKZ/iBcbBiPjk0b3r87ipkJbvNP2xOB1qt10ra9pr6J6anUKgbygN0h7w/PPvvp+9Z0bed5SXmUiPebp2wfNtbJWKnNtr2mvokJGXsKAK2NL69lZST8HAI+AvBLHqx/VDNMtNUkSivdjwg/TtYrgnInd2758+j+FClrI37aqvRpmoidR4KzTh7Cc+qKwbE9KBYwD/Wtqka09CKT2agMHmEJBHpn8dAlZQeRZ45lriDKd9UboNpBwDUaRV7jPlDZXsQzMesgiPAK9zTjSxeihhz00qlbXUPw6RrwK6cOUcLPyXoGnNOMq5JP7FzBB8H9TMo5KbNuGFHxBl/gDNdCNFM7TAgNDhBUJ2vYV4h3PezkVaGIKurMVhHlvbxubZjNUBqu59mso6YCMLuMcBcIuJyEtsfLGc0TMSKIcj835oPQvHK0+v49ERMSX+XdwYd8XhpdOKFRXiNHQMqX1eRS7ah6IpYYOnwxqec6+JZp5YJKPrclWfjgx2pJqXqeiCmHm0VCI8Y3uym+u6fryOthDVRoxDTEX3hhtbZH84HnMr4YltbN1HzlQfNCIzbeFPuBdyQnXAB+Gyk1HnMpD1QUGrH+TMYgNPp5Fv1oOjpzcJ4WJnZ2FjN8BpuTXzMjNGIKYVrXJ/gaextK+SBP2UwSdvFC/likdPlRNcOqOmFJqMQUaOSQqala/RmR1LMHEoPZU53FoqnKwpTQiYUJ3q3tOjG30VmMZfWILcaouGGqR8xtdBZj2S0bsasAAAD//8cj2j4AAAAGSURBVAMAjMhbi610eyIAAAAASUVORK5CYII="/><image id="p6" width="24" height="24" preserveAspectRatio="none" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAADCUlEQVR4AexWTWsTURQ9d5qok6k2HYpI1Y0r3bnoxoVd+QuqLgVXioJ0ShXBpeIioJgibhVEXLgVlG4stdAf0J8gIoKSWErSammf904akibzkjd5k6SFeeQlM/ee+3HenZzEwSFfKYFhDzCdQDoByxNIHyHLA7QO79cEKPDyN4KcXw03X3OnxDvxV+IErgMjgTf+AHDeguCGm6/FJr6kGSRKYA5wJ3PjrwAqoG1RQXyCaXNZGBIjMIcTvsr574jotq4f8QlGsDpMXHsiBO65/hmVyyzy4zLTtQHCjGAlpivWAGBNIPDyF0dIrXLzUwb1ahDCFMcsB0dGL9QMvb9bEQiOjV0BaAlEZxF3EZ1DNrtayxE3uIHvlQDxyd+E4ywClEfPi/LKcT7Nuj4LFKiXNLEJcKW6TL4BUez41ib5i53lLB8Cll7J3ervdh+rAZFAkUJEyiQsFxUmvXzhFpCNk8gxBYv0iQTyiWll0jSXDkdw5nM5//1DjI/BcBkREMkT6QNLoGHe3mGEa389fLzreadMknQlEPQikyaVO2LochZHl0xktiOBmsTVZbJjxcSdLEnnWWa/Bq5/qVNyLYFZd+wqrGWyU2kTH00oUsuBm5/RoSMJzOP4BJyRxyCK9OuS9cPOopHl34onYU8RBYbeYERP7SaFjQwy2+0OIJLAc2z8JqXuK6hfUUGDtCmFH7S786iA8npU3UgCAixWy58XKuWTxUqJoLYmlVLfxD6IHdbimlJ7oVo6Xdxa/6KrqyWgCzho9pTAsCeS/AQUXmcqpVF5fpu32MC+pAknSoAV4yd2d54+AyqtjYY29oWYVqfFfaIEAPUPzvamtp/QxxgtIL4jYQLxG7CNSAnYnqBtfDoB2xO0jTeaAFWrf7jQGu9ur7U9bCRuz2edpzm5EYEXwOauojsskyvNwfuv1YpgBLvf3rgTn2Bs8zQyav5ONwPq1y83S9+LlfJ0kf+dRu/ytGDqeN2nYIoJ5KnnN5pAHXwQP/tDYIBMUwIDPOzIUukEIo9lgMZDP4H/AAAA//8IdAfuAAAABklEQVQDABje92HFkCqQAAAAAElFTkSuQmCC"/><image id="p7" width="24" height="24" preserveAspectRatio="none" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAEUklEQVR4AexYQasbVRQ+ZxLtS6bSJAoKVQSLS1eK4FYQEXXRheJKrAvBh/VFqnQhoiIKRYt5Vrtw4ROXdtGFRdH+AFHaVZel0D5aaKFN3qOdJG2TOT3fTfIY8mbu3MnMIxTymG/m5Nxzz/2+O/fOmzMe3ed/CwHzvoGLO7C4AzlnYLGEck5g7u47cgdW/PphwIXdsu8/tuI3fm/6DWlWG92VSv2DN4hKLn0RU7iAw1TfQ8L7AWNjlAQcrDQef1B2/cFEylmDmCrs8bG91cZn7xE9oJ7Uw0uNGAd8QVRu+vXfANhj9/SFez6/wCTPArA1gBXbDpAvMZ0kpue2NTJ9Xq02PnUR4W3rnOC4vrTnCRJ+ETB2JA4D4dbrsrmmCf8i5jIAGz60IWbSJZa8SDhpN1cVUak0PjS25aRjWFojTSX2XiWmvYCxI21ZzDjyQnSeQtmnEt6iqBCP3j1EDz1iy+8k4COiCjG/tpVIbeMbO34murva6/y4GnQe1Wl8RUkMANjwoQ0xSeTLw/ClVn/jIkv4n6a8qDAHiywN/NC6oa0CPibym37tnbBaP8dML5useoINH9qmNqpUAvlXiM8CsDVcFGQjf7S/cenQUu1JKXn/6EQ9hXhAmP6vB8EN2EmIFbBMtLupG3bgN24ReWvMvG86wcjnrd32eQOx6IOYI9TZJBbdnHLS2Op0IT8oeaeZ6GkNHx1CZ8KQP9EHxmDkiD/HCogPdffqsjkCoMes5IdC+4/12peRw4ZYAceJbrWCztvloL2bKDwgIhemk4x84YFdgdQQiz7TMTtNHuPFCkAD8B1R0Ao2fvW6nWdE6G/4ANjwoW2yTOCPIo482vX/w5qu+XWs+bhlM3SceeQCrAIQAHxP1NOnyinYBiKnjM/82H5KIj+K5G+a1fpPRZBHPicBCGQJ/9SZvwrAhi8OdvLjHszvT2/YrDM/zkTOAmr9zXVmOQ3U+pvrkwTRqxP5aAfY+rSZlTy6OwvA4wybFYCNzlHMgzzGdxaA4CTMizz45BYwT/K5BcybfC4BRZHX/VTGqwgAG6SyYKYlVBR5EDW1RUKdgfY0ZBZQJHmQM7UF08x1RiYBRZM3NYXWFhBioLbxmR9uJ2cBRZKfoc5IVOMkoCjyyznqjCQFqQKKIp9EIK/fKgCPNc+Tb4ljPn0kjWx5t0HNgFeRvHVGdGirgI7vP8xCz0c7WG0L+Wi/PHVGNA9sq4By4A2FuY/AVDiSj+YxNYXWFls+tY1vy5FuWAUcpZvXKaRfUtPMQH6SE7UFagwA9sTverUKQJJer/0DCX0JOxY5yCMfagvUGABs+LIgVQA+SHW77a9jReQkD6L6oBhgYwOw4cuCVAFIBhFXuu2vJJSDKqQHn36tOnGHb7/u8ukD8TsFJwEY/ATREJ8IW912tRW0eTVov3k8CK6ibZ5wFjBPkraxd0aAbcSC2xYCCp7QzOkWdyDzlBXc4b6/A/cAAAD//+54tTsAAAAGSURBVAMAMn6If4HPYPAAAAAASUVORK5CYII="/><image id="p8" width="24" height="24" preserveAspectRatio="none" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAACu0lEQVR4AexYsY7TQBCdSRQEDqAQaGjgG/iEq2lOJ2r4BBxBQYeEhEQBSsIfQI34BT6Bb+AKqMidgGxByC3zFtsEFCsTPLvHKbYymt3ZyZv3dsdW4g6d8asVcNoH2J5AewINd6BtoYYb2PjrjU8gzwb7eTZ0v2ywv4nRtvmb8BoJeECXrnnuPCWmCzCMEasrijXkIBeGMWJ1+Zp4IwHLbNkj7y9WhWQcYlXgz0FYk5wqKuMQqwLbDxoJ2L6c/TfUAh4S9fP+cHw/u/JdvIcRn//IzDdKWmEsMayts035BfYYtUrMTV4rgBfZ8JGA5UKyJz7Kp8DOi1qsKaISIDfaVbnpDjSAJjlMB6GmAkwlINxocsMp8GxSpFaoqUBTCVDgnFrKbgiYOPdp6o5uTuYzTmGhltTUHOtunECeZdflGf1h3bM9RizUkprGJ6CBS5+zGy2Ufl/1FZOfgPf+UOy12KGeZn1mUgGe/LuOW96Sx+Q9/4NuE/njemq6lWQCAvn58s6Yvsx01HRZJgLQDmK1bfE3+RFdHnKPXhLxgBpeBgL8MdoBbYH28NImq5ww76zsPMif9LtvmHhvNe9fxwYCfpdGe4AsSCMKjznimFuTB6aBAB6gHUAOgCAL0t7TE3jMEce65c4DE2YggOS/Du+BHEiSXCA9dbPH8DIlxLHORm0DzNJMBAAM5EASZDEvDXPEsV7GLL2ZAJACSZAFaczhMUcc8xhmKgAEQfYk676XX5Sv4DFHPJaZCwBRllctYnfFqlcuiMewKAJiEK3DVAnouu6CmL/VgZjHpVaoqQBWCXhBXz+Tp7cKPJsUqRVqKtBUAgTH99zsmfiJ/OZZiI/yKbAnRS2vKaIVQM+J5vJGYjR1R+fER3k7UWCPUEtDHjlqAUj+Hy2OgIRKWwEJN3ttqfYE1m5LwuCZP4GfAAAA//9bW478AAAABklEQVQDAPbtq3Cpo3X4AAAAAElFTkSuQmCC"/><image id="p9" width="24" height="24" preserveAspectRatio="none" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAACZElEQVR4AexWy0orQRCtGhk313u5vo0LjSiCgmbrV4i/ohvXLt3ov/gVbnWhIIKPRVR8gY+NwbR9WjoizNCV7klHyQxppqbq9Dl9ujKdJPTLr9JAtxtYdqDsQOAOlF+hwA0Mnh7cgaXq2FqtWnnEQOxaETDAYiB24V31IAPzk5MjzMkWMf3HYB0jRzkXasCQEJ9D8y0dZKAvfUtJ0Z8Wo45NrpX4HpiaxrSyOja5VqL9IMhA+3LFzxAbWBwdHahVx3eWZyaeajMVhdGfpHVmnrXLQowcalkDNWDy8IZba0DLYlx3qQFOB5JN4mSdif+6SH3rhltrGC3Sbwq5L5EB/fINK+JVN10xCGhBU8ImMmBeNP3CSQgLwWgtoykgExkQ8HQN0hsGji/urg7Pr+cOzq44xoAWNCVt7Y0OLEyPVJarE6dZZ3snctCCZsEdkNDFx/TGVyj+vsoVvTqgFD0q1VyxJxJi5KwsYuR865ZHcvcyQKQeGur90gp8xurBPofXv5hckacBF228uqcBHkq5b8ou8zPmIftMFFon8eVlgJkGmZN9+xuAGDmrihg537rlkdy9DEiIY2FKA7F2Ok/HqwOh57xrft5is/JeBsLPedfvSNZSs3OeBrLJupH1NBB6zrvmy7fCy0DoOe+aL18+kcjAe6O/QUyv7RAHYbWW0RSQiAyc1Ov3TGpPwFcIBFrQlJCJDGgi1XhpbpNq7ipSz/q5Ix/DrTWMlj7qJCJSA3R0e/tycH6zcXh2/c/+zy/6bri1BrQkiwdGbADgnzg6YyCi09JAxM3OlCo7kLktEZO/vgMfAAAA//85CWsLAAAABklEQVQDAOq97HBg6GqtAAAAAElFTkSuQmCC"/><image id="p10" width="24" height="24" preserveAspectRatio="none" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAE+UlEQVR4AexXTWhcVRT+zps0zbzX/MwQlFgpSgrNTlfFipuqES1SitSNexWUdBK1DaJxU6Ek/iTToEg3damoi1IQRd1IpdKF6DLqQlrchRkTMxOJmXf8zstkyMybifPzXkphLvf/nvOd+91735wzDu7w1CVwuy+wewPdG+jwBLpPqMMD7Fi9pRt4Adg3kUw/lPHS70+6qZ8n3fTapJfWoFifc7ZmMibb8e6aAHCakMFrgDfppc65bnol4eC6AFMQeQACr6Jvfc7ZmsmYrOmYbkUmhs7/EZCMNzi+6aX+AGSWG06i2SSgrMyarmFQjdxYR5x3IyCZZOplUecrQIbRdpJhwzAsQkROohEB4fWfFUcWIdJIhvtpMhNDiGWY1IiURN3N8cofh+ICjUWbiRlgR4gaIjCN1CA0cR4iobWO7RomsQMbHYNtAYQ2ue7JMUCPbi3HUevRLRvRYIcIiOK0MEUDH0YhtJiN8Ep7M1UEzgH9PP0j7UG1oqVHtmy1olNftorAhuseoNghlrjzIbM16boj9Ny/0qv/xjbbjgevIhD3ruviq+6HyGH+tp7Z9uAZd+jNCaQH6srXTFYR6C0W17h+kyXufNNsOdJ7l4ikqozRg4s45x0PtzJu6mmukRvrBrmKwBywJpDf68tGOStLtPW3r3IPUfndsa7JAgyIyFVzfs8CiZrlyrCKAGfVF3yqTOzHkgmtKvjcwBV4xNrdi8we9FKvUkZYQrmWAJIFvQ7IDcSW5IbZyHje3RB5pikzu3jwEIFZ5FccX89CdaMp8FaEVH1IaWaWNlDqHeeRjjWlLuKggQcPETDA+X/y13i9l60faRG8ni2sfMufy3uRkDdaw67vwesSmNo/MCqQk60Z2EWaJ6++TiwU8u/wn1qPI/qWAM2dfhmWH7QIo4TysNKECExhIO33JC5BMFKR6qijyyr+k9n1/Ae2+aQ3dIGbeb4dSDI4/BJgzraiXkXAFn2v5xOBHK9IsMPntMpv4gpD7HUOm8sKyup0TyF/H5/NN3RM/Ukv9bHAsV8UtJNUcX+v6/bv1K0iYAuiummtQvNU+ILjk+uF3PBCMX+qWMwNlnwcI6GLLEuq+q/JBkVRIMlfOD9vMibLJzP3LlCc7Bt81HH1Jx7Mc4FshFUVgQ/pyLjREwuFnGQL+XS2mDs9X8xfvQQEG7V2cT33Y7aQy7CMZYv5XpMNSjF3gLoPcv4Vk8kD/plk+mHGOF8jkfhOREYj2HfgwXfiVBHYudBqn+9731QyeZCB2VMMAT6i81l2HPwgwHirWI3khVHCHA9553pkBPq89GO+9N2CyJci8iIgQ4gw8bmqRQmE5CtlXc6REdgs5K6J4PsybgzNlgevBY6MgH0/UsIMP+Q4PPiGRQeBB69h4NSMOxqaB4eQREcoYWW+mcsBdngJkRIgvv5ZyL8H6DT7kWVhVGDRQT3AqAngM6C0wJBBUXqCRJbrGW15TjBi0YFFCbW6kRMoG1DzvqWCjKr6My17cNUrfDarZayg4S0ctyjBooVgolw55TaWZhG51Wzxr7fNK5t35qZCHlzpzTm/xHLRZEyWDvGUeX+LAiwasKjANshxECVYf7vESmDbyG4e3Lw5vfcYS8Y8uMmanrUWBWQZDWQZFSwwOiCxE/ZrZ+vbZU8IbBuLo42HQBw7bYDZJdDgYPZsunsDe3bUDQzd8TfwHwAAAP//Pdt13gAAAAZJREFUAwCyrN1wteiDFQAAAABJRU5ErkJggg=="/><image id="p11" width="24" height="24" preserveAspectRatio="none" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAD3ElEQVR4AexYTUgUYRh+3/EHnfVvVy0J0qDAzIMQ1bVTkIcogi7RIRIkkFoVMfIQSQilkLtBhBHdokN0qIuXTt26CZ0jJAwq2NFoZ8XYeXvf/RHd3fn5ZmfXhB3mdb7v/Xne5/lmnPlYDfb5UROw1zewdgdqd6DMFag9QmUuYNnlFbsD43p4OBoK/4yGIhsyLpupDUBFBEw2Rw5zvycI2I0AbTLO+XgY7FkRAWmgi4B4bJsqjzO+bUdwg8AFREOhg6DhWBFF9mViRYHyHIELAKvxCj82xwtpZXwcK/SXOw9UwBS0HEANbtqRkpjk2MX9+AMVsKU3XAbAQbA9cDCbY5ugHAhMwBi0diLgDTcGkiO5bnle44EJqGuuP4cIp90aS47kuuV5jfsWMArQcLsp3Duhhy9E9fAcIi56bSq5UiO1giFYXmsL87RCR+H8OkDTRHPbmageGeEv6hLbyrge+aOHIltaHa4S4nsmNIMIPYW1dnPJRcQZqRUMwRLMLHZ4SXpJT+lth5H3OwoYb2wZaNcjX0mr/4QIL/jjNMo2BAihPEBgV8FEZGwclV7SsyMU/jYZ6hhy6uEoAOoahxnM88o6NfIXw6404HmnWkcBpKU/A5GVBdibv9x91amzo4B4cuMDPy53nQAqGiOY3UwZb516OArgQooljQVehSkeV/dk8qaZmHsO8NepsZsAqaV4KvG4uiJoZs1MPHAjL+S8CJC8Kopg8klj/g1AWhq7mVcBglMFEWrkhZSKAMnPiaBbwb+d6A7/vz30uvJCRkxVgNSwCOMpAN2XSSBm0TyTX2AsYlM6/QiQBkSAnp5RSXY1hGbOITbl068A3hWDw75fjQczP+pl31MK1ZeAaYAWIOgtBejLh3ikE1pb/NT6ErDV1N4NsONXByjvQKCedCMxpjqOLwEWaIe4aZd6O5sKgjZLa+i0iTq6fQngoj5ArHdEVgkyVgZTpSaXy3W5kcKFNDjhKZ1ohb8XK15yPWMWgCkL4Jc/rzz2F+DsnjJxSltnY6ZxUkzG7kKwP4u9G8ptpizgB7S3IkBfKWAi+oJkXVozjVPxzfWPnENiMhafxCSHfUWnYAp2UcDFoSygDTSLWe36iPH8N6TpWso0BhbN9XeltgPik9h30+gHi64S0C8Xbp7CygIegbHBb6DZDGmCFBOZ1pKJntim8crL9leExFLGay1p9AFZI4IjxluTe89gw/DEekeSsgCp5ed6OZ5MtMfMhB5PGgv8e0pK/ComNTFz/WWcccRiprGsUp/P9SUgX/w/XCsjoIrKagKquNglW9XuQMllqaJz39+BfwAAAP//6WVvXQAAAAZJREFUAwCaB0Jw85ogkAAAAABJRU5ErkJggg=="/><image id="p12" width="24" height="24" preserveAspectRatio="none" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAC/klEQVR4AexYzWoTURT+zsQUZ6aaH4qCi67cde1KXSgVV2Jx4xsodJOUVN1UUEEURElfwZXrbnwHdz6A4APEtigJWkyu59w2kSSTzL137hBKZ5jT3Ht+vu98905zkwQ45VchYNEbWOxAsQMZV6B4hDIuYOby3HagGVU3mlG9d2zVjcydzgDIRUALF1YUBa9BCMVkLL4ZPWRy5yKgH/XLUGp51BmPtW/k8DfwKuARUN6KavdA5z8S0eqwTT1mn8QkZ+j38Rr4AGEMaoT1h2Fc7yiiPZ6vs03e6xKTHMnlILFlvjMLkBVtxNV3FOATd3QxrSPJkVypkdq0/LR4VgEURvUdQtCC5UVcI7UAWBOcr0wCGmHlAUHtuLJLrWC41kuds4BtLF+iIHgJ4gdCkFyMawVDsFzKpcZZwFFYvg3QGjJftHaM5QbkKoACortulNNVJ1hO/wtOAp4Cywrq6nQrbh7BEkyXaicBR1Ekp+zooHIhnqhZPcGccKdPLQSkgy0i44wKGJRDgJbg7WIsjWkP6LQDAwRX+BBasadLrhAswUyOzvc6CaASroPo3HxoiyhjaUyLkmGqtYAt8JcURbeGAN5eGVNjWwJaCxjElRu85XcseVLTBVOwUxMnEqwEbAL8/l96wo+PVd0EZ/KU+HBH8PwZapXkhGSvTSO0FNc2+bz3vvr/W6Obf2I85jnT8F+D21iA/tir8MYAM1sKc2guQxQjAS3+lQFB6RWIjPINuZPThIO5NGdyxpg3/4bG6PxPjAS8x68OKbWtgJ/+WxhHFA7hEs7xSPLMSICUtnsHn3e7+5V2d5/yNM3BXMJpYsYCTMAWkeNVQCOOLzej2rdmXFeJxjHJ8SnUq4Bat/tDEb7MalBikjMr7uL3KuAF8LcE9RZQnelmVEdikjMdc/d4FSBtfOgefkVfXVNK7fEPvAMxPWafjkmSR/MuQHpr/z78vts7uM/vXCUxPWafxHxbLgJ8NzkPLx8B8xg9xwoBnhfUGq7YAesl81xw6nfgHwAAAP//ukPjwAAAAAZJREFUAwACo+9hJAb+MQAAAABJRU5ErkJggg=="/><image id="p13" width="24" height="24" preserveAspectRatio="none" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAEvklEQVR4AexYTYgcVRCu6nE285NsZoZ4iIoKHhTEk0g04kX04EFYDYLJIV4kiLqZWRR/8Cz+kLAzWRUJXswhESQayFHxIiYG8SSCHgQVNQeX6d0k2zPZTXelvp7pTu/u9PTr6V2SwDym+tWr+qreq/e6q6vHopu8jQO43gc4PoHxCWTcgfEtlHEDM5uPTyDzFmZ0sGEn8BxRrl6c3FUv11pKv9VL1eVGuSYg8L4MOsUAm3HdoXnmALCYRrG697Zy9Txbt/zIRAeV7mXmfDALeF8GnWKAhQ1sAwz6Rqky1SjVnB5VpiBLokwBNAqVu28vVb8ni48z8a1JkwV6H6s2sIUPyF+jbTuErXeJqQgCDxl0w2jkABqF7Y9Tjn8i5keGTTBUB1v1AV9uyc2TyNYQr7wvCwWDmZEC0AmfoJx1koh3ULSJeCJyzPPo0eWl9rbmUptB4CGDThfpRU1IfYiVO0205WkaoaUOYGaidr8u/gQRVyjSROhrV/iulmO/cKTTPvMJ0aVADR4y6IABNtChZ6aSEH3KzHdinIZSBfAy0VYvT7Oku0ZBE911T6ZbTnvPXKf9TyCO64EBVq2mo6ehi+c4m2HyVAHkC9UpneXJwKGgER9odeyPVaabqFezn8BGhPdFgzAzXY0yDuBNqm7XbPPqanP6rOO0j6nMePFhqizXPLboC00CxmvQedb9jI07BXqASR4MPQidt1z3w6NEK6EsgUFaRHokpMoErKnaOID1DuWr2csX/lgv3yAJ86Wck0vcHOMAul37nAgd8u9ZkbOaTd7XpRrfOoqlw3RxnsV7h4Q6GMeS6oEDPhbTVxgHgFtFH7y3m46dU9qNbNL3kaprOgunmk67hPdDLEGvOBPHlgnoRsaMA7jep2N0Ao1S9Smt5xdR28eSXwZXjErgtUFPF2t36BxnlNx6sfreAaL8Wkzc2IpTBPJe7uZD+gaeDGQDe6YicjzwA/XxQs6xvEWsVS2zxUyvFwrVXfHw1ZrEAPySViJl7mr7zKOZLZP3EPGzNGJLDMDYb4rcHfjEreLlcm8Q085AJsQ/F7v0SzBO6rMFIFpTevS85nPLz+2Gubu/KC6WavuVf1Hp2s+Tjz4ge/GaYDiXLQBmvWfluD54r+g0+pjo1ezHsNHa6ihrC0yE6JuVrn0qGJv0IwUg2kLnCMLiuXqpdhLZJJTHMMAAq6HPEXNkfpm3VmgGHz8xpgPFEQcD9euEuva/datf0rrIiSqZ6RnNJn/pXyifHyzWduPjJ9CDhww6YFixga7XywK53t7Z5favvbH5NXUAPdeXT7Pn6jeszPfG/avuKDPvtyz6YaJcuxi8M8BDBh1xdNdhpz5cb0+zu/gtRmkpMQC/pNXSNnSsPGQ64XfkykNanZ4NdWkZrWrhw/eV1raPTwzgcLQEXpMqm92FP/917MfIk31C8n/fZ2LnY9UGtvCRaDAEkBgAbMMSeECZ+yWR2+zYJ/5bsneKd+VhITqi9Ls+K+HHCHhfBp1igIUNbOE/CxkFYDIBFtPqXDjXWmrXle5rOfaEvh/8/4XA+zLoFAOsiU8TzIYFYDLZZmDGAWzGrqbxuTknkGYFGbHjADJuYGbz8Qlk3sKMDm76E7gKAAD//z4Lt/gAAAAGSURBVAMAeQsMf8APSDgAAAAASUVORK5CYII="/><image id="p14" width="24" height="24" preserveAspectRatio="none" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAADMklEQVR4AexYPUwUQRR+7/QOb1eid4lghaEw0trZGgttrLSxJ/6Q6EEULY2lxOKQQi2sbYiFNtZWdrba0kHBSfAO4S43vm+zmwC5vXm7MxwhWTJzuzfv+5lvZll2KdEJ/ykCHPcGFjtQ7IDjChSXkOMCOtO970BjbPxKI6i9nw/r69JN3NcxhprzjA8JeAvwjCicD2pv+XT5FzM/EJ8J6UmbwBhqwACbFFyPXgK8oNq5blBbJebH1gkJBlhwrFgFwEcA3g35FTPfUvhFEGDBkS8s3ak5B5iv1q+RMY8yz0I4ETcz8SDBOQCxuSeXTuWgrOIbcyXiKqDDIE4BnhONG6KrwwyG1cCFxjCMreYUYC8IzorBlPS8bSrWyMsnpwC5XT0SnQJUOp2/Mpc16XnbWqyRl++2A0tE23If/JnXHVxo5OWD57QDECDDn+Q2uhedZ/kwZi/iZuEMwDoHaO5s/iDmdwO0hw8JJ+IOR1mrGQKkapmxtnlpjPmWijhUABYcGZY7qXw6NB8B6DW1tsqd1l25lFasczFmBVhwrFgFwEsA+Lwhajc7rSem152RFf4gYxvSk7aBMdSAATYpuB69BUgmsry7/Xu503rYbG9OSue4T2IMtQTn6+g9gK+JaXWKAPeJygtB7XYjqK82wtpG/App0o7AAAsOuNqVTsOV0gq28QWiqkxmMQjqW4b5CzPdYeILNh4wwIIDLjSgZeOl1XMFmAvDi/2w/lUms0RM1TRx67hwoQEtaFrxAwCZAzw9c/5Smca+M9GNAXq5hqAFTWhnFcgUAC/ivVOlj2J4OauRDQ9NaMPDht1fzxTgX5Vnxcjbyu+fCM6hDQ+ca7s6QCMMJ+Xhe1YrnBtXotnISymgDmD6leuyQjNK3dwweMBLK6ANwCXmm1pRV1zsJVnsSqoAc0Sh/Atk2i7nCcFmOvJUyKkCVIJg3BgaWQB4wVMxf/m1VKDkr2Zf9rOngHqBwAueGjHVDiy32+vysrIoz/RdjagLJvIwZjHyVAipAkCnufPnszzTV+Ln++Q53/sx8hAveGq6OoBG7DgwRxNghEmKACNc7IFWxQ4MXJYRDp74HfgPAAD//5PpOycAAAAGSURBVAMAZ38ucBQ886kAAAAASUVORK5CYII="/><image id="p15" width="24" height="24" preserveAspectRatio="none" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAADGUlEQVR4AeyYMWsUQRTH/2+TiLunnjksLGyttLS28QtIogkIglgqkhMFi0AKIYWgeEG0FEEQEk3wC9hYW2pla2EhG6Perphknu+d3Ma7XGZvd+cuF9hlH3czs/Pm/ebNm3m7Hg74VQLstwNLD5QeKDgD5RIqOIGFu5ceKDyFBRX07YHbgD8XTN6oVyY/1is13iVBLaoHxy8WtCdz974Abvm1UxzU3hPRU4DOoNdF8Jm8xTs4eqJX86DqUgHuYbLqeXgBwjmM4JUK8NvHVQIupNrOiInN/CP8/Jb6rMMHrAB3gQo86lzXjOfjzfBIoxlSh0Rh0Ii+v02zTeOk3ooXiRm/ekmeJ5HctxVgKwiOgfl0WzszvsJsLz4Emu26LL8aHxonshz9f+Itz/m1GdGRG8IKIIq7bv4DbzPuqsxfJPKI+FURiIwA+W3Vnq34MNsL4lWj5ZYUhBgqgBq8FG+sMdMVVxBDBxAIXorDFVcQ+wEgDFCIZWYzU9QTGQB0XLciy2lVAC4z82aiOWNMOANI9vdeeZKlDp63KinKRAKgfxKI6pQWbeIEoGN/t42WpU0g4I3dV922bk4AbAMMus0JgO7vmgdB8iFnBjMbOfUXVLdNpxMAHUDzoIbmQ905UkoZxkzz/0GsypiNbrMS5GtatIkzANsge7XN+dVpEL3uCOLE+HBF+rGI9d4vAJL8Z5bIWwHRjg0ZjVeync5aGo6o8TOaxIGKGa/mDh1Als2UK+OHDtDa02VvBxWfeTVeJaMH6BDMhK8dnUiONd89rhVgPIp+gOhzuxMRTsIbm2+9arYrM/zqnp6cF3pmsJnVzFRUpO428kzP2wrQenU03PmeS7i+Van9qnfnN4G84/bxXSg5L/TMiDfeiFUskvu2AqjWwzFeygjv9L9VaES/Cz3A+oYxuCZpwgeM4JXqAbX5SRx+oSg8z8w3Af6kdbtE1rSub13nu9oGWNEXgI7/GIiXovVnjeb62Uav/EbXdJT+XUh1uZS+AVwO6lJXCeByNvPoGowH8liSs08JkHPinHUrPeBsKnMqOvAe+AsAAP//uWWBzAAAAAZJREFUAwCOpIlw39EN5AAAAABJRU5ErkJggg=="/><image id="p16" width="27" height="27" preserveAspectRatio="none" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADYAAAA2CAYAAACMRWrdAAAChklEQVR4AexWTWvUUBQ9NzPTTpMKJgtRQUEFqwvFhRvBta66En+BWKSoE0SsINRaEKwIZlSKVPwF4kZXunXhShBdqOAHKKi4SFSa9GM6eb5YunDT3oszSaa8kPNCmPPOveeeCTwL6/QyxnotWJOYSawkEzB/xZIEwW7DJMYeVUmIJrGSBMFuwySWjWrUcTb7tvfEdzyVL9xXft/g3qwHLkSJ9an+UyAc4Yp3jkf7VK02PgFUuZoWl5jxFNSO7FkECNjyA6hza4uMAeohlEq54p3kqZQeTwOzXE2RsWby8xG120Pa4JhS6l4+wGSq2ge/zoUB11TGExnLNtxc+P0+iKPrzSQayQfh5VvJrxcPgHZW/x+s8iI2topWqX4yxkoVB6MZkxhjSKWiiBIbAWqNAfd0w/He+rb7OSd80DWvnQccyeQsCbluuyfIotv6FDAEom05YaeuObbkeFd1r7q0Xhm3yJhWPcTQ7BJFHRgVpCYypoDnXeqaIUsv9ZEqZhD/UkTG5pPovkrVGW3wnT4zfskJH3XNqWocXtId69J6ZdwiYzNAqzkX3WnG4Z4gibbnhF265sUbADutzLfIWLahV2CM9UpSK32axFYm0StPaWJ0rn/Dbt9xLzRsdyYfeFfO1t3Dx4GKZKgiYw1743Baqb4BaIqITuYDjFsVerZ1wPMhuETGADqmz4fCPfjPa3k7WWpYH6kGl9/WXkVNEujT2pLdYegjx7dNwDxXXWRskRbuQuEpV7xzPPWaWq3JCWCJqykyNh3H34MkPBrEIeWLaH+wOKu/ba4tQGSML1s80xgrPgNZByYx2byKZ5vEis9A1oFJTDav4tkmseIzkHVgEpPNq3j2HwAAAP//5CbvRgAAAAZJREFUAwB1Un2LZUCcDQAAAABJRU5ErkJggg=="/></defs>
+<rect width="1440" height="1778" fill="#ffffff"/>
+<rect x="0" y="0" width="1440" height="1778.3" fill="#ffffff"/>
+<rect x="0" y="0" width="1440" height="1778.3" fill="#ffffff"/>
+<rect x="0" y="0" width="1440" height="1778.3" fill="#ffffff"/>
+<rect x="268" y="0" width="1172" height="1778.3" fill="#ffffff"/>
+<path d="M298 81L1410 81" stroke="#e7ddd2" stroke-width="1"/>
+<text x="298" y="57" font-size="40" font-weight="700" font-family="Cormorant Garamond, serif" fill="#000000" textLength="375.2" lengthAdjust="spacingAndGlyphs">Calendar &amp; Availability</text>
+<path d="M1251.3 16L1251.3 72" stroke="#e7ddd2" stroke-width="1"/>
+<rect x="1252.3" y="16" width="56" height="56" rx="28" fill="#f2dfdb"/>
+<text x="1274.8" y="49.1" font-size="15" font-weight="800" font-family="Jost, sans-serif" fill="#a65b60">D</text>
+<text x="1318.3" y="38.3" font-size="14" font-weight="700" font-family="Jost, sans-serif" fill="#4b0000" textLength="84.8" lengthAdjust="spacingAndGlyphs">Demo Events</text>
+<text x="1318.3" y="59.6" font-size="12" font-weight="400" font-family="Jost, sans-serif" fill="#000000" textLength="91.7" lengthAdjust="spacingAndGlyphs">Event Coordinator</text>
+<rect x="298" y="101" width="1112" height="903" rx="18" fill="#4a1a1a" fill-opacity="0.06"/><rect x="298" y="97" width="1112" height="903" rx="18" fill="#ffffff" stroke="#e7ddd2" stroke-width="1"/>
+<rect x="323" y="122" width="40" height="40" rx="20" fill="#f2dfdb"/>
+<use href="#p0" x="331" y="130"/>
+<text x="375" y="148.1" font-size="18" font-weight="700" font-family="Cormorant Garamond, serif" fill="#000000" textLength="166.1" lengthAdjust="spacingAndGlyphs">Weekly Working Hours</text>
+<rect x="323" y="176" width="1062" height="40" rx="10" fill="#ffffff"/>
+<text x="339" y="200.4" font-size="13" font-weight="700" font-family="DM Sans, sans-serif" fill="#000000" textLength="24.4" lengthAdjust="spacingAndGlyphs">Day</text>
+<text x="624.7" y="200.4" font-size="13" font-weight="700" font-family="DM Sans, sans-serif" fill="#000000" textLength="80.1" lengthAdjust="spacingAndGlyphs">Working Day</text>
+<text x="861" y="200.4" font-size="13" font-weight="700" font-family="DM Sans, sans-serif" fill="#000000" textLength="32.6" lengthAdjust="spacingAndGlyphs">From</text>
+<text x="1122" y="200.4" font-size="13" font-weight="700" font-family="DM Sans, sans-serif" fill="#000000">To</text>
+<path d="M1385 216L1385 615" stroke="#e5d5ce" stroke-width="1"/>
+<path d="M323 615L1385 615" stroke="#e5d5ce" stroke-width="1"/>
+<path d="M323 216L323 615" stroke="#e5d5ce" stroke-width="1"/>
+<path d="M324 273L1384 273" stroke="#f6e9e5" stroke-width="1"/>
+<text x="340" y="248.8" font-size="14" font-weight="600" font-family="DM Sans, sans-serif" fill="#4b0000" textLength="50.4" lengthAdjust="spacingAndGlyphs">Sunday</text>
+<rect x="861" y="223" width="200" height="42" rx="10" fill="#f1e5e5"/>
+<text x="940.3" y="248.8" font-size="14" font-weight="400" font-family="Jost, sans-serif" fill="#60313b" textLength="41.3" lengthAdjust="spacingAndGlyphs">Closed</text>
+<rect x="1121.5" y="223" width="200" height="42" rx="10" fill="#f1e5e5"/>
+<text x="1200.8" y="248.8" font-size="14" font-weight="400" font-family="Jost, sans-serif" fill="#60313b" textLength="41.3" lengthAdjust="spacingAndGlyphs">Closed</text>
+<path d="M324 330L1384 330" stroke="#f6e9e5" stroke-width="1"/>
+<text x="340" y="305.8" font-size="14" font-weight="600" font-family="DM Sans, sans-serif" fill="#4b0000" textLength="54.3" lengthAdjust="spacingAndGlyphs">Monday</text>
+<rect x="861" y="280" width="200" height="42" rx="10" fill="#f1e5e5"/>
+<text x="940.3" y="305.8" font-size="14" font-weight="400" font-family="Jost, sans-serif" fill="#60313b" textLength="41.3" lengthAdjust="spacingAndGlyphs">Closed</text>
+<rect x="1121.5" y="280" width="200" height="42" rx="10" fill="#f1e5e5"/>
+<text x="1200.8" y="305.8" font-size="14" font-weight="400" font-family="Jost, sans-serif" fill="#60313b" textLength="41.3" lengthAdjust="spacingAndGlyphs">Closed</text>
+<path d="M324 387L1384 387" stroke="#f6e9e5" stroke-width="1"/>
+<text x="340" y="362.8" font-size="14" font-weight="600" font-family="DM Sans, sans-serif" fill="#4b0000" textLength="56.7" lengthAdjust="spacingAndGlyphs">Tuesday</text>
+<rect x="861" y="337" width="200" height="42" rx="10" fill="#f1e5e5"/>
+<text x="940.3" y="362.8" font-size="14" font-weight="400" font-family="Jost, sans-serif" fill="#60313b" textLength="41.3" lengthAdjust="spacingAndGlyphs">Closed</text>
+<rect x="1121.5" y="337" width="200" height="42" rx="10" fill="#f1e5e5"/>
+<text x="1200.8" y="362.8" font-size="14" font-weight="400" font-family="Jost, sans-serif" fill="#60313b" textLength="41.3" lengthAdjust="spacingAndGlyphs">Closed</text>
+<path d="M324 444L1384 444" stroke="#f6e9e5" stroke-width="1"/>
+<text x="340" y="419.8" font-size="14" font-weight="600" font-family="DM Sans, sans-serif" fill="#4b0000" textLength="79.8" lengthAdjust="spacingAndGlyphs">Wednesday</text>
+<rect x="861" y="394" width="200" height="42" rx="10" fill="#f1e5e5"/>
+<text x="940.3" y="419.8" font-size="14" font-weight="400" font-family="Jost, sans-serif" fill="#60313b" textLength="41.3" lengthAdjust="spacingAndGlyphs">Closed</text>
+<rect x="1121.5" y="394" width="200" height="42" rx="10" fill="#f1e5e5"/>
+<text x="1200.8" y="419.8" font-size="14" font-weight="400" font-family="Jost, sans-serif" fill="#60313b" textLength="41.3" lengthAdjust="spacingAndGlyphs">Closed</text>
+<path d="M324 501L1384 501" stroke="#f6e9e5" stroke-width="1"/>
+<text x="340" y="476.8" font-size="14" font-weight="600" font-family="DM Sans, sans-serif" fill="#4b0000" textLength="63.1" lengthAdjust="spacingAndGlyphs">Thursday</text>
+<rect x="861" y="451" width="200" height="42" rx="10" fill="#f1e5e5"/>
+<text x="940.3" y="476.8" font-size="14" font-weight="400" font-family="Jost, sans-serif" fill="#60313b" textLength="41.3" lengthAdjust="spacingAndGlyphs">Closed</text>
+<rect x="1121.5" y="451" width="200" height="42" rx="10" fill="#f1e5e5"/>
+<text x="1200.8" y="476.8" font-size="14" font-weight="400" font-family="Jost, sans-serif" fill="#60313b" textLength="41.3" lengthAdjust="spacingAndGlyphs">Closed</text>
+<path d="M324 558L1384 558" stroke="#f6e9e5" stroke-width="1"/>
+<text x="340" y="533.8" font-size="14" font-weight="600" font-family="DM Sans, sans-serif" fill="#4b0000" textLength="42.1" lengthAdjust="spacingAndGlyphs">Friday</text>
+<rect x="861" y="508" width="200" height="42" rx="10" fill="#f1e5e5"/>
+<text x="940.3" y="533.8" font-size="14" font-weight="400" font-family="Jost, sans-serif" fill="#60313b" textLength="41.3" lengthAdjust="spacingAndGlyphs">Closed</text>
+<rect x="1121.5" y="508" width="200" height="42" rx="10" fill="#f1e5e5"/>
+<text x="1200.8" y="533.8" font-size="14" font-weight="400" font-family="Jost, sans-serif" fill="#60313b" textLength="41.3" lengthAdjust="spacingAndGlyphs">Closed</text>
+<text x="340" y="590.8" font-size="14" font-weight="600" font-family="DM Sans, sans-serif" fill="#4b0000" textLength="61.1" lengthAdjust="spacingAndGlyphs">Saturday</text>
+<rect x="861" y="565" width="200" height="42" rx="10" fill="#f1e5e5"/>
+<text x="940.3" y="590.8" font-size="14" font-weight="400" font-family="Jost, sans-serif" fill="#60313b" textLength="41.3" lengthAdjust="spacingAndGlyphs">Closed</text>
+<rect x="1121.5" y="565" width="200" height="42" rx="10" fill="#f1e5e5"/>
+<text x="1200.8" y="590.8" font-size="14" font-weight="400" font-family="Jost, sans-serif" fill="#60313b" textLength="41.3" lengthAdjust="spacingAndGlyphs">Closed</text>
+<rect x="323" y="639" width="519" height="171" rx="14" fill="#faf0eb" stroke="#e5d5ce" stroke-width="1"/>
+<rect x="344" y="661.5" width="40" height="40" rx="20" fill="#e5d5ce"/>
+<use href="#p1" x="352" y="669.5"/>
+<text x="396" y="677.1" font-size="18" font-weight="700" font-family="Cormorant Garamond, serif" fill="#000000" textLength="62.8" lengthAdjust="spacingAndGlyphs">Days Off</text>
+<text x="396" y="697.9" font-size="13" font-weight="400" font-family="Jost, sans-serif" fill="#4e5663" textLength="283" lengthAdjust="spacingAndGlyphs">Customers cannot request bookings on these dates.</text>
+<rect x="344" y="724" width="349.1" height="28" rx="14" fill="#ffffff" stroke="#e7ddd2" stroke-width="2"/>
+<rect x="703.1" y="717" width="117.9" height="42" rx="10" fill="#a65b60" stroke="#a65b60" stroke-width="1"/>
+<text x="722.1" y="742.8" font-size="14" font-weight="600" font-family="Jost, sans-serif" fill="#ffffff" textLength="79.9" lengthAdjust="spacingAndGlyphs">Add Day Off</text>
+<text x="344" y="784.3" font-size="12.5" font-weight="400" font-family="Jost, sans-serif" fill="#4e5663" textLength="102.9" lengthAdjust="spacingAndGlyphs">No days off added.</text>
+<rect x="866" y="639" width="519" height="171" rx="14" fill="#faf0eb" stroke="#e5d5ce" stroke-width="1"/>
+<rect x="887" y="661.5" width="40" height="40" rx="20" fill="#f2dfdb"/>
+<use href="#p0" x="895" y="669.5"/>
+<text x="939" y="677.1" font-size="18" font-weight="700" font-family="Cormorant Garamond, serif" fill="#000000" textLength="82.3" lengthAdjust="spacingAndGlyphs">Busy Hours</text>
+<text x="939" y="697.9" font-size="13" font-weight="400" font-family="Jost, sans-serif" fill="#4e5663" textLength="289.5" lengthAdjust="spacingAndGlyphs">Block specific time ranges when you're not available.</text>
+<rect x="887" y="724" width="127.4" height="28" rx="14" fill="#ffffff" stroke="#e7ddd2" stroke-width="2"/>
+<rect x="1024.4" y="724" width="106.1" height="28" rx="14" fill="#ffffff" stroke="#e7ddd2" stroke-width="2"/>
+<rect x="1140.5" y="724" width="106.2" height="28" rx="14" fill="#ffffff" stroke="#e7ddd2" stroke-width="2"/>
+<rect x="1256.7" y="717" width="107.3" height="42" rx="10" fill="#a65b60" stroke="#a65b60" stroke-width="1"/>
+<text x="1275.7" y="742.8" font-size="14" font-weight="600" font-family="Jost, sans-serif" fill="#ffffff" textLength="69.3" lengthAdjust="spacingAndGlyphs">Block Time</text>
+<text x="887" y="784.3" font-size="12.5" font-weight="400" font-family="Jost, sans-serif" fill="#4e5663" textLength="117" lengthAdjust="spacingAndGlyphs">No busy times added.</text>
+<rect x="327" y="837" width="13" height="13" rx="3" fill="#6b0f1a" stroke="#8a7a70"/>
+<text x="347.2" y="849.8" font-size="14" font-weight="400" font-family="Jost, sans-serif" fill="#4b0000" textLength="175" lengthAdjust="spacingAndGlyphs">Accept new booking requests</text>
+<text x="897.5" y="954.1" font-size="15" font-weight="400" font-family="Jost, sans-serif" fill="#000000" textLength="323.9" lengthAdjust="spacingAndGlyphs">New booking requests: enabled — save to publish.</text>
+<rect x="1221.4" y="923" width="163.6" height="42" rx="10" fill="#a65b60"/>
+<use href="#p2" x="1235" y="933.5"/>
+<text x="1263.7" y="948.8" font-size="14" font-weight="600" font-family="Jost, sans-serif" fill="#ffffff" textLength="103.3" lengthAdjust="spacingAndGlyphs">Save Availability</text>
+<rect x="298" y="1028" width="697" height="694.3" rx="18" fill="#4a1a1a" fill-opacity="0.06"/><rect x="298" y="1024" width="697" height="694.3" rx="18" fill="#ffffff" stroke="#e7ddd2" stroke-width="1"/>
+<rect x="329" y="1055" width="38" height="38" rx="10" fill="#ffffff" stroke="#e7ddd2" stroke-width="1"/>
+<text x="340.5" y="1079.1" font-size="15" font-weight="400" font-family="Jost, sans-serif" fill="#a65b60">←</text>
+<text x="569" y="1082.8" font-size="26" font-weight="500" font-family="Cormorant Garamond, serif" fill="#000000" textLength="154.9" lengthAdjust="spacingAndGlyphs">December 2026</text>
+<rect x="926" y="1055" width="38" height="38" rx="10" fill="#ffffff" stroke="#e7ddd2" stroke-width="1"/>
+<text x="937.5" y="1079.1" font-size="15" font-weight="400" font-family="Jost, sans-serif" fill="#a65b60">→</text>
+<text x="350" y="1127.1" font-size="13.5" font-weight="400" font-family="Jost, sans-serif" fill="#4b0000" textLength="25.9" lengthAdjust="spacingAndGlyphs">Busy</text>
+<text x="411.9" y="1127.1" font-size="13.5" font-weight="400" font-family="Jost, sans-serif" fill="#4b0000" textLength="40.7" lengthAdjust="spacingAndGlyphs">Day off</text>
+<text x="488.6" y="1127.1" font-size="13.5" font-weight="400" font-family="Jost, sans-serif" fill="#4b0000" textLength="51.5" lengthAdjust="spacingAndGlyphs">Available</text>
+<text x="576.2" y="1127.1" font-size="13.5" font-weight="400" font-family="Jost, sans-serif" fill="#4b0000" textLength="48.8" lengthAdjust="spacingAndGlyphs">Selected</text>
+<rect x="329" y="1144" width="635" height="543.3" rx="12" fill="none" stroke="#e7ddd2" stroke-width="1"/>
+<rect x="330" y="1145" width="90.4" height="39" fill="#ffffff"/>
+<path d="M420.4 1145L420.4 1184" stroke="#e7ddd2" stroke-width="1"/>
+<path d="M330 1184L420.4 1184" stroke="#e7ddd2" stroke-width="1"/>
+<text x="364" y="1168.1" font-size="12" font-weight="700" font-family="Jost, sans-serif" fill="#000000" textLength="21.3" lengthAdjust="spacingAndGlyphs">Sun</text>
+<rect x="420.4" y="1145" width="90.4" height="39" fill="#ffffff"/>
+<path d="M510.9 1145L510.9 1184" stroke="#e7ddd2" stroke-width="1"/>
+<path d="M420.4 1184L510.9 1184" stroke="#e7ddd2" stroke-width="1"/>
+<text x="452.8" y="1168.1" font-size="12" font-weight="700" font-family="Jost, sans-serif" fill="#000000" textLength="24.7" lengthAdjust="spacingAndGlyphs">Mon</text>
+<rect x="510.9" y="1145" width="90.4" height="39" fill="#ffffff"/>
+<path d="M601.3 1145L601.3 1184" stroke="#e7ddd2" stroke-width="1"/>
+<path d="M510.9 1184L601.3 1184" stroke="#e7ddd2" stroke-width="1"/>
+<text x="545.8" y="1168.1" font-size="12" font-weight="700" font-family="Jost, sans-serif" fill="#000000" textLength="19.6" lengthAdjust="spacingAndGlyphs">Tue</text>
+<rect x="601.3" y="1145" width="90.4" height="39" fill="#ffffff"/>
+<path d="M691.7 1145L691.7 1184" stroke="#e7ddd2" stroke-width="1"/>
+<path d="M601.3 1184L691.7 1184" stroke="#e7ddd2" stroke-width="1"/>
+<text x="632.9" y="1168.1" font-size="12" font-weight="700" font-family="Jost, sans-serif" fill="#000000" textLength="26.1" lengthAdjust="spacingAndGlyphs">Wed</text>
+<rect x="691.7" y="1145" width="90.4" height="39" fill="#ffffff"/>
+<path d="M782.1 1145L782.1 1184" stroke="#e7ddd2" stroke-width="1"/>
+<path d="M691.7 1184L782.1 1184" stroke="#e7ddd2" stroke-width="1"/>
+<text x="726.2" y="1168.1" font-size="12" font-weight="700" font-family="Jost, sans-serif" fill="#000000" textLength="20.5" lengthAdjust="spacingAndGlyphs">Thu</text>
+<rect x="782.1" y="1145" width="90.4" height="39" fill="#ffffff"/>
+<path d="M872.6 1145L872.6 1184" stroke="#e7ddd2" stroke-width="1"/>
+<path d="M782.1 1184L872.6 1184" stroke="#e7ddd2" stroke-width="1"/>
+<text x="819.5" y="1168.1" font-size="12" font-weight="700" font-family="Jost, sans-serif" fill="#000000" textLength="14.6" lengthAdjust="spacingAndGlyphs">Fri</text>
+<rect x="872.6" y="1145" width="90.4" height="39" fill="#ffffff"/>
+<path d="M963 1145L963 1184" stroke="#e7ddd2" stroke-width="1"/>
+<path d="M872.6 1184L963 1184" stroke="#e7ddd2" stroke-width="1"/>
+<text x="908.4" y="1168.1" font-size="12" font-weight="700" font-family="Jost, sans-serif" fill="#000000" textLength="17.8" lengthAdjust="spacingAndGlyphs">Sat</text>
+<rect x="330" y="1184" width="90.4" height="80" fill="#f0eeeb"/>
+<path d="M420.4 1184L420.4 1264" stroke="#ddd8d5" stroke-width="1"/>
+<path d="M330 1264L420.4 1264" stroke="#ddd8d5" stroke-width="1"/>
+<text x="340" y="1210.1" font-size="15" font-weight="600" font-family="Jost, sans-serif" fill="#536172">29</text>
+<rect x="420.4" y="1184" width="90.4" height="80" fill="#f0eeeb"/>
+<path d="M510.9 1184L510.9 1264" stroke="#ddd8d5" stroke-width="1"/>
+<path d="M420.4 1264L510.9 1264" stroke="#ddd8d5" stroke-width="1"/>
+<text x="430.4" y="1210.1" font-size="15" font-weight="600" font-family="Jost, sans-serif" fill="#536172">30</text>
+<rect x="510.9" y="1184" width="90.4" height="80" fill="#ffffff"/>
+<path d="M601.3 1184L601.3 1264" stroke="#ddd8d5" stroke-width="1"/>
+<path d="M510.9 1264L601.3 1264" stroke="#ddd8d5" stroke-width="1"/>
+<text x="520.9" y="1210.1" font-size="15" font-weight="600" font-family="Jost, sans-serif" fill="#263446">1</text>
+<rect x="601.3" y="1184" width="90.4" height="80" fill="#ffffff"/>
+<path d="M691.7 1184L691.7 1264" stroke="#ddd8d5" stroke-width="1"/>
+<path d="M601.3 1264L691.7 1264" stroke="#ddd8d5" stroke-width="1"/>
+<text x="611.3" y="1210.1" font-size="15" font-weight="600" font-family="Jost, sans-serif" fill="#263446">2</text>
+<rect x="691.7" y="1184" width="90.4" height="80" fill="#ffffff"/>
+<path d="M782.1 1184L782.1 1264" stroke="#ddd8d5" stroke-width="1"/>
+<path d="M691.7 1264L782.1 1264" stroke="#ddd8d5" stroke-width="1"/>
+<text x="701.7" y="1210.1" font-size="15" font-weight="600" font-family="Jost, sans-serif" fill="#263446">3</text>
+<rect x="782.1" y="1184" width="90.4" height="80" fill="#ffffff"/>
+<path d="M872.6 1184L872.6 1264" stroke="#ddd8d5" stroke-width="1"/>
+<path d="M782.1 1264L872.6 1264" stroke="#ddd8d5" stroke-width="1"/>
+<text x="792.1" y="1210.1" font-size="15" font-weight="600" font-family="Jost, sans-serif" fill="#263446">4</text>
+<rect x="872.6" y="1184" width="90.4" height="80" fill="#ffffff"/>
+<path d="M963 1184L963 1264" stroke="#ddd8d5" stroke-width="1"/>
+<path d="M872.6 1264L963 1264" stroke="#ddd8d5" stroke-width="1"/>
+<text x="882.6" y="1210.1" font-size="15" font-weight="600" font-family="Jost, sans-serif" fill="#263446">5</text>
+<rect x="330" y="1264" width="90.4" height="80" fill="#ffffff"/>
+<path d="M420.4 1264L420.4 1344" stroke="#ddd8d5" stroke-width="1"/>
+<path d="M330 1344L420.4 1344" stroke="#ddd8d5" stroke-width="1"/>
+<text x="340" y="1290.1" font-size="15" font-weight="600" font-family="Jost, sans-serif" fill="#263446">6</text>
+<rect x="420.4" y="1264" width="90.4" height="80" fill="#ffffff"/>
+<path d="M510.9 1264L510.9 1344" stroke="#ddd8d5" stroke-width="1"/>
+<path d="M420.4 1344L510.9 1344" stroke="#ddd8d5" stroke-width="1"/>
+<text x="430.4" y="1290.1" font-size="15" font-weight="600" font-family="Jost, sans-serif" fill="#263446">7</text>
+<rect x="510.9" y="1264" width="90.4" height="80" fill="#ffffff"/>
+<path d="M601.3 1264L601.3 1344" stroke="#ddd8d5" stroke-width="1"/>
+<path d="M510.9 1344L601.3 1344" stroke="#ddd8d5" stroke-width="1"/>
+<text x="520.9" y="1290.1" font-size="15" font-weight="600" font-family="Jost, sans-serif" fill="#263446">8</text>
+<rect x="601.3" y="1264" width="90.4" height="80" fill="#ffffff"/>
+<path d="M691.7 1264L691.7 1344" stroke="#ddd8d5" stroke-width="1"/>
+<path d="M601.3 1344L691.7 1344" stroke="#ddd8d5" stroke-width="1"/>
+<text x="611.3" y="1290.1" font-size="15" font-weight="600" font-family="Jost, sans-serif" fill="#263446">9</text>
+<rect x="691.7" y="1264" width="90.4" height="80" fill="#ffffff"/>
+<path d="M782.1 1264L782.1 1344" stroke="#ddd8d5" stroke-width="1"/>
+<path d="M691.7 1344L782.1 1344" stroke="#ddd8d5" stroke-width="1"/>
+<text x="701.7" y="1290.1" font-size="15" font-weight="600" font-family="Jost, sans-serif" fill="#263446">10</text>
+<rect x="782.1" y="1264" width="90.4" height="80" fill="#ffffff"/>
+<path d="M872.6 1264L872.6 1344" stroke="#ddd8d5" stroke-width="1"/>
+<path d="M782.1 1344L872.6 1344" stroke="#ddd8d5" stroke-width="1"/>
+<text x="792.1" y="1290.1" font-size="15" font-weight="600" font-family="Jost, sans-serif" fill="#263446">11</text>
+<rect x="872.6" y="1264" width="90.4" height="80" fill="#ffffff"/>
+<path d="M963 1264L963 1344" stroke="#ddd8d5" stroke-width="1"/>
+<path d="M872.6 1344L963 1344" stroke="#ddd8d5" stroke-width="1"/>
+<text x="882.6" y="1290.1" font-size="15" font-weight="600" font-family="Jost, sans-serif" fill="#263446">12</text>
+<rect x="330" y="1344" width="90.4" height="80" fill="#ffffff"/>
+<path d="M420.4 1344L420.4 1424" stroke="#ddd8d5" stroke-width="1"/>
+<path d="M330 1424L420.4 1424" stroke="#ddd8d5" stroke-width="1"/>
+<text x="340" y="1370.1" font-size="15" font-weight="600" font-family="Jost, sans-serif" fill="#263446">13</text>
+<rect x="420.4" y="1344" width="90.4" height="80" fill="#ffffff"/>
+<path d="M510.9 1344L510.9 1424" stroke="#ddd8d5" stroke-width="1"/>
+<path d="M420.4 1424L510.9 1424" stroke="#ddd8d5" stroke-width="1"/>
+<text x="430.4" y="1370.1" font-size="15" font-weight="600" font-family="Jost, sans-serif" fill="#263446">14</text>
+<rect x="510.9" y="1344" width="90.4" height="80" fill="#ffffff"/>
+<path d="M601.3 1344L601.3 1424" stroke="#ddd8d5" stroke-width="1"/>
+<path d="M510.9 1424L601.3 1424" stroke="#ddd8d5" stroke-width="1"/>
+<text x="520.9" y="1370.1" font-size="15" font-weight="600" font-family="Jost, sans-serif" fill="#263446">15</text>
+<rect x="601.3" y="1344" width="90.4" height="80" fill="#ffffff"/>
+<path d="M691.7 1344L691.7 1424" stroke="#ddd8d5" stroke-width="1"/>
+<path d="M601.3 1424L691.7 1424" stroke="#ddd8d5" stroke-width="1"/>
+<text x="611.3" y="1370.1" font-size="15" font-weight="600" font-family="Jost, sans-serif" fill="#263446">16</text>
+<rect x="691.7" y="1344" width="90.4" height="80" fill="#ffffff"/>
+<path d="M782.1 1344L782.1 1424" stroke="#ddd8d5" stroke-width="1"/>
+<path d="M691.7 1424L782.1 1424" stroke="#ddd8d5" stroke-width="1"/>
+<text x="701.7" y="1370.1" font-size="15" font-weight="600" font-family="Jost, sans-serif" fill="#263446">17</text>
+<rect x="782.1" y="1344" width="90.4" height="80" fill="#ffffff"/>
+<path d="M872.6 1344L872.6 1424" stroke="#ddd8d5" stroke-width="1"/>
+<path d="M782.1 1424L872.6 1424" stroke="#ddd8d5" stroke-width="1"/>
+<text x="792.1" y="1370.1" font-size="15" font-weight="600" font-family="Jost, sans-serif" fill="#263446">18</text>
+<rect x="872.6" y="1344" width="90.4" height="80" fill="#ffffff"/>
+<path d="M963 1344L963 1424" stroke="#ddd8d5" stroke-width="1"/>
+<path d="M872.6 1424L963 1424" stroke="#ddd8d5" stroke-width="1"/>
+<text x="882.6" y="1370.1" font-size="15" font-weight="600" font-family="Jost, sans-serif" fill="#263446">19</text>
+<rect x="330" y="1424" width="90.4" height="80" fill="#ffffff"/>
+<path d="M420.4 1424L420.4 1504" stroke="#ddd8d5" stroke-width="1"/>
+<path d="M330 1504L420.4 1504" stroke="#ddd8d5" stroke-width="1"/>
+<text x="340" y="1450.1" font-size="15" font-weight="600" font-family="Jost, sans-serif" fill="#263446">20</text>
+<rect x="420.4" y="1424" width="90.4" height="80" fill="#ffffff"/>
+<path d="M510.9 1424L510.9 1504" stroke="#ddd8d5" stroke-width="1"/>
+<path d="M420.4 1504L510.9 1504" stroke="#ddd8d5" stroke-width="1"/>
+<text x="430.4" y="1450.1" font-size="15" font-weight="600" font-family="Jost, sans-serif" fill="#263446">21</text>
+<rect x="510.9" y="1424" width="90.4" height="80" fill="#ffffff"/>
+<path d="M601.3 1424L601.3 1504" stroke="#ddd8d5" stroke-width="1"/>
+<path d="M510.9 1504L601.3 1504" stroke="#ddd8d5" stroke-width="1"/>
+<text x="520.9" y="1450.1" font-size="15" font-weight="600" font-family="Jost, sans-serif" fill="#263446">22</text>
+<rect x="601.3" y="1424" width="90.4" height="80" fill="#ffffff"/>
+<path d="M691.7 1424L691.7 1504" stroke="#ddd8d5" stroke-width="1"/>
+<path d="M601.3 1504L691.7 1504" stroke="#ddd8d5" stroke-width="1"/>
+<text x="611.3" y="1450.1" font-size="15" font-weight="600" font-family="Jost, sans-serif" fill="#263446">23</text>
+<rect x="691.7" y="1424" width="90.4" height="80" fill="#ffffff"/>
+<path d="M782.1 1424L782.1 1504" stroke="#ddd8d5" stroke-width="1"/>
+<path d="M691.7 1504L782.1 1504" stroke="#ddd8d5" stroke-width="1"/>
+<text x="701.7" y="1450.1" font-size="15" font-weight="600" font-family="Jost, sans-serif" fill="#263446">24</text>
+<rect x="782.1" y="1424" width="90.4" height="80" fill="#ffffff"/>
+<path d="M872.6 1424L872.6 1504" stroke="#ddd8d5" stroke-width="1"/>
+<path d="M782.1 1504L872.6 1504" stroke="#ddd8d5" stroke-width="1"/>
+<text x="792.1" y="1450.1" font-size="15" font-weight="600" font-family="Jost, sans-serif" fill="#263446">25</text>
+<rect x="872.6" y="1424" width="90.4" height="80" fill="#ffffff"/>
+<path d="M963 1424L963 1504" stroke="#ddd8d5" stroke-width="1"/>
+<path d="M872.6 1504L963 1504" stroke="#ddd8d5" stroke-width="1"/>
+<text x="882.6" y="1450.1" font-size="15" font-weight="600" font-family="Jost, sans-serif" fill="#263446">26</text>
+<rect x="420.4" y="1504" width="90.4" height="80" fill="#ffffff"/>
+<path d="M510.9 1504L510.9 1584" stroke="#ddd8d5" stroke-width="1"/>
+<path d="M420.4 1584L510.9 1584" stroke="#ddd8d5" stroke-width="1"/>
+<text x="430.4" y="1530.1" font-size="15" font-weight="600" font-family="Jost, sans-serif" fill="#263446">28</text>
+<rect x="510.9" y="1504" width="90.4" height="80" fill="#ffffff"/>
+<path d="M601.3 1504L601.3 1584" stroke="#ddd8d5" stroke-width="1"/>
+<path d="M510.9 1584L601.3 1584" stroke="#ddd8d5" stroke-width="1"/>
+<text x="520.9" y="1530.1" font-size="15" font-weight="600" font-family="Jost, sans-serif" fill="#263446">29</text>
+<rect x="601.3" y="1504" width="90.4" height="80" fill="#ffffff"/>
+<path d="M691.7 1504L691.7 1584" stroke="#ddd8d5" stroke-width="1"/>
+<path d="M601.3 1584L691.7 1584" stroke="#ddd8d5" stroke-width="1"/>
+<text x="611.3" y="1530.1" font-size="15" font-weight="600" font-family="Jost, sans-serif" fill="#263446">30</text>
+<rect x="691.7" y="1504" width="90.4" height="80" fill="#ffffff"/>
+<path d="M782.1 1504L782.1 1584" stroke="#ddd8d5" stroke-width="1"/>
+<path d="M691.7 1584L782.1 1584" stroke="#ddd8d5" stroke-width="1"/>
+<text x="701.7" y="1530.1" font-size="15" font-weight="600" font-family="Jost, sans-serif" fill="#263446">31</text>
+<rect x="782.1" y="1504" width="90.4" height="80" fill="#f0eeeb"/>
+<path d="M872.6 1504L872.6 1584" stroke="#ddd8d5" stroke-width="1"/>
+<path d="M782.1 1584L872.6 1584" stroke="#ddd8d5" stroke-width="1"/>
+<text x="792.1" y="1530.1" font-size="15" font-weight="600" font-family="Jost, sans-serif" fill="#536172">1</text>
+<rect x="872.6" y="1504" width="90.4" height="80" fill="#f0eeeb"/>
+<path d="M963 1504L963 1584" stroke="#ddd8d5" stroke-width="1"/>
+<path d="M872.6 1584L963 1584" stroke="#ddd8d5" stroke-width="1"/>
+<text x="882.6" y="1530.1" font-size="15" font-weight="600" font-family="Jost, sans-serif" fill="#536172">2</text>
+<rect x="330" y="1584" width="90.4" height="102.3" fill="#f0eeeb"/>
+<path d="M420.4 1584L420.4 1686.3" stroke="#ddd8d5" stroke-width="1"/>
+<path d="M330 1686.3L420.4 1686.3" stroke="#ddd8d5" stroke-width="1"/>
+<text x="340" y="1610.1" font-size="15" font-weight="600" font-family="Jost, sans-serif" fill="#536172">3</text>
+<rect x="420.4" y="1584" width="90.4" height="102.3" fill="#f0eeeb"/>
+<path d="M510.9 1584L510.9 1686.3" stroke="#ddd8d5" stroke-width="1"/>
+<path d="M420.4 1686.3L510.9 1686.3" stroke="#ddd8d5" stroke-width="1"/>
+<text x="430.4" y="1610.1" font-size="15" font-weight="600" font-family="Jost, sans-serif" fill="#536172">4</text>
+<rect x="510.9" y="1588" width="90.4" height="102.3" fill="#4a1a1a" fill-opacity="0.06"/><rect x="510.9" y="1584" width="90.4" height="102.3" fill="#f0eeeb"/>
+<path d="M601.3 1584L601.3 1686.3" stroke="#ddd8d5" stroke-width="1"/>
+<path d="M510.9 1686.3L601.3 1686.3" stroke="#ddd8d5" stroke-width="1"/>
+<text x="520.9" y="1610.1" font-size="15" font-weight="600" font-family="Jost, sans-serif" fill="#536172">5</text>
+<rect x="520.9" y="1620" width="57.7" height="21.3" rx="10.6" fill="#ffffff"/>
+<use href="#p3" x="526.4" y="1623.1"/>
+<text x="543.9" y="1634.4" font-size="11.5" font-weight="600" font-family="DM Sans, sans-serif" fill="#000000" textLength="26.7" lengthAdjust="spacingAndGlyphs">Busy</text>
+<text x="520.9" y="1657.2" font-size="11.5" font-weight="400" font-family="Jost, sans-serif" fill="#536172" textLength="48.4" lengthAdjust="spacingAndGlyphs" opacity="0.92">1 booking</text>
+<rect x="601.3" y="1584" width="90.4" height="102.3" fill="#f0eeeb"/>
+<path d="M691.7 1584L691.7 1686.3" stroke="#ddd8d5" stroke-width="1"/>
+<path d="M601.3 1686.3L691.7 1686.3" stroke="#ddd8d5" stroke-width="1"/>
+<text x="611.3" y="1610.1" font-size="15" font-weight="600" font-family="Jost, sans-serif" fill="#536172">6</text>
+<rect x="691.7" y="1584" width="90.4" height="102.3" fill="#f0eeeb"/>
+<path d="M782.1 1584L782.1 1686.3" stroke="#ddd8d5" stroke-width="1"/>
+<path d="M691.7 1686.3L782.1 1686.3" stroke="#ddd8d5" stroke-width="1"/>
+<text x="701.7" y="1610.1" font-size="15" font-weight="600" font-family="Jost, sans-serif" fill="#536172">7</text>
+<rect x="782.1" y="1584" width="90.4" height="102.3" fill="#f0eeeb"/>
+<path d="M872.6 1584L872.6 1686.3" stroke="#ddd8d5" stroke-width="1"/>
+<path d="M782.1 1686.3L872.6 1686.3" stroke="#ddd8d5" stroke-width="1"/>
+<text x="792.1" y="1610.1" font-size="15" font-weight="600" font-family="Jost, sans-serif" fill="#536172">8</text>
+<rect x="872.6" y="1584" width="90.4" height="102.3" fill="#f0eeeb"/>
+<path d="M963 1584L963 1686.3" stroke="#ddd8d5" stroke-width="1"/>
+<path d="M872.6 1686.3L963 1686.3" stroke="#ddd8d5" stroke-width="1"/>
+<text x="882.6" y="1610.1" font-size="15" font-weight="600" font-family="Jost, sans-serif" fill="#536172">9</text>
+<rect x="1015" y="1028" width="395" height="694.3" rx="18" fill="#4a1a1a" fill-opacity="0.06"/><rect x="1015" y="1024" width="395" height="694.3" rx="18" fill="#ffffff" stroke="#e7ddd2" stroke-width="1"/>
+<text x="1046" y="1079.3" font-size="26" font-weight="500" font-family="Cormorant Garamond, serif" fill="#000000" textLength="187.5" lengthAdjust="spacingAndGlyphs">December 27, 2026</text>
+<text x="1046" y="1109.1" font-size="15" font-weight="400" font-family="Jost, sans-serif" fill="#4e5663" textLength="199.1" lengthAdjust="spacingAndGlyphs">0 bookings · No manual blocks</text>
+<use href="#p4" x="1191.5" y="1176.3"/>
+<text x="1074.8" y="1244.4" font-size="15" font-weight="400" font-family="Jost, sans-serif" fill="#000000" textLength="275.4" lengthAdjust="spacingAndGlyphs">No bookings or blocked times for this date.</text>
+<rect x="1046" y="1328.3" width="154.3" height="46" rx="12" fill="#ffffff" stroke="#e7ddd2" stroke-width="1"/>
+<text x="1064" y="1356.4" font-size="15" font-weight="700" font-family="Jost, sans-serif" fill="#a65b60" textLength="118.3" lengthAdjust="spacingAndGlyphs">Mark this day off</text>
+<rect x="1209.3" y="1328.3" width="139.2" height="46" rx="12" fill="#ffffff" stroke="#e7ddd2" stroke-width="1"/>
+<text x="1227.3" y="1356.4" font-size="15" font-weight="700" font-family="Jost, sans-serif" fill="#a65b60" textLength="103.2" lengthAdjust="spacingAndGlyphs">Set busy hours</text>
+<rect x="14" y="18" width="240" height="872" rx="22" fill="#4a1a1a" fill-opacity="0.06"/><rect x="14" y="14" width="240" height="872" rx="22" fill="#fffdf9" stroke="#e4d6c3" stroke-width="1"/>
+<rect x="1195.3" y="23" width="42" height="42" rx="12" fill="#ffffff" stroke="#e7ddd2" stroke-width="1"/>
+<use href="#p5" x="1202.8" y="30.5"/>
+<rect x="625.1" y="231" width="46" height="26" rx="13" fill="#d5dbe0"/>
+<rect x="625.1" y="288" width="46" height="26" rx="13" fill="#d5dbe0"/>
+<rect x="625.1" y="345" width="46" height="26" rx="13" fill="#d5dbe0"/>
+<rect x="625.1" y="402" width="46" height="26" rx="13" fill="#d5dbe0"/>
+<rect x="625.1" y="459" width="46" height="26" rx="13" fill="#d5dbe0"/>
+<rect x="625.1" y="516" width="46" height="26" rx="13" fill="#d5dbe0"/>
+<rect x="625.1" y="573" width="46" height="26" rx="13" fill="#d5dbe0"/>
+<use href="#p6" x="41" y="106"/>
+<text x="77" y="122.8" font-size="14" font-weight="500" font-family="Jost, sans-serif" fill="#2f2119" textLength="67" lengthAdjust="spacingAndGlyphs">Dashboard</text>
+<use href="#p7" x="41" y="152"/>
+<text x="77" y="168.8" font-size="14" font-weight="500" font-family="Jost, sans-serif" fill="#2f2119" textLength="51.9" lengthAdjust="spacingAndGlyphs">Services</text>
+<use href="#p8" x="41" y="198"/>
+<text x="77" y="214.8" font-size="14" font-weight="500" font-family="Jost, sans-serif" fill="#2f2119" textLength="56.6" lengthAdjust="spacingAndGlyphs">Bookings</text>
+<rect x="25" y="235" width="218" height="42" rx="12" fill="#eadfce"/>
+<use href="#p9" x="41" y="244"/>
+<text x="77" y="260.8" font-size="14" font-weight="500" font-family="Jost, sans-serif" fill="#2f2119" textLength="140.5" lengthAdjust="spacingAndGlyphs">Calendar &amp; Availability</text>
+<use href="#p10" x="41" y="290"/>
+<text x="77" y="306.8" font-size="14" font-weight="500" font-family="Jost, sans-serif" fill="#2f2119" textLength="59.9" lengthAdjust="spacingAndGlyphs">Messages</text>
+<use href="#p11" x="41" y="336"/>
+<text x="77" y="352.8" font-size="14" font-weight="500" font-family="Jost, sans-serif" fill="#2f2119" textLength="49.3" lengthAdjust="spacingAndGlyphs">Reviews</text>
+<use href="#p12" x="41" y="382"/>
+<text x="77" y="398.8" font-size="14" font-weight="500" font-family="Jost, sans-serif" fill="#2f2119" textLength="77.2" lengthAdjust="spacingAndGlyphs">Notifications</text>
+<use href="#p13" x="41" y="428"/>
+<text x="77" y="444.8" font-size="14" font-weight="500" font-family="Jost, sans-serif" fill="#2f2119" textLength="76.9" lengthAdjust="spacingAndGlyphs">Subscription</text>
+<use href="#p14" x="41" y="474"/>
+<text x="77" y="490.8" font-size="14" font-weight="500" font-family="Jost, sans-serif" fill="#2f2119" textLength="39.7" lengthAdjust="spacingAndGlyphs">Profile</text>
+<use href="#p15" x="41" y="842"/>
+<text x="77" y="858.8" font-size="14" font-weight="500" font-family="Jost, sans-serif" fill="#2f2119" textLength="51.2" lengthAdjust="spacingAndGlyphs">Sign out</text>
+<rect x="628.1" y="234" width="20" height="20" rx="10" fill="#ffffff"/>
+<rect x="628.1" y="291" width="20" height="20" rx="10" fill="#ffffff"/>
+<rect x="628.1" y="348" width="20" height="20" rx="10" fill="#ffffff"/>
+<rect x="628.1" y="405" width="20" height="20" rx="10" fill="#ffffff"/>
+<rect x="628.1" y="462" width="20" height="20" rx="10" fill="#ffffff"/>
+<rect x="628.1" y="519" width="20" height="20" rx="10" fill="#ffffff"/>
+<rect x="628.1" y="576" width="20" height="20" rx="10" fill="#ffffff"/>
+<rect x="25" y="15" width="218" height="76" fill="#fffdf9"/>
+<use href="#p16" x="39.5" y="42.5"/>
+<text x="81" y="67.4" font-size="33" font-weight="400" font-family="Edwardian Script ITC, sans-serif" fill="#000000" textLength="64.8" lengthAdjust="spacingAndGlyphs">Élora</text>
+<rect x="330" y="1508" width="90.4" height="80" fill="#4a1a1a" fill-opacity="0.06"/><rect x="330" y="1504" width="90.4" height="80" fill="#f1e5e5"/>
+<path d="M420.4 1504L420.4 1584" stroke="#ddd8d5" stroke-width="1"/>
+<path d="M330 1584L420.4 1584" stroke="#ddd8d5" stroke-width="1"/>
+<text x="340" y="1530.1" font-size="15" font-weight="600" font-family="Jost, sans-serif" fill="#60313b">27</text>
+<rect x="1382" y="842" width="40" height="40" rx="12" fill="#a65b60" stroke="#a65b60" stroke-width="1"/>
+<text x="1396.3" y="868.3" font-size="20" font-weight="400" font-family="Jost, sans-serif" fill="#ffffff">☾</text>
+<rect x="1334" y="842" width="40" height="40" rx="12" fill="#a65b60" stroke="#a65b60" stroke-width="1"/>
+<text x="1348.8" y="866.6" font-size="15" font-weight="600" font-family="Jost, sans-serif" fill="#ffffff">ع</text>
+<a href="coordinator-profile.svg"><title>coordinator-profile</title><rect x="1251.3" y="16" width="158.7" height="56" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="coordinator-notifications.svg"><title>coordinator-notifications</title><rect x="1195.3" y="23" width="42" height="42" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="coordinator-dashboard.svg"><title>coordinator-dashboard</title><rect x="25" y="97" width="218" height="42" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="coordinator-services.svg"><title>coordinator-services</title><rect x="25" y="143" width="218" height="42" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="coordinator-bookings.svg"><title>coordinator-bookings</title><rect x="25" y="189" width="218" height="42" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="coordinator-messages.svg"><title>coordinator-messages</title><rect x="25" y="281" width="218" height="42" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="coordinator-reviews.svg"><title>coordinator-reviews</title><rect x="25" y="327" width="218" height="42" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="coordinator-notifications.svg"><title>coordinator-notifications</title><rect x="25" y="373" width="218" height="42" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="coordinator-subscription.svg"><title>coordinator-subscription</title><rect x="25" y="419" width="218" height="42" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="coordinator-profile.svg"><title>coordinator-profile</title><rect x="25" y="465" width="218" height="42" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="coordinator-dashboard.svg"><title>coordinator-dashboard</title><rect x="81" y="30.7" width="162" height="50.5" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+</svg>

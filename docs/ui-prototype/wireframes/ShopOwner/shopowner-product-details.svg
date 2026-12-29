@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1564" width="1440" height="1564">
+<title>ÉLORA wireframe - ShopOwner - Product details</title>
+<rect width="1440" height="1564" fill="#fff"/>
+<rect width="1440" height="56" fill="#333"/><text x="24" y="35" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#fff">Shop owner / Product details</text><text x="1416" y="35" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#ccc">shopowner-product-details  |  1440 px desktop</text>
+<g transform="translate(0 56)">
+<rect x="0" y="0" width="1440" height="1507.8" fill="#fafafa"/>
+<rect x="12" y="12" width="1416" height="1483.8" fill="#fafafa"/>
+<rect x="24" y="104" width="42" height="42" rx="10" fill="#fff" stroke="#9a9a9a"/>
+<circle cx="45" cy="125" r="7.2" fill="none" stroke="#8a8a8a"/>
+<text x="81" y="132.7" font-size="30" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="184.5" lengthAdjust="spacingAndGlyphs">Product Details</text>
+<rect x="24" y="176" width="1392" height="493.8" rx="18" fill="#fafafa" stroke="#d0d0d0"/>
+<path d="M440 310L1390 310" stroke="#d0d0d0"/>
+<rect x="440" y="202" width="46.1" height="25" rx="12.5" fill="#fff" stroke="#c9c9c9"/>
+<text x="449" y="217.9" font-size="10" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="28.1" lengthAdjust="spacingAndGlyphs">Active</text>
+<rect x="493.1" y="202" width="64.5" height="25" rx="12.5" fill="#fff" stroke="#c9c9c9"/>
+<text x="502.1" y="217.9" font-size="10" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="46.5" lengthAdjust="spacingAndGlyphs">Chocolate</text>
+<text x="440" y="262.7" font-size="27" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="403.9" lengthAdjust="spacingAndGlyphs">FETE Signature Chocolate Collection</text>
+<text x="440" y="286.7" font-size="11" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="105.1" lengthAdjust="spacingAndGlyphs">Product #prd_person3</text>
+<rect x="1199.7" y="226.5" width="66.9" height="40" rx="9" fill="#cfcfcf" stroke="#8a8a8a"/>
+<circle cx="1220.3" cy="246.7" r="6" fill="none" stroke="#8a8a8a"/>
+<text x="1231" y="251" font-size="13.3" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="21.6" lengthAdjust="spacingAndGlyphs">Edit</text>
+<rect x="1274.6" y="226.5" width="115.4" height="40" rx="9" fill="#cfcfcf" stroke="#8a8a8a"/>
+<text x="1287.6" y="251" font-size="13.3" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="89.4" lengthAdjust="spacingAndGlyphs">Archive Product</text>
+<text x="440" y="339.7" font-size="11" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="23.4" lengthAdjust="spacingAndGlyphs">Price</text>
+<text x="440" y="378" font-size="28" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="145.3" lengthAdjust="spacingAndGlyphs">JOD 40.00</text>
+<rect x="440" y="407" width="470" height="69" rx="10" fill="#fff" stroke="#c9c9c9"/>
+<text x="453" y="430.9" font-size="10" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="22.5" lengthAdjust="spacingAndGlyphs">Stock</text>
+<text x="453" y="457.1" font-size="12" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="37.5" lengthAdjust="spacingAndGlyphs">8 units</text>
+<rect x="920" y="407" width="470" height="69" rx="10" fill="#fff" stroke="#c9c9c9"/>
+<text x="933" y="430.9" font-size="10" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="17.4" lengthAdjust="spacingAndGlyphs">SKU</text>
+<text x="933" y="457.1" font-size="12" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="91" lengthAdjust="spacingAndGlyphs">EV-prd_person3</text>
+<rect x="440" y="486" width="470" height="69" rx="10" fill="#fff" stroke="#c9c9c9"/>
+<text x="453" y="509.9" font-size="10" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="38.5" lengthAdjust="spacingAndGlyphs">Category</text>
+<text x="453" y="536.1" font-size="12" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="55.7" lengthAdjust="spacingAndGlyphs">Chocolate</text>
+<rect x="920" y="486" width="470" height="69" rx="10" fill="#fff" stroke="#c9c9c9"/>
+<text x="933" y="509.9" font-size="10" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="33.3" lengthAdjust="spacingAndGlyphs">Created</text>
+<text x="933" y="536.1" font-size="12" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="160.8" lengthAdjust="spacingAndGlyphs">2026-12-27T10:49:50.338Z</text>
+<text x="440" y="591.3" font-size="14" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="65.1" lengthAdjust="spacingAndGlyphs">Description</text>
+<rect x="440" y="609.7" width="941.5" height="6.6" rx="3" fill="#d9d9d9"/>
+<rect x="440" y="630.1" width="392.9" height="6.6" rx="3" fill="#d9d9d9"/>
+<rect x="24" y="691.8" width="334.5" height="86" rx="18" fill="#fff" stroke="#c9c9c9"/>
+<rect x="44" y="711.8" width="46" height="46" rx="12" fill="#fff" stroke="#c9c9c9"/>
+<circle cx="67" cy="734.8" r="7.2" fill="none" stroke="#8a8a8a"/>
+<text x="103" y="725.5" font-size="11" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="44.6" lengthAdjust="spacingAndGlyphs">Total Sold</text>
+<text x="103" y="750.9" font-size="18" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222">0</text>
+<rect x="376.5" y="691.8" width="334.5" height="86" rx="18" fill="#fff" stroke="#c9c9c9"/>
+<rect x="396.5" y="711.8" width="46" height="46" rx="12" fill="#fff" stroke="#c9c9c9"/>
+<circle cx="419.5" cy="734.8" r="7.2" fill="none" stroke="#8a8a8a"/>
+<text x="455.5" y="725.5" font-size="11" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="63" lengthAdjust="spacingAndGlyphs">Total Revenue</text>
+<text x="455.5" y="750.9" font-size="18" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="66.3" lengthAdjust="spacingAndGlyphs">JOD 0.00</text>
+<rect x="729" y="691.8" width="334.5" height="86" rx="18" fill="#fff" stroke="#c9c9c9"/>
+<rect x="749" y="711.8" width="46" height="46" rx="12" fill="#fff" stroke="#c9c9c9"/>
+<circle cx="772" cy="734.8" r="7.2" fill="none" stroke="#8a8a8a"/>
+<text x="808" y="725.5" font-size="11" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="70.4" lengthAdjust="spacingAndGlyphs">Average Rating</text>
+<text x="808" y="750.9" font-size="18" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="43" lengthAdjust="spacingAndGlyphs">0.0 / 5</text>
+<rect x="1081.5" y="691.8" width="334.5" height="86" rx="18" fill="#fff" stroke="#c9c9c9"/>
+<rect x="1101.5" y="711.8" width="46" height="46" rx="12" fill="#fff" stroke="#c9c9c9"/>
+<circle cx="1124.5" cy="734.8" r="7.2" fill="none" stroke="#8a8a8a"/>
+<text x="1160.5" y="725.5" font-size="11" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="51.4" lengthAdjust="spacingAndGlyphs">Stock Level</text>
+<text x="1160.5" y="750.9" font-size="18" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="31" lengthAdjust="spacingAndGlyphs">Low</text>
+<rect x="24" y="799.8" width="891.8" height="390" rx="18" fill="#fff" stroke="#c9c9c9"/>
+<path d="M48 881.8L891.8 881.8" stroke="#d0d0d0"/>
+<text x="48" y="840.9" font-size="18" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="148.7" lengthAdjust="spacingAndGlyphs">Product Information</text>
+<text x="48" y="861.5" font-size="11" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="112.6" lengthAdjust="spacingAndGlyphs">General product details.</text>
+<path d="M48 941.8L891.8 941.8" stroke="#d0d0d0"/>
+<text x="48" y="921.5" font-size="11" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="66.7" lengthAdjust="spacingAndGlyphs">Product Name</text>
+<text x="687.7" y="922.9" font-size="12" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="204.1" lengthAdjust="spacingAndGlyphs">FETE Signature Chocolate Collection</text>
+<path d="M48 986.8L891.8 986.8" stroke="#d0d0d0"/>
+<text x="48" y="966.5" font-size="11" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="42.4" lengthAdjust="spacingAndGlyphs">Category</text>
+<text x="836.1" y="967.9" font-size="12" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="55.7" lengthAdjust="spacingAndGlyphs">Chocolate</text>
+<path d="M48 1031.8L891.8 1031.8" stroke="#d0d0d0"/>
+<text x="48" y="1011.5" font-size="11" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="23.4" lengthAdjust="spacingAndGlyphs">Price</text>
+<text x="829.5" y="1012.9" font-size="12" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="62.3" lengthAdjust="spacingAndGlyphs">JOD 40.00</text>
+<path d="M48 1076.8L891.8 1076.8" stroke="#d0d0d0"/>
+<text x="48" y="1056.5" font-size="11" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="66.6" lengthAdjust="spacingAndGlyphs">Stock Quantity</text>
+<text x="854.3" y="1057.9" font-size="12" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="37.5" lengthAdjust="spacingAndGlyphs">8 units</text>
+<path d="M48 1121.8L891.8 1121.8" stroke="#d0d0d0"/>
+<text x="48" y="1101.5" font-size="11" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="19.1" lengthAdjust="spacingAndGlyphs">SKU</text>
+<text x="800.8" y="1102.9" font-size="12" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="91" lengthAdjust="spacingAndGlyphs">EV-prd_person3</text>
+<text x="48" y="1146.5" font-size="11" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="26.8" lengthAdjust="spacingAndGlyphs">Status</text>
+<text x="856.9" y="1147.9" font-size="12" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="34.9" lengthAdjust="spacingAndGlyphs">Active</text>
+<rect x="935.8" y="799.8" width="480.2" height="390" rx="18" fill="#fff" stroke="#c9c9c9"/>
+<path d="M959.8 881.8L1392 881.8" stroke="#d0d0d0"/>
+<text x="959.8" y="840.9" font-size="18" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="118.2" lengthAdjust="spacingAndGlyphs">Inventory Status</text>
+<text x="959.8" y="861.5" font-size="11" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="127.9" lengthAdjust="spacingAndGlyphs">Current product availability.</text>
+<rect x="1144.9" y="906.8" width="62" height="62" rx="31" fill="#fff" stroke="#c9c9c9"/>
+<circle cx="1175.9" cy="937.8" r="9.9" fill="none" stroke="#8a8a8a"/>
+<text x="1136.5" y="1000.1" font-size="18.7" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="78.8" lengthAdjust="spacingAndGlyphs">Low Stock</text>
+<rect x="1048.8" y="1015.7" width="254.1" height="6.1" rx="3" fill="#d9d9d9"/>
+<text x="964.8" y="1058.2" font-size="10" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="22.5" lengthAdjust="spacingAndGlyphs">Stock</text>
+<text x="1355.7" y="1058.2" font-size="10" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="31.3" lengthAdjust="spacingAndGlyphs">8 units</text>
+<rect x="964.8" y="1069.3" width="422.2" height="8" rx="4" fill="#fff" stroke="#c9c9c9"/>
+<rect x="964.8" y="1069.3" width="168.9" height="8" rx="4" fill="#fff" stroke="#c9c9c9"/>
+<rect x="1125.3" y="1095.3" width="101.1" height="33" rx="8" fill="#cfcfcf" stroke="#8a8a8a"/>
+<text x="1138.3" y="1115.2" font-size="10" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="75.1" lengthAdjust="spacingAndGlyphs">Manage Inventory</text>
+<rect x="24" y="1211.8" width="1392" height="247" rx="18" fill="#fafafa" stroke="#d0d0d0"/>
+<path d="M48 1293.8L1392 1293.8" stroke="#d0d0d0"/>
+<text x="48" y="1252.9" font-size="18" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="104.4" lengthAdjust="spacingAndGlyphs">Recent Orders</text>
+<text x="48" y="1273.5" font-size="11" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="177.6" lengthAdjust="spacingAndGlyphs">Recent orders containing this product.</text>
+<text x="1309.6" y="1247.5" font-size="11" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="82.4" lengthAdjust="spacingAndGlyphs">View All Orders</text>
+<circle cx="720" cy="1358.8" r="13.5" fill="none" stroke="#8a8a8a"/>
+<text x="642.2" y="1395.5" font-size="11" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="155.7" lengthAdjust="spacingAndGlyphs">No orders found for this product.</text>
+<rect x="50" y="202" width="360" height="360" rx="15" fill="#fff" stroke="#c9c9c9"/>
+<rect x="51" y="203" width="358" height="358" fill="#efefef" stroke="#bdbdbd"/><path d="M51 203L409 561M409 203L51 561" stroke="#cfcfcf"/>
+<rect x="1188.8" y="16" width="223.2" height="58" rx="29" fill="#fff" stroke="#c9c9c9"/>
+<rect x="1250.8" y="25" width="40" height="40" rx="20" fill="#fff" stroke="#c9c9c9"/>
+<text x="1265.1" y="50.4" font-size="16" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555">D</text>
+<text x="1302.8" y="41.6" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="69.7" lengthAdjust="spacingAndGlyphs">Demo Shop</text>
+<text x="1302.8" y="58.8" font-size="12.5" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="92.2" lengthAdjust="spacingAndGlyphs">Demo Gift Shop</text>
+<rect x="1198.8" y="25" width="40" height="40" rx="20" fill="#fff" stroke="#9a9a9a"/>
+<circle cx="1218.8" cy="45" r="7.7" fill="none" stroke="#8a8a8a"/>
+<rect x="1223.8" y="22" width="18" height="18" rx="9" fill="#dcdcdc" stroke="#b5b5b5"/>
+<text x="1231" y="33.9" font-size="10" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">1</text>
+<rect x="18" y="836" width="46" height="46" rx="23" fill="#cfcfcf" stroke="#8a8a8a"/>
+<text x="35.3" y="865.3" font-size="20" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333">☾</text>
+<rect x="18" y="780" width="46" height="46" rx="23" fill="#cfcfcf" stroke="#8a8a8a"/>
+<text x="35.8" y="807.6" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">ع</text>
+<a href="shopowner-products.svg"><title>shopowner-products</title><rect x="24" y="104" width="42" height="42" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="shopowner-inventory.svg"><title>shopowner-inventory</title><rect x="1125.3" y="1095.3" width="101.1" height="33" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="shopowner-orders.svg"><title>shopowner-orders</title><rect x="1309.6" y="1235.8" width="82.4" height="42" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="shopowner-notifications.svg"><title>shopowner-notifications</title><rect x="1198.8" y="25" width="40" height="40" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+</g>
+</svg>

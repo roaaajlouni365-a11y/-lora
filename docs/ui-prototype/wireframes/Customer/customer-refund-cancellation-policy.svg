@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 3164" width="1440" height="3164">
+<title>ÉLORA wireframe - Customer - Refund cancellation policy</title>
+<rect width="1440" height="3164" fill="#fff"/>
+<rect width="1440" height="56" fill="#333"/><text x="24" y="35" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#fff">Customer / Refund cancellation policy</text><text x="1416" y="35" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#ccc">customer-refund-cancellation-policy  |  1440 px desktop</text>
+<g transform="translate(0 56)">
+<rect x="0" y="12" width="1440" height="3095.9" fill="#fafafa"/>
+<text x="660.9" y="173.7" font-size="11" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="118.1" lengthAdjust="spacingAndGlyphs">ÉLORA POLICY</text>
+<text x="320.8" y="241.6" font-size="62" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="798.4" lengthAdjust="spacingAndGlyphs">Refund &amp; Cancellation Policy</text>
+<rect x="426.5" y="280" width="587" height="8.8" rx="3" fill="#d9d9d9"/>
+<rect x="220" y="418.2" width="1000" height="171.4" rx="18" fill="#fff" stroke="#c9c9c9"/>
+<text x="248" y="455.9" font-size="11" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="91.6" lengthAdjust="spacingAndGlyphs">IMPORTANT</text>
+<text x="248" y="491.9" font-size="27" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="410.2" lengthAdjust="spacingAndGlyphs">Before You Request a Cancellation</text>
+<rect x="248" y="516.2" width="928.2" height="8.8" rx="3" fill="#d9d9d9"/>
+<rect x="248" y="543.4" width="498.1" height="8.8" rx="3" fill="#d9d9d9"/>
+<rect x="430" y="649.6" width="840" height="394.5" rx="20" fill="#fff" stroke="#c9c9c9"/>
+<text x="465" y="694.3" font-size="11" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="83.1" lengthAdjust="spacingAndGlyphs">OVERVIEW</text>
+<text x="465" y="733.6" font-size="31" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="340.5" lengthAdjust="spacingAndGlyphs">How Cancellations Work</text>
+<rect x="465" y="766.6" width="740" height="7.7" rx="3" fill="#d9d9d9"/>
+<rect x="465" y="791.8" width="289.5" height="7.7" rx="3" fill="#d9d9d9"/>
+<rect x="465" y="833" width="730.6" height="7.7" rx="3" fill="#d9d9d9"/>
+<rect x="465" y="858.2" width="366.5" height="7.7" rx="3" fill="#d9d9d9"/>
+<rect x="465" y="899.3" width="770" height="85.8" rx="8" fill="#fff" stroke="#c9c9c9"/>
+<path d="M465 899.3L465 985.1" stroke="#d0d0d0"/>
+<text x="488" y="933.3" font-size="16" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="217.9" lengthAdjust="spacingAndGlyphs">Keep your reference number</text>
+<rect x="488" y="950.1" width="654.5" height="7.2" rx="3" fill="#d9d9d9"/>
+<rect x="430" y="1066.1" width="840" height="417.8" rx="20" fill="#fff" stroke="#c9c9c9"/>
+<text x="465" y="1110.8" font-size="11" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="146.5" lengthAdjust="spacingAndGlyphs">PRODUCT ORDERS</text>
+<text x="465" y="1150.1" font-size="31" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="274" lengthAdjust="spacingAndGlyphs">Cancelling an Order</text>
+<rect x="465" y="1183.2" width="695" height="7.7" rx="3" fill="#d9d9d9"/>
+<rect x="465" y="1224.4" width="715.2" height="7.7" rx="3" fill="#d9d9d9"/>
+<rect x="465" y="1266.5" width="247.3" height="139.4" rx="13" fill="#fff" stroke="#c9c9c9"/>
+<text x="484" y="1307.1" font-size="24" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555">01</text>
+<text x="484" y="1338.2" font-size="14" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="108.9" lengthAdjust="spacingAndGlyphs">Open My Orders</text>
+<text x="484" y="1361.6" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="180.1" lengthAdjust="spacingAndGlyphs">Find the order you want to review.</text>
+<rect x="726.3" y="1266.5" width="247.3" height="139.4" rx="13" fill="#fff" stroke="#c9c9c9"/>
+<text x="745.3" y="1307.1" font-size="24" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555">02</text>
+<text x="745.3" y="1338.2" font-size="14" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="130.7" lengthAdjust="spacingAndGlyphs">Check Order Status</text>
+<text x="745.3" y="1361.6" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="198.1" lengthAdjust="spacingAndGlyphs">Review whether the order is pending,</text>
+<text x="745.3" y="1380.8" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="168.8" lengthAdjust="spacingAndGlyphs">preparing, shipped or delivered.</text>
+<rect x="987.7" y="1266.5" width="247.3" height="139.4" rx="13" fill="#fff" stroke="#c9c9c9"/>
+<text x="1006.7" y="1307.1" font-size="24" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555">03</text>
+<text x="1006.7" y="1338.2" font-size="14" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="109.7" lengthAdjust="spacingAndGlyphs">Contact Support</text>
+<text x="1006.7" y="1361.6" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="199.9" lengthAdjust="spacingAndGlyphs">If cancellation is not available directly,</text>
+<text x="1006.7" y="1380.8" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="116.7" lengthAdjust="spacingAndGlyphs">contact Élora support.</text>
+<text x="465" y="1444.8" font-size="13" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="97.3" lengthAdjust="spacingAndGlyphs">View My Orders</text>
+<rect x="430" y="1505.9" width="840" height="387.4" rx="20" fill="#fff" stroke="#c9c9c9"/>
+<text x="465" y="1550.6" font-size="11" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="159" lengthAdjust="spacingAndGlyphs">SERVICE BOOKINGS</text>
+<text x="465" y="1589.9" font-size="31" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="517.2" lengthAdjust="spacingAndGlyphs">Cancelling or Rescheduling a Booking</text>
+<rect x="465" y="1622.9" width="748" height="7.7" rx="3" fill="#d9d9d9"/>
+<text x="465" y="1656.8" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="42.8" lengthAdjust="spacingAndGlyphs">begun.</text>
+<rect x="465" y="1689.3" width="744" height="7.7" rx="3" fill="#d9d9d9"/>
+<rect x="465" y="1730.4" width="770" height="85.8" rx="8" fill="#fff" stroke="#c9c9c9"/>
+<path d="M465 1730.4L465 1816.2" stroke="#d0d0d0"/>
+<text x="488" y="1764.4" font-size="16" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="294.3" lengthAdjust="spacingAndGlyphs">Provider confirmation may be required</text>
+<rect x="488" y="1781.2" width="589" height="7.2" rx="3" fill="#d9d9d9"/>
+<text x="465" y="1854.1" font-size="13" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="113.9" lengthAdjust="spacingAndGlyphs">View My Bookings</text>
+<rect x="430" y="1915.2" width="840" height="403.1" rx="20" fill="#fff" stroke="#c9c9c9"/>
+<text x="465" y="1960" font-size="11" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="74.2" lengthAdjust="spacingAndGlyphs">REFUNDS</text>
+<text x="465" y="1999.3" font-size="31" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="232.6" lengthAdjust="spacingAndGlyphs">Refund Requests</text>
+<rect x="465" y="2032.3" width="764.3" height="7.7" rx="3" fill="#d9d9d9"/>
+<text x="465" y="2066.2" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="177.4" lengthAdjust="spacingAndGlyphs">applicable payment process.</text>
+<rect x="465" y="2098.7" width="544.8" height="7.7" rx="3" fill="#d9d9d9"/>
+<rect x="465" y="2140.8" width="246.7" height="142.6" rx="14" fill="#fff" stroke="#c9c9c9"/>
+<text x="486" y="2175.4" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="122.5" lengthAdjust="spacingAndGlyphs">Cancelled Before</text>
+<text x="486" y="2192.4" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="80.9" lengthAdjust="spacingAndGlyphs">Processing</text>
+<text x="486" y="2217.9" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="167.4" lengthAdjust="spacingAndGlyphs">A refund may be available if the</text>
+<text x="486" y="2237" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="200.1" lengthAdjust="spacingAndGlyphs">provider has not started preparing the</text>
+<text x="486" y="2256.2" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="86.7" lengthAdjust="spacingAndGlyphs">order or service.</text>
+<rect x="726.7" y="2140.8" width="246.7" height="142.6" rx="14" fill="#fff" stroke="#c9c9c9"/>
+<text x="747.7" y="2175.4" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="154.2" lengthAdjust="spacingAndGlyphs">Provider Cancellation</text>
+<text x="747.7" y="2200.9" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="196.1" lengthAdjust="spacingAndGlyphs">If a provider cannot fulfil an accepted</text>
+<text x="747.7" y="2220" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="178.8" lengthAdjust="spacingAndGlyphs">order or booking, the case can be</text>
+<text x="747.7" y="2239.2" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="106.1" lengthAdjust="spacingAndGlyphs">reviewed for refund.</text>
+<rect x="988.3" y="2140.8" width="246.7" height="142.6" rx="14" fill="#fff" stroke="#c9c9c9"/>
+<text x="1009.3" y="2175.4" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="160.9" lengthAdjust="spacingAndGlyphs">Incorrect or Unfulfilled</text>
+<text x="1009.3" y="2192.4" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="53.4" lengthAdjust="spacingAndGlyphs">Service</text>
+<text x="1009.3" y="2217.9" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="202.1" lengthAdjust="spacingAndGlyphs">Contact Élora support with details and</text>
+<text x="1009.3" y="2237" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="154.8" lengthAdjust="spacingAndGlyphs">evidence so the issue can be</text>
+<text x="1009.3" y="2256.2" font-size="12" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="51.4" lengthAdjust="spacingAndGlyphs">reviewed.</text>
+<rect x="430" y="2340.3" width="840" height="510.4" rx="20" fill="#fff" stroke="#c9c9c9"/>
+<text x="465" y="2385.1" font-size="11" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="100.9" lengthAdjust="spacingAndGlyphs">EXCEPTIONS</text>
+<text x="465" y="2424.4" font-size="31" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="481.9" lengthAdjust="spacingAndGlyphs">Cases That May Not Be Refundable</text>
+<rect x="465" y="2457.4" width="702.8" height="7.7" rx="3" fill="#d9d9d9"/>
+<text x="465" y="2491.3" font-size="14" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="68.5" lengthAdjust="spacingAndGlyphs">completed.</text>
+<rect x="465" y="2521.7" width="770" height="50.8" rx="10" fill="#fff" stroke="#c9c9c9"/>
+<rect x="482" y="2542.5" width="398.9" height="7.2" rx="3" fill="#d9d9d9"/>
+<rect x="465" y="2582.5" width="770" height="50.8" rx="10" fill="#fff" stroke="#c9c9c9"/>
+<rect x="482" y="2603.3" width="483.5" height="7.2" rx="3" fill="#d9d9d9"/>
+<rect x="465" y="2643.3" width="770" height="50.8" rx="10" fill="#fff" stroke="#c9c9c9"/>
+<text x="482" y="2672.2" font-size="13" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="252.9" lengthAdjust="spacingAndGlyphs">Services that have already been completed.</text>
+<rect x="465" y="2704.1" width="770" height="50.8" rx="10" fill="#fff" stroke="#c9c9c9"/>
+<rect x="482" y="2724.9" width="390.2" height="7.2" rx="3" fill="#d9d9d9"/>
+<rect x="465" y="2764.9" width="770" height="50.8" rx="10" fill="#fff" stroke="#c9c9c9"/>
+<rect x="482" y="2785.7" width="392.4" height="7.2" rx="3" fill="#d9d9d9"/>
+<rect x="430" y="2872.7" width="840" height="235.2" rx="20" fill="#fff" stroke="#c9c9c9"/>
+<text x="465" y="2917.4" font-size="11" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#555" textLength="74.2" lengthAdjust="spacingAndGlyphs">SUPPORT</text>
+<text x="465" y="2956.7" font-size="31" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#222" textLength="583" lengthAdjust="spacingAndGlyphs">Need Help With a Refund or Cancellation?</text>
+<rect x="465" y="2989.8" width="722.2" height="7.7" rx="3" fill="#d9d9d9"/>
+<rect x="465" y="3031.9" width="141.8" height="41" rx="10" fill="#cfcfcf" stroke="#8a8a8a"/>
+<text x="485" y="3055.8" font-size="13" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="101.8" lengthAdjust="spacingAndGlyphs">Contact Support</text>
+<rect x="616.8" y="3031.9" width="145.8" height="41" rx="10" fill="#fff" stroke="#9a9a9a"/>
+<text x="637.8" y="3056.8" font-size="13" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="103.8" lengthAdjust="spacingAndGlyphs">Visit Help Center</text>
+<rect x="170" y="649.6" width="230" height="285" rx="17" fill="#fff" stroke="#c9c9c9"/>
+<rect x="183" y="662.6" width="204" height="39" rx="9" fill="#cfcfcf" stroke="#8a8a8a"/>
+<text x="196" y="686.5" font-size="13" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="57.8" lengthAdjust="spacingAndGlyphs">Overview</text>
+<text x="196" y="730.5" font-size="13" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="88.2" lengthAdjust="spacingAndGlyphs">Product Orders</text>
+<text x="196" y="774.5" font-size="13" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="100.5" lengthAdjust="spacingAndGlyphs">Service Bookings</text>
+<text x="196" y="818.5" font-size="13" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="48.4" lengthAdjust="spacingAndGlyphs">Refunds</text>
+<text x="196" y="862.5" font-size="13" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="135.1" lengthAdjust="spacingAndGlyphs">Non-Refundable Cases</text>
+<text x="196" y="906.5" font-size="13" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="45.5" lengthAdjust="spacingAndGlyphs">Support</text>
+<rect x="36" y="12" width="1368" height="60" rx="30" fill="#fafafa" stroke="#d0d0d0"/>
+<text x="68.7" y="56.4" font-size="42" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="82.5" lengthAdjust="spacingAndGlyphs">Élora</text>
+<text x="407" y="47.4" font-size="16" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="45.3" lengthAdjust="spacingAndGlyphs">Home</text>
+<text x="788.4" y="47.4" font-size="16" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="100.4" lengthAdjust="spacingAndGlyphs">How It Works</text>
+<text x="914.8" y="47.4" font-size="16" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="70.6" lengthAdjust="spacingAndGlyphs">About Us</text>
+<circle cx="1255.3" cy="42" r="8.1" fill="none" stroke="#8a8a8a"/>
+<circle cx="1303.3" cy="42" r="8.1" fill="none" stroke="#8a8a8a"/>
+<text x="478.2" y="47.4" font-size="16" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="39.3" lengthAdjust="spacingAndGlyphs">Shop</text>
+<circle cx="531" cy="42" r="5" fill="none" stroke="#8a8a8a"/>
+<text x="562.5" y="47.4" font-size="16" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333" textLength="181" lengthAdjust="spacingAndGlyphs">Services &amp; Experiences</text>
+<circle cx="756.9" cy="42" r="5" fill="none" stroke="#8a8a8a"/>
+<rect x="1307.3" y="18" width="20" height="20" rx="10" fill="#dcdcdc" stroke="#b5b5b5"/>
+<text x="1314.3" y="33.7" font-size="11" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">1</text>
+<circle cx="1351.3" cy="42" r="9.5" fill="none" stroke="#8a8a8a"/>
+<rect x="18" y="724" width="46" height="46" rx="23" fill="#cfcfcf" stroke="#8a8a8a"/>
+<circle cx="41" cy="747" r="9.7" fill="none" stroke="#8a8a8a"/>
+<rect x="18" y="836" width="46" height="46" rx="23" fill="#fff" stroke="#9a9a9a"/>
+<text x="35.3" y="865.8" font-size="20" font-weight="400" font-family="Arial, Helvetica, sans-serif" fill="#333">☾</text>
+<rect x="18" y="780" width="46" height="46" rx="23" fill="#fff" stroke="#9a9a9a"/>
+<text x="35.8" y="807.6" font-size="15" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#333">ع</text>
+<a href="customer-orders.svg"><title>customer-orders</title><rect x="465" y="1432.9" width="97.3" height="15" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-bookings.svg"><title>customer-bookings</title><rect x="465" y="1842.2" width="113.9" height="15" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-about.svg"><title>customer-about</title><rect x="465" y="3031.9" width="141.8" height="41" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-help.svg"><title>customer-help</title><rect x="616.8" y="3031.9" width="145.8" height="41" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-home.svg"><title>customer-home</title><rect x="68.7" y="20.1" width="88.5" height="43.8" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-home.svg"><title>customer-home</title><rect x="405" y="14" width="49.3" height="56" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-how-it-works.svg"><title>customer-how-it-works</title><rect x="786.4" y="14" width="104.4" height="56" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-about.svg"><title>customer-about</title><rect x="912.8" y="14" width="74.6" height="56" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-categories.svg"><title>customer-categories</title><rect x="476.2" y="14" width="62.3" height="56" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+<a href="customer-services.svg"><title>customer-services</title><rect x="560.5" y="14" width="204" height="56" fill="#fff" fill-opacity="0" style="cursor:pointer"/></a>
+</g>
+</svg>

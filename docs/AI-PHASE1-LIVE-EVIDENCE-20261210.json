@@ -1,33 +1,41 @@
 {
-  "Id": "gift_mxhbc62feaedxz",
+  "Id": "gift_my1vcdd9yj1htm",
   "Source": "AI",
   "Model": "gemma3:4b",
   "CandidateCount": 15,
-  "Summary": "We\u2019ve selected a delightful Oreo Chocolate Birthday Cake and a beautiful \u00C9lora Pink Spray Rose Vase to celebrate your friend\u2019s birthday. These gifts combine a sweet treat with a touch of elegance for a memorable occasion!",
+  "Summary": "4 suggestions from available products within your budget. Delivery is excluded.",
   "Products": [
     {
-      "ProductId": "prd_f1ef172b-e150-4567-8998-d0138433d1f8",
-      "Name": "Oreo Chocolate Birthday Cake",
-      "Price": 60.00,
+      "ProductId": "prd_eb841d9f-7fb7-495a-9ccc-f6c796781cfa",
+      "Name": "Elegant Satin Gift Box",
+      "Price": 15.00,
       "Available": true,
-      "MatchScore": 90,
-      "Reason": "This Oreo Chocolate Birthday Cake is a fantastic choice for a chocolate lover, and the birthday theme fits perfectly."
+      "MatchScore": null,
+      "Reason": "For your friend on Birthday: product information supports Flowers, Birthday. Review details for suitability."
     },
     {
-      "ProductId": "prd_a8999417-f4a5-478d-828a-4f3841ba06de",
-      "Name": "\u00C9lora Pink Spray Rose Vase",
-      "Price": 35.00,
+      "ProductId": "prd_dd38720e-aa6b-41fa-8634-0b62a53d20fa",
+      "Name": "Blush Pink \u0026 White Rose Bouquet",
+      "Price": 22.00,
       "Available": true,
-      "MatchScore": 85,
-      "Reason": "The \u00C9lora Pink Spray Rose Vase adds a touch of beauty and elegance to the celebration, complementing the birthday theme."
+      "MatchScore": null,
+      "Reason": "For your friend on Birthday: product information supports Flowers, Birthday. Review details for suitability."
     },
     {
-      "ProductId": "prd_cf5a5e76-d5c8-4d78-a480-7db21cc80eec",
-      "Name": "F\u00CATE",
-      "Price": 30.00,
+      "ProductId": "prd_4a24f9b4-4c29-42b8-aacd-d327f634e0fc",
+      "Name": "\u00C9lora Golden Chocolate Box",
+      "Price": 25.00,
       "Available": true,
-      "MatchScore": 75,
-      "Reason": "A selection of assorted chocolate bonbons is a wonderful treat for a chocolate enthusiast, especially for a birthday!"
+      "MatchScore": null,
+      "Reason": "For your friend on Birthday: product information supports Chocolate, Birthday. Review details for suitability."
+    },
+    {
+      "ProductId": "prd_cb863c04-5712-48fb-917c-7ef0f9cd8b12",
+      "Name": "Chocolate Berry Drip Cake",
+      "Price": 25.00,
+      "Available": true,
+      "MatchScore": null,
+      "Reason": "For your friend on Birthday: product information supports Chocolate, Birthday. Review details for suitability."
     }
   ]
 }
