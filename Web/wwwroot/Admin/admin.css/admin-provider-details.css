@@ -5,16 +5,16 @@
 }
 
 :root {
-    --bg: #F6E9E5;
-    --pink-light: #F2DFDB;
-    --pink-soft: #DEBAB6;
-    --pink-main: #A65B60;
+    --bg: #FBF6EE;
+    --pink-light: #F4EBDF;
+    --pink-soft: #EADFCE;
+    --pink-main: #700B12;
     --pink-dark: #700B12;
     --text: #700B12;
-    --muted: #6B6260;
-    --border: #E5D5CE;
+    --muted: #6D5A4C;
+    --border: #E4D6C3;
     --white: #ffffff;
-    --card: #F6E9E5;
+    --card: #FBF6EE;
     --sidebar: #700B12;
 }
 
@@ -731,58 +731,58 @@ body {
 #applicationHistory .description-box{margin-bottom:12px}
 
 /* Shop Owner Details: reference layout in the approved teal / blue-grey palette */
-html body{background:#F6E9E5!important}
-.provider-details-main{position:relative;overflow:hidden;max-width:none!important;padding:28px 34px 30px!important;background:#F6E9E5!important}
-.provider-details-main::before{content:"";position:absolute;top:-90px;right:-60px;width:620px;height:250px;border-radius:50%;background:linear-gradient(120deg,rgba(222,186,182,0),rgba(222,186,182,.7));pointer-events:none}
-.provider-details-main>.page-header{position:relative;display:block!important;margin:0 0 22px!important;padding:0 0 18px!important;border-bottom:1px solid #E5D5CE}
-.provider-details-main>.page-header .section-label{display:block!important;letter-spacing:.14em;font-size:13px!important;font-weight:600;color:#4B0000!important}
-.provider-details-main>.page-header h1{margin:6px 0 4px!important;font:700 38px "Playfair Display",Georgia,serif!important;color:#4B0000!important}
-.provider-details-main>.page-header h1+p{display:block!important;margin:0;color:#6B6260;font-size:16px}
+html body{background:#FBF6EE!important}
+.provider-details-main{position:relative;overflow:hidden;max-width:none!important;padding:28px 34px 30px!important;background:#FBF6EE!important}
+.provider-details-main::before{content:"";position:absolute;top:-90px;right:-60px;width:620px;height:250px;border-radius:50%;background:linear-gradient(120deg,rgba(234,223,206,0),rgba(234,223,206,.7));pointer-events:none}
+.provider-details-main>.page-header{position:relative;display:block!important;margin:0 0 22px!important;padding:0 0 18px!important;border-bottom:1px solid #E4D6C3}
+.provider-details-main>.page-header .section-label{display:block!important;letter-spacing:.14em;font-size:13px!important;font-weight:600;color:#2F2119!important}
+.provider-details-main>.page-header h1{margin:6px 0 4px!important;font:700 38px "Playfair Display",Georgia,serif!important;color:#2F2119!important}
+.provider-details-main>.page-header h1+p{display:block!important;margin:0;color:#6D5A4C;font-size:16px}
 .provider-details-main>.page-header .back-btn,.provider-details-main>.page-header .header-admin{display:none!important}
 .pd-grid{display:grid!important;grid-template-columns:minmax(0,1.75fr) minmax(320px,1fr)!important;gap:24px!important;align-items:start}
 .pd-grid .details-left,.pd-grid .details-right{display:flex;flex-direction:column;gap:18px}
-.pd-grid .details-card{margin:0!important;padding:18px 22px!important;background:#fff!important;border:1px solid #E5D5CE!important;border-radius:18px!important;box-shadow:0 4px 14px rgba(75,0,0,.04)!important}
-.pd-grid .details-card h2{display:flex;align-items:center;gap:14px;margin:0 0 12px!important;padding-bottom:12px;border-bottom:1px solid #F6E9E5;font:700 22px "Playfair Display",Georgia,serif!important;color:#4B0000!important}
+.pd-grid .details-card{margin:0!important;padding:18px 22px!important;background:#fff!important;border:1px solid #E4D6C3!important;border-radius:18px!important;box-shadow:0 4px 14px rgba(75,0,0,.04)!important}
+.pd-grid .details-card h2{display:flex;align-items:center;gap:14px;margin:0 0 12px!important;padding-bottom:12px;border-bottom:1px solid #FBF6EE;font:700 22px "Playfair Display",Georgia,serif!important;color:#2F2119!important}
 .pd-grid .details-card h2 i{font-size:20px;color:#700B12;width:24px;text-align:center}
-.pd-hero{background:linear-gradient(90deg,#F2DFDB,#F2DFDB)!important;border-color:#E5D5CE!important}
+.pd-hero{background:linear-gradient(90deg,#F4EBDF,#F4EBDF)!important;border-color:#E4D6C3!important}
 .pd-hero .provider-heading{display:flex;align-items:center;gap:18px;margin:0!important}
-.pd-hero .provider-avatar{display:grid;place-items:center;width:70px!important;height:70px!important;border-radius:14px!important;background:#DEBAB6!important;color:#4B0000!important;font:700 28px "Playfair Display",Georgia,serif!important}
+.pd-hero .provider-avatar{display:grid;place-items:center;width:70px!important;height:70px!important;border-radius:14px!important;background:#EADFCE!important;color:#2F2119!important;font:700 28px "Playfair Display",Georgia,serif!important}
 .pd-hero h2{margin:0 0 4px!important;padding:0!important;border:0!important;font:700 28px "Playfair Display",Georgia,serif!important}
-.pd-hero p{margin:0;color:#6B6260}
+.pd-hero p{margin:0;color:#6D5A4C}
 .pd-fields{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
-.pd-field{display:flex;align-items:flex-start;gap:14px;padding:10px 0;border-bottom:1px solid #F6E9E5}
+.pd-field{display:flex;align-items:flex-start;gap:14px;padding:10px 0;border-bottom:1px solid #FBF6EE}
 .pd-field.pd-wide{grid-column:1/-1;border-bottom:0}
 .pd-field>i{width:22px;margin-top:4px;text-align:center;font-size:18px;color:#700B12}
 .pd-field>div{flex:1;min-width:0}
-.pd-field span{display:block;font-size:14px;color:#6B6260}
-.pd-field strong{display:block;font-size:15px;color:#4B0000;word-break:break-word}
-.pd-desc{margin:6px 0 0;padding:10px 14px;border-radius:10px;background:#F3F6F8;color:#4B0000;font-size:15px}
+.pd-field span{display:block;font-size:14px;color:#6D5A4C}
+.pd-field strong{display:block;font-size:15px;color:#2F2119;word-break:break-word}
+.pd-desc{margin:6px 0 0;padding:10px 14px;border-radius:10px;background:#FBF6EE;color:#2F2119;font-size:15px}
 .pd-pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.pd-grid .info-row{display:grid!important;grid-template-columns:130px minmax(0,1fr);gap:10px;align-items:center;padding:8px 0!important;border-bottom:1px solid #F6E9E5!important}
+.pd-grid .info-row{display:grid!important;grid-template-columns:130px minmax(0,1fr);gap:10px;align-items:center;padding:8px 0!important;border-bottom:1px solid #FBF6EE!important}
 .pd-grid .info-row:last-child{border-bottom:0!important}
-.pd-grid .info-row span{font-size:14px;color:#6B6260}
-.pd-grid .info-row strong{font-size:14px;color:#4B0000;font-weight:500;word-break:break-all;text-align:left!important}
+.pd-grid .info-row span{font-size:14px;color:#6D5A4C}
+.pd-grid .info-row strong{font-size:14px;color:#2F2119;font-weight:500;word-break:break-all;text-align:left!important}
 .pd-pill{justify-self:start;padding:4px 14px;border-radius:999px;background:#E4F1EA;color:#3E5E34!important}
-.pd-history .description-box{position:relative;margin:0!important;padding:8px 0 8px 28px!important;background:transparent!important;border:0!important;border-bottom:1px solid #F6E9E5!important;border-radius:0!important}
-.pd-history .description-box::before{content:"";position:absolute;left:4px;top:13px;width:12px;height:12px;border-radius:50%;background:#DEBAB6}
+.pd-history .description-box{position:relative;margin:0!important;padding:8px 0 8px 28px!important;background:transparent!important;border:0!important;border-bottom:1px solid #FBF6EE!important;border-radius:0!important}
+.pd-history .description-box::before{content:"";position:absolute;left:4px;top:13px;width:12px;height:12px;border-radius:50%;background:#EADFCE}
 .pd-history .description-box:last-child::before{background:#700B12}
-.pd-history strong{display:block;font-size:14px;color:#4B0000}
-.pd-history p{margin:2px 0 0;font-size:12.5px;color:#6B6260;word-break:break-word}
-.pd-status-card{position:relative;overflow:hidden;background:linear-gradient(135deg,#F2DFDB,#E5D5CE)!important;border-color:#E5D5CE!important}
+.pd-history strong{display:block;font-size:14px;color:#2F2119}
+.pd-history p{margin:2px 0 0;font-size:12.5px;color:#6D5A4C;word-break:break-word}
+.pd-status-card{position:relative;overflow:hidden;background:linear-gradient(135deg,#F4EBDF,#E4D6C3)!important;border-color:#E4D6C3!important}
 .pd-status-card h2{border-bottom:0!important;padding-bottom:0!important}
-.pd-status-card::after{content:"\f559";position:absolute;right:20px;bottom:14px;font:900 64px "Font Awesome 6 Free";color:#A65B60;opacity:.35}
+.pd-status-card::after{content:"\f559";position:absolute;right:20px;bottom:14px;font:900 64px "Font Awesome 6 Free";color:#700B12;opacity:.35}
 .pd-status-card .provider-status{display:inline-block;margin:4px 0 12px;padding:8px 18px;border-radius:999px;font-weight:600;font-size:16px}
 .pd-status-card .status-approved{background:#E4F1EA!important;color:#3E5E34!important}
 .pd-status-card .status-pending{background:#FBF1DE!important;color:#8A6420!important}
 .pd-status-card .status-rejected{background:#F6E4E4!important;color:#7E1F27!important}
-.pd-status-card .status-description{position:relative;z-index:1;max-width:80%;margin:0;color:#6B6260}
-.decision-card label{display:block;margin:4px 0 8px;font-weight:600;color:#4B0000}
-.decision-card textarea{width:100%;min-height:110px;padding:12px 14px;border:1px solid #E5D5CE!important;border-radius:12px;background:#fff;box-sizing:border-box;resize:vertical}
+.pd-status-card .status-description{position:relative;z-index:1;max-width:80%;margin:0;color:#6D5A4C}
+.decision-card label{display:block;margin:4px 0 8px;font-weight:600;color:#2F2119}
+.decision-card textarea{width:100%;min-height:110px;padding:12px 14px;border:1px solid #E4D6C3!important;border-radius:12px;background:#fff;box-sizing:border-box;resize:vertical}
 .decision-card .decision-actions{display:grid!important;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
 .decision-card .decision-actions button{display:inline-flex!important;align-items:center;justify-content:center;gap:9px;height:48px;border-radius:12px!important;font-weight:600;font-size:15px;cursor:pointer}
 .decision-card .decision-actions button[hidden]{display:none!important}
 .decision-card .approve-btn{background:#700B12!important;border:1px solid #700B12!important;color:#fff!important}
 .decision-card .reject-btn{background:#FBEDED!important;border:1px solid #F0CFCF!important;color:#A62C35!important}
-.decision-card .pd-suspend{background:#fff!important;border:1px solid #E5D5CE!important;color:#4B0000!important}
+.decision-card .pd-suspend{background:#fff!important;border:1px solid #E4D6C3!important;color:#2F2119!important}
 @media(max-width:1100px){.pd-grid{grid-template-columns:1fr!important}.pd-pair{grid-template-columns:1fr}}
 @media(max-width:640px){.pd-fields{grid-template-columns:1fr}.provider-details-main{padding:20px!important}}

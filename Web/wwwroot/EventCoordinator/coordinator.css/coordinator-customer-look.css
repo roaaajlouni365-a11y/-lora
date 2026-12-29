@@ -1,0 +1,157 @@
+/* The customer account look for the Coordinator pages: the same side menu and the same ivory and burgundy palette.
+   Loads last. The repeated :is(html,#ccl) only outranks the shared theme files; the Shop Owner and Admin pages do not load this file.
+   Values match customer-palette.css and the account menu in customer-ui.css. Dark mode keeps its own colours. */
+html.tulip-provider:not(.eb-dark):is(html,#ccl):is(html,#ccl):is(html,#ccl):is(html,#ccl):is(html,#ccl) {
+  --tulip-red: #700b12;
+  --tulip-deep-red: #560a10;
+  --tulip-cream: #fbf6ee;
+  --tulip-cream-2: #f4ebdf;
+  --tulip-white: #fffdf9;
+  --tulip-soft-blush: #f4ebdf;
+  --tulip-deep-blush: #eadfce;
+  --tulip-ink: #2f2119;
+  --tulip-text: #6d5a4c;
+  --tulip-muted: #6d5a4c;
+  --tulip-line: #e4d6c3;
+
+  & body {
+    & .coordinator-shell .topbar { border-color: #e4d6c3 !important; }
+    & .topbar .welcome strong { color: #2f2119 !important; }
+    & :is(td, td *, .service-row strong):not(.badge, .btn, a, a *, button, button *, small, .muted, i) { color: #2f2119; }
+    & :is(.stat-caption,.ap-sub,.muted,.stat-label,.metric-caption,.conversation-list-empty) {
+      color: #6d5a4c !important;
+      -webkit-text-fill-color: #6d5a4c !important;
+    }
+    & :is(.type-badge,.verification-badge,.nt-count,.recommended,.day-closed,.status-badge,.metric-chip) {
+      background: #f4ebdf !important;
+      border-color: #e4d6c3 !important;
+      color: #2f2119 !important;
+      -webkit-text-fill-color: #2f2119 !important;
+    }
+    & :is(.add-btn,.create-btn,.view-all-btn,.send-btn,.primary-link,.primary-btn,.btn-primary,.empty-state .primary-link) {
+      background: #700b12 !important;
+      border-color: #700b12 !important;
+    }
+    & .calendar-grid > div:not(.calendar-weekday, .is-busy, .is-day-off, .selected-day) {
+      background: #fffdf9 !important;
+      border-color: #e4d6c3 !important;
+      color: #2f2119 !important;
+    }
+    & .calendar-grid > div.outside-month { background: #f4ebdf !important; color: #6d5a4c !important; }
+    & .calendar-grid > div.selected-day {
+      background: #eadfce !important;
+      box-shadow: inset 0 0 0 2px #700b12 !important;
+      color: #2f2119 !important;
+    }
+    & .cr-summary { background: #fffdf9 !important; border-color: #e4d6c3 !important; color: #2f2119 !important; }
+    & .cr-track { background: #e4d6c3 !important; }
+    & .cr-track > span { background: #700b12 !important; }
+    /* Booking statuses use the colours of the customer's order statuses. */
+    & .badge.pending { background: #fff0ce !important; border-color: #d9bc72 !important; color: #684600 !important; }
+    & .badge:is(.completed,.approved,.active) { background: #c7d2bd !important; border-color: #99ad88 !important; color: #263e24 !important; }
+    & .badge:is(.cancelled,.rejected,.declined) { background: #f9dddd !important; border-color: #dda4a4 !important; color: #781b22 !important; }
+    /* Small page details that still carried the older rose tones. */
+    & :is(.av-icon,.conversation-total,.conversation-compose,.pf-count,.pf-icon) { background: #f4ebdf !important; color: #700b12 !important; }
+    & :is(.av-off,.av-busy,.pf-empty,.dashboard-empty) { background: #fbf6ee !important; border-color: #e4d6c3 !important; }
+    & .pf-avatar { background: #eadfce !important; }
+    & .nt-dot { background: #700b12 !important; }
+    & :is(.services-search,.conversation-search) { border-color: #e4d6c3 !important; }
+    & .calendar-grid > div.selected-day { border-color: #700b12 !important; }
+    & :is(.dashboard-stat-icon,.conversation-filter,.chat-empty,.messages-workspace) > i { color: #700b12 !important; }
+    & :is(.pf-input,.services-search) > i { color: #6d5a4c !important; }
+    & :is(.day-row strong,.check-label,.calendar-key span,.nt-body strong,.field label,.pf-empty strong,.pf-avatar span) { color: #2f2119 !important; }
+    & :is(.eb-theme-toggle,.eb-lang-toggle) {
+      background: #fffdf9 !important;
+      border: 1px solid #e4d6c3 !important;
+      color: #700b12 !important;
+    }
+  }
+}
+
+/* ===== Side menu ===== */
+@media (min-width: 901px) {
+  html.epn.tulip-provider:is(html,#ccl):is(html,#ccl):is(html,#ccl):is(html,#ccl):is(html,#ccl):is(html,#ccl):is(html,#ccl):is(html,#ccl):is(html,#ccl):is(html,#ccl):is(html,#ccl):is(html,#ccl):is(html,#ccl):is(html,#ccl):is(html,#ccl):is(html,#ccl) {
+    &:not(.epn-collapsed) { --epn-w: 270px; }
+    & body .eb-theme-toggle, & body .eb-lang-toggle { border-radius: 50% !important; }
+    & body .epn-side.epn-side {
+      padding: 0 14px 8px !important;
+      border-radius: 20px !important;
+      font-family: "DM Sans", "Elora Arabic", Arial, sans-serif !important;
+
+      & .epn-head { grid-template-columns: 48px 1fr; margin: 0 0 4px; }
+      & .side-identity {
+        display: grid;
+        grid-template-columns: 40px 190px;
+        gap: 0 12px;
+        align-items: center;
+        justify-content: start;
+        margin: 0 0 6px;
+        padding: 0 4px;
+        overflow: hidden;
+      }
+      & .side-initials {
+        grid-row: span 2;
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: #f4ebdf;
+        color: #700b12;
+        font-size: 15px;
+      }
+      & .side-identity > :is(strong,small) {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-family: inherit !important;
+        font-size: 14px !important;
+        line-height: 1.4;
+      }
+      & .side-identity > strong { font-weight: 600; }
+      & nav { gap: 3px !important; }
+      & .side-group {
+        margin: 10px 14px 3px !important;
+        font: 400 10px/1.4 "DM Sans", "Elora Arabic", Arial, sans-serif !important;
+        letter-spacing: 1.4px !important;
+        white-space: nowrap;
+      }
+      & :is(nav a,.logout) {
+        height: 38px !important;
+        padding: 0 14px !important;
+        border-radius: 10px !important;
+        font: 400 14px/1.35 "DM Sans", "Elora Arabic", Arial, sans-serif !important;
+      }
+      & :is(nav a,.logout) svg { width: 20px; height: 20px; flex: 0 0 20px; }
+      & .logout { margin-top: 8px !important; }
+    }
+    &:lang(ar) body .epn-side.epn-side .side-group { letter-spacing: normal !important; font-size: 11px !important; }
+    &.epn-collapsed body .epn-side.epn-side :is(.side-group,.side-identity > strong,.side-identity > small) { opacity: 0; pointer-events: none; }
+    &.epn-animate body .epn-side.epn-side :is(.side-group,.side-identity > strong,.side-identity > small) { transition: opacity .16s ease; }
+
+    &:not(.eb-dark) body .epn-side.epn-side {
+      & :is(.brand,.eb-wordmark) { color: #700b12 !important; }
+      & .side-identity > strong { color: #2f2119 !important; }
+      & :is(.side-identity > small,.side-group) { color: #6d5a4c !important; }
+      & :is(nav a,.logout) svg { color: #700b12 !important; }
+      & nav a:is(.active,[aria-current=page]) svg { color: #2f2119 !important; }
+    }
+    &.eb-dark body .epn-side.epn-side {
+      & .side-initials { background: var(--dark-hover); color: var(--dark-gold); }
+      & .side-identity > strong { color: var(--dark-text) !important; }
+      & :is(.side-identity > small,.side-group) { color: var(--dark-muted) !important; }
+    }
+  }
+}
+/* An ordinary laptop screen shows the whole menu without scrolling. */
+@media (min-width: 901px) and (max-height: 760px) {
+  html.epn.tulip-provider:is(html,#ccl):is(html,#ccl):is(html,#ccl):is(html,#ccl):is(html,#ccl):is(html,#ccl):is(html,#ccl):is(html,#ccl):is(html,#ccl):is(html,#ccl):is(html,#ccl):is(html,#ccl):is(html,#ccl):is(html,#ccl):is(html,#ccl):is(html,#ccl) body .epn-side.epn-side {
+    & :is(nav a,.logout) { height: 33px !important; }
+    & .side-group { margin: 6px 14px 2px !important; }
+  }
+}
+/* The small-screen menu is one row of links. */
+@media (max-width: 900px) {
+  html.tulip-provider body aside.side :is(.side-identity,.side-group) { display: none !important; }
+  html.tulip-provider body aside.side :is(nav a,.logout) svg { width: 18px; height: 18px; flex: 0 0 18px; }
+}

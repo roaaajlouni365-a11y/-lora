@@ -63,9 +63,13 @@ public sealed partial class EloraAssistantService(AssistantToolService tools, Ai
         // Answer in the language the customer wrote in, whatever the page language is.
         if (HasArabic(text)) language = "ar"; else if (text.Any(char.IsAsciiLetter)) language = "en";
         ar = language == "ar";
+        // "اممم" stays as it is written: a sound, not a word.
+        if (!Thinking().IsMatch(ArabicText.Fold(text))) text = Unstretch(text);
         var f = ArabicText.Fold(text);
         // "I want to buy a gift for my mother" is a search; "buy it for me" is an order the assistant never places.
         if (GiftLexicon.AnyTerm(f, BuyWishTerms)) { text = BuyWord().Replace(text, " "); f = ArabicText.Fold(text); }
+        // "طيب انا الرينج السعر 50" only tells the budget, in whatever words.
+        if (OnlyBudget(f, PriorAsk(context) != null) is { } spend) { text = ar ? $"ميزانيتي {spend:0.##} دينار" : $"my budget is {spend:0.##} JOD"; f = ArabicText.Fold(text); }
         // "وين الكابتن؟" asks about the order on its way.
         if (WhereDriver().IsMatch(f)) { text = HasArabic(text) ? "وين طلبي؟" : "Where is my order?"; f = ArabicText.Fold(text); }
         // "وين الورد؟" asks to see the flowers, not where the shop delivers.
@@ -73,8 +77,10 @@ public sealed partial class EloraAssistantService(AssistantToolService tools, Ai
         var overview = ServicesQuestions.Any(q => ArabicText.Fold(q) == f);
         var ctxProducts = overview ? [] : await ContextProductsAsync(context?.Products, ct);
         var current = overview ? null : await tools.CurrentProductAsync(productId, ct);
-        R Make(string kind, string reply, bool verified, string selectedBy = "Rules") => new(kind, reply, verified, selectedBy);
         R result;
+        // Joining, a damaged order and a plain refund or cancellation have fuller answers with the policy and the right buttons.
+        bool Suits(string id) => !(GiftLexicon.AnyTerm(f, DamagedTerms) && GiftLexicon.AnyTerm(f, ReceivedTerms) && !id.StartsWith("damaged-")) && !(id == "refund-ask" || id == "booking-cancel-free" && !Asks(text))
+            && (!AsksToJoin(f) || id.StartsWith("shop-") || id.StartsWith("coordinator-") || id is "partner" or "same-email-roles");
 
         bool Has(string[] terms) => GiftLexicon.AnyTerm(f, terms);
         // "My wife lights candles and cancels plans" describes her; it cancels nothing.
@@ -84,16 +90,26 @@ public sealed partial class EloraAssistantService(AssistantToolService tools, Ai
         var gift = GiftRequestRules.Extract(text, language, []);
 
         if (overview) result = ServicesOverview(ar);
+        else if (ShortTalk(f, ar, Before(context).Count == 0) is { } brief) result = brief;
         else if (IsGreeting(f) || Only(f, HelpMeTerms, GreetingTerms) && Has(HelpMeTerms)) result = Menu(ar);
+        // Questions about using the site and questions with a changing part have their own answers.
+        else if (SiteFaq.Find(text) is { } known) result = FaqReply(known, ar);
+        else if (await HowToAsync(text, f, ar, ct) is { } howTo) result = howTo;
         else if (GiftLexicon.AnyTerm(f, ["ai studio", "gift dna", "moodboard", "celebration planner", "استوديو المناسبات", "لوحة الألوان", "مخطط المناسبات", "ذوق الهدايا"]) &&
                  await knowledge.PageAsync("studio", language, ct) is { } studioAnswer)
             result = KnowledgeReply(studioAnswer, ar);
+        else if (!refundOrCancel && !compare && HelpDecide(text, f, ar, gift, prior, ctxProducts.Count > 0, context?.Topic == AskedWho) is { } deciding) result = deciding;
+        // Asked what the person likes, they don't know: gifts that suit most people.
+        else if (context?.Topic == AskedLikes && prior != null && DontKnow().IsMatch(f)) result = await DiscoverAsync(user, prior, language, rid, ct);
+        else if (Unsure().IsMatch(f) && !refundOrCancel && !Has(OwnBookingTerms) && ServiceNeed(f) is { } unsureService) result = await ServicesAsync(new Ask(text, gift.Budget, [], []), unsureService, language, ct);
         else if (ChatReply(text, f, ar, prior, ctxProducts) is { } chat) result = chat;
+        // The same question in other words. A described person or a request for a gift is never read as one.
+        else if (useModel && AsksAboutSite(text, f, gift, prior) && await knowledge.FaqAsync(text, ct) is { } meantFaq && Suits(meantFaq.Id)) result = FaqReply(meantFaq, ar);
         else if (AsksToJoin(f)) result = Joining(ar);
         else if (await EverydayAsync(text, f, ar, ctxProducts, ct) is { } everyday) result = everyday;
-        else if (useModel && !refundOrCancel && !compare && OnlyTalk(text, f, gift) && await TalkReplyAsync(text, ar, context, OwnNews().IsMatch(f) ? 0.2 : context?.Topic?.StartsWith("talk:") == true ? 0.05 : 0, gift.Relationship != null, ct) is { } talk) result = talk;
+        else if (useModel && !refundOrCancel && !compare && OnlyTalk(text, f, gift) && await TalkReplyAsync(text, ar, context, OwnNews().IsMatch(f) || TellsAgain().IsMatch(f) ? 0.2 : context?.Topic?.StartsWith("talk:") == true ? 0.05 : 0, gift.Relationship != null, ct) is { } talk) result = talk;
         else if (!refundOrCancel && gift.Budget == null && Has(DeliveryTerms) && Has(FeeTerms)) result = DeliveryPrice(ar);
-        else if (!refundOrCancel && Has(MaybePayTerms) && !Has(OwnOrderTerms) && !OrderNumber().IsMatch(text) && (await MeantAsync(text, f, ar, ctxProducts, useModel, ct) ?? (knowledge?.Meant is null or "none" ? await EverydayAsync(text, f, ar, ctxProducts, ct, "pay") : null)) is { } paying) result = paying;
+        else if (!refundOrCancel && Has(MaybePayTerms) && !Has(OwnOrderTerms) && !OrderNumber().IsMatch(text) && (await MeantAsync(text, f, ar, ctxProducts, useModel, ct) ?? (knowledge.Meant is null or "none" ? await EverydayAsync(text, f, ar, ctxProducts, ct, "pay") : null)) is { } paying) result = paying;
         else if (Has(DamagedTerms) && Has(ReceivedTerms)) result = Support(text, f, ar, true, damaged: true);
         else if (refundOrCancel || (Has(SupportTerms) && !compare && !Has(ShoppingTerms) && !GiftPersonality.Habit(text)))
         {
@@ -139,7 +155,16 @@ public sealed partial class EloraAssistantService(AssistantToolService tools, Ai
             {
                 var part = Math.Floor(whole / many);
                 result = await DiscoverAsync(user, request with { Budget = part }, language, rid, ct, many);
-                result.Reply = (ar ? $"قسمت ميزانيتك ({whole:0.##} دينار) على {(many == 2 ? "هديتين" : many + " هدايا")}، يعني لحد {part:0.##} دينار لكل هدية.\n" : $"I split your {whole:0.##} JOD between {many} gifts, up to {part:0.##} JOD each.\n") + result.Reply;
+                // Nothing is that cheap: how many the budget does buy is more use than "nothing found".
+                var low = result.Cards.Count > 0 ? [] : For(await StockAsync(ct), null, null, true);
+                if (low.Count > 0)
+                {
+                    var enough = (int)Math.Floor((whole - OrderService.DeliveryFee) / Price(low[0]));
+                    result = await WithAsync(Say(ar, $"{many} هدايا بـ {whole:0.##} دينار يعني {part:0.##} لكل وحدة، وأرخص هدية متوفرة هسا بـ {N(Price(low[0]))}، والتوصيل {OrderService.DeliveryFee:0.##}.\n{(enough >= 1 ? $"ميزانيتك بتكفي {(enough == 1 ? "هدية وحدة" : enough == 2 ? "هديتين" : enough + " هدايا")} من هدول، أو علبة شوكولاتة وحدة وتقسمها عليهم:" : "هدول الأرخص:")}",
+                        $"{many} gifts for {whole:0.##} JOD is {part:0.##} each; the cheapest gift available now is {N(Price(low[0]))}, plus {OrderService.DeliveryFee:0.##} delivery.\n{(enough >= 1 ? $"Your budget covers {enough} of these, or one box of chocolates to share:" : "The cheapest:")}"), low, f, ct);
+                }
+                else
+                    result.Reply = (ar ? $"قسمت ميزانيتك ({whole:0.##} دينار) على {(many == 2 ? "هديتين" : many + " هدايا")}، يعني لحد {part:0.##} دينار لكل هدية.\n" : $"I split your {whole:0.##} JOD between {many} gifts, up to {part:0.##} JOD each.\n") + result.Reply;
             }
             else if (need != null) result = await ServicesAsync(request, need, language, ct);
             else if (rules.Action == "no_action" && !Has(ShoppingTerms) && !GiftPersonality.Describes(text) && (Has(QuestionTerms) || gift.Occasion == null && gift.Relationship == null) &&
@@ -159,13 +184,14 @@ public sealed partial class EloraAssistantService(AssistantToolService tools, Ai
         }
 
         // Nothing answered it: perhaps it was only talk.
-        if (result.Lost && useModel && await TalkReplyAsync(text, ar, context, 1, gift.Relationship != null, ct) is { } chatting) result = chatting;
+        if (result.Lost && useModel && !OneUnknownWord(f) && await TalkReplyAsync(text, ar, context, 1, gift.Relationship != null, ct) is { } chatting) result = chatting;
         // Not sure of the question: the other likely ones are one press away. A request that found gifts by a clear description needs none.
-        if (result.Topic == null && knowledge?.Doubts.Count > 0 && (result.Kind is "support" or "clarify" or "text" || result.Kind == "products" && result.Data == null && Asks(text)))
+        if (result.Topic == null && knowledge.Doubts.Count > 0 && (result.Kind is "support" or "clarify" or "text" || result.Kind == "products" && result.Data == null && Asks(text)))
         {
             var other = knowledge.Doubts.Select(m => QuestionMeaning.Buttons[m]).Select(b => ar ? new AssistantChip("قصدك " + b.Ar + "؟", b.AskAr) : new AssistantChip(b.En + "?", b.AskEn)).ToList();
             // Whatever the question was, a person can answer it.
             if (!knowledge.Doubts.Contains("talk") && !result.Links.Any(l => l.SupportChat != null)) result.Links.Add(new(ar ? "اسأل فريق الدعم" : "Ask our support team", "customer-help.html", "Help request"));
+            other.InsertRange(0, FaqChips(ar)); if (other.Count > 3) other = other.Take(3).ToList();
             if (result.Kind == "clarify") result.Chips.Clear();
             else result.Reply += ar ? "\n\nإذا قصدك إشي ثاني، اختاره من هون:" : "\n\nIf you meant something else, choose it here:";
             result.Chips.InsertRange(0, other);
@@ -184,9 +210,23 @@ public sealed partial class EloraAssistantService(AssistantToolService tools, Ai
             result.SelectedBy, ctxOut, rid, sw.ElapsedMilliseconds);
     }
 
+    static R FaqReply(SiteFaq.Entry entry, bool ar) => Say(ar, entry.Ar, entry.En, entry.Links.Select(l => SiteFaq.Pages[l]).ToArray());
+    /// <summary>The likeliest answer, with the next questions one press away.</summary>
+    R LikelyReply(SiteFaq.Entry entry, bool ar)
+    {
+        var r = FaqReply(entry, ar); var others = FaqChips(ar, entry);
+        if (others.Count > 0) { r.Reply += ar ? "\n\nإذا قصدك إشي ثاني، اختاره من هون:" : "\n\nIf you meant something else, choose it here:"; r.Chips.AddRange(others); }
+        return r;
+    }
+    /// <summary>In English only the questions that also have an English wording.</summary>
+    List<AssistantChip> FaqChips(bool ar, SiteFaq.Entry? answered = null) => knowledge.FaqNear.Where(e => e.Id != answered?.Id).Select(e => ar ? e.Asked[0] : e.Asked.FirstOrDefault(a => !HasArabic(a)))
+        .Where(q => q != null).Take(2).Select(q => new AssistantChip(q!, q!)).ToList();
+    static bool AsksAboutSite(string text, string f, GiftRequestRules gift, Ask? prior) => f.Split(' ').Length is >= 2 and <= 24 && GiftVoice.Split(text).Count < 2 && !OrderNumber().IsMatch(text)
+        && (gift.Budget == null || prior == null && (Asks(text) || !GiftLexicon.AnyTerm(f, [.. GiftWords, .. ShoppingTerms]) && gift.Relationship == null && gift.Categories.Count == 0)) && (Asks(text) || !GiftPersonality.Describes(text) && !SiteKnowledgeService.Names(text) && (f.Split(' ').Length > 3 || f.Split(' ')[0] is "وين" or "كيف" or "شو" or "ليش" or "متي" or "مين" or "كم" or "قديش" or "في" or "how" or "where" or "what" or "why" or "when")); // a plain request for a gift never waits
+
     /// <summary>The same everyday answers for a question in other words, understood by meaning.</summary>
     async Task<R?> MeantAsync(string text, string f, bool ar, List<Product> shown, bool useModel, CancellationToken ct) =>
-        useModel && f.Split(' ').Length is >= 2 and <= 20 && GiftVoice.Split(text).Count < 2
+        useModel && knowledge.FaqLikely is { } likely && !AsksToJoin(f) && likely.Id != "refund-ask" ? LikelyReply(likely, ar) : useModel && f.Split(' ').Length is >= 2 and <= 20 && GiftVoice.Split(text).Count < 2
         && await knowledge.MeaningAsync(text, Asks(text), GiftPersonality.Describes(text) && !Asks(text), ct) is { } meaning
         // "When will my order arrive?" is answered from the order itself.
         // "She sends back every present" tells about her; only a question asks about returning.
@@ -244,7 +284,7 @@ public sealed partial class EloraAssistantService(AssistantToolService tools, Ai
     {
         var words = f.Split(' ', StringSplitOptions.RemoveEmptyEntries);
         // "مرحبا بدي هدية لأمي" is a request, not only a greeting; "كيفك" gets its own answer.
-        return words.Length <= 6 && Only(f, GreetingTerms, MoodTerms) && !Only(f, MoodTerms) || GiftLexicon.AnyTerm(f, MenuTerms);
+        return words.Length <= 6 && Only(f, GreetingTerms) && !GiftLexicon.AnyTerm(f, MoodTerms) || GiftLexicon.AnyTerm(f, MenuTerms);
     }
 
     // ---------- support (verified Help Center / policy text only) ----------
@@ -475,15 +515,16 @@ public sealed partial class EloraAssistantService(AssistantToolService tools, Ai
         {
             var menu = Menu(ar);
             var said = ask.Text.Length <= 40 ? Once(ask.Text.Trim()) : null;
-            menu.Reply = ar ? (said != null ? $"ما فهمت شو قصدك بـ «{said}»، بس" : "ما فهمت عليك تمامًا، بس") + " هاي الأشياء اللي بساعدك فيها:\n• هدية: احكيلي لمين، وشو بيحب، وكم الميزانية.\n• طلباتك وحجوزاتك: اكتب «وين طلبي؟».\n• أسئلة عن الدفع والتوصيل والاسترجاع.\nأو جرّب واحد من هدول:"
-                            : (said != null ? $"I didn't quite get \"{said}\", but" : "I didn't quite get that, but") + " here is what I can help with:\n• A gift: tell me who it is for, what they like and your budget.\n• Your orders and bookings: write \"Where is my order?\"\n• Questions about payment, delivery and returns.\nOr try one of these:";
+            menu.Reply = ar ? (said != null ? $"ما فهمت شو قصدك بـ «{said}» 🙂" : "ما فهمت عليك منيح 🙂") + " احكيلي لمين الهدية وشو بيحب، أو اسألني عن طلبك أو الدفع أو التوصيل."
+                            : (said != null ? $"I didn't quite get \"{said}\" 🙂" : "I didn't quite get that 🙂") + " Tell me who the gift is for and what they like, or ask me about your order, payment or delivery.";
+            menu.Chips.RemoveAll(c => c.Prompt is "قارن بينهم" or "Compare them" or "بدي مصور" or "I need a photographer" or "شو وضع حجزي؟" or "What's the status of my booking?");
             menu.Kind = "clarify"; menu.Lost = true;
             return menu;
         }
         // A box sold empty "for presenting" a gift is offered only to someone who asks for a box.
-        if (why.Count == 0 && !suits && !open && ids.Count > 0 && !GiftLexicon.AnyTerm(f, BoxTerms) && await db.Products.AnyAsync(p => ids.Contains(p.ClientId) && p.Description.Contains("for presenting"), ct))
+        if (why.Count == 0 && !suits && !open && ids.Count > 0 && !GiftLexicon.AnyTerm(f, BoxTerms) && await db.Products.AnyAsync(p => ids.Contains(p.ClientId) && p.Description != null && p.Description.Contains("for presenting"), ct))
         {
-            var filled = (await Hits(generic ? "" : searchText, budget)).Where(h => !ask.Seen.Contains(h.Product.ClientId) && !h.Product.Description.Contains("for presenting", StringComparison.OrdinalIgnoreCase)).ToList();
+            var filled = (await Hits(generic ? "" : searchText, budget)).Where(h => !ask.Seen.Contains(h.Product.ClientId) && h.Product.Description?.Contains("for presenting", StringComparison.OrdinalIgnoreCase) != true).ToList();
             if (filled.Count > 0) { ids = filled.Take(show).Select(h => h.Product.ClientId).ToList(); total = filled.Count; }
         }
         ids = ids.Where(id => taken?.Contains(id) != true).Take(show).ToList();
@@ -845,7 +886,7 @@ public sealed partial class EloraAssistantService(AssistantToolService tools, Ai
 
     // ---------- vocabulary (folded; Arabic, Jordanian, English) ----------
 
-    static readonly string[] GreetingTerms = ["هاي", "هلو", "hi", "hello", "hey", "good morning", "good evening", "مرحبا", "مرحبتين", "اهلا", "هلا", "السلام عليكم", "صباح الخير", "مساء الخير", "كيفك"];
+    static readonly string[] GreetingTerms = ["هاي", "هلو", "hi", "hello", "hey", "helo", "hallo", "hola", "hiya", "heya", "howdy", "yo", "good morning", "good evening", "هالو", "مراحب", "اهلين", "اهلاين", "سلامات", "السلام", "وعليكم السلام", "صباحو", "مسا الخير", "مرحبا", "مرحبتين", "اهلا", "هلا", "السلام عليكم", "صباح الخير", "مساء الخير"];
     static readonly HashSet<string> GenericWords = new[] { "find", "me", "a", "an", "the", "i", "want", "need", "buy", "get", "gift", "gifts", "present", "something", "nice", "good", "for", "help", "choose", "please", "under", "below", "less", "than", "jd", "jod", "dinar", "dinars", "dollar", "dollars", "usd", "product", "products", "some", "show", "in", "budget", "of",
         "but", "with", "no", "بس", "لكن", "بحدود", "حدود", "ميزانية", "ميزانيتي", "خليها", "make", "it", "my", "is", "maximum", "max", "around", "about", "up", "to",
         "بدي", "اريد", "ابغى", "هدية", "هدايا", "حلوة", "حلو", "مرتبة", "ساعدني", "اختار", "منتج", "منتجات", "تحت", "اقل", "من", "دينار", "دنانير", "دولار", "اشي", "شي", "لو", "سمحت", "ابحث", "لي", "عن", "ب", "على" }.Select(ArabicText.Fold).ToHashSet();

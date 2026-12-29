@@ -213,16 +213,16 @@ public sealed class WishlistSync : ISyncHandler
     public async Task<JsonNode> ProjectAsync(SyncContext ctx, string key)
     {
         if (!ctx.Is(AppRoles.Customer) || key != Key + ctx.UserId) return new JsonArray();
-        var rows = await ctx.Db.WishlistItems.AsNoTracking().Where(w => w.CustomerId == ctx.UserId)
-            .Include(w => w.Product).ThenInclude(p => p.Category)
-            .Include(w => w.Product).ThenInclude(p => p.Images)
-            .Include(w => w.Product).ThenInclude(p => p.Variants)
-            .Include(w => w.Product).ThenInclude(p => p.ShopOwner).ThenInclude(u => u.ProviderProfile)
-            .AsSplitQuery().OrderBy(w => w.AddedAt).ToListAsync();
+        var rows = await ctx.Db.WishlistItems.AsNoTracking().Where(w => w.CustomerId == ctx.UserId).OrderBy(w => w.AddedAt).ToListAsync();
+        var ids = rows.Select(w => w.ProductId).ToList();
+        var products = ProductsSync.Read(ctx, ctx.Db.Products.AsNoTracking().Where(p => ids.Contains(p.Id))).ToDictionary(p => p.Id);
         var result = new JsonArray();
         foreach (var w in rows)
         {
-            var o = ProductProjector.Project(w.Product);
+            var product = products[w.ProductId];
+            var o = ProductProjector.Project(product);
+            // Saving the list only uses product ids, so the pictures can stay out of it.
+            if (ProductProjector.CatalogueVisible(product)) CatalogueMedia.Product(o);
             o["productSourceKey"] = "shopProducts";
             o["quantity"] = w.Quantity;
             o["addedAt"] = Json.Iso(w.AddedAt);

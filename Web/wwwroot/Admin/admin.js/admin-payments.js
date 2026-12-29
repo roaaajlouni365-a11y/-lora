@@ -486,10 +486,9 @@ document.addEventListener("DOMContentLoaded", function () {
         document.getElementById(
             "modalReferenceBtn"
         ).href =
-            payment.source ===
-            "Booking"
-                ? `admin-booking-details.html?id=${payment.referenceId}`
-                : `admin-order-details.html?id=${payment.referenceId}`;
+            payment.referenceUrl
+            ||
+            "admin-payments.html";
 
 
         paymentModal.classList.add(

@@ -142,7 +142,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         const total = buckets.reduce((sum, bucket) => sum + bucket.total, 0);
         document.getElementById('analyticsRevenueTotal').textContent = money(total);
-        const width = 640, height = 184, left = 44, right = 12, top = 12, bottom = 30;
+        const width = 640, height = 184, left = 66, right = 12, top = 12, bottom = 30;
         const plotWidth = width - left - right, plotHeight = height - top - bottom;
         const maxValue = Math.max(...buckets.map(bucket => bucket.total), 0);
         const maxAxis = maxValue ? Math.ceil(maxValue / 5) * 5 : 10;
@@ -280,6 +280,11 @@ document.addEventListener('DOMContentLoaded', function () {
             <div class="gauge-foot"><span><b>${delivered}</b> delivered</span><span><b>${total}</b> total orders</span></div>`;
     }
 
+    function setText(id, value) {
+        const node = document.getElementById(id);
+        if (node) node.textContent = String(value);
+    }
+
     function refresh() {
         try {
             orders = repo.list(ownerId);
@@ -288,12 +293,17 @@ document.addEventListener('DOMContentLoaded', function () {
             document.getElementById('totalOrders').textContent = String(orders.length);
             document.getElementById('pendingOrders').textContent = String(orders.filter(order => order.status === 'Pending').length);
             document.getElementById('totalSales').textContent = money(salesInSelectedPeriod());
+            const stockLevels = activeProducts.map(product => products.stock(product));
+            setText('deliveredOrders', orders.filter(order => order.status === 'Delivered').length);
+            // Same limits as the Inventory page: 0 is out of stock, 1 to 5 is low.
+            setText('lowStockProducts', stockLevels.filter(stock => stock !== null && stock > 0 && stock <= 5).length);
+            setText('outOfStockProducts', stockLevels.filter(stock => stock === 0).length);
             renderRecentOrders();
             renderRevenueChart();
             renderTopProducts();
             renderOrderStatuses();
         } catch (error) {
-            ['totalSales', 'totalOrders', 'totalProducts', 'pendingOrders', 'analyticsRevenueTotal'].forEach(id => {
+            ['totalSales', 'totalOrders', 'totalProducts', 'pendingOrders', 'analyticsRevenueTotal', 'deliveredOrders', 'lowStockProducts', 'outOfStockProducts'].forEach(id => {
                 const node = document.getElementById(id);
                 if (node) node.textContent = '—';
             });

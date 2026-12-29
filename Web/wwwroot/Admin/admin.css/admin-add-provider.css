@@ -6,22 +6,22 @@
 
 :root {
     --primary: #700B12;
-    --primary-dark: #4B0000;
+    --primary-dark: #2F2119;
 
-    --pink: #DEBAB6;
-    --light-pink: #F2DFDB;
+    --pink: #EADFCE;
+    --light-pink: #F4EBDF;
 
     --cream: #fff9f1;
     --white: #ffffff;
 
-    --text: #4B0000;
-    --muted: #6B6260;
-    --border: #E5D5CE;
+    --text: #2F2119;
+    --muted: #6D5A4C;
+    --border: #E4D6C3;
 
     --success: #527A45;
     --danger: #A62C35;
 
-    --background: #F6E9E5;
+    --background: #FBF6EE;
 }
 
 body {
@@ -50,7 +50,7 @@ body {
 
     flex-direction: column;
 
-    background: #A65B60;
+    background: #700B12;
 
     z-index: 100;
 }
@@ -100,7 +100,7 @@ body {
 
     border-radius: 10px;
 
-    color:#6B6260;
+    color:#6D5A4C;
 
     text-decoration: none;
 
@@ -111,7 +111,7 @@ body {
 .sidebar-menu a.active {
     background: var(--pink);
 
-    color: #A65B60;
+    color: #700B12;
 }
 
 .sidebar-menu i {
@@ -206,7 +206,7 @@ body {
 
     background: var(--white);
 
-    color: #A65B60;
+    color: #700B12;
 
     text-decoration: none;
 }
@@ -237,7 +237,7 @@ body {
 
     background: var(--light-pink);
 
-    color: #A65B60;
+    color: #700B12;
 }
 
 .header-admin h4 {
@@ -268,7 +268,7 @@ body {
 
     background: var(--white);
 
-    color: #A65B60;
+    color: #700B12;
 
     text-decoration: none;
 }
@@ -365,7 +365,7 @@ body {
 
     background: var(--light-pink);
 
-    color: #A65B60;
+    color: #700B12;
 }
 
 .section-header h2 {
@@ -432,7 +432,7 @@ body {
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
-    border-color: #A65B60;
+    border-color: #700B12;
 }
 
 .form-group small {
@@ -467,7 +467,7 @@ body {
 
     background: var(--light-pink);
 
-    color: #A65B60;
+    color: #700B12;
 
     cursor: pointer;
 
@@ -528,13 +528,13 @@ body {
 
     background: var(--white);
 
-    color: #A65B60;
+    color: #700B12;
 }
 
 .save-btn {
     border: none;
 
-    background: #A65B60;
+    background: #700B12;
 
     color: var(--white);
 }
@@ -576,7 +576,7 @@ body {
 
     background: var(--light-pink);
 
-    color: #A65B60;
+    color: #700B12;
 }
 
 .info-card h3 {

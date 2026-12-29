@@ -1,0 +1,24 @@
+/* Edit form of the Subscription Details window. The #a#b… IDs do not exist; they only outrank the shared button theme. */
+.sub-edit { width: min(460px, calc(100% - 32px)); margin: auto; padding: 26px; border: 1px solid #e4d6c3; border-radius: 18px; background: #fffdf9; color: #2f2119; }
+.sub-edit::backdrop { background: rgba(47, 33, 25, .5); }
+.sub-edit form { display: grid; gap: 8px; }
+.sub-edit h2 { margin: 0 0 8px; font-size: 26px; }
+.sub-edit label { display: block; margin: 8px 0 6px; font-size: 14px; font-weight: 600; }
+.sub-edit :is(select, input, textarea) { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid #d9c7af; border-radius: 10px; background: #fff; color: inherit; font: inherit; font-size: 16px; }
+.sub-edit textarea { resize: vertical; }
+.sub-edit p { margin: 0; font-size: 14px; line-height: 1.5; }
+.sub-edit p:empty, .sub-edit [hidden] { display: none; }
+.sub-edit .sub-edit-hint { color: #6d5a4c; }
+.sub-edit .sub-edit-error { color: #a3161f; font-weight: 600; }
+.sub-edit-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.sub-edit-actions button { min-height: 44px; padding: 10px 20px; border: 1px solid #700b12; border-radius: 10px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+.sub-edit .sub-edit-save:is(button, #a#b#c#d#e#f) { flex: 1; background: #700b12 !important; color: #fff !important; }
+.sub-edit .sub-edit-close:is(button, #a#b#c#d#e#f) { background: transparent !important; color: #700b12 !important; }
+.sub-edit-actions button:disabled { opacity: .6; cursor: progress; }
+.sub-edit :focus-visible { outline: 2px solid #700b12; outline-offset: 2px; }
+html.eb-dark .sub-edit { border-color: #34465c; background: #1c2a3f; color: #f3ece2; color-scheme: dark; }
+html.eb-dark .sub-edit :is(select, input, textarea) { border-color: #4a5d76; background: #172132; color: inherit; }
+html.eb-dark .sub-edit .sub-edit-hint { color: #c9d1dc; }
+html.eb-dark .sub-edit .sub-edit-error { color: #ffb3b3; }
+html.eb-dark .sub-edit .sub-edit-save:is(button, #a#b#c#d#e#f) { border-color: #e8c9a5; background: #e8c9a5 !important; color: #172132 !important; }
+html.eb-dark .sub-edit .sub-edit-close:is(button, #a#b#c#d#e#f) { border-color: #e8c9a5; background: transparent !important; color: #e8c9a5 !important; }

@@ -1,0 +1,162 @@
+/* The customer account look for the Admin pages: the same ivory page, card and burgundy colours.
+   Loads last. The repeated :is(html,#acl) only outranks the shared theme files; no such ID exists.
+   Values match customer-palette.css. Dark mode keeps its own colours. */
+html.tulip-admin:not(.eb-dark):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl) {
+  --tulip-red: #700b12;
+  --tulip-deep-red: #560a10;
+  --tulip-cream: #fbf6ee;
+  --tulip-cream-2: #f4ebdf;
+  --tulip-white: #fffdf9;
+  --tulip-blush: #f9dddd;
+  --tulip-soft-blush: #f4ebdf;
+  --tulip-deep-blush: #eadfce;
+  --tulip-ink: #2f2119;
+  --tulip-text: #6d5a4c;
+  --tulip-muted: #6d5a4c;
+  --tulip-line: #e4d6c3;
+  --admin-home-cream: #fbf6ee;
+  --admin-home-card: #fffdf9;
+  --admin-home-ink: #2f2119;
+  --admin-home-muted: #6d5a4c;
+  --admin-home-border: #e4d6c3;
+  --admin-home-blush: #f4ebdf;
+  background: #fbf6ee !important;
+
+  & body {
+    background: #fbf6ee !important;
+    & :is(.dashboard-layout,.dashboard-main,.main-content,.admin-shell,.admin-main,.page-content,.admin-layout,.admin-container,main) {
+      background: #fbf6ee !important;
+    }
+    /* Cards: the only lighter layer on the page. */
+    & main :is(.analytics-card,.approval-count,.quick-action,.quick-link-card,.coordinator-stat,.settings-nav,.calendar-wrapper,.category-card,.editor-card,.faq-card,.faq-item,.info-card,.preview-card,.support-card,.system-info-card,.verification-card,.stat-card,.overview-card,.settings-content,form,[class$="-section"],section[class*="-section"],.help-hero,.an-perf),
+    & main :is(a.back-btn,a.cancel-btn,a.review-btn,a.calendar-btn,a.complaints-btn,a.coupon-btn,a.feedback-btn,a.list-btn) {
+      background: #fffdf9 !important;
+      border-color: #e4d6c3 !important;
+    }
+    & main form:not([class]) { background: transparent !important; }
+    & main :is(a.back-btn,a.cancel-btn,a.review-btn,a.calendar-btn,a.complaints-btn,a.coupon-btn,a.feedback-btn,a.list-btn):is(:hover,:focus-visible) { background: #f4ebdf !important; }
+    & main :is(a.back-btn,a.cancel-btn,a.review-btn,a.calendar-btn,a.complaints-btn,a.coupon-btn,a.feedback-btn,a.list-btn),
+    & main :is(a.back-btn,a.cancel-btn,a.review-btn) i { color: #700b12 !important; }
+    & main :is(.approval-tabs,.category-meta,.an-empty,.mini-empty,.ap-status-row,.account-item,.ap-password,.profile-divider) { background: #fbf6ee !important; border-color: #e4d6c3 !important; }
+
+    /* Main buttons */
+    & main :is(a,button):is(.add-btn,.payout-btn,.send-btn,.view-all-btn,.create-btn,.primary-btn,.btn-primary,.save-btn,.submit-btn),
+    & main .preview-button {
+      background: #700b12 !important;
+      border-color: #700b12 !important;
+      color: #fff !important;
+    }
+    & main :is(a,button):is(.add-btn,.payout-btn,.send-btn,.view-all-btn,.create-btn,.primary-btn,.btn-primary,.save-btn,.submit-btn):is(:hover,:focus-visible) { background: #560a10 !important; border-color: #560a10 !important; }
+    & main :is(a,button):is(.add-btn,.payout-btn,.send-btn,.view-all-btn,.create-btn,.primary-btn,.btn-primary,.save-btn,.submit-btn) :is(i,span) { color: inherit !important; }
+
+    /* Icons and initials */
+    & main :is(.overview-icon,.category-icon,.info-icon,.quick-icon,.section-icon,.support-icon,.an-title-icon,.ap-title-icon,.ar-stat-icon,.account-icon,.application-image,.application-count,.profile-role,.customer-avatar,.provider-logo,.mini-empty > i,.an-empty > i) {
+      background: #f4ebdf !important;
+      color: #700b12 !important;
+    }
+    & main :is(.overview-icon,.category-icon,.info-icon,.quick-icon,.section-icon,.support-icon,.an-title-icon,.ap-title-icon,.ar-stat-icon,.account-icon) i { color: #700b12 !important; }
+    & main .profile-avatar { background: #eadfce !important; color: #700b12 !important; }
+    & main .brand-tag { color: #700b12 !important; }
+
+    /* Text */
+    & main :is(label,summary,.day-number,.approval-count strong,.account-item strong,.account-item span) { color: #2f2119 !important; }
+    & main :is(.stat-label,.ap-sub,.legend,.mini-empty,.an-empty,.muted,.day-number.muted) { color: #6d5a4c !important; }
+
+    /* Statuses use the colours of the customer's order statuses. */
+    & :is(.status-badge,.type-badge,.verification-badge) { background: #f4ebdf !important; border-color: #e4d6c3 !important; color: #2f2119 !important; }
+    & :is(.status-badge,.verification-badge):is(.pending,.status-pending,.verification-pending,.status-unpaid,.status-suspended) { background: #fff0ce !important; border-color: #d9bc72 !important; color: #684600 !important; }
+    & :is(.status-badge,.verification-badge,.ap-active):is(.approved,.active,.completed,.paid,.status-active,.status-approved,.status-completed,.status-paid,.verification-approved,.verification-verified,.ap-active) { background: #c7d2bd !important; border-color: #99ad88 !important; color: #263e24 !important; }
+    & :is(.status-badge,.verification-badge):is(.rejected,.cancelled,.failed,.status-rejected,.status-cancelled,.status-failed,.status-deleted,.verification-rejected) { background: #f9dddd !important; border-color: #dda4a4 !important; color: #781b22 !important; }
+    & :is(.status-badge,.verification-badge,.type-badge,.ap-active) i { color: inherit !important; }
+
+    /* Calendar */
+    & main .calendar-day { background: #fffdf9 !important; border-color: #e4d6c3 !important; }
+    & main .calendar-day.other-month { background: #f4ebdf !important; }
+    & main .calendar-day.other-month .day-number { color: #6d5a4c !important; }
+    & main .calendar-day.today .day-number { background: #700b12 !important; color: #fff !important; }
+    & main .legend-dot.confirmed { background: #700b12 !important; }
+
+    /* Rows that only arrange cards have no surface of their own. */
+    & main section:is(.admin-review-queue,.analytics-grid,.tables-grid,.coordinator-stats,.provider-stats,.form-layout,.help-layout,.profile-layout,.settings-layout,.operations-strip,.quick-links-grid,.stats-grid,.not-found) { background: transparent !important; box-shadow: none !important; }
+    & main .orders-section { border: 1px solid #e4d6c3 !important; }
+    & main .operations-strip > a, & main .ar-stats > article { background: #fffdf9 !important; border-color: #e4d6c3 !important; }
+    & main .not-found a { background: #700b12 !important; color: #fff !important; }
+
+    /* Approval queue: the open list is burgundy, the other one is quiet, and both counts can be read. */
+    & main .approval-tab { background: #fffdf9 !important; border: 1px solid #e4d6c3 !important; color: #2f2119 !important; }
+    & main .approval-tab[aria-selected=true] { background: #700b12 !important; border-color: #700b12 !important; color: #fff !important; }
+    & main .approval-tab > span { background: #f4ebdf !important; color: #700b12 !important; }
+
+    /* Page details that still carried the older rose tones */
+    & main :is(.performance-item,.an-empty,.an-empty-sm,.overview-grid,.ap-status-row,.info-list,.contact-list,.profile-card) :is(strong,span):not(.ap-active,.ap-active *) { color: #2f2119 !important; }
+    & main .overview-grid > div { background: #fbf6ee !important; }
+    & main :is(.an-empty,.performance-item) span { color: #6d5a4c !important; }
+    & main .ar-stats strong { color: #2f2119 !important; }
+    & main .summary-row.total strong { color: #700b12 !important; }
+    & main :is(.fa-calendar,.fa-envelope,.fa-phone,.fa-headset,.fa-circle-info,.fa-cart-flatbed,.fa-box-open,.fa-lock,.fa-bell-concierge,.fa-store,.fa-crown,.fa-box):not(button *,a *,.status-badge *) { color: #700b12 !important; }
+    & main :is(.fa-cart-flatbed,.performance-item > i,.an-empty i) { background: #f4ebdf !important; }
+    & main .profile-avatar { border-color: #fffdf9 !important; }
+    & progress { accent-color: #700b12; }
+    /* Settings: only the open section is highlighted. */
+    & main .settings-nav button { background: transparent !important; border-color: transparent !important; color: #2f2119 !important; box-shadow: none !important; }
+    & main .settings-nav button:is(:hover,:focus-visible) { background: #f4ebdf !important; }
+    & main .settings-nav button.active { background: #eadfce !important; }
+    & main .settings-nav button i { color: #700b12 !important; }
+
+    /* Record numbers in tables read as links, not as filled buttons. */
+    & main td :is(button,a):is(.transaction-id,.reference-link,.reference-btn,.subscription-id,.order-id,.booking-id,.order-link) {
+      min-height: 0 !important; padding: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important;
+      color: #700b12 !important; font-size: 13px !important; font-weight: 600 !important; text-align: start !important; cursor: pointer;
+    }
+    & main td :is(button,a):is(.transaction-id,.reference-link,.reference-btn,.subscription-id,.order-id,.booking-id,.order-link):is(:hover,:focus-visible) { text-decoration: underline !important; }
+    & main td .source-badge { background: #f4ebdf !important; color: #2f2119 !important; }
+
+    /* Detail windows */
+    & main header.top-header > div::before { background: #f4ebdf !important; color: #700b12 !important; }
+    & main :is(a,button).message-btn { background: #fffdf9 !important; border-color: #e4d6c3 !important; color: #700b12 !important; }
+    & main :is(.detail-row,.cd-joined) > strong { color: #2f2119 !important; }
+    & main :is(.detail-row,.cd-joined) > span, & main .empty-activity { color: #6d5a4c !important; }
+    & main .cd-status h3 { background: #c7d2bd !important; color: #263e24 !important; }
+    & main .activity-card .fa-cart-shopping, & main .activity-card .fa-calendar-plus { background: #f4ebdf !important; color: #700b12 !important; }
+    & main .ap-banner { background: #f4ebdf !important; }
+    & :is(.eb-theme-toggle,.eb-lang-toggle) { background: #fffdf9 !important; border: 1px solid #e4d6c3 !important; color: #700b12 !important; }
+
+    /* Messages & Support: conversations are rows, not filled buttons. */
+    & main.el-admin-support {
+      & .sp-conversation { background: transparent !important; border: 0 !important; color: #2f2119 !important; }
+      & .sp-conversation:is(:hover,:focus-visible) { background: #f4ebdf !important; }
+      & .sp-conversation[aria-current=true] { background: #eadfce !important; }
+      & .sp-conversation strong { color: #2f2119 !important; }
+      & .sp-conversation :is(small,p) { color: #6d5a4c !important; }
+      & .sp-initial { background: #eadfce !important; color: #700b12 !important; }
+      & .sp-conversation[aria-current=true] .sp-initial { background: #fffdf9 !important; }
+      & .sp-count { background: #700b12 !important; color: #fff !important; }
+      & :is(.sp-primary,#spSend,#spNewSend) { background: #700b12 !important; border-color: #700b12 !important; color: #fff !important; }
+      & :is(.sp-primary,#spSend,#spNewSend):is(:hover,:focus-visible) { background: #560a10 !important; border-color: #560a10 !important; }
+      & :is(#spUnread,#spBack,#spClose,#spCancel,.sp-attachment-preview button) { background: #fffdf9 !important; border-color: #e4d6c3 !important; color: #700b12 !important; }
+      & :is(#spUnread,#spBack,#spClose,#spCancel,.sp-attachment-preview button):is(:hover,:focus-visible) { background: #f4ebdf !important; }
+      & .sp-bubble { background: #fbf6ee !important; border-color: #e4d6c3 !important; color: #2f2119 !important; }
+      & .sp-bubble.mine { background: #eadfce !important; }
+      & .sp-bubble p { color: #2f2119 !important; }
+      & .sp-bubble small { color: #6d5a4c !important; }
+      & form { background: transparent !important; }
+    }
+
+    /* Side menu, as on the customer account pages */
+    & aside.sidebar {
+      background: #fffdf9 !important;
+      border-color: #e4d6c3 !important;
+      & .logo :is(h2,.eb-wordmark), & .logo { color: #700b12 !important; }
+      & .logo > span { color: #6d5a4c !important; }
+      & nav a.nav-item { color: #2f2119 !important; }
+      & nav a.nav-item > span { color: inherit !important; }
+      & nav a.nav-item i { color: #700b12 !important; }
+      & nav a.nav-item:hover { background: #f4ebdf !important; }
+      & nav a.nav-item:is(.active,[aria-current=page]) { background: #eadfce !important; color: #2f2119 !important; box-shadow: none !important; }
+      & :is(.admin-pending-count,.support-unread,.nav-count) { background: #700b12 !important; color: #fff !important; }
+      & .logout-btn { background: transparent !important; border: 1px solid #e4d6c3 !important; color: #2f2119 !important; }
+      & .logout-btn i { color: #700b12 !important; }
+      & .logout-btn:hover { background: #f4ebdf !important; }
+    }
+  }
+}

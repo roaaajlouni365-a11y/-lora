@@ -63,7 +63,7 @@ public sealed partial class ClientStore
     /// <summary>True when this key is stored here (valid name, no dedicated handler, not browser-only).</summary>
     /// <summary>The JSON fallback is switched off: every business key now has its own table and handler.
     /// Keys without a handler are rejected by the server (the browser may still keep its own UI state).</summary>
-    public const bool Enabled = false;
+    public static readonly bool Enabled = false;
 
     public static bool Handles(string key) =>
         Enabled && KeyPattern().IsMatch(key)

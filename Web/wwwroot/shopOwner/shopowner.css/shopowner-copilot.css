@@ -1,0 +1,89 @@
+/* Store Copilot: the product on one side, the two drafts on the other.
+   The repeated :is(html,#ocp) only outranks the shared theme files; no such ID exists. */
+html.tulip-owner:is(html,#ocp):is(html,#ocp):is(html,#ocp):is(html,#ocp):is(html,#ocp):is(html,#ocp):is(html,#ocp):is(html,#ocp):is(html,#ocp) {
+  --cp-card: #fffdf9;
+  --cp-tint: #f4ebdf;
+  --cp-line: #e4d6c3;
+  --cp-ink: #2f2119;
+  --cp-muted: #6d5a4c;
+  --cp-warn: #781b22;
+
+  &.eb-dark {
+    --cp-card: var(--dark-card);
+    --cp-tint: var(--dark-input);
+    --cp-line: var(--dark-border);
+    --cp-ink: var(--dark-text);
+    --cp-muted: var(--dark-muted);
+    --cp-warn: var(--dark-error);
+  }
+
+  & body .studio-intro { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+  & body .studio main { padding-bottom: 90px !important; }
+  & body .copilot { display: grid; grid-template-columns: minmax(290px, 1fr) minmax(0, 2.1fr); gap: 20px; align-items: start; }
+  & body .copilot-drafts { display: grid; gap: 20px; min-width: 0; }
+  & body .copilot .studio-panel {
+    min-width: 0;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 22px 24px !important;
+    border: 1px solid var(--cp-line) !important;
+    border-radius: 20px !important;
+    background: var(--cp-card) !important;
+  }
+  & body .copilot-product { position: sticky; top: 16px; }
+  & body .copilot h2 { margin: 0 0 14px !important; font-size: 24px !important; }
+  & body .copilot label { display: grid; gap: 7px; margin: 0 !important; font-size: 14px !important; font-weight: 600; }
+  & body .copilot select { height: 46px !important; padding: 8px 14px !important; font-size: 15px !important; text-overflow: ellipsis; }
+  & body .copilot textarea { width: 100%; margin: 0 !important; padding: 12px 14px !important; font-size: 15px !important; font-weight: 400 !important; line-height: 1.6 !important; resize: vertical; }
+
+  & body .copilot [hidden] { display: none !important; }
+  & body .copilot-item { display: flex; align-items: center; gap: 14px; margin: 16px 0; }
+  & body .copilot-item > div:last-child { min-width: 0; }
+  & body .copilot-photo { flex: 0 0 76px; height: 76px; overflow: hidden; border-radius: 14px; background: var(--cp-tint) !important; }
+  & body .copilot-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  & body .copilot-item strong { display: block; color: var(--cp-ink) !important; font-size: 16px; overflow-wrap: anywhere; }
+  & body .copilot-item span { color: var(--cp-muted) !important; font-size: 14px; }
+
+  & body .copilot-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 18px; }
+  & body .copilot-stats > div { min-width: 0; padding: 11px 13px; border-radius: 12px; background: var(--cp-tint) !important; }
+  & body .copilot-stats dt { color: var(--cp-muted) !important; font-size: 13px; }
+  & body .copilot-stats dd { margin: 2px 0 0; color: var(--cp-ink) !important; font-size: 18px; font-weight: 600; }
+  & body .copilot-stats dd.is-low { color: var(--cp-warn) !important; }
+  & body .copilot-stats small { color: var(--cp-muted) !important; font-size: 12px; }
+
+  & body .copilot button { min-height: 44px !important; margin: 0 !important; padding: 8px 20px !important; border-radius: 12px !important; font-size: 15px !important; }
+  & body .copilot button:disabled { opacity: .5 !important; cursor: default; }
+  & body .copilot button:not(.primary) {
+    border: 1px solid var(--cp-line) !important;
+    background: var(--cp-card) !important;
+    color: var(--cp-ink) !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+  & body .copilot button:not(.primary, :disabled):hover { background: var(--cp-tint) !important; }
+  & body .copilot #make-copy { width: 100%; }
+  & body .copilot #studio-status { min-height: 0; margin: 12px 0 0 !important; color: var(--cp-muted) !important; font-size: 14px; }
+  & body .copilot #studio-status:empty { display: none; }
+
+  & body .copilot-current { margin: 0 0 16px; padding: 12px 14px; border-radius: 12px; background: var(--cp-tint) !important; }
+  & body .copilot-current span { color: var(--cp-muted) !important; font-size: 13px; font-weight: 600; }
+  & body .copilot-current p { max-height: 96px; margin: 4px 0 0; overflow: auto; color: var(--cp-ink) !important; font-size: 15px; line-height: 1.55; overflow-wrap: anywhere; }
+  & body .copilot-note { margin: -6px 0 14px !important; color: var(--cp-muted) !important; font-size: 14px; }
+  & body #copy-count { display: block; margin-top: 5px; color: var(--cp-muted) !important; font-size: 13px; }
+  & body #copy-count.is-over, & body #copy-saved.is-error { color: var(--cp-warn) !important; }
+  & body .copilot-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
+  & body #copy-saved { color: var(--cp-muted) !important; font-size: 14px; }
+
+  /* Arabic: the account box stays on the right, so the title keeps clear of it. */
+  & body .studio[dir=rtl] .studio-intro { padding-right: 330px !important; }
+  & body .studio[dir=rtl] :is(#shop-meta,#stat-value,#copy-count) { direction: ltr; unicode-bidi: isolate; text-align: right; }
+
+  @media (max-width: 1100px) {
+    & body .copilot { grid-template-columns: minmax(0, 1fr); }
+    & body .copilot-product { position: static; }
+  }
+  @media (max-width: 600px) {
+    & body .studio[dir=rtl] .studio-intro { padding-right: 0 !important; }
+    & body .copilot .studio-panel { padding: 16px !important; }
+    & body .copilot #use-copy { width: 100%; }
+  }
+}

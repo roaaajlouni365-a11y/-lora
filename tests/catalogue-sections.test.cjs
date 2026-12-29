@@ -21,7 +21,7 @@ test('Shop contains only visible physical products from available shops',()=>{
   assert.deepEqual(listings(false).map(x=>x.id),['gift','cake']);
 });
 test('Services contains approved coordinator listings only and preserves service identity',()=>{
-  const rows=listings(true);assert.deepEqual(rows.map(x=>x.category),['Photography','Activities','Venues','Events']);
+  const rows=listings(true);assert.deepEqual(rows.map(x=>x.category),['Photography','Activities','Events']);
   assert.ok(rows.every(x=>x.kind==='service'&&x.coordinatorId==='coordinator'));
 });
 test('Search, category and scroll preferences are isolated between shop and services',()=>{
@@ -30,7 +30,7 @@ test('Search, category and scroll preferences are isolated between shop and serv
   assert.ok(source.includes('sessionStorage.setItem(preferenceKey'));
 });
 test('Both catalogue routes share the original layout with separate category sets',async()=>{
-  for(const [page,mode,categories] of [['customer-categories','shop',['All','Gifts','Cakes','Chocolate','Flowers']],['customer-services','services',['All','Events','Photography','Venues','Activities']]]){
+  for(const [page,mode,categories] of [['customer-categories','shop',['All','Gifts','Cakes','Chocolate','Flowers']],['customer-services','services',['All','Events','Photography','Activities']]]){
     const r=await fetch('http://localhost:5050/Customer/customer.html/'+page+'.html');assert.equal(r.status,200);
     const html=await r.text();assert.ok(html.includes('data-catalogue-mode="'+mode+'"'));
     assert.deepEqual([...html.matchAll(/data-shop-category="([^"]+)"/g)].map(x=>x[1]),categories);

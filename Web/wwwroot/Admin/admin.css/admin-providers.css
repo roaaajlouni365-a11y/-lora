@@ -5,20 +5,20 @@
 }
 
 :root {
-    --bg: #F6E9E5;
+    --bg: #FBF6EE;
 
-    --pink-light: #F2DFDB;
-    --pink-soft: #DEBAB6;
-    --pink-main: #A65B60;
+    --pink-light: #F4EBDF;
+    --pink-soft: #EADFCE;
+    --pink-main: #700B12;
     --pink-dark: #700B12;
 
     --text: #700B12;
-    --muted: #6B6260;
+    --muted: #6D5A4C;
 
-    --border: #E5D5CE;
+    --border: #E4D6C3;
 
     --white: #ffffff;
-    --card: #F6E9E5;
+    --card: #FBF6EE;
 
     --sidebar: #700B12;
 }

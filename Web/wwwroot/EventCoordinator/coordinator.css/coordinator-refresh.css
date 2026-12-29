@@ -785,7 +785,7 @@ html.eb-dark body .eb-ar-picker.noCalendar .flatpickr-time .numInputWrapper,html
 html.eb-dark body .eb-ar-picker.noCalendar .flatpickr-time .numInputWrapper input{color:var(--dark-text,#f5f0e8)!important;-webkit-text-fill-color:var(--dark-text,#f5f0e8)!important}
 
 /* Unified profile layout. The existing workspace shell retains its own positioning. */
-body.co-profile-review .topbar h1{font-size:18px!important;line-height:1.4!important}body.co-profile-review .profile-setup-note{display:none!important}
+body.co-profile-review .profile-setup-note{display:none!important}
 body.co-profile-review .pf-form.pf-review-layout{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;width:100%;min-width:0;align-items:start;box-sizing:border-box}
 .pf-review-layout>*{min-width:0;box-sizing:border-box}.pf-review-intro,.pf-review-extra,.pf-review-layout .pf-savebar{grid-column:1/-1}
 .pf-review-intro h2{font:600 36px/1.2 'Playfair Display',serif!important;margin:0 0 8px!important}.pf-review-intro p{margin:0 0 20px;color:var(--muted)}
@@ -796,7 +796,7 @@ body.co-profile-review .pf-review-layout>.pf-card{padding:22px!important;margin:
 .pf-review-layout .pf-content{display:block!important}.pf-review-layout .pf-cover{height:200px!important;min-height:0!important}.pf-review-layout .pf-content>.field>label:first-child{display:none}.pf-review-layout .pf-textarea textarea{height:120px!important;min-height:120px!important}.pf-review-layout .pf-portfolio{margin-top:14px}.pf-review-layout .pf-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}.pf-review-layout .pf-empty{padding:16px!important;min-height:100px!important}.pf-review-layout .pf-empty-icon,.pf-review-layout .pf-empty p{display:none}.pf-review-layout .pf-note{font-size:11px}.pf-review-layout .pf-savebar{position:static!important;display:flex;flex-wrap:wrap;gap:12px;padding:16px 0!important;margin:0!important;background:transparent!important;box-shadow:none!important;border-top:1px solid var(--border)}.pf-review-layout .pf-savebar-status{flex:1}.co-profile-review .pf-approval{display:none!important}
 @media(max-width:1100px){body.co-profile-review .pf-form.pf-review-layout{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.pf-review-intro h2{font-size:28px!important}.pf-review-intro ol{gap:8px}.pf-review-intro li{font-size:11px;gap:5px}.pf-step-number{flex-basis:24px;height:24px}.pf-review-contacts{grid-template-columns:minmax(0,1fr)}.pf-review-edit .pf-grid{grid-template-columns:minmax(0,1fr)}}
-html body.co-profile-review .coordinator-shell .main .topbar h1{font-size:18px!important;line-height:1.4!important;margin:0!important}
+
 @media(max-width:1000px){html body.co-profile-review .side nav{display:flex!important;flex-wrap:wrap!important;overflow:visible!important;gap:6px!important}html body.co-profile-review .side nav a{flex:0 1 auto!important;padding:8px!important;font-size:12px!important}html body.co-profile-review .main .topbar{flex-wrap:wrap;gap:12px}}
 
 /* Profile reference proportions; colors come from the existing shared theme. */
@@ -865,10 +865,8 @@ body[data-page="services"] .service-dialog #serviceForm{flex:1 1 auto;min-height
 html.eb-dark .co-welcome-profile .pf-welcome-cta{background:#24364c}
 @media(max-width:800px){.co-welcome-profile .pf-welcome-stats{grid-template-columns:1fr}.co-welcome-profile .pf-welcome-cta{flex-direction:column;align-items:stretch}}
 /* Compact welcome screen: keep account actions, remove redundant headings. */
-html body.co-welcome-profile .coordinator-shell .main .topbar>div:first-child{display:none!important}
-html body.co-welcome-profile .coordinator-shell .main .topbar{justify-content:flex-end!important;margin-bottom:10px!important;padding:0 0 10px!important;border-bottom:0;min-height:0!important}
 html body.co-welcome-profile .pf-review-intro>p{display:none!important}
-html body.co-welcome-profile .pf-review-intro{padding:0!important;margin:0!important}
+html body.co-welcome-profile .pf-review-intro{display:none!important}
 html body.co-welcome-profile .pf-review-intro h2{margin:0!important;font-size:clamp(28px,2.8vw,38px)!important;max-width:100%}
 html body.co-welcome-profile .pf-form.pf-review-layout{gap:16px!important}
 html body.co-welcome-profile .coordinator-shell .main{padding-top:18px!important;padding-bottom:24px!important}

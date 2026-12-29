@@ -806,3 +806,18 @@ select {
     }
 
 }
+/* In Arabic the tab name is wrapped in a span of its own; only the number is meant to look like a badge. */
+html:is(#s,html):is(#s,html):is(#s,html):is(#s,html):is(#s,html):is(#s,html):is(#s,html):is(#s,html):is(#s,html):is(#s,html):is(#s,html):is(#s,html):is(#s,html) .tab-btn span[data-ui-ar] {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: none !important;
+    color: inherit !important;
+    -webkit-text-fill-color: currentColor !important;
+    font-size: inherit !important;
+}
+
+/* The open tab's number stays readable on its navy badge; the products tab already has this. */
+html.eb-dark:is(#s,html):is(#s,html):is(#s,html):is(#s,html):is(#s,html):is(#s,html):is(#s,html):is(#s,html):is(#s,html):is(#s,html):is(#s,html):is(#s,html):is(#s,html) .tab-btn.active #providerCount {
+    color: #e8c9a5 !important;
+    -webkit-text-fill-color: #e8c9a5 !important;
+}

@@ -44,6 +44,10 @@ public interface IObjectSyncHandler : ISyncHandler
 
 public static class SyncHelpers
 {
+    /// <summary>Reads rows that hold whole pictures. SqlClient's asynchronous reader goes over a large text value again
+    /// for every network packet, which makes such lists take seconds; the plain reader takes milliseconds.</summary>
+    public static List<T> ReadWithPictures<T>(IQueryable<T> query) => query.ToList();
+
     /// <summary>Attachments sent by a browser: a permitted document or image type, valid base64 and at most 1 MB.</summary>
     public static void RequireSafeAttachment(JsonObject? attachment)
     {

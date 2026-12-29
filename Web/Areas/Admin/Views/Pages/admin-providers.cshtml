@@ -8,7 +8,8 @@
 <meta name="elora-page-path" content="@ViewData["EloraLegacyPageUrl"]">
 <script src="/Share/elora-show-more.js?v=1&amp;mvc=1"></script>
 <script src="/Share/elora-theme.js?v=midnight-2&amp;mvc=1"></script>
-<script src="../../js/eventbox-server-bridge.js?v=application-notices-1&amp;mvc=1"></script>
+<script src="/Share/elora-number-fields.js?v=1"></script>
+<script src="../../js/eventbox-server-bridge.js?v=application-notices-1-pre1&amp;mvc=1"></script>
 
     <meta charset="UTF-8">
 
@@ -23,16 +24,16 @@
 
     <link
         rel="stylesheet"
-        href="../admin.css/admin-providers.css?v=header-20261103-b2"
+        href="../admin.css/admin-providers.css?v=header-20261103-b2-cl1"
     >
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" media="print" data-async-stylesheet>
-<link rel="stylesheet" href="../admin.css/admin-shell.css?v=notice-inline-2">
+<link rel="stylesheet" href="../admin.css/admin-shell.css?v=notice-inline-2-cl1">
 <link rel="stylesheet" href="../../Share/eventbox-brand.css?v=elora-1">
     <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" media="print" data-async-stylesheet>
     <link rel="stylesheet" href="../../Share/eventbox-dashboard-theme.css?v=3-b2-dk1">
-<link rel="stylesheet" href="../admin.css/admin-shop-review.css?v=1">
-<link rel="stylesheet" href="../admin.css/admin-home-colors.css?v=owner-palette-2-ad1">
+<link rel="stylesheet" href="../admin.css/admin-shop-review.css?v=2">
+<link rel="stylesheet" href="../admin.css/admin-home-colors.css?v=owner-palette-2-ad2-cl1">
 <link rel="stylesheet" href="/Share/elora-dark-theme.css?v=midnight-7">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
@@ -42,6 +43,11 @@
 
 <link rel="stylesheet" href="/Share/fonts/elora-fonts.css?v=1">
 <link rel="stylesheet" href="/Share/elora-typography.css?v=6">
+<link rel="stylesheet" href="/Admin/admin.css/admin-customer-look.css?v=3">
+<link rel="preload" href="/Share/fonts/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K4.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/Admin/admin.css/admin-side-menu.css?v=4">
+<link rel="stylesheet" href="/Admin/admin.css/admin-shop-queue.css?v=1">
+<script src="/Admin/admin.js/admin-side-menu.js?v=4"></script>
 </head>
 
 <body>
@@ -98,152 +104,76 @@
             </header>
 
 
-            <!-- Statistics -->
-            <section class="provider-stats">
-
-                <div class="stat-card">
-
-                    <span>
-                        Total Shop Owners
-                    </span>
-
-                    <strong id="totalProviders">
-                        0
-                    </strong>
-
-                </div>
-
-
-                <div class="stat-card">
-
-                    <span>
-                        Pending
-                    </span>
-
-                    <strong id="pendingProviders">
-                        0
-                    </strong>
-
-                </div>
-
-
-                <div class="stat-card">
-
-                    <span>
-                        Approved
-                    </span>
-
-                    <strong id="approvedProviders">
-                        0
-                    </strong>
-
-                </div>
-
-
-                <div class="stat-card">
-
-                    <span>
-                        Rejected
-                    </span>
-
-                    <strong id="rejectedProviders">
-                        0
-                    </strong>
-
-                </div>
-
+            <!-- Statistics: each number opens its list -->
+            <section class="provider-stats notranslate" translate="no" aria-label="Shop owner applications">
+                <button type="button" class="stat-card is-total" data-state="All">
+                    <span class="stat-icon"><i class="fa-solid fa-store" aria-hidden="true"></i></span>
+                    <span class="stat-copy"><span data-ar="الإجمالي">Total</span><strong id="totalProviders">0</strong></span>
+                </button>
+                <button type="button" class="stat-card is-pending" data-state="Pending">
+                    <span class="stat-icon"><i class="fa-regular fa-clock" aria-hidden="true"></i></span>
+                    <span class="stat-copy"><span data-ar="قيد المراجعة">Pending</span><strong id="pendingProviders">0</strong></span>
+                </button>
+                <button type="button" class="stat-card is-approved" data-state="Approved">
+                    <span class="stat-icon"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
+                    <span class="stat-copy"><span data-ar="مقبول">Approved</span><strong id="approvedProviders">0</strong></span>
+                </button>
+                <button type="button" class="stat-card is-rejected" data-state="Rejected">
+                    <span class="stat-icon"><i class="fa-solid fa-xmark" aria-hidden="true"></i></span>
+                    <span class="stat-copy"><span data-ar="مرفوض">Rejected</span><strong id="rejectedProviders">0</strong></span>
+                </button>
             </section>
 
 
-            <!-- Providers -->
-            <section class="providers-section">
-
-
-                <!-- Controls -->
-                <div class="providers-controls">
-
-                    <div class="search-box">
-
-                        <input
-                            type="text"
-                            id="providerSearch"
-                            placeholder="Search shop owner name, email or type..."
-                        >
-
+            <!-- The oldest waiting application -->
+            <section class="shop-next notranslate" translate="no" id="nextApplication" aria-labelledby="nextApplicationTitle" hidden>
+                <div class="shop-next-head">
+                    <span class="shop-next-icon"><i class="fa-regular fa-clipboard" aria-hidden="true"></i></span>
+                    <div>
+                        <h2 id="nextApplicationTitle" data-ar="بانتظار مراجعتك">Needs your review</h2>
+                        <p id="nextApplicationNote"></p>
                     </div>
+                </div>
+                <div class="shop-next-card" id="nextApplicationCard"></div>
+            </section>
 
 
-                    <select id="statusFilter">
+            <!-- Queue -->
+            <section class="providers-section notranslate" translate="no" id="applicationQueue" aria-labelledby="applicationQueueTitle">
 
-                        <option value="All">
-                            All Status
-                        </option>
+                <h2 id="applicationQueueTitle" data-ar="قائمة الطلبات">Application queue</h2>
 
-                        <option value="Pending">
-                            Pending
-                        </option>
+                <div class="queue-tabs" role="group" aria-labelledby="applicationQueueTitle">
+                    <button type="button" data-state="Pending" aria-pressed="false"><span data-ar="قيد المراجعة">Pending</span> <span data-count="Pending">(0)</span></button>
+                    <button type="button" data-state="Approved" aria-pressed="false"><span data-ar="مقبول">Approved</span> <span data-count="Approved">(0)</span></button>
+                    <button type="button" data-state="Rejected" aria-pressed="false"><span data-ar="مرفوض">Rejected</span> <span data-count="Rejected">(0)</span></button>
+                    <button type="button" data-state="All" aria-pressed="false"><span data-ar="الكل">All</span> <span data-count="All">(0)</span></button>
+                </div>
+                <select id="statusFilter" hidden></select>
 
-                        <option value="Approved">
-                            Approved
-                        </option>
-
-                        <option value="Rejected">
-                            Rejected
-                        </option>
-
-                    </select>
-
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                    <input type="text" id="providerSearch" aria-labelledby="applicationQueueTitle" placeholder="Search by shop name, email or type..." data-ar="ابحث باسم المتجر أو البريد أو النوع...">
                 </div>
 
+                <p class="queue-hint" id="queueHint" hidden>
+                    <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                    <span><strong data-ar="الخطوة التالية:">Next step:</strong> <span data-ar="افتح الطلب، راجع المستندات المقدَّمة، ثم اقبله أو ارفضه.">Open the application, check the submitted documents, then approve or reject it.</span></span>
+                </p>
 
-                <!-- Table -->
                 <div class="table-wrapper">
-
                     <table class="providers-table">
-
                         <thead>
-
                             <tr>
-
-                                <th>
-                                    Shop Owner
-                                </th>
-
-                                <th>
-                                    Business Type
-                                </th>
-
-                                <th>
-                                    Date
-                                </th>
-
-                                <th>
-                                    Status
-                                </th>
-
-                                <th>
-                                    Action
-                                </th>
-
+                                <th scope="col" data-ar="صاحب المتجر">Shop Owner</th>
+                                <th scope="col" data-ar="نوع المتجر">Business Type</th>
+                                <th scope="col" data-ar="تاريخ التقديم">Submitted</th>
+                                <th scope="col" data-ar="الحالة">Status</th>
+                                <th scope="col" data-ar="الإجراء">Action</th>
                             </tr>
-
                         </thead>
-
-
-                        <tbody id="providersTable">
-
-                            <tr class="empty-row">
-
-                                <td colspan="5">
-                                    No shop owners available.
-                                </td>
-
-                            </tr>
-
-                        </tbody>
-
+                        <tbody id="providersTable"></tbody>
                     </table>
-
                 </div>
 
             </section>
@@ -264,11 +194,11 @@
 <script src="../../js/eventbox-marketplace.js?v=chocolate-1&amp;mvc=1"></script>
 <script src="../../js/eventbox-transactions.js?v=booking-2-b2&amp;mvc=1"></script>
 <script src="../admin.js/admin-provider-approval.js?v=application-decisions-1&amp;mvc=1"></script>
-<script src="../admin.js/admin-providers.js?v=application-decisions-1&amp;mvc=1"></script>
-<script src="../admin.js/admin-shell.js?v=notice-inline-2-ad2&amp;mvc=1"></script>
+<script src="../admin.js/admin-providers.js?v=queue-1&amp;mvc=1"></script>
+<script src="../admin.js/admin-shell.js?v=notice-inline-2-ad2-cl1&amp;mvc=1"></script>
 <script src="../../js/eventbox-brand.js?v=ar-labels-3-ai7&amp;mvc=1"></script>
-<script src="../admin.js/admin-shop-review.js?v=application-decisions-1&amp;mvc=1"></script>
-<script src="../admin.js/admin-pending-badges.js?v=2-ad1&amp;mvc=1"></script>
+<script src="../admin.js/admin-shop-review.js?v=review-2&amp;mvc=1"></script>
+<script src="../admin.js/admin-pending-badges.js?v=3&amp;mvc=1"></script>
 </body>
 
 </html>

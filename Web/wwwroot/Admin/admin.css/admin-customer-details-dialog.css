@@ -1,0 +1,29 @@
+/* The shared popup's bar while it shows the customer details. admin-customer-details.js sets data-view and removes it when
+   another record opens in the same window, so every other popup keeps its own look. */
+#eventboxPageDialog#eventboxPageDialog[data-view=customer-details] {
+  --cd-brand: #760d16; --cd-page: #f5f0e9; --cd-line: #ded0be; --cd-ink: #2f2119; --cd-muted: #6d5a4c; --cd-on: #fff;
+  & .eb-dialog-card { width: min(1120px, 94vw); border: 1px solid var(--cd-line); background: var(--cd-page) !important; }
+  & iframe { flex: 1; height: auto; min-height: 0; background: var(--cd-page) !important; }
+  & .eb-dialog-bar.eb-dialog-bar { height: 76px; padding: 0 28px; border-bottom: 1px solid var(--cd-line) !important; background: var(--cd-page) !important; }
+  & .eb-dialog-lead { flex-direction: row-reverse; gap: 18px; }
+  & #ebDialogTitle { display: grid; padding-inline-start: 16px; border-inline-start: 4px solid var(--cd-brand); }
+  & #ebDialogTitle strong { color: var(--cd-ink) !important; font: 600 24px/1.25 "Elora Display", "Playfair Display", "Elora Arabic", Georgia, serif !important; }
+  & #ebDialogTitle small { color: var(--cd-muted) !important; font: 400 13px/1.4 "Elora Sans", "DM Sans", "Elora Arabic", sans-serif !important; }
+  & .eb-dialog-close { width: 42px; height: 42px; border-radius: 10px; background: var(--cd-brand) !important; color: var(--cd-on) !important; }
+  & :is(.eb-dialog-close,.eb-dialog-back):focus-visible { outline: 2px solid var(--cd-brand) !important; outline-offset: 3px; }
+}
+html.eb-dark #eventboxPageDialog#eventboxPageDialog[data-view=customer-details] {
+  --cd-brand: #e8c9a5; --cd-page: #0d1726; --cd-line: #34465c; --cd-ink: #f5f0e8; --cd-muted: #b8c2d0; --cd-on: #18202b;
+}
+@media (max-width: 640px) {
+  #eventboxPageDialog#eventboxPageDialog[data-view=customer-details] {
+    & .eb-dialog-card { width: 100vw; border: 0; }
+    & .eb-dialog-bar.eb-dialog-bar { height: 66px; padding: 0 14px; }
+    & .eb-dialog-lead { gap: 10px; }
+    & #ebDialogTitle { padding-inline-start: 11px; }
+    & #ebDialogTitle strong { font-size: 20px !important; }
+    & .eb-dialog-back { padding: 0 10px; }
+  }
+  /* On a phone the round language and theme buttons would cover the records. */
+  body:has(> #eventboxPageDialog.is-open[data-view=customer-details]) :is(.eb-lang-toggle, .eb-theme-toggle) { display: none !important; }
+}

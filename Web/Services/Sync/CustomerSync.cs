@@ -222,14 +222,15 @@ public sealed class CartSync : ISyncHandler
     public async Task<JsonNode> ProjectAsync(SyncContext ctx, string key)
     {
         if (!ctx.Is(AppRoles.Customer) || key != Key + ctx.UserId) return new JsonArray();
-        var lines = await ctx.Db.CartItems.AsNoTracking().Include(c => c.Product).ThenInclude(p => p.Variants).Include(c => c.Variant)
-            .Where(c => c.CustomerId == ctx.UserId).OrderBy(c => c.AddedAt).ThenBy(c => c.Id).ToListAsync();
+        var lines = SyncHelpers.ReadWithPictures(ctx.Db.CartItems.AsNoTracking().Include(c => c.Product).ThenInclude(p => p.Variants).Include(c => c.Variant)
+            .Where(c => c.CustomerId == ctx.UserId).OrderBy(c => c.AddedAt).ThenBy(c => c.Id));
+        var visible = await ProductProjector.VisibleIdsAsync(ctx.Db, lines.Select(c => c.ProductId));
         var result = new JsonArray();
         foreach (var c in lines)
         {
             var o = Json.Parse(c.ClientJson);
             o["id"] = c.Product.ClientId; o["productSourceKey"] = "shopProducts"; o["name"] = c.Product.Name;
-            o["image"] = c.Product.ImageUrl ?? ""; o["price"] = c.Variant?.Price ?? c.Product.Price; o["quantity"] = (decimal)c.Quantity;
+            o["image"] = visible.Contains(c.ProductId) ? CatalogueMedia.Cover(c.Product.ClientId, c.Product.ImageUrl) : c.Product.ImageUrl ?? ""; o["price"] = c.Variant?.Price ?? c.Product.Price; o["quantity"] = (decimal)c.Quantity;
             if (c.Variant != null) { o["variantId"] = c.Variant.ClientId; o["variantName"] = c.Variant.Name; }
             if (c.OptionsJson != null) o["options"] = JsonNode.Parse(c.OptionsJson);
             if (c.CustomizationJson != null) o["customization"] = JsonNode.Parse(c.CustomizationJson);
@@ -264,7 +265,7 @@ public sealed class CartSync : ISyncHandler
             var productId = o.FirstStr("id", "productId");
             var qty = o.Int("quantity");
             SyncHelpers.Require(qty is >= 1, "Cart quantities must be positive whole numbers.");
-            var product = await db.Products.Include(p => p.Variants).Include(p => p.ShopOwner).FirstOrDefaultAsync(p => p.ClientId == productId);
+            var product = SyncHelpers.ReadWithPictures(db.Products.Include(p => p.Variants).Include(p => p.ShopOwner).AsSplitQuery().Where(p => p.ClientId == productId)).FirstOrDefault();
             SyncHelpers.Require(product != null && ProductProjector.CatalogueVisible(product), "This product is unavailable.");
             var variantId = o.Str("variantId") ?? (o["options"] as JsonObject)?.Str("variantId");
             var variant = variantId == null ? null : product!.Variants.FirstOrDefault(v => v.ClientId == variantId);

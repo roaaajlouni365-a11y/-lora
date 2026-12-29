@@ -297,7 +297,7 @@ public static class GiftLexicon
         return text;
     }
 
-    public static readonly string[] BudgetBefore = ["بحدود", "حدود", "حوالي", "تقريبا", "تقريباً", "ميزانيتي", "ميزانية", "الميزانية", "ميزانيتنا", "بميزانية", "budget", "under", "below", "less than", "up to", "upto", "max", "maximum", "within", "around", "about", "approximately", "اقل من", "أقل من", "تحت", "لحد", "ما يزيد عن", "مش اكثر من", "مش أكثر من", "ما تزيد عن", "بسعر", "سعرها", "سعره", "تبعي", "بين", "between"];
+    public static readonly string[] BudgetBefore = ["بحدود", "حدود", "حوالي", "تقريبا", "تقريباً", "ميزانيتي", "ميزانية", "الميزانية", "ميزانيتنا", "بميزانية", "budget", "under", "below", "less than", "up to", "upto", "max", "maximum", "within", "around", "about", "approximately", "اقل من", "أقل من", "تحت", "لحد", "ما يزيد عن", "مش اكثر من", "مش أكثر من", "ما تزيد عن", "بسعر", "سعرها", "سعره", "تبعي", "بين", "between", "رينج", "رنج", "الرينج", "الرنج", "range", "price range"];
     public static readonly string[] AgeAfter = ["سنة", "سنه", "سنين", "سنوات", "عام", "years", "year", "yrs", "yo", "y/o", "year-old", "years-old"];
     public static readonly string[] AgeBefore = ["عمرها", "عمره", "عمر", "عمري", "بعمر", "age", "aged", "turning", "بتكمل", "بيكمل", "رح تصير"];
     public static readonly (string Group, string[] Terms)[] AgeGroups =

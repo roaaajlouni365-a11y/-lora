@@ -1,25 +1,236 @@
-/* Shop review presentation; all decisions use the existing authorized repository. */
-(()=>{'use strict';let dialog,opener,busy=false;
-const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function image(value){try{const u=new URL(value,location.href);return value&&['http:','https:'].includes(u.protocol)?u.href:'';}catch{return '';}}
-async function loadDocuments(provider){
-const box=dialog.querySelector('.shop-review-documents'),heading=box.previousElementSibling;
-box.textContent='Loading submitted documents…';heading.textContent='Submitted Documents';
-try{if(!provider.canonicalUserId)throw Error('Application identity needs review.');
-const response=await fetch('/Admin/api/provider-documents?ownerId='+encodeURIComponent(provider.canonicalUserId),{credentials:'same-origin',cache:'no-store'});
-if(!response.ok)throw Error('Documents could not be loaded.');const data=await response.json();
-if(dialog.querySelector('.shop-review-documents')!==box)return;
-heading.textContent='Submitted Documents ('+data.documents.length+')';box.replaceChildren();
-if(!data.documents.length){box.textContent='No documents were provided.';return;}
-for(const document of data.documents){const row=window.document.createElement('div'),icon=window.document.createElement('i'),link=window.document.createElement('a'),size=window.document.createElement('small');icon.className='fa-regular fa-file';link.textContent=document.name;link.href='/Admin/api/provider-documents/'+encodeURIComponent(document.id);link.target='_blank';link.rel='noopener noreferrer';size.textContent=' · '+(document.size/1024/1024).toFixed(2)+' MB';row.append(icon,link,size);box.append(row);}
-}catch(error){if(dialog.querySelector('.shop-review-documents')!==box)return;box.textContent=error.message+' ';const retry=document.createElement('button');retry.type='button';retry.textContent='Retry';retry.onclick=()=>loadDocuments(provider);box.append(retry);}}
-function open(id,source){const repo=window.EventBoxAdminProviders;if(!repo)return;const matches=repo.list({includeDrafts:true}).filter(p=>String(p.id)===String(id)||String(p.canonicalUserId)===String(id));if(matches.length!==1)return;const p=matches[0];opener=source||document.activeElement;
-if(!dialog){dialog=document.createElement('dialog');dialog.className='shop-review';dialog.setAttribute('aria-labelledby','shopReviewTitle');document.body.append(dialog);dialog.addEventListener('cancel',e=>{if(busy)e.preventDefault();});dialog.addEventListener('close',()=>{document.body.classList.remove('shop-review-open');opener?.isConnected&&opener.focus();});dialog.addEventListener('click',e=>{if(e.target===dialog&&!busy)dialog.close();});}
-const blocked=p.identityReviewRequired||p.historyNeedsReview||p.status==='Deleted'||p.applicationStage==='BusinessOnboarding';const photo=image(p.image);const date=p.date&&Number.isFinite(Date.parse(p.date))?new Date(p.date).toLocaleString(): 'Not submitted';const actions=p.accountApprovalStatus==='Pending'?[['Approved','Approve Application'],['Rejected','Reject Application']]:[];if(p.accountApprovalStatus==='Approved')actions.push(p.accountAccessStatus==='Suspended'?['Reactivated','Reactivate Store']:['Suspended','Suspend Store']);
-dialog.innerHTML='<header><h2 id="shopReviewTitle">Review Shop Owner</h2><button type="button" class="shop-review-close" aria-label="Close review">×</button></header><div class="shop-review-grid"><div class="shop-review-main"><section class="shop-review-summary">'+(photo?'<img src="'+esc(photo)+'" alt="">':'<span class="shop-review-initial" aria-hidden="true">'+esc((p.name||'S').charAt(0))+'</span>')+'<div><h3>'+esc(p.name||'Not provided')+'</h3><p><i class="fa-solid fa-store" aria-hidden="true"></i> '+esc(p.businessType||'Not provided')+' <span>·</span> <i class="fa-solid fa-location-dot" aria-hidden="true"></i> '+esc(p.location||'Not provided')+'</p></div><div class="shop-review-state"><strong>'+esc(p.status==='Pending'?'Pending Review':p.status)+'</strong><small>Applied on: '+esc(date)+'</small></div></section><section class="shop-review-section"><h3><i class="fa-solid fa-store" aria-hidden="true"></i> Business Information</h3><dl>'+[['fa-phone','Phone',p.phone],['fa-envelope','Email',p.email],['fa-chart-simple','Experience',p.experience],['fa-tags','Product activities',(p.productActivities||[]).join(', ')||p.businessType]].map(([icon,label,value])=>'<div><dt><i class="fa-solid '+icon+'" aria-hidden="true"></i> '+label+'</dt><dd>'+esc(value||'Not provided')+'</dd></div>').join('')+'</dl></section><section class="shop-review-section"><h3><i class="fa-regular fa-file-lines" aria-hidden="true"></i> Business Description</h3><p class="shop-review-description">'+esc(p.description||'No description provided.')+'</p></section><section class="shop-review-section"><h3><i class="fa-solid fa-paperclip" aria-hidden="true"></i> Submitted Documents ('+p.documents.length+')</h3><div class="shop-review-documents">'+(p.documents.length?p.documents.map(d=>{const url=image(d.url);return '<div><i class="fa-regular fa-file" aria-hidden="true"></i> '+esc(d.name||d.type||'Document')+(url?' <a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Open document</a>':' <small>File unavailable</small>')+'</div>';}).join(''):'<i class="fa-regular fa-file" aria-hidden="true"></i><p>No documents were provided.</p>')+'</div></section></div><form class="shop-review-action"><h3><i class="fa-solid fa-gavel" aria-hidden="true"></i> Take Action</h3><fieldset><legend class="sr-only">Review decision</legend>'+actions.map(([value,label])=>'<label class="shop-review-choice"><input type="radio" name="reviewDecision" value="'+value+'" '+(blocked||p.accountApprovalStatus===value?'disabled':'')+' required><span>'+label+'</span></label>').join('')+'</fieldset><label for="shopReviewNote">Admin Note <span>(optional; required for rejection)</span></label><textarea id="shopReviewNote" maxlength="500" rows="5" placeholder="Add a note, feedback, or reason..."></textarea><small class="shop-review-count"><span id="shopReviewNoteCount">0</span> / 500</small><p class="shop-review-feedback" role="status">'+esc(blocked?(p.reviewReason||'This application cannot be reviewed in its current state.'):'')+'</p><button class="shop-review-save" type="submit" '+(blocked?'disabled':'')+'><i class="fa-solid fa-check" aria-hidden="true"></i> Save Decision</button></form></div>';
-const extra=document.createElement('details');extra.className='shop-review-extra';const heading=document.createElement('summary');heading.textContent='Application history & additional information';extra.append(heading);for(const [label,value]of [['Owner',p.ownerName],['Services',p.services]]){if(value){const line=document.createElement('p');line.textContent=label+': '+value;extra.append(line);}}for(const event of p.decisionHistory||[]){const line=document.createElement('p');line.textContent=[event.decision||event.type,event.timestamp,event.note].filter(Boolean).join(' · ');extra.append(line);}if(p.historyNeedsReview){const warning=document.createElement('p');warning.textContent='Historical data requires manual review.';extra.append(warning);}dialog.querySelector('.shop-review-main').append(extra);
-const close=dialog.querySelector('.shop-review-close'),form=dialog.querySelector('form'),note=dialog.querySelector('textarea'),feedback=dialog.querySelector('.shop-review-feedback'),save=dialog.querySelector('.shop-review-save');const pendingApplication=p.accountApprovalStatus==='Pending';dialog.querySelector('#shopReviewTitle').textContent=pendingApplication?'Review Shop Owner':p.accountApprovalStatus==='Approved'?'Manage Shop':'Application Decision';form.querySelector('h3').textContent=pendingApplication?'Application Decision':p.accountApprovalStatus==='Approved'?'Store Management':'Recorded Decision';if(!actions.length){form.querySelector('fieldset').hidden=true;save.hidden=true;note.value=p.adminNote||'';note.readOnly=true;form.querySelector('label[for=shopReviewNote]').textContent='Decision reason';}if(p.accountApprovalStatus==='Approved')save.textContent='Save store status';close.onclick=()=>{if(!busy)dialog.close();};note.oninput=()=>dialog.querySelector('#shopReviewNoteCount').textContent=note.value.length;
-form.onsubmit=async e=>{e.preventDefault();if(busy)return;const selected=form.querySelector('input:checked');if(!selected){feedback.textContent='Select a decision first.';return;}if(selected.value==='Rejected'&&!note.value.trim()){feedback.textContent='Enter a rejection reason.';note.focus();return;}busy=true;save.disabled=true;close.disabled=true;save.textContent='Saving…';feedback.textContent='';try{const result=await repo.decide(p.id,selected.value,note.value.trim());feedback.textContent=result.warning||'Decision saved successfully.';form.querySelectorAll('input,textarea').forEach(n=>n.disabled=true);save.textContent='Decision Saved';}catch(error){feedback.textContent=error.message;save.disabled=false;save.innerHTML='<i class="fa-solid fa-check" aria-hidden="true"></i> Save Decision';}finally{busy=false;close.disabled=false;}};
-dialog.querySelector('img')?.addEventListener('error',e=>{const fallback=document.createElement('span');fallback.className='shop-review-initial';fallback.textContent=(p.name||'S').charAt(0);e.target.replaceWith(fallback);});document.body.classList.add('shop-review-open');if(!dialog.open)dialog.showModal();close.focus();loadDocuments(p);}
-window.EloraAdminShopReview={open};document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||a.target==='_blank')return;const url=new URL(a.href,location.href);if(url.origin!==location.origin||!url.pathname.endsWith('/admin-provider-details.html')||!window.EventBoxAdminProviders)return;e.preventDefault();e.stopImmediatePropagation();open(url.searchParams.get('id'),a);},true);
+/* Application review: presentation only. Every decision goes through the authorized repository (EventBoxAdminProviders).
+   The content is drawn in a shadow root, so the shared Admin and dark-mode sheets cannot reshape it and its own styles
+   (admin-shop-review-view.css) cannot reach the page behind it. */
+(() => {
+  'use strict';
+  let arabic = false;
+  try { arabic = localStorage.getItem('eb-lang') === 'ar'; } catch (_) {}
+  const t = (en, ar) => arabic ? ar : en;
+  const LIMIT = 500;
+  let dialog, root, live, opener, busy = false, confirming = null;
+
+  // ---- Small builders: text always goes in as text, never as markup ----------------------------------------
+  function h(tag, attributes, ...children) {
+    const node = document.createElement(tag);
+    for (const [name, value] of Object.entries(attributes || {})) {
+      if (value === null || value === undefined || value === false) continue;
+      if (name.startsWith('on')) node.addEventListener(name.slice(2), value);
+      else node.setAttribute(name, value === true ? '' : value);
+    }
+    node.append(...children.flat().filter(child => child !== null && child !== undefined && child !== false));
+    return node;
+  }
+  const PATHS = {
+    close: 'M5 5l14 14 M19 5L5 19', store: 'M4 10v10h16V10 M3 9l2-5h14l2 5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z M9 20v-6h6v6',
+    pin: 'M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z M12 11.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z', calendar: 'M4 5h16v16H4z M8 2v5 M16 2v5 M4 10h16',
+    text: 'M5 4h14v16H5z M8 9h8 M8 13h8 M8 17h4', file: 'M6 2h8l5 5v15H6z M14 2v5h5 M9 13h7 M9 17h7', image: 'M3 5h18v14H3z M3 16l5-5 4 4 3-3 6 6 M15 9v.01',
+    history: 'M3 12a9 9 0 1 0 3-6.700 M3 4v5h5 M12 7v5l3 2', down: 'M6 9l6 6 6-6', scales: 'M12 3v18 M7 21h10 M4 7h16 M4 7l-2 7a3 3 0 0 0 5 0L5 7 M20 7l-3 7a3 3 0 0 0 5 0l-2-7',
+    eye: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z', save: 'M12 3v12 M7 10l5 5 5-5 M4 20h16', check: 'M5 12l5 5L20 7'
+  };
+  function icon(name) {
+    const box = document.createElement('template');
+    box.innerHTML = '<svg class="icon icon-' + name + '" viewBox="0 0 24 24" aria-hidden="true"><path d="' + PATHS[name] + '" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    return box.content.firstChild;
+  }
+
+  // ---- Values ----------------------------------------------------------------------------------------------
+  const missing = () => t('Not provided', 'غير متوفر');
+  const WORDS = { Approved: 'مقبول', Rejected: 'مرفوض', Pending: 'قيد الانتظار', Suspended: 'المتجر موقوف', Reactivated: 'أعيد تفعيل المتجر', Deleted: 'محذوف', Draft: 'مسودة', Submitted: 'تم تقديم الطلب' };
+  const TONES = { Approved: 'good', Pending: 'wait', Rejected: 'bad', Suspended: 'bad', Deleted: 'bad' };
+  const word = value => arabic ? WORDS[value] || value : value;
+  const badge = value => h('span', { class: 'badge ' + (TONES[value] || 'plain') }, word(value));
+  function day(value, withTime) {
+    const date = new Date(value);
+    if (!value || Number.isNaN(date.getTime())) return '';
+    return date.toLocaleString(arabic ? 'ar-JO-u-nu-latn' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric', ...(withTime ? { hour: '2-digit', minute: '2-digit' } : {}) });
+  }
+  function image(value) { try { const url = new URL(value, location.href); return value && ['http:', 'https:'].includes(url.protocol) ? url.href : ''; } catch (_) { return ''; } }
+  function experience(value) {
+    if (!/^\d+(\.\d+)?$/.test(String(value))) return value;
+    return arabic ? value + ' سنوات' : value + (Number(value) === 1 ? ' year' : ' years');
+  }
+  // The last approval or rejection on record; older records only keep the reason.
+  function decisionOf(p) {
+    const entries = (p.decisionHistory || []).filter(event => (event.decision || event.type) === p.accountApprovalStatus);
+    const last = entries[entries.length - 1];
+    return { reason: last?.note || p.adminNote || '', date: day(last?.timestamp) };
+  }
+
+  // ---- Documents --------------------------------------------------------------------------------------------
+  const size = bytes => bytes >= 1048576 ? (bytes / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round((bytes || 0) / 1024)) + ' KB';
+  async function preview(file, type, button) {
+    const tab = window.open('', '_blank');
+    if (!tab) { say(t('Allow pop-ups to preview this document.', 'اسمح بالنوافذ المنبثقة لمعاينة المستند.')); return; }
+    tab.opener = null; button.disabled = true;
+    try {
+      const response = await fetch(file, { credentials: 'same-origin', cache: 'no-store' });
+      if (!response.ok) throw Error();
+      const address = URL.createObjectURL(new Blob([await response.arrayBuffer()], { type }));
+      tab.location.replace(address);
+      setTimeout(() => URL.revokeObjectURL(address), 60000);
+    } catch (_) { tab.close(); say(t('The document could not be opened. Please try again.', 'تعذّر فتح المستند. حاول مرة أخرى.')); }
+    finally { button.disabled = false; }
+  }
+  async function loadDocuments(p, box) {
+    box.replaceChildren(h('p', { class: 'quiet', role: 'status' }, t('Loading documents…', 'جارٍ تحميل المستندات…')));
+    try {
+      if (!p.canonicalUserId) throw Error();
+      const response = await fetch('/Admin/api/provider-documents?ownerId=' + encodeURIComponent(p.canonicalUserId), { credentials: 'same-origin', cache: 'no-store' });
+      if (!response.ok) throw Error();
+      const { documents } = await response.json();
+      if (!box.isConnected) return;
+      if (!documents.length) { box.replaceChildren(h('p', { class: 'none' }, icon('file'), t('No documents submitted', 'لم تُقدَّم أي مستندات'))); return; }
+      box.replaceChildren(h('ul', { class: 'files' }, documents.map(item => {
+        const file = '/Admin/api/provider-documents/' + encodeURIComponent(item.id), picture = /^image\/(png|jpe?g|webp|gif)$/i.test(item.type);
+        return h('li', {}, icon(picture ? 'image' : 'file'), h('span', { class: 'file-name' }, h('bdi', { title: item.name }, item.name), h('small', {}, h('bdi', {}, size(item.size)))),
+          (picture || item.type === 'application/pdf') && h('button', { type: 'button', class: 'link', 'aria-label': t('Preview ', 'معاينة ') + item.name, onclick: event => preview(file, item.type, event.currentTarget) }, icon('eye'), h('span', {}, t('Preview', 'معاينة'))),
+          h('a', { class: 'link', href: file, download: item.name, 'aria-label': t('Download ', 'تنزيل ') + item.name, title: t('Download', 'تنزيل') }, icon('save')));
+      })));
+    } catch (_) {
+      if (!box.isConnected) return;
+      box.replaceChildren(h('p', { class: 'problem', role: 'alert' }, t('Documents could not be loaded. ', 'تعذّر تحميل المستندات. '), h('button', { type: 'button', class: 'link', onclick: () => loadDocuments(p, box) }, t('Try again', 'إعادة المحاولة'))));
+    }
+  }
+
+  // ---- Left column --------------------------------------------------------------------------------------------
+  function summary(p) {
+    const face = h('span', { class: 'logo', 'aria-hidden': 'true' }, [...(p.name || 'S')][0].toUpperCase()), photo = image(p.image), applied = day(p.date);
+    if (photo) face.append(h('img', { src: photo, alt: '', onerror: event => event.target.remove() }));
+    return h('section', { class: 'shop' }, face,
+      h('div', { class: 'shop-name' }, h('h2', { dir: 'auto', title: p.name }, p.name || missing()), h('p', {}, icon('pin'), h('span', {}, [p.businessType, p.location].filter(Boolean).join(' · ') || missing()))),
+      h('div', { class: 'shop-state' }, badge(p.accountApprovalStatus || p.status), p.accountApprovalStatus === 'Approved' && p.accountAccessStatus === 'Suspended' && badge('Suspended')),
+      h('p', { class: 'shop-date' }, icon('calendar'), applied ? t('Applied ', 'تاريخ التقديم ') + applied : p.applicationStage === 'BusinessOnboarding' ? t('Not submitted', 'لم يُقدَّم بعد') : t('Date not recorded', 'التاريخ غير مسجّل')));
+  }
+  const section = (name, title, ...content) => h('section', {}, h('h3', {}, icon(name), title), ...content);
+  function history(p) {
+    const events = [...(p.decisionHistory || [])].reverse();
+    const extra = [[t('Owner', 'صاحب المتجر'), p.ownerName], [t('Services', 'الخدمات'), p.services]].filter(([, value]) => value);
+    return h('details', {}, h('summary', {}, icon('history'), h('span', {}, t('Application history', 'سجل الطلب')), icon('down')),
+      h('div', { class: 'history' },
+        events.length ? h('ol', {}, events.map(event => h('li', {}, h('strong', {}, word(event.decision || event.type)), h('time', {}, day(event.timestamp, true) || t('Date not recorded', 'التاريخ غير مسجّل')), event.note && h('p', { dir: 'auto' }, event.note))))
+          : h('p', { class: 'quiet' }, t('No decisions have been recorded yet.', 'لا توجد قرارات مسجّلة بعد.')),
+        extra.length > 0 && h('dl', { class: 'rows' }, extra.map(([label, value]) => h('div', {}, h('dt', {}, label), h('dd', { dir: 'auto' }, value)))),
+        p.historyNeedsReview && h('p', { class: 'problem' }, t('Historical data requires manual review.', 'البيانات القديمة تحتاج مراجعة يدوية.'))));
+  }
+
+  // ---- Decision panel ------------------------------------------------------------------------------------------
+  const ACTIONS = {
+    Approved: { label: () => t('Approve', 'قبول'), ask: () => t('Approve this application?', 'قبول هذا الطلب؟'), info: () => t('The shop will be able to sell on Élora and its owner will be notified.', 'سيتمكن المتجر من البيع على إيلورا وسيصل إشعار لصاحبه.'), done: () => t('Application approved.', 'تم قبول الطلب.') },
+    Rejected: { label: () => t('Reject', 'رفض'), ask: () => t('Reject this application?', 'رفض هذا الطلب؟'), info: () => t('This cannot be changed later. The owner will see your reason.', 'لا يمكن تغيير القرار لاحقًا، وسيرى صاحب المتجر السبب.'), done: () => t('Application rejected.', 'تم رفض الطلب.') },
+    Suspended: { label: () => t('Suspend store', 'إيقاف المتجر'), ask: () => t('Suspend this store?', 'إيقاف هذا المتجر؟'), info: () => t('The owner will not be able to use the store until you reactivate it.', 'لن يتمكن صاحب المتجر من استخدامه حتى تعيد تفعيله.'), done: () => t('Store suspended.', 'تم إيقاف المتجر.') },
+    Reactivated: { label: () => t('Reactivate store', 'إعادة تفعيل المتجر'), ask: () => t('Reactivate this store?', 'إعادة تفعيل هذا المتجر؟'), info: () => t('The owner will be able to use the store again.', 'سيتمكن صاحب المتجر من استخدامه مرة أخرى.'), done: () => t('Store reactivated.', 'تمت إعادة تفعيل المتجر.') }
+  };
+  function decisionPanel(p) {
+    const actions=p.accountApprovalStatus==='Pending'?[['Approved','Approve Application'],['Rejected','Reject Application']]:[];if(p.accountApprovalStatus==='Approved')actions.push(p.accountAccessStatus==='Suspended'?['Reactivated','Reactivate Store']:['Suspended','Suspend Store']);
+    const blocked = p.identityReviewRequired || p.historyNeedsReview || p.status === 'Deleted' || p.applicationStage === 'BusinessOnboarding';
+    const pending = p.accountApprovalStatus === 'Pending', recorded = decisionOf(p);
+    const panel = h('aside', { class: 'decision', 'aria-labelledby': 'decisionTitle' }, h('h3', { id: 'decisionTitle' }, icon('scales'), pending ? t('Decision', 'القرار') : t('Decision summary', 'ملخص القرار')));
+    if (!pending) panel.append(badge(p.accountApprovalStatus || p.status),
+      h('p', { class: 'label' }, t('Decision reason', 'سبب القرار')),
+      h('p', { class: 'reason' + (recorded.reason ? '' : ' quiet'), dir: 'auto' }, recorded.reason || t('No reason was recorded.', 'لم يُسجَّل سبب.')),
+      ...(recorded.date ? [h('p', { class: 'recorded' }, icon('calendar'), t('Recorded on ', 'سُجّل بتاريخ ') + recorded.date)] : []));
+    if (blocked) panel.append(h('p', { class: 'problem', role: 'status' }, p.reviewReason || t('This application cannot be reviewed in its current state.', 'لا يمكن مراجعة هذا الطلب بحالته الحالية.')));
+    if (blocked || !actions.length) return panel;
+
+    const note = h('textarea', { id: 'shopReviewNote', maxlength: String(LIMIT), rows: pending ? '5' : '3', 'aria-describedby': 'shopReviewHint shopReviewProblem', placeholder: pending ? t('Explain your decision to the shop owner…', 'اشرح القرار لصاحب المتجر…') : t('Optional note for the shop owner…', 'ملاحظة لصاحب المتجر (اختياري)…') });
+    const count = h('span', { id: 'shopReviewNoteCount' }, '0 / ' + LIMIT), problem = h('p', { class: 'problem', id: 'shopReviewProblem', role: 'alert' }), controls = h('div', { class: 'controls' });
+    note.addEventListener('input', () => { count.textContent = note.value.length + ' / ' + LIMIT; if (note.value.trim()) fault(''); });
+    function fault(message) { problem.textContent = message; note.toggleAttribute('aria-invalid', !!message); if (message) { note.setAttribute('aria-invalid', 'true'); note.focus(); } }
+    function choices(focusOn) {
+      confirming = null; note.readOnly = false;
+      controls.replaceChildren(...actions.map(([value]) => h('button', { type: 'button', name: 'reviewDecision', value, class: 'button ' + (value === 'Approved' || value === 'Reactivated' ? 'primary' : 'danger'), onclick: () => {
+        if (value === 'Rejected' && !note.value.trim()) { fault(t('Enter a rejection reason.', 'اكتب سبب الرفض.')); return; }
+        fault(''); confirm(value);
+      } }, value === 'Approved' && icon('check'), value === 'Rejected' && icon('close'), ACTIONS[value].label())));
+      if (focusOn) controls.querySelector('[value=' + focusOn + ']')?.focus();
+    }
+    function confirm(value) {
+      const action = ACTIONS[value]; note.readOnly = true; confirming = () => choices(value);
+      const yes = h('button', { type: 'button', class: 'button ' + (value === 'Approved' || value === 'Reactivated' ? 'primary' : 'danger solid'), onclick: () => commit(value, yes) }, t('Confirm', 'تأكيد'));
+      controls.replaceChildren(h('div', { class: 'confirm', role: 'group', 'aria-labelledby': 'confirmTitle', 'aria-describedby': 'confirmText' }, h('strong', { id: 'confirmTitle' }, action.ask()), h('p', { id: 'confirmText' }, action.info()),
+        h('div', { class: 'controls' }, yes, h('button', { type: 'button', class: 'button', onclick: () => choices(value) }, t('Go back', 'رجوع')))));
+      yes.focus(); controls.scrollIntoView({ block: 'nearest' });
+    }
+    async function commit(value, yes) {
+      if (busy) return;
+      busy = true; root.querySelectorAll('button').forEach(button => { button.disabled = true; }); yes.textContent = t('Saving…', 'جارٍ الحفظ…');
+      // The repository saves in one blocking request: let the browser draw "Saving…" first.
+      await new Promise(done => setTimeout(done, 30));
+      try {
+        const result = await window.EventBoxAdminProviders.decide(p.id, value, note.value.trim());
+        busy = false; confirming = null; draw(find(p.id) || p);
+        say(result.warning || ACTIONS[value].done()); root.getElementById('close').focus();
+      } catch (error) {
+        busy = false; root.querySelectorAll('button').forEach(button => { button.disabled = false; });
+        choices(); fault(error.message);
+      }
+    }
+    choices();
+    panel.append(...(pending ? [] : [h('h4', {}, t('Store access', 'حالة المتجر'))]), h('label', { class: 'label', for: 'shopReviewNote' }, pending ? t('Decision reason', 'سبب القرار') : t('Note', 'ملاحظة')), note,
+      h('p', { class: 'hint' }, h('span', { id: 'shopReviewHint' }, pending ? t('Required to reject', 'مطلوب عند الرفض') : t('Optional', 'اختياري')), count), problem, controls);
+    return panel;
+  }
+
+  // ---- Window -----------------------------------------------------------------------------------------------------
+  function say(message) { live.textContent = message; live.classList.add('is-shown'); clearTimeout(say.timer); say.timer = setTimeout(() => live.classList.remove('is-shown'), 4000); }
+  function close() { if (!busy) dialog.close(); }
+  function find(id) {
+    const matches = window.EventBoxAdminProviders.list({ includeDrafts: true }).filter(p => String(p.id) === String(id) || String(p.canonicalUserId) === String(id));
+    return matches.length === 1 ? matches[0] : null;
+  }
+  function draw(p) {
+    const files = h('div', { class: 'shop-review-documents' }), decision = decisionPanel(p);
+    const facts = [[t('Phone', 'الهاتف'), p.phone, 'ltr'], [t('Email', 'البريد الإلكتروني'), p.email, 'ltr'], [t('Experience', 'الخبرة'), experience(p.experience)], [t('Product activities', 'أنشطة المنتجات'), (p.productActivities || []).join(', ') || p.businessType]];
+    root.querySelector('.window')?.remove();
+    root.append(h('div', { class: 'window' },
+      h('header', {}, h('div', {}, h('nav', { 'aria-label': t('Breadcrumb', 'مسار التنقل') }, h('button', { type: 'button', class: 'crumb', onclick: close }, t('Shop owners', 'أصحاب المتاجر')), h('span', { 'aria-hidden': 'true' }, '/'), h('span', { 'aria-current': 'page' }, t('Application review', 'مراجعة الطلب'))), h('h1', { id: 'title' }, t('Application review', 'مراجعة الطلب'))),
+        h('button', { type: 'button', class: 'close', id: 'close', 'aria-label': t('Close', 'إغلاق'), onclick: close }, icon('close'))),
+      h('div', { class: 'body' }, summary(p), h('div', { class: 'columns' },
+        h('div', { class: 'main' },
+          section('store', t('Business information', 'معلومات المتجر'), h('dl', { class: 'rows' }, facts.map(([label, value, dir]) => h('div', {}, h('dt', {}, label), h('dd', { class: value ? null : 'quiet' }, value ? h('bdi', { dir }, value) : missing()))))),
+          section('text', t('Business description', 'وصف المتجر'), h('p', { class: 'description' + (p.description ? '' : ' quiet'), dir: 'auto' }, p.description || t('No description provided.', 'لا يوجد وصف.'))),
+          section('file', t('Documents', 'المستندات'), files), history(p)), decision)),
+      h('footer', {}, decision.querySelector('[name=reviewDecision]') && h('button', { type: 'button', class: 'button primary jump', onclick: () => { decision.scrollIntoView({ block: 'start', behavior: 'smooth' }); root.getElementById('shopReviewNote')?.focus({ preventScroll: true }); } }, t('Make a decision', 'اتخاذ القرار')), h('button', { type: 'button', class: 'button', onclick: close }, t('Close', 'إغلاق')))));
+    loadDocuments(p, files);
+  }
+  function build() {
+    dialog = h('dialog', { class: 'application-review notranslate', translate: 'no', 'aria-label': t('Application review', 'مراجعة الطلب') });
+    const host = h('div', { lang: arabic ? 'ar' : 'en', dir: arabic ? 'rtl' : 'ltr' }), css = h('link', { rel: 'stylesheet', href: '/Admin/admin.css/admin-shop-review-view.css?v=1' });
+    // Nothing is shown before its styles are here.
+    host.style.visibility = 'hidden';
+    const reveal = () => { host.style.removeProperty('visibility'); if (dialog.open) root.getElementById('close')?.focus(); };
+    css.addEventListener('load', reveal); css.addEventListener('error', reveal);
+    root = host.attachShadow({ mode: 'open' }); live = h('p', { class: 'toast', role: 'status' });
+    root.append(css, live); dialog.append(host); document.body.append(dialog);
+    // Escape first leaves the confirmation, then closes the window; it does nothing while a decision is being saved.
+    dialog.addEventListener('keydown', event => { if (event.key === 'Escape' && (busy || confirming)) { event.preventDefault(); if (!busy) confirming(); } });
+    dialog.addEventListener('cancel', event => { if (busy) event.preventDefault(); });
+    dialog.addEventListener('close', () => { confirming = null; live.classList.remove('is-shown'); document.body.classList.remove('shop-review-open'); returnFocus(); });
+    dialog.addEventListener('click', event => { if (event.target === dialog) close(); });
+  }
+  function returnFocus() {
+    // The list behind is redrawn after a decision, so its button may be a new one.
+    const target = opener?.isConnected ? opener : [...document.querySelectorAll('a[href*="admin-provider-details.html"]')].find(link => link.getAttribute('href') === opener?.getAttribute?.('href'));
+    target?.focus();
+  }
+  function open(id, source) {
+    if (!window.EventBoxAdminProviders) return;
+    const p = find(id);
+    if (!p) return;
+    opener = source || document.activeElement;
+    if (!dialog) build();
+    confirming = null; draw(p);
+    document.body.classList.add('shop-review-open');
+    if (!dialog.open) dialog.showModal();
+    root.getElementById('close').focus();
+  }
+
+  window.EloraAdminShopReview = { open };
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href]');
+    if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || link.target === '_blank') return;
+    const url = new URL(link.href, location.href);
+    if (url.origin !== location.origin || !url.pathname.endsWith('/admin-provider-details.html') || !window.EventBoxAdminProviders) return;
+    event.preventDefault(); event.stopImmediatePropagation(); open(url.searchParams.get('id'), link);
+  }, true);
 })();

@@ -7,7 +7,7 @@ document.addEventListener("DOMContentLoaded", function () {
             title: "Make Every Occasion Unforgettable",
 
             subtitle:
-                "Discover gifts, services, venues and experiences for every special moment.",
+                "Discover gifts, services and experiences for every special moment.",
 
             buttonText: "Explore Event Box",
 

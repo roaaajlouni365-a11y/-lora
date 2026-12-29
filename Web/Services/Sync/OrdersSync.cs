@@ -17,7 +17,28 @@ public static class OrderProjector
         return value;
     }
 
-    public static JsonObject Project(Order o, string? onlyShopOwnerId = null)
+    /// <summary>Gives each fulfilment its shop without the shop's own pictures: only its id and key are shown.</summary>
+    public static async Task AttachShopsAsync(EventBox.Web.Data.AppDbContext db, IReadOnlyCollection<Order> orders)
+    {
+        var fulfillments = orders.SelectMany(o => o.Fulfillments).ToList();
+        var ids = fulfillments.Select(f => f.ShopOwnerId).Distinct().ToList();
+        if (ids.Count == 0) return;
+        var shops = await db.Users.AsNoTracking().Where(u => ids.Contains(u.Id)).Select(u => new ApplicationUser
+        {
+            Id = u.Id, ProviderProfile = u.ProviderProfile == null ? null : new ProviderProfile { ProviderKey = u.ProviderProfile.ProviderKey }
+        }).ToDictionaryAsync(u => u.Id);
+        foreach (var f in fulfillments) f.ShopOwner = shops[f.ShopOwnerId];
+    }
+
+    static string Picture(OrderItem i, IReadOnlySet<int>? catalogue)
+    {
+        var image = ImageUrl(i.ImageUrl, i.Product.ImageUrl);
+        // The catalogue address always shows the product's current picture, so an older order picture stays as it was bought.
+        return catalogue?.Contains(i.ProductId) == true && image == i.Product.ImageUrl ? CatalogueMedia.Cover(i.Product.ClientId, image) : image;
+    }
+
+    /// <param name="catalogue">Ids of products customers can see now; their pictures are sent as catalogue addresses.</param>
+    public static JsonObject Project(Order o, string? onlyShopOwnerId = null, IReadOnlySet<int>? catalogue = null)
     {
         var fulfillments = o.Fulfillments.Where(f => onlyShopOwnerId == null || f.ShopOwnerId == onlyShopOwnerId).ToList();
         var shownIds = fulfillments.Select(f => f.Id).ToHashSet();
@@ -31,7 +52,7 @@ public static class OrderProjector
             {
                 ["id"] = i.Product.ClientId, ["productId"] = i.Product.ClientId, ["productSourceKey"] = "shopProducts",
                 ["name"] = i.ProductName, ["description"] = i.Product.Description ?? "", ["category"] = i.CategoryName ?? "",
-                ["sku"] = i.Sku ?? "", ["image"] = ImageUrl(i.ImageUrl, i.Product.ImageUrl), ["images"] = new JsonArray(),
+                ["sku"] = i.Sku ?? "", ["image"] = Picture(i, catalogue), ["images"] = new JsonArray(),
                 ["price"] = i.UnitPrice, ["quantity"] = i.Quantity,
                 ["options"] = JsonNode.Parse(i.OptionsJson ?? "{}"), ["customization"] = JsonNode.Parse(i.CustomizationJson ?? "{}"),
                 ["variantId"] = i.Variant?.ClientId, ["providerId"] = providerKey, ["shopOwnerId"] = owner.Id, ["providerRole"] = AppRoles.ShopOwner,
@@ -91,12 +112,18 @@ public sealed class OrdersSync : ISyncHandler
             .Include(o => o.Items).ThenInclude(i => i.Product)
             .Include(o => o.Items).ThenInclude(i => i.Variant)
             .Include(o => o.Fulfillments).ThenInclude(f => f.History)
-            .Include(o => o.Fulfillments).ThenInclude(f => f.ShopOwner).ThenInclude(u => u.ProviderProfile)
             .Include(o => o.History).AsQueryable();
         if (ctx.Is(AppRoles.Customer)) q = q.Where(o => o.CustomerId == ctx.UserId);
         else if (ctx.Is(AppRoles.ShopOwner)) q = q.Where(o => o.Fulfillments.Any(f => f.ShopOwnerId == ctx.UserId));
-        var orders = await q.OrderBy(o => o.CreatedAt).ToListAsync();
-        return Json.ToArray(orders.Select(o => OrderProjector.Project(o, ctx.Is(AppRoles.ShopOwner) ? ctx.UserId : null)));
+        var orders = SyncHelpers.ReadWithPictures(q.OrderBy(o => o.CreatedAt));
+        await OrderProjector.AttachShopsAsync(ctx.Db, orders);
+        var catalogue = ctx.Is(AppRoles.Customer) ? await ProductProjector.VisibleIdsAsync(ctx.Db, orders.SelectMany(o => o.Items).Select(i => i.ProductId)) : null;
+        return Json.ToArray(orders.Select(o =>
+        {
+            var row = OrderProjector.Project(o, ctx.Is(AppRoles.ShopOwner) ? ctx.UserId : null, catalogue);
+            if (ctx.IsAdmin) AdminMedia.Order(row);
+            return row;
+        }));
     }
 
     public Task ApplyAsync(SyncContext ctx, string key, JsonArray incoming) => Task.CompletedTask;

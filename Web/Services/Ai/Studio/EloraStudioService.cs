@@ -262,8 +262,8 @@ public sealed class EloraStudioService(AppDbContext db, BudgetPlannerService bud
         var relationship = GiftRecommendationService.Relationships.FirstOrDefault(r => r != "Other" && r.Equals(recipient.Relationship?.Trim(), StringComparison.OrdinalIgnoreCase));
         var prefs = GiftRecommendationService.Validate(new GiftPreferencesInput {
             Occasion = occasion, Budget = amount, Relationship = relationship ?? "Other", RelationshipOther = "Recipient",
-            Interests = interests.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).Take(8).ToList(),
-            Exclusions = avoid.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).Take(12).ToList(), Language = language
+            Interests = interests.Split([',', '،'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).Take(8).ToList(),
+            Exclusions = avoid.Split([',', '،'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).Take(12).ToList(), Language = language
         });
         return await gifts.RecommendAsync((await db.Users.FirstAsync(u => u.Id == user, ct)), prefs, ct, previous);
     }

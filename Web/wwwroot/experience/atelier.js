@@ -45,9 +45,9 @@ export function createAtelier(scene,walnut,marble,smooth,flutedWood){
   `);
  };
  const table=group(root);table.scale.z=.78;
- const base=turned(table,flutedWood,[[0,-1.4],[2.52,-1.4],[2.52,-.14],[0,-.14]],{seg:768,flute:.006,lobes:96});
+ const base=turned(table,flutedWood,[[0,-1.4],[2.52,-1.4],[2.52,-.14],[0,-.14]],{seg:768});
  const grain=base.geometry.attributes.uv;
- for(let i=0;i<grain.count;i++)grain.setX(i,grain.getX(i)*5);
+ for(let i=0;i<grain.count;i++)grain.setX(i,grain.getX(i)*10);
  drum(table,m.brass,0,-.155,0,2.66,.045,128);
  drum(table,m.brass,0,-1.4,0,2.54,.075,128);
  // Planar UVs across the marble slab prevent radial streaks.

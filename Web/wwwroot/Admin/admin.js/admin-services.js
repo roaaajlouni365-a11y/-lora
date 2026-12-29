@@ -778,8 +778,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
                     const matchesStatus =
 
-                        selectedStatus ===
-                        "All"
+                        // "All" leaves archived services out; the Archived choice lists them.
+                        (selectedStatus === "All" && service.status !== "Archived")
 
                         ||
 
@@ -934,7 +934,7 @@ document.addEventListener("DOMContentLoaded", function () {
         document.getElementById(
             "totalServices"
         ).textContent =
-            services.length;
+            services.filter(service => service.status !== "Archived").length;
 
 
         document.getElementById(

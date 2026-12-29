@@ -7,24 +7,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ELORA | The Boutique Experience</title>
-<script>/* Before first paint: inside the homepage hero, only the parent page scrolls. */if(window.frameElement&&window.frameElement.closest("#boutique-hero"))document.documentElement.classList.add("home-tour");</script>
+<script>/* Before first paint: inside the homepage hero, only the parent page scrolls. */if(window.frameElement&&window.frameElement.closest("#boutique-hero"))document.documentElement.classList.add("home-tour");
+/* Follow the site's light or dark choice, also when it changes on the page around the tour. */
+(function(){function theme(){var saved;try{saved=localStorage.getItem("eb-theme")||localStorage.getItem("eb.ui.shopTheme")}catch(e){}document.documentElement.classList.toggle("eb-dark",saved==="dark")}theme();window.addEventListener("storage",theme);if(window.frameElement)window.parent.addEventListener("elora:theme-changed",theme)})();</script>
 <link rel="stylesheet" href="/Share/fonts/elora-fonts.css">
 <link rel="stylesheet" href="/experience/boutique.css" asp-append-version="true">
 </head>
 <body class="notranslate" translate="no">
 <main id="journey" aria-label="ELORA boutique experience">
   <div class="stage" data-chapter="0">
-    <picture class="loading" id="loading" aria-hidden="true"><source media="(max-aspect-ratio: 1/1)" srcset="/experience/facade-tall.jpg?v=3"><img src="/experience/facade-wide.jpg?v=3" alt="" fetchpriority="high"></picture>
+    <picture class="loading" id="loading" aria-hidden="true"><source media="(max-aspect-ratio: 1/1)" srcset="/experience/facade-tall.jpg?v=4"><img src="/experience/facade-wide.jpg?v=4" alt="" fetchpriority="high"></picture>
 <div id="scene" aria-hidden="true"></div>
     <div class="fallback" aria-hidden="true"></div>
     <div class="shade" aria-hidden="true"></div>
     <header class="chrome">
       <a class="wordmark" href="/Customer/customer-home" aria-label="ELORA home"><span class="bow">∞</span> ELORA</a>
-      <a class="skip" href="/Customer/customer-home" data-exit><span data-say="Skip Experience">Skip Experience</span> <span aria-hidden="true">↓</span></a>
+      <a class="skip" href="/Customer/customer-home" data-exit><span data-say="Skip intro">Skip intro</span></a>
     </header>
     <section class="copy" aria-live="polite">
       <p class="eyebrow" id="chapter">01 / THE BOUTIQUE</p>
-      <h1 id="headline">Welcome to ELORA</h1>
+      <h1 id="headline">Welcome to Élora</h1>
       <a class="explore" href="/Customer/customer-home" data-exit hidden><span data-say="Explore ELORA">Explore ELORA</span> <span aria-hidden="true">↓</span></a>
     </section>
     <footer class="controls">

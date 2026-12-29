@@ -1,7 +1,7 @@
 @{
     var serviceCatalogue = ViewData["CatalogueMode"] as string == "services";
     var requestedCategory = Context.Request.Query["category"].ToString();
-    var initialServiceCategory = new[] { "Events", "Photography", "Venues", "Activities" }.Contains(requestedCategory) ? requestedCategory : "All";
+    var initialServiceCategory = new[] { "Events", "Photography", "Activities" }.Contains(requestedCategory) ? requestedCategory : "All";
 }
 
 <!DOCTYPE html>
@@ -14,6 +14,7 @@
 <meta name="elora-page-path" content="@ViewData["EloraLegacyPageUrl"]">
 <script src="/Share/elora-show-more.js?v=1&amp;mvc=1"></script>
 <script src="/Share/elora-theme.js?v=midnight-2&amp;mvc=1"></script>
+<script src="/Share/elora-number-fields.js?v=1"></script>
 <script src="../../js/eventbox-server-bridge.js?v=service-catalogue-2&amp;mvc=1"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -30,7 +31,7 @@
 <link rel="stylesheet" href="../../Share/eventbox-brand.css?v=navcompact-20261202">
     <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" media="print" data-async-stylesheet>
-<link rel="stylesheet" href="../customer.css/customer-flower-catalogue.css?v=all-categories-20261202"><link rel="stylesheet" href="../customer.css/customer-category-shop.css?v=nav-unified-20261202"><link rel="stylesheet" href="../customer.css/customer-catalogue-compact.css?v=compact-1"><link rel="stylesheet" href="../customer.css/customer-navbar-unified.css?v=floating-1"><link rel="stylesheet" href="/Customer/customer.css/customer-home-colors.css?v=ivory-1">
+<link rel="stylesheet" href="../customer.css/customer-flower-catalogue.css?v=all-categories-20261202"><link rel="stylesheet" href="../customer.css/customer-category-shop.css?v=nav-unified-20261202"><link rel="stylesheet" href="../customer.css/customer-catalogue-compact.css?v=compact-1"><link rel="stylesheet" href="../customer.css/customer-navbar-unified.css?v=boutique-3"><link rel="stylesheet" href="/Customer/customer.css/customer-home-colors.css?v=ivory-1">
 <link rel="stylesheet" href="/Customer/customer.css/customer-commerce.css?v=marketplace-6">
 <link rel="stylesheet" href="/Customer/customer.css/customer-marketplace.css?v=marketplace-6">
 <link rel="stylesheet" href="../customer.css/customer-marketplace-topbar.css?v=occasion-11"><link rel="stylesheet" href="/Customer/customer.css/customer-glass-surfaces.css?v=solid-home-2">
@@ -42,11 +43,11 @@
 }
 <link rel="stylesheet" href="/Share/elora-product-gallery.css?v=1">
 <script defer src="/Share/elora-product-gallery.js?v=1&amp;mvc=1"></script>
-<link rel="stylesheet" href="/Customer/customer.css/shop-cohesion.css?v=1">
+<link rel="stylesheet" href="/Customer/customer.css/shop-cohesion.css?v=2">
 
 <link rel="stylesheet" href="/Share/fonts/elora-fonts.css?v=1">
 <link rel="stylesheet" href="/Share/elora-typography.css?v=6">
-<link rel="stylesheet" href="/Customer/customer.css/customer-palette.css?v=7">
+<link rel="stylesheet" href="/Customer/customer.css/customer-palette.css?v=8">
 <link rel="stylesheet" href="/Customer/customer.css/customer-ui.css?v=8">
 </head>
 
@@ -65,7 +66,6 @@
 {
 <button type="button" data-shop-category="Events" aria-pressed="@(initialServiceCategory == "Events" ? "true" : "false")"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i><span>Events</span></button>
 <button type="button" data-shop-category="Photography" aria-pressed="@(initialServiceCategory == "Photography" ? "true" : "false")"><i class="fa-solid fa-camera" aria-hidden="true"></i><span>Photography</span></button>
-<button type="button" data-shop-category="Venues" aria-pressed="@(initialServiceCategory == "Venues" ? "true" : "false")"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>Venues</span></button>
 <button type="button" data-shop-category="Activities" aria-pressed="@(initialServiceCategory == "Activities" ? "true" : "false")"><i class="fa-solid fa-star" aria-hidden="true"></i><span>Activities</span></button>
 }
 else
@@ -152,13 +152,13 @@ else
 
 
 <script src="../../js/eventbox-core.js?v=marketplace-guest-6-ux1-p1-pend1&amp;mvc=1"></script>
-<script src="../../js/eventbox-marketplace.js?v=chocolate-1-photo1-act2&amp;mvc=1"></script>
+<script src="../../js/eventbox-marketplace.js?v=chocolate-1-photo1-act2-nv1&amp;mvc=1"></script>
 <script src="../../js/eventbox-transactions.js?v=marketplace-guest-6-ux1&amp;mvc=1"></script>
 <script src="/Customer/customer.js/customer-commerce.js?v=chocolate-1&amp;mvc=1"></script>
 <script src="../../Share/eventbox-categories.js?v=chocolate-3&amp;mvc=1"></script>
 <script src="../customer.js/customer-categories.js?v=elora-1&amp;mvc=1"></script>
-<script src="../customer.js/customer-category-shop.js?v=service-catalogue-2-audit-1-ux1-occasions8-photo1-act2&amp;mvc=1"></script>
+<script src="../customer.js/customer-category-shop.js?v=service-catalogue-2-audit-1-ux1-occasions8-photo1-act2-nv2&amp;mvc=1"></script>
 <script src="/Customer/customer.js/customer-ui.js?v=2-photo1-act2"></script>
-<script src="../../js/eventbox-brand.js?v=ar-labels-3-ai7&amp;mvc=1"></script>
+<script src="../../js/eventbox-brand.js?v=ar-labels-3-ai7-nv1&amp;mvc=1"></script>
 </body>
 </html>

@@ -5,15 +5,19 @@ export function furnish(scene,kit,p,walnut,marble,back,glow){
  const {group,turned,add,drum,tube,shadow,m,random,rounded,V3}=kit;
  const rng=random(513),brass=m.brass.clone();
  brass.color.set(0xc69b61);brass.roughness=.31;brass.metalness=.76;
- const walnutBody=walnut.clone();walnutBody.color.set(0xf5d1b0);walnutBody.roughness=.54;
- walnutBody.onBeforeCompile=shader=>{
+ // All three tables: separate rounded walnut slats with a dark gap between them. Lines finer than a pixel fade to
+ // their average, so the slats stay even from the door to close by.
+ const SLATS=64,slatted=walnut.clone();slatted.color.set(0xffffff);slatted.roughness=.5;
+ slatted.onBeforeCompile=shader=>{
   shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`
-    vec2 grainUV=vMapUv;
-    float flute=cos(grainUV.x*120.63716);
-    float fibre=texture2D(map,grainUV).r;
-    float ridge=smoothstep(-.82,.78,flute);
-    diffuseColor.rgb=mix(vec3(.095,.03,.016),vec3(.44,.177,.068),.12+.52*ridge+.36*fibre);
-    totalEmissiveRadiance+=diffuseColor.rgb*(.08+.27*ridge);
+    float along=vMapUv.x*${(SLATS/5).toFixed(4)},fine=smoothstep(.22,.6,fwidth(along)),number=floor(along);
+    float across=abs(fract(along)-.5)*2.,soft=fwidth(along)*2.;
+    float gap=mix(smoothstep(.8-soft,.86+soft,across),.17,fine);
+    float round_=mix(1.-.42*across*across,.86,fine);
+    float tone=mix(fract(sin(number*12.9898)*43758.5453),.5,fine);
+    float grain=texture2D(map,vec2(vMapUv.x*2.+number*.37,vMapUv.y*.55+number*.19)).r;
+    diffuseColor.rgb=mix(vec3(.105,.043,.024),vec3(.265,.122,.066),clamp(.12+.95*grain+.3*(tone-.5),0.,1.))*round_*(1.-.86*gap);
+    totalEmissiveRadiance+=diffuseColor.rgb*.16;
   `);
  };
  const stone=marble.clone();stone.color.set(0xfff6ef);stone.roughness=.32;
@@ -48,9 +52,10 @@ export function furnish(scene,kit,p,walnut,marble,back,glow){
  }
  function island(z,scale,rear=false){
   const base=group(scene,0,.01,z);base.scale.setScalar(scale);
-  const body=turned(base,walnutBody,[[0,.046],[1.258,.046],[1.258,1.222],[0,1.222]],{seg:768,flute:.012,lobes:96,bevel:.009});
+  const body=turned(base,slatted,[[0,.046],[1.258,.046],[1.258,1.222],[0,1.222]],{seg:768,bevel:.009});
   const {uv,position}=body.geometry.attributes;
-  for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*5,position.getY(i)*.82);
+  // Both counters share this geometry, so its UVs are scaled once.
+  if(!rear)for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*5,position.getY(i)*.82);
   body.receiveShadow=true;
   for(const h of [0,1.158])drum(base,brass,0,h,0,1.283,.094,144);
   const top=turned(base,stone,[[0,1.248],[1.345,1.248],[1.38,1.27],[1.38,1.344],[1.366,1.359],[0,1.359]],{seg:144,bevel:.008});
@@ -159,7 +164,7 @@ export function furnish(scene,kit,p,walnut,marble,back,glow){
    dummy.scale.setScalar(.19+.19*rng());dummy.updateMatrix();leaves.setMatrixAt(i*16+j,dummy.matrix);
   }
  }
- return walnutBody;
+ return slatted;
 }
 
 // A low-resolution reflected view keeps the floor tied to the actual merchandise.

@@ -286,7 +286,7 @@ document.addEventListener(
             currentPlanDescription.textContent =
                 subscription.status ===
                 "Cancelled"
-                    ? "Your subscription will remain active until the end of the current term."
+                    ? "Your membership was cancelled. You can subscribe again at any time."
                     : subscription.status === "Pending" ? "Your payment has not been completed yet. Subscribe again to finish paying by card." : "Your Élora Plus membership is active.";
 
 

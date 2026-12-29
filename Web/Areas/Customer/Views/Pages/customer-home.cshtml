@@ -11,6 +11,7 @@
 <meta name="elora-page-path" content="@ViewData["EloraLegacyPageUrl"]">
 <script src="/Share/elora-show-more.js?v=1&amp;mvc=1"></script>
 <script src="/Share/elora-theme.js?v=midnight-2&amp;mvc=1"></script>
+<script src="/Share/elora-number-fields.js?v=1"></script>
 <script src="../../js/eventbox-server-bridge.js?v=login-session-7&amp;mvc=1"></script>
 
     <meta charset="UTF-8">
@@ -47,21 +48,21 @@
     <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@@125,500&family=EB+Garamond&family=Instrument+Serif&display=swap" media="print" data-async-stylesheet>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" media="print" data-async-stylesheet>
-<link rel="stylesheet" href="../customer.css/customer-navbar-unified.css?v=floating-1">
+<link rel="stylesheet" href="../customer.css/customer-navbar-unified.css?v=boutique-3">
 <link rel="stylesheet" href="/Customer/customer.css/customer-commerce.css?v=marketplace-6">
 <link rel="stylesheet" href="/Customer/customer.css/customer-glass-surfaces.css?v=solid-home-2">
 <link rel="stylesheet" href="/Customer/customer.css/customer-owner-colors.css?v=ivory-1">
 <link rel="stylesheet" href="/Share/elora-dark-theme.css?v=midnight-7">
 <link rel="stylesheet" href="/Customer/customer.css/customer-home-nav-scroll.css?v=icon-contrast-2">
-<link rel="stylesheet" href="/experience/home-hero.css?v=6">
+<link rel="stylesheet" href="/experience/home-hero.css?v=7">
 
 <link rel="stylesheet" href="/Share/fonts/elora-fonts.css?v=1">
 <link rel="stylesheet" href="/Share/elora-typography.css?v=6">
-<link rel="stylesheet" href="/Customer/customer.css/customer-palette.css?v=7">
+<link rel="stylesheet" href="/Customer/customer.css/customer-palette.css?v=8">
 <link rel="stylesheet" href="/Customer/customer.css/customer-ui.css?v=8">
 <link rel="stylesheet" href="/Customer/customer.css/home-champagne.css" asp-append-version="true">
 <link href="https://fonts.googleapis.com/css2?family=Antic+Didone&family=Waterfall&display=swap" rel="stylesheet" media="print" data-async-stylesheet>
-<link rel="stylesheet" href="/Customer/customer.css/home-sections.css?v=3" asp-append-version="true">
+<link rel="stylesheet" href="/Customer/customer.css/home-sections.css?v=5" asp-append-version="true">
 <link rel="stylesheet" href="/Customer/customer.css/gift-finder.css?v=3">
 </head>
 
@@ -87,22 +88,22 @@
                 </header>
                 <div class="eh-circles" data-reveal>
                     <a class="eh-circle" href="/Customer/customer-services?category=Activities">
-                        <span class="eh-ring"><img id="ehActivityPhoto" src="/Share/hero/garden-celebration.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></span>
+                        <span class="eh-ring"><img src="/Share/home/circle-activities-garden.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></span>
                         <h3 data-ar="الأنشطة والتجارب">Activities &amp; Experiences</h3>
                         <p data-ar="ورش وأنشطة تجمعكم مع من تحبون.">Workshops and activities to enjoy together.</p>
                     </a>
                     <a class="eh-circle" href="/Customer/customer-ready-packages">
-                        <span class="eh-ring"><img src="/Share/home/circle-gift-styling.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></span>
+                        <span class="eh-ring"><img src="/Share/home/circle-gifts-natural.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></span>
                         <h3 data-ar="تنسيق الهدايا">Gift Styling</h3>
                         <p data-ar="اختاروا القطع ونسّقوا هديتكم الخاصة.">Choose the pieces and compose your own gift.</p>
                     </a>
                     <a class="eh-circle" href="/Customer/customer-coordinators">
-                        <span class="eh-ring"><img src="/Share/home/circle-coordinators.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></span>
+                        <span class="eh-ring"><img src="/Share/home/circle-coordinator-hall.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></span>
                         <h3 data-ar="منسقو الخدمات">Service Coordinators</h3>
                         <p data-ar="منسقون يخططون لمناسبتكم معكم.">People who plan your celebration with you.</p>
                     </a>
                     <a class="eh-circle" href="/Customer/customer-coordinators?type=Photographer">
-                        <span class="eh-ring"><img src="/Share/home/circle-photographers.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></span>
+                        <span class="eh-ring"><img src="/Share/home/circle-photographer-event.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></span>
                         <h3 data-ar="المصورون">Photographers</h3>
                         <p data-ar="صور تحفظ اللحظة بعد انتهائها.">Photographs that keep the moment.</p>
                     </a>
@@ -133,7 +134,7 @@
                 </header>
                 <div class="eh-tiles" data-reveal>
                     <a class="eh-tile" href="/Customer/customer-categories?from=home-inspiration&amp;occasion=Birthday">
-                        <img src="/Share/home/occasion-birthday.webp" alt="" width="600" height="880" loading="lazy" decoding="async">
+                        <img src="/Share/home/occasion-birthday-ribbons.webp" alt="" width="736" height="1104" loading="lazy" decoding="async">
                         <span class="eh-tile-name"><span data-ar="أعياد الميلاد">Birthdays</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
                     </a>
                     <a class="eh-tile" href="/Customer/customer-categories?from=home-inspiration&amp;occasion=Anniversary">
@@ -141,19 +142,19 @@
                         <span class="eh-tile-name"><span data-ar="ذكرى الزواج">Anniversaries</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
                     </a>
                     <a class="eh-tile" href="/Customer/customer-categories?from=home-inspiration&amp;occasion=Graduation">
-                        <img src="/Share/home/occasion-graduation.jpg" alt="" width="600" height="880" loading="lazy" decoding="async">
+                        <img src="/Share/home/occasion-graduation-table.webp" alt="" width="735" height="919" loading="lazy" decoding="async">
                         <span class="eh-tile-name"><span data-ar="التخرج">Graduations</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
                     </a>
                     <a class="eh-tile" href="/Customer/customer-categories?from=home-inspiration&amp;occasion=Wedding">
-                        <img src="/Share/home/occasion-wedding.jpg" alt="" width="600" height="880" loading="lazy" decoding="async">
+                        <img src="/Share/home/occasion-wedding-arch.webp" alt="" width="736" height="1312" loading="lazy" decoding="async">
                         <span class="eh-tile-name"><span data-ar="الأعراس">Weddings</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
                     </a>
                     <a class="eh-tile" href="/Customer/customer-categories?from=home-inspiration&amp;occasion=Valentine%27s%20Day">
-                        <img src="/Share/home/occasion-valentine.webp" alt="" width="600" height="880" loading="lazy" decoding="async">
+                        <img src="/Share/home/occasion-valentine-cake.webp" alt="" width="1080" height="1431" loading="lazy" decoding="async">
                         <span class="eh-tile-name"><span data-ar="عيد الحب">Valentine's Day</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
                     </a>
                     <a class="eh-tile" href="/Customer/customer-categories?from=home-inspiration&amp;occasion=Congratulations">
-                        <img src="/Share/home/occasion-congratulations.webp" alt="" width="600" height="880" loading="lazy" decoding="async">
+                        <img src="/Share/home/occasion-congratulations-graduate.webp" alt="" width="736" height="981" loading="lazy" decoding="async">
                         <span class="eh-tile-name"><span data-ar="التهاني">Congratulations</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
                     </a>
                     <a class="eh-tile" href="/Customer/customer-categories?from=home-inspiration&amp;occasion=Other">
@@ -209,9 +210,7 @@
 
             <section class="eh-feedback" aria-labelledby="ehFeedbackTitle">
                 <header class="eh-head" data-reveal>
-                    <p class="eh-label" data-ar="مجتمعنا">Our Community</p>
                     <h2 id="ehFeedbackTitle" data-ar="كلمات تعني لنا الكثير">Words That Mean Everything</h2>
-                    <p class="eh-lead" data-ar="اكتشفوا ما أحبه عملاؤنا في تجربتهم مع إيلورا.">Discover what our customers love about their ÉLORA experience.</p>
                 </header>
                 <div class="eh-masonry" id="ehReviews" data-reveal></div>
                 <p class="eh-empty" id="ehReviewsEmpty" hidden data-ar="لا توجد تقييمات منشورة بعد. ستظهر هنا كلمات عملائنا بعد نشرها.">No published reviews yet. Our customers' words will appear here once they are shared.</p>
@@ -273,14 +272,14 @@
 
 <script src="../../js/eventbox-core.js?v=ai-phase4-2-ux1-p1-pend1&amp;mvc=1"></script>
 <script src="/Share/eventbox-categories.js?v=chocolate-3&amp;mvc=1"></script>
-<script src="../../js/eventbox-marketplace.js?v=chocolate-1&amp;mvc=1"></script>
+<script src="../../js/eventbox-marketplace.js?v=chocolate-1-nv1&amp;mvc=1"></script>
 <script src="../../js/eventbox-transactions.js?v=marketplace-guest-6-ux1&amp;mvc=1"></script>
 <script src="/Customer/customer.js/customer-commerce.js?v=chocolate-1&amp;mvc=1"></script>
 <script src="../customer.js/customer-home.js?v=ready-packages-20261110-b2&amp;mvc=1"></script>
 <script src="/Customer/customer.js/customer-ui.js?v=2"></script>
-<script src="../../js/eventbox-brand.js?v=ar-labels-3-ai7&amp;mvc=1"></script>
+<script src="../../js/eventbox-brand.js?v=ar-labels-3-ai7-nv1&amp;mvc=1"></script>
 
-<script src="/Customer/customer.js/home-sections.js?v=ux2" asp-append-version="true"></script>
+<script src="/Customer/customer.js/home-sections.js?v=ux3" asp-append-version="true"></script>
 <script src="/Customer/customer.js/gift-finder.js?v=1-ux2&amp;mvc=1"></script>
 </body>
 

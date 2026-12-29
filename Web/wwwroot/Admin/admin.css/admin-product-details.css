@@ -6,20 +6,20 @@
 
 :root {
     --primary: #700B12;
-    --pink: #DEBAB6;
-    --light-pink: #F2DFDB;
+    --pink: #EADFCE;
+    --light-pink: #F4EBDF;
     --cream: #fff9f1;
     --white: #ffffff;
 
-    --text: #4B0000;
-    --muted: #6B6260;
-    --border: #E5D5CE;
+    --text: #2F2119;
+    --muted: #6D5A4C;
+    --border: #E4D6C3;
 
     --success: #527A45;
     --warning: #B68A45;
     --danger: #A62C35;
 
-    --background: #F6E9E5;
+    --background: #FBF6EE;
 }
 
 body {
@@ -44,7 +44,7 @@ body {
     display: flex;
     flex-direction: column;
 
-    background: #A65B60;
+    background: #700B12;
 
     z-index: 100;
 }
@@ -83,7 +83,7 @@ body {
 
     border-radius: 10px;
 
-    color:#6B6260;
+    color:#6D5A4C;
 
     text-decoration: none;
 
@@ -93,7 +93,7 @@ body {
 .sidebar-menu a:hover,
 .sidebar-menu a.active {
     background: var(--pink);
-    color: #A65B60;
+    color: #700B12;
 }
 
 .sidebar-menu i {
@@ -172,7 +172,7 @@ body {
     border-radius: 10px;
 
     background: var(--white);
-    color: #A65B60;
+    color: #700B12;
 
     text-decoration: none;
 }
@@ -194,7 +194,7 @@ body {
     border-radius: 50%;
 
     background: var(--light-pink);
-    color: #A65B60;
+    color: #700B12;
 }
 
 .header-admin h4 {
@@ -220,7 +220,7 @@ body {
     border-radius: 10px;
 
     background: var(--white);
-    color: #A65B60;
+    color: #700B12;
 
     text-decoration: none;
 }
@@ -372,7 +372,7 @@ body {
 
 .category-badge {
     background: var(--light-pink);
-    color: #A65B60;
+    color: #700B12;
 }
 
 .product-heading h2 {
@@ -403,7 +403,7 @@ body {
 
 .edit-btn {
     border: none;
-    background: #A65B60;
+    background: #700B12;
     color: var(--white);
 }
 
@@ -432,7 +432,7 @@ body {
 }
 
 .price-area strong {
-    color: #A65B60;
+    color: #700B12;
     font-size: 28px;
 }
 
@@ -521,7 +521,7 @@ body {
     border-radius: 11px;
 
     background: var(--light-pink);
-    color: #A65B60;
+    color: #700B12;
 }
 
 .stat-card p {
@@ -581,7 +581,7 @@ body {
 }
 
 .card-header a {
-    color: #A65B60;
+    color: #700B12;
 
     font-size: 10px;
     font-weight: bold;
@@ -737,7 +737,7 @@ td {
 }
 
 .table-link {
-    color: #A65B60;
+    color: #700B12;
 
     text-decoration: none;
 
@@ -755,7 +755,7 @@ td {
     border: 1px solid var(--border);
     border-radius: 8px;
 
-    color: #A65B60;
+    color: #700B12;
 
     text-decoration: none;
 }
@@ -812,7 +812,7 @@ td {
 
     border-radius: 8px;
 
-    background: #A65B60;
+    background: #700B12;
     color: var(--white);
 
     text-decoration: none;
@@ -936,7 +936,7 @@ td {
     border: none;
     border-radius: 9px;
 
-    background: #A65B60;
+    background: #700B12;
     color: var(--white);
 
     cursor: pointer;
@@ -994,7 +994,7 @@ td {
     border: 1px solid var(--border);
 
     background: var(--white);
-    color: #A65B60;
+    color: #700B12;
 }
 
 .confirm-delete-btn {
@@ -1115,63 +1115,63 @@ td {
 /* Product Details: reference layout in the approved teal / blue-grey palette */
 html body{background:#fff!important}
 html body main.main-content.pr-main{margin-left:0!important;width:100%!important;max-width:none!important;padding:20px 30px 28px!important;background:#fff!important;box-sizing:border-box}
-.pr-header{display:flex!important;align-items:center;margin:0 0 20px!important;padding:0 0 18px!important;min-height:0!important;border-bottom:1px solid #E5D5CE}
+.pr-header{display:flex!important;align-items:center;margin:0 0 20px!important;padding:0 0 18px!important;min-height:0!important;border-bottom:1px solid #E4D6C3}
 .pr-header .header-left{display:flex;align-items:center;gap:18px}
 .pr-header .back-btn,.pr-header .header-admin{display:none!important}
-.pr-title-icon{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#F2DFDB;color:#700B12;font-size:24px}
-.pr-header h1{margin:0!important;font:700 30px "Playfair Display",Georgia,serif!important;color:#4B0000!important}
-html body .pr-header h1+p.pr-sub{display:block!important;margin:2px 0 0;color:#6B6260;font-size:16px}
-.pr-hero{display:grid!important;grid-template-columns:420px minmax(0,1fr)!important;gap:34px!important;margin:0!important;padding:0 0 22px!important;background:transparent!important;border:0!important;border-bottom:1px solid #E5D5CE!important;border-radius:0!important;box-shadow:none!important}
+.pr-title-icon{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#F4EBDF;color:#700B12;font-size:24px}
+.pr-header h1{margin:0!important;font:700 30px "Playfair Display",Georgia,serif!important;color:#2F2119!important}
+html body .pr-header h1+p.pr-sub{display:block!important;margin:2px 0 0;color:#6D5A4C;font-size:16px}
+.pr-hero{display:grid!important;grid-template-columns:420px minmax(0,1fr)!important;gap:34px!important;margin:0!important;padding:0 0 22px!important;background:transparent!important;border:0!important;border-bottom:1px solid #E4D6C3!important;border-radius:0!important;box-shadow:none!important}
 .pr-hero .product-image-area{padding:0!important;background:transparent!important}
-.pr-hero .product-image-box{position:relative;height:320px!important;border-radius:16px!important;overflow:hidden;background:#F2DFDB!important}
+.pr-hero .product-image-box{position:relative;height:320px!important;border-radius:16px!important;overflow:hidden;background:#F4EBDF!important}
 .pr-hero .product-image-box img{width:100%!important;height:100%!important;object-fit:cover}
-.pr-hero .product-heading{display:flex!important;justify-content:space-between;align-items:flex-start;gap:18px;padding-bottom:18px;border-bottom:1px solid #E5D5CE}
+.pr-hero .product-heading{display:flex!important;justify-content:space-between;align-items:flex-start;gap:18px;padding-bottom:18px;border-bottom:1px solid #E4D6C3}
 .pr-hero .badge-row{display:flex;gap:10px;margin-bottom:10px}
 .pr-hero .status-badge,.pr-hero .category-badge{padding:6px 16px!important;border-radius:999px!important;font-size:15px!important;font-weight:600}
-.pr-hero .category-badge{background:#F2DFDB!important;color:#4B0000!important}
-.pr-hero h2#productName{margin:0 0 4px!important;font:700 34px "DM Sans",Arial,sans-serif!important;color:#4B0000!important}
-.pr-hero #productId{margin:0;color:#6B6260;font-size:15px;word-break:break-all}
+.pr-hero .category-badge{background:#F4EBDF!important;color:#2F2119!important}
+.pr-hero h2#productName{margin:0 0 4px!important;font:700 34px "DM Sans",Arial,sans-serif!important;color:#2F2119!important}
+.pr-hero #productId{margin:0;color:#6D5A4C;font-size:15px;word-break:break-all}
 .pr-hero .main-actions{display:flex;gap:12px}
 .pr-hero .edit-btn,.pr-hero .delete-btn{display:inline-flex!important;align-items:center;gap:10px;width:auto!important;height:50px;padding:0 24px!important;border-radius:12px!important;font-weight:600;font-size:16px;cursor:pointer}
 .pr-hero .edit-btn{background:#700B12!important;border:1px solid #700B12!important;color:#fff!important}
 .pr-hero .delete-btn{background:#FBEDED!important;border:1px solid #F0CFCF!important;color:#A62C35!important}
 .pr-hero .price-area{margin:20px 0 14px!important;padding:0!important;background:transparent!important;border:0!important}
-.pr-hero .price-area span{display:block;color:#6B6260;font-size:16px;margin-bottom:6px}
+.pr-hero .price-area span{display:block;color:#6D5A4C;font-size:16px;margin-bottom:6px}
 .pr-hero .price-area strong{font:700 38px "DM Sans",Arial,sans-serif!important;color:#700B12!important}
 .pr-quick{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:12px!important}
-.pr-quick .quick-info{padding:12px 14px!important;border-radius:12px!important;background:#F6E9E5!important;border:0!important}
-.pr-quick span{display:block;font-size:13px;color:#6B6260}
-.pr-quick strong{font-size:15px;color:#4B0000;word-break:break-word}
-.pr-split{display:grid!important;grid-template-columns:1fr 1fr!important;gap:0!important;margin:0!important;padding:18px 0;border-bottom:1px solid #E5D5CE}
+.pr-quick .quick-info{padding:12px 14px!important;border-radius:12px!important;background:#FBF6EE!important;border:0!important}
+.pr-quick span{display:block;font-size:13px;color:#6D5A4C}
+.pr-quick strong{font-size:15px;color:#2F2119;word-break:break-word}
+.pr-split{display:grid!important;grid-template-columns:1fr 1fr!important;gap:0!important;margin:0!important;padding:18px 0;border-bottom:1px solid #E4D6C3}
 .pr-split>.pr-block{margin:0!important;padding:6px 28px 6px 8px!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
-.pr-split>.pr-block+.pr-block{padding:6px 8px 6px 28px!important;border-left:1px solid #E5D5CE!important}
-.pr-block-title{display:flex!important;align-items:flex-start;gap:16px;margin:0 0 12px!important;font:700 23px "Playfair Display",Georgia,serif!important;color:#4B0000!important}
-.pr-block-title>i{display:grid;place-items:center;flex:0 0 46px;width:46px;height:46px;border-radius:12px;background:#F2DFDB;color:#700B12;font-size:19px}
+.pr-split>.pr-block+.pr-block{padding:6px 8px 6px 28px!important;border-left:1px solid #E4D6C3!important}
+.pr-block-title{display:flex!important;align-items:flex-start;gap:16px;margin:0 0 12px!important;font:700 23px "Playfair Display",Georgia,serif!important;color:#2F2119!important}
+.pr-block-title>i{display:grid;place-items:center;flex:0 0 46px;width:46px;height:46px;border-radius:12px;background:#F4EBDF;color:#700B12;font-size:19px}
 .pr-block-title>span{display:flex;flex-direction:column}
-.pr-block-title small{font:400 14px "DM Sans",Arial,sans-serif;color:#6B6260;margin-top:4px}
-.pr-block .detail-row{display:flex!important;justify-content:space-between;gap:14px;padding:11px 12px!important;border-bottom:1px solid #F6E9E5!important}
+.pr-block-title small{font:400 14px "DM Sans",Arial,sans-serif;color:#6D5A4C;margin-top:4px}
+.pr-block .detail-row{display:flex!important;justify-content:space-between;gap:14px;padding:11px 12px!important;border-bottom:1px solid #FBF6EE!important}
 .pr-block .detail-row:last-child{border-bottom:0!important}
-.pr-block .detail-row span{color:#6B6260;font-size:16px}
-.pr-block .detail-row strong{color:#4B0000;font-size:16px;text-align:right;word-break:break-all}
+.pr-block .detail-row span{color:#6D5A4C;font-size:16px}
+.pr-block .detail-row strong{color:#2F2119;font-size:16px;text-align:right;word-break:break-all}
 .pr-inventory{display:block!important;padding:0!important;text-align:left!important;background:transparent!important}
 .pr-stock-banner{display:flex;align-items:center;gap:18px;margin-bottom:16px;padding:16px 20px;border-radius:14px;background:#E4F1EA;color:#3E5E34}
 .pr-stock-banner:has(.inventory-icon.out){background:#FBEDED;color:#A62C35}
 .pr-stock-banner:has(.inventory-icon.low){background:#FBF1DE;color:#8A6420}
 .pr-stock-banner .inventory-icon{display:grid!important;place-items:center;flex:0 0 58px;width:58px!important;height:58px!important;margin:0!important;border-radius:50%!important;background:rgba(255,255,255,.55)!important;color:inherit!important;font-size:22px}
 .pr-stock-banner h3{margin:0 0 2px!important;font:700 22px "Playfair Display",Georgia,serif!important;color:inherit!important}
-.pr-stock-banner p{margin:0;color:#6B6260;font-size:15px}
-.pr-inventory .progress-info{display:flex;justify-content:space-between;margin-bottom:8px;color:#4B0000}
+.pr-stock-banner p{margin:0;color:#6D5A4C;font-size:15px}
+.pr-inventory .progress-info{display:flex;justify-content:space-between;margin-bottom:8px;color:#2F2119}
 .pr-inventory .progress-bar{height:12px;border-radius:999px;background:#E5EAEE!important;overflow:hidden}
-.pr-inventory .progress-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#A65B60,#700B12)!important}
-.pr-desc{margin-top:18px!important;padding:16px 0 0!important;border-top:1px solid #E5D5CE;background:transparent!important}
-.pr-desc p{margin:0;color:#4B0000;font-size:16px;line-height:1.6}
-.pr-stats{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:0!important;margin:0!important;padding:18px 0;border-bottom:1px solid #E5D5CE}
+.pr-inventory .progress-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#700B12,#700B12)!important}
+.pr-desc{margin-top:18px!important;padding:16px 0 0!important;border-top:1px solid #E4D6C3;background:transparent!important}
+.pr-desc p{margin:0;color:#2F2119;font-size:16px;line-height:1.6}
+.pr-stats{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:0!important;margin:0!important;padding:18px 0;border-bottom:1px solid #E4D6C3}
 .pr-stats .stat-card{display:flex!important;align-items:center;gap:18px;padding:4px 24px!important;background:transparent!important;border:0!important;box-shadow:none!important}
 .pr-stats .stat-icon{background:transparent!important;color:#700B12!important;font-size:26px}
-.pr-stats p{margin:0 0 4px;color:#6B6260}
-.pr-stats h3{margin:0!important;font:700 26px "Playfair Display",Georgia,serif!important;color:#4B0000!important}
+.pr-stats p{margin:0 0 4px;color:#6D5A4C}
+.pr-stats h3{margin:0!important;font:700 26px "Playfair Display",Georgia,serif!important;color:#2F2119!important}
 .pr-orders{margin:0!important;padding:18px 8px 0!important;background:transparent!important;border:0!important;box-shadow:none!important}
 .pr-orders .card-header{display:flex!important;justify-content:space-between;align-items:flex-start}
 .pr-orders .card-header a{display:inline-flex;align-items:center;gap:8px;color:#700B12!important;font-weight:700;text-decoration:none}
-.pr-orders .empty-orders{padding:20px 0 6px;text-align:center;color:#6B6260;background:transparent!important}
+.pr-orders .empty-orders{padding:20px 0 6px;text-align:center;color:#6D5A4C;background:transparent!important}
 @media(max-width:1000px){.pr-hero{grid-template-columns:1fr!important}.pr-split{grid-template-columns:1fr!important}.pr-split>.pr-block+.pr-block{border-left:0!important;padding-left:8px!important}.pr-quick,.pr-stats{grid-template-columns:1fr 1fr!important}}

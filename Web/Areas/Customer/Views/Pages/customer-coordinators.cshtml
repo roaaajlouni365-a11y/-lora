@@ -7,59 +7,70 @@
 <meta name="elora-page-path" content="@ViewData["EloraLegacyPageUrl"]">
 <script src="/Share/elora-show-more.js?v=1&amp;mvc=1"></script>
 <script src="/Share/elora-theme.js?v=midnight-2&amp;mvc=1"></script>
+<script src="/Share/elora-number-fields.js?v=1"></script>
 <script src="../../js/eventbox-server-bridge.js?v=marketplace-guest-6&amp;mvc=1"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Élora | Find Event Coordinators</title>
+  <title>Élora | Find an event coordinator</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" media="print" data-async-stylesheet>
   <link rel="stylesheet" href="../../EventCoordinator/coordinator.css/coordinator.css?v=2-b2">
   <link rel="stylesheet" href="../../Share/eventbox-brand.css?v=navcompact-20261202">
   <link rel="stylesheet" href="../customer.css/customer-navbar-clean.css?v=elora-6">
-  <link rel="stylesheet" href="../customer.css/customer-coordinators.css?v=directory-polish-20261109-b2">
     <link rel="stylesheet" href="../../Share/eventbox-palette.css?v=teal-1-b2">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" media="print" data-async-stylesheet>
-<link rel="stylesheet" href="../customer.css/customer-navbar-unified.css?v=floating-1"><link rel="stylesheet" href="/Customer/customer.css/customer-home-colors.css?v=ivory-1">
+<link rel="stylesheet" href="../customer.css/customer-navbar-unified.css?v=boutique-3"><link rel="stylesheet" href="/Customer/customer.css/customer-home-colors.css?v=ivory-1">
 <link rel="stylesheet" href="/Customer/customer.css/customer-commerce.css?v=marketplace-6">
 <link rel="stylesheet" href="/Customer/customer.css/customer-glass-surfaces.css?v=solid-home-2">
 <link rel="stylesheet" href="/Customer/customer.css/customer-owner-colors.css?v=ivory-1">
 <link rel="stylesheet" href="/Share/elora-dark-theme.css?v=midnight-7">
-<link rel="stylesheet" href="../customer.css/customer-directory-layout.css?v=2">
-
 <link rel="stylesheet" href="/Share/fonts/elora-fonts.css?v=1">
 <link rel="stylesheet" href="/Share/elora-typography.css?v=6">
-<link rel="stylesheet" href="/Customer/customer.css/customer-palette.css?v=7">
+<link rel="stylesheet" href="/Customer/customer.css/customer-palette.css?v=8">
 <link rel="stylesheet" href="/Customer/customer.css/customer-ui.css?v=8">
+<link rel="stylesheet" href="/Customer/customer.css/customer-coordinators.css?v=find-1">
 </head>
 <body class="el-customer-glass" data-page="customer-directory">
   @await Html.PartialAsync("~/Areas/Customer/Views/Shared/_CustomerNavbar.cshtml")
-  <main class="coordinator-page">
-    <section class="directory-intro" aria-labelledby="directoryTitle">
-      <div>
-        <h1 id="directoryTitle">Find your event coordinator</h1>
-        <p>The right people for your special moments.</p>
+  <main class="find-page">
+    <h1 id="directoryTitle">Find an event coordinator</h1>
+    <div class="find-bar" role="search" aria-labelledby="directoryTitle">
+      <div class="find-field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input id="coordinatorSearch" type="search" placeholder="Search by name, service or city" aria-label="Search by name, service or city" aria-controls="coordinatorDirectory" autocomplete="off" enterkeyhint="search">
+        <button class="find-clear" id="coordinatorSearchClear" type="button" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       </div>
-    </section>
-    <section class="coordinator-discovery" aria-label="Find and filter coordinators">
-      <div class="directory-search-row">
-        <label class="directory-search" for="coordinatorSearch"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="coordinatorSearch" type="search" placeholder="Search coordinators, services, or city" aria-label="Search coordinators"></label>
-        <button class="filter-toggle" id="coordinatorFilterToggle" type="button" aria-label="Filters" aria-expanded="false" aria-controls="coordinatorFilters"><i class="fa-solid fa-sliders" aria-hidden="true"></i><span>Filters</span><span class="filter-count" id="coordinatorFilterCount" hidden>0</span></button>
-      </div>
-      <div class="filter-panel" id="coordinatorFilters" hidden>
-        <label>City<select id="coordinatorCity" aria-label="Filter by city"><option value="">All cities</option></select></label>
-        <label>Specialty<select id="coordinatorSpecialty" aria-label="Filter by specialty"><option value="">All specialties</option></select></label>
-        <label>Sort by<select id="coordinatorSort" aria-label="Sort coordinators"><option value="name">Name</option><option value="services">Most services</option></select></label>
-        <button class="clear-filters" id="clearCoordinatorFilters" type="button">Clear filters</button>
-      </div>
-      <div class="directory-results-meta"><span id="coordinatorResultCount" aria-live="polite"></span></div>
+      <button class="find-filter" id="coordinatorFilterToggle" type="button" aria-label="Filters" aria-expanded="false" aria-controls="coordinatorFilters">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6h9M18 6h3M3 12h3M12 12h9M3 18h11M20 18h1"/><circle cx="15" cy="6" r="2.4"/><circle cx="9" cy="12" r="2.4"/><circle cx="17" cy="18" r="2.4"/></svg>
+        <span class="find-filter-count" id="coordinatorFilterCount" hidden>0</span>
+      </button>
     </div>
-    <div id="coordinatorDirectory" class="public-services" aria-live="polite"></div>
+    <div class="find-filters" id="coordinatorFilters" hidden>
+      <label><span>City</span><select id="coordinatorCity"><option value="">All cities</option></select></label>
+      <label><span>Specialty</span><select id="coordinatorSpecialty"><option value="">All specialties</option></select></label>
+      <label><span>Sort by</span><select id="coordinatorSort"><option value="name">Name</option><option value="services">Most services</option></select></label>
+      <button class="find-reset" id="clearCoordinatorFilters" type="button">Clear filters</button>
+    </div>
+    <div class="find-tabs" id="coordinatorTabs" role="tablist" aria-label="Result type">
+      <button type="button" role="tab" id="findTabTop" data-tab="top" aria-controls="findResults" aria-selected="false" tabindex="-1">Top</button>
+      <button type="button" role="tab" id="findTabPeople" data-tab="people" aria-controls="findResults" aria-selected="true">Coordinators</button>
+      <button type="button" role="tab" id="findTabServices" data-tab="services" aria-controls="findResults" aria-selected="false" tabindex="-1">Services</button>
+    </div>
+    <section id="findResults" role="tabpanel" aria-labelledby="findTabPeople">
+      <p class="find-count" id="coordinatorResultCount" role="status"></p>
+      <ul id="coordinatorDirectory" class="find-list" aria-busy="true">
+        <li class="find-skeleton" aria-hidden="true"><span></span><div><i></i><i></i></div></li>
+        <li class="find-skeleton" aria-hidden="true"><span></span><div><i></i><i></i></div></li>
+        <li class="find-skeleton" aria-hidden="true"><span></span><div><i></i><i></i></div></li>
+        <li class="find-skeleton" aria-hidden="true"><span></span><div><i></i><i></i></div></li>
+      </ul>
+    </section>
   </main>
   <script src="../../js/eventbox-core.js?v=marketplace-guest-6-ux1-p1-pend1&amp;mvc=1"></script>
   <script src="/Share/eventbox-categories.js?v=chocolate-3&amp;mvc=1"></script>
-<script src="../../js/eventbox-marketplace.js?v=chocolate-1-photo1-act2&amp;mvc=1"></script>
-  <script src="../customer.js/customer-coordinators.js?v=provider-filter-1-photo1-act2&amp;mvc=1"></script>
-<script src="/Customer/customer.js/customer-ui.js?v=2-photo1-act2"></script>
-  <script src="../../js/eventbox-brand.js?v=ar-labels-3-ai7&amp;mvc=1"></script>
+<script src="../../js/eventbox-marketplace.js?v=chocolate-1-photo1-act2-nv1&amp;mvc=1"></script>
+  <script src="../customer.js/customer-coordinators.js?v=find-1&amp;mvc=1"></script>
+<script src="/Customer/customer.js/customer-ui.js?v=5"></script>
+  <script src="../../js/eventbox-brand.js?v=ar-labels-3-ai7-nv1&amp;mvc=1"></script>
 <script src="/Customer/customer.js/customer-commerce.js?v=chocolate-1&amp;mvc=1"></script>
 </body>
 </html>

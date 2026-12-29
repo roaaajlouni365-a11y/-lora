@@ -19,6 +19,16 @@ public static class ProductProjector
     public static bool CatalogueVisible(Product p) =>
         p.ArchivedAt == null && !SyncHelpers.HiddenProductStatuses.Contains(p.Status) && SyncHelpers.ActiveApproved(p.ShopOwner);
 
+    /// <summary>Which of these products the catalogue shows, without reading the shops' own pictures.</summary>
+    public static async Task<HashSet<int>> VisibleIdsAsync(EventBox.Web.Data.AppDbContext db, IEnumerable<int> productIds)
+    {
+        var ids = productIds.Distinct().ToList();
+        if (ids.Count == 0) return [];
+        return (await db.Products.AsNoTracking().Where(p => ids.Contains(p.Id) && p.ArchivedAt == null && !SyncHelpers.HiddenProductStatuses.Contains(p.Status)
+            && p.ShopOwner.AccountApprovalStatus == "Approved" && p.ShopOwner.AccountAccessStatus == "Active" && p.ShopOwner.DeletedAt == null)
+            .Select(p => p.Id).ToListAsync()).ToHashSet();
+    }
+
     public static JsonObject Project(Product p, IEnumerable<InventoryMovement>? movements = null)
     {
         var o = Json.Parse(p.ClientJson);
@@ -98,26 +108,39 @@ public sealed class ProductsSync : ISyncHandler
 {
     public string Key => "shopProducts";
 
-    IQueryable<Product> Query(SyncContext ctx) => ctx.Db.Products
-        .Include(p => p.Category).Include(p => p.Images).Include(p => p.Variants)
-        .Include(p => p.ShopOwner).ThenInclude(u => u.ProviderProfile);
+    /// <summary>Products with everything a card shows. Each shop is read once: a joined query repeats the shop's
+    /// whole profile, pictures included, for every one of its products.</summary>
+    internal static List<Product> Read(SyncContext ctx, IQueryable<Product> filter)
+    {
+        var products = SyncHelpers.ReadWithPictures(filter.Include(p => p.Category).Include(p => p.Images).Include(p => p.Variants).AsSplitQuery());
+        var ownerIds = products.Select(p => p.ShopOwnerId).Distinct().ToList();
+        var owners = ctx.Db.Users.Include(u => u.ProviderProfile).Where(u => ownerIds.Contains(u.Id));
+        var tracked = products.Count > 0 && ctx.Db.Entry(products[0]).State != EntityState.Detached;
+        var byId = SyncHelpers.ReadWithPictures(tracked ? owners : owners.AsNoTracking()).ToDictionary(u => u.Id);
+        foreach (var product in products) product.ShopOwner = byId[product.ShopOwnerId];
+        return products;
+    }
 
     public async Task<JsonNode> ProjectAsync(SyncContext ctx, string key)
     {
         if (ctx.Is(AppRoles.ShopOwner) || ctx.IsAdmin)
         {
-            var q = Query(ctx).AsNoTracking().AsSplitQuery();
+            var q = ctx.Db.Products.AsNoTracking();
             if (!ctx.IsAdmin) q = q.Where(p => p.ShopOwnerId == ctx.UserId);
-            var products = await q.ToListAsync();
+            var products = Read(ctx, q);
             var ids = products.Select(p => p.Id).ToList();
             var movements = (await ctx.Db.InventoryMovements.AsNoTracking().Include(m => m.Order).Include(m => m.Variant)
                 .Where(m => ids.Contains(m.ProductId)).ToListAsync()).ToLookup(m => m.ProductId);
-            return Json.ToArray(products.Select(p => ProductProjector.Project(p, movements[p.Id])));
+            return Json.ToArray(products.Select(p =>
+            {
+                var row = ProductProjector.Project(p, movements[p.Id]);
+                if (ctx.IsAdmin) AdminMedia.Product(row);
+                return row;
+            }));
         }
-        var visible = await Query(ctx).AsNoTracking().AsSplitQuery()
+        var visible = Read(ctx, ctx.Db.Products.AsNoTracking()
             .Where(p => p.ArchivedAt == null && !SyncHelpers.HiddenProductStatuses.Contains(p.Status)
-                        && p.ShopOwner.AccountApprovalStatus == "Approved" && p.ShopOwner.AccountAccessStatus == "Active" && p.ShopOwner.DeletedAt == null)
-            .ToListAsync();
+                        && p.ShopOwner.AccountApprovalStatus == "Approved" && p.ShopOwner.AccountAccessStatus == "Active" && p.ShopOwner.DeletedAt == null));
         return Json.ToArray(visible.Select(p => ProductProjector.Project(p).Without("adminNote"))); // the admin's note is for the shop only
     }
 
@@ -130,7 +153,7 @@ public sealed class ProductsSync : ISyncHandler
         var records = incoming.Objects().ToList();
         var clientIds = records.Select(r => r.FirstStr("id", "productId")).Where(id => id != null).ToList();
         SyncHelpers.Require(clientIds.Count == clientIds.Distinct().Count(), "Product identity is ambiguous. No products were changed.");
-        var existing = await Query(ctx).AsSplitQuery().Where(p => clientIds.Contains(p.ClientId)).ToDictionaryAsync(p => p.ClientId);
+        var existing = Read(ctx, ctx.Db.Products.Where(p => clientIds.Contains(p.ClientId))).ToDictionary(p => p.ClientId);
 
         foreach (var r in records)
         {
@@ -140,6 +163,7 @@ public sealed class ProductsSync : ISyncHandler
             if (product != null)
             {
                 if (!ctx.IsAdmin && product.ShopOwnerId != ctx.UserId) continue; // never touch another shop's product
+                if (ctx.IsAdmin) AdminMedia.RestoreProduct(r, ProductProjector.Project(product));
                 if (Same(product, r)) continue;
                 Update(ctx, product, r, categories);
             }

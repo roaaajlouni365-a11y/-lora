@@ -1,144 +1,240 @@
 document.addEventListener('DOMContentLoaded', () => {
-  const host = document.getElementById('coordinatorDirectory');
-  const search = document.getElementById('coordinatorSearch');
-  const city = document.getElementById('coordinatorCity');
-  const specialty = document.getElementById('coordinatorSpecialty');
-  const sort = document.getElementById('coordinatorSort');
-  const filterToggle = document.getElementById('coordinatorFilterToggle');
-  const filterPanel = document.getElementById('coordinatorFilters');
-  const filterCount = document.getElementById('coordinatorFilterCount');
-  const resultCount = document.getElementById('coordinatorResultCount');
-  const clearFilters = document.getElementById('clearCoordinatorFilters');
-  const requestedType=new URLSearchParams(location.search).get('type');
-  const type=['Photographer','EventCoordinator','ActivityProvider'].includes(requestedType)?requestedType:null;
-  const directoryAr=localStorage.getItem('eb-lang')==='ar';
-  const directoryName=type==='Photographer'?(directoryAr?'المصورون':'Photographers'):type==='ActivityProvider'?(directoryAr?'مقدمو الأنشطة':'Activity Providers'):(directoryAr?'المنسقون':'Coordinators');
+  'use strict';
+  const byId = id => document.getElementById(id);
+  const host = byId('coordinatorDirectory');
+  const search = byId('coordinatorSearch');
+  const clearSearch = byId('coordinatorSearchClear');
+  const city = byId('coordinatorCity');
+  const specialty = byId('coordinatorSpecialty');
+  const sort = byId('coordinatorSort');
+  const filterToggle = byId('coordinatorFilterToggle');
+  const filterPanel = byId('coordinatorFilters');
+  const filterCount = byId('coordinatorFilterCount');
+  const resultCount = byId('coordinatorResultCount');
+  const tabs = [...byId('coordinatorTabs').querySelectorAll('[role="tab"]')];
+  const results = byId('findResults');
 
-  const fallbackImage = '../../Share/events.png';
+  const ar = localStorage.getItem('eb-lang') === 'ar';
+  const say = (en, arabic) => ar ? arabic : en;
+  const params = new URLSearchParams(location.search);
+  const requestedType = params.get('type');
+  // The Services menu opens this page for one kind of provider.
+  const kinds = {
+    EventCoordinator: { title: say('Find an event coordinator', 'ابحث عن منسّق مناسبات'), many: say('Coordinators', 'المنسقون'), one: 'coordinator' },
+    Photographer: { title: say('Find a photographer', 'ابحث عن مصوّر'), many: say('Photographers', 'المصورون'), one: 'photographer' },
+    ActivityProvider: { title: say('Find an activity provider', 'ابحث عن مقدّم أنشطة'), many: say('Activity providers', 'مقدمو الأنشطة'), one: 'activity provider' }
+  };
+  const type = Object.hasOwn(kinds, requestedType || '') ? requestedType : null;
+  const kind = kinds[type || 'EventCoordinator'];
+
+  let people = [];
+  let services = [];
+  let tab = ['top', 'people', 'services'].includes(params.get('tab')) ? params.get('tab') : 'people';
+
   const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   }[char]));
 
   function safeImage(value) {
-    if (!value) return fallbackImage;
+    if (!value) return '';
     try {
       const url = new URL(value, location.href);
       if (['http:', 'https:'].includes(url.protocol)) return url.href;
       if (url.protocol === 'data:' && /^data:image\/(?:png|jpeg|webp|gif);base64,/i.test(value)) return url.href;
-    } catch (_) { /* Use the local EventBox fallback below. */ }
-    return fallbackImage;
+    } catch (_) { /* The initials are shown instead. */ }
+    return '';
   }
 
-
-  let data = [];
-  if(!document.querySelector('link[href*="customer-directory-layout.css"]')){const style=document.createElement('link');style.rel='stylesheet';style.href='/Customer/customer.css/customer-directory-layout.css?v=2';document.head.append(style);}
-  const heading=document.getElementById('directoryTitle');if(heading)heading.textContent=type?directoryName:localStorage.getItem('eb-lang')==='ar'?'اختاري منسّق مناسبتك':'Find your event coordinator';
-  if(type==='Photographer'){document.title='Élora | '+directoryName;search.placeholder=directoryAr?'ابحثي عن مصوّر أو خدمة أو مدينة':'Search photographers, services, or city';search.setAttribute('aria-label',directoryAr?'ابحثي عن مصوّر':'Search photographers');}
-  if(type==='ActivityProvider'){document.title='Élora | '+directoryName;search.placeholder=directoryAr?'ابحثي عن مقدّم نشاط أو خدمة أو مدينة':'Search activity providers, services, or city';search.setAttribute('aria-label',directoryAr?'ابحثي عن مقدّم نشاط':'Search activity providers');}
-  const viewKey='elora.coordinator-directory.view';
-  const ar=localStorage.getItem('eb-lang')==='ar';
-  const switcher=document.createElement('div');switcher.className='directory-view-switch';switcher.setAttribute('role','group');switcher.setAttribute('aria-label',ar?'طريقة العرض':'Display layout');
-  switcher.innerHTML='<button type="button" data-layout="grid" aria-controls="coordinatorDirectory"><i class="fa-solid fa-border-all" aria-hidden="true"></i> '+(ar?'بطاقات':'Grid')+'</button><button type="button" data-layout="list" aria-controls="coordinatorDirectory"><i class="fa-solid fa-list" aria-hidden="true"></i> '+(ar?'قائمة':'List')+'</button>';
-  document.querySelector('.directory-search-row').append(switcher);
-  document.querySelector('.directory-intro p')?.remove();
-  const setLayout=(layout,persist=false)=>{layout=layout==='list'?'list':'grid';host.dataset.layout=layout;switcher.querySelectorAll('button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.layout===layout)));if(persist){try{localStorage.setItem(viewKey,layout);sessionStorage.setItem(viewKey,layout);}catch{}}};
-  switcher.addEventListener('click',event=>{const button=event.target.closest('[data-layout]');if(button)setLayout(button.dataset.layout,true);});
-  let savedLayout='grid';try{savedLayout=sessionStorage.getItem(viewKey)||localStorage.getItem(viewKey)||'grid';}catch{}setLayout(savedLayout);
+  const initials = name => String(name || '').trim().split(/\s+/).filter(word => /^[\p{L}\p{N}]/u.test(word)).slice(0, 2).map(word => [...word][0].toUpperCase()).join('') || 'É';
+  // Some profiles save "Irbid, Jordan" and others "Irbid"; both are the same city.
+  const cityName = value => String(value || '').replace(/\s*,\s*Jordan\s*$/i, '').trim();
+  // Arabic is compared without vowel marks and letter variants, so عمان finds عمّان.
+  const plain = value => String(value || '').toLowerCase().replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي');
+  // The page shows some wording in Arabic, so both wordings can be searched.
+  const searchable = values => plain(values.filter(Boolean).flatMap(value => [value, window.EloraArabicWord?.(value)]).filter(Boolean).join(' '));
+  const terms = () => plain(search.value).trim().split(/\s+/).filter(Boolean);
+  const matches = (text, words) => words.every(word => text.includes(word));
+  const unique = values => [...new Set(values.filter(Boolean))];
 
   function refresh() {
-    const services = EventBoxMarketplace.services(true);
-    data = EventBoxMarketplace.coordinators().filter(person=>!type||person.providerSubtype===type).map(person => ({
-      ...person,
-      specialtyName: person.specialization || person.category || 'Event planning',
-      services: services.filter(service => String(EventBoxMarketplace.ownerFor(service)?.id) === String(person.canonicalOwnerId))
-    }));
+    const all = EventBoxMarketplace.services(true);
+    people = EventBoxMarketplace.coordinators().filter(person => !type || person.providerSubtype === type).map(person => {
+      const own = all.filter(service => String(EventBoxMarketplace.ownerFor(service)?.id) === String(person.canonicalOwnerId));
+      const view = {
+        id: person.id,
+        name: person.businessName || person.ownerName || '',
+        image: safeImage(person.image),
+        city: cityName(person.city),
+        specialty: person.specialization || person.category || 'Event planning',
+        services: own
+      };
+      view.main = searchable([view.name, person.ownerName, view.city, view.specialty, ...own.flatMap(service => [service.name, service.category])]);
+      view.text = [view.main, searchable([person.city, person.description, ...own.map(service => service.description)])].join(' ');
+      return view;
+    });
+    services = people.flatMap(person => person.services.map(service => ({
+      person,
+      name: service.name || service.category,
+      category: service.category || '',
+      main: searchable([service.name, service.category, person.name, person.city]),
+      text: searchable([service.name, service.category, service.description, person.name, person.city])
+    })));
 
-    const cities = [...new Set(data.map(person => person.city).filter(Boolean))].sort((a, b) => a.localeCompare(b));
-    const specialties = [...new Set(data.map(person => person.specialtyName).filter(Boolean))].sort((a, b) => a.localeCompare(b));
-    const currentCity = city.value;
-    const currentSpecialty = specialty.value;
-    city.innerHTML = '<option value="">All cities</option>' + cities.map(value => `<option value="${esc(value)}">${esc(value)}</option>`).join('');
-    specialty.innerHTML = '<option value="">All specialties</option>' + specialties.map(value => `<option value="${esc(value)}">${esc(value)}</option>`).join('');
-    city.value = cities.includes(currentCity) ? currentCity : '';
-    specialty.value = specialties.includes(currentSpecialty) ? currentSpecialty : '';
+    fill(city, say('All cities', 'كل المدن'), unique(people.map(person => person.city)));
+    fill(specialty, say('All specialties', 'كل التخصصات'), unique(people.map(person => person.specialty)));
     render();
   }
 
-  function render() {
-    const query = search.value.trim().toLowerCase();
-    const rows = data.filter(person => {
-      const serviceText = person.services.map(service => `${service.name || ''} ${service.category || ''} ${service.description || ''}`).join(' ');
-      const searchable = `${person.businessName} ${person.ownerName} ${person.city} ${person.description} ${person.specialtyName} ${serviceText}`.toLowerCase();
-      return (!city.value || person.city === city.value)
-        && (!specialty.value || person.specialtyName === specialty.value)
-        && searchable.includes(query);
-    });
-
-    rows.sort((first, second) => sort.value === 'services'
-      ? second.services.length - first.services.length || first.businessName.localeCompare(second.businessName)
-      : first.businessName.localeCompare(second.businessName));
-
-    const activeFilters = Number(Boolean(city.value)) + Number(Boolean(specialty.value)) + Number(Boolean(query));
-    filterCount.textContent = String(activeFilters);
-    filterCount.hidden = activeFilters === 0;
-    resultCount.textContent = type&&!directoryAr&&rows.length===1 ? '1 '+directoryName.slice(0,-1) : type ? rows.length+' '+directoryName : `${rows.length} ${rows.length === 1 ? 'coordinator' : 'coordinators'}`;
-
-    if (!rows.length) {
-      host.innerHTML = '<section class="directory-empty"><span class="directory-empty-icon"><i class="fa-regular fa-calendar-xmark" aria-hidden="true"></i></span><h2>No coordinators found</h2><p>Try another name, city, or specialty, or clear your filters.</p><button class="clear-empty-filters" type="button">Clear filters</button></section>';
-      if(type)host.querySelector('h2').textContent=directoryAr?'لا توجد نتائج مطابقة':'No '+directoryName.toLowerCase()+' found';
-      host.querySelector('.clear-empty-filters').addEventListener('click', resetFilters);
-      return;
-    }
-
-    host.innerHTML = rows.map(person => {
-      const serviceNames = [...new Set(person.services.map(service => service.name || service.category).filter(Boolean))].slice(0, 3);
-      const serviceTags = serviceNames.length
-        ? serviceNames.map(name => `<span>${esc(name)}</span>`).join('')
-        : `<span>${esc(person.specialtyName)}</span>`;
-      const providerId = person.id;
-      const profileUrl = `customer-coordinator-details.html?id=${encodeURIComponent(providerId)}`;
-      return `<article class="coordinator-card">
-        <div class="coordinator-card-cover"><img src="${esc(safeImage(person.coverImage || person.image))}" alt="" data-directory-image><span class="approved-badge"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Approved</span></div>
-        <div class="coordinator-card-content">
-          <div class="coordinator-card-heading"><img class="coordinator-avatar" src="${esc(safeImage(person.image))}" alt="" data-directory-image><div class="coordinator-card-name"><h2>${esc(person.businessName)}</h2><p>${esc(person.specialtyName)}</p></div></div>
-          <div class="coordinator-card-meta"><span><i class="fa-solid fa-location-dot" aria-hidden="true"></i>${esc(person.city || 'Jordan')}</span><span><i class="fa-regular fa-calendar-check" aria-hidden="true"></i>${person.services.length} ${person.services.length === 1 ? 'service' : 'services'}</span></div>
-          <p class="coordinator-card-description">${esc(person.description || (person.providerSubtype==='Photographer' ? (directoryAr?'تصوير لمناسبتك.':'Photography for your celebration.') : person.providerSubtype==='ActivityProvider' ? (directoryAr?'أنشطة وورش لمناسبتك.':'Activities and workshops for your celebration.') : 'Personal event planning and coordination, tailored to your celebration.'))}</p>
-          <div class="coordinator-service-tags">${serviceTags}</div>
-          <footer class="coordinator-card-footer"><strong>Discuss your event</strong><a class="btn small" href="${profileUrl}">View profile <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></footer>
-        </div>
-      </article>`;
-    }).join('');
-
-    host.querySelectorAll('[data-directory-image]').forEach(image => {
-      image.addEventListener('error', () => {
-        if (image.dataset.fallbackApplied) return;
-        image.dataset.fallbackApplied = 'true';
-        image.src = fallbackImage;
-      }, { once: true });
-    });
+  function fill(select, first, values) {
+    const current = select.value;
+    values.sort((a, b) => a.localeCompare(b));
+    select.replaceChildren(new Option(first, ''), ...values.map(value => new Option(value, value)));
+    select.value = values.includes(current) ? current : '';
   }
 
-  function resetFilters() {
-    search.value = '';
+  const details = values => `<span class="find-meta">${values.filter(Boolean).map(value => `<span>${esc(value)}</span>`).join(' ')}</span>`;
+
+  function row(person, title, meta) {
+    const image = person.image ? `<img src="${esc(person.image)}" alt="" width="56" height="56" loading="lazy" decoding="async">` : '';
+    return `<li><a class="find-row" href="customer-coordinator-details.html?id=${encodeURIComponent(person.id)}">
+      <span class="find-avatar" aria-hidden="true"><b translate="no">${esc(initials(person.name))}</b>${image}</span>
+      <span class="find-copy">${title}${details(meta)}</span>
+      <svg class="find-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg>
+    </a></li>`;
+  }
+
+  function personRow(person, words) {
+    const names = unique(person.services.map(service => service.name || service.category));
+    // Services that match the search come first, so the reason for the result is visible.
+    const hit = name => words.some(word => searchable([name]).includes(word)) ? 0 : 1;
+    names.sort((a, b) => hit(a) - hit(b));
+    return row(person, `<strong class="find-name" translate="no">${esc(person.name)}</strong>`, [person.specialty, person.city, names.slice(0, 2).join(', ')]);
+  }
+
+  const serviceRow = service => row(service.person, `<strong class="find-name">${esc(service.name)}</strong>`,
+    [service.person.name, service.category, service.person.city]);
+
+  function render() {
+    const words = terms();
+    const allowed = person => (!city.value || person.city === city.value) && (!specialty.value || person.specialty === specialty.value);
+    // A match in the name, service or city comes before one found only in a description.
+    const rank = item => matches(item.main, words) ? 0 : 1;
+    const byName = (a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name);
+    const foundPeople = people.filter(person => allowed(person) && matches(person.text, words))
+      .sort((a, b) => sort.value === 'services' ? b.services.length - a.services.length || byName(a, b) : byName(a, b));
+    const foundServices = services.filter(service => allowed(service.person) && matches(service.text, words)).sort(byName);
+
+    const active = Number(Boolean(city.value)) + Number(Boolean(specialty.value));
+    filterCount.textContent = String(active);
+    filterCount.hidden = active === 0;
+    filterToggle.setAttribute('aria-label', active ? say(`Filters, ${active} active`, `الفلاتر، ${active} مفعّلة`) : say('Filters', 'الفلاتر'));
+    clearSearch.hidden = !search.value;
+
+    for (const button of tabs) {
+      const selected = button.dataset.tab === tab;
+      button.setAttribute('aria-selected', String(selected));
+      button.tabIndex = selected ? 0 : -1;
+      if (selected) results.setAttribute('aria-labelledby', button.id);
+    }
+
+    const showPeople = tab !== 'services', showServices = tab !== 'people';
+    const total = (showPeople ? foundPeople.length : 0) + (showServices ? foundServices.length : 0);
+    const noun = tab === 'people' ? kind.one : tab === 'services' ? 'service' : 'result';
+    resultCount.textContent = ar ? `عدد النتائج: ${total}` : `${total} ${noun}${total === 1 ? '' : 's'}`;
+    host.setAttribute('aria-busy', 'false');
+
+    if (!total) {
+      const filtered = Boolean(search.value.trim() || active);
+      host.innerHTML = `<li class="find-empty">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <h2>${filtered ? say('No matches found', 'لا توجد نتائج مطابقة') : say('Nothing to show yet', 'لا يوجد شيء لعرضه بعد')}</h2>
+        <p>${filtered ? say('Try another name, service or city.', 'جرّب اسماً أو خدمة أو مدينة أخرى.') : say('Please check back soon.', 'يرجى المحاولة لاحقاً.')}</p>
+        ${filtered ? `<button class="find-reset" type="button">${say('Clear search and filters', 'مسح البحث والفلاتر')}</button>` : ''}
+      </li>`;
+      host.querySelector('button')?.addEventListener('click', () => { reset(true); search.focus(); });
+    } else {
+      const heading = text => tab === 'top' ? `<li class="find-heading"><h2>${esc(text)}</h2></li>` : '';
+      host.innerHTML = (showPeople && foundPeople.length ? heading(kind.many) + foundPeople.map(person => personRow(person, words)).join('') : '')
+        + (showServices && foundServices.length ? heading(say('Services', 'الخدمات')) + foundServices.map(serviceRow).join('') : '');
+      // A photo that fails to load leaves the initials behind it.
+      host.querySelectorAll('.find-avatar img').forEach(image => image.addEventListener('error', () => image.remove(), { once: true }));
+    }
+    remember();
+  }
+
+  // Keeps the search in the address, so Back from a profile returns to the same results.
+  function remember() {
+    const next = new URLSearchParams(location.search);
+    const set = (key, value) => value ? next.set(key, value) : next.delete(key);
+    set('q', search.value.trim());
+    set('tab', tab === 'people' ? '' : tab);
+    set('city', city.value);
+    set('specialty', specialty.value);
+    set('sort', sort.value === 'name' ? '' : sort.value);
+    const query = next.toString();
+    const address = location.pathname + (query ? '?' + query : '');
+    if (address !== location.pathname + location.search) history.replaceState(history.state, '', address);
+  }
+
+  function reset(withSearch) {
+    if (withSearch) search.value = '';
     city.value = '';
     specialty.value = '';
     sort.value = 'name';
     render();
   }
 
+  function selectTab(button, focus) {
+    tab = button.dataset.tab;
+    render();
+    if (focus) button.focus();
+  }
+
+  document.title = 'Élora | ' + kind.title;
+  byId('directoryTitle').textContent = kind.title;
+  byId('findTabPeople').textContent = kind.many;
+  if (ar) {
+    search.placeholder = 'ابحث بالاسم أو الخدمة أو المدينة';
+    search.setAttribute('aria-label', search.placeholder);
+    clearSearch.setAttribute('aria-label', 'مسح البحث');
+    byId('coordinatorTabs').setAttribute('aria-label', 'نوع النتائج');
+    byId('findTabTop').textContent = 'الأبرز';
+    byId('findTabServices').textContent = 'الخدمات';
+    [[city, 'المدينة'], [specialty, 'التخصص'], [sort, 'الترتيب']].forEach(([select, text]) => { select.previousElementSibling.textContent = text; });
+    sort.options[0].textContent = 'الاسم';
+    sort.options[1].textContent = 'الأكثر خدمات';
+    byId('clearCoordinatorFilters').textContent = 'مسح الفلاتر';
+  }
+
   filterToggle.addEventListener('click', () => {
-    const expanded = filterToggle.getAttribute('aria-expanded') === 'true';
-    filterToggle.setAttribute('aria-expanded', String(!expanded));
-    filterPanel.hidden = expanded;
+    filterPanel.hidden = !filterPanel.hidden;
+    filterToggle.setAttribute('aria-expanded', String(!filterPanel.hidden));
   });
   search.addEventListener('input', render);
-  city.addEventListener('change', render);
-  specialty.addEventListener('change', render);
-  sort.addEventListener('change', render);
-  clearFilters.addEventListener('click', resetFilters);
+  clearSearch.addEventListener('click', () => { search.value = ''; render(); search.focus(); });
+  [city, specialty, sort].forEach(select => select.addEventListener('change', render));
+  byId('clearCoordinatorFilters').addEventListener('click', () => reset(false));
+  tabs.forEach((button, index) => {
+    button.addEventListener('click', () => selectTab(button));
+    button.addEventListener('keydown', event => {
+      const forward = getComputedStyle(button).direction === 'rtl' ? 'ArrowLeft' : 'ArrowRight';
+      const step = event.key === forward ? 1 : ['ArrowLeft', 'ArrowRight'].includes(event.key) ? -1 : 0;
+      if (!step) return;
+      event.preventDefault();
+      selectTab(tabs[(index + step + tabs.length) % tabs.length], true);
+    });
+  });
   window.addEventListener('eventbox:data-changed', refresh);
   window.addEventListener('storage', event => {
     if (!event.key || ['eb.users.v1', 'eventCoordinatorServices'].includes(event.key)) refresh();
   });
+
+  search.value = params.get('q') || '';
+  sort.value = params.get('sort') === 'services' ? 'services' : 'name';
+  // The saved choices exist as options only after the data is read, so keep them until then.
+  for (const [select, key] of [[city, 'city'], [specialty, 'specialty']]) {
+    const value = params.get(key);
+    if (value) { select.add(new Option(value, value)); select.value = value; }
+  }
   refresh();
 });

@@ -107,6 +107,20 @@ if(editingProduct){
     updatePreview();
 }
 
+// One button per occasion instead of a Ctrl+click list. The list stays hidden and keeps the values.
+if(productOccasions){
+    const choices=document.createElement('div');choices.className='ap-occasions';choices.setAttribute('role','group');
+    choices.setAttribute('aria-labelledby','productOccasionsLabel');choices.setAttribute('aria-describedby','productOccasionsHelp');
+    for(const option of productOccasions.options){
+        const choice=document.createElement('label');choice.className='ap-occasion';
+        const box=document.createElement('input');box.type='checkbox';box.checked=option.selected;
+        box.addEventListener('change',()=>{option.selected=box.checked;});
+        const text=document.createElement('span');text.textContent=option.textContent;
+        choice.append(box,text);choices.append(choice);
+    }
+    productOccasions.hidden=true;productOccasions.style.setProperty('display','none','important');productOccasions.after(choices);
+}
+
 productImage.multiple=true;
 const gallery=document.createElement('div');gallery.className='owner-product-gallery';gallery.setAttribute('aria-label','Product photos');productImage.after(gallery);
 const galleryHelp=document.createElement('p');galleryHelp.className='owner-gallery-help';galleryHelp.textContent='Up to 6 photos · First photo is the main image · Drag photos to reorder, or use the arrow buttons.';gallery.before(galleryHelp);

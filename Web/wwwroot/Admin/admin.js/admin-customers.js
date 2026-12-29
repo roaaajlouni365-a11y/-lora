@@ -443,11 +443,7 @@ document.addEventListener("DOMContentLoaded", function () {
                         "click",
                         function () {
 
-                            openStatusModal(
-                                Number(
-                                    this.dataset.id
-                                )
-                            );
+                            openStatusModal(this.dataset.id);
 
                         }
                     );
@@ -465,8 +461,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 function (item) {
 
                     return (
-                        Number(item.id) ===
-                        String(id)
+                        String(item.id) === String(id)
                     );
 
                 }
@@ -487,6 +482,15 @@ document.addEventListener("DOMContentLoaded", function () {
         ).textContent =
             customer.name;
 
+
+        // A status that is no longer offered (a deleted account) is still shown as it is.
+        newStatus.querySelector("option[data-current]")?.remove();
+
+        if (![...newStatus.options].some(option => option.value === customer.status)) {
+            const current = new Option(customer.status, customer.status);
+            current.dataset.current = "";
+            newStatus.append(current);
+        }
 
         newStatus.value =
             customer.status;

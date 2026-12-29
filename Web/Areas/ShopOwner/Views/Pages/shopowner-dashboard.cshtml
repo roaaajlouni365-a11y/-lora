@@ -8,6 +8,7 @@
 <meta name="elora-page-path" content="@ViewData["EloraLegacyPageUrl"]">
 <script defer src="/Share/elora-show-more.js?v=1&amp;mvc=1"></script>
 <script src="/Share/elora-theme.js?v=midnight-2&amp;mvc=1"></script>
+<script src="/Share/elora-number-fields.js?v=1"></script>
 <script defer src="../../js/eventbox-server-bridge.js?v=ns-1-b2&amp;mvc=1"></script>
 
     <meta charset="UTF-8">
@@ -44,6 +45,7 @@
 <link rel="stylesheet" href="/Share/elora-typography.css?v=6">
 <link rel="stylesheet" href="/Share/elora-provider-nav.css?v=5">
 <script src="/Share/elora-provider-nav.js?v=2"></script>
+<link rel="stylesheet" href="/shopOwner/shopowner.css/shopowner-admin-look.css?v=3">
 </head>
 
 <body class="shopowner-shell">
@@ -122,10 +124,16 @@
                 </article>
             </section>
 
+            <section class="operations-strip" aria-label="Order and stock totals">
+                <a href="/shopOwner/shopowner-orders"><span><i class="fa-solid fa-truck" aria-hidden="true"></i> Delivered Orders</span><strong id="deliveredOrders">—</strong></a>
+                <a href="/shopOwner/shopowner-inventory"><span><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Low Stock</span><strong id="lowStockProducts">—</strong></a>
+                <a href="/shopOwner/shopowner-inventory"><span><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> Out of Stock</span><strong id="outOfStockProducts">—</strong></a>
+            </section>
+
             <section class="dashboard-middle-grid" aria-label="Revenue and top selling products">
                 <article class="dashboard-panel revenue-panel">
                     <div class="dashboard-panel-header">
-                        <div class="panel-title"><span class="panel-symbol"><i class="fa-solid fa-chart-column" aria-hidden="true"></i></span><div><h2>Revenue Analytics</h2><p>Completed order revenue</p></div></div>
+                        <div class="panel-title"><span class="panel-symbol"><i class="fa-solid fa-chart-column" aria-hidden="true"></i></span><div><span class="card-label">SALES</span><h2>Revenue Analytics</h2><p>Completed order revenue</p></div></div>
                         <div class="revenue-tabs" role="group" aria-label="Revenue chart period">
                             <button type="button" data-sales-range="weekly">Weekly</button>
                             <button type="button" data-sales-range="monthly" class="active" aria-pressed="true">Monthly</button>
@@ -139,13 +147,13 @@
                 <div class="dashboard-right-stack">
                     <article class="dashboard-panel top-products-panel">
                         <div class="dashboard-panel-header">
-                            <div class="panel-title"><span class="panel-symbol"><i class="fa-solid fa-crown" aria-hidden="true"></i></span><div><h2>Top Selling Products</h2><p>Based on completed orders</p></div></div>
+                            <div class="panel-title"><span class="panel-symbol"><i class="fa-solid fa-crown" aria-hidden="true"></i></span><div><span class="card-label">BEST SELLERS</span><h2>Top Selling Products</h2><p>Based on completed orders</p></div></div>
                         </div>
                         <ul class="top-products-list" id="topSellingProducts"><li class="top-products-empty">Loading product data…</li></ul>
                     </article>
                     <article class="dashboard-panel gauge-panel">
                         <div class="dashboard-panel-header">
-                            <div class="panel-title"><span class="panel-symbol"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i></span><div><h2>Delivery Rate</h2><p>Delivered out of all orders</p></div></div>
+                            <div class="panel-title"><span class="panel-symbol"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i></span><div><span class="card-label">DELIVERY</span><h2>Delivery Rate</h2><p>Delivered out of all orders</p></div></div>
                         </div>
                         <div class="delivery-gauge" id="deliveryGauge"><div class="chart-empty">Loading order data…</div></div>
                     </article>
@@ -155,7 +163,7 @@
             <section class="dashboard-bottom-grid">
                 <article class="dashboard-panel recent-orders-panel">
                     <div class="dashboard-panel-header">
-                        <div class="panel-title"><span class="panel-symbol"><i class="fa-regular fa-clock" aria-hidden="true"></i></span><div><h2>Recent Orders</h2><p>Your latest customer orders</p></div></div>
+                        <div class="panel-title"><span class="panel-symbol"><i class="fa-regular fa-clock" aria-hidden="true"></i></span><div><span class="card-label">LATEST UPDATES</span><h2>Recent Orders</h2><p>Your latest customer orders</p></div></div>
                         <a href="/shopOwner/shopowner-orders" class="view-all-link">View All <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                     </div>
                     <div class="orders-table-wrapper">
@@ -168,7 +176,7 @@
 
                 <article class="dashboard-panel order-status-panel">
                     <div class="dashboard-panel-header">
-                        <div class="panel-title"><span class="panel-symbol"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i></span><div><h2>Orders by Status</h2><p>Current order breakdown</p></div></div>
+                        <div class="panel-title"><span class="panel-symbol"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i></span><div><span class="card-label">ORDERS</span><h2>Orders by Status</h2><p>Current order breakdown</p></div></div>
                     </div>
                     <ul class="order-status-list" id="orderStatusList"><li class="order-status-empty">Loading order data…</li></ul>
                 </article>
@@ -176,12 +184,12 @@
 
             <section class="dashboard-actions-row">
                 <article class="dashboard-panel quick-actions-panel">
-                    <div class="dashboard-panel-header"><div class="panel-title"><span class="panel-symbol"><i class="fa-solid fa-bolt" aria-hidden="true"></i></span><div><h2>Quick Actions</h2><p>Common shop tasks</p></div></div></div>
+                    <div class="dashboard-panel-header"><div class="panel-title"><span class="panel-symbol"><i class="fa-solid fa-bolt" aria-hidden="true"></i></span><div><span class="card-label">SHORTCUTS</span><h2>Quick Actions</h2><p>Common shop tasks</p></div></div></div>
                     <div class="quick-actions">
-                        <a class="quick-action" href="/shopOwner/shopowner-add-product"><span><i class="fa-solid fa-plus" aria-hidden="true"></i></span><strong>Add Product</strong></a>
-                        <a class="quick-action" href="/shopOwner/shopowner-products"><span><i class="fa-solid fa-box" aria-hidden="true"></i></span><strong>Manage Products</strong></a>
-                        <a class="quick-action" href="/shopOwner/shopowner-orders"><span><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i></span><strong>View Orders</strong></a>
-                        <a class="quick-action" href="/shopOwner/shopowner-categories"><span><i class="fa-solid fa-border-all" aria-hidden="true"></i></span><strong>Categories</strong></a>
+                        <a class="quick-action" href="/shopOwner/shopowner-add-product"><span class="action-icon"><i class="fa-solid fa-plus" aria-hidden="true"></i></span><span class="action-copy"><strong>Add Product</strong><small>List a new item in your shop</small></span><i class="fa-solid fa-arrow-right action-arrow" aria-hidden="true"></i></a>
+                        <a class="quick-action" href="/shopOwner/shopowner-products"><span class="action-icon"><i class="fa-solid fa-box" aria-hidden="true"></i></span><span class="action-copy"><strong>Manage Products</strong><small>Edit prices, photos and details</small></span><i class="fa-solid fa-arrow-right action-arrow" aria-hidden="true"></i></a>
+                        <a class="quick-action" href="/shopOwner/shopowner-orders"><span class="action-icon"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i></span><span class="action-copy"><strong>View Orders</strong><small>Review and update customer orders</small></span><i class="fa-solid fa-arrow-right action-arrow" aria-hidden="true"></i></a>
+                        <a class="quick-action" href="/shopOwner/shopowner-categories"><span class="action-icon"><i class="fa-solid fa-border-all" aria-hidden="true"></i></span><span class="action-copy"><strong>Categories</strong><small>Browse your product categories</small></span><i class="fa-solid fa-arrow-right action-arrow" aria-hidden="true"></i></a>
                     </div>
                 </article>
             </section>
@@ -206,9 +214,9 @@
 <script defer src="../../js/eventbox-transactions.js?v=booking-2-b2&amp;mvc=1"></script>
 <script defer src="../shopowner.js/shopowner-product-repository.js?v=2-b2&amp;mvc=1"></script>
 <script defer src="../shopowner.js/shopowner-order-repository.js?v=2-address-pay2&amp;mvc=1"></script>
-<script defer src="../shopowner.js/shopowner-dashboard.js?v=dusty-1-b2-jod&amp;mvc=1"></script>
+<script defer src="../shopowner.js/shopowner-dashboard.js?v=dusty-1-b2-jod-strip&amp;mvc=1"></script>
 <script defer src="../shopowner.js/shopowner-profile-header.js?v=hdr-4-b2&amp;mvc=1"></script>
-<script defer src="../shopowner.js/shopowner-shell.js?v=unread-1&amp;mvc=1"></script>
+<script defer src="../shopowner.js/shopowner-shell.js?v=no-studio-1&amp;mvc=1"></script>
 <script defer src="../../js/eventbox-brand.js?v=ar-labels-3-ai7&amp;mvc=1"></script>
 </body>
 

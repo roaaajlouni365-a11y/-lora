@@ -154,7 +154,7 @@ public sealed class PageStateFilter : IAsyncResultFilter
                 if (requested.StartsWith(Site.PagePrefix, StringComparison.Ordinal)) screen = requested;
             }
             var scopedKeys = PageDataKeys.For(screen, user, sync);
-            if (page == "shopowner-ai-studio") scopedKeys = ["eb.users.v1", "eb.notifications.v1", "eb.orders"];
+            if (page == "shopowner-ai-studio") scopedKeys = ["eb.users.v1", "eb.notifications.v1", "eb.orders", "shopProducts"];
             IEnumerable<string>? keys = scopedKeys;
             if (Site == SiteAreas.Customer && page is ("customer-login" or "customer-register" or "customer-forgot-password" or "customer-reset-password"))
                 keys = Array.Empty<string>();

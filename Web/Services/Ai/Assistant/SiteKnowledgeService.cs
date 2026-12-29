@@ -59,7 +59,7 @@ public sealed class SiteKnowledgeService(AppDbContext db, SupportKnowledge suppo
         {
             var list = support.Entries.Select(e => new SiteSource("help-" + e.Id, e.Title, Short(e.Text, 1200), "/Customer/customer.html/" + e.Page)).ToList();
             list.AddRange([
-                new("studio", "AI Studio / استوديو المناسبات", "Celebration planner, moodboard, budget allocation, coordinator matching, gift profiles and occasion calendar. مخطط المناسبات ولوحة الألوان والميزانية والهدايا والتقويم.", "/Customer/customer-ai-studio"),
+                new("studio", "AI Studio / استوديو المناسبات", "Gift DNA: save what each of your people likes and what to avoid, then get gift suggestions for them within your budget. ملفات ذوق الهدايا: احفظ ذوق كل شخص واحصل على هدايا تناسبه ضمن ميزانيتك.", "/Customer/customer-ai-studio"),
                 new("catalog", "Marketplace / السوق", "Élora offers products and event services. Customers can browse categories, view prices and availability on product pages, and review checkout totals. السوق يعرض المنتجات وخدمات المناسبات والأسعار والتوفر.", "/Customer/customer-categories"),
                 new("providers", "Event services / خدمات المناسبات", "Customers can browse coordinators, photographers and other event services and request a booking from the service page. يمكن تصفح خدمات المناسبات وطلب الحجز من صفحة الخدمة.", "/Customer/customer-coordinators")
             ]);
@@ -134,17 +134,54 @@ public sealed class SiteKnowledgeService(AppDbContext db, SupportKnowledge suppo
         if (!options.Value.Enabled) return;
         await LoadPublicIndexAsync(ct);
         var sources = await Sources(ct, false);
-        var missing = sources.Select(SourceText).Concat(QuestionMeaning.Examples.SelectMany(x => x.Said)).Concat(PersonExamples.All.Select(x => x.Said)).Concat(TalkMeaning.All.SelectMany(x => x.Said)).Distinct().Where(t => !cache.TryGetValue<float[]>(VectorKey(t), out _)).ToList();
+        // Texts of the shop can change; the example sentences cannot. Embedding those takes minutes on a processor and slows every answer meanwhile, so it happens once.
+        var changing = sources.Select(SourceText).ToHashSet();
+        var missing = changing.Concat(QuestionMeaning.Examples.SelectMany(x => x.Said)).Concat(PersonExamples.All.Select(x => x.Said)).Concat(TalkMeaning.All.SelectMany(x => x.Said)).Concat(SiteFaq.All.SelectMany(x => x.Asked.Append(x.Ar))).Distinct().Where(t => !cache.TryGetValue<float[]>(VectorKey(t), out _)).ToList();
         foreach (var batch in missing.Chunk(Math.Max(1, options.Value.BatchSize)))
         {
             var vectors = await embeddings.EmbedAsync(batch, TimeSpan.FromSeconds(options.Value.TimeoutSeconds), ct);
             for (int i = 0; i < batch.Length; i++)
-                cache.Set(VectorKey(batch[i]), vectors[i], TimeSpan.FromMinutes(30));
+                if (changing.Contains(batch[i])) cache.Set(VectorKey(batch[i]), vectors[i], TimeSpan.FromMinutes(30));
+                else cache.Set(VectorKey(batch[i]), vectors[i], new Microsoft.Extensions.Caching.Memory.MemoryCacheEntryOptions { Priority = Microsoft.Extensions.Caching.Memory.CacheItemPriority.NeverRemove });
         }
     }
     /// <summary>Measured on the test questions: from here the nearest example was always the right meaning. Below it the language model decides.</summary>
     const double SameMeaning = 0.86;
 
+    /// <summary>The site questions nearest in meaning to the last message, the likeliest first. Offered as buttons when the answer is not certain.</summary>
+    public List<SiteFaq.Entry> FaqNear { get; private set; } = [];
+    /// <summary>The nearest one when it is likely but not certain: it answers only what nothing else has answered.</summary>
+    public SiteFaq.Entry? FaqLikely { get; private set; }
+    /// <summary>The site question with the same meaning when that is clear, otherwise null. Measured on 189 reworded questions, each left out of
+    /// what it was compared with: 102 of the 104 taken here were right. The language model is not asked: it chose worse, and slowly.</summary>
+    public async Task<SiteFaq.Entry?> FaqAsync(string question, CancellationToken ct)
+    {
+        FaqNear = []; FaqLikely = null;
+        var rival = (await NearestAsync(question, 1, ct, people: true)).FirstOrDefault(); if (rival.Said == null) return null;
+        float[]? Known(string said) => cache.TryGetValue<float[]>(VectorKey(said), out var v) ? v : null;
+        var answers = SiteFaq.All.Select(x => (Entry: x, Asked: x.Asked.Select(Known).ToList(), Answer: Known(x.Ar))).ToList();
+        if (answers.Any(x => x.Answer == null || x.Asked.Contains(null)) || await QuestionAsync(question, ct) is not { } asked) return null;
+        // What is answered counts a little too: it separates questions that share most of their words.
+        var near = answers.Select(x => { var said = x.Asked.Max(v => (double)Cosine(asked, v!)); return (x.Entry, Said: said, Score: 0.7 * said + 0.3 * Cosine(asked, x.Answer!)); }).OrderByDescending(x => x.Score).Take(3).ToList();
+        var (best, lead) = (near[0], near[0].Score - near[1].Score);
+        FaqNear = near.Where(x => x.Score >= 0.55 && x.Score > rival.Score - 0.16).Select(x => x.Entry).ToList();
+        if (best.Said >= SameMeaning && best.Said >= rival.Score) return best.Entry;
+        if (best.Score < 0.62 || lead < 0.02) return null;
+        // It has to be clearly nearer than what the assistant already knows how to answer: shopping, a person, an order, everyday questions.
+        if (best.Said >= rival.Score + 0.02 && rival.Meaning is not ("shop" or "service" or "person" or "orders")) FaqLikely = best.Entry;
+        return best.Said >= rival.Score + 0.045 ? best.Entry : null;
+    }
+    (string Text, float[] Vector)? lastQuestion;
+    /// <summary>One message is compared with several lists; it is embedded once.</summary>
+    async Task<float[]?> QuestionAsync(string question, CancellationToken ct)
+    {
+        if (lastQuestion is { } last && last.Text == question) return last.Vector;
+        float[]? vector;
+        try { vector = (await embeddings.EmbedAsync([question], TimeSpan.FromSeconds(options.Value.QueryTimeoutSeconds), ct)).FirstOrDefault(); }
+        catch (AiProviderException) { return null; }
+        if (vector != null) lastQuestion = (question, vector);
+        return vector;
+    }
     /// <summary>Which everyday question this is, or null when none is close enough, or when it is about shopping, a person or an order.</summary>
     /// <param name="asks">A question: only a clear request for a gift is not sent to the language model. A plain "بدي شوكولاتة فاخرة" never waits for it.</param>
     /// <summary>Other meanings the last question may have had, the likeliest first. Empty when the examples agree with the answer:
@@ -194,7 +231,7 @@ public sealed class SiteKnowledgeService(AppDbContext db, SupportKnowledge suppo
         }
         catch (AiProviderException) { return []; }
     }
-    static bool Names(string question) { var f = ArabicText.Fold(question); return GiftLexicon.AnyTerm(f, ["هدية", "هدايا", "gift", "gifts"]) || GiftLexicon.Topics.Any(t => GiftLexicon.Mentions(f, t)); }
+    public static bool Names(string question) { var f = ArabicText.Fold(question); return GiftLexicon.AnyTerm(f, ["هدية", "هدايا", "gift", "gifts"]) || GiftLexicon.Topics.Any(t => GiftLexicon.Mentions(f, t)); }
     /// <summary>The situation of a message that asks the store for nothing ("خطبت اليوم"), or null when it is about a gift, a person or the shop.</summary>
     /// <param name="slack">How much closer another meaning may be. 0: talk has to be the closest, so questions and described people keep their own
     /// answers (on 960 messages of the other tests 100 are left for the model to decide). 1: nothing else could answer it.</param>
@@ -250,10 +287,7 @@ public sealed class SiteKnowledgeService(AppDbContext db, SupportKnowledge suppo
         if (people) known.AddRange(PersonExamples.All.Select(x => (x.Said, Meaning: "person", Vector: cache.TryGetValue<float[]>(VectorKey(x.Said), out var v) ? v : null)).Where(x => x.Vector != null));
         // Until the start-up indexing is finished there is nothing to compare with.
         if (known.Count < QuestionMeaning.Examples.Sum(x => x.Said.Length)) return [];
-        float[]? asked;
-        try { asked = (await embeddings.EmbedAsync([question], TimeSpan.FromSeconds(options.Value.QueryTimeoutSeconds), ct)).FirstOrDefault(); }
-        catch (AiProviderException) { return []; }
-        if (asked == null) return [];
+        if (await QuestionAsync(question, ct) is not { } asked) return [];
         return known.Select(x => (x.Said, x.Meaning, Score: (double)Cosine(asked, x.Vector!))).OrderByDescending(x => x.Score).Take(count).ToList();
     }
     async Task<List<(SiteSource Source, double Score)>> Rank(string question, CancellationToken ct, bool useEmbeddings)

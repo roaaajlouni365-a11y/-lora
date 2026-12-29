@@ -8,6 +8,19 @@ document.addEventListener('DOMContentLoaded', () => {
   const dialog = modal.querySelector('.application-dialog'), modalBody = $('applicationModalBody');
   const pageSize = 5;
   let page = 1, activeApplicationId = null, returnFocus = null;
+  // Each number at the top opens the applications it counts.
+  const statCards = ['All', 'Pending', 'Approved', 'Rejected'].map((status, index) => [document.querySelectorAll('.coordinator-stat')[index], status]).filter(([stat]) => stat);
+  statCards.forEach(([stat, status]) => {
+    const show = () => { search.value = ''; filter.value = status; page = 1; render(); document.querySelector('.coordinator-panel')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); };
+    stat.setAttribute('role', 'button'); stat.tabIndex = 0;
+    stat.addEventListener('click', show);
+    stat.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); show(); } });
+  });
+  // The whole application card opens its details; its button stays the keyboard way in.
+  host.addEventListener('click', event => {
+    if (event.target.closest('a,button') || String(window.getSelection?.() || '')) return;
+    event.target.closest('.application-card')?.querySelector('[data-view-details]')?.click();
+  });
   const requestedStatus = new URLSearchParams(location.search).get('status');
   if (['Pending', 'Approved', 'Rejected'].includes(requestedStatus)) filter.value = requestedStatus;
   const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
@@ -247,6 +260,7 @@ document.addEventListener('DOMContentLoaded', () => {
     host.innerHTML = visible.length ? visible.map(card).join('') : `<div class="coordinator-empty"><i class="fa-regular fa-folder-open" aria-hidden="true"></i><p>${applications().length ? 'No coordinator applications match your search or filter.' : 'No coordinator applications have been submitted yet.'}</p></div>`;
     const pagination = $('coordinatorPagination');
     window.EloraShowMore.render(pagination, visible.length, records.length, () => { page++; render(); });
+    statCards.forEach(([stat, status]) => stat.setAttribute('aria-pressed', String(filter.value === status)));
 
     if (activeApplicationId) {
       const active = applications().find(user => String(user.id) === String(activeApplicationId));

@@ -5,50 +5,56 @@
 <main>
 <section class="studio-intro"><span class="studio-eyebrow">ÉLORA · AI STUDIO</span>
 <h1 data-en="@(shop ? "Store Copilot" : "Celebration Studio")" data-ar="@(shop ? "مساعد المتجر" : "استوديو المناسبات")">@(shop ? "Store Copilot" : "Celebration Studio")</h1>
-<p data-en="@(shop ? "Explore your sales and create product drafts." : "Plan an occasion, discover gifts and keep track of special dates.")" data-ar="@(shop ? "حلّل مبيعاتك وأنشئ مسودات للمنتجات." : "خطط لمناسبتك واكتشف الهدايا وتابع تواريخك المهمة.")">@(shop ? "Explore your sales and create product drafts." : "Plan an occasion, discover gifts and keep track of special dates.")</p>
+<p data-en="@(shop ? "Explore your sales and create product drafts." : "Save what your loved ones like and find gifts that suit them.")" data-ar="@(shop ? "حلّل مبيعاتك وأنشئ مسودات للمنتجات." : "احفظ ذوق أحبابك واكتشف هدايا تناسبهم.")">@(shop ? "Explore your sales and create product drafts." : "Save what your loved ones like and find gifts that suit them.")</p>
 </section>
 @if (shop)
 {
-<section class="studio-panel"><h2 data-en="Product assistant" data-ar="مساعد المنتجات">Product assistant</h2>
-<label><span data-en="Product" data-ar="المنتج">Product</span><select id="shop-product"></select></label>
-<p id="shop-stats"></p>
-<button class="primary" id="make-copy" data-en="Generate draft" data-ar="إنشاء مسودة">Generate draft</button>
-<label><span data-en="Editable draft" data-ar="مسودة قابلة للتعديل">Editable draft</span><textarea id="copy-result" rows="7"></textarea></label>
-<label><span data-en="Promotion idea" data-ar="فكرة عرض ترويجي">Promotion idea</span><textarea id="promotion-result" rows="4"></textarea></label>
-<button id="copy-text" data-en="Copy draft" data-ar="نسخ المسودة">Copy draft</button>
+<div class="copilot">
+<section class="studio-panel copilot-product"><h2 data-en="Product" data-ar="المنتج">Product</h2>
+<label><span data-en="Choose a product" data-ar="اختر منتجًا">Choose a product</span><select id="shop-product"></select></label>
+<div class="copilot-item" id="shop-item" hidden>
+<div class="copilot-photo" id="shop-photo"></div>
+<div><strong id="shop-name"></strong><span id="shop-meta"></span></div>
+</div>
+<dl class="copilot-stats" id="shop-stats" hidden>
+<div><dt data-en="In stock" data-ar="المخزون">In stock</dt><dd id="stat-stock"></dd></div>
+<div><dt data-en="Units ordered" data-ar="الوحدات المطلوبة">Units ordered</dt><dd id="stat-units"></dd></div>
+<div><dt data-en="Order value" data-ar="قيمة الطلبات">Order value</dt><dd id="stat-value"></dd></div>
+<div><dt data-en="Last 30 days" data-ar="آخر 30 يومًا">Last 30 days</dt><dd id="stat-recent"></dd><small id="stat-previous"></small></div>
+</dl>
+<button type="button" class="primary" id="make-copy" data-en="Generate draft" data-ar="إنشاء مسودة">Generate draft</button>
+<p id="studio-status" role="status" aria-live="polite"></p>
+<div class="copilot-empty" id="shop-empty" hidden><p data-en="Add a product first, then the assistant can write for it." data-ar="أضف منتجًا أولًا، ثم يكتب المساعد له.">Add a product first, then the assistant can write for it.</p><a href="/shopOwner/shopowner-products" data-en="Go to Products" data-ar="افتح المنتجات">Go to Products</a></div>
 </section>
+<div class="copilot-drafts">
+<section class="studio-panel"><h2 data-en="Product description" data-ar="وصف المنتج">Product description</h2>
+<div class="copilot-current"><span data-en="On the product now" data-ar="الموجود على المنتج الآن">On the product now</span><p id="current-description"></p></div>
+<label><span data-en="New description" data-ar="الوصف الجديد">New description</span><textarea id="copy-result" rows="6" aria-describedby="copy-count"></textarea></label>
+<small id="copy-count"></small>
+<div class="copilot-actions">
+<button type="button" class="primary" id="use-copy" disabled data-en="Use this description" data-ar="استخدم هذا الوصف">Use this description</button>
+<button type="button" id="copy-text" disabled data-en="Copy" data-ar="نسخ">Copy</button>
+<button type="button" id="undo-copy" hidden data-en="Undo" data-ar="تراجع">Undo</button>
+<span id="copy-saved" role="status" aria-live="polite"></span>
+</div>
+</section>
+<section class="studio-panel"><h2 data-en="Promotion idea" data-ar="فكرة عرض ترويجي">Promotion idea</h2>
+<p class="copilot-note" data-en="A suggestion only. It does not create an offer or change the price." data-ar="اقتراح فقط، لا ينشئ عرضًا ولا يغيّر السعر.">A suggestion only. It does not create an offer or change the price.</p>
+<label><span data-en="Idea" data-ar="الفكرة">Idea</span><textarea id="promotion-result" rows="4"></textarea></label>
+<div class="copilot-actions"><button type="button" id="copy-promotion" disabled data-en="Copy" data-ar="نسخ">Copy</button></div>
+</section>
+</div>
+</div>
 }
 else
 {
-<nav class="studio-tabs" aria-label="Studio sections">
-<button data-tab="planner" aria-selected="true" data-en="Planner &amp; moodboard" data-ar="المخطط ولوحة الألوان">Planner &amp; moodboard</button>
-<button data-tab="dna" aria-selected="false" data-en="Gift DNA" data-ar="ذوق الهدايا">Gift DNA</button>
-<button data-tab="calendar" aria-selected="false" data-en="Occasion calendar" data-ar="تقويم المناسبات">Occasion calendar</button>
-</nav>
-<section class="studio-panel" id="planner">
-<form id="plan-form">
-<div class="studio-grid">
-<label><span data-en="Occasion" data-ar="المناسبة">Occasion</span><input name="occasion" required maxlength="100" placeholder="Engagement" /></label>
-<label><span data-en="City" data-ar="المدينة">City</span><input name="city" maxlength="80" placeholder="Amman" /></label>
-<label><span data-en="Budget (JOD)" data-ar="الميزانية (دينار)">Budget (JOD)</span><input name="budget" type="number" min="5" max="20000" step="0.01" required /></label>
-<label><span data-en="Date (optional)" data-ar="التاريخ (اختياري)">Date (optional)</span><input name="date" type="date" /></label>
-<label><span data-en="Time in Amman (optional)" data-ar="الوقت بتوقيت عمّان (اختياري)">Time in Amman (optional)</span><input name="time" type="time" /></label>
-<label><span data-en="Style" data-ar="الطابع">Style</span><input name="style" maxlength="160" placeholder="Champagne, lavender, sage" /></label>
-<label><span data-en="Coordinator reserve (JOD)" data-ar="مبلغ مخصص للمنسق (دينار)">Coordinator reserve (JOD)</span><input name="reserve" type="number" min="0" step=".01" value="0" /></label>
-</div>
-<details><summary data-en="Budget categories and priorities" data-ar="فئات الميزانية والأولويات">Budget categories and priorities</summary>
-<p data-en="Choose categories to include. Leave all unchecked to include every category." data-ar="اختر الفئات المطلوبة. اتركها دون تحديد لاختيار كل الفئات.">Choose categories to include. Leave all unchecked to include every category.</p>
-<div id="category-options" class="studio-grid"></div>
-</details>
-<button class="primary" data-en="Build my plan" data-ar="أنشئ خطتي">Build my plan</button>
-<button type="button" id="save-plan" data-en="Save settings" data-ar="احفظ الإعدادات">Save settings</button>
-<button type="button" id="load-plan" data-en="Load saved settings" data-ar="حمّل الإعدادات المحفوظة" disabled>Load saved settings</button>
-<button type="button" id="remove-plan" data-en="Remove saved settings" data-ar="احذف الإعدادات المحفوظة" disabled>Remove saved settings</button>
-</form>
-<div id="plan-result" aria-live="polite"></div>
-</section>
-<section class="studio-panel" id="dna" hidden>
+<section class="studio-panel" id="dna">
 <h2 data-en="Personal gift profiles" data-ar="ملفات ذوق الهدايا">Personal gift profiles</h2>
+<div class="studio-empty" id="dna-empty" hidden>
+<p data-en="Add the person you are buying for first. Then you can save what they like and find gifts for them." data-ar="أضف الشخص الذي تشتري له أولًا، ثم يمكنك حفظ ذوقه واقتراح هدايا له.">Add the person you are buying for first. Then you can save what they like and find gifts for them.</p>
+<a class="studio-link" href="/Customer/customer-recipients" data-en="Add a person" data-ar="إضافة شخص">Add a person</a>
+</div>
+<div id="dna-form" hidden>
 <label><span data-en="Recipient" data-ar="المستلم">Recipient</span><select id="dna-recipient"></select></label>
 <label><span data-en="Interests, separated by commas" data-ar="الاهتمامات مفصولة بفواصل">Interests, separated by commas</span><input id="dna-interests" maxlength="300" /></label>
 <label><span data-en="Avoid, separated by commas" data-ar="أشياء لتجنبها، مفصولة بفواصل">Avoid, separated by commas</span><input id="dna-avoid" maxlength="300" /></label>
@@ -64,14 +70,11 @@ else
 <label><span data-en="Gift budget (JOD)" data-ar="ميزانية الهدية (دينار)">Gift budget (JOD)</span><input id="gift-budget" type="number" min="1" max="5000" step=".01" /></label>
 <button id="gift-find" class="primary" data-en="Find gifts" data-ar="اقترح هدايا">Find gifts</button>
 <div id="gift-result" aria-live="polite"></div>
-</section>
-<section class="studio-panel" id="calendar" hidden>
-<h2 data-en="Upcoming occasions" data-ar="المناسبات القادمة">Upcoming occasions</h2>
-<label class="studio-check"><input id="calendar-consent" type="checkbox" /><span data-en="Use my saved reminders to suggest plans for the next 90 days." data-ar="أوافق على استخدام تذكيراتي المحفوظة لاقتراح خطط للتسعين يومًا القادمة.">Use my saved reminders to suggest plans for the next 90 days.</span></label>
-<button id="save-calendar" class="primary" data-en="Save preference" data-ar="احفظ التفضيل">Save preference</button>
-<a href="/Customer/customer-reminders" data-en="Manage reminders" data-ar="إدارة التذكيرات">Manage reminders</a>
-<div id="calendar-result"></div>
+</div>
 </section>
 }
+@if (!shop)
+{
 <p id="studio-status" role="status" aria-live="polite"></p>
+}
 </main>

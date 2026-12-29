@@ -60,6 +60,7 @@ public static class ServiceGallery
             {
                 known[reference] = source;
                 known[Reference(id, i, source, "/EventCoordinator/api/service-images/")!] = source;
+                known[Reference(id, i, source, AdminMedia.Services)!] = source;
                 known[source] = source;
             }
         }

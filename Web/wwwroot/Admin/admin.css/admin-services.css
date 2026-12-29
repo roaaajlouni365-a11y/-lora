@@ -6,23 +6,23 @@
 
 :root {
     --primary: #700B12;
-    --primary-dark: #4B0000;
+    --primary-dark: #2F2119;
 
-    --pink: #DEBAB6;
-    --light-pink: #F2DFDB;
+    --pink: #EADFCE;
+    --light-pink: #F4EBDF;
 
     --cream: #fff9f1;
     --white: #ffffff;
 
-    --text: #4B0000;
-    --muted: #6B6260;
-    --border: #E5D5CE;
+    --text: #2F2119;
+    --muted: #6D5A4C;
+    --border: #E4D6C3;
 
     --success: #527A45;
     --warning: #B68A45;
     --danger: #A62C35;
 
-    --background: #F6E9E5;
+    --background: #FBF6EE;
 }
 
 body {
@@ -50,7 +50,7 @@ body {
     display: flex;
     flex-direction: column;
 
-    background: #A65B60;
+    background: #700B12;
 
     z-index: 100;
 }
@@ -100,7 +100,7 @@ body {
 
     border-radius: 10px;
 
-    color:#6B6260;
+    color:#6D5A4C;
 
     text-decoration: none;
 
@@ -111,7 +111,7 @@ body {
 .sidebar-menu a.active {
     background: var(--pink);
 
-    color: #A65B60;
+    color: #700B12;
 }
 
 .sidebar-menu i {
@@ -191,7 +191,7 @@ body {
 
     border-radius: 9px;
 
-    background: #A65B60;
+    background: #700B12;
 
     color: var(--white);
 
@@ -226,7 +226,7 @@ body {
 
     background: var(--light-pink);
 
-    color: #A65B60;
+    color: #700B12;
 }
 
 .header-admin h4 {
@@ -257,7 +257,7 @@ body {
 
     background: var(--white);
 
-    color: #A65B60;
+    color: #700B12;
 
     text-decoration: none;
 }
@@ -331,7 +331,7 @@ body {
 
     background: var(--light-pink);
 
-    color: #A65B60;
+    color: #700B12;
 }
 
 .stat-card p {
@@ -431,7 +431,7 @@ body {
 
 .search-box input:focus,
 .toolbar select:focus {
-    border-color: #A65B60;
+    border-color: #700B12;
 }
 
 
@@ -476,7 +476,7 @@ body {
 
     background: var(--cream);
 
-    color: #A65B60;
+    color: #700B12;
 
     font-size: 42px;
 }
@@ -605,7 +605,7 @@ body {
 }
 
 .provider-line i {
-    color: #A65B60;
+    color: #700B12;
 }
 
 .service-footer {
@@ -623,7 +623,7 @@ body {
 }
 
 .service-price strong {
-    color: #A65B60;
+    color: #700B12;
 
     font-size: 15px;
 }
@@ -650,7 +650,7 @@ body {
 
     background: var(--white);
 
-    color: #A65B60;
+    color: #700B12;
 
     cursor: pointer;
 
@@ -816,7 +816,7 @@ body {
 
     border-radius: 9px;
 
-    background: #A65B60;
+    background: #700B12;
 
     color: var(--white);
 
@@ -880,7 +880,7 @@ body {
 
     background: var(--white);
 
-    color: #A65B60;
+    color: #700B12;
 }
 
 .confirm-delete-btn {
@@ -1004,34 +1004,34 @@ body {
 
 }
 /* Services: reference sizing + visible Add Service button (site palette) */
-.sv-main>header.top-header h1{font:700 44px "Playfair Display",Georgia,serif!important;color:#4B0000!important}
+.sv-main>header.top-header h1{font:700 44px "Playfair Display",Georgia,serif!important;color:#2F2119!important}
 .sv-main>header.top-header{align-items:center!important;margin-bottom:26px!important}
 html body .sv-main .top-header a.add-btn,html body .sv-main a.sv-first-btn{display:inline-flex!important;align-items:center;gap:10px;text-decoration:none;font:600 16px "DM Sans",Arial,sans-serif!important;white-space:nowrap;transition:background .15s,box-shadow .15s,color .15s}
 html body .sv-main .top-header a.add-btn{height:50px;padding:0 26px!important;border-radius:12px!important;background:#700B12!important;color:#fff!important}
 html body .sv-main .top-header a.add-btn i{color:#fff!important}
 html body .sv-main .top-header a.add-btn:hover{background:#700B12!important;box-shadow:0 6px 14px rgba(112,11,18,.22)}
 .sv-main .stats-grid{gap:20px!important;margin-bottom:24px!important}
-.sv-main .stat-card{display:flex!important;align-items:center;gap:20px;padding:20px 22px!important;border:1px solid #E5D5CE!important;border-radius:18px!important;background:#fff!important;box-shadow:0 4px 14px rgba(75,0,0,.04)!important}
-.sv-main .stat-icon{display:grid!important;place-items:center;flex:0 0 66px;width:66px!important;height:66px!important;border-radius:16px!important;background:#F2DFDB!important;color:#700B12!important;font-size:26px!important}
-.sv-main .stat-card p{margin:0!important;color:#4B0000!important;font-size:16px!important}
-.sv-main .stat-card h3{margin:4px 0 0!important;font:700 30px "DM Sans",Arial,sans-serif!important;color:#4B0000!important}
+.sv-main .stat-card{display:flex!important;align-items:center;gap:20px;padding:20px 22px!important;border:1px solid #E4D6C3!important;border-radius:18px!important;background:#fff!important;box-shadow:0 4px 14px rgba(75,0,0,.04)!important}
+.sv-main .stat-icon{display:grid!important;place-items:center;flex:0 0 66px;width:66px!important;height:66px!important;border-radius:16px!important;background:#F4EBDF!important;color:#700B12!important;font-size:26px!important}
+.sv-main .stat-card p{margin:0!important;color:#2F2119!important;font-size:16px!important}
+.sv-main .stat-card h3{margin:4px 0 0!important;font:700 30px "DM Sans",Arial,sans-serif!important;color:#2F2119!important}
 .sv-main .services-card,.sv-main section.services-card{padding:28px 30px!important;border-radius:20px!important}
-.sv-main .services-card h2,.sv-main .card-header h2{font:700 26px "Playfair Display",Georgia,serif!important;color:#4B0000!important}
-.sv-main .card-header p{font-size:15px!important;color:#6B6260!important}
+.sv-main .services-card h2,.sv-main .card-header h2{font:700 26px "Playfair Display",Georgia,serif!important;color:#2F2119!important}
+.sv-main .card-header p{font-size:15px!important;color:#6D5A4C!important}
 .sv-main .filters input,.sv-main .filters select,.sv-main .search-box input,.sv-main .filter-select{height:48px!important;font-size:16px!important;border-radius:12px!important}
 .sv-main .empty-state{padding:46px 20px 14px!important;text-align:center}
-.sv-main .empty-state i{font-size:46px!important;color:#6B6260!important}
-.sv-main .empty-state h3{margin:16px 0 6px!important;font:700 24px "DM Sans",Arial,sans-serif!important;color:#4B0000!important}
-.sv-main .empty-state p{font-size:16px!important;color:#6B6260!important}
+.sv-main .empty-state i{font-size:46px!important;color:#6D5A4C!important}
+.sv-main .empty-state h3{margin:16px 0 6px!important;font:700 24px "DM Sans",Arial,sans-serif!important;color:#2F2119!important}
+.sv-main .empty-state p{font-size:16px!important;color:#6D5A4C!important}
 html body .sv-main a.sv-first-btn{margin-top:22px;height:50px;padding:0 26px;border:1.5px solid #700B12;border-radius:12px;background:#fff;color:#700B12!important}
 html body .sv-main a.sv-first-btn i{font-size:16px!important;color:#700B12!important;margin:0!important}
 html body .sv-main a.sv-first-btn:hover{background:#700B12;color:#fff!important}
 html body .sv-main a.sv-first-btn:hover i{color:#fff!important}
 @media(max-width:600px){.sv-main>header.top-header h1{font-size:34px!important}html body .sv-main .top-header a.add-btn{height:44px;padding:0 16px!important;font-size:14px!important}}
 .sv-main .services-section{padding:28px 30px!important;border-radius:20px!important}
-.sv-main .section-header h2{margin:0!important;font:700 26px "Playfair Display",Georgia,serif!important;color:#4B0000!important}
-.sv-main .section-header p{margin:4px 0 0!important;font-size:15px!important;color:#6B6260!important}
+.sv-main .section-header h2{margin:0!important;font:700 26px "Playfair Display",Georgia,serif!important;color:#2F2119!important}
+.sv-main .section-header p{margin:4px 0 0!important;font-size:15px!important;color:#6D5A4C!important}
 .sv-main .toolbar{gap:18px!important;margin-top:22px!important}
 .sv-main .toolbar .search-box{height:50px!important;border-radius:12px!important}
 .sv-main .toolbar .search-box input{font-size:16px!important}
-.sv-main .toolbar select{height:50px!important;padding:0 16px!important;border-radius:12px!important;font:600 16px "DM Sans",Arial,sans-serif!important;color:#4B0000!important}
+.sv-main .toolbar select{height:50px!important;padding:0 16px!important;border-radius:12px!important;font:600 16px "DM Sans",Arial,sans-serif!important;color:#2F2119!important}

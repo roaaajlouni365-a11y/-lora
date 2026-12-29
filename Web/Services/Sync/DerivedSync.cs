@@ -31,7 +31,7 @@ public sealed class AdminPeopleSync(string key, bool providers) : ISyncHandler
         var db = ctx.Db;
         var q = db.Users.AsNoTracking().Include(u => u.ProviderProfile).Where(u => u.DeletedAt == null);
         q = providers ? q.Where(u => u.AppRole == AppRoles.ShopOwner || u.AppRole == AppRoles.EventCoordinator) : q.Where(u => u.AppRole == AppRoles.Customer);
-        var users = await q.OrderBy(u => u.CreatedAt).ToListAsync();
+        var users = SyncHelpers.ReadWithPictures(q.OrderBy(u => u.CreatedAt));
         var ids = users.Select(u => u.Id).ToList();
         var orders = providers
             ? await db.OrderFulfillments.AsNoTracking().Where(f => ids.Contains(f.ShopOwnerId)).GroupBy(f => f.ShopOwnerId).Select(g => new { Id = g.Key, N = g.Count() }).ToListAsync()

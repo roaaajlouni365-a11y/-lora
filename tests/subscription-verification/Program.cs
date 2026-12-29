@@ -122,6 +122,53 @@ if(command is "payment-check" or "start-noreturn" or "webhook-check"){
     }
     Console.WriteLine("PAYMENT CHECKS "+passed);return;
 }
+if(command=="admin-edit"){
+    // Administrator edits: period, cancellation, prepaid renewals and the coordinator's booking access stay in step.
+    async Task<SubscriptionAdminService.Result> Edit(string id,string status,DateTime? end,string? note=null,DateTime? seenEnd=null){
+        await using var db=Open();var admin=await db.Users.SingleAsync(u=>u.Id=="admin");var now=DateTime.UtcNow;
+        var p=await db.ProviderSubscriptions.AsNoTracking().Where(s=>s.ClientId==id).Select(s=>new{s.Status,Start=(DateTime?)s.StartsAt,s.EndsAt}).FirstOrDefaultAsync()
+            ??await db.CustomerSubscriptions.AsNoTracking().Where(s=>s.ClientId==id).Select(s=>new{s.Status,Start=s.StartsAt,s.EndsAt}).FirstOrDefaultAsync();
+        var shown=p==null?null:p.Status!="Active"?p.Status:p.EndsAt<=now?"Expired":p.Start>now?"Scheduled":"Active";
+        return await new SubscriptionAdminService(db,Notices(db)).UpdateAsync(admin,id,new(status,end,note,shown,seenEnd??p?.EndsAt));
+    }
+    async Task<ProviderSubscription> Sub(string id){await using var db=Open();return await db.ProviderSubscriptions.AsNoTracking().SingleAsync(s=>s.ClientId==id);}
+    async Task<ApplicationUser> Owner(){await using var db=Open();return await db.Users.AsNoTracking().SingleAsync(u=>u.Id=="coordinator");}
+    bool Near(DateTime? a,DateTime? b)=>a!=null&&b!=null&&Math.Abs((a.Value-b.Value).TotalSeconds)<30;
+    var t0=DateTime.UtcNow;DateTime end1=t0.AddDays(10),end2=t0.AddDays(40);
+    ProviderSubscription Row(string id,DateTime from,DateTime? to,string status)=>new(){ClientId=id,ProviderId="coordinator",PlanKey="fixture-month",Amount=10,StartsAt=from,EndsAt=to,Status=status};
+    await using(var db=Open()){
+        db.ProviderSubscriptions.AddRange(Row("ed-current",t0.AddDays(-20),end1,"Active"),Row("ed-next",end1,end2,"Active"),Row("ed-pending",t0,null,"Pending"));
+        db.CustomerSubscriptions.Add(new(){ClientId="ed-customer",CustomerId="customer",PlanKey="fixture-month",Price=10,StartsAt=t0.AddDays(-5),EndsAt=end1,Status="Active",PaymentStatus="Paid"});
+        var u=await db.Users.SingleAsync(u=>u.Id=="coordinator");u.SubscriptionStatus="Active";u.SubscriptionExpiresAt=end2;await db.SaveChangesAsync();
+    }
+    Check(!(await Edit("ed-current","Paid",end1)).Ok,"unknown status refused");
+    Check(!(await Edit("ed-current","Active",t0.AddDays(-1))).Ok,"past end date refused");
+    Check(!(await Edit("ed-current","Active",t0.AddYears(9))).Ok,"far end date refused");
+    Check(!(await Edit("ed-current","Active",end1)).Ok,"unchanged edit refused");
+    Check(!(await Edit("ed-current","Active",end1.AddDays(3),null,end1.AddDays(1))).Ok,"stale edit refused");
+    Check(!(await Edit("ed-pending","Active",end1)).Ok,"unpaid subscription cannot be activated");
+    Check(!(await Edit("missing","Cancelled",null)).Ok,"missing subscription refused");
+    Check((await Edit("ed-current","Active",end1.AddDays(5),"Extra days")).Ok,"extend current period");
+    Check(Near((await Sub("ed-current")).EndsAt,end1.AddDays(5))&&Near((await Sub("ed-next")).StartsAt,end1.AddDays(5))&&Near((await Sub("ed-next")).EndsAt,end2.AddDays(5)),"prepaid renewal moves with it");
+    Check(Near((await Owner()).SubscriptionExpiresAt,end2.AddDays(5)),"account access extended");
+    Check((await Edit("ed-current","Cancelled",null)).Ok,"cancel current period");
+    var next=await Sub("ed-next");
+    Check(Near(next.StartsAt,DateTime.UtcNow)&&Near(next.EndsAt,DateTime.UtcNow.AddDays(30)),"prepaid renewal starts now with all its days");
+    Check(ProviderSubscriptionAccess.Active(await Owner(),DateTime.UtcNow)&&Near((await Owner()).SubscriptionExpiresAt,next.EndsAt),"access continues on the renewal");
+    Check(!(await Edit("ed-current","Active",end1)).Ok,"second active subscription refused");
+    Check((await Edit("ed-next","Cancelled",null)).Ok&&!ProviderSubscriptionAccess.Active(await Owner(),DateTime.UtcNow),"cancelling the last one stops access");
+    Check((await Edit("ed-current","Active",end1)).Ok&&ProviderSubscriptionAccess.Active(await Owner(),DateTime.UtcNow)&&Near((await Owner()).SubscriptionExpiresAt,end1),"reactivation restores access");
+    await using(var db=Open()){(await db.ProviderSubscriptions.SingleAsync(s=>s.ClientId=="ed-current")).StartsAt=t0.AddDays(5);await db.SaveChangesAsync();}
+    Check((await Edit("ed-current","Cancelled",null)).Ok&&Near((await Owner()).SubscriptionExpiresAt,t0.AddDays(5)),"cancelling a future period keeps the access before it");
+    Check((await Edit("ed-pending","Cancelled",null)).Ok&&Near((await Owner()).SubscriptionExpiresAt,t0.AddDays(5)),"cancelling an unpaid one leaves access alone");
+    Check((await Edit("ed-customer","Active",end2)).Ok,"customer membership extended");
+    await using(var db=Open()){
+        Check(await db.CustomerSubscriptions.AnyAsync(s=>s.ClientId=="ed-customer"&&s.PaymentStatus=="Paid"&&s.EndsAt>end1.AddDays(20))&&!await db.Payments.AnyAsync(p=>p.PayerUserId=="customer"),"no payment is invented");
+        Check((await db.Notifications.CountAsync(n=>n.RecipientId=="coordinator"&&n.Type=="SUBSCRIPTION_UPDATED"))==6,"owner notified of every change");
+        Check((await new SubscriptionAdminService(db,Notices(db)).LastNoteAsync("ed-current"))?.Note=="Extra days","note is kept");
+    }
+    Console.WriteLine("ADMIN EDIT CHECKS "+passed);return;
+}
 if(command=="payment-integration"){
     var remote=new FixtureStripe();
     var gateway=new StripeGateway(new HttpClient(remote),Options.Create(new StripeOptions {SecretKey="sk_test_fixture_not_a_real_key",Currency="usd",JodRate=1.41m}),NullLogger<StripeGateway>.Instance);

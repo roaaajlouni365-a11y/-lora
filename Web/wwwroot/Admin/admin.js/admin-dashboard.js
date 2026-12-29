@@ -6,7 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }[char]));
   const formatDate = value => {
     const date = new Date(value);
-    return value && Number.isFinite(date.getTime()) ? new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' }).format(date) : 'Not provided';
+    return value && Number.isFinite(date.getTime()) ? new Intl.DateTimeFormat(localStorage.getItem('eb-lang') === 'ar' ? 'ar-JO-u-nu-latn' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' }).format(date) : 'Not provided';
   };
   const safeRows = getter => { try { const rows = getter(); return Array.isArray(rows) ? rows : []; } catch (_) { return []; } };
 

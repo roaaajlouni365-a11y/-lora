@@ -163,6 +163,26 @@ const traitsOf = x => (x?.data?.people || []).flatMap(p => p.traits), character 
       ctx = null; const q = await turn(who, language);
       for (const chip of q.chips) { ctx = q.context; const r = await turn(chip.prompt, language); console.log('   ' + chip.prompt + ' -> ' + r.reply.split('\n')[0]); check('PI-4', 'button gives gifts: ' + chip.prompt, r.cards.length >= 2 && /أختك|أبوك|your mother/.test(r.reply), r.reply); }
     }
+    // Someone undecided is asked first; the answer, a budget or "I don't know" then brings the gifts.
+    for (const [q, who] of [['محتارة بدي اشتري لماما هديه', 'أمك'], ['محتار شو أهدي أبوي تحت 30', 'أبوك'], ['مش عارفة شو أجيب لصاحبتي بعيد ميلادها', 'صاحبتك']]) {
+      ctx = null; const r = await turn(q); check('PI-5', 'undecided: asks what they like: ' + q, r.cards.length === 0 && r.chips.length === 6 && r.reply.includes(who), r.reply);
+      const next = await turn('ما بعرف'); check('PI-5', 'not known: gifts all the same: ' + q, next.cards.length >= 2 && (!q.includes('30') || next.cards.every(x => x.price <= 30)), next.reply);
+    }
+    ctx = null; await turn('محتارة شو أهدي وميزانيتي 40'); const named = await turn('لأختي'); check('PI-6', 'the person, then what she likes', /بتحب أختك/.test(named.reply) && named.cards.length === 0, named.reply);
+    const chosen = await turn('بتحب القهوة'); check('PI-6', 'the budget said first is kept', chosen.cards.length > 0 && chosen.cards.every(x => x.price <= 40), chosen.reply);
+    ctx = null; const known = await turn('محتارة لماما بتحب الورد'); check('PI-7', 'a taste already said is not asked again', known.cards.length >= 2, known.reply);
+  }
+  // The budget said after a request, in many words: the same request, within it, and never the discounts answer.
+  if (!part || part === 'budget') {
+    const chat = (text, context = null) => c('ai/assistant/chat', { text, language: 'ar', productId: null, context }).then(x => x.result);
+    const first = await chat('بدي هدية لأختي بتحب الورد');
+    for (const [q, max] of [['طيب انا الرينج السعر 50', 50], ['الرينج 50', 50], ['رينجي لحد 40', 40], ['السعر 30', 30], ['معي 25', 25], ['معي خمسين دينار', 50], ['بقدر أدفع 35', 35], ['حدي 30 دينار', 30], ['من 20 ل 50', 50], ['بين 20 و 40', 40], ['مش أكثر من 30', 30], ['50', 50], ['خمسين', 50], ['بدي السعر يكون 30', 30], ['ميزانيتي ٤٠', 40], ['my range is 50', 50], ['I can spend 40', 40], ['price range 20 to 45', 45], ['around 30 please', 30]]) {
+      const r = await chat(q, first.context), cards = r.cards.filter(k => k.type === 'product');
+      check('PM-1', q + ': gifts up to ' + max, r.kind === 'products' && cards.length > 0 && cards.every(k => k.price <= max) && +r.context.budget === max && !/كوبون|coupon/i.test(r.reply), { kind: r.kind, budget: r.context.budget, reply: r.reply.slice(0, 120) });
+    }
+    for (const [q, no] of [['في خصم؟', 'أكواد خصم'], ['كم سعر التوصيل؟', 'توصيل']]) { const r = await chat(q, first.context); check('PM-2', 'still its own answer: ' + q, r.reply.includes(no), r.reply.slice(0, 120)); }
+    const alone = await chat('الرينج السعر 50'); check('PM-3', 'a budget with no request before', !/كوبون/.test(alone.reply) && alone.cards.every(k => !(k.price > 50)), alone.reply.slice(0, 160));
+    const one = await chat('بدي هدية لأمي بتحب القهوة والرينج 40'); check('PM-4', 'the budget inside a request', one.kind === 'products' && one.cards.every(k => k.price <= 40) && +one.context.budget === 40, one.reply.slice(0, 160));
   }
   // Talk that asks for nothing (talk.json): the situation understood, no invented product, and real requests still get gifts.
   if (!part || part.startsWith('chatting')) {
@@ -170,7 +190,7 @@ const traitsOf = x => (x?.data?.people || []).flatMap(p => p.traits), character 
     for (const [q, keys] of talkSet) { const r = await chat(q), key = (r.context.topic || '').replace(/^talk:(\w+):\d+$/, '$1'); const ok = new RegExp('^(' + keys + ')$').test(key) || keys.includes('out') && /برا شغلي/.test(r.reply); right += ok; if (!ok) console.log('   missed: ' + q + ' | ' + key + ' | ' + r.reply.slice(0, 90)); }
     console.log('   talk understood ' + right + '/' + talkSet.length); check('PC-1', 'at least 9 of 10 fit', right >= talkSet.length * 0.9, String(right));
     for (const [q, kind] of shopSet) { const r = await chat(q); check('PC-2', 'still a request: ' + q, r.kind === kind && !(r.context.topic || '').startsWith('talk:'), r.reply); }
-    let ctx = null; const said = []; for (const q of ['خطبت اليوم', 'الشهر الجاي', 'كتير مبسوطة']) { const r = await chat(q, ctx); ctx = r.context; said.push(r.reply); } check('PC-3', 'the same sentence is not repeated', new Set(said).size === 3, said.join(' / '));
+    let ctx = null; const said = []; for (const q of ['خطبت اليوم', 'الشهر الجاي', 'كتير مبسوطة']) { const r = await chat(q, ctx); ctx = r.context; said.push(r.reply); } check('PC-3', 'the same sentence is not repeated', new Set(said).size === 3, said.join(' / ')); ctx = null; let heard; for (const q of ['اليوم اخدت درس عن الهدايا', 'هل انت ذكي عم بحكيلك اخذت درس كيف اسوي هدايا']) { heard = await chat(q, ctx); ctx = heard.context; } check('PC-4', 'told again: it admits it and answers the news', /ما انتبهت/.test(heard.reply) && /درس/.test(heard.reply), heard.reply);
   }
   // Every "did you mean" button must lead to its own answer.
   if (!part || part === 'buttons') {

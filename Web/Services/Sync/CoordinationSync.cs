@@ -37,19 +37,20 @@ public sealed class ServicesSync(string key, string role) : ISyncHandler
                              && s.Provider.AccountAccessStatus == "Active" && s.Provider.DeletedAt == null
                              && (s.Provider.ProviderProfile == null || s.Provider.ProviderProfile.ListingStatus != "Hidden"));
         // Fetch only the provider fields the service cards use. ProfileJson may contain megabytes of photos.
-        var list = await q.OrderBy(s => s.CreatedAt).Select(s => new
+        var list = SyncHelpers.ReadWithPictures(q.OrderBy(s => s.CreatedAt).Select(s => new
         {
             Service = s,
             BookingAvailable = s.Provider.SubscriptionStatus == "Active" && s.Provider.SubscriptionExpiresAt > DateTime.UtcNow,
             ProviderKey = s.Provider.ProviderProfile == null ? null : s.Provider.ProviderProfile.ProviderKey,
             ProviderName = s.Provider.ProviderProfile == null ? s.Provider.Name : s.Provider.ProviderProfile.BusinessName ?? s.Provider.Name
-        }).ToListAsync();
+        }));
         return Json.ToArray(list.Select(row =>
         {
             var result = Project(row.Service, row.ProviderKey, row.ProviderName);
             if (role == AppRoles.EventCoordinator) result["bookingAvailable"] = row.BookingAvailable;
             if (!ctx.IsAdmin && !(ctx.Is(role) && role != AppRoles.EventCoordinator)) ServiceGallery.Compact(result, row.Service.ClientId,
                 ctx.Is(role) ? "/EventCoordinator/api/service-images/" : "/Customer/api/service-images/");
+            if (ctx.IsAdmin) ServiceGallery.Compact(result, row.Service.ClientId, AdminMedia.Services);
             return result;
         }));
     }
@@ -82,6 +83,8 @@ public sealed class ServicesSync(string key, string role) : ISyncHandler
                 db.CoordinatorServices.Add(s);
             }
             var status = o.Str("status", 16) ?? "Active";
+            // A new status takes the service out of the archive; the page still sends the old archive mark with it.
+            if (s.Id != 0 && s.Status == "Archived" && status != "Archived") { o["archived"] = false; o["archivedAt"] = null; }
             if (role == AppRoles.EventCoordinator && status == "Active" && (s.Id == 0 || s.Status != "Active"))
             {
                 var owner = await db.Users.FirstAsync(u => u.Id == s.ProviderId);
@@ -127,6 +130,7 @@ public sealed class ServicesSync(string key, string role) : ISyncHandler
             else SyncHelpers.Require(!hold || stops, $"\"{s.Name}\" was stopped by the Élora team. Contact support to activate it again.");
             o.Remove("adminHold");
             if (hold) o["adminHold"] = true;
+            if (ctx.IsAdmin) AdminMedia.RestoreService(o, Json.Parse(s.ClientJson), id);
             ServiceGallery.Resolve(o, Json.Parse(s.ClientJson), id);
             o["name"] = name;
             if (o.ContainsKey("serviceName")) o["serviceName"] = name;

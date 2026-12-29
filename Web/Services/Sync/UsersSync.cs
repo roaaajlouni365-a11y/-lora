@@ -178,19 +178,23 @@ public sealed class UsersSync(UserManager<ApplicationUser> users, NotificationSe
         var result = new Dictionary<string, JsonObject>();
         if (ctx.IsAdmin)
         {
-            var all = await db.Users.Include(u => u.ProviderProfile).AsNoTracking().ToListAsync();
+            var all = SyncHelpers.ReadWithPictures(db.Users.Include(u => u.ProviderProfile).AsNoTracking());
             var history = (await db.ProviderApplicationEvents.AsNoTracking().ToListAsync()).ToLookup(h => h.UserId);
-            foreach (var u in all) result[u.Id] = UserProjector.Full(u, history[u.Id]);
+            foreach (var u in all)
+            {
+                result[u.Id] = UserProjector.Full(u, history[u.Id]);
+                // The Admin's own record is saved back whole from the profile page, so it keeps its picture.
+                if (u.Id != ctx.UserId) AdminMedia.User(result[u.Id]);
+            }
             return Json.ToArray(result.Values);
         }
 
         // Shop owners and coordinators do not consume other providers' public profiles.
         if (!ctx.Is(AppRoles.ShopOwner) && !ctx.Is(AppRoles.EventCoordinator))
         {
-            var providers = await db.Users.Include(u => u.ProviderProfile).AsNoTracking()
+            var providers = SyncHelpers.ReadWithPictures(db.Users.Include(u => u.ProviderProfile).AsNoTracking()
                 .Where(u => (u.AppRole == AppRoles.ShopOwner || u.AppRole == AppRoles.EventCoordinator)
-                            && u.AccountApprovalStatus == "Approved" && u.AccountAccessStatus == "Active" && u.DeletedAt == null)
-                .ToListAsync();
+                            && u.AccountApprovalStatus == "Approved" && u.AccountAccessStatus == "Active" && u.DeletedAt == null));
             foreach (var p in providers) result[p.Id] = UserProjector.Public(p);
         }
 
@@ -256,17 +260,19 @@ public sealed class UsersSync(UserManager<ApplicationUser> users, NotificationSe
         if (!ctx.IsAdmin) return; // Nobody but Admin may change another account.
 
         var ids = byId.Keys.Where(id => id != ctx.User.Id).ToList();
-        var targets = await db.Users.Include(u => u.ProviderProfile).Where(u => ids.Contains(u.Id)).ToListAsync();
+        var targets = SyncHelpers.ReadWithPictures(db.Users.Include(u => u.ProviderProfile).Where(u => ids.Contains(u.Id)));
         foreach (var target in targets)
         {
             var o = byId[target.Id];
             if (target.AppRole == AppRoles.Admin) continue;
+            // The note about a customer can be changed or cleared, with or without a new status.
+            if (target.AppRole == AppRoles.Customer && o.ContainsKey("statusReason")) target.StatusReason = o.Str("statusReason", 500);
             var access = o.Str("accountAccessStatus");
             if (access != null && access != target.AccountAccessStatus)
             {
                 SyncHelpers.Require(access is "Active" or "Suspended" or "Deleted", "Invalid account access status.");
                 target.AccountAccessStatus = access;
-                target.StatusReason = o.Str("statusReason", 500) ?? target.StatusReason;
+                if (target.AppRole != AppRoles.Customer) target.StatusReason = o.Str("statusReason", 500) ?? target.StatusReason;
                 if (access == "Deleted") target.DeletedAt ??= DateTime.UtcNow;
                 else target.DeletedAt = null;
                 db.AuditLogs.Add(new AuditLog { Type = "ACCOUNT_ACCESS_" + access.ToUpperInvariant(), ActorId = ctx.UserId, EntityType = "User", EntityId = target.Id, DataJson = target.StatusReason });

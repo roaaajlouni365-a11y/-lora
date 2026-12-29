@@ -1,13 +1,13 @@
 .admin-review-queue {display:grid;gap:24px;color:#501522}
 .admin-review-queue *,.ar-dialog * {box-sizing:border-box}
 .ar-stats {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.ar-stats article,.ar-panel,.ar-card {border:1px solid #dec0bf;border-radius:16px;background:#fbf3ee}
-.ar-stats article {display:flex;align-items:center;gap:18px;padding:20px;background:#f7e7e5}
-.ar-stat-icon,.ar-avatar {display:grid;place-items:center;flex:none;border-radius:50%;background:#efd4d3;color:#780e2a}
+.ar-stats article,.ar-panel,.ar-card {border:1px solid #E4D6C3;border-radius:16px;background:#fbf3ee}
+.ar-stats article {display:flex;align-items:center;gap:18px;padding:20px;background:#F4EBDF}
+.ar-stat-icon,.ar-avatar {display:grid;place-items:center;flex:none;border-radius:50%;background:#F4EBDF;color:#700B12}
 .ar-stat-icon {width:48px;height:48px;font-size:1.6rem}
-.ar-stats strong {display:block;font:600 2.4rem 'Playfair Display',Georgia,serif;color:#700b27}
+.ar-stats strong {display:block;font:600 2.4rem 'Playfair Display',Georgia,serif;color:#700B12}
 .ar-panel {padding:clamp(16px,2vw,28px)}
-.ar-panel h2,.ar-card h3,.ar-dialog h2 {font-family:'Playfair Display',Georgia,serif;color:#700b27;margin:0}
+.ar-panel h2,.ar-card h3,.ar-dialog h2 {font-family:'Playfair Display',Georgia,serif;color:#700B12;margin:0}
 .ar-panel h2 {font-size:2rem;margin-bottom:18px}
 .ar-filters {display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:20px}
 .ar-filters input {flex:1;min-width:180px}
@@ -25,7 +25,7 @@
 .ar-meta {color:#68434b}
 .ar-card p {margin:0;overflow-wrap:anywhere}
 .ar-card-foot {justify-content:space-between}
-.ar-card button,.ar-dialog button {border:1px solid #8b2940;background:transparent;color:#700b27;border-radius:9px;padding:9px 15px;font:inherit;cursor:pointer}
+.ar-card button,.ar-dialog button {border:1px solid #8b2940;background:transparent;color:#700B12;border-radius:9px;padding:9px 15px;font:inherit;cursor:pointer}
 .ar-card button.ar-primary,.ar-dialog button.ar-primary {background:#790d2a;color:white}
 .ar-dialog {width:min(460px,calc(100vw - 32px));border:1px solid #d8b6b6;border-radius:16px;background:#fff8f3;color:#501522;padding:24px}
 .ar-dialog::backdrop {background:#32111c80}

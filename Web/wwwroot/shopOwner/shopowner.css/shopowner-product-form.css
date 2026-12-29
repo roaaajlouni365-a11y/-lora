@@ -1,0 +1,202 @@
+/* Layout of the add / edit product form, as a page and inside the pop-up.
+   Loads last. The repeated :is(html,#opf) only outranks the shared theme files; no such ID exists. */
+html.tulip-owner:is(html,#opf):is(html,#opf):is(html,#opf):is(html,#opf):is(html,#opf):is(html,#opf):is(html,#opf):is(html,#opf):is(html,#opf) {
+  --pf-card: #fffdf9;
+  --pf-tint: #f4ebdf;
+  --pf-line: #e4d6c3;
+  --pf-ink: #2f2119;
+  --pf-muted: #6d5a4c;
+  --pf-page: #fbf6ee;
+  --pf-on: #700b12;
+  --pf-on-text: #fff;
+
+  &.eb-dark {
+    --pf-card: var(--dark-card);
+    --pf-tint: var(--dark-input);
+    --pf-line: var(--dark-border);
+    --pf-ink: var(--dark-text);
+    --pf-muted: var(--dark-muted);
+    --pf-page: var(--dark-bg);
+    --pf-on: var(--dark-gold);
+    --pf-on-text: var(--dark-on-gold);
+  }
+
+  & body .ap-layout {
+    align-self: stretch !important;
+    width: 100% !important;
+    max-width: none !important;
+    grid-template-columns: minmax(0, 1.9fr) minmax(280px, 1fr) !important;
+    gap: 20px !important;
+    align-items: start !important;
+  }
+  & body .ap-card { padding: 22px 24px !important; }
+  & body .ap-grid { gap: 16px 20px !important; }
+  & body .ap-grid .form-group { gap: 7px !important; min-width: 0 !important; }
+  & body .ap-form :is(label:not(.ap-dropzone,.ap-occasion),.ap-label) { font-size: 14px !important; font-weight: 600 !important; }
+  & body .ap-grid :is(input:not([type=file],[type=checkbox]),select) {
+    height: 44px !important;
+    min-height: 44px !important;
+    padding: 8px 14px !important;
+    font-size: 15px !important;
+  }
+  & body .ap-grid textarea {
+    height: 96px !important;
+    min-height: 96px !important;
+    padding: 11px 14px !important;
+    font-size: 15px !important;
+  }
+
+  /* Upload area: icon beside the text, so it takes one short strip. */
+  & body .ap-dropzone {
+    display: grid !important;
+    grid-template-columns: auto minmax(0, 1fr) auto !important;
+    justify-content: start !important;
+    align-items: center !important;
+    gap: 2px 16px !important;
+    min-height: 0 !important;
+    padding: 16px 20px !important;
+    text-align: start !important;
+  }
+  & body .ap-dropzone > i { grid-row: 1 / span 3; font-size: 28px !important; }
+  & body .ap-dropzone > :not(i) { grid-column: 2; }
+  & body .ap-dropzone > .ap-choose {
+    grid-column: 3;
+    grid-row: 1 / span 3;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 8px 18px;
+    border-radius: 12px;
+    background: var(--pf-on);
+    color: var(--pf-on-text) !important;
+    -webkit-text-fill-color: currentColor !important;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  & body .ap-dropzone > .ap-choose i { font-size: 15px !important; color: inherit !important; -webkit-text-fill-color: currentColor !important; }
+  & body .form-group:has(.ap-file:focus-visible) .ap-dropzone { outline: 3px solid #a65b60; outline-offset: 2px; }
+  & body .form-group:has(.ap-file:disabled) .ap-choose { opacity: .5; }
+  & body .ap-file { position: absolute !important; }
+  & body .owner-gallery-help {
+    margin: 0 !important;
+    font: 400 13px/1.5 var(--font-body, Jost, sans-serif) !important;
+    color: var(--pf-muted) !important;
+  }
+  & body .owner-product-gallery {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)) !important;
+    margin: 4px 0 0 !important;
+  }
+  & body .owner-product-gallery:empty { display: none !important; }
+  & body .owner-gallery-actions { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 5px !important; }
+  & body .owner-gallery-actions button {
+    min-width: 0 !important;
+    min-height: 32px !important;
+    padding: 4px !important;
+    border: 1px solid var(--pf-line) !important;
+    border-radius: 8px !important;
+    background: var(--pf-card) !important;
+    color: var(--pf-ink) !important;
+    -webkit-text-fill-color: currentColor !important;
+    font: 600 13px/1.2 var(--font-body, Jost, sans-serif) !important;
+    box-shadow: none !important;
+  }
+  & body .owner-gallery-actions button:first-child { grid-column: 1 / -1; }
+  & body .owner-gallery-actions button:not(:disabled):hover { background: var(--pf-tint) !important; }
+
+  /* Occasions: one tap each. The original list stays in the page, hidden, and holds the values. */
+  & body .ap-occasions { display: flex; flex-wrap: wrap; gap: 8px; }
+  & body .ap-occasion {
+    position: relative;
+    display: inline-flex !important;
+    align-items: center;
+    gap: 7px;
+    min-height: 38px;
+    margin: 0 !important;
+    padding: 6px 16px !important;
+    border: 1px solid var(--pf-line) !important;
+    border-radius: 999px !important;
+    background: var(--pf-card) !important;
+    color: var(--pf-ink) !important;
+    -webkit-text-fill-color: currentColor !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    cursor: pointer;
+  }
+  & body .ap-occasion:hover { background: var(--pf-tint) !important; }
+  & body .ap-occasion input {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    opacity: 0 !important;
+    cursor: pointer;
+  }
+  & body .ap-occasion:has(:checked) {
+    background: var(--pf-on) !important;
+    border-color: var(--pf-on) !important;
+    color: var(--pf-on-text) !important;
+  }
+  & body .ap-occasion span { color: inherit !important; -webkit-text-fill-color: currentColor !important; }
+  & body .ap-occasion:has(:checked)::before { content: "\2713"; font-size: 12px; }
+  & body .ap-occasion:has(:focus-visible) { outline: 3px solid #a65b60; outline-offset: 2px; }
+  & body #productOccasionsHelp { font-size: 13px !important; color: var(--pf-muted) !important; }
+
+  /* Preview stays in view beside a long form. */
+  & body .ap-preview { position: sticky !important; top: 12px; }
+  & body .ap-preview-card { padding: 14px !important; }
+  & body .ap-preview-image { height: 220px !important; }
+
+  & body .add-product-main form.ap-form .form-actions {
+    align-self: stretch !important;
+    position: static !important;
+    display: flex !important;
+    justify-content: flex-end !important;
+    gap: 12px !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 12px 0 !important;
+    background: var(--pf-page) !important;
+    border-top: 1px solid var(--pf-line) !important;
+  }
+  & body .add-product-main form.ap-form .form-actions :is(.cancel-btn,.save-btn) {
+    min-width: 120px !important;
+    min-height: 44px !important;
+    padding: 8px 20px !important;
+    justify-content: center !important;
+    font-size: 15px !important;
+    border-radius: 12px !important;
+  }
+
+  /* In the pop-up, Save and Cancel stay visible while the form scrolls under them.
+     The body must not be its own scroll area, or they cannot stick. */
+  &.eb-in-popup body { overflow: visible !important; }
+  &.eb-in-popup body .add-product-main form.ap-form { gap: 14px !important; }
+  &.eb-in-popup body .add-product-main form.ap-form .form-actions {
+    position: sticky !important;
+    bottom: 0 !important;
+    z-index: 5;
+    margin: 0 -12px !important;
+    padding: 12px !important;
+  }
+  /* The pop-up has its own way out; the page menu button does nothing useful there. */
+  &.eb-in-popup body .owner-menu-toggle { display: none !important; }
+
+  @media (max-width: 860px) {
+    & body .ap-layout { grid-template-columns: minmax(0, 1fr) !important; }
+    & body .ap-preview { position: static !important; }
+  }
+  @media (max-width: 600px) {
+    & body .ap-dropzone { grid-template-columns: auto minmax(0, 1fr) !important; }
+    & body .ap-dropzone > .ap-choose { grid-column: 1 / -1; grid-row: 4; margin-top: 8px; }
+    /* Room for the floating language and theme buttons under Save. */
+    &:not(.eb-in-popup) body main.add-product-main { padding-bottom: 84px !important; }
+    & body .ap-card { padding: 16px !important; }
+    & body .ap-grid { grid-template-columns: minmax(0, 1fr) !important; }
+    & body .add-product-main form.ap-form .form-actions :is(.cancel-btn,.save-btn) { flex: 1 1 0 !important; min-width: 0 !important; }
+  }
+}

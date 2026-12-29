@@ -427,12 +427,34 @@
     "Write a review": "اكتب تقييماً",
     "All reviews": "كل التقييمات",
     "Products": "المنتجات",
-    "Services": "الخدمات"
+    "Services": "الخدمات",
+    "Find what you need": "كل ما تحتاجه",
+    "Search Élora": "ابحث في إيلورا",
+    "Search gifts, cakes, flowers, photography...": "ابحث عن هدايا، كيك، ورود، تصوير...",
+    "Search products, services and providers": "ابحث في المنتجات والخدمات والمتاجر",
+    "Search results": "نتائج البحث",
+    "Explore Élora": "استكشف إيلورا",
+    "Search for products and providers.": "ابحث عن المنتجات والمتاجر.",
+    "Sort results": "ترتيب النتائج",
+    "Most Relevant": "الأكثر صلة",
+    "Name A-Z": "الاسم: أبجدياً",
+    "Providers": "المتاجر",
+    "No Products Found": "لا توجد منتجات",
+    "Try a different search term or browse all Élora categories.": "جرّب كلمة أخرى أو تصفّح كل أقسام إيلورا.",
+    "Browse Categories": "تصفّح الأقسام",
+    "No Providers Found": "لا توجد متاجر",
+    "Try another search or explore available categories.": "جرّب بحثاً آخر أو تصفّح الأقسام المتاحة.",
+    "Location": "الموقع",
+    "Rating": "التقييم",
+    "New": "جديد",
+    "View Provider": "عرض المتجر",
+    "Available from an Élora provider.": "متوفر من أحد متاجر إيلورا."
   };
   const lookup = new Map(Object.entries(words).map(([en, ar]) => [en.toLowerCase(), ar]));
   const say = text => lookup.get(text.toLowerCase());
   const patterns = [
-    [/^(\d+) results?$/i, m => m[1] + ' نتيجة'],
+    [/^(\d+) results?(?: found)?$/i, m => 'عدد النتائج: ' + m[1]],
+    [/^(\d+) items and providers available$/i, m => 'المنتجات والمتاجر المتاحة: ' + m[1]],
     [/^Showing (\d+) of (\d+)(?: bookings?)?$/i, m => `عرض ${m[1]} من ${m[2]}`],
     [/^Showing (\d+)–(\d+) of (\d+) items$/i, m => `عرض ${m[1]}–${m[2]} من ${m[3]}`],
     [/^(\d+) of (\d+) matching orders$/i, m => `${m[1]} من ${m[2]} طلبات مطابقة`],
@@ -457,6 +479,9 @@
   function translate(raw) {
     const text = raw.trim().replace(/\s+/g, ' ');
     if (!text) return null;
+    // The search word itself may be Arabic, so this heading is handled before the check below.
+    const searched = text.match(/^Results for "(.*)"$/);
+    if (searched) return `نتائج البحث عن "${searched[1]}"`;
     // Wording that is already Arabic must not go through the automatic translation again.
     if (/[\u0600-\u06FF]/.test(text)) return raw;
     // The customer's own name and initials are not words to translate.
@@ -469,6 +494,7 @@
     }
     return null;
   }
+  window.EloraArabicWord = say; // Lets a page search by the Arabic wording shown to the customer.
   let ownName = null;
   try { const user = window.EventBoxAuth?.current(); ownName = user && (user.name || [user.firstName, user.lastName].filter(Boolean).join(' ')).trim() || null; } catch (_) {}
   const untouchable = 'script,style,textarea,[contenteditable=true]';

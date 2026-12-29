@@ -10,26 +10,25 @@ html body.el-account-shell .account-content :is(.wishlist-section,.notifications
 html body.el-account-shell .account-content .notifications-hero{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px;flex-wrap:wrap;}
 html body.el-account-shell .wishlist-toolbar{justify-content:space-between;width:100%;}
 @media(max-width:600px){html body.el-account-shell .account-content :is(.wishlist-hero,.notifications-hero){padding-inline-end:76px!important;}html body.el-account-shell:has(.wishlist-hero,.notifications-hero) .account-shared-back{inset-inline-end:16px;}}
-body.el-account-shell{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--cream)}.account-shell{display:grid;grid-template-columns:240px minmax(0,1fr);gap:32px;max-width:1600px;margin:28px auto 56px;padding:0 32px;align-items:start}body.el-account-shell .account-content{width:100%;max-width:none;margin:0;padding:0;min-width:0;height:auto;overflow:visible;display:block}.account-sidebar{position:sticky;top:108px;padding:20px 16px;background:var(--white);border:1px solid var(--border);border-radius:14px;max-height:calc(100dvh - 124px);overflow:auto}.account-identity{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:10px;align-items:center;margin-bottom:22px}.account-initials{grid-row:span 2;border-radius:50%;background:var(--eb-primary-pink);color:var(--white);width:40px;height:40px;display:grid;place-items:center}.account-identity strong{overflow-wrap:anywhere;font-size:14px}.account-identity small{color:var(--muted)}.account-group-label{font-size:9px;letter-spacing:1.4px;color:var(--muted);margin:20px 12px 6px}.account-sidebar nav{display:grid;gap:3px}.account-sidebar nav a{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;padding:9px 12px;font-size:13px;border-radius:8px;min-height:38px}.account-sidebar nav svg{width:18px;height:18px;flex-shrink:0}.account-sidebar nav a:hover{background:var(--bg)}.account-sidebar nav a[aria-current]{background:color-mix(in srgb,var(--eb-primary-pink) 9%,var(--white));color:var(--eb-primary-pink);box-shadow:inset 3px 0 var(--eb-primary-pink)}.account-signout{margin-top:22px;padding:12px;width:100%;border:0;border-top:1px solid var(--border);background:transparent;color:var(--text);cursor:pointer;text-align:start}.account-menu-toggle,.account-drawer-close{display:none}.account-content h1{font-family:'Playfair Display',serif;font-size:36px;margin:0 0 10px}.account-content .account-intro{color:var(--muted);margin-bottom:28px}.account-overview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.account-overview-panel{padding:24px!important;margin:0!important;border:1px solid var(--border);border-radius:14px;background:var(--white)}.account-overview-panel h2{font:500 25px 'Playfair Display',serif;margin:0 0 14px}.account-overview-panel a{color:var(--eb-primary-pink);display:inline-block;font-size:13px;margin:8px 16px 8px 0}.account-overview-panel p{font-size:14px;line-height:1.7;color:var(--muted)}.account-preview-row{display:grid;gap:5px;padding:13px 0;border-bottom:1px solid var(--border);font-size:14px}.account-preview-row span{font-size:12px;color:var(--muted)}.account-order-image{width:80px;height:80px;object-fit:cover;border-radius:10px;display:block}.el-account-shell .profile-layout{display:block}.el-account-shell .account-content>section[class$='-hero']{padding:0 0 24px;margin:0 0 24px;min-height:0;background:none}.el-account-shell .account-content .stats-grid{display:none!important}.el-account-shell .account-content .recipients-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.el-account-shell .modal-overlay{z-index:3000;position:fixed;inset:0;box-sizing:border-box;padding:16px}.el-account-shell .modal-overlay>.modal-card,.el-account-shell .modal-overlay>.modal{max-height:90dvh;overflow-y:auto}.el-account-shell:has(.modal-overlay.show){overflow:hidden}.el-account-shell:has(.modal-overlay.show) :is(.eb-theme-toggle,.eb-lang-toggle){visibility:hidden}.el-account-shell :focus-visible{outline:2px solid var(--eb-primary-pink);outline-offset:3px}@media(max-width:1200px){.account-shell{gap:22px;padding:0 24px}.el-account-shell .account-content .recipients-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:1000px){.account-shell{display:block;margin-top:18px}.account-menu-toggle{display:block;margin:18px 24px 0;padding:12px 18px;border:1px solid var(--border);border-radius:8px;background:var(--white);color:var(--text)}.account-sidebar{position:fixed;inset-block:0;inset-inline-start:0;top:0;width:270px;max-width:85vw;max-height:100dvh;z-index:2500;border-radius:0;display:none}.account-drawer-open .account-sidebar{display:block}.account-drawer-close{display:block;border:0;background:transparent;color:var(--text);margin:0 0 22px;padding:10px;cursor:pointer}.account-drawer-shade:not([hidden]){position:fixed;inset:0;z-index:2499;background:color-mix(in srgb,var(--text) 35%,transparent)}body.account-drawer-open{overflow:hidden}}@media(max-width:650px){.account-shell{padding:0 18px}.account-overview-grid{grid-template-columns:1fr}.account-content h1{font-size:30px}.el-account-shell .account-content .recipients-grid{grid-template-columns:1fr}.account-overview-panel{padding:20px!important}}
+body.el-account-shell{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--cream)}body.el-account-shell .account-content{width:100%;max-width:none;margin:0;padding:0;min-width:0;height:auto;overflow:visible;display:block}.account-content h1{font-family:'Playfair Display',serif;font-size:36px;margin:0 0 10px}.account-content .account-intro{color:var(--muted);margin-bottom:28px}.account-overview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.account-overview-panel{padding:24px!important;margin:0!important;border:1px solid var(--border);border-radius:14px;background:var(--white)}.account-overview-panel h2{font:500 25px 'Playfair Display',serif;margin:0 0 14px}.account-overview-panel a{color:var(--eb-primary-pink);display:inline-block;font-size:13px;margin:8px 16px 8px 0}.account-overview-panel p{font-size:14px;line-height:1.7;color:var(--muted)}.account-preview-row{display:grid;gap:5px;padding:13px 0;border-bottom:1px solid var(--border);font-size:14px}.account-preview-row span{font-size:12px;color:var(--muted)}.account-order-image{width:80px;height:80px;object-fit:cover;border-radius:10px;display:block}.el-account-shell .profile-layout{display:block}.el-account-shell .account-content>section[class$='-hero']{padding:0 0 24px;margin:0 0 24px;min-height:0;background:none}.el-account-shell .account-content .stats-grid{display:none!important}.el-account-shell .account-content .recipients-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.el-account-shell .modal-overlay{z-index:3000;position:fixed;inset:0;box-sizing:border-box;padding:16px}.el-account-shell .modal-overlay>.modal-card,.el-account-shell .modal-overlay>.modal{max-height:90dvh;overflow-y:auto}.el-account-shell:has(.modal-overlay.show){overflow:hidden}.el-account-shell:has(.modal-overlay.show) :is(.eb-theme-toggle,.eb-lang-toggle){visibility:hidden}.el-account-shell :focus-visible{outline:2px solid var(--eb-primary-pink);outline-offset:3px}@media(max-width:1200px){.el-account-shell .account-content .recipients-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.account-overview-grid{grid-template-columns:1fr}.account-content h1{font-size:30px}.el-account-shell .account-content .recipients-grid{grid-template-columns:1fr}.account-overview-panel{padding:20px!important}}
 
 /* These forms already provide a dedicated scrolling body and fixed actions. */
 .el-account-shell #recipientModal .large-modal,.el-account-shell #reminderModal .large-modal{overflow:hidden}.el-account-shell .account-content .profile-menu{display:none}.el-account-shell .account-content .planner-layout{grid-template-columns:280px minmax(0,1fr)}@media(max-width:1200px){.el-account-shell .account-content .planner-layout{grid-template-columns:1fr}}
 
-/* Shared shell QA: sticky offset follows the actual navbar, long content can shrink. */
-.account-sidebar{top:var(--account-header-offset,108px);max-height:calc(100dvh - var(--account-header-offset,108px) - 16px)}.account-content>*{min-width:0}.account-content img{max-width:100%}.account-overview-panel{overflow-wrap:anywhere}.account-sidebar a{overflow-wrap:anywhere}@media(max-width:1000px){.account-sidebar{top:0;max-height:100dvh}}
+.account-content>*{min-width:0}.account-content img{max-width:100%}.account-overview-panel{overflow-wrap:anywhere}
 
 /* Soft shared interaction states; only account routes receive this stylesheet. */
 body.el-account-shell :is(button,a,input,select,textarea,summary){transition:background-color 200ms ease,color 200ms ease,border-color 200ms ease,box-shadow 200ms ease}
-body.el-account-shell .account-sidebar nav a:is(:hover,:active,[aria-current=page]){background:color-mix(in srgb,var(--eb-primary-pink) 9%,var(--white))!important;color:var(--eb-primary-pink)!important;filter:none;transform:none}
-[dir=rtl] .account-sidebar nav a[aria-current]{box-shadow:inset -3px 0 var(--eb-primary-pink)}
+
 body.el-account-shell :is(.primary-btn,.edit-btn,.details-btn,.danger-btn):is(:hover,:active,:focus-visible){background:color-mix(in srgb,var(--eb-primary-pink) 90%,var(--white))!important;color:var(--white)!important;border-color:var(--eb-primary-pink)!important;filter:none!important;transform:none!important;box-shadow:none!important}
-body.el-account-shell :is(.secondary-btn,.card-btn:not(.details-btn),.account-signout,.account-menu-toggle,.account-drawer-close,.close-btn):is(:hover,:active,:focus-visible){background:color-mix(in srgb,var(--eb-primary-pink) 7%,var(--white))!important;color:var(--eb-primary-pink)!important;border-color:var(--border)!important;filter:none!important;transform:none!important;box-shadow:none!important}
+
+body.el-account-shell :is(.secondary-btn,.card-btn:not(.details-btn),.close-btn):is(:hover,:active,:focus-visible){background:color-mix(in srgb,var(--eb-primary-pink) 7%,var(--white))!important;color:var(--eb-primary-pink)!important;border-color:var(--border)!important;filter:none!important;transform:none!important;box-shadow:none!important}
 body.el-account-shell .interest-chips button:is(:hover,[aria-pressed=true]){background:color-mix(in srgb,var(--eb-primary-pink) 10%,var(--white))!important;color:var(--eb-primary-pink)!important;border-color:var(--eb-primary-pink)!important}
 body.el-account-shell .day-options input:checked+span{background:color-mix(in srgb,var(--eb-primary-pink) 10%,var(--white))!important;color:var(--eb-primary-pink)!important;border-color:var(--eb-primary-pink)!important}
 body.el-account-shell :is(button,a,summary,input,select,textarea):focus-visible{outline:2px solid color-mix(in srgb,var(--eb-primary-pink) 65%,var(--white));outline-offset:3px}
 body.el-account-shell :is(input,select,textarea):focus{border-color:color-mix(in srgb,var(--eb-primary-pink) 45%,var(--border));box-shadow:0 0 0 3px color-mix(in srgb,var(--eb-primary-pink) 8%,transparent)}
 body.el-account-shell .modal-overlay{background:color-mix(in srgb,var(--text-secondary) 24%,transparent)!important}
-body.el-account-shell .account-drawer-shade:not([hidden]){background:color-mix(in srgb,var(--text-secondary) 24%,transparent)}
+
 body.el-account-shell button:disabled{cursor:not-allowed;transform:none!important;filter:none!important}
 @media(prefers-reduced-motion:reduce){body.el-account-shell :is(button,a,input,select,textarea,summary){transition:none}}
 
@@ -56,81 +55,174 @@ html body.el-account-shell .account-content :is(.orders-tab,.bookings-tab).activ
 
 /* Final polish: shared form rhythm, accessible actions and compact feedback. */
 .el-account-shell .account-content{position:relative}.account-shared-back{position:static;display:flex;width:max-content;margin-inline-start:auto;margin-bottom:18px}.el-account-shell .account-content :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select){min-height:44px;max-width:100%;box-sizing:border-box;font:400 14px 'DM Sans',sans-serif;border-radius:8px}.el-account-shell :is(.form-grid,.filters,.toolbar-actions){min-width:0}.el-account-shell :is(.form-group,.field-body){min-width:0}.el-account-shell :is(.form-group label,.field-body label){font-size:13px;font-weight:600;margin-bottom:7px}.el-account-shell :is(.form-message,.error-message){font-size:12px;line-height:1.6;overflow-wrap:anywhere}.el-account-shell :is(.secondary-btn,.primary-btn,.edit-btn,.action-btn){min-height:40px;border-radius:8px;font:600 13px 'DM Sans',sans-serif;display:inline-flex;justify-content:center;align-items:center;gap:7px}.el-account-shell :is(.modal-heading,.modal-actions){gap:12px}.el-account-shell .close-btn{min-width:36px;min-height:36px;flex-shrink:0}.el-account-shell :is(.empty-state,.messages-empty){min-height:0;padding:32px 20px;border-radius:12px}.el-account-shell :is(.empty-state,.messages-empty) h2{font:500 25px 'Playfair Display',serif}.el-account-shell :is(.empty-state,.messages-empty) p{font-size:14px;line-height:1.6;max-width:480px;margin:10px auto 20px}.el-account-shell .account-content :is(.security-section,.section-heading){margin-top:24px}.el-account-shell .account-content .section-label{font-size:10px;letter-spacing:1.5px}.el-account-shell .account-content :is(.settings-hero,.payment-hero,.subscription-hero){background-image:none!important}.el-account-shell :is(.modal-overlay,dialog) :is(button,a):focus-visible{outline:2px solid var(--eb-primary-pink);outline-offset:3px}@media(max-width:480px){.el-account-shell .account-content :is(.filters,.toolbar-actions){gap:10px;flex-wrap:wrap}.el-account-shell .account-content :is(.filters,.toolbar-actions)>*{max-width:100%}.el-account-shell .account-content :is(.form-actions,.modal-actions){flex-wrap:wrap;gap:10px}.el-account-shell .account-content .account-shared-back{margin-bottom:14px}}
-/* Shared account navigation: no internal scroll region or clipped links. */
-body.el-account-shell .account-shell{column-gap:28px;align-items:start}
-body.el-account-shell .account-sidebar{max-height:none;overflow:visible;padding:16px 14px;position:static}
-body.el-account-shell .account-identity{margin-bottom:14px}
-body.el-account-shell .account-group-label{margin:14px 10px 5px}
-body.el-account-shell .account-sidebar nav{gap:2px}
-body.el-account-shell .account-sidebar nav a{min-height:32px;padding:7px 10px;line-height:1.35;overflow-wrap:anywhere}
-body.el-account-shell .account-signout{margin-top:14px;padding:10px}
-@media(min-width:1001px) and (min-height:950px){body.el-account-shell .account-sidebar{position:sticky;top:var(--account-header-offset,108px)}}
-@media(max-width:1000px){body.el-account-shell .account-sidebar{position:absolute;inset-block-start:0;inset-inline-start:0;max-height:none;min-height:100dvh;overflow:visible}body.el-account-shell.account-drawer-open{overflow:visible}}
-/* Keep fixed utility controls clear of navigation labels and modal actions. */
-body.el-account-shell :is(.eb-lang-toggle,.eb-theme-toggle,.el-ai-toggle){left:auto!important;right:auto!important;inset-inline-end:18px!important}
-body.el-account-shell:has(dialog[open]) :is(.eb-lang-toggle,.eb-theme-toggle,.el-ai-toggle){visibility:hidden}
 
-/* Compact customer account navigation, shared by every account section. */
-.el-account-shell .account-signout{display:flex;align-items:center;gap:10px}
-.el-account-shell .account-signout svg{width:20px;height:20px;flex-shrink:0}
-@media(min-width:1001px){html body.el-account-shell .account-sidebar nav a{box-sizing:border-box;height:36px;min-height:36px;padding:7px}.el-account-shell .account-sidebar nav{margin-block:2px}.el-account-shell .account-signout{box-sizing:border-box;height:40px;margin-top:10px}}
+/* ---- Floating glass bar -------------------------------------------------------------------------------
+   Built by customer-account-shell.js on the customer account pages only. The glass sits on ::before, because
+   a backdrop filter on the bar itself would stop its own dropdowns from blurring the page behind them. */
+html:has(body.el-account-shell){scroll-padding-top:108px}
+html body.el-account-shell>header.navbar{display:none!important}
+body.el-account-shell .account-shell{display:block;max-width:none;margin:18px 0 48px;padding:0 24px;box-sizing:border-box}
+body.el-account-shell .account-content .methods-section{width:100%;max-width:none;margin-inline:0;box-sizing:border-box}
+body.el-account-shell .el-ai-toggle{left:auto!important;right:auto!important;inset-inline:auto 18px!important;bottom:18px!important;display:grid!important}
+body.el-account-shell .el-fab{display:none!important}
+body.el-account-shell:is(.account-drawer-open,:has(dialog[open]),:has(body>.eb-chat)) .el-ai-toggle{visibility:hidden}
 
-/* Unread counts remain visible when navigation labels are collapsed. */
-.el-account-shell .account-sidebar nav a{position:relative}
-html body.el-account-shell .account-sidebar .account-nav-count{position:absolute;inset-inline-end:2px;top:0;display:grid;place-items:center;min-width:17px;height:17px;padding:0 3px;box-sizing:border-box;border-radius:10px;background:#a65b60!important;color:#fff!important;font:600 10px/1 'DM Sans',sans-serif;border:1px solid var(--customer-card,#fff9f5);pointer-events:none}
-html body.el-account-shell .account-sidebar .account-nav-count[hidden]{display:none!important}
+#customerAccountBar#customerAccountBar#customerAccountBar{
+  --glass:rgba(255,255,255,.55); --glass-line:rgba(255,255,255,.75); --glass-edge:rgba(112,11,18,.07);
+  --glass-shine:rgba(255,255,255,.9); --glass-low:rgba(255,255,255,.35); --glass-hover:rgba(255,255,255,.62);
+  --glass-shadow:0 10px 30px rgba(86,10,16,.09),0 2px 6px rgba(86,10,16,.05);
+  --bar-ink:#4b0000; --bar-font:'DM Sans',system-ui,sans-serif; --bar-strong:#700b12; --bar-muted:#6d5a4c; --bar-line:rgba(112,11,18,.12);
+  --pill:rgba(226,150,162,.34); --pill-line:rgba(255,255,255,.7);
+  --glass-filter:blur(28px) saturate(180%); --ease:280ms cubic-bezier(.3,.7,.2,1);
+  position:sticky; top:16px; z-index:1000; box-sizing:border-box; display:flex; align-items:center; gap:18px;
+  height:76px; margin:16px 24px 0; padding:0 14px 0 22px; border:0; background:none; box-shadow:none;
+  color:var(--bar-ink); font-family:var(--bar-font);
+  &:dir(rtl){padding:0 22px 0 14px}
+  & *{box-sizing:border-box}
+  & [hidden]{display:none!important}
 
-/* Fixed labels remain visible outside the scrolling compact sidebar. */
-.account-nav-tooltip[hidden]{display:none!important}
-.account-nav-tooltip{
-  position:fixed; z-index:4000; pointer-events:none; max-width:min(240px,80vw);
-  padding:9px 14px; border-radius:9px; background:#700b12; color:#fff;
-  border:1px solid #9b454a; box-shadow:0 4px 14px #42080e30;
-  font:600 14px/1.4 'DM Sans',Arial,sans-serif; white-space:nowrap;
+  /* One glass recipe for the bar, its dropdowns and the phone drawer. */
+  &::before,& .account-bar-drop{
+    background:linear-gradient(180deg,var(--glass-low),transparent 45%),var(--glass);
+    -webkit-backdrop-filter:var(--glass-filter); backdrop-filter:var(--glass-filter);
+    border:1px solid var(--glass-line);
+    box-shadow:inset 0 1px 0 var(--glass-shine),inset 0 -1px 0 var(--glass-low),0 0 0 1px var(--glass-edge),var(--glass-shadow);
+  }
+  &::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:24px;pointer-events:none}
+
+  & .account-bar-logo{flex:none;display:flex;align-items:center;height:52px;border-radius:14px;text-decoration:none}
+  & .account-bar-logo .eb-wordmark{font-size:50px!important;line-height:1!important;color:var(--bar-strong)!important}
+
+  & .account-bar-icon{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+  & .account-bar-link{
+    position:relative; display:flex; align-items:center; gap:8px; width:auto; height:44px; min-height:0; margin:0; padding:0 11px;
+    border:1px solid transparent; border-radius:16px; background:transparent; box-shadow:none; color:var(--bar-ink)!important;
+    font-size:16px; font-weight:600; line-height:1.2; white-space:nowrap; text-decoration:none; text-align:start; cursor:pointer;
+    transition:background-color var(--ease),color var(--ease),border-color var(--ease),box-shadow var(--ease);
+  }
+  & .account-bar-link:hover,& .account-bar-more.is-open>.account-bar-link{background:var(--glass-hover);border-color:var(--glass-line);box-shadow:inset 0 1px 0 var(--glass-shine);color:var(--bar-strong)!important}
+  & :is(.account-bar-link[aria-current=page],.account-bar-more-button.has-current){color:var(--bar-strong)!important}
+  /* The same lettering as the home page navbar: its links, and its smaller dropdown entries. */
+  & :is(.account-bar-link,.account-bar-label,.account-bar-tool,.account-bar-drawer-head strong,.account-bar-identity :is(strong,small)){font-family:var(--bar-font)!important}
+  & .account-bar-label{font-size:inherit!important;font-weight:inherit!important;line-height:inherit!important}
+  & .account-bar-links :is(.account-bar-link[aria-current=page]):hover,& .account-bar-more-button.has-current{background:transparent;border-color:transparent;box-shadow:none}
+  & :is(a,button):focus-visible{outline:2px solid var(--bar-strong)!important;outline-offset:2px}
+
+  & .account-bar-menu{flex:1 1 0;min-width:0;display:flex;justify-content:center}
+  & .account-bar-track{position:relative;display:flex;align-items:center;gap:2px;min-width:0;width:100%;justify-content:safe center}
+  & .account-bar-links{display:flex;align-items:center;gap:2px;margin:0;padding:0;list-style:none}
+  & li{margin:0;padding:0;list-style:none}
+  & .account-bar-pill{position:absolute;left:0;top:0;height:44px;border-radius:16px;background:var(--pill);border:1px solid var(--pill-line);box-shadow:inset 0 1px 0 var(--glass-shine),0 2px 8px rgba(112,11,18,.07);pointer-events:none}
+  & .account-bar-pill.is-sliding{transition:transform var(--ease),width var(--ease)}
+  & :is(.account-bar-links,.account-bar-more){position:relative}
+  & .account-bar-more-button .is-chevron{width:16px;height:16px;transition:transform var(--ease)}
+  & .account-bar-more.is-open .is-chevron{transform:rotate(180deg)}
+  & .account-bar-more.has-news>.account-bar-link::after{content:'';width:7px;height:7px;border-radius:50%;background:var(--bar-strong)}
+  & :is(.account-bar-drawer-head,.account-bar-prefs){display:none}
+  & .account-bar-hamburger.account-bar-hamburger{display:none!important}
+
+  & .account-bar-drop{
+    position:absolute; top:calc(100% + 24px); inset-inline-end:0; z-index:2; display:grid; gap:2px; width:max-content; min-width:230px; max-width:calc(100vw - 32px);
+    margin:0; padding:10px; border-radius:20px; list-style:none; --glass:rgba(255,255,255,.66);
+    opacity:0; visibility:hidden; transform:translateY(-8px) scale(.98); transform-origin:top;
+    transition:opacity var(--ease),transform var(--ease),visibility 0s linear 280ms;
+  }
+  & .is-open>.account-bar-drop{opacity:1;visibility:visible;transform:none;transition:opacity var(--ease),transform var(--ease),visibility 0s}
+  & .account-bar-drop .account-bar-link{width:100%;gap:12px;font-size:15px;font-weight:500}
+  & .account-bar-drop .account-bar-link[aria-current=page]{background:var(--pill);border-color:var(--pill-line)}
+
+  & .account-bar-tools,& .account-bar-switches{flex:none;display:flex;align-items:center;gap:4px}
+  & .account-bar-tool{
+    position:relative!important; inset:auto!important; z-index:auto!important; flex:none; display:grid!important; place-items:center; place-content:center; visibility:visible;
+    width:42px!important; height:42px!important; min-width:0; min-height:0; margin:0; padding:0;
+    border:1px solid transparent!important; border-radius:15px!important; background:transparent!important; box-shadow:none!important;
+    color:var(--bar-ink)!important; font:600 14px/1 inherit; font-family:inherit!important; font-size:14px; text-decoration:none; cursor:pointer; transform:none!important;
+    transition:background-color var(--ease),color var(--ease),border-color var(--ease);
+  }
+  & .account-bar-tool:hover{background:var(--glass-hover)!important;border-color:var(--glass-line)!important;color:var(--bar-strong)!important}
+  & .account-bar-tool[aria-current=page]{background:var(--pill)!important;border-color:var(--pill-line)!important;color:var(--bar-strong)!important}
+  /* The shared script writes a sun or moon character; the bar draws the same sign as an outline icon. */
+  & .eb-theme-toggle{font-size:0!important;line-height:0!important}
+  & .eb-theme-toggle::before{content:'';width:20px;height:20px;background:currentColor;
+    -webkit-mask:var(--theme-sign) center/contain no-repeat;mask:var(--theme-sign) center/contain no-repeat;
+    --theme-sign:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z'/%3E%3C/svg%3E")}
+  & .account-bar-count{
+    position:absolute; top:2px; inset-inline-end:1px; display:grid; place-items:center; min-width:17px; height:17px; padding:0 4px;
+    border:1.5px solid #fffaf6; border-radius:10px; background:#a8323f; color:#fff!important; font:600 10px/1 'DM Sans',sans-serif; pointer-events:none;
+  }
+  & .account-bar-link .account-bar-count{position:static;margin-inline-start:auto;border:0}
+
+  & .account-bar-person{position:relative;margin-inline-start:4px}
+  & .account-bar-avatar-button{display:block;width:46px;height:46px;min-height:0;padding:2px;border:1px solid var(--glass-line);border-radius:50%;background:var(--glass-hover);cursor:pointer;box-shadow:0 0 0 1px var(--glass-edge);transition:box-shadow var(--ease)}
+  & .account-bar-avatar-button:hover,& .is-open>.account-bar-avatar-button{box-shadow:0 0 0 3px var(--pill)}
+  & .account-bar-avatar{position:relative;display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;overflow:hidden;background:var(--bar-strong);color:#fff!important;font:600 14px/1 'DM Sans',sans-serif;text-transform:uppercase}
+  & .account-bar-avatar img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
+  & .account-bar-person-drop{min-width:260px;top:calc(100% + 22px)}
+  & .account-bar-identity{display:flex;align-items:center;gap:12px;min-width:0;margin-bottom:6px;padding:8px 8px 14px;border-bottom:1px solid var(--bar-line)}
+  & .account-bar-identity>div{min-width:0;display:grid;gap:3px}
+  & .account-bar-identity :is(strong,small){overflow:hidden;text-overflow:ellipsis;max-width:240px;color:var(--bar-ink)!important;font-size:14px}
+  & .account-bar-identity small{color:var(--bar-muted)!important;font-size:12.5px;direction:ltr;text-align:start}
+  & .account-bar-signout{margin-top:6px}
 }
+html.eb-dark #customerAccountBar#customerAccountBar#customerAccountBar{
+  --glass:rgba(25,40,59,.55); --glass-line:rgba(255,255,255,.14); --glass-edge:rgba(0,0,0,.25); --glass-shine:rgba(255,255,255,.16); --glass-low:rgba(255,255,255,.05); --glass-hover:rgba(255,255,255,.09);
+  --glass-shadow:0 12px 32px rgba(0,0,0,.28); --bar-ink:#f4f2ee; --bar-strong:#e8c9a5; --bar-muted:#b8c2d0; --bar-line:rgba(255,255,255,.12); --pill:rgba(255,255,255,.12); --pill-line:rgba(255,255,255,.16);
+  & .account-bar-drop{--glass:rgba(25,40,59,.72)}
+  /* The shared dark theme gives links and buttons a border and a fill; the bar keeps its own. */
+  & .account-bar-link{border-color:transparent!important;background:transparent!important}
+  & :is(.account-bar-link:hover,.is-open>.account-bar-link){background:var(--glass-hover)!important}
+  & .account-bar-drop .account-bar-link[aria-current=page]{background:var(--pill)!important}
+  & :is(.account-bar-link:hover,.is-open>.account-bar-link,.account-bar-drop .account-bar-link[aria-current=page]){border-color:var(--glass-line)!important}
+  /* Champagne on navy, as in the home page's dark navbar; no burgundy here. */
+  & .account-bar-avatar{background:#e8c9a5;color:#14233a!important}
+  & .account-bar-count{border-color:#19283b;background:#e8c9a5;color:#14233a!important}
+  & .eb-theme-toggle::before{--theme-sign:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M18.400 5.600 17 7M7 17l-1.400 1.400'/%3E%3C/svg%3E")}
+}
+.account-bar-shade{position:fixed;inset:0;z-index:999;background:rgba(47,20,22,.28);opacity:0;visibility:hidden;transition:opacity 280ms ease,visibility 0s linear 280ms}
+html.eb-dark .account-bar-shade{background:rgba(3,9,18,.55)}
 
-/* Explicit desktop account navigation preference. */
-.account-nav-collapse { display:none; }
-@media(min-width:1001px) {
-  html body.el-account-shell .account-shell {grid-template-columns:240px minmax(0,1fr);gap:20px;max-width:1800px;padding-inline:24px;margin-top:20px}
-  html body.el-account-shell .account-sidebar {padding:16px 14px;border-radius:20px}
-  body.el-account-shell .account-nav-collapse {display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:36px;margin:0 0 14px;padding:7px 10px;border:1px solid var(--border,#dfcfc5);border-radius:9px;background:transparent;color:var(--text,#6e161d);font:600 13px 'DM Sans',sans-serif;cursor:pointer}
-  .account-nav-collapse svg {width:19px;height:19px;flex-shrink:0}
-  .account-nav-collapse:focus-visible {outline:2px solid #8c3039;outline-offset:3px}
-  html body.el-account-shell.account-nav-collapsed .account-shell {grid-template-columns:78px minmax(0,1fr)}
-  html body.el-account-shell.account-nav-collapsed .account-sidebar {padding:12px 8px}
-  .el-account-shell.account-nav-collapsed .account-identity {display:flex;justify-content:center;margin:0 0 16px}
-  .el-account-shell.account-nav-collapsed .account-identity>:is(strong,small),
-  .el-account-shell.account-nav-collapsed .account-group-label,
-  .el-account-shell.account-nav-collapsed .account-nav-label,
-  .el-account-shell.account-nav-collapsed .account-nav-collapse-label {display:none}
-  .el-account-shell.account-nav-collapsed .account-nav-collapse {justify-content:center;padding:7px}
-  html body.el-account-shell.account-nav-collapsed .account-sidebar nav a {justify-content:center;padding:7px;border-radius:12px}
-  .el-account-shell.account-nav-collapsed .account-signout {justify-content:center}
+@media(max-width:1280px){#customerAccountBar#customerAccountBar#customerAccountBar{gap:12px;& .account-bar-link{padding:0 11px;gap:7px}}}
+@media(min-width:768px) and (max-width:1100px){#customerAccountBar#customerAccountBar#customerAccountBar{gap:8px;padding-inline:16px 10px;& .account-bar-logo .eb-wordmark{font-size:44px!important}& .account-bar-links .account-bar-link,& .account-bar-more-button{padding:0 9px;gap:6px}& .account-bar-links .account-bar-icon{width:18px;height:18px}& .account-bar-tools,& .account-bar-switches{gap:0}& .account-bar-tool{width:38px!important}}}
+@media(max-width:767px){html.eb-dark #customerAccountBar#customerAccountBar#customerAccountBar .account-bar-links .account-bar-link[aria-current=page]{background:var(--pill)!important;border-color:var(--pill-line)!important}}
+/* Phones: logo, messages, notifications, avatar and a glass drawer with every link. */
+@media(max-width:767px){
+  html:has(body.el-account-shell){scroll-padding-top:92px}
+  body.el-account-shell .account-shell{margin-top:12px;padding:0 12px}
+  body.account-drawer-open{overflow:hidden}
+  body.account-drawer-open .account-bar-shade{opacity:1;visibility:visible;transition:opacity 280ms ease}
+  #customerAccountBar#customerAccountBar#customerAccountBar{
+    top:10px;height:64px;margin:10px 12px 0;padding:0 8px 0 16px;justify-content:space-between;
+    &:dir(rtl){padding:0 16px 0 8px}
+    &::before{border-radius:22px}
+    & .account-bar-logo .eb-wordmark{font-size:42px!important}
+    & .account-bar-tools{gap:2px}
+    & .account-bar-hamburger.account-bar-hamburger{display:grid!important}
+    & .account-bar-avatar-button{width:42px;height:42px}
+    & .account-bar-avatar{width:36px;height:36px;font-size:13px}
+    & .account-bar-identity .account-bar-avatar{width:40px;height:40px}
+    & .account-bar-person{position:static}
+    & .account-bar-person-drop{top:calc(100% + 10px);inset-inline-end:0;transform-origin:top right}
+    & .account-bar-menu{
+      position:fixed; top:10px; bottom:10px; inset-inline-end:10px; z-index:3; display:flex; flex-direction:column; justify-content:flex-start; gap:8px;
+      width:min(320px,calc(100vw - 48px)); padding:14px; border-radius:24px; overflow:hidden auto; overscroll-behavior:contain;
+      --glass:rgba(255,255,255,.7); background:linear-gradient(180deg,var(--glass-low),transparent 30%),var(--glass);
+      -webkit-backdrop-filter:var(--glass-filter); backdrop-filter:var(--glass-filter); border:1px solid var(--glass-line); box-shadow:inset 0 1px 0 var(--glass-shine),var(--glass-shadow);
+      visibility:hidden; opacity:0; transform:translateX(calc(100% + 20px)); transition:transform var(--ease),opacity var(--ease),visibility 0s linear 280ms;
+    }
+    &:dir(rtl) .account-bar-menu{transform:translateX(calc(-100% - 20px))}
+    & .account-bar-drawer-head.account-bar-drawer-head{display:flex!important;align-items:center;justify-content:space-between;flex:none;padding-inline-start:12px}
+    & .account-bar-drawer-head strong{font-size:16px;color:var(--bar-ink)!important}
+    & .account-bar-track{display:block;flex:none}
+    & .account-bar-links,& .account-bar-more .account-bar-drop{position:static;display:grid;gap:2px;width:100%;min-width:0;max-width:none;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;opacity:1;visibility:inherit;transform:none;transition:none}
+    & .account-bar-more{margin-top:8px;padding-top:8px;border-top:1px solid var(--bar-line)}
+    & .account-bar-more-button{display:none}
+    & .account-bar-menu .account-bar-link{width:100%;height:46px;gap:12px;font-size:15px}
+    & .account-bar-links .account-bar-link[aria-current=page]{background:var(--pill);border-color:var(--pill-line)}
+    & .account-bar-prefs.account-bar-prefs{display:block!important;flex:none;margin-top:auto;padding-top:10px;border-top:1px solid var(--bar-line)}
+    & .account-bar-switches{gap:8px}
+  }
+  html.eb-dark #customerAccountBar#customerAccountBar#customerAccountBar .account-bar-menu{--glass:rgba(25,40,59,.76)}
+  body.account-drawer-open #customerAccountBar#customerAccountBar#customerAccountBar .account-bar-menu{visibility:visible;opacity:1;transform:none;transition:transform var(--ease),opacity var(--ease),visibility 0s}
 }
-/* Keep the account navigation consistent across all customer screens. */
-@media(min-width:1001px) {
-  html body.el-account-shell .account-shell {
-    grid-template-columns: 270px minmax(0, 1fr);
-  }
-  html body.el-account-shell .account-sidebar nav a,
-  html body.el-account-shell .account-signout {
-    display:flex; align-items:center; gap:10px; min-width:0;
-    font-family:system-ui, "Segoe UI", Arial, sans-serif;
-    font-size:14px; line-height:1.35; white-space:nowrap;
-    overflow-wrap:normal; word-break:normal;
-  }
-  html body.el-account-shell .account-nav-label {
-    display:block; min-width:0; white-space:nowrap;
-  }
-  html body.el-account-shell .account-sidebar nav a svg,
-  html body.el-account-shell .account-signout svg {
-    width:20px; height:20px; flex:0 0 20px;
-  }
-  html body.el-account-shell.account-nav-collapsed .account-shell {
-    grid-template-columns:78px minmax(0, 1fr);
-  }
-  html body.el-account-shell.account-nav-collapsed :is(.account-nav-label,.account-group-label,.account-nav-collapse-label,.account-identity>strong,.account-identity>small) {
-    display:none!important;
-  }
-}
+@media(prefers-reduced-motion:reduce){#customerAccountBar#customerAccountBar#customerAccountBar,#customerAccountBar#customerAccountBar#customerAccountBar *,.account-bar-shade{transition-duration:1ms!important}}
+@media(prefers-reduced-transparency:reduce){#customerAccountBar#customerAccountBar#customerAccountBar{--glass:#fffdf9;& .account-bar-drop{--glass:#fffdf9}}html.eb-dark #customerAccountBar#customerAccountBar#customerAccountBar{--glass:#19283b;& .account-bar-drop{--glass:#19283b}}}

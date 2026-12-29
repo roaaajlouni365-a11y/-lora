@@ -413,16 +413,6 @@ document.addEventListener("DOMContentLoaded", function () {
                                 <i class="fa-solid fa-eye"></i>
                             </a>
 
-
-                            <button
-                                type="button"
-                                class="action-btn edit-btn"
-                                data-id="${subscription.id}"
-                                title="Update Subscription"
-                            >
-                                <i class="fa-solid fa-pen"></i>
-                            </button>
-
                         </div>
 
                     </td>
@@ -438,38 +428,7 @@ document.addEventListener("DOMContentLoaded", function () {
         );
 
 
-        attachRowEvents();
-
     }
-
-
-    function attachRowEvents() {
-
-        document
-            .querySelectorAll(
-                ".edit-btn"
-            )
-            .forEach(
-                function (button) {
-
-                    button.addEventListener(
-                        "click",
-                        function () {
-
-                            openStatusModal(
-                                String(this.dataset.id)
-                            );
-
-                        }
-                    );
-
-                }
-            );
-
-    }
-
-
-    function openStatusModal(id){EventBoxPopup.navigate('admin-subscription-details.html?id='+encodeURIComponent(id));}
 
 
     function closeStatusModal() {

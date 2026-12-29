@@ -16,6 +16,10 @@ static class Threads
         .Include(t => t.Requester).ThenInclude(u => u.ProviderProfile)
         .Include(t => t.ShopOwner).ThenInclude(u => u!.ProviderProfile);
 
+    /// <summary>Conversations for showing only. The people in them are left out: joined, a shop's whole profile,
+    /// pictures included, would come back with every single message.</summary>
+    public static IQueryable<MessageThread> Conversations(AppDbContext db) => db.MessageThreads.AsNoTracking().Include(t => t.Messages);
+
     public static int Unread(MessageThread t, string side)
     {
         var readAt = side == "Requester" ? t.RequesterReadAt : t.OtherReadAt;
@@ -92,8 +96,14 @@ public sealed class CustomerShopMessagesSync(NotificationService notifications) 
     public async Task<JsonNode> ProjectAsync(SyncContext ctx, string key)
     {
         if (ctx.User == null || !ctx.Is(AppRoles.Customer)) return new JsonArray();
-        var list = await Threads.Load(ctx.Db).AsNoTracking().Where(t => t.Kind == Threads.CustomerShop && t.RequesterId == ctx.UserId)
-            .OrderByDescending(t => t.LastMessageAt).ToListAsync();
+        var list = SyncHelpers.ReadWithPictures(Threads.Conversations(ctx.Db).Where(t => t.Kind == Threads.CustomerShop && t.RequesterId == ctx.UserId)
+            .OrderByDescending(t => t.LastMessageAt));
+        var shopIds = list.Select(t => t.ShopOwnerId).Distinct().ToList();
+        var shops = await ctx.Db.Users.AsNoTracking().Where(u => shopIds.Contains(u.Id)).Select(u => new ApplicationUser
+        {
+            Id = u.Id, Name = u.Name, ProviderProfile = u.ProviderProfile == null ? null : new ProviderProfile { ProviderKey = u.ProviderProfile.ProviderKey, BusinessName = u.ProviderProfile.BusinessName }
+        }).ToDictionaryAsync(u => u.Id);
+        foreach (var t in list) t.ShopOwner = t.ShopOwnerId == null ? null : shops.GetValueOrDefault(t.ShopOwnerId);
         return Json.ToArray(list.Select(t => new JsonObject
         {
             ["id"] = t.ClientId, ["shopOwnerId"] = t.ShopOwnerId, ["providerId"] = Lookup.ProviderKey(t.ShopOwner),
@@ -110,7 +120,7 @@ public sealed class CustomerShopMessagesSync(NotificationService notifications) 
     {
         if (ctx.User == null || !ctx.Is(AppRoles.Customer)) return;
         var db = ctx.Db;
-        var mine = await Threads.Load(db).Where(t => t.Kind == Threads.CustomerShop && t.RequesterId == ctx.UserId).ToListAsync();
+        var mine = SyncHelpers.ReadWithPictures(db.MessageThreads.Include(t => t.Messages).Where(t => t.Kind == Threads.CustomerShop && t.RequesterId == ctx.UserId));
         foreach (var o in incoming.Objects())
         {
             var id = o.Str("id", 60);
@@ -253,8 +263,8 @@ public sealed class SupportMessagesSync(NotificationService notifications) : ISy
     public async Task<JsonNode> ProjectAsync(SyncContext ctx, string key)
     {
         if (!Allowed(ctx)) return new JsonArray();
-        var list = await Threads.Load(ctx.Db).AsNoTracking().Where(t => t.Kind == Threads.Support && t.RequesterId == ctx.UserId)
-            .OrderByDescending(t => t.LastMessageAt).ToListAsync();
+        var list = SyncHelpers.ReadWithPictures(Threads.Conversations(ctx.Db).Where(t => t.Kind == Threads.Support && t.RequesterId == ctx.UserId)
+            .OrderByDescending(t => t.LastMessageAt));
         return Json.ToArray(list.Select(t => new JsonObject
         {
             ["id"] = t.ClientId, ["shopName"] = "Élora team", ["subject"] = t.Subject, ["unread"] = Threads.Unread(t, "Requester"), ["updatedAt"] = Json.Iso(t.LastMessageAt),

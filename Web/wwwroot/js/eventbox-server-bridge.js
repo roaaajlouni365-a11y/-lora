@@ -436,7 +436,11 @@
       if (event.key === OWNER_KEY || isManaged(event.key)) event.stopImmediatePropagation();
     });
     document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && stale) hydrateInBackground(); });
-    window.addEventListener('pageshow', function (event) { if (event.persisted) hydrateInBackground(); });
+    window.addEventListener('pageshow', function (event) {
+      // A page fetched ahead of the click may be a few minutes old, so it takes the newest data as soon as it is shown.
+      var visit = performance.getEntriesByType('navigation')[0];
+      if (event.persisted || visit && visit.deliveryType === 'navigational-prefetch') hydrateInBackground();
+    });
   }
 
   // ----- live updates ------------------------------------------------------------------------------

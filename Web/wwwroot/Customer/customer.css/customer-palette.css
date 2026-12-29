@@ -162,6 +162,17 @@ html.elora-midnight:not(.eb-dark):is(#elora-dark-scope,html):is(#elora-dark-scop
 
 /* Dark mode: only text and icons that were unreadable on the navy surfaces. */
 html.elora-midnight.eb-dark:is(#elora-dark-scope,html):is(#elora-dark-scope,html):is(#elora-dark-scope,html):is(#elora-dark-scope,html):is(#elora-dark-scope,html) body {
+  /* These banners kept their light rose gradient, so the light heading vanished on it. */
+  & :is(.feedback-hero,.policy-hero,.search-hero) {
+    background: #101c2c !important;
+    border-block-end: 1px solid #34465c;
+  }
+  & .search-form {
+    background: #19283b !important;
+    border-color: #34465c !important;
+    &:focus-within { border-color: #e8c9a5 !important; }
+    & input { background: transparent !important; border-color: transparent !important; box-shadow: none !important; }
+  }
   & .reviews-summary {
     background: #19283b !important;
     border-color: #34465c !important;

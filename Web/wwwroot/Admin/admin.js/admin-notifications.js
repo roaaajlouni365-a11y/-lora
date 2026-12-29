@@ -1138,10 +1138,9 @@ document.addEventListener("DOMContentLoaded", function () {
             unread;
 
 
-        document.getElementById(
-            "headerUnreadCount"
-        ).textContent =
-            unread;
+        /* The shared header may replace this counter with its own. */
+        const headerUnread = document.getElementById("headerUnreadCount");
+        if (headerUnread) headerUnread.textContent = unread;
 
 
         document.getElementById(

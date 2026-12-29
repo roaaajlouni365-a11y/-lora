@@ -1,5 +1,12 @@
 document.addEventListener("DOMContentLoaded", function () {
 
+    // The window already has its own close button and this view its own title.
+    try {
+        const title = window.frameElement?.closest("#eventboxPageDialog")?.querySelector("#ebDialogTitle");
+        if (title) title.textContent = "";
+    } catch (_) {}
+
+
     const subscriptionContent =
         document.getElementById(
             "subscriptionContent"
@@ -8,11 +15,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const notFound =
         document.getElementById(
             "notFound"
-        );
-
-    const editModal =
-        document.getElementById(
-            "editModal"
         );
 
     const toast =
@@ -522,80 +524,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    function openEditModal() {
-
-        if (!currentSubscription) {
-
-            return;
-
-        }
-
-
-        document.getElementById(
-            "modalSubscriptionId"
-        ).textContent =
-            `Subscription #${currentSubscription.id}`;
-
-
-        document.getElementById(
-            "editStatus"
-        ).value =
-            currentSubscription.status
-            ||
-            "Active";
-
-
-        document.getElementById(
-            "editPaymentStatus"
-        ).value =
-            currentSubscription.paymentStatus
-            ||
-            "Pending";
-
-
-        document.getElementById(
-            "editRenewalDate"
-        ).value =
-            currentSubscription.renewalDate
-            ||
-            "";
-
-
-        document.getElementById(
-            "editAutoRenew"
-        ).checked =
-            Boolean(
-                currentSubscription.autoRenew
-            );
-
-
-        document.getElementById(
-            "editAdminNote"
-        ).value =
-            currentSubscription.adminNote
-            ||
-            "";
-
-
-        editModal.classList.add(
-            "show"
-        );
-
-    }
-
-
-    function closeEditModal() {
-
-        editModal.classList.remove(
-            "show"
-        );
-
-    }
-
-
-    function saveChanges(){alert('Subscription status is derived from its saved demo checkout and expiration dates. No payment confirmation or activation was fabricated.');}
-
-
     function normalize(value) {
 
         return String(
@@ -776,47 +704,6 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
     }
-
-
-    document.getElementById(
-        "editSubscriptionBtn"
-    ).addEventListener(
-        "click",
-        openEditModal
-    );
-
-
-    document.getElementById(
-        "closeEditModal"
-    ).addEventListener(
-        "click",
-        closeEditModal
-    );
-
-
-    document.getElementById(
-        "saveChangesBtn"
-    ).addEventListener(
-        "click",
-        saveChanges
-    );
-
-
-    editModal.addEventListener(
-        "click",
-        function (event) {
-
-            if (
-                event.target ===
-                editModal
-            ) {
-
-                closeEditModal();
-
-            }
-
-        }
-    );
 
 
     document.getElementById(

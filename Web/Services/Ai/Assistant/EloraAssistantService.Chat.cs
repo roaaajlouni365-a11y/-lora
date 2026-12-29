@@ -86,6 +86,24 @@ public sealed partial class EloraAssistantService
         return null;
     }
 
+    static readonly HashSet<string> BudgetWords = new[] { "رينج", "رنج", "رينجي", "السعر", "سعر", "سعري", "بسعر", "ميزانية", "ميزانيتي", "معي", "معاي", "بدفع", "ادفع", "حدي", "حدود", "بحدود", "لحد", "حوالي", "تقريبا", "تحت", "اقل", "اكثر", "دينار", "دنانير", "ليرة", "ليرات", "مصاري",
+        "range", "budget", "price", "spend", "pay", "max", "maximum", "under", "around", "about", "below", "jod", "jd", "jds", "dinar", "dinars" }.Select(ArabicText.Fold).ToHashSet();
+    static readonly HashSet<string> BudgetFiller = new[] { "طيب", "طب", "اوك", "اوكي", "تمام", "يعني", "انا", "بس", "هو", "هي", "هاد", "من", "ل", "لل", "الى", "او", "و", "في", "على", "عن", "مش", "ما", "بقدر", "فيني", "بدي", "خليها", "خليه", "يكون", "تكون", "يكونو", "كل", "اشي", "عندي", "تبعي", "كحد", "اقصى", "لو", "سمحت", "بين", "كمان", "كلها", "كله", "بالكتير", "بالكثير", "رح", "حاب", "حابة",
+        "ok", "okay", "well", "so", "my", "is", "the", "a", "i", "i m", "im", "can", "have", "only", "up", "to", "of", "for", "from", "between", "and", "it", "its", "s", "m", "want", "less", "than", "more", "no", "not", "make", "keep", "please", "just", "would", "like", "ll", "at", "most", "or" }.Select(ArabicText.Fold).ToHashSet();
+
+    /// <summary>The amount of a message that says nothing but how much to spend: "الرينج السعر 50", "معي خمسين", "from 20 to 50". Null for anything else.
+    /// A bare number counts only after a request ("50").</summary>
+    static decimal? OnlyBudget(string f, bool asked)
+    {
+        var numbers = NumberWords.Find(f);
+        if (numbers.Count is 0 or > 2 || numbers.Max(n => n.Value) is < 5 or > 5000 || f.Length > 80) return null;
+        var rest = f.ToCharArray();
+        foreach (var n in numbers) for (int i = n.Start; i < n.End; i++) rest[i] = ' ';
+        var words = Regex.Split(new string(rest), @"[^\p{L}]+").Where(w => w.Length > 0).ToList();
+        bool Money(string w) => BudgetWords.Contains(w) || w.StartsWith("ال") && BudgetWords.Contains(w[2..]) || w[0] is 'ب' or 'ل' or 'و' && BudgetWords.Contains(w[1..]);
+        return words.All(w => Money(w) || BudgetFiller.Contains(w)) && (asked || words.Any(Money)) ? numbers.Max(n => n.Value) : null;
+    }
+
     /// <summary>What the customer said in the last messages, as the browser sent it back: bounded like a new message.</summary>
     static List<string> Before(AssistantChatContext? c) => (c?.Before ?? []).Where(x => x != null).Select(GiftRequestInterpreter.Clean).Where(x => x.Length is > 0 and <= 160).TakeLast(2).ToList();
 
@@ -99,6 +117,16 @@ public sealed partial class EloraAssistantService
     async Task<R?> TalkReplyAsync(string text, bool ar, AssistantChatContext? context, double slack, bool person, CancellationToken ct)
     {
         var before = Before(context);
+        // "Are you clever? I am telling you I took a lesson": they feel unheard, whatever the news was.
+        var told = context?.Topic?.Split(':') is ["talk", var about, ..] ? about : null;
+        if (told != null && TellsAgain().IsMatch(ArabicText.Fold(text)))
+        {
+            var again = told == "learned"
+                ? Chat(ar, "معك حق، ما انتبهت منيح 🙈 إنت أخدت درس وتعلمت إشي جديد، وهاد حلو كتير! شو أول إشي رح تعمله من اللي تعلمته؟", "You're right, I wasn't paying attention 🙈 You took a lesson and learned something new, and that's great! What will you make first?")
+                : Chat(ar, "معك حق، ما انتبهت منيح 🙈 هسا أنا معك، كمّل: شو صار بعدها؟", "You're right, I wasn't paying attention 🙈 I'm with you now. What happened next?");
+            again.Topic = $"talk:{told}:1"; again.SelectedBy = "Talk";
+            return again;
+        }
         if (await knowledge.TalkAsync(text, before, slack, person, ct) is not { } talk || TalkMeaning.Of(talk.Key) is not { } it) return null;
         var answers = ar ? it.Ar : it.En;
         var r = Chat(ar, "", "", it.Offer switch { "gift" => [GiftChip], "celebrate" => [CakeChip, GiftChip], "makeup" => [("ساعدني أصالحه", "Help me make up", "اسألني", "Ask me")], _ => [] });
@@ -113,20 +141,20 @@ public sealed partial class EloraAssistantService
     static (string, string, string, string)[] PersonChips() => Persons.Select(p => (p.Ar, char.ToUpperInvariant(p.En[0]) + p.En[1..], "اسألني عن " + p.Ar, "Ask me about " + p.En)).ToArray();
 
     /// <summary>"Ask me": first who the gift is for, then what they like. Each button carries the whole request, so the next answer is the gifts.</summary>
-    static R Interview(string text, bool ar, Ask? prior)
+    static R Interview(string text, bool ar, Ask? prior, bool unsure = false)
     {
         // "اسألني عن أمي" names the person here; otherwise the last request may have.
         var about = Regex.Match(text, @"(?:عن|about)\s+(.+?)[\s?؟!.]*$", RegexOptions.IgnoreCase);
         var here = about.Success && GiftVoice.Of(about.Groups[1].Value) is { Ar.Length: > 1 } ? about.Groups[1].Value.Trim() : null;
         var request = here != null ? (ar ? "بدي هدية ل" : "A gift for ") + here : prior != null && GiftVoice.Of(prior.Text).Ar.Length > 1 && GiftVoice.Split(prior.Text).Count < 2 ? prior.Text.TrimEnd('.', '،', ' ') : null;
-        if (request == null) return Chat(ar, "أكيد، خليني أسألك 🙂\nأول سؤال: لمين الهدية؟", "Sure, let me ask you 🙂\nFirst question: who is the gift for?", PersonChips());
+        if (request == null) { var first = Chat(ar, (unsure ? "ولا يهمك، بنختارها سوا 🙂" : "أكيد، خليني أسألك 🙂") + "\nأول سؤال: لمين الهدية؟", (unsure ? "No worries, we'll choose it together 🙂" : "Sure, let me ask you 🙂") + "\nFirst question: who is the gift for?", PersonChips()); first.Topic = AskedWho; return first; }
         var who = GiftVoice.Of(request); var he = who.Gender != 'f';
         // What was already said about them stays; only the budget is still open.
         var budget = prior?.Budget;
-        var r = Chat(ar, $"{(here != null ? "حلو" : "أكيد، خليني أسألك")}: شو أكثر إشي {(he ? "بيحب" : "بتحب")} {who.Ar}؟\nاختار من هون، أو احكيلي بكلامك عن {(he ? "طبعه" : "طبعها")}{(budget == null ? " وكم ميزانيتك" : "")}.",
-            $"{(here != null ? "Lovely" : "Sure, let me ask you")}: what does your {who.En} like most?\nChoose here, or tell me in your own words{(budget == null ? ", with your budget" : "")}.",
+        var r = Chat(ar, $"{(unsure ? "ولا يهمك، بنختارها سوا 🙂\nاحكيلي" : here != null ? "حلو" : "أكيد، خليني أسألك")}: شو أكثر إشي {(he ? "بيحب" : "بتحب")} {who.Ar}؟\nاختار من هون، أو احكيلي بكلامك عن {(he ? "طبعه" : "طبعها")}{(budget == null ? " وكم ميزانيتك" : "")}.",
+            $"{(unsure ? "No worries, we'll choose it together 🙂\nTell me" : here != null ? "Lovely" : "Sure, let me ask you")}: what does your {who.En} like most?\nChoose here, or tell me in your own words{(budget == null ? ", with your budget" : "")}.",
             Likes.Select(l => (l.Ar, l.En, request + "، " + (he ? l.He : l.She), request + ", who " + l.Says)).ToArray());
-        r.Asked = new Ask(request, budget, prior?.Avoid ?? [], []);
+        r.Asked = new Ask(request, budget, prior?.Avoid ?? [], []); r.Topic = AskedLikes;
         return r;
     }
 
@@ -156,6 +184,7 @@ public sealed partial class EloraAssistantService
     [GeneratedRegex(@"^(?:يا\s)?(?:صباح|مساء|يسعد)\s(?:ال)?(?:ورد|فل|ياسمين|نور|عسل|خيرات|جمال|سعاده|صباحك|مساك|مساءك|اوقاتك)$|^يسعدلي\s(?:صباحك|مساك|اوقاتك)$")] private static partial Regex Morning();
     [GeneratedRegex(@"(?:كيف|شو)\s(?:حال\s)?(?:الجو|الطقس)|(?<!\p{L})(?:في شتا|بتشتي|رح تشتي|في ثلج)(?!\p{L})|\b(?:how is|how s|what is|what s) the weather\b|\bis it (?:raining|cold|hot|sunny)\b")] private static partial Regex Weather();
     [GeneratedRegex(@"(?<!\p{L})(?:محتار|محتاره|مش عارف(?:ه)? شو (?:اختار|اجيب|اهدي|اشتري))$|\b(?:i can t decide|i m not sure what to (?:get|buy|choose))$")] private static partial Regex Undecided();
+    [GeneratedRegex(@"(?<!\p{L})(?:عم )?(?:بحكيلك|بقلك|بقولك|حكيتلك|قلتلك)(?!\p{L})|\bi (?:m|am) telling you\b|\bi (?:just |already )?told you\b")] private static partial Regex TellsAgain();
     /// <summary>A feeling or news of their own at the start: "خايف من بكرة" is not a question about delivery times.</summary>
     [GeneratedRegex(@"^(?:(?:انا|اليوم|كتير|والله)\s)*(?:خايف|متوتر|قلقان|مبسوط|زعلان|معصب|كتب كتابي|عقد قراني)(?!\p{L}{3})|^(?:i m|i am) (?:so |very |really )?(?:scared|afraid|nervous|worried|anxious|happy)\b")] private static partial Regex OwnNews();
     [GeneratedRegex(@"^(?:وين|فين|where (?:is|are)(?: the| my)?)\s(?:ال)?(?:كابتن|مندوب|سايق|شوفير|دليفري|ديليفري|driver|courier|delivery (?:man|guy))(?:\s.*)?$")] private static partial Regex WhereDriver();

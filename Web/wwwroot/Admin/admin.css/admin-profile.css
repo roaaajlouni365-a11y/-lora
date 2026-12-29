@@ -6,23 +6,23 @@
 
 :root {
     --primary: #700B12;
-    --primary-dark: #4B0000;
+    --primary-dark: #2F2119;
 
-    --pink: #DEBAB6;
-    --light-pink: #F2DFDB;
+    --pink: #EADFCE;
+    --light-pink: #F4EBDF;
 
     --cream: #fff9f1;
     --white: #ffffff;
 
-    --text: #4B0000;
-    --muted: #6B6260;
-    --border: #E5D5CE;
+    --text: #2F2119;
+    --muted: #6D5A4C;
+    --border: #E4D6C3;
 
     --success: #527A45;
     --warning: #B68A45;
     --danger: #A62C35;
 
-    --background: #F6E9E5;
+    --background: #FBF6EE;
 }
 
 body {
@@ -50,7 +50,7 @@ body {
     display: flex;
     flex-direction: column;
 
-    background: #A65B60;
+    background: #700B12;
 
     z-index: 100;
 }
@@ -100,7 +100,7 @@ body {
 
     border-radius: 10px;
 
-    color:#6B6260;
+    color:#6D5A4C;
 
     text-decoration: none;
 
@@ -111,7 +111,7 @@ body {
 .sidebar-menu a.active {
     background: var(--pink);
 
-    color: #A65B60;
+    color: #700B12;
 }
 
 .sidebar-menu i {
@@ -204,7 +204,7 @@ body {
 
     background: var(--light-pink);
 
-    color: #A65B60;
+    color: #700B12;
 
     font-size: 12px;
 
@@ -239,7 +239,7 @@ body {
 
     background: var(--white);
 
-    color: #A65B60;
+    color: #700B12;
 
     text-decoration: none;
 }
@@ -316,7 +316,7 @@ body {
 
     background: var(--light-pink);
 
-    color: #A65B60;
+    color: #700B12;
 
     font-size: 27px;
 
@@ -393,7 +393,7 @@ body {
 
     background: var(--cream);
 
-    color: #A65B60;
+    color: #700B12;
 }
 
 .profile-detail span {
@@ -472,7 +472,7 @@ body {
 
     background: var(--cream);
 
-    color: #A65B60;
+    color: #700B12;
 
     cursor: pointer;
 
@@ -538,7 +538,7 @@ body {
 
 .form-group input:not(:disabled):focus,
 .form-group textarea:not(:disabled):focus {
-    border-color: #A65B60;
+    border-color: #700B12;
 }
 
 .form-group small {
@@ -584,13 +584,13 @@ body {
 
     background: var(--white);
 
-    color: #A65B60;
+    color: #700B12;
 }
 
 .save-btn {
     border: none;
 
-    background: #A65B60;
+    background: #700B12;
 
     color: var(--white);
 }
@@ -693,7 +693,7 @@ body {
 
     background: var(--light-pink);
 
-    color: #A65B60;
+    color: #700B12;
 }
 
 .account-icon.active {
@@ -821,59 +821,59 @@ body {
 
 }
 /* Admin My Profile: reference layout in the approved teal / blue-grey palette */
-.ap-main>header.top-header{display:flex!important;align-items:center;justify-content:flex-start;gap:18px;margin:0 0 22px!important;padding:0 0 18px;border-bottom:1px solid #E5D5CE}
+.ap-main>header.top-header{display:flex!important;align-items:center;justify-content:flex-start;gap:18px;margin:0 0 22px!important;padding:0 0 18px;border-bottom:1px solid #E4D6C3}
 .ap-main>header.top-header .header-admin{margin-left:auto}
-.ap-title-icon{display:grid;place-items:center;width:66px;height:66px;border-radius:18px;background:#F2DFDB;color:#700B12;font-size:28px}
-.ap-title h1{margin:0!important;font:700 32px "Playfair Display",Georgia,serif!important;color:#4B0000!important}
-html body .ap-title h1+p.ap-sub{display:block!important;margin:2px 0 0;color:#6B6260;font-size:16px}
+.ap-title-icon{display:grid;place-items:center;width:66px;height:66px;border-radius:18px;background:#F4EBDF;color:#700B12;font-size:28px}
+.ap-title h1{margin:0!important;font:700 32px "Playfair Display",Georgia,serif!important;color:#2F2119!important}
+html body .ap-title h1+p.ap-sub{display:block!important;margin:2px 0 0;color:#6D5A4C;font-size:16px}
 .ap-main .profile-layout{display:grid!important;grid-template-columns:400px minmax(0,1fr)!important;gap:24px!important;align-items:stretch}
-.ap-card{position:relative;overflow:hidden;display:flex!important;flex-direction:column;align-items:center;padding:0 26px 26px!important;text-align:center;background:#fff!important;border:1px solid #E5D5CE!important;border-radius:20px!important;box-shadow:0 4px 14px rgba(75,0,0,.04)!important}
-.ap-banner{align-self:stretch;height:140px;margin:0 -26px;background:radial-gradient(70% 55% at 80% 0%,#DEBAB6 0 48%,transparent 49%),linear-gradient(135deg,#A65B60,#A65B60 70%,#948580);clip-path:ellipse(95% 100% at 40% 0%)}
-.ap-card .profile-avatar{position:relative;z-index:1;display:grid!important;place-items:center;width:136px!important;height:136px!important;margin:-74px 0 14px!important;border:7px solid #fff!important;border-radius:50%!important;background:#DEBAB6!important;color:#4B0000!important;font:700 44px "Playfair Display",Georgia,serif!important;box-shadow:0 8px 20px rgba(75,0,0,.12)}
-.ap-card h2#profileName{margin:0 0 10px!important;font:700 30px "Playfair Display",Georgia,serif!important;color:#4B0000!important}
-.ap-card .profile-role{display:inline-block;margin:0!important;padding:6px 18px;border-radius:999px;background:#F2DFDB;color:#4B0000!important;font-weight:600;font-size:15px}
-.ap-tagline{margin:12px 0 16px;color:#6B6260;font-size:16px}
-.ap-card .profile-divider{align-self:stretch;height:1px;margin:0 0 6px!important;background:#E5D5CE!important}
+.ap-card{position:relative;overflow:hidden;display:flex!important;flex-direction:column;align-items:center;padding:0 26px 26px!important;text-align:center;background:#fff!important;border:1px solid #E4D6C3!important;border-radius:20px!important;box-shadow:0 4px 14px rgba(75,0,0,.04)!important}
+.ap-banner{align-self:stretch;height:140px;margin:0 -26px;background:radial-gradient(70% 55% at 80% 0%,#EADFCE 0 48%,transparent 49%),linear-gradient(135deg,#700B12,#700B12 70%,#948580);clip-path:ellipse(95% 100% at 40% 0%)}
+.ap-card .profile-avatar{position:relative;z-index:1;display:grid!important;place-items:center;width:136px!important;height:136px!important;margin:-74px 0 14px!important;border:7px solid #fff!important;border-radius:50%!important;background:#EADFCE!important;color:#2F2119!important;font:700 44px "Playfair Display",Georgia,serif!important;box-shadow:0 8px 20px rgba(75,0,0,.12)}
+.ap-card h2#profileName{margin:0 0 10px!important;font:700 30px "Playfair Display",Georgia,serif!important;color:#2F2119!important}
+.ap-card .profile-role{display:inline-block;margin:0!important;padding:6px 18px;border-radius:999px;background:#F4EBDF;color:#2F2119!important;font-weight:600;font-size:15px}
+.ap-tagline{margin:12px 0 16px;color:#6D5A4C;font-size:16px}
+.ap-card .profile-divider{align-self:stretch;height:1px;margin:0 0 6px!important;background:#E4D6C3!important}
 .ap-card .profile-detail{align-self:stretch;display:flex!important;align-items:center;gap:18px;padding:10px 6px!important;text-align:left;border:0!important;background:transparent!important}
-.ap-card .detail-icon{width:22px!important;height:auto!important;background:transparent!important;color:#4B0000!important;font-size:18px}
+.ap-card .detail-icon{width:22px!important;height:auto!important;background:transparent!important;color:#2F2119!important;font-size:18px}
 .ap-card .profile-detail span{display:none}
-.ap-card .profile-detail strong{color:#4B0000;font-size:16px;font-weight:600;word-break:break-word}
-.ap-status-row{align-self:stretch;display:flex;align-items:center;justify-content:space-between;margin-top:18px;padding:16px 20px;border-top:1px solid #E5D5CE;border-radius:16px;background:#F6E9E5;font-weight:600;color:#4B0000}
+.ap-card .profile-detail strong{color:#2F2119;font-size:16px;font-weight:600;word-break:break-word}
+.ap-status-row{align-self:stretch;display:flex;align-items:center;justify-content:space-between;margin-top:18px;padding:16px 20px;border-top:1px solid #E4D6C3;border-radius:16px;background:#FBF6EE;font-weight:600;color:#2F2119}
 .ap-active{display:inline-flex;align-items:center;gap:8px;padding:5px 14px;border-radius:999px;background:#E4F1EA;color:#3E5E34}
 .ap-active::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
 .ap-main .profile-content{display:flex;flex-direction:column;gap:18px;min-width:0}
-.ap-main .content-card{margin:0!important;padding:20px 24px!important;background:#fff!important;border:1px solid #E5D5CE!important;border-radius:20px!important;box-shadow:0 4px 14px rgba(75,0,0,.04)!important}
+.ap-main .content-card{margin:0!important;padding:20px 24px!important;background:#fff!important;border:1px solid #E4D6C3!important;border-radius:20px!important;box-shadow:0 4px 14px rgba(75,0,0,.04)!important}
 .ap-main .card-header{display:flex!important;align-items:center;gap:18px;margin:0 0 14px!important}
 .ap-main .card-header>div{flex:1;min-width:0;position:relative;padding-left:76px;min-height:58px;display:flex;flex-direction:column;justify-content:center}
-.ap-main .card-header>div::before{position:absolute;left:0;top:50%;transform:translateY(-50%);width:58px;height:58px;border-radius:50%;background:#F2DFDB;color:#700B12;display:grid;place-items:center;font:400 24px/58px "Font Awesome 6 Free";text-align:center}
+.ap-main .card-header>div::before{position:absolute;left:0;top:50%;transform:translateY(-50%);width:58px;height:58px;border-radius:50%;background:#F4EBDF;color:#700B12;display:grid;place-items:center;font:400 24px/58px "Font Awesome 6 Free";text-align:center}
 .ap-main .content-card:nth-of-type(1) .card-header>div::before{content:"\f007"}
 .ap-main .content-card:nth-of-type(2) .card-header>div::before{content:"\f3ed";font-weight:900}
 .ap-main .content-card:nth-of-type(3) .card-header>div::before{content:"\f084";font-weight:900}
-.ap-main .card-header h2{margin:0!important;font:700 26px "Playfair Display",Georgia,serif!important;color:#4B0000!important}
-.ap-main .card-header p{margin:2px 0 0;color:#6B6260;font-size:15px}
-.ap-main .edit-btn{display:inline-flex!important;align-items:center;gap:10px;height:46px;padding:0 20px!important;border-radius:12px!important;background:#F6E9E5!important;border:1px solid #E5D5CE!important;color:#4B0000!important;font-weight:600}
+.ap-main .card-header h2{margin:0!important;font:700 26px "Playfair Display",Georgia,serif!important;color:#2F2119!important}
+.ap-main .card-header p{margin:2px 0 0;color:#6D5A4C;font-size:15px}
+.ap-main .edit-btn{display:inline-flex!important;align-items:center;gap:10px;height:46px;padding:0 20px!important;border-radius:12px!important;background:#FBF6EE!important;border:1px solid #E4D6C3!important;color:#2F2119!important;font-weight:600}
 .ap-main #profileForm .form-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:0 40px!important}
-.ap-main #profileForm .form-group{display:grid!important;grid-template-columns:150px minmax(0,1fr);align-items:center;gap:10px;margin:0!important;padding:8px 0;border-bottom:1px solid #F6E9E5}
+.ap-main #profileForm .form-group{display:grid!important;grid-template-columns:150px minmax(0,1fr);align-items:center;gap:10px;margin:0!important;padding:8px 0;border-bottom:1px solid #FBF6EE}
 .ap-main #profileForm .form-group.full-width{grid-column:1/-1;align-items:start}
-.ap-main #profileForm label{margin:0!important;color:#6B6260!important;font-weight:400!important;font-size:16px}
-.ap-main #profileForm input,.ap-main #profileForm textarea{width:100%;box-sizing:border-box;padding:8px 12px!important;border:1px solid #E5D5CE!important;border-radius:10px!important;background:#fff!important;color:#4B0000!important;font-size:16px;font-weight:600}
-.ap-main #profileForm input:disabled,.ap-main #profileForm textarea:disabled{padding:8px 0!important;border-color:transparent!important;background:transparent!important;opacity:1;-webkit-text-fill-color:#4B0000}
-.ap-main #profileForm #role:disabled{justify-self:start;width:auto;padding:5px 16px!important;border-radius:999px!important;background:#F2DFDB!important;font-size:14px}
+.ap-main #profileForm label{margin:0!important;color:#6D5A4C!important;font-weight:400!important;font-size:16px}
+.ap-main #profileForm input,.ap-main #profileForm textarea{width:100%;box-sizing:border-box;padding:8px 12px!important;border:1px solid #E4D6C3!important;border-radius:10px!important;background:#fff!important;color:#2F2119!important;font-size:16px;font-weight:600}
+.ap-main #profileForm input:disabled,.ap-main #profileForm textarea:disabled{padding:8px 0!important;border-color:transparent!important;background:transparent!important;opacity:1;-webkit-text-fill-color:#2F2119}
+.ap-main #profileForm #role:disabled{justify-self:start;width:auto;padding:5px 16px!important;border-radius:999px!important;background:#F4EBDF!important;font-size:14px}
 .ap-main #profileForm small{grid-column:2;color:#948580}
-.ap-password{border-radius:14px;background:#F2DFDB;overflow:hidden}
-.ap-password summary{list-style:none;display:flex;align-items:center;gap:16px;padding:16px 22px;cursor:pointer;font-weight:700;font-size:17px;color:#4B0000}
+.ap-password{border-radius:14px;background:#F4EBDF;overflow:hidden}
+.ap-password summary{list-style:none;display:flex;align-items:center;gap:16px;padding:16px 22px;cursor:pointer;font-weight:700;font-size:17px;color:#2F2119}
 .ap-password summary::-webkit-details-marker{display:none}
-.ap-password summary>i:first-child{color:#6B6260;font-size:18px}
+.ap-password summary>i:first-child{color:#6D5A4C;font-size:18px}
 .ap-chev{margin-left:auto;transition:transform .15s}
 .ap-password[open] .ap-chev{transform:rotate(90deg)}
-.ap-password form{padding:6px 22px 20px;background:#fff;border-top:1px solid #E5D5CE}
+.ap-password form{padding:6px 22px 20px;background:#fff;border-top:1px solid #E4D6C3}
 .ap-main .save-btn{background:#700B12!important;border-color:#700B12!important;color:#fff!important;border-radius:12px!important}
 .ap-main .account-grid{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:14px!important}
-.ap-main .account-item{display:flex!important;align-items:center;gap:12px;padding:14px!important;border-radius:14px!important;background:#F6E9E5!important;border:0!important}
+.ap-main .account-item{display:flex!important;align-items:center;gap:12px;padding:14px!important;border-radius:14px!important;background:#FBF6EE!important;border:0!important}
 .ap-main .account-icon{display:grid;place-items:center;width:42px!important;height:42px!important;border-radius:50%!important;background:#fff!important;color:#700B12!important}
 .ap-main .account-icon.active{color:#3E5E34!important}
-.ap-main .account-item span{display:block;font-size:13px;color:#6B6260}
-.ap-main .account-item strong{font-size:15px;color:#4B0000}
+.ap-main .account-item span{display:block;font-size:13px;color:#6D5A4C}
+.ap-main .account-item strong{font-size:15px;color:#2F2119}
 @media(max-width:1200px){.ap-main .profile-layout{grid-template-columns:1fr!important}.ap-main #profileForm .form-grid,.ap-main .account-grid{grid-template-columns:1fr 1fr!important}}
 @media(max-width:700px){.ap-main #profileForm .form-grid,.ap-main .account-grid{grid-template-columns:1fr!important}}
 .ap-main>header.top-header>div:first-child{display:flex!important;align-items:center;gap:18px}.ap-main #profileForm textarea:disabled{resize:none;min-height:0;height:auto}

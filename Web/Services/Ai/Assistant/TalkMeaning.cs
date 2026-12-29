@@ -66,7 +66,7 @@ public static class TalkMeaning
         new("smart", "they ask whether this assistant is clever, understands, learns or listens",
             ["على قدي 😄 بفهم بالهدايا وبأسئلة الموقع أكثر إشي، وبالباقي بحاول. جرّبني!", "مش عبقري، بس بركّز معك 🙂 وإذا جاوبتك غلط، صلّحلي وبجاوبك من جديد."],
             ["Clever enough for gifts and questions about the site 😄 With the rest I do my best. Try me!", "No genius, but I am paying attention 🙂 If I get you wrong, just correct me."], "gift",
-            ["هل انت ذكي؟", "انت بتفهم علي؟", "بتتعلم من كلامي؟", "سامعني؟", "قديش انت شاطر", "انت معي؟", "are you smart", "do you understand me", "are you listening"]),
+            ["هل انت ذكي؟", "قادر تفهم علي؟", "فاهم كلامي؟", "can you understand what I say?", "انت بتفهم علي؟", "بتتعلم من كلامي؟", "سامعني؟", "قديش انت شاطر", "انت معي؟", "are you smart", "do you understand me", "are you listening"]),
         new("listen", "they say they want to tell something or ask to be listened to",
             ["أكيد، احكيلي، أنا بسمعك 🙂", "يلا احكي، كلي آذان صاغية 👂"],
             ["Of course, go ahead, I'm listening 🙂", "Tell me, I'm all ears 👂"], "none",
@@ -147,7 +147,8 @@ public static class TalkMeaning
     /// <summary>Said when the talk goes on about the same thing, so the first answer is not repeated.</summary>
     public static (string[] Ar, string[] En) Next(string key) => key switch
     {
-        "learned" or "achievement" or "wedding" or "happy" or "bought" or "plans" or "solved" or "birthday" or "travel" or "home" or "pet" or "love" => (["يا سلام، الله يديم الفرحة 🙂 وشو الخطة بعدها؟", "حلو كتير! إذا بدك إشي مرتب للمناسبة، أنا هون."], ["Lovely, long may it last 🙂 What's the plan next?", "That's great! If you need something nice for the occasion, I'm here."]),
+        "learned" => (["حلو! وجرّبت تطبّق اللي تعلمته؟", "شكلك بتتعلم بسرعة 🙂 شو ناوي تعمل فيه؟"], ["Nice! Have you tried it out yet?", "You sound like a quick learner 🙂 What will you do with it?"]),
+        "achievement" or "wedding" or "happy" or "bought" or "plans" or "solved" or "birthday" or "travel" or "home" or "pet" or "love" => (["يا سلام، الله يديم الفرحة 🙂 وشو الخطة بعدها؟", "حلو كتير! إذا بدك إشي مرتب للمناسبة، أنا هون."], ["Lovely, long may it last 🙂 What's the plan next?", "That's great! If you need something nice for the occasion, I'm here."]),
         "tired" or "sick" or "loss" or "failed" or "trouble" or "quarrel" or "worried" or "angry" => (["معك حق، وإن شاء الله بتروق الأمور قريب. أنا هون إذا بدك تحكي.", "الله يعينك، كل إشي بيعدي 🌷 خد وقتك."], ["I understand, and I hope things settle soon. I'm here if you want to talk.", "Hang in there, this will pass 🌷 Take your time."]),
         "insult" => (["حقك علي 🙈 إذا ضليت مش فاهمك، فريق الدعم ناس حقيقيين وبيساعدوك. بس خليني أجرّب مرة ثانية: شو بدك؟", "معك حق. خلينا نبلّش من جديد: شو أكثر إشي محتاجه هسا؟"], ["I'm sorry 🙈 If I still don't get it, our support team are real people. But let me try once more: what do you need?", "Fair enough. Let's start again: what do you need most right now?"]),
         _ => (["فهمت عليك 🙂 كمّل، بسمعك.", "وصلت الفكرة. في إشي بدك أساعدك فيه؟"], ["I see 🙂 Go on, I'm listening.", "Got it. Is there something I can help with?"]),

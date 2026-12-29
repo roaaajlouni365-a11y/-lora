@@ -33,7 +33,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
 function init(options={}){
  let category=new URLSearchParams(location.search).get('category')||'All';
  const isService=document.body.dataset.catalogueMode==='services'||!!options.serviceBrowseCategory;
- const allowedCategories=isService?['All','Events','Photography','Venues','Activities']:['All',...window.EventBoxMarketplace.productCategoryNames(),'Accessories'];
+ const allowedCategories=isService?['All','Events','Photography','Activities']:['All',...window.EventBoxMarketplace.productCategoryNames(),'Accessories'];
  const preferenceKey='eb.ui.marketplace.'+(isService?'services':'shop');
  const fallback='../../Share/GiftBoxes.jpg';
  const service=p=>p.kind==='service';
@@ -52,7 +52,8 @@ function init(options={}){
      const snapshot=window.EloraPublicServiceCatalog;
      const rows=snapshot ? [...(snapshot.eventCoordinatorServices||[]),...(snapshot.shopServices||[])] : M.services(true);
      const seen=new Set();
-     return rows.filter(p=>p&&p.id&&!seen.has(String(p.id))&&(seen.add(String(p.id)),true)&&M.catalogueVisible(p)).map(p=>{
+     // Venues are not offered: they have no provider type and cannot be booked.
+     return rows.filter(p=>p&&p.id&&!/^venues?$/i.test(String(p.category||'').trim())&&!seen.has(String(p.id))&&(seen.add(String(p.id)),true)&&M.catalogueVisible(p)).map(p=>{
        const cat=M.serviceGroup(p);
        const gallery=Array.isArray(p.images)?p.images.map(x=>typeof x==='string'?x:x?.url||x?.src||x?.image).filter(Boolean):[];
        const owner=M.ownerFor(p);
@@ -80,7 +81,9 @@ function init(options={}){
  if(categoryStrip){
    document.body.classList.add('el-shop-reference-layout');
    const categoryRow=document.createElement('div');categoryRow.className='el-shop-category-row';
-   categoryStrip.before(categoryRow);categoryRow.append(categoryStrip,$('flOpenFilters'));
+   categoryStrip.before(categoryRow);categoryRow.append(categoryStrip);
+   // Services keep Filters beside search and sorting; the shop keeps it beside the categories.
+   if(isService)document.querySelector('.fl-tools').append($('flOpenFilters'));else categoryRow.append($('flOpenFilters'));
    const heading=document.createElement('div');heading.className='el-shop-results-heading';
    const title=document.createElement('h1');title.textContent=localStorage.getItem('eb-lang')==='ar'?'المنتجات والخدمات':'Products & services';
    heading.append(title,$('flResults'));document.querySelector('.fl-toolbar').prepend(heading);

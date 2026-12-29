@@ -1,0 +1,116 @@
+/* The Admin side menu drawn like the customer account menu (customer-ui.css): same size, spacing, icons and colours.
+   admin-side-menu.js adds the parts. The repeated :is(html,#acl) only outranks the shared theme files. */
+html.tulip-admin:not(.eb-in-popup):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl) {
+  --admin-sidebar-width: 270px;
+
+  & body aside.sidebar.admin-side {
+    display: flex !important;
+    flex-direction: column !important;
+    box-sizing: border-box !important;
+    width: 270px !important;
+    min-width: 0 !important;
+    padding: 0 14px 8px !important;
+    border-radius: 22px !important;
+    overflow: hidden auto !important;
+    scrollbar-width: none !important;
+    font-family: "Elora Sans", "DM Sans", "Elora Arabic", Arial, sans-serif !important;
+
+    & .side-head { display: flex; flex: none; align-items: center; gap: 8px; height: 46px; margin-top: 8px; overflow: hidden; }
+    & .side-fold {
+      display: grid !important; place-items: center; flex: 0 0 48px; width: 48px !important; height: 40px !important; min-height: 0 !important;
+      margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 10px !important;
+      background: transparent !important; box-shadow: none !important; cursor: pointer;
+    }
+    & .side-head .logo { flex: none !important; margin: 0 !important; padding: 0 !important; white-space: nowrap; }
+    & .side-head .logo h2 { margin: 0 !important; line-height: 1 !important; }
+    & .side-head .logo .eb-wordmark { font: 400 34px/1.35 "Edwardian Script ITC", "Great Vibes", cursive !important; }
+    & .side-head .logo > span:not(.eb-wordmark) { display: none !important; }
+
+    & .side-identity {
+      display: grid; flex: none; grid-template-columns: 40px 186px; gap: 0 12px; align-items: center; justify-content: start;
+      margin: 4px 0 2px; padding: 0 4px; overflow: hidden;
+    }
+    & .side-initials { grid-row: span 2; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; font-size: 15px; }
+    & .side-identity > :is(strong,small) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: inherit !important; font-size: 14px !important; line-height: 1.4; }
+    & .side-identity > strong { font-weight: 600; }
+    & .side-identity > small { font-size: 13px !important; }
+
+    & nav {
+      display: flex !important; flex: 1 0 auto !important; flex-direction: column !important; justify-content: flex-start !important;
+      gap: 0 !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; overflow: visible !important;
+    }
+    & .side-group { flex: none; margin: 7px 14px 2px !important; font: 400 10px/12px "Elora Sans", "DM Sans", "Elora Arabic", Arial, sans-serif !important; letter-spacing: 1.4px !important; text-transform: uppercase; white-space: nowrap; }
+    & :is(nav a.nav-item,.logout-btn) {
+      position: relative !important; display: flex !important; flex: none !important; align-items: center !important; justify-content: flex-start !important;
+      gap: 14px !important; box-sizing: border-box !important; width: 100% !important;
+      height: clamp(24px, calc((100dvh - 284px) / 17), 36px) !important; min-height: 0 !important; margin: 0 !important; padding: 0 14px !important;
+      border: 0 !important; border-radius: 10px !important; box-shadow: none !important; text-align: start !important; white-space: nowrap !important;
+      font: 400 14px/1.35 "Elora Sans", "DM Sans", "Elora Arabic", Arial, sans-serif !important;
+    }
+    /* The menu stays still: links change colour at once, nothing slides or fades. */
+    & :is(nav a.nav-item,.logout-btn), & :is(nav a.nav-item,.logout-btn) :is(span,svg) { transition: none !important; animation: none !important; transform: none !important; }
+    & .side-icon { width: 20px; height: 20px; flex: 0 0 20px; }
+    & :is(nav a.nav-item,.logout-btn) > span { display: block !important; flex: 1 1 auto; overflow: hidden; font: inherit !important; text-align: start; }
+    & .logout-btn { height: 32px !important; margin-top: 4px !important; cursor: pointer; }
+    & :is(.admin-pending-count,.support-unread,.nav-count):not([hidden]) {
+      position: absolute !important; top: 50%; inset-inline-end: 10px; display: grid !important; place-items: center; box-sizing: border-box;
+      min-width: 20px !important; height: 20px !important; margin: 0 !important; padding: 0 5px !important; border-radius: 10px !important;
+      font: 600 11px/1 "Elora Sans", "DM Sans", Arial, sans-serif !important; transform: translateY(-50%);
+    }
+  }
+  &:lang(ar) body aside.sidebar.admin-side .side-group { font-size: 11px !important; letter-spacing: normal !important; }
+
+  &:not(.eb-dark) body aside.sidebar.admin-side {
+    border: 1px solid #e4d6c3 !important;
+    background: #fffdf9 !important;
+    box-shadow: 0 6px 18px rgba(75,0,0,.03) !important;
+    & .side-fold { color: #2f2119 !important; }
+    & .side-fold:is(:hover,:focus-visible) { background: #f4ebdf !important; }
+    & .side-initials { background: #f4ebdf !important; color: #700b12 !important; }
+    & .side-identity > strong { color: #2f2119 !important; }
+    & :is(.side-identity > small,.side-group) { color: #6d5a4c !important; }
+    & :is(nav a.nav-item,.logout-btn) { background: transparent !important; color: #2f2119 !important; }
+    & :is(nav a.nav-item,.logout-btn) .side-icon { color: #700b12 !important; }
+    & :is(nav a.nav-item,.logout-btn):is(:hover,:focus-visible) { background: #f4ebdf !important; }
+    & nav a.nav-item:is(.active,[aria-current=page]) { background: #eadfce !important; color: #2f2119 !important; }
+    & nav a.nav-item:is(.active,[aria-current=page]) .side-icon { color: #2f2119 !important; }
+  }
+  &.eb-dark body aside.sidebar.admin-side {
+    & .side-fold { color: var(--dark-text) !important; }
+    & .side-initials { background: var(--dark-hover) !important; color: var(--dark-gold) !important; }
+    & .side-identity > strong { color: var(--dark-text) !important; }
+    & :is(.side-identity > small,.side-group) { color: var(--dark-muted) !important; }
+    & .side-icon { color: var(--dark-gold) !important; }
+  }
+}
+
+@media (min-width: 901px) {
+  html.tulip-admin:not(.eb-in-popup):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl) {
+    /* The names are already visible while the menu is open. */
+    &:not(.admin-nav-folded) body .eb-sidebar-tooltip { display: none !important; }
+    &.admin-nav-folded { --admin-sidebar-width: 78px; }
+    &.admin-nav-folded body aside.sidebar.admin-side {
+      width: 78px !important;
+      & :is(.side-head .logo,.side-group,.side-identity > strong,.side-identity > small,nav a.nav-item > span,.logout-btn > span) { opacity: 0; pointer-events: none; }
+      & :is(.admin-pending-count,.support-unread,.nav-count):not([hidden]) { top: -1px; inset-inline-end: -1px; min-width: 16px !important; height: 16px !important; padding: 0 3px !important; font-size: 9px !important; transform: none; }
+    }
+    &.admin-nav-animate body :is(aside.sidebar.admin-side,main) { transition: width .24s cubic-bezier(.2,0,0,1), min-width .24s cubic-bezier(.2,0,0,1), margin .24s cubic-bezier(.2,0,0,1) !important; }
+  }
+}
+/* Short screens: the group names give their room to the links, so the menu still fits. */
+@media (min-width: 901px) and (max-height: 690px) {
+  html.tulip-admin:not(.eb-in-popup):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl) body aside.sidebar.admin-side {
+    & .side-group { display: none !important; }
+    & :is(nav a.nav-item) { height: clamp(22px, calc((100dvh - 182px) / 17), 30px) !important; }
+  }
+}
+@media (max-width: 900px) {
+  html.tulip-admin:not(.eb-in-popup):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl) body aside.sidebar.admin-side {
+    & :is(.side-fold,.eb-sidebar-label-toggle,.eb-sidebar-label-panel) { display: none !important; }
+    & .side-head { padding-inline-start: 14px; }
+    & nav a.nav-item { height: 40px !important; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.tulip-admin.admin-nav-animate:is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl):is(html,#acl) body :is(aside.sidebar,main) { transition: none !important; }
+}

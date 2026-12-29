@@ -31,7 +31,7 @@
 .approval-count span{font-size:11px}
 .approval-count strong{font:600 18px "Playfair Display", Georgia, serif;color:var(--text)}
 .pending-count strong{color:#a9792b}.approved-count strong{color:#8C2633}.rejected-count strong{color:#b96565}
-.approval-tabs{display:flex;gap:8px;margin:0 0 14px;padding:4px;border-radius:12px;background:#faf3f3}
+.approval-tabs{display:flex;gap:8px;margin:0 0 14px;padding:4px;border-radius:12px;background:#FBF6EE}
 .approval-tab{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:39px;padding:8px 12px;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--muted);font:600 12px "DM Sans", Arial, sans-serif;cursor:pointer}
 .approval-tab span{min-width:21px;padding:3px 6px;border-radius:20px;background:#fff;color:var(--text);font-size:10px}
 .approval-tab.is-active{background:#fff;border-color:var(--border);color:var(--text);box-shadow:0 2px 7px rgba(112,11,18,.05)}

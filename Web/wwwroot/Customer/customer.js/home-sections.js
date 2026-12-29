@@ -30,14 +30,6 @@ function cleanName(value){const name=String(value||'').trim(),half=name.length/2
 function safeUrl(raw){if(!raw)return '';try{const url=new URL(raw,location.href);return ['http:','https:'].includes(url.protocol)||/^data:image\/(png|jpeg|webp);base64,/i.test(raw)?url.href:'';}catch(_){return '';}}
 const sample=record=>record.isDemo||/^demo_/.test(String(record.id));
 
-// ---------- 02: the activity circle shows an activity customers can really open ----------
-function renderActivity(){
- const image=$('ehActivityPhoto');
- const activity=M.services(true).find(s=>!sample(s)&&M.catalogueVisible(s)&&/activit|workshop|painting|craft/i.test((s.category||'')+' '+(s.name||''))&&safeUrl(s.image||s.imageUrl||''));
- if(!activity)return;
- const src=safeUrl(activity.image||activity.imageUrl);if(image.src!==src)image.src=src;
-}
-
 // ---------- 03: products ----------
 const track=$('ehProducts'),prev=$('ehPrev'),next=$('ehNext');
 let products=[];
@@ -125,7 +117,7 @@ function renderReviews(){
 more.onclick=()=>{limit+=6;renderReviews();};
 for(const width of ['(max-width:760px)','(max-width:960px)'])matchMedia(width).addEventListener('change',renderReviews);
 
-function render(){for(const draw of [renderActivity,renderProducts,renderReviews])try{draw();}catch(error){console.error('Homepage section:',error);}}
+function render(){for(const draw of [renderProducts,renderReviews])try{draw();}catch(error){console.error('Homepage section:',error);}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',render,{once:true});else render();
 window.addEventListener('eventbox:data-changed',render);window.addEventListener('storage',render);
 

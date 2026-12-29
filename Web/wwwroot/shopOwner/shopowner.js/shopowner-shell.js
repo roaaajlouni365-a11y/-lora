@@ -96,7 +96,6 @@ document.addEventListener('DOMContentLoaded', function () {
   if (nav) {
     const items = [
       ['shopowner-dashboard.html', 'Dashboard', 'fa-solid fa-house'],
-      ['shopowner-ai-studio.html', 'AI Studio', 'fa-solid fa-wand-magic-sparkles'],
       ['shopowner-products.html', 'Products', 'fa-solid fa-box'],
       ['shopowner-inventory.html', 'Inventory', 'fa-solid fa-warehouse'],
       ['shopowner-categories.html', 'Categories', 'fa-solid fa-layer-group'],
@@ -109,7 +108,7 @@ document.addEventListener('DOMContentLoaded', function () {
       ['shopowner-profile.html', 'Profile', 'fa-solid fa-user']
     ];
     const owner=window.EventBoxAuth?.current();
-    if(owner?.role==='ShopOwner'&&owner.accountApprovalStatus==='Approved'&&Array.isArray(owner.offerings)&&owner.offerings.includes('Services'))items.splice(4,0,['shopowner-services.html','Shop Services','fa-solid fa-concierge-bell']);
+    if(owner?.role==='ShopOwner'&&owner.accountApprovalStatus==='Approved'&&Array.isArray(owner.offerings)&&owner.offerings.includes('Services'))items.splice(3,0,['shopowner-services.html','Shop Services','fa-solid fa-concierge-bell']);
     const page = new URLSearchParams(location.search).get('page') || ((window.EloraPagePath && window.EloraPagePath()) || window.location.pathname).split('/').pop().toLowerCase();
     const activePage = ({
       'shopowner-add-product.html': 'shopowner-products.html',

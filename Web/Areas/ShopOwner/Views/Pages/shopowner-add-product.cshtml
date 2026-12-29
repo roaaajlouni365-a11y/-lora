@@ -7,6 +7,7 @@
 <meta name="elora-page-path" content="@ViewData["EloraLegacyPageUrl"]">
 <script defer src="/Share/elora-show-more.js?v=1&amp;mvc=1"></script>
 <script src="/Share/elora-theme.js?v=midnight-2&amp;mvc=1"></script>
+<script src="/Share/elora-number-fields.js?v=1"></script>
 <script defer src="../../js/eventbox-server-bridge.js?v=images-10mb-1&amp;mvc=1"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -33,6 +34,8 @@
 <link rel="stylesheet" href="/Share/elora-typography.css?v=6">
 <link rel="stylesheet" href="/Share/elora-provider-nav.css?v=5">
 <script src="/Share/elora-provider-nav.js?v=2"></script>
+<link rel="stylesheet" href="/shopOwner/shopowner.css/shopowner-admin-look.css?v=3">
+<link rel="stylesheet" href="/shopOwner/shopowner.css/shopowner-product-form.css?v=1">
 </head>
 <body class="shopowner-shell">
   <div class="dashboard-layout">
@@ -98,11 +101,12 @@
                   <strong>Upload Product Image</strong>
                   <span>Drag and drop an image here, or click to browse</span>
                   <small>JPG, JPEG, PNG, WebP · Max 10 MB · Optimized to 1600 px</small>
+                  <b class="ap-choose"><i class="fa-regular fa-image" aria-hidden="true"></i> Choose photos</b>
                 </label>
                 <input id="productImage" name="productImage" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" class="ap-file">
               </div>
               <div class="form-group full-width">
-                <label for="productOccasions">Occasions (optional)</label>
+                <label id="productOccasionsLabel" for="productOccasions">Occasions (optional)</label>
                 <select id="productOccasions" name="productOccasions" multiple size="7" aria-describedby="productOccasionsHelp">
                   <option value="Birthday">Birthday</option>
                   <option value="Anniversary">Anniversary</option>
@@ -112,7 +116,7 @@
                   <option value="Congratulations">Congratulations</option>
                   <option value="Other">Other</option>
                 </select>
-                <small id="productOccasionsHelp">Hold Ctrl to choose more than one. If none is chosen, the description is used.</small>
+                <small id="productOccasionsHelp">Choose as many as you like. If none is chosen, the description is used.</small>
               </div>
               <div class="form-group full-width">
                 <label for="productDescription">Description <span class="required-mark">*</span></label>
@@ -146,8 +150,8 @@
   <script defer src="../shopowner.js/shopowner-product-repository.js?v=approved-activities-1-ux1&amp;mvc=1"></script>
   <link rel="stylesheet" href="/Share/elora-product-images.css?v=1">
   <script defer src="/Share/elora-product-images.js?v=1&amp;mvc=1"></script>
-  <script defer src="../shopowner.js/shopowner-add-product.js?v=approved-activities-1-ux1-jod&amp;mvc=1"></script>
-  <script defer src="../shopowner.js/shopowner-shell.js?v=unread-1&amp;mvc=1"></script>
+  <script defer src="../shopowner.js/shopowner-add-product.js?v=occasions-1&amp;mvc=1"></script>
+  <script defer src="../shopowner.js/shopowner-shell.js?v=no-studio-1&amp;mvc=1"></script>
   <script defer src="../../js/eventbox-brand.js?v=ar-labels-3-ai7&amp;mvc=1"></script>
 </body>
 </html>

@@ -1,0 +1,283 @@
+/* The Admin colours for the Shop Owner pages: ivory page, lighter cards, burgundy accents.
+   Loads last. The repeated :is(html,#ocl) only outranks the shared theme files; no such ID exists.
+   Values match admin-customer-look.css. Dark mode keeps its own colours. */
+html.tulip-owner:not(.eb-dark):is(html,#ocl):is(html,#ocl):is(html,#ocl):is(html,#ocl):is(html,#ocl):is(html,#ocl):is(html,#ocl) {
+  --tulip-red: #700b12;
+  --tulip-deep-red: #560a10;
+  --tulip-cream: #fbf6ee;
+  --tulip-cream-2: #f4ebdf;
+  --tulip-white: #fffdf9;
+  --tulip-blush: #f9dddd;
+  --tulip-soft-blush: #f4ebdf;
+  --tulip-deep-blush: #eadfce;
+  --tulip-ink: #2f2119;
+  --tulip-text: #6d5a4c;
+  --tulip-muted: #6d5a4c;
+  --tulip-line: #e4d6c3;
+  background: #fbf6ee !important;
+
+  & body {
+    --bg-main: #fbf6ee !important;
+    --card-bg: #fffdf9 !important;
+    --border: #e4d6c3 !important;
+    --border-color: #e4d6c3 !important;
+    --text-primary: #2f2119 !important;
+    --text-secondary: #6d5a4c !important;
+    --muted: #6d5a4c !important;
+    --eb-main-bg: #fbf6ee !important;
+    --eb-bg: #fbf6ee !important;
+    --eb-card-bg: #fffdf9 !important;
+    --eb-soft-blush: #f4ebdf !important;
+    --eb-soft-gray: #e4d6c3 !important;
+    --eb-text-primary: #2f2119 !important;
+    --eb-text-secondary: #6d5a4c !important;
+    background: #fbf6ee !important;
+    color: #2f2119 !important;
+
+    /* One ivory page. */
+    & :is(main,.main-content,.dashboard-main,.dashboard-layout,.main-container,.payment-page,.payment-container,.owner-main,.studio-main) { background: #fbf6ee !important; }
+
+    /* Rows that only arrange cards have no surface of their own. */
+    & main section:is(.dashboard-welcome,.dashboard-stats,.dashboard-middle-grid,.dashboard-bottom-grid,.dashboard-actions-row,.stats-grid,[class$="-grid"],[class$="-layout"]:not(.messages-layout),[class$="-stats"]),
+    & main :is(.products-section,.inventory-workspace),
+    & main .form-actions { background: transparent !important; box-shadow: none !important; }
+
+    /* Total Sales is a card like the ones beside it. */
+    & .sales-feature-card {
+      background: #fffdf9 !important;
+      border: 1px solid #e4d6c3 !important;
+      box-shadow: var(--shadow) !important;
+      color: #2f2119 !important;
+    }
+    & .sales-feature-card .feature-card-heading { gap: 9px !important; font-size: 13px !important; }
+    & .sales-feature-card .feature-card-heading span { color: #6d5a4c !important; font-size: 13px !important; }
+    & .sales-feature-card .feature-card-heading i {
+      display: grid !important; place-items: center; flex: 0 0 42px; width: 42px; height: 42px;
+      border-radius: 12px; background: #f4ebdf !important; color: #700b12 !important; font-size: 17px !important;
+    }
+    & .sales-feature-card #totalSales { color: #2f2119 !important; }
+    & .sales-feature-card .sales-caption { color: #6d5a4c !important; }
+    & :is(#totalOrders,#totalProducts,#pendingOrders) { color: #2f2119 !important; }
+
+    /* Cards, search boxes and quiet panels */
+    & main :is(.ap-preview,.ap-preview-card,.quick-action,.category-status-tabs,.category-view-switch,.view-switcher,.inventory-empty,.messages-layout,.conversations-panel,.owner-inbox-support,.chat-panel,.nt-search,.nt-chip:not(.is-active),.pf-tab:not(.is-active),.pf-preview,.rv-control,.highlight-card,.finances-overview article,.payment-card),
+    & main article:not([class]) {
+      background: #fffdf9 !important;
+      border-color: #e4d6c3 !important;
+    }
+    & main :is(.ap-dropzone,.upload-box,.status-box,.sb-renew,.save-bar,.help-card,.demo-note,.destination-status) {
+      background: #fbf6ee !important;
+      border-color: #e4d6c3 !important;
+    }
+    & main .ap-preview-image { background: #f4ebdf !important; }
+    & main .pf-banner { background: #eadfce !important; }
+    & main .sb-side-art { background: #f4ebdf !important; }
+    & main .sb-side-crown { background: #fffdf9 !important; }
+    & main .intro-card { background: #700b12 !important; }
+
+    /* Icons and initials */
+    & main :is(.stat-icon,.panel-symbol,.cat-card-icon,.support-icon,.coupon-icon,.withdraw-icon,.transaction-icon,.feedback-icon,.category-icon,.promotion-icon,.rv-stat-icon,.customer-avatar,.section-icon,.quick-action > .action-icon) {
+      background: #f4ebdf !important;
+      color: #700b12 !important;
+    }
+    & main :is(.business-avatar,.pf-avatar) { background: #eadfce !important; color: #700b12 !important; }
+    & main i:is(.fa-solid,.fa-regular):not(button *, a *, .status-badge *, .intro-card *, .fa-chevron-down, .fa-star) { color: #700b12 !important; }
+    & main .rv-stat-icon i { color: #700b12 !important; }
+    & main .intro-card * { color: #fffdf9 !important; }
+    & main :is(.cat-card-add,.quick-action,.faq-category a,.category-card a) i { color: #700b12 !important; }
+    & main .quick-action i { color: #700b12 !important; }
+
+    /* Buttons */
+    & main :is(a,button):is(.primary-btn,.create-btn,.send-btn,.contact-btn,.primary-link,.cat-card-view,.sb-banner-btn,.add-btn,.save-btn,.submit-btn) {
+      background: #700b12 !important;
+      border-color: #700b12 !important;
+      color: #fff !important;
+      -webkit-text-fill-color: #fff !important;
+    }
+    & main :is(a,button):is(.primary-btn,.create-btn,.send-btn,.contact-btn,.primary-link,.cat-card-view,.sb-banner-btn,.add-btn,.save-btn,.submit-btn):is(:hover,:focus-visible) { background: #560a10 !important; border-color: #560a10 !important; }
+    & main :is(a,button):is(.primary-btn,.create-btn,.send-btn,.contact-btn,.primary-link,.cat-card-view,.sb-banner-btn,.add-btn,.save-btn,.submit-btn) :is(i,span) { color: inherit !important; }
+    & main :is(a,button):is(.back-btn,.cancel-btn,.cat-card-add) { background: #fffdf9 !important; border-color: #e4d6c3 !important; color: #700b12 !important; }
+    & main :is(a,button):is(.back-btn,.cancel-btn,.cat-card-add):is(:hover,:focus-visible) { background: #f4ebdf !important; }
+    & main :is(a,button):is(.back-btn,.cancel-btn) i { color: inherit !important; }
+    /* Only the chosen period is filled. */
+    & main .revenue-tabs { background: #f4ebdf !important; border-color: #e4d6c3 !important; }
+    & main .revenue-tabs button:not(.active) { background: transparent !important; border-color: transparent !important; color: #2f2119 !important; }
+    & main .revenue-tabs button.active { background: #700b12 !important; color: #fff !important; }
+
+    & main button:is(.category-status-tab,.category-view-toggle,.inventory-view-toggle,.view-toggle):not(.active,.is-active) { background: transparent !important; border-color: transparent !important; color: #2f2119 !important; -webkit-text-fill-color: #2f2119 !important; }
+    & main button:is(.category-status-tab,.category-view-toggle,.inventory-view-toggle,.view-toggle):is(.active,.is-active) { background: #700b12 !important; border-color: #700b12 !important; color: #fff !important; -webkit-text-fill-color: #fff !important; }
+    & main button:is(.category-status-tab,.category-view-toggle,.inventory-view-toggle,.view-toggle) :is(i,span) { color: inherit !important; -webkit-text-fill-color: inherit !important; }
+    & main button:is(.category-status-tab,.category-view-toggle,.inventory-view-toggle,.view-toggle):not(.active,.is-active):hover { background: #f4ebdf !important; }
+    & main :is(a,button).secondary-btn { background: #fffdf9 !important; border: 1px solid #e4d6c3 !important; color: #700b12 !important; -webkit-text-fill-color: #700b12 !important; }
+    & main :is(a,button).secondary-btn:is(:hover,:focus-visible) { background: #f4ebdf !important; }
+
+    /* Text */
+    & main :is(label,.legend,b,strong):not(button *, a *, .intro-card *, .status-badge, .process-number, .sb-banner *) { color: #2f2119 !important; }
+    & main .section-label { color: #700b12 !important; }
+    & main .required-mark { color: #781b22 !important; }
+    & main :is(.top-products-empty,.chart-empty,.order-status-empty,.empty-state p) { color: #6d5a4c !important; }
+    & :is(#ownerName,.so-header strong) { color: #2f2119 !important; }
+    & :is(.so-header,.owner-profile) :is(.profile-chevron,.fa-chevron-down,.owner-copy span) { color: #6d5a4c !important; }
+
+    /* Statuses, as on the Admin pages */
+    & main :is(.revenue-total > span,.status-badge,.type-badge,.cat-card-badge,.preview-category,.ap-preview-category) { background: #f4ebdf !important; border-color: #e4d6c3 !important; color: #2f2119 !important; }
+    & main .status-badge:is(.pending,.status-pending,.status-unpaid,.status-in-progress,.status-preparing) { background: #fff0ce !important; border-color: #d9bc72 !important; color: #684600 !important; }
+    & main :is(.status-badge:is(.approved,.active,.completed,.paid,.status-active,.status-approved,.status-completed,.status-paid,.status-resolved,.status-delivered),#providerStatus:is(.active,.approved),.cat-card-badge:not(.is-archived)) { background: #c7d2bd !important; border-color: #99ad88 !important; color: #263e24 !important; }
+    & main .status-badge:is(.rejected,.cancelled,.failed,.status-rejected,.status-cancelled,.status-failed) { background: #f9dddd !important; border-color: #dda4a4 !important; color: #781b22 !important; }
+    /* The application page keeps one class whatever the decision, so its badge stays neutral. */
+    & main:has(#statusTitle) #statusBadge.status-badge { background: #f4ebdf !important; border-color: #e4d6c3 !important; color: #2f2119 !important; }
+    & main .status-badge i { color: inherit !important; }
+    & .is-error:is(p,div):not(:empty) { background: #f9dddd !important; color: #781b22 !important; }
+
+    & main :is(.type-badge,.status-badge:not(#providerStatus)) { -webkit-text-fill-color: currentColor !important; }
+    & main :is(.back-btn,.cancel-btn,.back-btn i) { -webkit-text-fill-color: #700b12 !important; }
+    & main #providerStatus { background: #c7d2bd !important; color: #263e24 !important; }
+
+    & main .stat-card:has(#availableBalance) span { color: #6d5a4c !important; }
+
+    /* Decoration and drawings */
+    & main.pf-main::before { background: #eadfce !important; }
+    & main { --donut-orders: #700b12; --donut-bookings: #eadfce; }
+    & main .legend-color.orders-color { background: #700b12 !important; }
+    & main .rv-ring { background: conic-gradient(#700b12 var(--rv-pct), #eadfce 0) !important; }
+    & main :is(.product-controls,.products-pager,.stat-card,.pf-preview,.pf-card,.sb-banner,.ap-card,.rv-panel,.notifications-card,.inventory-toolbar) { box-shadow: 0 4px 16px rgb(47 33 25 / 5%) !important; }
+    & main .delivery-gauge path[stroke="#E5D5CE"] { stroke: #eadfce; }
+    & main .order-status-donut circle[stroke="#F2DFDB"] { stroke: #f4ebdf; }
+    & main .revenue-grid-line { stroke: #e4d6c3; }
+    & main .order-status-list :is(span,li):not(:empty) { color: #2f2119 !important; }
+    & main :is(.dashboard-panel,.small-stat-card,.sales-feature-card) { box-shadow: 0 4px 16px rgb(47 33 25 / 5%) !important; }
+
+    & main .top-product-icon { background: #f4ebdf !important; color: #700b12 !important; }
+    & main .sold-badge { background: #f4ebdf !important; color: #2f2119 !important; }
+    & main .status-pill { background: #f4ebdf !important; color: #2f2119 !important; }
+    & main .status-pill[data-status="Delivered"] { background: #c7d2bd !important; color: #263e24 !important; }
+    & main .status-pill[data-status="Pending"] { background: #fff0ce !important; color: #684600 !important; }
+    & main .status-pill:is([data-status="Cancelled"],[data-status="Rejected"]) { background: #f9dddd !important; color: #781b22 !important; }
+
+    /* Bars and switches */
+    & main :is(.progress,.usage-bar,.rv-dist-bar) { background: #e4d6c3 !important; }
+    & main .usage-fill { background: #700b12 !important; }
+    & main input:not(:checked) + .slider { background: #cdbda8 !important; }
+    & progress { accent-color: #700b12; }
+
+    & :is(.eb-theme-toggle,.eb-lang-toggle) { background: #fffdf9 !important; border: 1px solid #e4d6c3 !important; color: #700b12 !important; }
+  }
+}
+
+/* Dark mode: Total Sales matches the cards beside it, and the empty ring is not a bright circle. */
+html.tulip-owner.eb-dark:is(html,#ocl):is(html,#ocl):is(html,#ocl):is(html,#ocl):is(html,#ocl):is(html,#ocl):is(html,#ocl) body main {
+  & .sales-feature-card { background: var(--dark-card) !important; border: 1px solid var(--dark-border) !important; box-shadow: none !important; }
+  & .sales-feature-card .feature-card-heading { gap: 9px !important; font-size: 13px !important; }
+  & .sales-feature-card .feature-card-heading span { color: var(--dark-muted) !important; font-size: 13px !important; }
+  & .sales-feature-card .feature-card-heading i {
+    display: grid !important; place-items: center; flex: 0 0 42px; width: 42px; height: 42px;
+    border-radius: 12px; background: var(--dark-hover) !important; color: var(--dark-gold) !important; font-size: 17px !important;
+  }
+  & .sales-feature-card #totalSales { color: var(--dark-text) !important; }
+  & .order-status-donut circle[stroke="#F2DFDB"] { stroke: var(--dark-border) !important; }
+  /* The ring uses the same colours as its list. */
+  & .order-status-donut circle[stroke="#700B12"] { stroke: var(--dark-gold) !important; }
+  & .order-status-donut circle[stroke="#A65B60"] { stroke: #afcfff !important; }
+  & .order-status-donut circle[stroke="#DEBAB6"] { stroke: #b7c4d5 !important; }
+}
+
+/* ===== Card layout of the Admin pages (light and dark) ===== */
+html.tulip-owner:is(html,#ocl):is(html,#ocl):is(html,#ocl):is(html,#ocl):is(html,#ocl):is(html,#ocl):is(html,#ocl) body main {
+  --look-card: #fffdf9; --look-line: #e4d6c3; --look-ink: #2f2119; --look-muted: #6d5a4c; --look-soft: #f4ebdf; --look-accent: #700b12;
+
+  /* Four equal number cards: icon at the start, then label, number and a short note. */
+  &:is(.shop-dashboard-main) .dashboard-stats,
+  & :is(.stats-grid,.rv-stats) { display: grid !important; grid-template-columns: repeat(4,minmax(0,1fr)) !important; gap: 16px !important; }
+  & .dashboard-stats > article,
+  & :is(.stats-grid,.rv-stats) > :is(.stat-card,article):has(.stat-icon,.nt-stat-icon,.rv-stat-icon) {
+    position: relative; display: grid !important; grid-template-columns: 52px minmax(0,1fr) !important; column-gap: 14px !important; row-gap: 0 !important;
+    align-content: center !important; align-items: center !important; justify-content: stretch !important; justify-items: start !important;
+    min-height: 124px !important; margin: 0 !important; padding: 20px !important; box-sizing: border-box; text-align: start !important;
+  }
+  & .dashboard-stats > article { grid-template-rows: auto auto auto !important; }
+  & .dashboard-stats :is(.feature-card-heading,.small-stat-heading,.feature-card-footer) { display: contents !important; }
+  & .dashboard-stats :is(.feature-card-heading > i,.stat-icon),
+  & :is(.stats-grid,.rv-stats) :is(.stat-icon,.nt-stat-icon,.rv-stat-icon) {
+    display: grid !important; place-items: center !important; width: 52px !important; height: 52px !important; flex: none !important; margin: 0 !important;
+    border-radius: 15px !important; background: var(--look-soft) !important; color: var(--look-accent) !important; font-size: 20px !important;
+  }
+  & .dashboard-stats .stat-icon i, & .stats-grid .stat-icon i { font-size: 20px !important; }
+  & .dashboard-stats :is(.feature-card-heading > i,.stat-icon) { grid-column: 1; grid-row: 1 / 4; }
+  & .dashboard-stats :is(.feature-card-heading > span,.small-stat-heading > span:not(.stat-icon)) { grid-column: 2; grid-row: 1; margin: 0 0 5px !important; color: var(--look-muted) !important; font-size: 13px !important; font-weight: 400 !important; }
+  & .dashboard-stats > article > strong { grid-column: 2; grid-row: 2; margin: 0 !important; color: var(--look-ink) !important; font-size: 28px !important; font-weight: 500 !important; line-height: 1.1 !important; white-space: nowrap; }
+  & .dashboard-stats :is(.sales-caption,.metric-chip) {
+    grid-column: 2; grid-row: 3; display: inline-flex; align-items: center; gap: 6px; min-height: 0 !important; margin: 5px 0 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important;
+    background: none !important; color: var(--look-muted) !important; -webkit-text-fill-color: currentColor !important; font-size: 12px !important; font-weight: 400 !important; line-height: 1.5 !important; text-decoration: none !important;
+  }
+  & .dashboard-stats .metric-action { color: var(--look-accent) !important; font-weight: 600 !important; }
+  & .dashboard-stats .metric-action i { color: inherit !important; font-size: 10px !important; }
+  & .dashboard-stats .metric-action:hover { text-decoration: underline !important; }
+  & .dashboard-stats .sales-period-label { position: absolute !important; z-index: 2; inset-block-start: 10px; inset-inline-end: 10px; margin: 0 !important; }
+  & .dashboard-stats #salesPeriod { width: 96px !important; min-width: 0 !important; height: 28px !important; min-height: 0 !important; margin: 0 !important; padding: 0 8px !important; border-radius: 9px !important; font-size: 11px !important; }
+  & .stats-grid .stat-card:has(> .stat-top) > :is(p,h3,.stat-note) { grid-column: 2; margin: 0 !important; }
+  & .stats-grid .stat-card > .stat-top { grid-column: 1; grid-row: 1 / 4; margin: 0 !important; }
+  & .stats-grid .stat-card:has(> .stat-top) > .stat-note { margin-top: 5px !important; }
+
+  & .rv-stat-icon i { font-size: 20px !important; }
+  /* Inventory draws its icon with ::before, so the label and number stack beside it. */
+  & .stats-grid > article.stat-card:has(> :is(#totalProducts,#totalUnits,#lowStockCount,#outOfStockCount)) {
+    display: grid !important; grid-template-columns: 52px minmax(0,1fr) !important; grid-template-rows: auto auto !important; column-gap: 14px !important; row-gap: 4px !important;
+    align-content: center !important; align-items: center !important; min-height: 124px !important; padding: 20px !important;
+    &::before { position: static !important; transform: none !important; grid-column: 1; grid-row: 1 / 3; width: 52px !important; height: 52px !important; margin: 0 !important; }
+    & > span { grid-column: 2; grid-row: 1; margin: 0 !important; color: var(--look-muted) !important; font-size: 13px !important; }
+    & > strong { grid-column: 2; grid-row: 2; margin: 0 !important; color: var(--look-ink) !important; font: 500 28px/1.1 var(--font-heading,serif) !important; }
+  }
+
+  /* The strip of three smaller totals */
+  & .operations-strip { display: grid !important; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 13px; margin: 0 !important; padding: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important; }
+  & .operations-strip > a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 58px; padding: 13px 17px; box-sizing: border-box; border: 1px solid var(--look-line); border-radius: 14px; background: var(--look-card); text-decoration: none !important; transition: border-color .16s; }
+  & .operations-strip > a:hover { border-color: var(--look-accent); }
+  & .operations-strip span { display: flex; align-items: center; gap: 10px; color: var(--look-muted) !important; font-size: 13px; }
+  & .operations-strip i { color: var(--look-accent) !important; font-size: 13px; }
+  & .operations-strip strong { color: var(--look-ink) !important; font: 600 20px/1.3 var(--font-heading,serif) !important; }
+
+  /* Panels: both rows share the same column line. */
+  & .dashboard-middle-grid { grid-template-columns: minmax(0,1.105fr) minmax(0,1fr) !important; }
+  & .dashboard-bottom-grid { grid-template-columns: calc((100% - 18px) * .525) minmax(0,.8fr) minmax(0,1fr) !important; }
+  & .dashboard-panel { padding: 22px !important; }
+  & .dashboard-panel .panel-symbol { display: none !important; }
+  & .dashboard-panel .card-label { display: block; margin: 0 0 6px; color: var(--look-accent) !important; font-size: 11px; font-weight: 700; letter-spacing: 1.6px; line-height: 1.45; }
+  &:is(:lang(ar)) .dashboard-panel .card-label { letter-spacing: 0; }
+  & .dashboard-panel .panel-title h2 { font-weight: 400 !important; line-height: 1.25 !important; }
+  & .dashboard-panel .view-all-link { display: inline-flex; align-items: center; gap: 6px; padding: 9px 13px; border-radius: 12px; background: var(--look-accent) !important; color: var(--look-on-accent,#fff) !important; -webkit-text-fill-color: currentColor !important; font-size: 11px !important; font-weight: 700; text-decoration: none !important; }
+  & .dashboard-panel .view-all-link i { color: inherit !important; }
+
+  & .revenue-chart svg { direction: ltr; }
+  & .order-status-panel { grid-template-rows: auto auto !important; align-content: start !important; }
+  & .order-status-details strong { white-space: nowrap; }
+
+  /* Shortcuts: icon, title with a note, arrow */
+  & .quick-actions { gap: 11px !important; }
+  & .quick-action { display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: flex-start !important; gap: 13px !important; min-width: 0; min-height: 68px !important; padding: 12px !important; border-radius: 13px !important; box-shadow: none !important; text-align: start !important; }
+  & .quick-action > .action-icon { display: grid !important; place-items: center; flex: 0 0 42px; width: 42px !important; height: 42px !important; margin: 0 !important; border-radius: 12px !important; background: var(--look-soft) !important; font-size: 18px !important; }
+  & .quick-action > .action-copy { display: block !important; place-items: normal !important; text-align: start !important; flex: 1; width: auto !important; height: auto !important; min-width: 0; background: none !important; }
+  & .quick-action :is(strong,small) { text-align: start !important; }
+  & .quick-action strong { display: block; margin: 0 0 3px; font-size: 12px !important; line-height: 1.4; }
+  & .quick-action small { display: block; color: var(--look-muted) !important; font-size: 11px; line-height: 1.4; }
+  & .quick-action .action-arrow { flex: none; margin: 0 !important; font-size: 11px !important; }
+  &:is([dir=rtl] *) :is(.action-arrow,.view-all-link i,.metric-action i) { transform: scaleX(-1); }
+
+  @media (max-width: 1250px) {
+    &:is(.shop-dashboard-main) .dashboard-stats, & :is(.stats-grid,.rv-stats), & .quick-actions { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+    & .dashboard-bottom-grid { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+  }
+  @media (max-width: 900px) { & .dashboard-middle-grid { grid-template-columns: minmax(0,1fr) !important; } }
+  @media (max-width: 600px) {
+    &:is(.shop-dashboard-main) .dashboard-stats, & :is(.stats-grid,.rv-stats), & .operations-strip, & .quick-actions, & .dashboard-bottom-grid { grid-template-columns: minmax(0,1fr) !important; }
+    & .operations-strip { gap: 8px; }
+    & .dashboard-stats > article { min-height: 112px !important; }
+  }
+}
+html.tulip-owner.eb-dark:is(html,#ocl):is(html,#ocl):is(html,#ocl):is(html,#ocl):is(html,#ocl):is(html,#ocl):is(html,#ocl) body main {
+  --look-card: var(--dark-card); --look-line: var(--dark-border); --look-ink: var(--dark-text); --look-muted: var(--dark-muted); --look-soft: var(--dark-hover); --look-accent: var(--dark-gold); --look-on-accent: var(--dark-on-gold);
+}
+
+/* On narrower screens the floating language and theme buttons would cover the Save button of an open pop-up. */
+@media (max-width: 1440px) {
+  html.tulip-owner:is(html,#ocl):is(html,#ocl) body.eb-dialog-open :is(.eb-lang-toggle,.eb-theme-toggle) { display: none !important; }
+}

@@ -27,9 +27,9 @@ test('failed save preserves entered values and existing owner',()=>{
   const {nodes,owner}=profile(false);nodes.businessName.value='Unsaved';nodes.profileForm.listeners.submit({preventDefault(){}});assert.equal(nodes.businessName.value,'Unsaved');assert.equal(owner.businessName,'Fixture business');
 });
 test('pending sidebar badges ignore notification read state and disappear after approval',async()=>{
-  const links=[element(),element()];for(const l of links){l.querySelector=()=>l.badge;l.append=b=>l.badge=b;}
+  const links=[element(),element()],hiddenCopy=element();for(const l of [...links,hiddenCopy]){l.querySelector=()=>l.badge;l.append=b=>l.badge=b;}
   const rows=[{role:'ShopOwner',accountAccessStatus:'Active',accountApprovalStatus:'Pending',applicationStage:'PendingApproval'},{role:'ShopOwner',accountAccessStatus:'Active',accountApprovalStatus:'Pending',applicationStage:'BusinessOnboarding'},{role:'EventCoordinator',accountAccessStatus:'Active',accountApprovalStatus:'Pending'}];
-  const events={};const A={current:()=>({role:'Admin'}),users:()=>rows};const doc={hidden:false,createElement:()=>element(),addEventListener(k,f){events[k]=f;},querySelector:q=>q.includes('admin-providers')?links[0]:links[1]};
+  const events={};const A={current:()=>({role:'Admin'}),users:()=>rows};const doc={hidden:false,createElement:()=>element(),addEventListener(k,f){events[k]=f;},querySelector:q=>!q.includes('nav ')?hiddenCopy:q.includes('admin-providers')?links[0]:links[1]};
   vm.runInNewContext(fs.readFileSync(path.join(root,'Web/wwwroot/Admin/admin.js/admin-pending-badges.js'),'utf8'),{document:doc,window:{EventBoxAuth:A,addEventListener(k,f){events[k]=f;}},fetch:async()=>({ok:false}),setInterval(){}});
   events.DOMContentLoaded();assert.equal(links[0].badge.textContent,'1');assert.equal(links[1].badge.textContent,'1');rows[0].accountApprovalStatus='Approved';events['eventbox:data-changed']();assert.equal(links[0].badge.hidden,true);
 });

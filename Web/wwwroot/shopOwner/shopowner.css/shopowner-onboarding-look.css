@@ -1,0 +1,55 @@
+/* Home page colours for the business setup form. Loads after shopowner-admin-look.css, which holds the shared ivory palette;
+   this file only covers the parts that exist on this page. The repeated :is(html,#ocl) only outranks the shared theme files.
+   Dark mode keeps its own colours. */
+html.tulip-owner:not(.eb-dark):is(html,#ocl):is(html,#ocl):is(html,#ocl):is(html,#ocl):is(html,#ocl):is(html,#ocl):is(html,#ocl):is(html,#ocl) body {
+  & .onboarding-page { background: #fbf6ee !important; }
+  & .top-header { background: #fffaf2 !important; border-color: #e4d6c3 !important; }
+  & .top-header .logout-btn { background: #fffdf9 !important; border: 1px solid #e4d6c3 !important; color: #700b12 !important; -webkit-text-fill-color: #700b12 !important; }
+  & .top-header .logout-btn:is(:hover,:focus-visible) { background: #f4ebdf !important; }
+
+  & main.onboarding-container {
+    /* The heading and the steps only arrange the page; the card is the lighter layer. */
+    & :is(.intro,.form-step,.step-actions) { background: transparent !important; box-shadow: none !important; }
+    & :is(h1,h2,legend,.group-label) { color: #2f2119 !important; }
+    & :is(.intro p,.card-description,.services-section > p,#productActivityChoices p,.character-count,.business-documents p,.business-documents small,.terms-check span,.approval-note p) { color: #6d5a4c !important; }
+
+    & .progress-line { background: #e4d6c3 !important; }
+    & .progress-fill { background: #700b12 !important; }
+    & .step:not(.active,.completed) :is(span,strong) { color: #6d5a4c !important; }
+    & .step:not(.active,.completed) span { background: #fffdf9 !important; border-color: #e4d6c3 !important; }
+    & .step:is(.active,.completed) span { background: #700b12 !important; border-color: #700b12 !important; color: #fff !important; }
+    & .step:is(.active,.completed) strong { color: #700b12 !important; }
+
+    & .form-card { background: #fffdf9 !important; border-color: #e4d6c3 !important; box-shadow: 0 6px 18px rgb(47 33 25 / 5%) !important; }
+    & .form-group :is(input:not([type=checkbox]),select,textarea) { background: #fff !important; border-color: #e4d6c3 !important; color: #2f2119 !important; }
+    & .form-group :is(input:not([type=checkbox]),select,textarea):focus { border-color: #700b12 !important; }
+    & #productActivityChoices { border-color: #e4d6c3 !important; }
+    & input[type=checkbox] { accent-color: #700b12 !important; }
+
+    & .checkbox-card { background: #fffdf9 !important; border-color: #e4d6c3 !important; }
+    & .checkbox-card:hover { background: #fbf6ee !important; }
+    & .checkbox-card:has(input:checked) { background: #f4ebdf !important; border-color: #700b12 !important; }
+
+    & .business-documents { background: #fbf6ee !important; border-color: #e4d6c3 !important; }
+    & .business-documents a { color: #700b12 !important; }
+    & #businessDocuments { background: transparent !important; color: #6d5a4c !important; }
+    & #businessDocuments::file-selector-button { margin-inline-end: 12px; padding: 9px 15px; border: 1px solid #700b12; border-radius: 9px; background: #700b12; color: #fff; -webkit-text-fill-color: #fff; font: inherit; cursor: pointer; }
+    & #businessDocuments:disabled::file-selector-button { opacity: .6; cursor: not-allowed; }
+    & .business-documents button { background: #fffdf9 !important; border: 1px solid #e4d6c3 !important; color: #700b12 !important; -webkit-text-fill-color: #700b12 !important; }
+    & .business-documents button:is(:hover,:focus-visible) { background: #f4ebdf !important; }
+
+    & :is(.review-grid > div,.review-description) { background: #fbf6ee !important; border: 1px solid #e4d6c3 !important; }
+    & :is(.review-grid span,.review-description span) { color: #6d5a4c !important; }
+    & .approval-note { background: #f4ebdf !important; border-color: #700b12 !important; }
+  }
+  & .success-card { background: #fffdf9 !important; border: 1px solid #e4d6c3 !important; color: #2f2119 !important; }
+  & .success-card .success-mark { background: #c7d2bd !important; color: #263e24 !important; }
+  & .success-card .primary-btn { background: #700b12 !important; border-color: #700b12 !important; color: #fff !important; }
+}
+
+/* Dark mode: a finished step and an empty message have no coloured strip behind them. */
+html.tulip-owner.eb-dark:is(html,#ocl):is(html,#ocl):is(html,#ocl):is(html,#ocl):is(html,#ocl):is(html,#ocl):is(html,#ocl):is(html,#ocl) body main.onboarding-container {
+  & :is(.intro,.form-step,.step-actions,.progress-wrapper,.steps,.step) { background: transparent !important; box-shadow: none !important; }
+  &:is(main) { background: transparent !important; }
+  & .error:empty { background: transparent !important; border-color: transparent !important; }
+}

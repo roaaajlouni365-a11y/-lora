@@ -660,8 +660,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
                     const matchesStatus =
 
-                        selectedStatus ===
-                        "All"
+                        // "All" leaves archived products out; the Archived choice lists them.
+                        (selectedStatus === "All" && product.status !== "Archived")
 
                         ||
 
@@ -717,7 +717,7 @@ document.addEventListener("DOMContentLoaded", function () {
         document.getElementById(
             "totalProducts"
         ).textContent =
-            products.length;
+            products.filter(product => product.status !== "Archived").length;
 
 
         document.getElementById(

@@ -1,7 +1,7 @@
-import {furnish,marbleAisle} from './interior.js?v=8';
+import {furnish,marbleAisle} from './interior.js?v=11';
 import {mountSign,skyLit,limestone,ashlar} from './facade.js?v=display2';
 import {createWindows} from './window-display.js?v=4';
-import {createAtelier,GIFT} from './atelier.js?v=gift29';
+import {createAtelier,GIFT} from './atelier.js?v=gift30';
 import {collections} from './collections.js?v=salon6';
 import {createOptics} from './optics.js?v=3';
 import * as T from '/Share/vendor/three-0.160.0.module.js';
@@ -328,7 +328,7 @@ prepared=(async()=>{
 }catch(e){console.error(e);fallback()}
 
 const chapters=[
-[0,'01 / THE BOUTIQUE','Welcome to ELORA'],
+[0,'01 / THE BOUTIQUE','Welcome to Élora'],
 [.10,'02 / EXPLORE','The boutique'],
 [.35,'03 / THE WRAPPING TABLE','A gift begins'],
 [.45,'04 / GIFT ASSEMBLY','Made with care'],
@@ -337,10 +337,10 @@ const chapters=[
 ];
 // The tour follows the language chosen on the site.
 const arabic={'01 / THE BOUTIQUE':'٠١ / البوتيك','02 / EXPLORE':'٠٢ / استكشاف','03 / THE WRAPPING TABLE':'٠٣ / طاولة التغليف','GIFT ASSEMBLY':'تجهيز الهدية',
- 'Welcome to ELORA':'أهلاً بكم في إلورا','The boutique':'البوتيك','Personalized gifts':'هدايا مخصّصة','Premium gifts':'هدايا فاخرة','Fresh flowers':'زهور طبيعية','Fine fragrances':'عطور راقية','Gifts & candles':'هدايا وشموع','Fine chocolates':'شوكولاتة فاخرة',
+ 'Welcome to Élora':'أهلاً بكم في إلورا','The boutique':'البوتيك','Personalized gifts':'هدايا مخصّصة','Premium gifts':'هدايا فاخرة','Fresh flowers':'زهور طبيعية','Fine fragrances':'عطور راقية','Gifts & candles':'هدايا وشموع','Fine chocolates':'شوكولاتة فاخرة',
  'A gift begins':'هنا تبدأ الهدية','05 / THE REVEAL':'٠٥ / الهدية جاهزة','Beautifully wrapped':'مغلّفة بأناقة','Every Gift Tells a Story.':'لكل هدية حكاية.',
  'The Gift Box':'علبة الهدية','The Foundation':'ورق الحشو','The Candle':'الشمعة','Fine Chocolates':'الشوكولاتة','The Flowers':'الزهور','The Perfect Gift':'الهدية المثالية','Beautifully Packed':'إغلاق العلبة','ELORA Signature':'لمسة إلورا',
- 'Scroll to explore':'مرّر للاستكشاف','Next step':'الخطوة التالية','Explore ELORA':'استكشف إلورا','Skip Experience':'تخطّي الجولة'};
+ 'Scroll to explore':'مرّر للاستكشاف','Next step':'الخطوة التالية','Explore ELORA':'استكشف إلورا','Skip intro':'تخطّي المقدمة'};
 let inArabic=false;const say=text=>inArabic?arabic[text]??text:text;
 function language(){
  try{inArabic=localStorage.getItem('eb-lang')==='ar'}catch{}

@@ -137,6 +137,7 @@ builder.Services.AddScoped<MarketplaceCartService>();
 builder.Services.Configure<EventBox.Web.Services.Payments.StripeOptions>(builder.Configuration.GetSection("Stripe"));
 builder.Services.AddHttpClient<EventBox.Web.Services.Payments.StripeGateway>(c => c.Timeout = TimeSpan.FromSeconds(30));
 builder.Services.AddScoped<EventBox.Web.Services.Payments.PaymentService>();
+builder.Services.AddScoped<EventBox.Web.Services.Payments.SubscriptionAdminService>();
 // Central AI layer (configuration section "Ai", validated at startup). Features use IAiService, never Ollama directly.
 builder.Services.AddEloraAi(builder.Configuration);
 builder.Services.AddEloraAiTools(builder.Configuration); // Phase 6: read-only tools for controlled function calling (uses the marketplace services below)

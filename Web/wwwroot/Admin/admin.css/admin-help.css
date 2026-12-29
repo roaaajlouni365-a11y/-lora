@@ -6,21 +6,21 @@
 
 :root {
     --primary: #700B12;
-    --pink: #DEBAB6;
-    --light-pink: #F2DFDB;
+    --pink: #EADFCE;
+    --light-pink: #F4EBDF;
     --cream: #fff9f1;
     --white: #ffffff;
 
-    --text: #4B0000;
-    --muted: #6B6260;
-    --border: #E5D5CE;
+    --text: #2F2119;
+    --muted: #6D5A4C;
+    --border: #E4D6C3;
 
     --success: #527A45;
     --warning: #B68A45;
     --danger: #A62C35;
-    --blue: #A65B60;
+    --blue: #700B12;
 
-    --background: #F6E9E5;
+    --background: #FBF6EE;
 }
 
 body {
@@ -46,7 +46,7 @@ body {
     display: flex;
     flex-direction: column;
 
-    background: #A65B60;
+    background: #700B12;
 
     z-index: 100;
 }
@@ -92,7 +92,7 @@ body {
 
     border-radius: 10px;
 
-    color:#6B6260;
+    color:#6D5A4C;
 
     text-decoration: none;
 
@@ -103,7 +103,7 @@ body {
 .sidebar-menu a.active {
     background: var(--pink);
 
-    color: #A65B60;
+    color: #700B12;
 }
 
 .sidebar-menu i {
@@ -191,7 +191,7 @@ body {
 
     background: var(--light-pink);
 
-    color: #A65B60;
+    color: #700B12;
 }
 
 .header-admin h4 {
@@ -222,7 +222,7 @@ body {
 
     background: var(--white);
 
-    color: #A65B60;
+    color: #700B12;
 
     text-decoration: none;
 }
@@ -291,7 +291,7 @@ body {
 
     background: var(--white);
 
-    color: #A65B60;
+    color: #700B12;
 
     font-size: 22px;
 }
@@ -394,7 +394,7 @@ body {
 
     background: var(--light-pink);
 
-    color: #A65B60;
+    color: #700B12;
 }
 
 .quick-link-card h3 {
@@ -546,7 +546,7 @@ body {
 
     background: var(--light-pink);
 
-    color: #A65B60;
+    color: #700B12;
 
     font-size: 8px;
 }
@@ -613,7 +613,7 @@ body {
 
     background: var(--light-pink);
 
-    color: #A65B60;
+    color: #700B12;
 
     font-size: 20px;
 }
@@ -643,7 +643,7 @@ body {
 
     border-radius: 9px;
 
-    background: #A65B60;
+    background: #700B12;
 
     color: var(--white);
 
@@ -835,7 +835,7 @@ body {
 
     border-radius: 9px;
 
-    background: #A65B60;
+    background: #700B12;
 
     color: var(--white);
 

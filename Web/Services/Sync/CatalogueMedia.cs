@@ -11,24 +11,33 @@ public static class CatalogueMedia
 {
     public static string Version(string image) => Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(image)))[..16];
 
+    // The formats the picture address can serve; anything else stays in the data.
+    static readonly string[] Served = ["data:image/jpeg;base64,", "data:image/png;base64,", "data:image/webp;base64,"];
+    static bool Inline(string? image) => image != null && Served.Any(start => image.StartsWith(start, StringComparison.OrdinalIgnoreCase));
+    static string Address(string id) => "/Customer/api/catalogue-images/" + Uri.EscapeDataString(id);
+
+    /// <summary>The address of a visible product's main picture; any other value is returned as it is.</summary>
+    public static string Cover(string productId, string? image) => Inline(image) ? Address(productId) + "?v=" + Version(image!) : image ?? "";
+
     public static void Compact(JsonObject keys)
     {
         if (keys["shopProducts"] is not JsonArray products) return;
-        foreach (var product in products.OfType<JsonObject>())
+        foreach (var product in products.OfType<JsonObject>()) Product(product);
+    }
+
+    /// <summary>Only for a product the catalogue shows: the picture address answers for nothing else.</summary>
+    public static void Product(JsonObject product)
+    {
+        var image = product.Str("image", int.MaxValue);
+        var id = product.Str("id");
+        if (id == null) return;
+        if (Inline(image)) product["image"] = Cover(id, image);
+        if (product["images"] is not JsonArray gallery) return;
+        for (var index = 0; index < gallery.Count; index++)
         {
-            var image = product.Str("image", int.MaxValue);
-            var id = product.Str("id");
-            if (id == null) continue;
-            var prefix = "/Customer/api/catalogue-images/" + Uri.EscapeDataString(id);
-            if (image?.StartsWith("data:image/", StringComparison.OrdinalIgnoreCase) == true)
-                product["image"] = prefix + "?v=" + Version(image);
-            if (product["images"] is not JsonArray gallery) continue;
-            for (var index = 0; index < gallery.Count; index++)
-            {
-                var source = gallery[index]?.GetValueKind() == System.Text.Json.JsonValueKind.String ? gallery[index]!.GetValue<string>() : null;
-                if (source?.StartsWith("data:image/", StringComparison.OrdinalIgnoreCase) != true) continue;
-                gallery[index] = source == image ? product["image"]!.DeepClone() : JsonValue.Create(prefix + "?index=" + index + "&v=" + Version(source));
-            }
+            var source = gallery[index]?.GetValueKind() == System.Text.Json.JsonValueKind.String ? gallery[index]!.GetValue<string>() : null;
+            if (!Inline(source)) continue;
+            gallery[index] = source == image ? product["image"]!.DeepClone() : JsonValue.Create(Address(id) + "?index=" + index + "&v=" + Version(source!));
         }
     }
 

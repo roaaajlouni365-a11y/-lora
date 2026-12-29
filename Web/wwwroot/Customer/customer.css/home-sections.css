@@ -35,9 +35,11 @@ html:is(#eh-scope,html):is(#eh-scope,html):is(#eh-scope,html):is(#eh-scope,html)
   & *, & *::before, & *::after { box-sizing:border-box; }
   & [hidden] { display:none !important; }
   & > section {
-    padding:clamp(52px,6.2vw,92px) max(5vw,20px);
+    padding:clamp(26px,3vw,44px) max(5vw,20px);
     background:var(--eh-paper);
   }
+  /* The gift finder sits between two sections; its own space matches theirs. */
+  & .gfx.gfx .gf.gf { padding-bottom:clamp(26px,3vw,44px); }
   & > section > * { max-width:1280px; margin-inline:auto; }
   & > .eh-products, & > .eh-feedback { background:var(--eh-tint); }
   & img { display:block; max-width:none; }
@@ -169,10 +171,21 @@ html:is(#eh-scope,html):is(#eh-scope,html):is(#eh-scope,html):is(#eh-scope,html)
   & .eh-arrow:disabled { opacity:0; pointer-events:none; }
 
   /* ---------- 04 occasions ---------- */
-  & .eh-tiles { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:clamp(10px,1vw,16px); }
-  & .eh-tile { position:relative; display:block; aspect-ratio:15/22; overflow:hidden; border-radius:10px; isolation:isolate; background:#3a271c; }
-  & .eh-tile img { width:100%; height:100%; object-fit:cover; filter:saturate(.9) !important; transition:transform .9s cubic-bezier(.2,.7,.2,1); }
-  & .eh-tile::after { content:''; position:absolute; inset:45% 0 0; background:linear-gradient(transparent,#1d0f0ad9); }
+  /* Seven upright cards of one size: four, then three centred under them. The photos are upright too.
+     The height follows the screen so that both rows show under the heading. */
+  & .eh-tiles { --tile-gap:clamp(12px,1.25vw,18px); display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:var(--tile-gap); --tile-h:clamp(210px,(100svh - 384px) / 2,310px); width:min(100%,calc(var(--tile-h) * 3.2 + var(--tile-gap) * 3)); margin-inline:auto; }
+  & .eh-tile { position:relative; display:block; grid-column:span 2; aspect-ratio:4/5; overflow:hidden; border-radius:10px; isolation:isolate; background:#3a271c; }
+  & .eh-tile:nth-child(5) { grid-column:2 / span 2; }
+  /* Which part of each tall photo stays in view. */
+  & .eh-tile:nth-child(1) { --focus:45%; }
+  & .eh-tile:nth-child(2) { --focus:38%; }
+  & .eh-tile:nth-child(3) { --focus:28%; }
+  & .eh-tile:nth-child(4) { --focus:18%; }
+  & .eh-tile:nth-child(5) { --focus:44%; }
+  & .eh-tile:nth-child(6) { --focus:30%; }
+  & .eh-tile:nth-child(7) { --focus:72%; }
+  & .eh-tile img { width:100%; height:100%; object-fit:cover; object-position:50% var(--focus,60%); filter:saturate(.9) !important; transition:transform .9s cubic-bezier(.2,.7,.2,1); }
+  & .eh-tile::after { content:''; position:absolute; inset:55% 0 0; background:linear-gradient(transparent,#1d0f0ad9); }
   & .eh-tile-name {
     position:absolute;
     z-index:1;
@@ -183,7 +196,7 @@ html:is(#eh-scope,html):is(#eh-scope,html):is(#eh-scope,html):is(#eh-scope,html)
     gap:10px;
     padding:clamp(14px,1.4vw,20px);
     color:#fdf6ea !important;
-    font:500 clamp(18px,1.6vw,23px)/1.25 'Playfair Display','Elora Display',Georgia,serif !important;
+    font:500 clamp(16px,1.2vw,18.5px)/1.25 'Playfair Display','Elora Display',Georgia,serif !important;
   }
   & .eh-tile-name span { color:inherit !important; font:inherit !important; }
   & :is(.eh-tile-name,.eh-svc) svg:not(.eh-star) {
@@ -211,7 +224,6 @@ html:is(#eh-scope,html):is(#eh-scope,html):is(#eh-scope,html):is(#eh-scope,html)
   & .eh-open.eh-open { color:var(--eh-ink) !important; font-size:clamp(44px,4.6vw,66px) !important; }
 
   /* ---------- 06 feedback masonry ---------- */
-  & .eh-label { width:fit-content; margin:0 auto 14px; padding:5px 14px; border-radius:6px; background:#700b12; color:#fdf6ea !important; font-size:13px; font-weight:500; line-height:1.4; }
   & .eh-masonry { display:flex; justify-content:center; align-items:flex-start; gap:clamp(16px,2.3vw,32px); }
   & .eh-col { display:grid; flex:0 1 calc((100% - 2 * clamp(16px,2.3vw,32px)) / 3); gap:18px; min-width:0; }
   & .eh-review { margin:0; padding:28px 26px 32px; border-radius:20px; background:var(--eh-card); box-shadow:var(--eh-shadow); }
@@ -247,29 +259,16 @@ html:is(#eh-scope,html):is(#eh-scope,html):is(#eh-scope,html):is(#eh-scope,html)
     & .eh-open.eh-open { font-size:clamp(30px,3vw,42px) !important; }
   }
 
-  /* ---------- occasions: one row of seven, four and three on small laptops ---------- */
-  @media (min-width:1201px) {
-    & .eh-tile-name { padding:14px 12px; font-size:clamp(15px,1.25vw,20px) !important; }
-    & .eh-tile-name svg:not(.eh-star) { position:absolute; inset-inline-end:10px; bottom:calc(100% - 8px); }
-  }
-  @media (min-width:961px) and (max-width:1200px) {
-    & .eh-tiles { grid-template-columns:repeat(8,minmax(0,1fr)); }
-    & .eh-tile { grid-column:span 2; }
-    & .eh-tile:nth-child(5) { grid-column:2 / span 2; }
-  }
-
   /* ---------- tablet ---------- */
   @media (max-width:960px) {
     & .eh-track { grid-auto-columns:calc((100% - 2 * var(--gap)) / 3); }
     & .eh-arrow.is-prev { inset-inline-start:-10px; }
     & .eh-arrow.is-next { inset-inline-end:-10px; }
-    & .eh-tiles {
-      grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:clamp(190px,27vw,250px);
-      max-width:none; margin-inline:calc(-1 * max(5vw,20px)); padding-inline:max(5vw,20px);
-      overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x proximity; scroll-padding-inline:max(5vw,20px); scrollbar-width:none;
-    }
-    & .eh-tile { scroll-snap-align:start; }
-    & .eh-tiles::-webkit-scrollbar { display:none; }
+    /* Occasions: two in a row, the seventh centred. */
+    & .eh-tiles { grid-template-columns:repeat(2,minmax(0,1fr)); width:min(100%,480px); }
+    & .eh-tile.eh-tile { grid-column:auto; aspect-ratio:4/5; }
+    & .eh-tile.eh-tile:last-child { grid-column:1 / -1; width:calc(50% - var(--tile-gap) / 2); margin-inline:auto; }
+    & .eh-tile-name { padding:12px; font-size:clamp(15px,2.4vw,21px) !important; }
     & .eh-svc p { font-size:12.5px; }
     & .eh-grid { gap:12px; }
     & .eh-svc, & .eh-open { aspect-ratio:1/1.12; }
@@ -293,6 +292,13 @@ html:is(#eh-scope,html):is(#eh-scope,html):is(#eh-scope,html):is(#eh-scope,html)
     & .is-3 { order:-1; }
     & .eh-col { flex-basis:100%; }
   }
+  /* On a computer, a section with its heading under the menu fills the screen, so the next one is not in view yet. */
+  @media (min-width:1201px) {
+    & > :is(.eh-discover,.eh-products,.eh-occasions) { min-height:min(calc(100svh - 92px),860px); align-content:center; }
+    & > .eh-discover { min-height:min(calc(100svh - 40px),900px); }
+    & .gfx.gfx .gf.gf { min-height:min(calc(100svh - 140px),820px); }
+  }
+  @media (max-width:480px) { & .eh-tile-name svg { display:none; } }
   @media (hover:none) { & :is(.eh-tile,.eh-svc) svg:not(.eh-star) { opacity:.85; translate:0 0; } }
   @media (prefers-reduced-motion:reduce) {
     & *, & *::before, & *::after { transition:none !important; animation:none !important; }

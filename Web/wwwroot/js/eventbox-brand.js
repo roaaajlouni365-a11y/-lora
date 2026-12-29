@@ -74,7 +74,7 @@ window.EloraAttachmentMarkup=function(a){if(!a||!/^data:(image\/(png|jpeg|webp|g
      const wrap=el('div','el-nav-drop');
      a.insertAdjacentHTML('beforeend',' <i class="fa-solid fa-chevron-down el-caret" aria-hidden="true"></i>');
      const menu=el('div','el-drop-menu');
-     const menuCategories=href==='customer-services.html'?['Events','Photography','Venues','Activities']:window.EventBoxMarketplace.productCategoryNames();
+     const menuCategories=href==='customer-services.html'?['Events','Photography','Activities']:window.EventBoxMarketplace.productCategoryNames();
      menu.innerHTML=menuCategories.map(c=>'<a '+(c==='Chocolate'?'class="notranslate" translate="no" ':'')+'href="'+href+'?category='+c+'">'+(c==='Chocolate'&&localStorage.getItem('eb-lang')==='ar'?'الشوكولاتة':c)+'</a>').join('')+(href==='customer-categories.html'?'<a href="customer-ready-packages.html">Build Your Package</a>':'');
      wrap.append(a,menu);nav.appendChild(wrap);
     } else nav.appendChild(a);

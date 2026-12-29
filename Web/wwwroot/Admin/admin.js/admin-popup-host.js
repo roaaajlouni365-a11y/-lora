@@ -12,6 +12,7 @@
   Promise.resolve().then(()=>{if(!source)throw Error('page template unavailable');return source;}).then(source=>{
     const parsed=new DOMParser().parseFromString(source,'text/html'),base=parsed.createElement('base');base.href=new URL('./',target).href;parsed.head.prepend(base);
     const themeScript=parsed.createElement('script');themeScript.src='/Share/elora-theme.js?v=midnight-2';parsed.head.insertBefore(themeScript,base.nextSibling);
+    const numberScript=parsed.createElement('script');numberScript.src='/Share/elora-number-fields.js?v=1';themeScript.after(numberScript);
     const themeStyle=parsed.createElement('link');themeStyle.rel='stylesheet';themeStyle.href='/Share/elora-dark-theme.css?v=midnight-7';parsed.head.append(themeStyle);
 
     if(['admin-add-product.html','admin-product-details.html','shopowner-add-product.html'].includes(filename)){
